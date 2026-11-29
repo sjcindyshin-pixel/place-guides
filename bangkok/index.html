@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>방콕 저장 가이드 · 123곳</title>
+<title>방콕 저장 가이드 · 135곳</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="방콕 즐겨찾기">
@@ -23,6 +23,10 @@ header{position:-webkit-sticky;position:sticky;top:0;z-index:30;
  backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line);
  padding:calc(6px + env(safe-area-inset-top)) 0 2px}
 .top{display:flex;align-items:center;gap:8px;padding:1px 14px 5px}
+.top .back{flex:0 0 auto;display:inline-flex;align-items:center;height:26px;padding:0 9px;
+ border-radius:999px;background:#fff;border:1px solid var(--line);color:#39404d;
+ font-size:12px;font-weight:800;letter-spacing:-.2px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.top .back:active{background:#eceef3}
 .top h1{font-size:16px;margin:0;letter-spacing:-.3px;font-weight:800}
 .top .cnt{margin-left:auto;font-size:12.5px;color:var(--sub);font-weight:700}
 .search{display:flex;align-items:center;gap:7px;margin:0 12px 3px;padding:0 11px;height:40px;
@@ -160,6 +164,11 @@ footer b{color:#1f2733}
 .chip.fav i{color:#b57a00}
 .chip.fav.on{background:#f59e0b;border-color:#e08b00;color:#fff}
 .chip.fav.on i{color:#fff0cf}
+.chip.kh{background:#fff;border-color:#dcd7f0;color:#4a3f8f}
+.chip.kh i{color:#8b7fc7}
+.chip.kh.on{background:#1f1b2e;border-color:#1f1b2e;color:#fff}
+.chip.kh.on i{color:#c9bef7}
+.b.kh{background:#1f1b2e;color:#ffe08a;letter-spacing:-.2px}
 .chip.clr{background:#f1f2f6;color:#59616f}
 .restore{margin:4px 0 0}
 .restore[hidden]{display:none}
@@ -181,18 +190,18 @@ footer b{color:#1f2733}
 </head>
 <body>
 <header>
-  <div class="top"><h1>🗺️ 방콕 저장 가이드</h1><span class="cnt" id="cnt">123곳</span></div>
+  <div class="top"><a class="back" href="../">← 전체</a><h1>🗺️ 방콕 저장 가이드</h1><span class="cnt" id="cnt">135곳</span></div>
   <div class="search"><span class="ic">🔍</span>
     <input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="상호명 · 메뉴 · 지역 검색" autocomplete="off" autocapitalize="off" spellcheck="false">
     <button id="clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
   </div>
-  <div class="row" id="rowR" aria-label="권역·즐겨찾기"><button class="chip fav" id="favOnly" type="button" aria-pressed="false">⭐ 즐겨찾기만 <i>0</i></button><button class="chip clr" id="favClear" type="button" hidden>전체 해제</button><button class="chip on" data-r="all" type="button">전체 <i>0</i></button><button class="chip" data-r="1" type="button">프롬퐁·통로·에까마이 <i>0</i></button><button class="chip" data-r="2" type="button">아속·나나·수쿰빗 <i>0</i></button><button class="chip" data-r="3" type="button">시암·칫롬·룸피니 <i>0</i></button><button class="chip" data-r="4" type="button">올드타운·차이나타운·리버사이드 <i>0</i></button><button class="chip" data-r="5" type="button">아리·짜뚜짝·교외/기타 <i>0</i></button></div>
+  <div class="row" id="rowR" aria-label="권역·즐겨찾기"><button class="chip fav" id="favOnly" type="button" aria-pressed="false">⭐ 즐겨찾기만 <i>0</i></button><button class="chip kh" id="khOnly" type="button" aria-pressed="false">🎬 쿤호 픽 <i>14</i></button><button class="chip clr" id="favClear" type="button" hidden>전체 해제</button><button class="chip on" data-r="all" type="button">전체 <i>0</i></button><button class="chip" data-r="1" type="button">프롬퐁·통로·에까마이 <i>0</i></button><button class="chip" data-r="2" type="button">아속·나나·수쿰빗 <i>0</i></button><button class="chip" data-r="3" type="button">시암·칫롬·룸피니 <i>0</i></button><button class="chip" data-r="4" type="button">올드타운·차이나타운·리버사이드 <i>0</i></button><button class="chip" data-r="5" type="button">아리·짜뚜짝·교외/기타 <i>0</i></button></div>
   <div class="row" id="rowT" aria-label="종류"><button class="chip on" data-t="all" type="button">전체 <i>0</i></button><button class="chip" data-t="thai" type="button">🍲 태국식 <i>0</i></button><button class="chip" data-t="west" type="button">🍝 브런치·양식 <i>0</i></button><button class="chip" data-t="spa" type="button">💆 마사지·스파 <i>0</i></button><button class="chip" data-t="cafe" type="button">☕ 카페·디저트 <i>0</i></button><button class="chip" data-t="bar" type="button">🍸 바·루프탑 <i>0</i></button><button class="chip" data-t="shop" type="button">🛍️ 쇼핑·스팟 <i>0</i></button></div>
   <div class="row" id="rowP" aria-label="가격대"><button class="chip on" data-p="all" type="button">전체 <i>0</i></button><button class="chip" data-p="p1" type="button">💵 ~300฿ <i>0</i></button><button class="chip" data-p="p2" type="button">💵 300~800฿ <i>0</i></button><button class="chip" data-p="p3" type="button">💵 800~1,500฿ <i>0</i></button><button class="chip" data-p="p4" type="button">💵 1,500฿+ <i>0</i></button></div>
 </header>
 <main>
 <section data-r="1">
-<div class="sech"><h2>1. 프롬퐁·통로·에까마이</h2><span>수쿰빗 동쪽</span><em data-c>31곳</em></div>
+<div class="sech"><h2>1. 프롬퐁·통로·에까마이</h2><span>수쿰빗 동쪽</span><em data-c>34곳</em></div>
 <article class="card photo" data-r="1" data-t="thai" data-p="p1" data-n="9" data-s="사바이자이 레스토랑 에까마이 3 프롬퐁·통로·에까마이 태국식 태국 로컬 이산식 까이양·쏨땀. 야외 라이브 공연과 세트 메뉴가 인기. 2000년부터 영업한 에까마이 노포(현재도 단일 지점). 닭구이 한마리 ฿260 / 반마리 ฿130 · 세트1(반마리+쏨땀+랍+찹쌀) ฿390 · 세트2 ฿450 · 쏨땀 ฿80~105 · 똠얌꿍 M ฿245 · 1인 ฿101~250 10:30–22:00 1인 ฿101~250 · 세트 ฿390 ~300฿ -300฿">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/p09_1.jpg" width="600" height="400" alt="사바이자이 레스토랑 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/p09_2.jpg" width="600" height="400" alt="사바이자이 레스토랑 사진 2" loading="lazy" decoding="async"><img src="./photos/p09_3.jpg" width="600" height="400" alt="사바이자이 레스토랑 사진 3" loading="lazy" decoding="async"><img src="./photos/p09_4.jpg" width="600" height="400" alt="사바이자이 레스토랑 사진 4" loading="lazy" decoding="async"></div><span class="num">09</span><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
@@ -223,6 +232,24 @@ footer b{color:#1f2733}
 <p class="feat">싱가포르식 하이난 치킨라이스. 싱가포르인 창업자가 문을 열고 현지 가족이 이어가는 호커 음식점.</p>
 <p class="more" hidden>더 보기 ▾</p>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Boon%20Tong%20Kiat%20Singapore%20Chicken%20Rice%20Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article><article class="card mini" data-r="1" data-t="thai" data-p="p2" data-n="" data-s="MK Restaurant (MK 수끼) 프롬퐁 · 엠쿼티어 프롬퐁·통로·에까마이 태국식 수끼(샤브샤브)·로스트덕·그린누들 전문 체인의 프리미엄 매장. BTS 프롬퐁 직결 엠쿼티어 안에 있고, 아속 터미널21 4F에도 지점이 있습니다(매일 10:00–22:00). 지현 님 추가 ★4.3 수끼 세트 ฿219~259 · 로스트덕(소) ฿215 · 덕+그린누들 ฿105 300~800฿ 300-800฿">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/mk_1.jpg" width="600" height="400" alt="MK Restaurant (MK 수끼) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/mk_2.jpg" width="600" height="400" alt="MK Restaurant (MK 수끼) 사진 2" loading="lazy" decoding="async"><img src="./photos/mk_3.jpg" width="600" height="400" alt="MK Restaurant (MK 수끼) 사진 3" loading="lazy" decoding="async"><img src="./photos/mk_4.jpg" width="600" height="400" alt="MK Restaurant (MK 수끼) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hd"><span class="ico" style="background:#d9661f1a">🍲</span><div class="hd2"><h3>MK Restaurant (MK 수끼)</h3><div class="badges"><span class="b r">프롬퐁·통로·에까마이</span><span class="b t" style="background:#d9661f">🍲 태국식</span><span class="b">프롬퐁 · 엠쿼티어</span><span class="b p p2">💵 300~800฿</span><span class="b rt">★4.3</span></div></div></div>
+<p class="pr">💵 수끼 세트 ฿219~259 · 로스트덕(소) ฿215 · 덕+그린누들 ฿105</p>
+<p class="feat">수끼(샤브샤브)·로스트덕·그린누들 전문 체인의 프리미엄 매장. BTS 프롬퐁 직결 엠쿼티어 안에 있고, 아속 터미널21 4F에도 지점이 있습니다(매일 10:00–22:00).</p>
+<p class="meta">🕒 매일 10:00–22:00</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=2062236968274382996" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article><article class="card mini" data-r="1" data-t="thai" data-p="p2" data-n="" data-kh="1" data-s="베스트비 수쿰빗 71 (Best Beef) 프라카농 · 수쿰빗 71 프롬퐁·통로·에까마이 태국식 소·돼지고기 무한리필 BBQ. 숯불·철판·냄비 중에 골라 먹고 2시간 제한입니다. 온눗점은 2026년 2월 문을 닫아 수쿰빗 71점으로 옮겼습니다. 쿤호 픽 ★4.3 뷔페 ฿329 · +소프트드링크 ฿399 · +맥주 ฿539 300~800฿ 300-800฿ 쿤호 픽">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/k10_1.jpg" width="600" height="400" alt="베스트비 수쿰빗 71 (Best Beef) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/k10_2.jpg" width="600" height="400" alt="베스트비 수쿰빗 71 (Best Beef) 사진 2" loading="lazy" decoding="async"><img src="./photos/k10_3.jpg" width="600" height="400" alt="베스트비 수쿰빗 71 (Best Beef) 사진 3" loading="lazy" decoding="async"><img src="./photos/k10_4.jpg" width="600" height="400" alt="베스트비 수쿰빗 71 (Best Beef) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hd"><span class="ico" style="background:#d9661f1a">🍲</span><div class="hd2"><h3>베스트비 수쿰빗 71 (Best Beef)</h3><div class="badges"><span class="b kh">🎬 쿤호 픽</span><span class="b r">프롬퐁·통로·에까마이</span><span class="b t" style="background:#d9661f">🍲 태국식</span><span class="b">프라카농 · 수쿰빗 71</span><span class="b p p2">💵 300~800฿</span><span class="b rt">★4.3</span></div></div></div>
+<p class="pr">💵 뷔페 ฿329 · +소프트드링크 ฿399 · +맥주 ฿539</p>
+<p class="feat">소·돼지고기 무한리필 BBQ. 숯불·철판·냄비 중에 골라 먹고 2시간 제한입니다. 온눗점은 2026년 2월 문을 닫아 수쿰빗 71점으로 옮겼습니다.</p>
+<p class="meta">🕒 매일 15:00–01:00</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=1164450707673106977" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article><article class="card photo" data-r="1" data-t="west" data-p="p2" data-n="32" data-s="Shaloba Eatery 수쿰빗(엠포리엄 뒤) 프롬퐁·통로·에까마이 브런치·양식 양식·브런치 카르마카멧 월드 안 브런치. 브런치 보드, 비키니 샌드위치, 터키식 모래 커피. 슈퍼 비키니 샌드위치 ฿541 · 샥슈카 ฿329 · 트러플 머시룸 펜네 ฿411 · 덕&amp;크로플 ฿494 · 2인 런치 세트 ฿890 (NET) 브런치~디너 샌드위치 ฿541 · 2인 세트 ฿890 300~800฿ 300-800฿">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/p32_1.jpg" width="600" height="400" alt="Shaloba Eatery 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/p32_2.jpg" width="600" height="400" alt="Shaloba Eatery 사진 2" loading="lazy" decoding="async"><img src="./photos/p32_3.jpg" width="600" height="400" alt="Shaloba Eatery 사진 3" loading="lazy" decoding="async"><img src="./photos/p32_4.jpg" width="600" height="400" alt="Shaloba Eatery 사진 4" loading="lazy" decoding="async"></div><span class="num">32</span><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
@@ -468,6 +495,15 @@ footer b{color:#1f2733}
 
 <p class="more" hidden>더 보기 ▾</p>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=BTS%20Thong%20Lor%20Station%20Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article><article class="card mini" data-r="1" data-t="shop" data-p="p1" data-n="" data-kh="1" data-s="빅씨 엑스트라 온눗 (Big C) 온눗 · 수쿰빗 77 프롬퐁·통로·에까마이 쇼핑·스팟 BTS 온눗 1분 거리 대형마트. 뒤편 수쿰빗 77 골목이 먹거리·마사지 골목으로, 타이 마사지 1시간 ฿250 선입니다. 쿤호 픽 ★4.1 입장 무료 · 타이 마사지 1시간 ฿250~ ~300฿ -300฿ 쿤호 픽">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/k11_1.jpg" width="600" height="400" alt="빅씨 엑스트라 온눗 (Big C) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/k11_2.jpg" width="600" height="400" alt="빅씨 엑스트라 온눗 (Big C) 사진 2" loading="lazy" decoding="async"><img src="./photos/k11_3.jpg" width="600" height="400" alt="빅씨 엑스트라 온눗 (Big C) 사진 3" loading="lazy" decoding="async"><img src="./photos/k11_4.jpg" width="600" height="400" alt="빅씨 엑스트라 온눗 (Big C) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hd"><span class="ico" style="background:#0f7c721a">🛍️</span><div class="hd2"><h3>빅씨 엑스트라 온눗 (Big C)</h3><div class="badges"><span class="b kh">🎬 쿤호 픽</span><span class="b r">프롬퐁·통로·에까마이</span><span class="b t" style="background:#0f7c72">🛍️ 쇼핑·스팟</span><span class="b">온눗 · 수쿰빗 77</span><span class="b p p1">💵 ~300฿</span><span class="b rt">★4.1</span></div></div></div>
+<p class="pr">💵 입장 무료 · 타이 마사지 1시간 ฿250~</p>
+<p class="feat">BTS 온눗 1분 거리 대형마트. 뒤편 수쿰빗 77 골목이 먹거리·마사지 골목으로, 타이 마사지 1시간 ฿250 선입니다.</p>
+<p class="meta">🕒 매일 08:00–22:00</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=3641674576096838066" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article><article class="card mini" data-r="1" data-t="shop" data-p="p1" data-n="" data-s="빌라마켓 수쿰빗 33(대표 지점) 프롬퐁·통로·에까마이 쇼핑·스팟 수입 식료품·와인 마트 수입 식료품·와인 마트 ★4.2 무료 입장 (식료품·와인) ~300฿ -300฿">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/x57_1.jpg" width="600" height="400" alt="빌라마켓 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/x57_2.jpg" width="600" height="400" alt="빌라마켓 사진 2" loading="lazy" decoding="async"><img src="./photos/x57_3.jpg" width="600" height="400" alt="빌라마켓 사진 3" loading="lazy" decoding="async"><img src="./photos/x57_4.jpg" width="600" height="400" alt="빌라마켓 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
@@ -488,7 +524,7 @@ footer b{color:#1f2733}
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%BC%80%EC%9D%B4%20%EB%B9%8C%EB%A6%AC%EC%A7%80%20Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article>
 </section><section data-r="2">
-<div class="sech"><h2>2. 아속·나나·수쿰빗</h2><span>중심가</span><em data-c>9곳</em></div>
+<div class="sech"><h2>2. 아속·나나·수쿰빗</h2><span>중심가</span><em data-c>10곳</em></div>
 <article class="card photo" data-r="2" data-t="thai" data-p="p2" data-n="8" data-s="더로컬 수쿰빗 23 아속·나나·수쿰빗 태국식 태국 모던·가정식 전통 태국 가정식(미쉐린 셀렉티드). 식민지풍 저택, 튀김 농어(deep-fried sea bass)가 대표. 튀긴 농어(소스 8종 모두 동일) ฿680 · 4인 식사 총 ฿2,500 내외(서비스 10%·VAT 7% 별도) 11:30–22:30 1인 ฿600 내외 · 농어튀김 ฿680 300~800฿ 300-800฿">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/p08_1.jpg" width="600" height="400" alt="더로컬 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/p08_2.jpg" width="600" height="400" alt="더로컬 사진 2" loading="lazy" decoding="async"><img src="./photos/p08_3.jpg" width="600" height="400" alt="더로컬 사진 3" loading="lazy" decoding="async"><img src="./photos/p08_4.jpg" width="600" height="400" alt="더로컬 사진 4" loading="lazy" decoding="async"></div><span class="num">08</span><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
@@ -539,6 +575,15 @@ footer b{color:#1f2733}
 <p class="feat">아속 자스민시티 24시간 이탈리안. 생면 파스타, 화덕 피자 23종.</p>
 <p class="more" hidden>더 보기 ▾</p>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=LITTLE%20ITALY%20Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article><article class="card mini" data-r="2" data-t="west" data-p="p1" data-n="" data-kh="1" data-s="북경 중식당 (Buk Kyong) 아속 · 수쿰빗 19 아속·나나·수쿰빗 브런치·양식 아속 골목의 한국식 중식당. 짜장면·짬뽕·탕수육을 파는 현지인 단골집으로, 쿤호 영상 &#x27;아속 짜장면 먹방&#x27;에 나온 곳입니다. 쿤호 픽 ★4.2 1인 ฿200~400 · 짜장면·짬뽕 ~300฿ -300฿ 쿤호 픽">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/k08_1.jpg" width="600" height="400" alt="북경 중식당 (Buk Kyong) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/k08_2.jpg" width="600" height="400" alt="북경 중식당 (Buk Kyong) 사진 2" loading="lazy" decoding="async"><img src="./photos/k08_3.jpg" width="600" height="400" alt="북경 중식당 (Buk Kyong) 사진 3" loading="lazy" decoding="async"><img src="./photos/k08_4.jpg" width="600" height="400" alt="북경 중식당 (Buk Kyong) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hd"><span class="ico" style="background:#2f6fd01a">🍝</span><div class="hd2"><h3>북경 중식당 (Buk Kyong)</h3><div class="badges"><span class="b kh">🎬 쿤호 픽</span><span class="b r">아속·나나·수쿰빗</span><span class="b t" style="background:#2f6fd0">🍝 브런치·양식</span><span class="b p p1">💵 ~300฿</span><span class="b rt">★4.2</span></div></div></div>
+<p class="pr">💵 1인 ฿200~400 · 짜장면·짬뽕</p>
+<p class="feat">아속 골목의 한국식 중식당. 짜장면·짬뽕·탕수육을 파는 현지인 단골집으로, 쿤호 영상 &#x27;아속 짜장면 먹방&#x27;에 나온 곳입니다.</p>
+<p class="meta">🕒 매일 10:00–22:00</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=10941361177437922479" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article><article class="card photo" data-r="2" data-t="spa" data-p="p3" data-n="58" data-s="Better Day Healthy Massage @Novotel Sukhumvit 20 수쿰빗 20 아속·나나·수쿰빗 마사지·스파 마사지·스파 노보텔 방콕 수쿰빗 20의 9층 전체를 쓰는 마사지 스파(헬시 마사지 계열, 같은 LINE @612iduep). 5.0(3,300+). 타이·아로마 오일 60·90분, 시작 전 부위·강도 체크지 작성, 샤워실·따뜻한 차. 호텔 투숙객이 아니어도 이용. 가격표 미공개 — 최근 후기 청구액 기준 타이 90분 ฿800 · 아로마 오일 90분 ฿1,100~1,300. 현금만. 방문 전 LINE으로 확인 권장 19/9 9층 · 매일 10:00–24:00 · LINE @612iduep 예약 · BTS 아속/프롬퐁 도보 10~12분 타이 90분 ฿800 · 아로마 ฿1,100~1,300 800~1,500฿ 800-1,500฿">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/p58_1.jpg" width="600" height="400" alt="Better Day Healthy Massage @Novotel Sukhumvit 20 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/p58_2.jpg" width="600" height="400" alt="Better Day Healthy Massage @Novotel Sukhumvit 20 사진 2" loading="lazy" decoding="async"><img src="./photos/p58_3.jpg" width="600" height="400" alt="Better Day Healthy Massage @Novotel Sukhumvit 20 사진 3" loading="lazy" decoding="async"><img src="./photos/p58_4.jpg" width="600" height="400" alt="Better Day Healthy Massage @Novotel Sukhumvit 20 사진 4" loading="lazy" decoding="async"></div><span class="num">58</span><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
@@ -899,7 +944,7 @@ footer b{color:#1f2733}
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Central%20Park%20Bangkok%20Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article>
 </section><section data-r="4">
-<div class="sech"><h2>4. 올드타운·차이나타운·리버사이드</h2><span>강변·올드타운</span><em data-c>27곳</em></div>
+<div class="sech"><h2>4. 올드타운·차이나타운·리버사이드</h2><span>강변·올드타운</span><em data-c>32곳</em></div>
 <article class="card photo" data-r="4" data-t="thai" data-p="p2" data-n="4" data-s="반 왕랑 리버사이드 왕랑 올드타운·차이나타운·리버사이드 태국식 태국 모던·가정식 왕랑 지구 리버사이드 호텔 &#x27;반 왕랑&#x27;의 톤마콕 레스토랑. 차오프라야 강변, 왓아룬 방향 뷰. 돼지목살 숯불구이 ฿250 · 남부 옐로커리(새우) ฿320 · 똠얌 농어 맑은탕 ฿300 · 바삭삼겹 칠리솔트 ฿220 · 2인 세트 ฿599 왓락앙 근처 1인 ฿300~400 · 2인 세트 ฿599 300~800฿ 300-800฿">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/p04_1.jpg" width="600" height="400" alt="반 왕랑 리버사이드 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/p04_2.jpg" width="600" height="400" alt="반 왕랑 리버사이드 사진 2" loading="lazy" decoding="async"><img src="./photos/p04_3.jpg" width="600" height="400" alt="반 왕랑 리버사이드 사진 3" loading="lazy" decoding="async"><img src="./photos/p04_4.jpg" width="600" height="400" alt="반 왕랑 리버사이드 사진 4" loading="lazy" decoding="async"></div><span class="num">04</span><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
@@ -960,6 +1005,24 @@ footer b{color:#1f2733}
 <p class="feat">송왓 강변 태국식. 1인 최소 주문 ฿400, 2시간 제한, 예약 필요.</p>
 <p class="more" hidden>더 보기 ▾</p>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Hansa%20River%20House%20Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article><article class="card mini" data-r="4" data-t="thai" data-p="p2" data-n="" data-kh="1" data-s="림남 무까타 삔끌라오 (Rimnam BBQ) 방콕노이 · 쏨뎃 프라 삔끌라오로 올드타운·차이나타운·리버사이드 태국식 강변 무까타·해산물 뷔페. 구글 지도에 &#x27;일시 휴업&#x27;으로 표시돼 있어 방문 전 전화 확인이 필요합니다. 쿤호 픽 일시 휴업 ★3.9 무까타·해산물 뷔페 1인 ฿250~350 (추정) 300~800฿ 300-800฿ 쿤호 픽">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/k06_1.jpg" width="600" height="400" alt="림남 무까타 삔끌라오 (Rimnam BBQ) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/k06_2.jpg" width="600" height="400" alt="림남 무까타 삔끌라오 (Rimnam BBQ) 사진 2" loading="lazy" decoding="async"><img src="./photos/k06_3.jpg" width="600" height="400" alt="림남 무까타 삔끌라오 (Rimnam BBQ) 사진 3" loading="lazy" decoding="async"><img src="./photos/k06_4.jpg" width="600" height="400" alt="림남 무까타 삔끌라오 (Rimnam BBQ) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hd"><span class="ico" style="background:#d9661f1a">🍲</span><div class="hd2"><h3>림남 무까타 삔끌라오 (Rimnam BBQ)</h3><div class="badges"><span class="b kh">🎬 쿤호 픽</span><span class="b r">올드타운·차이나타운·리버사이드</span><span class="b t" style="background:#d9661f">🍲 태국식</span><span class="b">방콕노이 · 쏨뎃 프라 삔끌라오로</span><span class="b p p2">💵 300~800฿</span><span class="b rt">★3.9</span></div></div><span class="stat">일시 휴업</span></div>
+<p class="pr">💵 무까타·해산물 뷔페 1인 ฿250~350 (추정)</p>
+<p class="feat">강변 무까타·해산물 뷔페. 구글 지도에 &#x27;일시 휴업&#x27;으로 표시돼 있어 방문 전 전화 확인이 필요합니다.</p>
+
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=3419510240839891368" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article><article class="card mini" data-r="4" data-t="thai" data-p="p1" data-n="" data-kh="1" data-s="팁싸마이 (Thipsamai) 올드타운 · 마하차이로(싸오칭차 인근) 올드타운·차이나타운·리버사이드 태국식 1939년부터 이어온 팟타이 노포. 새우기름에 볶아 얇은 달걀지단으로 감싼 &#x27;슈퍼브 팟타이&#x27;가 대표이고, 오렌지주스가 국룰 조합입니다. 화요일 휴무 표기가 있어 방문 전 확인하세요. 쿤호 픽 ★4.2 팟타이 ฿90~150 · 달걀지단 싼 ฿150~ · 오렌지주스 ฿40~ ~300฿ -300฿ 쿤호 픽">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/k01_1.jpg" width="600" height="400" alt="팁싸마이 (Thipsamai) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/k01_2.jpg" width="600" height="400" alt="팁싸마이 (Thipsamai) 사진 2" loading="lazy" decoding="async"><img src="./photos/k01_3.jpg" width="600" height="400" alt="팁싸마이 (Thipsamai) 사진 3" loading="lazy" decoding="async"><img src="./photos/k01_4.jpg" width="600" height="400" alt="팁싸마이 (Thipsamai) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hd"><span class="ico" style="background:#d9661f1a">🍲</span><div class="hd2"><h3>팁싸마이 (Thipsamai)</h3><div class="badges"><span class="b kh">🎬 쿤호 픽</span><span class="b r">올드타운·차이나타운·리버사이드</span><span class="b t" style="background:#d9661f">🍲 태국식</span><span class="b">올드타운 · 마하차이로(싸오칭차 인근)</span><span class="b p p1">💵 ~300฿</span><span class="b rt">★4.2</span></div></div></div>
+<p class="pr">💵 팟타이 ฿90~150 · 달걀지단 싼 ฿150~ · 오렌지주스 ฿40~</p>
+<p class="feat">1939년부터 이어온 팟타이 노포. 새우기름에 볶아 얇은 달걀지단으로 감싼 &#x27;슈퍼브 팟타이&#x27;가 대표이고, 오렌지주스가 국룰 조합입니다. 화요일 휴무 표기가 있어 방문 전 확인하세요.</p>
+<p class="meta">🕒 매일 09:00–24:00</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=7605461113463140286" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article><article class="card photo" data-r="4" data-t="west" data-p="p2" data-n="36" data-s="Hobs ICONSIAM 아이콘시암 6F 올드타운·차이나타운·리버사이드 브런치·양식 양식·브런치 아이콘시암 6층 리버뷰 펍. 크래프트 맥주+유럽식 안주. 수제 생맥주 파인트 ฿260 · 파스타 ฿290 · 1인 ฿400~1,400(뷰값 포함) 11:00–23:00 파인트 ฿260 · 파스타 ฿290 (1인 ฿400~1,400) 300~800฿ 300-800฿">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/p36_1.jpg" width="600" height="400" alt="Hobs ICONSIAM 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/p36_2.jpg" width="600" height="400" alt="Hobs ICONSIAM 사진 2" loading="lazy" decoding="async"><img src="./photos/p36_3.jpg" width="600" height="400" alt="Hobs ICONSIAM 사진 3" loading="lazy" decoding="async"><img src="./photos/p36_4.jpg" width="600" height="400" alt="Hobs ICONSIAM 사진 4" loading="lazy" decoding="async"></div><span class="num">36</span><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
@@ -990,11 +1053,11 @@ footer b{color:#1f2733}
 <p class="feat">강변 카페&amp;비스토(호텔 겸업). 더티커피, 팟카파오, 반려동물 동반 가능.</p>
 <p class="more" hidden>더 보기 ▾</p>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Baan%20Manee%20BKK%20Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
-</div></article><article class="card photo" data-r="4" data-t="cafe" data-p="p1" data-n="31" data-s="Kamnueng Kamtarn at Phranakhon 범룽므앙 올드타운·차이나타운·리버사이드 카페·디저트 카페·디저트 식당이 아니라 &#x27;디저트샵&#x27;. 로총·빙수·코코넛 아이스크림, 4.9(253). (브랜드 기준) 러드총 카무탈 ฿45~65 · 사구+코코넛 아이스크림 ฿85 · 코코넛 아이스크림 부알로이 ฿65 · 카놈크록 등 ฿50~95 · 1인 ฿100 미만~250 07:00 오픈 1인 ฿100~250 · 카놈크록 ฿50~ ~300฿ -300฿">
+</div></article><article class="card photo" data-r="4" data-t="cafe" data-p="p1" data-n="31" data-kh="1" data-s="Kamnueng Kamtarn at Phranakhon 범룽므앙 올드타운·차이나타운·리버사이드 카페·디저트 카페·디저트 식당이 아니라 &#x27;디저트샵&#x27;. 로총·빙수·코코넛 아이스크림, 4.9(253). (브랜드 기준) 러드총 카무탈 ฿45~65 · 사구+코코넛 아이스크림 ฿85 · 코코넛 아이스크림 부알로이 ฿65 · 카놈크록 등 ฿50~95 · 1인 ฿100 미만~250 07:00 오픈 쿤호 픽 1인 ฿100~250 · 카놈크록 ฿50~ ~300฿ -300฿ 쿤호 픽">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/p31_1.jpg" width="600" height="400" alt="Kamnueng Kamtarn at Phranakhon 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/p31_2.jpg" width="600" height="400" alt="Kamnueng Kamtarn at Phranakhon 사진 2" loading="lazy" decoding="async"><img src="./photos/p31_3.jpg" width="600" height="400" alt="Kamnueng Kamtarn at Phranakhon 사진 3" loading="lazy" decoding="async"><img src="./photos/p31_4.jpg" width="600" height="400" alt="Kamnueng Kamtarn at Phranakhon 사진 4" loading="lazy" decoding="async"></div><span class="num">31</span><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
 <h3>Kamnueng Kamtarn at Phranakhon</h3>
-<div class="badges"><span class="b r">올드타운·차이나타운·리버사이드</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b">범룽므앙</span><span class="b p p1">💵 ~300฿</span></div>
+<div class="badges"><span class="b kh">🎬 쿤호 픽</span><span class="b r">올드타운·차이나타운·리버사이드</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b">범룽므앙</span><span class="b p p1">💵 ~300฿</span></div>
 <p class="price"><b>주 메뉴·가격</b> (브랜드 기준) 러드총 카무탈 ฿45~65 · 사구+코코넛 아이스크림 ฿85 · 코코넛 아이스크림 부알로이 ฿65 · 카놈크록 등 ฿50~95 · 1인 ฿100 미만~250</p>
 <p class="meta">🕒 07:00 오픈</p>
 <p class="feat">식당이 아니라 &#x27;디저트샵&#x27;. 로총·빙수·코코넛 아이스크림, 4.9(253).</p>
@@ -1009,10 +1072,10 @@ footer b{color:#1f2733}
 <p class="meta">🕒 월 10:30–19:30</p>
 <p class="more" hidden>더 보기 ▾</p>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Choch%40SongWat%20Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
-</div></article><article class="card mini" data-r="4" data-t="cafe" data-p="p2" data-n="" data-s="Craftsman Roastery at Old Town 올드타운 · 범룽므앙 올드타운·차이나타운·리버사이드 카페·디저트 올드타운 · 옛 건물 브런치·로스터리 올드타운 · 옛 건물 브런치·로스터리 ★4.7 브런치 ฿300~ · 커피 ฿100~ 300~800฿ 300-800฿">
+</div></article><article class="card mini" data-r="4" data-t="cafe" data-p="p2" data-n="" data-kh="1" data-s="Craftsman Roastery at Old Town 올드타운 · 범룽므앙 올드타운·차이나타운·리버사이드 카페·디저트 올드타운 · 옛 건물 브런치·로스터리 올드타운 · 옛 건물 브런치·로스터리 쿤호 픽 ★4.7 브런치 ฿300~ · 커피 ฿100~ 300~800฿ 300-800฿ 쿤호 픽">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/x15_1.jpg" width="600" height="400" alt="Craftsman Roastery at Old Town 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/x15_2.jpg" width="600" height="400" alt="Craftsman Roastery at Old Town 사진 2" loading="lazy" decoding="async"><img src="./photos/x15_3.jpg" width="600" height="400" alt="Craftsman Roastery at Old Town 사진 3" loading="lazy" decoding="async"><img src="./photos/x15_4.jpg" width="600" height="400" alt="Craftsman Roastery at Old Town 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
-<div class="hd"><span class="ico" style="background:#8a5a2b1a">☕</span><div class="hd2"><h3>Craftsman Roastery at Old Town</h3><div class="badges"><span class="b r">올드타운·차이나타운·리버사이드</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b p p2">💵 300~800฿</span><span class="b rt">★4.7</span></div></div></div>
+<div class="hd"><span class="ico" style="background:#8a5a2b1a">☕</span><div class="hd2"><h3>Craftsman Roastery at Old Town</h3><div class="badges"><span class="b kh">🎬 쿤호 픽</span><span class="b r">올드타운·차이나타운·리버사이드</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b p p2">💵 300~800฿</span><span class="b rt">★4.7</span></div></div></div>
 <p class="pr">💵 브런치 ฿300~ · 커피 ฿100~</p>
 <p class="feat">올드타운 · 옛 건물 브런치·로스터리</p>
 <p class="meta">🕒 월 07:30–17:00</p>
@@ -1090,15 +1153,24 @@ footer b{color:#1f2733}
 <p class="meta">🕒 월 07:00–17:00</p>
 <p class="more" hidden>더 보기 ▾</p>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Old%20School%20Specialty%20Coffee%20-%20%E0%B9%80%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%8D%E0%B8%99%E0%B8%84%E0%B8%A3%20Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
-</div></article><article class="card mini" data-r="4" data-t="cafe" data-p="p1" data-n="" data-s="Uncle Tai Coffee 올드타운 · 왕부라파 올드타운·차이나타운·리버사이드 카페·디저트 로컬 스페셜티 카페 로컬 스페셜티 카페 ★4.9 커피 ฿80~150 ~300฿ -300฿">
+</div></article><article class="card mini" data-r="4" data-t="cafe" data-p="p1" data-n="" data-kh="1" data-s="Uncle Tai Coffee 올드타운 · 왕부라파 올드타운·차이나타운·리버사이드 카페·디저트 로컬 스페셜티 카페 로컬 스페셜티 카페 쿤호 픽 ★4.9 커피 ฿80~150 ~300฿ -300฿ 쿤호 픽">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/x16_1.jpg" width="600" height="400" alt="Uncle Tai Coffee 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/x16_2.jpg" width="600" height="400" alt="Uncle Tai Coffee 사진 2" loading="lazy" decoding="async"><img src="./photos/x16_3.jpg" width="600" height="400" alt="Uncle Tai Coffee 사진 3" loading="lazy" decoding="async"><img src="./photos/x16_4.jpg" width="600" height="400" alt="Uncle Tai Coffee 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
-<div class="hd"><span class="ico" style="background:#8a5a2b1a">☕</span><div class="hd2"><h3>Uncle Tai Coffee</h3><div class="badges"><span class="b r">올드타운·차이나타운·리버사이드</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b">올드타운 · 왕부라파</span><span class="b p p1">💵 ~300฿</span><span class="b rt">★4.9</span></div></div></div>
+<div class="hd"><span class="ico" style="background:#8a5a2b1a">☕</span><div class="hd2"><h3>Uncle Tai Coffee</h3><div class="badges"><span class="b kh">🎬 쿤호 픽</span><span class="b r">올드타운·차이나타운·리버사이드</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b">올드타운 · 왕부라파</span><span class="b p p1">💵 ~300฿</span><span class="b rt">★4.9</span></div></div></div>
 <p class="pr">💵 커피 ฿80~150</p>
 <p class="feat">로컬 스페셜티 카페</p>
 <p class="meta">🕒 월 휴무</p>
 <p class="more" hidden>더 보기 ▾</p>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Uncle%20Tai%20Coffee%20Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article><article class="card mini" data-r="4" data-t="cafe" data-p="p1" data-n="" data-kh="1" data-s="낫타폰 아이스크림 (Nuttaporn) 올드타운 · 프랭푸톤 올드타운·차이나타운·리버사이드 카페·디저트 프랭푸톤 골목에서 3대째 이어온 코코넛 아이스크림 노포. 찹쌀·연근·옥수수·호박 같은 태국식 토핑을 올려 먹습니다. 쿤호 영상의 &#x27;밥 올린 코코넛 아이스크림&#x27;이 이 집입니다. 쿤호 픽 ★4.5 아이스크림 1스쿱 ฿30~40 · 토핑 +฿5 ~300฿ -300฿ 쿤호 픽">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/k02_1.jpg" width="600" height="400" alt="낫타폰 아이스크림 (Nuttaporn) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/k02_2.jpg" width="600" height="400" alt="낫타폰 아이스크림 (Nuttaporn) 사진 2" loading="lazy" decoding="async"><img src="./photos/k02_3.jpg" width="600" height="400" alt="낫타폰 아이스크림 (Nuttaporn) 사진 3" loading="lazy" decoding="async"><img src="./photos/k02_4.jpg" width="600" height="400" alt="낫타폰 아이스크림 (Nuttaporn) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hd"><span class="ico" style="background:#8a5a2b1a">☕</span><div class="hd2"><h3>낫타폰 아이스크림 (Nuttaporn)</h3><div class="badges"><span class="b kh">🎬 쿤호 픽</span><span class="b r">올드타운·차이나타운·리버사이드</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b">올드타운 · 프랭푸톤</span><span class="b p p1">💵 ~300฿</span><span class="b rt">★4.5</span></div></div></div>
+<p class="pr">💵 아이스크림 1스쿱 ฿30~40 · 토핑 +฿5</p>
+<p class="feat">프랭푸톤 골목에서 3대째 이어온 코코넛 아이스크림 노포. 찹쌀·연근·옥수수·호박 같은 태국식 토핑을 올려 먹습니다. 쿤호 영상의 &#x27;밥 올린 코코넛 아이스크림&#x27;이 이 집입니다.</p>
+<p class="meta">🕒 월–토 09:00–17:00 · 일 휴무</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=7596230788767880776" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article><article class="card mini" data-r="4" data-t="cafe" data-p="p1" data-n="" data-s="마더 로스터 까페 딸랏노이 올드타운·차이나타운·리버사이드 카페·디저트 딸랏노이 · 빈티지 핸드드립 로스터리 딸랏노이 · 빈티지 핸드드립 로스터리 ★4.4 커피 ฿80~150 ~300฿ -300฿">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/x43_1.jpg" width="600" height="400" alt="마더 로스터 까페 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/x43_2.jpg" width="600" height="400" alt="마더 로스터 까페 사진 2" loading="lazy" decoding="async"><img src="./photos/x43_3.jpg" width="600" height="400" alt="마더 로스터 까페 사진 3" loading="lazy" decoding="async"><img src="./photos/x43_4.jpg" width="600" height="400" alt="마더 로스터 까페 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
@@ -1144,6 +1216,15 @@ footer b{color:#1f2733}
 <p class="meta">🕒 월 10:00–20:00</p>
 <p class="more" hidden>더 보기 ▾</p>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%A1%9C%EB%93%9C%EC%98%A4%EB%B8%8C%EC%8B%9C%EB%82%98%EB%AA%AC%28%EB%B9%88%ED%8B%B0%EC%A7%80%ED%8E%B8%EC%A7%91%EC%83%B5%29%20Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article><article class="card mini" data-r="4" data-t="shop" data-p="p1" data-n="" data-kh="1" data-s="쏨뎃 프라 삔끌라오 다리 방콕노이 · 프라 삔끌라오 다리 올드타운·차이나타운·리버사이드 쇼핑·스팟 짜오프라야 강을 가로지르는 다리. 왕궁 쪽 올드타운과 톤부리 쪽을 잇고, 다리 위에서 노을과 야경을 볼 수 있습니다. 쿤호 픽 ★4.5 무료 (다리·산책로) ~300฿ -300฿ 쿤호 픽">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/k07_1.jpg" width="600" height="400" alt="쏨뎃 프라 삔끌라오 다리 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/k07_2.jpg" width="600" height="400" alt="쏨뎃 프라 삔끌라오 다리 사진 2" loading="lazy" decoding="async"><img src="./photos/k07_3.jpg" width="600" height="400" alt="쏨뎃 프라 삔끌라오 다리 사진 3" loading="lazy" decoding="async"><img src="./photos/k07_4.jpg" width="600" height="400" alt="쏨뎃 프라 삔끌라오 다리 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hd"><span class="ico" style="background:#0f7c721a">🛍️</span><div class="hd2"><h3>쏨뎃 프라 삔끌라오 다리</h3><div class="badges"><span class="b kh">🎬 쿤호 픽</span><span class="b r">올드타운·차이나타운·리버사이드</span><span class="b t" style="background:#0f7c72">🛍️ 쇼핑·스팟</span><span class="b">방콕노이 · 프라 삔끌라오 다리</span><span class="b p p1">💵 ~300฿</span><span class="b rt">★4.5</span></div></div></div>
+<p class="pr">💵 무료 (다리·산책로)</p>
+<p class="feat">짜오프라야 강을 가로지르는 다리. 왕궁 쪽 올드타운과 톤부리 쪽을 잇고, 다리 위에서 노을과 야경을 볼 수 있습니다.</p>
+<p class="meta">• 24시간</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=2390524544903838474" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article><article class="card mini" data-r="4" data-t="shop" data-p="p1" data-n="" data-s="아이콘싸얌 클롱산 · 짜른나콘 올드타운·차이나타운·리버사이드 쇼핑·스팟 차오프라야 강변 대형 쇼핑몰 차오프라야 강변 대형 쇼핑몰 ★4.7 무료 입장 (대형 몰) ~300฿ -300฿">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/x58_1.jpg" width="600" height="400" alt="아이콘싸얌 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/x58_2.jpg" width="600" height="400" alt="아이콘싸얌 사진 2" loading="lazy" decoding="async"><img src="./photos/x58_3.jpg" width="600" height="400" alt="아이콘싸얌 사진 3" loading="lazy" decoding="async"><img src="./photos/x58_4.jpg" width="600" height="400" alt="아이콘싸얌 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
@@ -1153,9 +1234,18 @@ footer b{color:#1f2733}
 <p class="meta">🕒 월 10:00–22:00</p>
 <p class="more" hidden>더 보기 ▾</p>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%95%84%EC%9D%B4%EC%BD%98%EC%8B%B8%EC%96%8C%20Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article><article class="card mini" data-r="4" data-t="shop" data-p="p1" data-n="" data-kh="1" data-s="인디마켓 삔끌라오 (Indy Market Pinklao) 방플랏 · 짜른싼릿웡 올드타운·차이나타운·리버사이드 쇼핑·스팟 짜오프라야 강 건너편 방플랏의 현지인 야시장. 저녁 6시부터 먹거리 골목·빈티지 옷가게·라이브 무대가 열립니다. 쿤호 픽 ★4.3 입장 무료 · 길거리 음식 ฿40~150 ~300฿ -300฿ 쿤호 픽">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/k05_1.jpg" width="600" height="400" alt="인디마켓 삔끌라오 (Indy Market Pinklao) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/k05_2.jpg" width="600" height="400" alt="인디마켓 삔끌라오 (Indy Market Pinklao) 사진 2" loading="lazy" decoding="async"><img src="./photos/k05_3.jpg" width="600" height="400" alt="인디마켓 삔끌라오 (Indy Market Pinklao) 사진 3" loading="lazy" decoding="async"><img src="./photos/k05_4.jpg" width="600" height="400" alt="인디마켓 삔끌라오 (Indy Market Pinklao) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hd"><span class="ico" style="background:#0f7c721a">🛍️</span><div class="hd2"><h3>인디마켓 삔끌라오 (Indy Market Pinklao)</h3><div class="badges"><span class="b kh">🎬 쿤호 픽</span><span class="b r">올드타운·차이나타운·리버사이드</span><span class="b t" style="background:#0f7c72">🛍️ 쇼핑·스팟</span><span class="b">방플랏 · 짜른싼릿웡</span><span class="b p p1">💵 ~300฿</span><span class="b rt">★4.3</span></div></div></div>
+<p class="pr">💵 입장 무료 · 길거리 음식 ฿40~150</p>
+<p class="feat">짜오프라야 강 건너편 방플랏의 현지인 야시장. 저녁 6시부터 먹거리 골목·빈티지 옷가게·라이브 무대가 열립니다.</p>
+<p class="meta">🕒 매일 18:00–24:00</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=8227867373023248500" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article>
 </section><section data-r="5">
-<div class="sech"><h2>5. 아리·짜뚜짝·교외/기타</h2><span>북부·외곽</span><em data-c>23곳</em></div>
+<div class="sech"><h2>5. 아리·짜뚜짝·교외/기타</h2><span>북부·외곽</span><em data-c>26곳</em></div>
 <article class="card photo" data-r="5" data-t="thai" data-p="p1" data-n="1" data-s="ไก่ย่างมหานคร สาขาลาดพร้าวซอย1 라차다(짬뽕) 아리·짜뚜짝·교외/기타 태국식 태국 로컬 이산식 숯불 닭구이 &#x27;까이양&#x27; + 쏨땀. 닭 반 마리 ฿169 정도, 매장에서 숯불에 굽는다. 까이양(닭구이) 반마리 ฿169 · 한마리 ฿310 · 쏨땀 ฿79~89 · 쿠어무양(돼지목살구이) ฿149 · 찹쌀밥 ฿20 10:30–22:00 · MRT 라차다/유니언몰 근처 닭구이 ½ ฿169 · 한마리 ฿310 ~300฿ -300฿">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/p01_1.jpg" width="600" height="400" alt="ไก่ย่างมหานคร สาขาลาดพร้าวซอย1 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/p01_2.jpg" width="600" height="400" alt="ไก่ย่างมหานคร สาขาลาดพร้าวซอย1 사진 2" loading="lazy" decoding="async"><img src="./photos/p01_3.jpg" width="600" height="400" alt="ไก่ย่างมหานคร สาขาลาดพร้าวซอย1 사진 3" loading="lazy" decoding="async"><img src="./photos/p01_4.jpg" width="600" height="400" alt="ไก่ย่างมหานคร สาขาลาดพร้าวซอย1 사진 4" loading="lazy" decoding="async"></div><span class="num">01</span><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
@@ -1216,6 +1306,24 @@ footer b{color:#1f2733}
 <p class="feat">동굴·폭포 연출의 파인다이닝(살라야, 나콘파톰). 8코스/10코스.</p>
 <p class="more" hidden>더 보기 ▾</p>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Myste%20Restaurant%20Bangkok%20Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article><article class="card mini" data-r="5" data-t="thai" data-p="p2" data-n="" data-kh="1" data-s="레 라오 아리 (Lay Lao) 아리 · 팔혼요틴 7 아리·짜뚜짝·교외/기타 태국식 미슐랭 빕구르망을 여러 해 받은 이산·라오 음식집. 쏨땀·게장 칸놈찐·숯불 목살·오징어 알 튀김. 점심엔 줄이 길어 시간대를 조정하는 편이 좋습니다. 쿤호 픽 ★4.5 1인 ฿300~500 · 쏨땀 ฿195 · 칸놈찐 ฿235 · 게살볶음밥 ฿395 300~800฿ 300-800฿ 쿤호 픽">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/k04_1.jpg" width="600" height="400" alt="레 라오 아리 (Lay Lao) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/k04_2.jpg" width="600" height="400" alt="레 라오 아리 (Lay Lao) 사진 2" loading="lazy" decoding="async"><img src="./photos/k04_3.jpg" width="600" height="400" alt="레 라오 아리 (Lay Lao) 사진 3" loading="lazy" decoding="async"><img src="./photos/k04_4.jpg" width="600" height="400" alt="레 라오 아리 (Lay Lao) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hd"><span class="ico" style="background:#d9661f1a">🍲</span><div class="hd2"><h3>레 라오 아리 (Lay Lao)</h3><div class="badges"><span class="b kh">🎬 쿤호 픽</span><span class="b r">아리·짜뚜짝·교외/기타</span><span class="b t" style="background:#d9661f">🍲 태국식</span><span class="b">아리 · 팔혼요틴 7</span><span class="b p p2">💵 300~800฿</span><span class="b rt">★4.5</span></div></div></div>
+<p class="pr">💵 1인 ฿300~500 · 쏨땀 ฿195 · 칸놈찐 ฿235 · 게살볶음밥 ฿395</p>
+<p class="feat">미슐랭 빕구르망을 여러 해 받은 이산·라오 음식집. 쏨땀·게장 칸놈찐·숯불 목살·오징어 알 튀김. 점심엔 줄이 길어 시간대를 조정하는 편이 좋습니다.</p>
+<p class="meta">🕒 매일 10:30–22:00</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=152547788747220580" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article><article class="card mini" data-r="5" data-t="thai" data-p="p1" data-n="" data-kh="1" data-s="옹통 카오소이 아리 (Ongtong Khaosoi) 아리 · 팔혼요틴 7 아리·짜뚜짝·교외/기타 태국식 치앙마이식 카오소이 전문점. 코코넛 커리 국물에 삶은 면·튀긴 면을 얹은 카오소이와 볶은 카오소이(쿠아항), 북부 소세지 볶은 면이 인기입니다. 쿤호 픽 ★4.3 카오소이 ฿139~149 · 남응이아우 ฿139 ~300฿ -300฿ 쿤호 픽">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/k03_1.jpg" width="600" height="400" alt="옹통 카오소이 아리 (Ongtong Khaosoi) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/k03_2.jpg" width="600" height="400" alt="옹통 카오소이 아리 (Ongtong Khaosoi) 사진 2" loading="lazy" decoding="async"><img src="./photos/k03_3.jpg" width="600" height="400" alt="옹통 카오소이 아리 (Ongtong Khaosoi) 사진 3" loading="lazy" decoding="async"><img src="./photos/k03_4.jpg" width="600" height="400" alt="옹통 카오소이 아리 (Ongtong Khaosoi) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hd"><span class="ico" style="background:#d9661f1a">🍲</span><div class="hd2"><h3>옹통 카오소이 아리 (Ongtong Khaosoi)</h3><div class="badges"><span class="b kh">🎬 쿤호 픽</span><span class="b r">아리·짜뚜짝·교외/기타</span><span class="b t" style="background:#d9661f">🍲 태국식</span><span class="b">아리 · 팔혼요틴 7</span><span class="b p p1">💵 ~300฿</span><span class="b rt">★4.3</span></div></div></div>
+<p class="pr">💵 카오소이 ฿139~149 · 남응이아우 ฿139</p>
+<p class="feat">치앙마이식 카오소이 전문점. 코코넛 커리 국물에 삶은 면·튀긴 면을 얹은 카오소이와 볶은 카오소이(쿠아항), 북부 소세지 볶은 면이 인기입니다.</p>
+<p class="meta">🕒 매일 09:00–20:30</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=1613575921978980479" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article><article class="card photo" data-r="5" data-t="west" data-p="p3" data-n="30" data-s="Clay Bangkok 파혼요틴 2 아리·짜뚜짝·교외/기타 브런치·양식 양식·브런치 아리 유리집 가든 브런치·유러피언. 시푸드 퍼프 ฿490, 덕 웰링턴. 시푸드 퍼프 ฿490++ · 립아이 250g ฿990++ · 봉골레 ฿350++ · 해조 타코(홋카이도 가리비) ฿290++ · 애플 타르트 타탱 ฿240++ 11:00–22:00 · 화 휴무 1인 ฿800~1,200++ · 립아이 ฿990++ 800~1,500฿ 800-1,500฿">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/p30_1.jpg" width="600" height="400" alt="Clay Bangkok 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/p30_2.jpg" width="600" height="400" alt="Clay Bangkok 사진 2" loading="lazy" decoding="async"><img src="./photos/p30_3.jpg" width="600" height="400" alt="Clay Bangkok 사진 3" loading="lazy" decoding="async"><img src="./photos/p30_4.jpg" width="600" height="400" alt="Clay Bangkok 사진 4" loading="lazy" decoding="async"></div><span class="num">30</span><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
@@ -1374,6 +1482,15 @@ footer b{color:#1f2733}
 <p class="meta">🕒 월 11:00–20:00</p>
 <p class="more" hidden>더 보기 ▾</p>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Dog%20In%20Town%20Ari%20Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article><article class="card mini" data-r="5" data-t="shop" data-p="p1" data-n="" data-kh="1" data-s="유니언몰 (Union Mall) 짜뚜짝 · 라차다 1 아리·짜뚜짝·교외/기타 쇼핑·스팟 10~20대 로컬이 많이 찾는 쇼핑몰. 저렴한 옷·신발·액세서리와 식당가가 있고, MRT 파혼요틴·BTS 하야콤에서 걸어갈 수 있습니다. 쿤호 픽 ★4.3 입장 무료 · 의류 ฿100~ ~300฿ -300฿ 쿤호 픽">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/k09_1.jpg" width="600" height="400" alt="유니언몰 (Union Mall) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/k09_2.jpg" width="600" height="400" alt="유니언몰 (Union Mall) 사진 2" loading="lazy" decoding="async"><img src="./photos/k09_3.jpg" width="600" height="400" alt="유니언몰 (Union Mall) 사진 3" loading="lazy" decoding="async"><img src="./photos/k09_4.jpg" width="600" height="400" alt="유니언몰 (Union Mall) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hd"><span class="ico" style="background:#0f7c721a">🛍️</span><div class="hd2"><h3>유니언몰 (Union Mall)</h3><div class="badges"><span class="b kh">🎬 쿤호 픽</span><span class="b r">아리·짜뚜짝·교외/기타</span><span class="b t" style="background:#0f7c72">🛍️ 쇼핑·스팟</span><span class="b">짜뚜짝 · 라차다 1</span><span class="b p p1">💵 ~300฿</span><span class="b rt">★4.3</span></div></div></div>
+<p class="pr">💵 입장 무료 · 의류 ฿100~</p>
+<p class="feat">10~20대 로컬이 많이 찾는 쇼핑몰. 저렴한 옷·신발·액세서리와 식당가가 있고, MRT 파혼요틴·BTS 하야콤에서 걸어갈 수 있습니다.</p>
+<p class="meta">🕒 매일 11:00–22:00</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=5826009194117640191" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article>
 </section>
 <div class="empty" id="empty" hidden><b>🔎</b>검색 결과가 없습니다.<br>다른 단어로 찾거나 칩을 ‘전체’로 바꿔 보세요.</div>
@@ -1381,8 +1498,9 @@ footer b{color:#1f2733}
 <div class="tip">📸 <b>사진은 옆으로 넘겨 보세요.</b> 카드 위 사진을 좌우로 스와이프하면 다음 사진이 나오고, 사진을 톡 누르면 크게 볼 수 있어요. 사진은 <b>photos 폴더</b>에 들어 있습니다(index.html과 함께 보관).</div>
 <footer>
 <h4>📌 쓰는 법</h4>
-<p><b>123곳 · 사진 487장</b> — 각 카드에 최대 4장(외관·내부·메뉴·음식)이 붙어 있습니다. 식당 56 + 마사지·스파 6곳은 주메뉴·THB 가격·영업시간 포함, 카페·바·쇼핑 61곳은 목록 카드입니다.</p>
-<p><b>가격대 필터</b> — 상단 셋째 줄 <b>💵</b> 칩으로 1인·1회 기준 가격대를 골라 권역·종류·검색과 함께 좁힐 수 있습니다. <b>~300฿</b> 가성비/로컬/음료 · <b>300~800฿</b> 캐주얼·보통 마사지 · <b>800~1,500฿</b> 분위기 식당·루프탑·스파 · <b>1,500฿+</b> 파인다이닝·고급 스파. 카드의 💵 배지가 그 장소의 가격대이고, 목록 카드(카페·바·쇼핑 61곳)에 적힌 금액은 대표 메뉴의 공개 가격·매장 유형별 일반 가격대로 잡은 추정값입니다.</p>
+<p><b>135곳 · 사진 535장</b> — 각 카드에 최대 4장(외관·내부·메뉴·음식)이 붙어 있습니다. 식당·마사지·스파 74곳은 주메뉴·THB 가격·영업시간 포함, 나머지 61곳은 목록 카드입니다.</p>
+<p><b>🎬 쿤호 픽</b> — 유튭브 <b>쿤호 KNOKNO</b> 좋아요·저장 영상에서 정리한 방콕 맛집·카페·야시장 14곳입니다. 상단 <b>🎬 쿤호 픽</b> 칩을 누르면 권역·종류·가격대·검색·즐겨찾기와 함께 모아 볼 수 있습니다. 이미 목록에 있던 엉클 타이 커피·크래프트맨 로스터리·캄능캄딴에는 같은 배지를 붙였습니다. 이름이 확인되지 않은 곳(싸오칭차 74년 화교 커피숍, 아속 신 야시장 등)은 넣지 않았습니다.</p>
+<p><b>가격대 필터</b> — 상단 셋째 줄 <b>💵</b> 칩으로 1인·1회 기준 가격대를 골라 권역·종류·검색과 함께 좁힐 수 있습니다. <b>~300฿</b> 가성비/로컬/음료 · <b>300~800฿</b> 캐주얼·보통 마사지 · <b>800~1,500฿</b> 분위기 식당·루프탑·스파 · <b>1,500฿+</b> 파인다이닝·고급 스파. 카드의 💵 배지가 그 장소의 가격대이고, 목록 카드(61곳)에 적힌 금액은 대표 메뉴의 공개 가격·매장 유형별 일반 가격대로 잡은 추정값입니다.</p>
 <p><b>앱처럼 열기</b> — 파일 앱에서 index.html을 열면 미리보기로 보일 수 있어요. 공유(↗) → <b>‘Safari에서 열기’</b>를 고르면 검색·필터·사진 넘기기가 모두 작동하고, 홈 화면에 추가하면 앱 아이콘처럼 쓸 수 있습니다.</p>
 <p><b>즐겨찾기·숨기기</b> — 카드 사진 왼쪽 아래 <b>☆</b>를 누르면 즐겨찾기(★)로 담기고, 상단 <b>⭐ 즐겨찾기만</b>으로 모아 볼 수 있어요. <b>✕</b>를 누르면 그 장소가 목록에서 숨겨지고, 페이지 아래 <b>‘숨긴 장소 다시 보기’</b>로 되살릴 수 있습니다. 즐겨찾기·숨김은 이 기기 브라우저에만 저장됩니다.</p>
 <details><summary>가격·영업시간 주의사항</summary>
@@ -1410,7 +1528,7 @@ footer b{color:#1f2733}
   var chipsP=[].slice.call(document.querySelectorAll('.chip[data-p]'));
   var q=document.getElementById('q'), clr=document.getElementById('clear'), cnt=document.getElementById('cnt');
   var empty=document.getElementById('empty');
-  var st={r:'all',t:'all',p:'all',q:'',f:false};
+  var st={r:'all',t:'all',p:'all',q:'',f:false,k:false};
   /* ---------- 즐겨찾기·즐김(localStorage) ---------- */
   var FKEY='bangkok_favs_v1', HKEY='bangkok_hidden_v1';
   function loadObj(k){
@@ -1424,6 +1542,7 @@ footer b{color:#1f2733}
   function saveObj(k,o){ try{ localStorage.setItem(k,JSON.stringify(o)); }catch(e){} }
   var favs=loadObj(FKEY), hidden=loadObj(HKEY);
   var favOnly=document.getElementById('favOnly'), favClear=document.getElementById('favClear');
+  var khOnly=document.getElementById('khOnly');
   var restoreWrap=document.getElementById('restoreWrap'), restoreBtn=document.getElementById('restoreBtn'),
       hidNEl=document.getElementById('hidN');
   var toast=document.getElementById('toast'), toastMsg=document.getElementById('toastMsg'),
@@ -1432,6 +1551,7 @@ footer b{color:#1f2733}
     var h=el.querySelector('h3'), nm=(h?h.textContent:'').trim();
     nm=nm.replace(/\s+/g,' ');
     return {el:el,r:el.getAttribute('data-r'),t:el.getAttribute('data-t'),p:el.getAttribute('data-p'),
+            kh:el.getAttribute('data-kh')==='1',
             s:(el.getAttribute('data-s')||'').toLowerCase(),
             name:nm, key:nm||('n'+el.getAttribute('data-n'))};
   });
@@ -1493,6 +1613,10 @@ footer b{color:#1f2733}
     st.f=!st.f; render();
     if(st.f && window.scrollY>140) window.scrollTo({top:0,behavior:'smooth'});
   });
+  khOnly.addEventListener('click',function(){
+    st.k=!st.k; render();
+    if(st.k && window.scrollY>140) window.scrollTo({top:0,behavior:'smooth'});
+  });
   favClear.addEventListener('click',function(){
     var n=0; for(var k in favs){ n++; }
     if(!n) return;
@@ -1521,6 +1645,7 @@ footer b{color:#1f2733}
       var ok=(st.r==='all'||d.r===st.r)&&(st.t==='all'||d.t===st.t)
              &&(st.p==='all'||d.p===st.p)&&qmatch(d);
       if(ok && st.f) ok=!!favs[d.key];
+      if(ok && st.k) ok=!!d.kh;
       if(ok && hidden[d.key]) ok=false;
       d.el.hidden=!ok;
       if(ok) shown++;
@@ -1566,6 +1691,16 @@ footer b{color:#1f2733}
     });
     favOnly.querySelector('i').textContent=favN;
     favOnly.classList.toggle('on',st.f);
+    var khN=0;
+    data.forEach(function(d){
+      if(hidden[d.key]||!d.kh||!qmatch(d)) return;
+      if(st.f&&!favs[d.key]) return;
+      if(st.r!=='all'&&d.r!==st.r) return;
+      if(st.t!=='all'&&d.t!==st.t) return;
+      if(st.p!=='all'&&d.p!==st.p) return;
+      khN++;
+    });
+    if(khOnly){ khOnly.querySelector('i').textContent=khN; khOnly.classList.toggle('on',st.k); }
     favClear.hidden=!st.f;
     restoreWrap.hidden = hidNtot===0;
     hidNEl.textContent = hidNtot;
@@ -1577,6 +1712,7 @@ footer b{color:#1f2733}
       if(total===0) empty.innerHTML='<b>🗂️</b>모든 장소를 숨겼습니다.<br>아래 ‘숨긴 장소 다시 보기’로 되살릴 수 있어요.';
       else if(st.f && favAll===0) empty.innerHTML='<b>⭐</b>즐겨찾기한 곳이 없습니다.<br>카드 사진 왼쪽 아래 ☆를 눌러 담아 보세요.';
       else if(st.f) empty.innerHTML='<b>⭐</b>조건에 맞는 즐겨찾기가 없습니다.<br>카드 사진 왼쪽 아래 ☆를 눌러 담거나 칩을 ‘전체’로 바꿔 보세요.';
+      else if(st.k) empty.innerHTML='<b>🎬</b>조건에 맞는 쿤호 픽이 없습니다.<br>권역·종류·가격대 칩을 ‘전체’로 바꿔 보세요.';
       else if(st.p!=='all'&&!st.q) empty.innerHTML='<b>💵</b>이 가격대에 맞는 장소가 없습니다.<br>가격 칩을 ‘전체’로 바꿔 보세요.';
       else empty.innerHTML='<b>🔎</b>검색 결과가 없습니다.<br>다른 단어로 찾거나 칩을 ‘전체’로 바꿔 보세요.';
     }

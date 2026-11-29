@@ -32,6 +32,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ---------- 표지 ---------- */
 .hero{padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 14px;
   background:linear-gradient(160deg,#fff3e6 0%,#ffe7d3 55%,#ffdcc2 100%)}
+.hero .back{display:inline-flex;align-items:center;height:28px;padding:0 12px 0 10px;
+  margin:0 0 9px;border-radius:999px;background:rgba(255,255,255,.9);
+  border:1px solid rgba(90,64,40,.12);box-shadow:0 1px 2px rgba(16,24,40,.06);
+  font-size:12.5px;font-weight:800;letter-spacing:-.2px;color:#4a3018;text-decoration:none;
+  -webkit-tap-highlight-color:transparent}
+.hero .back:active{background:#fff}
 .hero h1{margin:0;font-size:23px;letter-spacing:-.4px;font-weight:800;color:#33220f}
 .hero h1 .paw{margin-right:2px}
 .hero .sub{margin-top:3px;font-size:13px;color:#7a6350;font-weight:600}
@@ -241,6 +247,7 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
 <body>
 
 <div class="hero">
+  <a class="back" href="../">← 전체</a>
   <h1><span class="paw">🐾</span>엄마와 구름이</h1>
   <div class="sub">구름이랑 같이 갈 만한 곳 · 네이버 지도 저장 목록 · 사진 가이드</div>
   <div class="stats">
