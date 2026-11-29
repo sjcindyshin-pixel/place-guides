@@ -178,12 +178,19 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
 .note b{color:var(--sub)}
 
 /* fab */
-.fab{position:fixed;z-index:30;right:max(16px,calc(50% - 260px + 16px));
-  bottom:calc(82px + env(safe-area-inset-bottom));height:52px;padding:0 21px;border-radius:26px;
+.fabrow{position:fixed;z-index:30;left:0;right:0;bottom:calc(82px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;
+  padding:0 max(16px,calc(50% - 260px + 16px));pointer-events:none}
+.fabrow>*{pointer-events:auto}
+.fab{height:52px;padding:0 21px;border-radius:26px;flex:none;
   background:var(--blue);color:#fff;font-weight:800;font-size:15.5px;letter-spacing:-.3px;
   display:flex;align-items:center;gap:6px;box-shadow:0 8px 22px rgba(49,130,246,.36)}
 .fab:active{transform:scale(.97);background:#2b74e0}
 .fab .plus{font-size:19px;font-weight:700;line-height:1;margin-top:-1px}
+.fab2{height:52px;padding:0 16px;border-radius:26px;flex:none;background:#fff;color:#3e4a59;
+  font-weight:800;font-size:14.5px;letter-spacing:-.3px;display:flex;align-items:center;gap:5px;
+  box-shadow:0 4px 14px rgba(25,31,40,.16)}
+.fab2:active{transform:scale(.97);background:#f2f4f6}
 
 /* tabbar */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.95);
@@ -263,10 +270,55 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
 .delbtn{height:53px;padding:0 15px;color:var(--red);font-weight:800;font-size:14.5px;flex:none;border-radius:14px}
 .delbtn:active{background:#fff0f1}
 
+/* topbar sync mini button */
+.topline .syncmini{margin-left:auto;align-self:center;flex:none;height:30px;padding:0 10px;border-radius:9px;
+  background:var(--blue-w);color:var(--blue-d);font-size:11.5px;font-weight:800;
+  display:flex;align-items:center;gap:4px;letter-spacing:-.2px;white-space:nowrap}
+.topline .syncmini:active{background:#d8e9ff}
+.topline .syncmini.busy{opacity:.55}
+
+/* sms paste sheet */
+.smsbox{width:100%;height:150px;border-radius:14px;border:1px solid var(--line);background:#fbfcfd;
+  padding:12px 13px;font:inherit;font-size:13.5px;font-weight:600;line-height:1.6;outline:none;
+  resize:none;-webkit-appearance:none;appearance:none}
+.smsbox:focus{border-color:#b9d8ff;background:#fff}
+.smsbox::placeholder{color:#c2cad3;font-weight:500}
+.smshelp{font-size:11.5px;color:#9aa3af;font-weight:600;line-height:1.55;margin:9px 2px 0;word-break:keep-all}
+.smshead{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 9px;font-size:12.5px;font-weight:800;color:var(--sub)}
+.smshead b{color:var(--ink)}
+.smslist{display:flex;flex-direction:column;gap:9px}
+.smscard{border:1px solid var(--line);border-radius:15px;padding:10px 11px;background:#fff}
+.smscard.off{opacity:.45;background:#fafbfc}
+.smsrow1{display:flex;align-items:center;gap:8px}
+.smsck{width:23px;height:23px;border-radius:8px;border:1.5px solid #cfd6de;flex:none;
+  display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:900;line-height:1}
+.smsck.on{background:var(--blue);border-color:var(--blue)}
+.smsamt{flex:1;min-width:0;border:0;background:transparent;font-size:18px;font-weight:800;letter-spacing:-.5px;
+  text-align:right;outline:none;font-variant-numeric:tabular-nums;padding:2px 0}
+.smsw{font-size:12.5px;font-weight:700;color:var(--sub);flex:none}
+.smsflags{display:flex;gap:4px;flex:none}
+.smsflag{font-size:10px;font-weight:800;border-radius:6px;padding:2.5px 5px;background:#f2f4f6;color:var(--sub)}
+.smsflag.inst{background:#fff1e6;color:#c2410c}
+.smsflag.void{background:#feecee;color:var(--red)}
+.smsmeta{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+.smsmeta select,.smsmeta input{height:38px;border-radius:10px;border:1px solid var(--line);background:#fbfcfd;
+  font:inherit;font-size:12.5px;font-weight:700;padding:0 9px;width:100%;outline:none;min-width:0;
+  -webkit-appearance:none;appearance:none}
+.smsmeta input.txt{grid-column:1/-1;font-weight:600}
+.smsmeta select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239aa3af' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;padding-right:24px}
+.smsmeta input:focus,.smsmeta select:focus{border-color:#b9d8ff;background:#fff}
+.smsraw{font-size:10.5px;color:#b0b8c1;font-weight:600;margin-top:8px;line-height:1.45;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.smsempty{padding:6px 2px 2px}
+.smsempty .es{font-size:12.5px;color:var(--sub2);font-weight:600;line-height:1.55}
+
 @media (max-width:360px){
   .big{font-size:29px}
   .pill .pv{font-size:17px}
   .chip{padding:9px 11px;font-size:13px}
+  .fab{padding:0 16px;font-size:14.5px}
+  .fab2{padding:0 12px;font-size:13.5px}
 }
 </style>
 </head>
@@ -276,7 +328,10 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
 
 <main class="main" id="view"></main>
 
-<button class="fab" id="fab" data-action="newEntry"><span class="plus">+</span>지출 기록</button>
+<div class="fabrow" id="fabrow">
+  <button class="fab2" id="fabSms" data-action="smsOpen">📋 문자</button>
+  <button class="fab" id="fab" data-action="newEntry"><span class="plus">+</span>지출 기록</button>
+</div>
 
 <nav class="tabbar" id="tabbar">
   <div class="tb">
@@ -312,7 +367,7 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
    일일 지출 트래킹 — 모든 기록은 이 기기의 localStorage에만 저장됩니다.
    ============================================================ */
 
-var VERSION = '1.0.0';
+var VERSION = '1.1.0';
 var KEY = 'spending.tracker.v1';
 
 var CATS = [
@@ -333,15 +388,19 @@ var METHODS = [
   {k:'이체', s:'이체', e:'🏦'}
 ];
 var DEFAULTS = { weeklyBudget: 220000, deliveryLimit: 2 };
+var SYNC_DEFAULTS = { url: '', auto: false, lastSync: '' };
 var WD = ['일','월','화','수','목','금','토'];
 var INSTALLMENT = '신용(할부⚠️)';
 var BIG_SPEND = 50000;
 
-var state = { settings: Object.assign({}, DEFAULTS), txns: [] };
+var state = { settings: Object.assign({}, DEFAULTS), txns: [], sync: Object.assign({}, SYNC_DEFAULTS) };
 var view = 'week';
 var weekOffset = 0;        // 0 = 이번 주, -1 = 지난 주 ...
 var monthOffset = 0;       // 0 = 이번 달
 var draft = null;          // 작성/수정 중인 지출
+var smsRows = null;        // 문자 파서 미리보기 행
+var smsText = '';          // 붙여넣은 원본
+var syncing = false;
 var undoSnap = null;
 var undoLabel = '';
 var toastTimer = null;
@@ -419,7 +478,7 @@ function normalizeTxn(t){
   };
 }
 function load(){
-  var out = { settings: Object.assign({}, DEFAULTS), txns: [] };
+  var out = { settings: Object.assign({}, DEFAULTS), txns: [], sync: Object.assign({}, SYNC_DEFAULTS) };
   try{
     var raw = localStorage.getItem(KEY);
     if (!raw) return out;
@@ -427,6 +486,11 @@ function load(){
     if (p && p.settings){
       out.settings.weeklyBudget = clampInt(p.settings.weeklyBudget, 1000, 100000000, DEFAULTS.weeklyBudget);
       out.settings.deliveryLimit = clampInt(p.settings.deliveryLimit, 0, 31, DEFAULTS.deliveryLimit);
+    }
+    if (p && p.sync && typeof p.sync === 'object'){
+      out.sync.url = typeof p.sync.url === 'string' ? p.sync.url.slice(0, 300) : '';
+      out.sync.auto = !!p.sync.auto;
+      out.sync.lastSync = typeof p.sync.lastSync === 'string' ? p.sync.lastSync : '';
     }
     if (p && Array.isArray(p.txns)){
       var seen = {};
@@ -440,7 +504,7 @@ function load(){
 }
 function persist(){
   try{
-    localStorage.setItem(KEY, JSON.stringify({version:1, settings:state.settings, txns:state.txns, savedAt:new Date().toISOString()}));
+    localStorage.setItem(KEY, JSON.stringify({version:2, settings:state.settings, txns:state.txns, sync:state.sync, savedAt:new Date().toISOString()}));
     return true;
   }catch(e){
     toast('저장 공간이 부족해 기록하지 못했어요');
@@ -536,8 +600,11 @@ function renderTopbar(){
     var d = new Date(now.getFullYear(), now.getMonth() + monthOffset, 1);
     t = '분석'; sub = d.getFullYear() + '년 ' + (d.getMonth()+1) + '월';
   } else { t = '설정'; sub = '예산 · 백업'; }
+  var syncBtn = state.sync.url
+    ? '<button class="syncmini' + (syncing ? ' busy' : '') + '" data-action="syncNow" aria-label="메일 동기화">🔄 이메일 동기화</button>'
+    : '';
   $('#topbar').innerHTML = '<div class="inner"><div class="topline"><h1>' + esc(t) + '</h1>' +
-    '<span class="tsub">' + esc(sub) + '</span></div></div>';
+    '<span class="tsub">' + esc(sub) + '</span>' + syncBtn + '</div></div>';
   var tabs = document.querySelectorAll('.tab');
   tabs.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === view); });
 }
@@ -648,7 +715,7 @@ function weekHTML(){
   '<div class="ghead"><b>' + weekWord + ' 기록</b><span class="sum num">' + st.list.length + '건 · ' + won(st.spent) + '</span></div>' +
   (list.length ? listHTML(list) :
     '<section class="card empty"><div class="ei">🧾</div><div class="et">' + (isCur ? '아직 기록이 없어요' : weekWord + '에는 기록이 없어요') + '</div>' +
-    '<div class="es">금액만 넣으면 바로 기록되는 3초 입력,<br>아래 <b>+ 지출 기록</b>으로 지출을 남겨 보세요.</div></section>') +
+    '<div class="es">금액만 넣으면 바로 기록되는 3초 입력.<br>카드 문자는 <b>📋 문자</b>, 카드 메일은 설정의 <b>이메일 동기화</b>로도 쌓여요.</div></section>') +
   '<p class="hint">항목을 누르면 금액·카테고리·날짜를 고치거나 삭제할 수 있어요.</p>';
 }
 
@@ -798,6 +865,24 @@ function settingsHTML(){
   '</section>' +
 
   '<section class="card">' +
+    '<div class="cardtitle">🔄 이메일 동기화</div>' +
+    '<div class="srow" style="display:block">' +
+      '<div class="sl">Google Apps Script 웹 앱 주소</div>' +
+      '<div class="sd" style="margin:3px 0 9px">구글 메일의 카드 승인 내역을 이 앱으로 불러와요. 주소는 <b>이 기기에만</b> 저장되고 공개 저장소에는 올라가지 않아요.</div>' +
+      '<input class="inp" id="syncUrl" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(state.sync.url) + '">' +
+      '<div style="display:flex;gap:7px;margin-top:9px">' +
+        '<button class="btn blue" data-action="saveSync" style="flex:1;padding:0 8px">주소 저장</button>' +
+        '<button class="btn" id="syncNowBtn" data-action="syncNow" style="flex:1;padding:0 8px">지금 동기화</button>' +
+        '<button class="btn red" data-action="clearSync" style="flex:none;padding:0 12px">해제</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="srow"><div><div class="sl">앱 열 때 자동 동기화</div><div class="sd">켜 두면 앱을 열 때마다 새 결제 내역을 확인해요</div></div>' +
+      '<button class="btn ' + (state.sync.auto ? 'blue' : '') + '" data-action="toggleAutoSync" style="min-width:66px">' + (state.sync.auto ? '켜짐' : '꺼짐') + '</button></div>' +
+    '<div class="srow"><div class="sl">마지막 동기화</div><div class="sd" style="margin:0;font-size:13px;font-weight:800;color:#191f28">' + esc(syncLastStr()) + '</div></div>' +
+    '<p class="note" style="margin:12px 0 0">준비: <b>script.google.com</b>에서 안내받은 코드를 붙여넣고 → 배포 → 새 배포 → 웹 앱 → 액세스 “모든 사용자”로 배포한 뒤, 나온 주소를 위에 넣어 주세요.</p>' +
+  '</section>' +
+
+  '<section class="card">' +
     '<div class="cardtitle">저장 상태</div>' +
     '<div class="srow"><div class="sl">기록</div><div class="sd" style="margin:0;font-size:13.5px;font-weight:800;color:#191f28">' + count + '건 · ' + won(totalAll) + '</div></div>' +
     '<div class="srow"><div class="sl">마지막 저장</div><div class="sd" style="margin:0;font-size:13px;font-weight:800;color:#191f28">' + lastStr + '</div></div>' +
@@ -820,6 +905,7 @@ function render(){
 
 /* ---------- sheet ---------- */
 function openSheet(id, dateOverride){
+  smsRows = null;
   var editing = null;
   if (id){
     for (var i = 0; i < state.txns.length; i++){ if (state.txns[i].id === id){ editing = state.txns[i]; break; } }
@@ -894,6 +980,8 @@ function closeSheet(){
   wrap.style.top = '';
   document.body.style.overflow = '';
   draft = null;
+  smsRows = null;
+  smsText = '';
   var active = document.activeElement;
   if (active && active.blur) active.blur();
   clearTimeout(sheetHideTimer);
@@ -1074,6 +1162,556 @@ function onImportFile(e){
   e.target.value = '';
 }
 
+/* ============================================================
+   가져오기 · 문자 파서 · 메일 동기화
+   ============================================================ */
+
+/* ---------- 카테고리 / 결제수단 추정 ---------- */
+var CAT_HINTS = [
+  ['배달', /배달의민족|배달의\s*민족|배민|쿠팡이츠|요기요|땡겨요|위메프오|땡기|배달|딜리버리|부릉/i],
+  ['카페·간식', /스타벅스|투썸|이디야|메가커피|메가엠지씨|컴포즈|커피|카페|베이커리|파리바게|뚜레쥬르|던킨|크리스피|배스킨|베스킨|아이스크림|디저트|빙수|와플|도넛|공차|쥬씨|설빙|폴바셋|할리스|탐앤탐스|엔제리너스|브런치|빵집/i],
+  ['교통', /택시|카카오T|카카오택시|우버|버스|지하철|티머니|캐시비|코레일|KTX|SRT|공항철도|주유|칼텍스|S-?OIL|SK에너지|오일뱅크|하이패스|주차|교통|대한항공|아시아나|제주항공|진에어|티웨이|에어부산/i],
+  ['구독·고정', /넷플릭스|유튜브|YouTube|스포티파이|애플뮤직|멜론|지니뮤직|챗GPT|OpenAI|네이버플러스|정기결제|구독|통신|SKT|KT|LGU|유플러스|보험|월세|관리비|전기요금|도시가스|수도요금/i],
+  ['쇼핑', /쿠팡|무신사|29CM|지그재그|에이블리|브랜디|스마트스토어|네이버쇼핑|이마트|홈플러스|롯데마트|코스트코|다이소|올리브영|유니클로|자라|H&M|백화점|아울렛|SSG|티켓베이|애플|Apple|아이패드|아이튠즈|편의점|GS25|CU|세븐일레븐|이마트24/i],
+  ['반려동물', /동물병원|동물|펫프렌즈|펫|반려|애견|멍냥|아미오|사료|개간식|고양이|강아지/i],
+  ['의료·건강', /병원|의원|약국|치과|한의원|클리닉|피부과|정형외과|내과|이비인후과|안과|산부인과|건강|필라테스|헬스|요가|운동|검진|의료/i],
+  ['식비', /식당|김밥|백반|고깃집|고기|치킨|피자|햄버거|맥도날드|롯데리아|버거킹|서브웨이|국밥|칼국수|분식|초밥|스시|라멘|우동|마라탕|쭈꾸미|식사|점심|저녁|아침|마켓컬리|컬리|정육|반찬|샐러드|떡볶이|냉면|갈비|삼겹|호프|곱창|빵/i]
+];
+function guessCategory(text){
+  var s = String(text == null ? '' : text);
+  for (var i = 0; i < CAT_HINTS.length; i++){
+    if (CAT_HINTS[i][1].test(s)) return CAT_HINTS[i][0];
+  }
+  return '기타';
+}
+function canonCategory(v){
+  var s = String(v == null ? '' : v).trim();
+  if (!s) return '기타';
+  for (var i = 0; i < CATS.length; i++){ if (CATS[i].k === s) return s; }
+  var g = guessCategory(s);
+  return g || '기타';
+}
+function canonMethod(v){
+  var s = String(v == null ? '' : v).trim();
+  if (s === INSTALLMENT) return s;
+  if (/할부|개월/.test(s)) return INSTALLMENT;
+  if (/체크|현금|현찰/.test(s)) return '체크/현금';
+  if (/이체|계좌|송금|자동이체/.test(s)) return '이체';
+  return '신용(일시불)';
+}
+
+/* ---------- 공통 병합 ---------- */
+// byKey: id가 없거나 달라도 날짜·금액·메모가 같으면 중복으로 본다 (URL 가져오기용)
+function mergeItems(rawList, opts){
+  opts = opts || {};
+  var byKey = opts.byKey !== false;
+  var ids = {}, keys = {};
+  state.txns.forEach(function(t){
+    ids[t.id] = 1;
+    keys[t.date + '|' + t.amount + '|' + (t.memo || '')] = 1;
+  });
+  var added = [], dup = 0, bad = 0;
+  (rawList || []).forEach(function(raw){
+    if (!raw || typeof raw !== 'object'){ bad++; return; }
+    var copy = {};
+    for (var k in raw){ if (Object.prototype.hasOwnProperty.call(raw, k)) copy[k] = raw[k]; }
+    if (copy.category != null) copy.category = canonCategory(copy.category);
+    if (copy.method != null) copy.method = canonMethod(copy.method);
+    var t = normalizeTxn(copy);
+    if (!t){ bad++; return; }
+    var srcId = typeof raw.id === 'string' ? raw.id.trim().slice(0, 80) : '';
+    if (srcId) t.id = srcId;
+    var key = t.date + '|' + t.amount + '|' + t.memo;
+    if (ids[t.id] || (byKey && keys[key])){ dup++; return; }
+    ids[t.id] = 1; keys[key] = 1;
+    state.txns.push(t);
+    added.push(t);
+  });
+  return { added: added, dup: dup, bad: bad };
+}
+
+/* ---------- URL로 바로 추가 (#import= / ?import= / ?add=1) ---------- */
+function b64ToUtf8(s){
+  var b = String(s == null ? '' : s).replace(/%2B/gi, '+').replace(/ /g, '+');
+  b = b.replace(/[\r\n\t]/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  while (b.length % 4) b += '=';
+  var bin = atob(b);
+  try{
+    if (window.TextDecoder){
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+  }catch(e){}
+  try{
+    return decodeURIComponent(Array.prototype.map.call(bin, function(ch){
+      return '%' + ('00' + ch.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+  }catch(e){ return bin; }
+}
+function decodeImportParam(v){
+  var raw = String(v == null ? '' : v).trim();
+  if (!raw) return null;
+  var cands = [];
+  try{ cands.push(decodeURIComponent(raw)); }catch(e){}
+  cands.push(raw);
+  try{ cands.push(b64ToUtf8(decodeURIComponent(raw))); }catch(e){}
+  try{ cands.push(b64ToUtf8(raw)); }catch(e){}
+  for (var i = 0; i < cands.length; i++){
+    var s = String(cands[i] || '').trim();
+    if (!s) continue;
+    var obj = null;
+    try{ obj = JSON.parse(s); }catch(e){ continue; }
+    if (Array.isArray(obj)) return obj;
+    if (obj && typeof obj === 'object'){
+      if (Array.isArray(obj.items)) return obj.items;
+      if (Array.isArray(obj.txns)) return obj.txns;
+      if (Array.isArray(obj.transactions)) return obj.transactions;
+      return [obj];
+    }
+  }
+  return null;
+}
+function cleanUrl(){
+  try{
+    var u = new URL(location.href);
+    ['import', 'add', 'amount', 'memo', 'category', 'method', 'date'].forEach(function(k){
+      u.searchParams.delete(k);
+    });
+    if (/import=|add=/.test(u.hash || '')) u.hash = '';
+    history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
+  }catch(e){}
+}
+function applyUrlImport(){
+  var h = location.hash || '', q = location.search || '';
+  var rawParam = null;
+  var m = /import=([^&]*)/.exec(h);
+  if (m) rawParam = m[1];
+  else { m = /[?&]import=([^&]*)/.exec(q); if (m) rawParam = m[1]; }
+
+  if (rawParam != null){
+    var list = decodeImportParam(rawParam);
+    if (!list || !list.length){
+      cleanUrl();
+      toast('링크에서 지출 내역을 읽지 못했어요', { undo:false, tone:'warn', ms:4200 });
+      return;
+    }
+    var snap = JSON.stringify({ settings: state.settings, txns: state.txns });
+    var res = mergeItems(list, { byKey:true });
+    if (res.added.length){
+      undoSnap = snap;
+      if (persist()){
+        var d0 = parseYmd(res.added[0].date);
+        if (d0){
+          weekOffset = Math.round(diffDays(startOfWeek(todayD()), startOfWeek(d0)) / 7);
+          monthOffset = (d0.getFullYear() - todayD().getFullYear()) * 12 + (d0.getMonth() - todayD().getMonth());
+        }
+        render();
+        toast('✅ ' + res.added.length + '건 (' + won(sum(res.added)) + ') 자동 추가됐어요', { ms:6000 });
+      } else { undoSnap = null; }
+    } else {
+      toast(res.dup ? '이미 추가된 기록이에요 (' + res.dup + '건)' : '추가할 기록이 없어요', { undo:false, ms:3600 });
+    }
+    cleanUrl();
+    return;
+  }
+
+  if (/[?&]add=1(?:&|$)/.test(q)){
+    var p = new URLSearchParams(q);
+    var memo = String(p.get('memo') || '').slice(0, 60);
+    var one = [{
+      date: p.get('date') || ymd(todayD()),
+      amount: p.get('amount'),
+      category: p.get('category') || guessCategory(memo),
+      method: p.get('method') || '신용(일시불)',
+      memo: memo
+    }];
+    var snap2 = JSON.stringify({ settings: state.settings, txns: state.txns });
+    var r2 = mergeItems(one, { byKey:true });
+    if (r2.added.length){
+      undoSnap = snap2;
+      if (persist()){
+        var d1 = parseYmd(r2.added[0].date);
+        if (d1){
+          weekOffset = Math.round(diffDays(startOfWeek(todayD()), startOfWeek(d1)) / 7);
+          monthOffset = (d1.getFullYear() - todayD().getFullYear()) * 12 + (d1.getMonth() - todayD().getMonth());
+        }
+        render();
+        toast('✅ 1건 (' + won(sum(r2.added)) + ') 자동 추가됐어요', { ms:5200 });
+      } else { undoSnap = null; }
+    } else {
+      toast('같은 기록이 이미 있어요', { undo:false, ms:3000 });
+    }
+    cleanUrl();
+  }
+}
+
+/* ---------- 문자·앱알림 파서 ---------- */
+var SMS_CARD_WORDS = ['신한카드','삼성카드','NH농협카드','농협카드','NH카드','현대카드','KB국민카드','국민카드','롯데카드','하나카드','우리카드','BC카드','카카오뱅크','케이뱅크','토스뱅크','IBK','기업은행','신협','디자인카드','체크카드'];
+
+function parseSmsAmount(line){
+  var re = /((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*원/g, m;
+  while ((m = re.exec(line)) !== null){
+    var v = Math.round(parseFloat(m[1].replace(/,/g, '')));
+    if (!isFinite(v) || v <= 0) continue;
+    var before = line.slice(Math.max(0, m.index - 14), m.index);
+    if (/누적|잔액|잔여|한도|합계/.test(before)) continue;
+    return v;
+  }
+  return null;
+}
+function pickSmsDate(mo, da){
+  if (!(mo >= 1 && mo <= 12) || !(da >= 1 && da <= 31)) return null;
+  var td = todayD();
+  var d = new Date(td.getFullYear(), mo - 1, da);
+  if (d.getMonth() !== mo - 1) return null;
+  if (diffDays(td, d) > 1) d = new Date(td.getFullYear() - 1, mo - 1, da);
+  return ymd(d);
+}
+function parseSmsDate(line){
+  var m = /(20\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/.exec(line);
+  if (m){
+    var y = +m[1], mo = +m[2], da = +m[3];
+    if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31){
+      var d = new Date(y, mo - 1, da);
+      if (d.getMonth() === mo - 1) return ymd(d);
+    }
+  }
+  m = /(\d{1,2})\s*월\s*(\d{1,2})\s*일/.exec(line);
+  if (m) return pickSmsDate(+m[1], +m[2]);
+  m = /(?:^|[^\d])(\d{1,2})\s*[.\-\/]\s*(\d{1,2})(?![\d])/.exec(line);
+  if (m) return pickSmsDate(+m[1], +m[2]);
+  return null;
+}
+function parseSmsInstallment(line){
+  if (/\d+\s*개월/.test(line)) return true;
+  if (/할부/.test(line) && !/일시불/.test(line)) return true;
+  return false;
+}
+function cleanSmsMerchant(line){
+  var s = String(line == null ? '' : line);
+  s = s.replace(/\[[^\]]*\]/g, ' ');
+  SMS_CARD_WORDS.forEach(function(w){ s = s.split(w).join(' '); });
+  s = s.replace(/(20\d{2})\s*[.\-\/년]\s*\d{1,2}\s*[.\-\/월]\s*\d{1,2}\s*일?/g, ' ');
+  s = s.replace(/\d{1,2}\s*월\s*\d{1,2}\s*일/g, ' ');
+  s = s.replace(/\d{1,2}\s*[.\-\/]\s*\d{1,2}/g, ' ');
+  s = s.replace(/\d{1,2}\s*:\s*\d{2}(?:\s*:\s*\d{2})?/g, ' ');
+  s = s.replace(/(?:\d{1,3}(?:,\d{3})+|\d+)\s*원/g, ' ');
+  s = s.replace(/\d{1,2}\s*개월/g, ' ');
+  s = s.replace(/(승인취소|부분취소|승인내역|승인|취소|일시불|할부|무이자|결제|사용|이용|누적|잔액|정상|해외|국내|온라인|오프라인|자동이체|출금|입금|안내|알림|내역|금액|번호|카드|체크|신용|구분)/g, ' ');
+  s = s.replace(/[\[\](){}<>·•:;*|~^_=+"'`’‘“”]/g, ' ');
+  s = s.replace(/[.,]+$/g, ' ');
+  var toks = s.split(/\s+/).filter(function(w){ return w && !/^[\d.,\-]+$/.test(w); });
+  return toks.join(' ').trim().slice(0, 60);
+}
+function isSmsCancel(line){
+  return /취소/.test(line);
+}
+function splitSmsBlocks(text){
+  var lines = String(text == null ? '' : text).split(/\r?\n/)
+    .map(function(x){ return String(x).trim(); })
+    .filter(function(x){ return x.length > 0; });
+  var blocks = [];      // { text, has }
+  var pending = '';     // 금액 앞에 나온 머리말(카드사·날짜)
+  for (var i = 0; i < lines.length; i++){
+    var line = lines[i];
+    var hasAmt = parseSmsAmount(line) != null;
+    if (hasAmt){
+      blocks.push({ text: (pending ? pending + ' ' : '') + line, has: true });
+      pending = '';
+      continue;
+    }
+    var clean = cleanSmsMerchant(line);
+    var prev = blocks.length ? blocks[blocks.length - 1] : null;
+    if (!clean){
+      // 날짜·카드사 같은 머리말 → 다음 결제에 붙임
+      // 단, 할부 구분 같은 꼬리표는 앞 결제에 붙임
+      if (prev && prev.has && /할부|개월|일시불|무이자/.test(line) && !/^\s*(20\d{2}|\d{1,2}\s*월)/.test(line)){
+        prev.text += ' ' + line;
+      } else {
+        pending = pending ? pending + ' ' + line : line;
+      }
+      continue;
+    }
+    if (prev && prev.has && cleanSmsMerchant(prev.text).length < 2){
+      prev.text += ' ' + line;      // 금액 줄에 가맹점이 없으면 바로 다음 줄을 붙임
+    } else {
+      pending = pending ? pending + ' ' + line : line;
+    }
+  }
+  return blocks.map(function(b){ return b.text; });
+}
+function parseSmsText(text){
+  var rows = [];
+  splitSmsBlocks(text).forEach(function(block){
+    var amount = parseSmsAmount(block);
+    if (amount == null || amount <= 0) return;
+    var date = parseSmsDate(block) || ymd(todayD());
+    var inst = parseSmsInstallment(block);
+    var memo = cleanSmsMerchant(block);
+    var cancel = isSmsCancel(block);
+    rows.push({
+      on: !cancel,
+      void: cancel,
+      amount: Math.min(999999999, amount),
+      date: date,
+      category: guessCategory(block + ' ' + memo),
+      method: inst ? INSTALLMENT : '신용(일시불)',
+      memo: memo,
+      raw: block
+    });
+  });
+  return rows;
+}
+
+/* ---------- 문자 붙여넣기 시트 ---------- */
+function smsSaveLabel(){
+  var n = 0, amt = 0;
+  (smsRows || []).forEach(function(r){ if (r.on && r.amount > 0){ n++; amt += r.amount; } });
+  return n ? '선택 항목 저장 (' + n + '건 · ' + won(amt) + ')' : '저장할 항목을 골라 주세요';
+}
+function smsPreviewHTML(){
+  if (!smsRows || !smsRows.length){
+    return '<div class="smsempty"><div class="es">읽을 수 있는 결제 내역이 없어요.<br>금액(<b>원</b>)이 들어간 줄을 그대로 붙여넣어 주세요.</div></div>';
+  }
+  var rows = smsRows.map(function(r, i){
+    var catOpts = CATS.map(function(c){
+      return '<option value="' + esc(c.k) + '"' + (c.k === r.category ? ' selected' : '') + '>' + c.e + ' ' + esc(c.k) + '</option>';
+    }).join('');
+    var methOpts = METHODS.map(function(m){
+      return '<option value="' + esc(m.k) + '"' + (m.k === r.method ? ' selected' : '') + '>' + esc(m.k) + '</option>';
+    }).join('');
+    var flags = (r.method === INSTALLMENT ? '<span class="smsflag inst">할부</span>' : '') +
+                (r.void ? '<span class="smsflag void">취소</span>' : '');
+    return '<div class="smscard' + (r.on ? '' : ' off') + '">' +
+      '<div class="smsrow1">' +
+        '<button class="smsck' + (r.on ? ' on' : '') + '" data-action="smsToggle" data-idx="' + i + '" aria-label="선택">' + (r.on ? '✓' : '') + '</button>' +
+        '<input class="smsamt" data-sms-idx="' + i + '" data-sms-field="amount" type="text" inputmode="numeric" value="' + money(r.amount) + '" aria-label="금액">' +
+        '<span class="smsw">원</span>' +
+        '<span class="smsflags">' + flags + '</span>' +
+      '</div>' +
+      '<div class="smsmeta">' +
+        '<input data-sms-idx="' + i + '" data-sms-field="date" type="date" value="' + esc(r.date) + '" aria-label="날짜">' +
+        '<select data-sms-idx="' + i + '" data-sms-field="category" aria-label="카테고리">' + catOpts + '</select>' +
+        '<select data-sms-idx="' + i + '" data-sms-field="method" aria-label="결제수단" style="grid-column:1/-1">' + methOpts + '</select>' +
+        '<input class="txt" data-sms-idx="' + i + '" data-sms-field="memo" type="text" maxlength="60" value="' + esc(r.memo) + '" placeholder="가맹점·메모" aria-label="메모">' +
+      '</div>' +
+      '<div class="smsraw">' + esc(r.raw) + '</div>' +
+    '</div>';
+  }).join('');
+  return '<div class="smshead"><span>읽은 내역 <b>' + smsRows.length + '건</b></span><span>금액·날짜·분류를 확인하세요</span></div>' +
+    '<div class="smslist">' + rows + '</div>' +
+    '<p class="smshelp">체크를 끄면 저장되지 않아요. 저장한 뒤에도 목록에서 눌러 고칠 수 있어요.</p>';
+}
+function smsSheetHTML(){
+  var body, foot;
+  if (smsRows === null){
+    body = '<textarea class="smsbox" id="smsInput" placeholder="[신한카드] 11/30 12:30 14,500원 일시불 스타벅스&#10;[삼성카드] 11/29 21:10 89,000원 할부3개월 무신사">' + esc(smsText) + '</textarea>' +
+      '<p class="smshelp">카드 승인 문자·뱅킹 앱 알림을 여러 줄 그대로 붙여넣으세요. 금액·날짜·할부 여부·가맹점을 읽어 표로 만들어 드려요.</p>';
+    foot = '<button class="primary" data-action="smsParse" id="smsParseBtn">문자 읽기</button>';
+  } else {
+    body = smsPreviewHTML();
+    foot = '<button class="btn" data-action="smsBack" style="height:53px;flex:none">‹ 다시</button>' +
+      '<button class="primary" id="smsSaveBtn" data-action="smsSave" style="font-size:15px">' + smsSaveLabel() + '</button>';
+  }
+  return '<div class="shd"><div class="handle"></div><div class="shtitle"><h2>📋 문자·알림 붙여넣기</h2>' +
+    '<button class="x" data-action="closeSheet" aria-label="닫기">✕</button></div></div>' +
+    '<div class="sbody">' + body + '</div>' +
+    '<div class="sfoot">' + foot + '</div>';
+}
+function openSmsSheet(){
+  draft = null;
+  smsRows = null;
+  smsText = '';
+  $('#sheet').innerHTML = smsSheetHTML();
+  var wrap = $('#sheetwrap');
+  clearTimeout(sheetHideTimer);
+  wrap.classList.add('open');
+  wrap.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  syncSheetViewport();
+}
+function updateSmsFooter(){
+  var b = $('#smsSaveBtn');
+  if (b) b.textContent = smsSaveLabel();
+  var h = document.querySelector('.smshead b');
+  if (h) h.textContent = (smsRows ? smsRows.length : 0) + '건';
+}
+function smsParse(){
+  var el = $('#smsInput');
+  smsText = el ? String(el.value || '') : '';
+  smsRows = parseSmsText(smsText);
+  $('#sheet').innerHTML = smsSheetHTML();
+  $('#sheet .sbody').scrollTop = 0;
+}
+function smsBack(){
+  smsRows = null;
+  $('#sheet').innerHTML = smsSheetHTML();
+}
+function smsToggle(i){
+  if (!smsRows || !smsRows[i]) return;
+  smsRows[i].on = !smsRows[i].on;
+  $('#sheet').innerHTML = smsSheetHTML();
+}
+function onSmsField(e){
+  var el = e.target;
+  if (!el || !el.getAttribute || !el.hasAttribute('data-sms-idx')) return false;
+  var i = parseInt(el.getAttribute('data-sms-idx'), 10);
+  var f = el.getAttribute('data-sms-field');
+  if (!smsRows || !smsRows[i] || !f) return true;
+  var v = el.value;
+  if (f === 'amount'){
+    var digits = String(v).replace(/[^\d]/g, '').slice(0, 9);
+    var n = digits ? parseInt(digits, 10) : 0;
+    smsRows[i].amount = n;
+    if (e.type === 'change' || e.type === 'blur') el.value = n ? money(n) : '';
+  } else if (f === 'date'){
+    if (parseYmd(v)) smsRows[i].date = v;
+  } else if (f === 'memo'){
+    smsRows[i].memo = String(v).slice(0, 60);
+  } else if (f === 'category' || f === 'method'){
+    smsRows[i][f] = v;
+    if (e.type === 'change'){
+      $('#sheet').innerHTML = smsSheetHTML();
+      return true;
+    }
+  }
+  updateSmsFooter();
+  return true;
+}
+function smsSave(){
+  if (!smsRows) return;
+  var picks = smsRows.filter(function(r){ return r.on && r.amount > 0; });
+  if (!picks.length){ toast('저장할 항목을 골라 주세요', { undo:false, ms:2600 }); return; }
+  var snap = JSON.stringify({ settings: state.settings, txns: state.txns });
+  var res = mergeItems(picks.map(function(r){
+    return { date: r.date, amount: r.amount, category: r.category, method: r.method, memo: r.memo };
+  }), { byKey:false });
+  if (!res.added.length){
+    toast('저장할 수 있는 항목이 없어요 · 금액을 확인해 주세요', { undo:false, tone:'warn', ms:3600 });
+    return;
+  }
+  undoSnap = snap;
+  if (!persist()){ undoSnap = null; return; }
+  var d = parseYmd(res.added[0].date);
+  if (d){
+    weekOffset = Math.round(diffDays(startOfWeek(todayD()), startOfWeek(d)) / 7);
+    monthOffset = (d.getFullYear() - todayD().getFullYear()) * 12 + (d.getMonth() - todayD().getMonth());
+  }
+  closeSheet();
+  render();
+  toast('✅ ' + res.added.length + '건 (' + won(sum(res.added)) + ') 저장했어요', { ms:5200 });
+}
+
+/* ---------- 메일 동기화 ---------- */
+function syncLastStr(){
+  var s = state.sync.lastSync;
+  if (!s) return '아직 동기화 안 함';
+  var d = new Date(s);
+  if (isNaN(d.getTime())) return '—';
+  return d.getFullYear() + '.' + pad(d.getMonth()+1) + '.' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+function currentSyncUrl(){
+  var el = document.querySelector('#syncUrl');
+  var v = el ? String(el.value || '').trim() : '';
+  if (!v) v = String(state.sync.url || '').trim();
+  return v;
+}
+function setSyncBusy(on){
+  var b = document.querySelector('.syncmini');
+  if (b) b.classList.toggle('busy', !!on);
+  var s = document.querySelector('#syncNowBtn');
+  if (s){ s.disabled = !!on; s.textContent = on ? '동기화 중…' : '지금 동기화'; }
+}
+function saveSync(){
+  var el = document.querySelector('#syncUrl');
+  var v = el ? String(el.value || '').trim() : String(state.sync.url || '').trim();
+  if (!v){
+    state.sync.url = '';
+    persist(); render();
+    toast('메일 동기화 주소를 비웠어요', { undo:false, ms:2600 });
+    return;
+  }
+  if (!/^https:\/\/\S+$/i.test(v)){
+    toast('https:// 로 시작하는 웹 앱 주소를 넣어 주세요', { undo:false, tone:'warn', ms:3600 });
+    return;
+  }
+  state.sync.url = v;
+  persist(); render();
+  toast('동기화 주소를 저장했어요 · 이 기기에만 저장돼요', { undo:false, ms:3000 });
+}
+function clearSync(){
+  state.sync.url = '';
+  state.sync.lastSync = '';
+  state.sync.auto = false;
+  persist(); render();
+  toast('메일 동기화를 해제했어요', { undo:false, ms:2600 });
+}
+function toggleAutoSync(){
+  if (!state.sync.url){ toast('먼저 동기화 주소를 저장해 주세요', { undo:false, ms:2800 }); return; }
+  state.sync.auto = !state.sync.auto;
+  persist(); render();
+  toast(state.sync.auto ? '앱을 열 때 자동으로 동기화해요' : '자동 동기화를 껐어요', { undo:false, ms:2600 });
+}
+function syncNow(opts){
+  opts = opts || {};
+  if (syncing) return;
+  var url = currentSyncUrl();
+  if (!url){
+    toast('설정에서 Apps Script 웹 앱 주소를 먼저 넣어 주세요', { undo:false, tone:'warn', ms:4200 });
+    if (view !== 'settings'){ view = 'settings'; render(); }
+    return;
+  }
+  if (!/^https:\/\/\S+$/i.test(url)){
+    toast('https:// 로 시작하는 주소를 넣어 주세요', { undo:false, tone:'warn', ms:3600 });
+    return;
+  }
+  if (url !== state.sync.url){ state.sync.url = url; persist(); }
+  syncing = true;
+  setSyncBusy(true);
+  if (!opts.silent) toast('메일 동기화 중…', { undo:false, ms:12000 });
+
+  var target = url + (url.indexOf('?') === -1 ? '?' : '&') + 'action=list&_=' + Date.now();
+  var ctl = ('AbortController' in window) ? new AbortController() : null;
+  var guard = setTimeout(function(){ if (ctl) ctl.abort(); }, 22000);
+  var fin = function(){
+    clearTimeout(guard);
+    syncing = false;
+    setSyncBusy(false);
+  };
+
+  fetch(target, { method:'GET', cache:'no-store', redirect:'follow', signal: ctl ? ctl.signal : undefined })
+    .then(function(res){
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    })
+    .then(function(text){
+      var data = null;
+      try{ data = JSON.parse(String(text || '').trim()); }catch(e){ throw new Error('json'); }
+      var list = Array.isArray(data) ? data
+        : (data && Array.isArray(data.items) ? data.items
+        : (data && Array.isArray(data.txns) ? data.txns : null));
+      if (!list) throw new Error('shape');
+      var snap = JSON.stringify({ settings: state.settings, txns: state.txns });
+      var res2 = mergeItems(list, { byKey:false });
+      state.sync.lastSync = new Date().toISOString();
+      if (res2.added.length) undoSnap = snap;
+      persist();
+      fin();
+      render();
+      if (res2.added.length){
+        toast('✅ ' + res2.added.length + '건 (' + won(sum(res2.added)) + ') 메일에서 추가했어요', { ms:6000 });
+      } else {
+        toast('새 결제 내역이 없어요 · 메일 기록 ' + list.length + '건 확인', { undo:false, ms:3400 });
+      }
+    })
+    .catch(function(err){
+      fin();
+      if (opts.silent){ return; }
+      toast('동기화 실패 — 주소와 배포 설정(액세스: 모든 사용자)을 확인해 주세요', { tone:'warn', undo:false, ms:5600 });
+    });
+}
+
 /* ---------- settings actions ---------- */
 function saveSettings(){
   var bEl = $('#setBudget'), dEl = $('#setDelivery');
@@ -1145,6 +1783,17 @@ function onClick(e){
   if (a === 'editEntry'){ openSheet(el.getAttribute('data-id')); return; }
   if (a === 'closeSheet'){ closeSheet(); return; }
 
+  if (a === 'smsOpen'){ openSmsSheet(); return; }
+  if (a === 'smsParse'){ smsParse(); return; }
+  if (a === 'smsBack'){ smsBack(); return; }
+  if (a === 'smsToggle'){ smsToggle(parseInt(el.getAttribute('data-idx'), 10)); return; }
+  if (a === 'smsSave'){ smsSave(); return; }
+
+  if (a === 'saveSync'){ saveSync(); return; }
+  if (a === 'clearSync'){ clearSync(); return; }
+  if (a === 'syncNow'){ syncNow(); return; }
+  if (a === 'toggleAutoSync'){ toggleAutoSync(); return; }
+
   if (a === 'quick'){ setAmount(currentAmount() + (parseInt(el.getAttribute('data-v'),10)||0)); return; }
   if (a === 'clearAmount'){ setAmount(0); var i = $('#amt'); if (i) i.focus(); return; }
   if (a === 'pickCat'){ pickCatEl(el); return; }
@@ -1169,6 +1818,7 @@ function onClick(e){
 
 function onInput(e){
   var el = e.target;
+  if (onSmsField(e)) return;
   if (el.id === 'amt'){
     var digits = String(el.value || '').replace(/[^\d]/g, '').slice(0, 9);
     var v = digits ? parseInt(digits, 10) : 0;
@@ -1191,20 +1841,35 @@ function boot(){
   var s = load();
   state.settings = s.settings;
   state.txns = s.txns;
-
-  var fab = $('#fab');
-  if (fab) fab.addEventListener('click', function(){ openSheet(); });
+  state.sync = Object.assign({}, SYNC_DEFAULTS, s.sync || {});
 
   document.addEventListener('click', onClick);
   document.addEventListener('input', onInput);
   document.addEventListener('change', function(e){
+    if (onSmsField(e)) return;
     if (e.target && e.target.id === 'fileImport') onImportFile(e);
   });
+  document.addEventListener('blur', function(e){
+    var el = e.target;
+    if (el && el.getAttribute && el.hasAttribute('data-sms-idx') && el.getAttribute('data-sms-field') === 'amount'){
+      var i = parseInt(el.getAttribute('data-sms-idx'), 10);
+      if (smsRows && smsRows[i]) el.value = smsRows[i].amount ? money(smsRows[i].amount) : '';
+    }
+  }, true);
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && $('#sheetwrap').classList.contains('open')) closeSheet();
   });
 
   render();
+
+  applyUrlImport();
+
+  // 앱이 이미 열려 있는 상태에서 가져오기 링크를 누르면 hash만 바뀌므로 다시 확인한다
+  window.addEventListener('hashchange', function(){ applyUrlImport(); });
+
+  if (state.sync.url && state.sync.auto){
+    setTimeout(function(){ syncNow({ silent:true }); }, 800);
+  }
 
   if (window.visualViewport){
     window.visualViewport.addEventListener('resize', syncSheetViewport);
