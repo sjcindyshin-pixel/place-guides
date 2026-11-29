@@ -285,6 +285,7 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
   <div class="filterbar">
     <div class="pills">
       <button class="pill fav" id="favBtn" aria-pressed="false">⭐ 즐겨찾기만<span class="fc" id="favCnt">0</span></button>
+      <button class="pill pho" id="phoBtn" aria-pressed="false">📷 사진 있는 곳</button>
     </div>
     <span class="cnt" id="cnt"></span>
   </div>
@@ -303,9 +304,12 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
         <b>차량</b> 칩(<b>~30분 · 30~60분 · 60분+</b>)으로 걸러 보고, <b>가까운 순</b>을 누르면 가까운 곳부터 정렬돼요.</li>
       <li>카드 이름 옆 <b>♡</b>를 누르면 즐겨찾기에 담겨요. 위쪽 <b>⭐ 즐겨찾기만</b>을 켜면 담아 둔 곳만 모아 볼 수 있고, 앱을 껐다 켜도 그대로 남습니다.</li>
       <li>카드 이름 옆 <b>✕</b>를 누르면 그 장소를 목록에서 숨깁니다. 아래쪽 <b>숨긴 장소 다시 보기</b> 또는 <b>되돌리기</b>로 되살릴 수 있어요.</li>
+      <li>위쪽 <b>📷 사진 있는 곳</b>을 켜면 사진·영업시간·메뉴까지 채워진 곳만 볼 수 있어요.
+        카드의 <b>📁 폴더명</b>은 내가 만든 리스트, <b>📚 리스트명</b>은 저장한(공개) 리스트에서 온 장소예요.</li>
       <li><b>📍 네이버 지도에서 열기</b>를 누르면 네이버 지도 앱으로 연결됩니다. (이 버튼만 인터넷 필요)</li>
     </ol>
     <div class="tip">사진·영업시간·메뉴는 바뀔 수 있으니 멀리 가는 날은 출발 전에 전화로 확인하시면 좋아요.
+      내가 만든 리스트 94개의 장소는 상세정보를 거의 다 채웠고, 저장한 공개 리스트 8곳 중 일부는 아직 이름·주소만 있어요(네이버 요청 제한으로 순차 수집 중).
       사진 출처: 네이버 플레이스 · 자료 기준일 2026-11-29. 카드의 작은 <b>폴더 태그</b>(희영부장님·친구생일·가람·Cocktail·도현소미)는 어느 저장 폴더에서 왔는지 알려줍니다.</div>
   </div>
 </details>
@@ -367,7 +371,7 @@ function inTm(r, k) {
   return r.dr >= b.lo && r.dr <= b.hi;
 }
 
-const state = { q: "", rg: "all", cg: "all", tm: "all", fav: false, sort: "def" };
+const state = { q: "", rg: "all", cg: "all", tm: "all", fav: false, pho: false, sort: "def" };
 let list = [], shown = 0;
 
 /* 즐겨찾기 (localStorage 영구 저장) */
@@ -431,6 +435,7 @@ const tokens = () => state.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
 function pass(r, skip) {
   if (hidden.has(r.i)) return false;
   if (state.fav && !favs.has(r.i)) return false;
+  if (state.pho && !(r.np > 0)) return false;
   if (skip !== "rg" && state.rg !== "all" && r.rc !== state.rg) return false;
   if (skip !== "cg" && state.cg !== "all" && r.cg !== state.cg) return false;
   if (skip !== "tm" && !inTm(r, state.tm)) return false;
@@ -742,7 +747,8 @@ sortBtn.addEventListener("click", () => {
   render(true);
 });
 $("reset").addEventListener("click", () => {
-  state.q = ""; state.rg = "all"; state.cg = "all"; state.tm = "all"; state.fav = false;
+  state.q = ""; state.rg = "all"; state.cg = "all"; state.tm = "all"; state.fav = false; state.pho = false;
+  const pb = $("phoBtn"); if (pb) { pb.classList.remove("on"); pb.setAttribute("aria-pressed", "false"); }
   state.sort = "def";
   qEl.value = "";
   favBtn.classList.remove("on"); favBtn.setAttribute("aria-pressed", "false");
@@ -753,6 +759,12 @@ favBtn.addEventListener("click", () => {
   state.fav = !state.fav;
   favBtn.classList.toggle("on", state.fav);
   favBtn.setAttribute("aria-pressed", String(state.fav));
+  render(true);
+});
+$("phoBtn").addEventListener("click", () => {
+  state.pho = !state.pho;
+  $("phoBtn").classList.toggle("on", state.pho);
+  $("phoBtn").setAttribute("aria-pressed", String(state.pho));
   render(true);
 });
 favClear.addEventListener("click", () => {
