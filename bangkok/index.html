@@ -231,6 +231,30 @@ footer b{color:#1f2733}
 .areatog[aria-expanded="true"] .arr{transform:rotate(180deg)}
 .areatog.on{border-style:solid;border-color:var(--dark);background:var(--dark);color:#fff}
 .areatog.on .sum,.areatog.on .arr{color:#fff}
+/* ---------- 📋 내 픽 복사 ---------- */
+.copybar{padding:5px 12px 1px}
+#copyPicks{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:38px;
+ padding:0 12px;border:1px solid var(--dark);border-radius:12px;background:var(--dark);color:#fff;
+ font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.2px;cursor:pointer;
+ -webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,opacity .1s}
+#copyPicks .ico{font-size:14px;line-height:1}
+#copyPicks .sum{font-size:11.5px;font-weight:700;color:#aeb6c4;letter-spacing:0}
+#copyPicks:active{opacity:.82}
+#copyPicks.done{background:#0b8a3e;border-color:#0b8a3e}
+#copyPicks.done .sum{color:#d6f5e0}
+#copySheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;
+ background:rgba(12,16,22,.45);padding:0 0 env(safe-area-inset-bottom)}
+#copySheet[hidden]{display:none}
+#copySheet .csbox{width:100%;max-width:520px;background:#fff;border-radius:16px 16px 0 0;
+ padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+#copySheet .csh{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+#copySheet .csh b{flex:1;font-size:14.5px;letter-spacing:-.3px}
+#copySheet .csh button{flex:none;border:0;background:#eceef3;color:#56606f;width:26px;height:26px;
+ border-radius:50%;font-size:13px;font-weight:800;line-height:1;display:grid;place-items:center;padding:0;font-family:inherit}
+#copySheet .csn{margin:0 0 8px;font-size:12px;color:#646b78;line-height:1.5}
+#copySheet textarea{display:block;width:100%;height:44vh;min-height:170px;padding:10px 11px;
+ border:1px solid #e6e8ee;border-radius:11px;background:#fbfbfd;color:#14161a;
+ font-family:inherit;font-size:13px;line-height:1.55;resize:none;-webkit-appearance:none;appearance:none}
 </style>
 </head>
 <body>
@@ -243,6 +267,7 @@ footer b{color:#1f2733}
 </div>
 <header>
   <div class="row" id="rowF" aria-label="빠른 필터"><button class="chip fav" id="favOnly" type="button" aria-pressed="false">⭐ 1순위 <i>0</i></button><button class="chip hrt" id="heartOnly" type="button" aria-pressed="false">❤️ 2순위 <i>0</i></button><button class="chip mm" id="memoOnly" type="button" aria-pressed="false">📝 메모 <i>0</i></button><button class="chip kh" id="khOnly" type="button" aria-pressed="false">🎬 쿤호 픽 <i>17</i></button><button class="chip clr" id="favClear" type="button" hidden>전체 해제</button></div>
+  <div class="copybar"><button id="copyPicks" type="button" aria-label="1순위·2순위 장소를 메모와 함께 텍스트로 복사"><span class="ico" aria-hidden="true">📋</span><span class="lbl">내 픽 복사</span><span class="sum" id="copySum">⭐ 0 · ❤️ 0</span></button></div>
   <button class="areatog" id="rgTog" type="button" aria-expanded="false" aria-controls="rowR"><span class="at">📍 권역</span><span class="sum" id="rgSum"></span><span class="arr" aria-hidden="true">▾</span></button>
   <div class="row wrap" id="rowR" hidden aria-label="권역"><button class="chip on" data-r="all" type="button">전체 <i>0</i></button><button class="chip" data-r="1" type="button">프롬퐁·통로·에까마이 <i>0</i></button><button class="chip" data-r="2" type="button">아속·나나·수쿰빗 <i>0</i></button><button class="chip" data-r="3" type="button">시암·칫롬·룸피니 <i>0</i></button><button class="chip" data-r="4" type="button">올드타운·차이나타운·리버사이드 <i>0</i></button><button class="chip" data-r="5" type="button">아리·짜뚜짝·교외/기타 <i>0</i></button></div>
   <div class="row" id="rowT" aria-label="종류"><button class="chip on" data-t="all" type="button">전체 <i>0</i></button><button class="chip" data-t="thai" type="button">🍲 태국식 <i>0</i></button><button class="chip" data-t="west" type="button">🍝 브런치·양식 <i>0</i></button><button class="chip" data-t="spa" type="button">💆 마사지·스파 <i>0</i></button><button class="chip" data-t="cafe" type="button">☕ 카페·디저트 <i>0</i></button><button class="chip" data-t="bar" type="button">🍸 바·루프탑 <i>0</i></button><button class="chip" data-t="shop" type="button">🛍️ 쇼핑·스팟 <i>0</i></button></div>
@@ -1580,6 +1605,7 @@ footer b{color:#1f2733}
 <p><b>가격대 필터</b> — 💵 칩으로 1인·1회 기준 가격대를 골라 권역·종류와 함께 좁힐 수 있습니다. <b>~300฿</b> 가성비/로컬/음료 · <b>300~800฿</b> 캐주얼·보통 마사지 · <b>800~1,500฿</b> 분위기 식당·루프탑·스파 · <b>1,500฿+</b> 파인다이닝·고급 스파. 카드의 💵 배지가 그 장소의 가격대이고, 목록 카드(61곳)에 적힌 금액은 대표 메뉴의 공개 가격·매장 유형별 일반 가격대로 잡은 추정값입니다.</p>
 <p><b>앱처럼 열기</b> — 파일 앱에서 index.html을 열면 미리보기로 보일 수 있어요. 공유(↗) → <b>‘Safari에서 열기’</b>를 고르면 검색·필터·사진 넘기기가 모두 작동하고, 홈 화면에 추가하면 앱 아이콘처럼 쓸 수 있습니다.</p>
 <p><b>즐겨찾기·2순위·숨기기</b> — 카드 사진 왼쪽 아래 <b>☆</b> 1순위 즐겨찾기(★)와 <b>♡</b> 2순위 하트(♥)가 따로 저장되고, 상단 <b>⭐ 1순위</b> · <b>❤️ 2순위</b>로 각각 모아 볼 수 있어요. <b>✕</b>를 누르면 그 장소가 목록에서 숨겨지고, 페이지 아래 <b>‘숨긴 장소 다시 보기’</b>로 되살릴 수 있습니다. 즐겨찾기·숨김은 이 기기 브라우저에만 저장됩니다.</p>
+<p><b>📋 내 픽 복사</b> — 상단 <b>📋 내 픽 복사</b> 버튼을 누르면 담아 둔 <b>⭐ 1순위</b>·<b>❤️ 2순위</b> 장소를 권역·카테고리·메모와 함께 텍스트로 복사합니다. 메시지나 메모 앱에 붙여넣어 쓸 수 있어요.</p>
 <details><summary>가격·영업시간 주의사항</summary>
 <p>가격은 2025~2026년 매장 공식 메뉴·배달 메뉴·Wongnai/미쉐린·각 샵 공식 사이트·Google Maps 확인값(THB)이고, <b>++</b>는 서비스 10%·VAT 7% 별도입니다. 지점·시기에 따라 달라질 수 있습니다.</p>
 <p>‘영업 확인 필요’ 표시: <b>Ok สเต็กพรีเมียม</b>은 Google 지도에 영구 종료로 표시되지만 최근 리스팅은 영업 중이라 정보가 엇갈립니다(가격 미확인).</p>
@@ -1592,6 +1618,13 @@ footer b{color:#1f2733}
   <div class="lbbar"><span id="lbcnt">1 / 1</span><span class="nm" id="lbname"></span>
     <button id="lbx" type="button" aria-label="닫기">✕</button></div>
   <div class="lbtrack" id="lbtrack"></div>
+</div>
+<div id="copySheet" role="dialog" aria-modal="true" aria-label="복사할 내용" hidden>
+  <div class="csbox">
+    <div class="csh"><b>복사가 자동으로 안 됐어요</b><button id="copySheetX" type="button" aria-label="닫기">✕</button></div>
+    <p class="csn">아래 내용을 길게 눌러 <b>전체 선택 → 복사</b>해 주세요.</p>
+    <textarea id="copySheetTa" readonly spellcheck="false" aria-label="복사할 픽 목록"></textarea>
+  </div>
 </div>
 <div id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastUndo" type="button" hidden>되돌리기</button></div>
 <button id="top" type="button" aria-label="맨 위로">↑</button>
@@ -1775,6 +1808,106 @@ footer b{color:#1f2733}
   });
   window.addEventListener('load',refitAll);
   window.addEventListener('resize',function(){ data.forEach(function(d){ if(d.ta&&!d.el.hidden) fitMemo(d.ta); }); });
+
+  /* ---------- 📋 내 픽 복사 (1순위·2순위 + 메모) ---------- */
+  var copyBtn=document.getElementById('copyPicks'), copySum=document.getElementById('copySum');
+  var copySheet=document.getElementById('copySheet'), copySheetTa=document.getElementById('copySheetTa'),
+      copySheetX=document.getElementById('copySheetX');
+  var RLAB={}, TLAB={};
+  chipsR.forEach(function(c){ var k=c.getAttribute('data-r');
+    if(k!=='all'){ RLAB[k]=(c.childNodes[0]&&c.childNodes[0].nodeValue||'').trim(); } });
+  chipsT.forEach(function(c){ var k=c.getAttribute('data-t');
+    if(k!=='all'){ TLAB[k]=(c.childNodes[0]&&c.childNodes[0].nodeValue||'').trim(); } });
+  function catOf(d){
+    var b=d.el.querySelector('.badges .b.t');
+    return ((b&&b.textContent)||'').trim() || TLAB[d.t] || '';
+  }
+  function pickLine(d){
+    var parts=[d.name, RLAB[d.r]||'', catOf(d)].filter(function(s){ return !!s; });
+    var line='- '+parts.join(' | ');
+    var m=(memos[d.key]||'').replace(/\s+/g,' ').trim();
+    if(m) line+=' (메모: '+m+')';
+    return line;
+  }
+  function pickCounts(){
+    var n1=0,n2=0;
+    data.forEach(function(d){ if(favs[d.key]) n1++; if(hearts[d.key]) n2++; });
+    return {n1:n1,n2:n2};
+  }
+  function buildPickText(){
+    var one=[], two=[];
+    data.forEach(function(d){
+      if(favs[d.key]) one.push(pickLine(d));
+      if(hearts[d.key]) two.push(pickLine(d));
+    });
+    var out=[];
+    if(one.length) out.push('[⭐ 1순위 ('+one.length+'곳)]\n'+one.join('\n'));
+    if(two.length) out.push('[❤️ 2순위 ('+two.length+'곳)]\n'+two.join('\n'));
+    return {text:out.join('\n\n'), n1:one.length, n2:two.length};
+  }
+  /* clipboard API가 막햀을 때 쓰는 textarea + execCommand 폴백 */
+  function legacyCopy(txt){
+    var ok=false, ta=document.createElement('textarea');
+    ta.value=txt;
+    ta.setAttribute('readonly','');
+    ta.setAttribute('aria-hidden','true');
+    ta.style.cssText='position:fixed;top:0;left:0;width:2px;height:2px;margin:0;padding:0;'+
+      'border:0;outline:0;box-shadow:none;background:transparent;color:transparent;'+
+      'font-size:16px;line-height:1;z-index:9999;';
+    document.body.appendChild(ta);
+    try{
+      var sel=window.getSelection(), rng=document.createRange();
+      ta.focus();
+      rng.selectNodeContents(ta);
+      sel.removeAllRanges(); sel.addRange(rng);
+      ta.setSelectionRange(0, txt.length);
+      ok=document.execCommand('copy');
+      sel.removeAllRanges();
+    }catch(e){ ok=false; }
+    try{ ta.blur(); document.body.removeChild(ta); }catch(e){}
+    return ok;
+  }
+  function openCopySheet(txt){
+    if(!copySheet) return;
+    copySheetTa.value=txt;
+    copySheet.hidden=false;
+    try{ copySheetTa.focus(); copySheetTa.setSelectionRange(0, txt.length); }catch(e){}
+  }
+  function closeCopySheet(){ if(copySheet) copySheet.hidden=true; }
+  var copyT=null;
+  function copyFlash(ok,n1,n2){
+    if(copyBtn){
+      var lbl=copyBtn.querySelector('.lbl');
+      copyBtn.classList.toggle('done', !!ok);
+      if(lbl) lbl.textContent = ok ? '✅ 복사됨' : '내 픽 복사';
+      if(copyT) clearTimeout(copyT);
+      copyT=setTimeout(function(){
+        if(lbl) lbl.textContent='내 픽 복사';
+        copyBtn.classList.remove('done'); copyT=null;
+      },2600);
+    }
+    showToast( ok ? '✅ 복사됨 (1순위 '+n1+' · 2순위 '+n2+')' : '복사가 자동으로 안 됐어요 — 아래 내용을 길게 눌러 복사해 주세요', null);
+  }
+  if(copyBtn){
+    copyBtn.addEventListener('click',function(){
+      var b=buildPickText();
+      if(!b.n1 && !b.n2){ showToast('아직 선택한 1순위·2순위 장소가 없어요', null); return; }
+      function done(ok){
+        if(ok){ copyFlash(true,b.n1,b.n2); }
+        else { openCopySheet(b.text); copyFlash(false,b.n1,b.n2); }
+      }
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(b.text).then(function(){ done(true); },
+            function(){ done(legacyCopy(b.text)); });
+        } else { done(legacyCopy(b.text)); }
+      }catch(e){ done(legacyCopy(b.text)); }
+    });
+  }
+  if(copySheetX) copySheetX.addEventListener('click',closeCopySheet);
+  if(copySheet) copySheet.addEventListener('click',function(e){ if(e.target===copySheet) closeCopySheet(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeCopySheet(); });
+
   favOnly.addEventListener('click',function(){
     st.f=!st.f; render();
     if(st.f && window.scrollY>140) window.scrollTo({top:0,behavior:'smooth'});
@@ -1904,6 +2037,7 @@ footer b{color:#1f2733}
     });
     if(khOnly){ khOnly.querySelector('i').textContent=khN; khOnly.classList.toggle('on',st.k); }
     favClear.hidden=!st.f;
+    if(copySum){ var cc=pickCounts(); copySum.textContent='⭐ '+cc.n1+' · ❤️ '+cc.n2; }
     restoreWrap.hidden = hidNtot===0;
     hidNEl.textContent = hidNtot;
     var total=data.length-hidNtot;
