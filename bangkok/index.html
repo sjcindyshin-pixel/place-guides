@@ -198,6 +198,18 @@ footer b{color:#1f2733}
 /* --- 개인 메모 --- */
 .chip.mm{background:#fffdf3;border-color:#efe2bd;color:#8a5300}
 .chip.mm i{color:#b58a2a}
+/* --- 일정표에서 넘어온 장소(?place=) --- */
+.pnav{display:flex;align-items:center;gap:7px;margin:3px 12px 4px;padding:0 9px;min-height:29px;
+ background:#eef3ff;border:1px solid #d4e0fa;border-radius:10px;font-size:11px;font-weight:800;color:#1f3f7a}
+.pnav[hidden]{display:none}
+.pnav a{flex:0 0 auto;display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;
+ background:#fff;border:1px solid #cbd9f5;color:#1f3f7a;text-decoration:none;font-size:10.5px;font-weight:800}
+.pnav a:active{background:#e6eeff}
+.pnav span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:#3a5687}
+.card.pin{border-color:#2563eb;
+ box-shadow:0 0 0 3px rgba(37,99,235,.16),0 12px 26px -18px rgba(37,99,235,.75)}
+.card.pin h3::after{content:'📖 정보카드';margin-left:6px;padding:1px 5px;border-radius:6px;
+ background:#eaf1ff;color:#2563eb;font-size:9.5px;font-weight:800;letter-spacing:0;vertical-align:middle}
 .chip.mm.on{background:#f0b429;border-color:#d99f16;color:#3a2a00}
 .chip.mm.on i{color:#fff6d8}
 .memo{position:relative;margin:9px 0 0}
@@ -264,6 +276,7 @@ footer b{color:#1f2733}
     <input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="상호명 · 메뉴 · 지역 검색" autocomplete="off" autocapitalize="off" spellcheck="false">
     <button id="clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
   </div>
+  <div class="pnav" id="pnav" hidden><a href="../bangkok-plan/" id="pnavBack">← 일정표</a><span id="pnavName">정보카드</span></div>
 </div>
 <header>
   <div class="row" id="rowF" aria-label="빠른 필터"><button class="chip fav" id="favOnly" type="button" aria-pressed="false">⭐ 1순위 <i>0</i></button><button class="chip hrt" id="heartOnly" type="button" aria-pressed="false">❤️ 2순위 <i>0</i></button><button class="chip mm" id="memoOnly" type="button" aria-pressed="false">📝 메모 <i>0</i></button><button class="chip kh" id="khOnly" type="button" aria-pressed="false">🎬 쿤호 픽 <i>17</i></button><button class="chip clr" id="favClear" type="button" hidden>전체 해제</button></div>
@@ -1638,7 +1651,8 @@ footer b{color:#1f2733}
   var chipsP=[].slice.call(document.querySelectorAll('.chip[data-p]'));
   var q=document.getElementById('q'), clr=document.getElementById('clear'), cnt=document.getElementById('cnt');
   var empty=document.getElementById('empty');
-  var st={r:new Set(),t:new Set(),p:new Set(),q:'',f:false,h:false,k:false,m:false,rgOpen:false};
+  var st={r:new Set(),t:new Set(),p:new Set(),q:'',f:false,h:false,k:false,m:false,rgOpen:false,pin:''};
+  var pnav=document.getElementById('pnav'), pnavName=document.getElementById('pnavName');
   function selOn(set,k){ return k==='all' ? set.size===0 : set.has(k); }
   function passSel(set,v){ return set.size===0 || set.has(v); }
   function toggleSel(set,k){ if(k==='all'){ set.clear(); } else if(set.has(k)){ set.delete(k); } else { set.add(k); } }
@@ -1953,16 +1967,22 @@ footer b{color:#1f2733}
     var sch=!!st.q;                 /* 검색어가 있으면 칩 필터는 잠시 무시하고 숨긴 곳만 빼고 전체에서 찾는다 */
     var con=(st.r.size||st.t.size||st.p.size||st.f||st.h||st.k||st.m);
     data.forEach(function(d){
-      var ok=sch ? qmatch(d)
-             : passSel(st.r,d.r)&&passSel(st.t,d.t)
-               &&passSel(st.p,d.p)&&qmatch(d);
-      if(ok && !sch){
-        if(st.f) ok=!!favs[d.key];
-        if(ok && st.h) ok=!!hearts[d.key];
-        if(ok && st.k) ok=!!d.kh;
-        if(ok && st.m) ok=hasMemo(d.key);
+      var ok;
+      if(st.pin){
+        /* 일정표에서 넘어온 장소 — 필터·숨김과 상관없이 그 카드만 띄운다 */
+        ok=(d.key===st.pin);
+      } else {
+        ok=sch ? qmatch(d)
+               : passSel(st.r,d.r)&&passSel(st.t,d.t)
+                 &&passSel(st.p,d.p)&&qmatch(d);
+        if(ok && !sch){
+          if(st.f) ok=!!favs[d.key];
+          if(ok && st.h) ok=!!hearts[d.key];
+          if(ok && st.k) ok=!!d.kh;
+          if(ok && st.m) ok=hasMemo(d.key);
+        }
+        if(ok && hidden[d.key]) ok=false;
       }
-      if(ok && hidden[d.key]) ok=false;
       d.el.hidden=!ok;
       if(ok) shown++;
       if(hidden[d.key]) hidNtot++;
@@ -2041,8 +2061,9 @@ footer b{color:#1f2733}
     restoreWrap.hidden = hidNtot===0;
     hidNEl.textContent = hidNtot;
     var total=data.length-hidNtot;
-    cnt.innerHTML = (shown===total ? (total+'곳') : (shown+' / '+total+'곳')) +
-      (sch && con ? ' <b style="font-weight:700;color:#8d95a3">· 전체 검색</b>' : '');
+    cnt.innerHTML = st.pin ? '정보카드 1곳'
+      : ((shown===total ? (total+'곳') : (shown+' / '+total+'곳')) +
+         (sch && con ? ' <b style="font-weight:700;color:#8d95a3">· 전체 검색</b>' : ''));
     empty.hidden = shown!==0;
     if(shown===0){
       var favAll=0; for(var fk in favs){ if(!hidden[fk]) favAll++; }
@@ -2059,6 +2080,7 @@ footer b{color:#1f2733}
     }
   }
   function setQ(v){
+    exitPin();
     st.q=v.toLowerCase().replace(/\s+/g,' ').trim();
     clr.hidden = !v;
     render();
@@ -2228,6 +2250,85 @@ footer b{color:#1f2733}
   render();
   window.addEventListener('load',function(){ render(); setTimeout(checkAll,300); });
   setTimeout(checkAll,700);
+
+  /* ---------- 일정표에서 바로 열기: ?place= / #place= / ?q= ---------- */
+  function urlParams(){
+    var out={};
+    function put(kv){
+      if(!kv) return;
+      var i=kv.indexOf('='), k=(i<0?kv:kv.slice(0,i)).replace(/^[?#]/,''), v=(i<0?'':kv.slice(i+1));
+      try{ v=decodeURIComponent(v.replace(/\+/g,' ')); }catch(e){}
+      k=k.trim(); v=String(v).replace(/\s+/g,' ').trim();
+      if((k==='place'||k==='q') && !out[k]) out[k]=v;
+    }
+    var s=(location.search||'').replace(/^\?/,'');
+    if(s) s.split('&').forEach(put);
+    var h=(location.hash||'').replace(/^#/,'');
+    if(h && h.indexOf('=')>0) h.split('&').forEach(put);
+    return out;
+  }
+  function normName(v){ return String(v==null?'':v).replace(/\s+/g,' ').trim().toLowerCase(); }
+  function matchPlace(v){
+    var n=normName(v), i, nm;
+    if(!n) return null;
+    for(i=0;i<data.length;i++){ if(normName(data[i].name)===n) return data[i]; }
+    var base=normName(n.replace(/\s*\(.*?\)\s*$/,''));   /* 괄호 부연을 뗀 이름으로 한 번 더 */
+    if(base && base!==n){ for(i=0;i<data.length;i++){ if(normName(data[i].name)===base) return data[i]; } }
+    for(i=0;i<data.length;i++){                              /* 마지막으로 부분 일치 */
+      nm=normName(data[i].name);
+      if(nm && (nm.indexOf(n)>=0 || n.indexOf(nm)>=0)) return data[i];
+    }
+    return null;
+  }
+  function exitPin(clearBox){
+    if(!st.pin) return;
+    st.pin='';
+    if(pnav) pnav.hidden=true;
+    data.forEach(function(x){ x.el.classList.remove('pin'); });
+    if(clearBox){ q.value=''; st.q=''; clr.hidden=true; }
+  }
+  function pinFocus(d){
+    data.forEach(function(x){ x.el.classList.remove('pin'); });
+    d.el.classList.add('pin');
+    if(!d.el.classList.contains('open')){
+      d.el.classList.add('open');
+      var m=d.el.querySelector('.more');
+      if(m){ m.hidden=false; m.textContent='접기 ▴'; }
+    }
+    function go(){
+      var head=document.querySelector('.stickyhead');
+      var off=(head?head.getBoundingClientRect().height:0)+6;
+      var y=d.el.getBoundingClientRect().top+((window.pageYOffset!=null)?window.pageYOffset:0)-off;
+      if(!(y>=0)) y=0;
+      try{ window.scrollTo(0,y); }catch(e){}
+    }
+    requestAnimationFrame(go);
+    setTimeout(go,320);
+  }
+  function showPin(d){
+    st.r.clear(); st.t.clear(); st.p.clear();
+    st.f=st.h=st.k=st.m=false;      /* 걸려 있던 필터를 전체로 되돌린다 */
+    st.pin=d.key; st.q='';
+    q.value=d.name; clr.hidden=false;
+    if(pnav){ pnav.hidden=false; pnavName.textContent=d.name+' · 정보카드'; }
+    render();
+    pinFocus(d);
+  }
+  /* 필터 칩을 누르면 정보카드 모드에서 빠져나와 평소처럼 찾아본다 */
+  document.addEventListener('click',function(e){
+    if(!st.pin || !e.target || !e.target.closest) return;
+    if(e.target.closest('.chip, .areatog')){ exitPin(true); }
+  },true);
+  (function(){
+    var pr=urlParams(), raw=pr.place||'';
+    if(raw){
+      var hit=matchPlace(raw);
+      if(hit){ showPin(hit); return; }
+      q.value=raw; setQ(raw);      /* 일치하는 샵이 없으면 검색어로만 채운다 */
+      return;
+    }
+    if(pr.q){ q.value=pr.q; setQ(pr.q); }
+  })();
   window.__ok=true;
 })();
 </script>
