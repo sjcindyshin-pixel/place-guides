@@ -197,6 +197,46 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
   font-weight:800;font-size:14.5px;letter-spacing:-.3px;display:flex;align-items:center;gap:5px;
   box-shadow:0 4px 14px rgba(25,31,40,.16)}
 .fab2:active{transform:scale(.97);background:#f2f4f6}
+/* 📷 캡처 · 📋 문자 · + 지출 기록 3버튼이 390px에서 겹치지 않게 */
+#fabCap{background:#fff;color:#1f5fd0;border:1px solid #d9e6fb}
+#fabCap:active{background:#eef4ff}
+body.cap-open .fabrow{opacity:.55}
+body.cap-open .fabrow>*{pointer-events:none}
+
+/* 원터치 캡처 진행 배너 */
+.cappro{position:fixed;left:0;right:0;z-index:36;bottom:calc(146px + env(safe-area-inset-bottom));
+  display:none;justify-content:center;padding:0 14px;pointer-events:none}
+.cappro.show{display:flex}
+.cappro .cpbox{pointer-events:auto;width:100%;max-width:430px;display:flex;align-items:center;gap:11px;
+  background:#191f28;color:#fff;border-radius:16px;padding:11px 13px;box-shadow:0 12px 30px rgba(15,22,33,.34)}
+.cappro .cpspin{width:20px;height:20px;border-radius:50%;flex:none;
+  border:2.5px solid rgba(255,255,255,.26);border-top-color:#6aa8ff;animation:cpspin .85s linear infinite}
+@keyframes cpspin{to{transform:rotate(360deg)}}
+.cappro .cpmain{flex:1;min-width:0}
+.cappro .cpt{font-size:12.8px;font-weight:800;letter-spacing:-.2px;line-height:1.35}
+.cappro .cpbar{height:3px;border-radius:2px;background:rgba(255,255,255,.16);margin:6px 0 5px;overflow:hidden}
+.cappro .cpbar i{display:block;height:100%;width:3%;background:#6aa8ff;border-radius:2px;transition:width .28s ease}
+.cappro .cps{font-size:10.6px;font-weight:700;color:#a9b6c6;line-height:1.35}
+.cappro .cpskip{flex:none;height:34px;padding:0 11px;border-radius:10px;background:rgba(255,255,255,.14);
+  color:#fff;font-size:11.5px;font-weight:800;letter-spacing:-.2px}
+.cappro .cpskip:active{background:rgba(255,255,255,.26)}
+
+/* 기록 시트 안 OCR 안내 */
+.ocrbox{border:1px solid #cfe3ff;background:#f2f7ff;border-radius:14px;padding:11px 12px;margin:0 0 12px}
+.ocrbox .ocrt{font-size:12.5px;font-weight:800;color:#1f5fd0;line-height:1.5;letter-spacing:-.2px}
+.ocrbox .ocrs{font-size:11px;font-weight:700;color:#6b8bb3;margin-top:6px;line-height:1.4}
+.ocrcands{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:7px}
+.ocrcands .ocl{font-size:10.5px;font-weight:800;color:#7f93ad}
+.ocrc{height:32px;max-width:100%;padding:0 10px;border-radius:9px;background:#fff;border:1px solid #d8e4f4;
+  color:#3e4a59;font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ocrc.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.ocrraw{margin-top:9px}
+.ocrraw summary{font-size:11px;font-weight:800;color:#7f93ad;cursor:pointer;list-style:none;outline:none}
+.ocrraw summary::-webkit-details-marker{display:none}
+.ocrraw summary:before{content:'▸ '}
+.ocrraw[open] summary:before{content:'▾ '}
+.ocrraw pre{margin:6px 0 0;font-size:10.5px;line-height:1.45;color:#5c6a7a;white-space:pre-wrap;word-break:break-all;
+  max-height:130px;overflow:auto;background:#fff;border:1px solid #e2eaf5;border-radius:9px;padding:8px 9px}
 
 /* tabbar */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.95);
@@ -382,12 +422,20 @@ body.lb-open .topbar,body.lb-open .main,body.lb-open .fabrow,body.lb-open .tabba
 .lbfoot button.danger{background:rgba(240,68,82,.2);color:#ff9aa4}
 .lbfoot button.danger.armed{background:var(--red);color:#fff}
 
+@media (max-width:430px){
+  .fabrow{gap:6px}
+  .fab{padding:0 15px;font-size:14.5px}
+  .fab2{padding:0 11px;font-size:13.5px}
+  .fab2 .em{font-size:15px;margin-right:-1px}
+}
 @media (max-width:360px){
   .big{font-size:29px}
   .pill .pv{font-size:17px}
   .chip{padding:9px 11px;font-size:13px}
-  .fab{padding:0 16px;font-size:14.5px}
-  .fab2{padding:0 12px;font-size:13.5px}
+  .fabrow{gap:5px;padding:0 12px}
+  .fab{padding:0 12px;font-size:13.5px;letter-spacing:-.4px}
+  .fab2{padding:0 9px;font-size:12.5px;letter-spacing:-.4px}
+  .fab2 .em{font-size:14px}
 }
 </style>
 </head>
@@ -398,9 +446,24 @@ body.lb-open .topbar,body.lb-open .main,body.lb-open .fabrow,body.lb-open .tabba
 <main class="main" id="view"></main>
 
 <div class="fabrow" id="fabrow">
-  <button class="fab2" id="fabSms" data-action="smsOpen">📋 문자</button>
+  <button class="fab2" id="fabCap" data-action="capOpen" aria-label="스크린샷 찍어 지출로 기록"><span class="em">📷</span> 캡처</button>
+  <button class="fab2" id="fabSms" data-action="smsOpen"><span class="em">📋</span> 문자</button>
   <button class="fab" id="fab" data-action="newEntry"><span class="plus">+</span>지출 기록</button>
 </div>
+
+<div class="cappro" id="capProg" aria-live="polite">
+  <div class="cpbox">
+    <div class="cpspin" aria-hidden="true"></div>
+    <div class="cpmain">
+      <div class="cpt" id="capProgTitle">📷 캡처에서 금액 읽는 중…</div>
+      <div class="cpbar"><i id="capProgBar"></i></div>
+      <div class="cps" id="capProgSub"></div>
+    </div>
+    <button class="cpskip" id="capSkipBtn" data-action="capSkip">직접 입력</button>
+  </div>
+</div>
+
+<input type="file" id="capInput" class="filehid" accept="image/*" aria-label="캡처 이미지 선택">
 
 <nav class="tabbar" id="tabbar">
   <div class="tb">
@@ -448,7 +511,7 @@ body.lb-open .topbar,body.lb-open .main,body.lb-open .fabrow,body.lb-open .tabba
    일일 지출 트래킹 — 지출 기록은 이 기기의 localStorage에, 스크린샷 사진은 IndexedDB에만 저장됩니다.
    ============================================================ */
 
-var VERSION = '1.2.0';
+var VERSION = '1.3.0';
 var KEY = 'spending.tracker.v1';
 
 var CATS = [
@@ -679,7 +742,10 @@ function dataUrlToBlob(u){
   for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
   return new Blob([arr], {type:mime});
 }
-function compressImage(file){
+function compressImage(file, opts){
+  opts = opts || {};
+  var maxEdge = opts.max || SS_MAX;
+  var quality = opts.q || SS_Q;
   return new Promise(function(resolve, reject){
     if (!file || !/^image\//i.test(file.type || '')){ reject(new Error('not-image')); return; }
     var url;
@@ -697,7 +763,7 @@ function compressImage(file){
         var w = img.naturalWidth || img.width || 0;
         var h = img.naturalHeight || img.height || 0;
         if (!w || !h) throw new Error('size');
-        var sc = Math.min(1, SS_MAX / Math.max(w, h));
+        var sc = Math.min(1, maxEdge / Math.max(w, h));
         var cw = Math.max(1, Math.round(w * sc));
         var ch = Math.max(1, Math.round(h * sc));
         var canvas = document.createElement('canvas');
@@ -712,9 +778,9 @@ function compressImage(file){
           finish(resolve, { blob:blob, w:cw, h:ch, srcW:w, srcH:h });
         };
         if (canvas.toBlob){
-          canvas.toBlob(function(b){ ok(b); }, 'image/jpeg', SS_Q);
+          canvas.toBlob(function(b){ ok(b); }, 'image/jpeg', quality);
         } else {
-          ok(dataUrlToBlob(canvas.toDataURL('image/jpeg', SS_Q)));
+          ok(dataUrlToBlob(canvas.toDataURL('image/jpeg', quality)));
         }
       }catch(e){ finish(reject, e); }
     };
@@ -1201,7 +1267,7 @@ function weekHTML(){
   '<div class="ghead"><b>' + weekWord + ' 기록</b><span class="sum num">' + st.list.length + '건 · ' + won(st.spent) + '</span></div>' +
   (list.length ? listHTML(list) :
     '<section class="card empty"><div class="ei">🧾</div><div class="et">' + (isCur ? '아직 기록이 없어요' : weekWord + '에는 기록이 없어요') + '</div>' +
-    '<div class="es">금액만 넣으면 바로 기록되는 3초 입력.<br>카드 문자는 <b>📋 문자</b>, 카드 메일은 설정의 <b>이메일 동기화</b>로도 쌓여요.</div></section>') +
+    '<div class="es">금액만 넣으면 바로 기록되는 3초 입력.<br>카드 문자는 <b>📋 문자</b>, 카드 승인 화면은 <b>📷 캡처</b>, 카드 메일은 설정의 <b>이메일 동기화</b>로도 쌓여요.</div></section>') +
   '<p class="hint">항목을 누르면 금액·카테고리·날짜를 고치거나 삭제할 수 있어요. 📷 배지를 누르면 스크린샷을 크게 봐요.</p>';
 }
 
@@ -1379,7 +1445,7 @@ function settingsHTML(){
     '<div class="srow"><div class="sl">기록</div><div class="sd" style="margin:0;font-size:13.5px;font-weight:800;color:#191f28">' + count + '건 · ' + won(totalAll) + '</div></div>' +
     '<div class="srow"><div class="sl">📸 스크린샷</div><div class="sd" style="margin:0;font-size:13.5px;font-weight:800;color:#191f28">' + shotCount() + '장 저장됨</div></div>' +
     '<div class="srow"><div class="sl">마지막 저장</div><div class="sd" style="margin:0;font-size:13px;font-weight:800;color:#191f28">' + lastStr + '</div></div>' +
-    '<p class="note" style="margin:14px 0 0">🔒 입력한 지출 기록과 설정은 <b>이 기기 브라우저(localStorage)</b>에, 📸 스크린샷 사진은 <b>이 기기의 IndexedDB</b>에만 저장돼요. 서버로 보내지 않고, 이 사이트는 공개 저장소라 개인 기록이 페이지에 올라가지 않아요. 브라우저 데이터를 지우거나 기기를 바꾸면 사라지니 가끔 JSON으로 백업해 주세요 (사진은 백업 파일에 담기지 않아요).</p>' +
+    '<p class="note" style="margin:14px 0 0">🔒 입력한 지출 기록과 설정은 <b>이 기기 브라우저(localStorage)</b>에, 📸 스크린샷 사진은 <b>이 기기의 IndexedDB</b>에만 저장돼요. 서버로 보내지 않고, 이 사이트는 공개 저장소라 개인 기록이 페이지에 올라가지 않아요. 📷 캡처의 글자 인식(OCR)도 사진을 밖으로 보내지 않고 기기 안에서만 하고, 인식 엔진·한국어 데이터만 공개 CDN에서 내려받아요. 브라우저 데이터를 지우거나 기기를 바꾸면 사라지니 가끔 JSON으로 백업해 주세요 (사진은 백업 파일에 담기지 않아요).</p>' +
   '</section>' +
 
   '<p class="hint" style="text-align:center;margin:18px 0 4px">일일 지출 트래킹 v' + VERSION + '</p>';
@@ -1397,7 +1463,7 @@ function render(){
 }
 
 /* ---------- sheet ---------- */
-function openSheet(id, dateOverride){
+function openSheet(id, dateOverride, prefill){
   smsRows = null;
   var editing = null;
   if (id){
@@ -1406,8 +1472,18 @@ function openSheet(id, dateOverride){
   }
   var today = ymd(todayD());
   draft = editing
-    ? { id:editing.id, amount:editing.amount, category:editing.category, method:editing.method, date:editing.date, memo:editing.memo || '', shot:newShotState() }
-    : { id:null, amount:0, category:'식비', method:'신용(일시불)', date: dateOverride || today, memo:'', shot:newShotState() };
+    ? { id:editing.id, amount:editing.amount, category:editing.category, method:editing.method, date:editing.date, memo:editing.memo || '', shot:newShotState(), ocr:null }
+    : { id:null, amount:0, category:'식비', method:'신용(일시불)', date: dateOverride || today, memo:'', shot:newShotState(), ocr:null };
+  if (prefill){
+    // 📷 캡처가 읽은 값 — 스크린샷 첨부 + 금액·가맹점·카테고리·날짜를 미리 채운다
+    if (prefill.shot) draft.shot = prefill.shot;
+    if (prefill.amount > 0) draft.amount = Math.min(999999999, Math.round(prefill.amount));
+    if (prefill.category) draft.category = canonCategory(prefill.category);
+    if (prefill.method) draft.method = canonMethod(prefill.method);
+    if (prefill.date && parseYmd(prefill.date)) draft.date = prefill.date;
+    if (prefill.memo != null) draft.memo = String(prefill.memo).slice(0, 60);
+    if (prefill.ocr) draft.ocr = prefill.ocr;
+  }
   if (editing && ssIndex[editing.id]){ draft.shot.existing = true; }
 
   var amtVal = draft.amount ? money(draft.amount) : '';
@@ -1423,6 +1499,7 @@ function openSheet(id, dateOverride){
   '<div class="shd"><div class="handle"></div><div class="shtitle"><h2>' + (editing ? '지출 수정' : '지출 기록') + '</h2>' +
     '<button class="x" data-action="closeSheet" aria-label="닫기">✕</button></div></div>' +
   '<div class="sbody">' +
+    (draft.ocr ? ocrBannerHTML() : '') +
     '<div class="amtrow" id="amtrow"><input id="amt" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="' + amtVal + '" aria-label="금액"><span class="w">원</span></div>' +
     '<div class="quick">' +
       [1000,5000,10000,30000,50000].map(function(v){ return '<button class="qbtn" data-action="quick" data-v="' + v + '">+' + money(v) + '</button>'; }).join('') +
@@ -1453,9 +1530,10 @@ function openSheet(id, dateOverride){
   document.body.style.overflow = 'hidden';
   syncSheetViewport();
   var input = $('#amt');
-  if (input){
+  if (input && !(draft.amount > 0)){
     try{ input.focus({preventScroll:true}); }catch(e){ input.focus(); }
-    if (draft.amount) { input.setSelectionRange(input.value.length, input.value.length); }
+  } else if (input){
+    input.setSelectionRange(input.value.length, input.value.length);
   }
   if (editing && draft.shot.existing) hydrateShot(editing.id);
 }
@@ -2128,6 +2206,407 @@ function smsSave(){
   toast('✅ ' + res.added.length + '건 (' + won(sum(res.added)) + ') 저장했어요', { ms:5200 });
 }
 
+/* ============================================================
+   📷 원터치 캡처 — 기기 안에서만 OCR (Tesseract.js CDN, kor+eng)
+   사진은 서버로 보내지 않고, 압축한 이미지는 IndexedDB에만 붙는다.
+   ============================================================ */
+var TESS_CDN = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+var OCR_LANGS = 'kor+eng';
+var OCR_TIMEOUT_MS = 32000;
+var CAP_TOTAL_MS = 36000;   // 워커 생성까지 포함한 전체 제한 — 넘으면 사진만 붙여 열어 준다
+var OCR_HINT = '처음 한 번은 한국어 인식 데이터(약 7MB)를 내려받아요 · 사진은 기기 안에서만 처리돼요';
+
+var tessLibP = null;     // Tesseract 라이브러리 로드 약속
+var ocrWorkerP = null;   // kor+eng 워커 (한 번 만들면 재사용)
+var ocrLogger = null;    // 지금 작업의 진행 콜백
+var capBusy = false;
+var capJob = 0;
+var capDraft = null;     // 진행 중인 캡처 { blob, url, w, h, size, name }
+var capCompP = null;     // 압축 약속 (건너뛰기 때 재사용)
+var capGuard = null;     // 전체 시간 초과 감시
+var ocrWarmed = false;   // 인식 엔진을 이미 만들었나 (안내 문구용)
+
+/* 화면 상단(시간·배터리)·표 머리말·번호 같은 OCR 잡음줄 */
+var OCR_NOISE = [
+  /^\d{1,2}:\d{2}\s*(?:오전|오후)?\s*(?:5G|LTE|4G|5G\+)?\s*\d{0,3}\s*%?$/i,
+  /^(?:5G|LTE|4G|Wi-?Fi|배터리)$/i,
+  /^(?:결제|승인|거래|이용|상세)\s*(?:상세|내역|완료|성공|정보)?$/,
+  /^(?:카드)\s*(?:번호|종류)?$/,
+  /^(?:카드\s*)?(?:번호|승인|거래|영수증|전표|가맹)\s*번호/,
+  /이용해\s*주셔서|감사합니다|문의\s*[:：]|고객센터/
+];
+
+function loadTessLib(){
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  if (tessLibP) return tessLibP;
+  tessLibP = new Promise(function(resolve, reject){
+    var s = document.createElement('script');
+    var done = false;
+    var t = setTimeout(function(){ finish(reject, new Error('lib-timeout')); }, 18000);
+    function finish(fn, v){ if (done) return; done = true; clearTimeout(t); fn(v); }
+    s.src = TESS_CDN;
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    s.onload = function(){ if (window.Tesseract) finish(resolve, window.Tesseract); else finish(reject, new Error('lib')); };
+    s.onerror = function(){ finish(reject, new Error('lib')); };
+    document.head.appendChild(s);
+  });
+  tessLibP.catch(function(){ tessLibP = null; });
+  return tessLibP;
+}
+function getOcrWorker(){
+  if (ocrWorkerP) return ocrWorkerP;
+  ocrWorkerP = loadTessLib().then(function(T){
+    return T.createWorker(OCR_LANGS, 1, {
+      logger: function(m){ if (ocrLogger){ try{ ocrLogger(m); }catch(e){} } },
+      errorHandler: function(){}
+    }).then(function(w){ ocrWarmed = true; return w; });
+  });
+  ocrWorkerP.catch(function(){ ocrWorkerP = null; });
+  return ocrWorkerP;
+}
+function dropOcrWorker(){
+  var p = ocrWorkerP;
+  ocrWorkerP = null;
+  ocrLogger = null;
+  if (!p) return;
+  p.then(function(w){ try{ w.terminate(); }catch(e){} }).catch(function(){});
+}
+function ocrRecognize(blob, onProg){
+  ocrLogger = onProg || null;
+  var run = getOcrWorker().then(function(w){ return w.recognize(blob); }).then(function(res){
+    ocrLogger = null;
+    return (res && res.data && typeof res.data.text === 'string') ? res.data.text : '';
+  }, function(err){ ocrLogger = null; throw err; });
+  return new Promise(function(resolve, reject){
+    var t = setTimeout(function(){ dropOcrWorker(); reject(new Error('timeout')); }, OCR_TIMEOUT_MS);
+    run.then(function(v){ clearTimeout(t); resolve(v); }, function(e){ clearTimeout(t); reject(e); });
+  });
+}
+function ocrHint(){
+  return ocrWarmed ? '사진은 기기 안에서만 처리돼요 · 다음 캡처부터는 더 빨라요' : OCR_HINT;
+}
+function capProg(show, title, sub, pct){
+  var el = $('#capProg');
+  if (!el) return;
+  if (!show){ el.classList.remove('show'); document.body.classList.remove('cap-open'); return; }
+  el.classList.add('show');
+  document.body.classList.add('cap-open');
+  if (title != null && $('#capProgTitle')) $('#capProgTitle').textContent = title;
+  if (sub != null && $('#capProgSub')) $('#capProgSub').textContent = sub;
+  var bar = $('#capProgBar');
+  if (bar) bar.style.width = Math.max(3, Math.min(100, Math.round(pct == null ? 6 : pct))) + '%';
+}
+function ocrStageText(m){
+  var st = String((m && m.status) || '');
+  var p = (m && typeof m.progress === 'number') ? m.progress : 0;
+  if (/loading tesseract core/.test(st)) return ['📷 인식 엔진 준비 중…', 10 + p * 10];
+  if (/initializing tesseract/.test(st)) return ['📷 인식 엔진 켜는 중…', 20 + p * 8];
+  if (/loading language|downloading/.test(st)) return ['📷 한국어 인식 데이터 내려받는 중…', 28 + p * 40];
+  if (/initializing api/.test(st)) return ['📷 언어 데이터 준비 중…', 68 + p * 10];
+  if (/recognizing/.test(st)) return ['📷 캡처에서 금액 읽는 중…', 78 + p * 20];
+  return ['📷 캡처에서 금액 읽는 중…', 8];
+}
+
+function openCapturePicker(){
+  var input = $('#capInput');
+  if (!input) return;
+  try{ input.value = ''; }catch(e){}
+  input.click();
+}
+function capClearGuard(){
+  if (capGuard){ clearTimeout(capGuard); capGuard = null; }
+}
+function onCapFile(e){
+  var input = e.target;
+  var f = input && input.files ? input.files[0] : null;
+  try{ input.value = ''; }catch(err){}
+  if (!f) return;
+  if (!/^image\//i.test(f.type || '')){
+    toast('이미지 파일만 고를 수 있어요', {undo:false, tone:'warn', ms:3000});
+    return;
+  }
+  if (f.size > 25 * 1024 * 1024){
+    toast('25MB 이하 이미지를 골라 주세요', {undo:false, tone:'warn', ms:3200});
+    return;
+  }
+  if (capBusy){
+    toast('지금 캡처를 읽고 있어요 · 잠시만요', {undo:false, ms:2400});
+    return;
+  }
+  capBusy = true;
+  var job = ++capJob;
+  hideToast();
+  capProg(true, '📷 캡처 준비 중…', ocrHint(), 6);
+
+  var cap = { blob:null, url:null, w:0, h:0, size:0, name:'' };
+  capDraft = cap;
+  var compP = compressImage(f).then(function(out){   // IndexedDB용 압축
+    cap.blob = out.blob;
+    cap.url = URL.createObjectURL(out.blob);
+    cap.w = out.w;
+    cap.h = out.h;
+    cap.size = out.blob.size;
+    cap.name = String(f.name || '캡처').replace(/\.[^.]+$/, '').slice(0, 40) || '캡처';
+    return out;
+  });
+  capCompP = compP;
+  // 글자 인식은 원본에 가까운 사본으로 — 저장용 압축(1200px)은 글자가 작아져 오인식이 생긴다
+  var ocrP = compressImage(f, { max: 2400, q: 0.92 });
+  var libP = getOcrWorker();           // CDN + 언어 데이터를 동시에 내려받기 시작
+
+  capClearGuard();
+  capGuard = setTimeout(function(){    // 너무 오래 걸리면 에러 대신 직접 입력으로
+    if (job !== capJob) return;
+    capBusy = false;
+    capJob++;
+    capDraft = null;
+    capCompP = null;
+    capProg(false);
+    dropOcrWorker();
+    openCaptureSheet(cap, null);
+  }, CAP_TOTAL_MS);
+
+  Promise.all([ocrP, libP]).then(function(arr){
+    if (job !== capJob) return null;
+    capProg(true, '📷 캡처에서 금액 읽는 중…', ocrHint(), 76);
+    return ocrRecognize(arr[0].blob, function(m){
+      var s = ocrStageText(m);
+      capProg(true, s[0], ocrHint(), s[1]);
+    });
+  }).then(function(txt){
+    if (job !== capJob) return;
+    capBusy = false;
+    capDraft = null;
+    capCompP = null;
+    capClearGuard();
+    capProg(false);
+    var parsed = null;
+    if (txt && String(txt).replace(/\s/g, '').length >= 4){
+      parsed = parseCaptureText(txt);
+    }
+    openCaptureSheet(cap, parsed);
+  }).catch(function(){
+    if (job !== capJob) return;
+    capBusy = false;
+    capDraft = null;
+    capCompP = null;
+    capClearGuard();
+    capProg(false);
+    openCaptureSheet(cap, null);   // OCR이 실패해도 사진은 붙은 채로 열어 직접 입력
+  });
+}
+function capSkip(){
+  if (!capBusy) return;
+  capProg(false);
+  if (capDraft && capDraft.blob){ finishCapSkip(); return; }
+  if (capCompP) capCompP.then(finishCapSkip, finishCapSkip);
+  else finishCapSkip();
+}
+function finishCapSkip(){
+  capBusy = false;
+  capClearGuard();
+  capJob++;                 // 진행 중인 OCR 결과는 버린다
+  var cap = capDraft;
+  capDraft = null;
+  capCompP = null;
+  if (cap && cap.blob){
+    openCaptureSheet(cap, null);
+  } else {
+    toast('캡처를 건너뛰었어요 · 금액을 직접 넣어 주세요', {undo:false, ms:2600});
+    openSheet(null);
+  }
+}
+function openCaptureSheet(cap, parsed){
+  var shot = null;
+  if (cap && cap.blob){
+    shot = { blob:cap.blob, url:cap.url, name:cap.name, size:cap.size, w:cap.w, h:cap.h, existing:false, removed:false };
+  }
+  var prefill = { shot:shot };
+  var picked = null;
+  if (parsed && parsed.cands && parsed.cands.length){
+    var idx = parsed.pick || 0;
+    picked = parsed.cands[idx];
+    prefill.amount = picked.amount;
+    prefill.category = picked.category;
+    prefill.method = picked.method;
+    prefill.date = picked.date;
+    prefill.memo = picked.memo;
+    prefill.ocr = { text:parsed.text, cands:parsed.cands, pick:idx, isVoid:parsed.isVoid };
+  }
+  openSheet(null, undefined, prefill);
+  if (picked && picked.amount > 0){
+    toast('📷 ' + won(picked.amount) + (picked.memo ? ' · ' + picked.memo : '') + ' 읽었어요 · 확인하고 저장하세요', {undo:false, ms:4600});
+  } else if (prefill.ocr){
+    toast('금액을 확실히 못 읽었어요 · 사진은 붙여 뒀으니 금액만 넣어 주세요', {undo:false, tone:'warn', ms:4800});
+  } else {
+    toast('사진을 읽지 못했어요 · 금액만 넣어 저장할 수 있어요', {undo:false, tone:'warn', ms:4400});
+  }
+}
+function ocrBannerHTML(){
+  var o = draft && draft.ocr;
+  if (!o) return '';
+  var note = o.isVoid
+    ? '⚠️ 취소 문자로 보여요 — 저장 전에 금액을 확인해 주세요'
+    : '📷 캡처에서 읽은 값이에요 — 금액과 가맹점만 확인하고 <b>저장</b>을 누르면 돼요';
+  var cands = '';
+  if (o.cands && o.cands.length > 1){
+    cands = '<div class="ocrs">결제 내역이 여러 건으로 보이면 눌러서 바꿔 주세요</div>' +
+      '<div class="ocrcands"><span class="ocl">읽은 후보</span>' +
+      o.cands.slice(0, 4).map(function(c, i){
+        var lab = money(c.amount) + '원' + (c.memo ? ' · ' + (c.memo.length > 11 ? c.memo.slice(0, 11) + '…' : c.memo) : '');
+        return '<button class="ocrc' + (i === (o.pick || 0) ? ' on' : '') + '" data-action="ocrPick" data-idx="' + i + '">' + esc(lab) + '</button>';
+      }).join('') + '</div>';
+  }
+  var raw = o.text ? '<details class="ocrraw"><summary>읽은 글자 보기</summary><pre>' + esc(String(o.text).slice(0, 1400)) + '</pre></details>' : '';
+  return '<div class="ocrbox"><div class="ocrt">' + note + '</div>' + cands + raw + '</div>';
+}
+function setChipByAttr(sel, attr, val){
+  var list = document.querySelectorAll(sel);
+  for (var i = 0; i < list.length; i++){
+    list[i].classList.toggle('on', list[i].getAttribute(attr) === val);
+  }
+}
+function applyOcrPick(i){
+  var o = draft && draft.ocr;
+  if (!o || !o.cands || !o.cands[i]) return;
+  var c = o.cands[i];
+  o.pick = i;
+  setAmount(c.amount);
+  draft.memo = c.memo || '';
+  var memoEl = $('#memo');
+  if (memoEl) memoEl.value = draft.memo;
+  if (c.date && parseYmd(c.date)){
+    draft.date = c.date;
+    var dt = $('#dt');
+    if (dt) dt.value = c.date;
+    document.querySelectorAll('.datechip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-date') === c.date); });
+  }
+  draft.category = canonCategory(c.category);
+  draft.method = canonMethod(c.method);
+  setChipByAttr('#catChips .chip', 'data-cat', draft.category);
+  setChipByAttr('#payChips .chip', 'data-method', draft.method);
+  var w = $('#instWarn');
+  if (w) w.classList.toggle('show', draft.method === INSTALLMENT);
+  document.querySelectorAll('#sheet .ocrc').forEach(function(b){
+    b.classList.toggle('on', parseInt(b.getAttribute('data-idx'), 10) === i);
+  });
+}
+
+/* ---------- OCR 글자 → 지출 값 ----------
+   기존 📋 문자 파서(금액·날짜·할부·가맹점·카테고리)를 통과시키고,
+   캡처에만 있는 라벨(승인금액·가맹점·승인일시·할부) 값으로 보정한다. */
+function ocrTextLines(raw){
+  return String(raw || '').split(/\r?\n/)
+    .map(function(s){ return String(s).replace(/[ \t\u00a0]+/g, ' ').trim(); })
+    .filter(function(s){
+      if (!s) return false;
+      for (var i = 0; i < OCR_NOISE.length; i++){ if (OCR_NOISE[i].test(s)) return false; }
+      return true;
+    });
+}
+function ocrLabelValue(lines, re){
+  for (var i = 0; i < lines.length; i++){
+    var m = re.exec(lines[i]);
+    if (m && m[1] && m[1].trim()) return m[1].trim();
+  }
+  return '';
+}
+// 가맹점이 있으면 가맹점 기준, 없으면 캡처 전체 글자 기준으로 카테고리 추정
+function guessCategoryFor(memo, joined){
+  if (memo){
+    var c = guessCategory(memo);
+    if (c !== '기타') return c;
+  }
+  return guessCategory(joined);
+}
+function tidyMerchant(s){
+  return String(s == null ? '' : s)
+    .replace(/^[\sㆍ·•・:;,.|\-–—]+/, '')
+    .replace(/[\sㆍ·•・:;,.|\-–—]+$/, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim().slice(0, 60);
+}
+function parseCaptureText(raw){
+  var text = String(raw || '');
+  var lines = ocrTextLines(text);
+  var joined = lines.join('\n');
+  var rows = parseSmsText(joined);
+  var first = rows.length ? rows[0] : null;
+
+  // 1) 라벨이 붙은 값 (capture 상세 화면)
+  var labAmt = null;
+  var am = ocrLabelValue(lines, /(?:승인|결제|사용|청구|합계)?\s*금액\s*[:：]?\s*([\d][\d,]{2,})\s*원/) ||
+           ocrLabelValue(lines, /(?:승인|결제|사용|출금)\s*[:：]?\s*([\d][\d,]{2,})\s*원/);
+  if (am){
+    var n = parseInt(am.replace(/[^\d]/g, ''), 10);
+    if (isFinite(n) && n > 0) labAmt = Math.min(999999999, n);
+  }
+  var mer = ocrLabelValue(lines, /^(?:가맹점|사용처|이용처|상호|가맹점명)\s*[:：]?\s*(.+)$/);
+  if (mer) mer = tidyMerchant(cleanSmsMerchant(mer) || mer);
+  var dtv = ocrLabelValue(lines, /^(?:승인일시|거래일시|결제일시|승인일자|거래일자|사용일시)\s*[:：]?\s*(.+)$/);
+  var labDate = dtv ? (parseSmsDate(dtv) || '') : '';
+  var instv = ocrLabelValue(lines, /^할부\s*[:：]?\s*(.+)$/);
+  var labInst = null;
+  if (instv){
+    if (/일시불/.test(instv)) labInst = false;
+    else if (/개월|할부/.test(instv)) labInst = true;
+  }
+
+  // 2) 값 합치기 — 라벨이 우선, 없으면 문자 파서 결과
+  var amount = labAmt != null ? labAmt : (first ? first.amount : 0);
+  var memo = tidyMerchant(mer || (first ? first.memo : ''));
+  var date = labDate || (first ? first.date : '') || ymd(todayD());
+  var inst = labInst === true || (labInst == null && !!(first && first.method === INSTALLMENT));
+  var method = inst ? INSTALLMENT : (/출금|자동이체|계좌이체|이체\s*완료/.test(joined) ? '이체' : '신용(일시불)');
+  var category = guessCategoryFor(memo, joined);
+  var isVoid = rows.length > 0 && rows.every(function(r){ return !!r.void; });
+
+  var cands = [];
+  function pushCand(o){
+    if (!o || !(o.amount > 0)) return;
+    for (var i = 0; i < cands.length; i++){ if (cands[i].amount === o.amount) return; }
+    cands.push(o);
+  }
+  if (amount > 0){
+    pushCand({ amount:Math.min(999999999, amount), memo:(memo || '').slice(0, 60), date:date, category:category, method:method });
+  }
+  rows.forEach(function(r){
+    if (!r.on) return;
+    pushCand({ amount:r.amount, memo:tidyMerchant(r.memo), date:r.date, category:r.category, method:r.method });
+  });
+  // 3) 마지막 보루 — '원'이 안 찍혔어도 콤마 금액·승인/출금 줄의 숫자를 읽는다
+  if (!cands.length){
+    var SKIP = /누적|잔액|잔여|한도|합계|번호|할부|개월/;
+    for (var i = 0; i < lines.length; i++){
+      var L = lines[i];
+      if (SKIP.test(L)) continue;
+      var m2 = /(\d{1,3}(?:,\d{3})+)(?!\d)/.exec(L);
+      if (!m2 && /승인|결제|출금|입금|사용|이체/.test(L)) m2 = /(?:^|[^\d.,])(\d{4,})(?!\d)/.exec(L);
+      if (!m2) continue;
+      var v2 = parseInt(m2[1].replace(/,/g, ''), 10);
+      if (!(v2 > 0)) continue;
+      if (!memo) memo = guessMerchantLine(lines, L);
+      pushCand({ amount:Math.min(999999999, v2), memo:memo, date:date, category:guessCategoryFor(memo, joined), method:method });
+      break;
+    }
+  }
+  return { text:text, cands:cands, pick:0, isVoid:isVoid };
+}
+// 금액 줄 말고 '사람이 읽는 가맹점'처럼 보이는 줄을 찾는다
+function guessMerchantLine(lines, amountLine){
+  var SKIP = /금액|잔액|누적|합계|일시불|할부|승인|출금|입금|카드|계좌|알림|내역|상세|일시|번호|이용해|감사/;
+  for (var i = 0; i < lines.length; i++){
+    var t = lines[i];
+    if (t === amountLine) continue;
+    if (/[\d]/.test(t)) continue;
+    if (SKIP.test(t)) continue;
+    var c = tidyMerchant(cleanSmsMerchant(t));
+    if (c.length >= 2) return c;
+  }
+  return '';
+}
+
 /* ---------- 메일 동기화 ---------- */
 function syncLastStr(){
   var s = state.sync.lastSync;
@@ -2312,6 +2791,10 @@ function onClick(e){
   if (a === 'shotRemove'){ removeDraftShot(); return; }
   if (a === 'shotView'){ viewDraftShot(); return; }
   if (a === 'shotOpen'){ openShotFor(el.getAttribute('data-id')); return; }
+
+  if (a === 'capOpen'){ openCapturePicker(); return; }
+  if (a === 'capSkip'){ capSkip(); return; }
+  if (a === 'ocrPick'){ applyOcrPick(parseInt(el.getAttribute('data-idx'), 10)); return; }
   if (a === 'lbClose'){ closeLightbox(); return; }
   if (a === 'lbZoom'){ lbZoom(); return; }
   if (a === 'lbDownload'){ lbDownload(); return; }
@@ -2383,6 +2866,7 @@ function boot(){
     if (onSmsField(e)) return;
     if (e.target && e.target.id === 'fileImport') onImportFile(e);
     if (e.target && e.target.id === 'shotInput') onShotFile(e);
+    if (e.target && e.target.id === 'capInput') onCapFile(e);
   });
   document.addEventListener('blur', function(e){
     var el = e.target;
