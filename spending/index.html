@@ -1422,8 +1422,8 @@ function openSheet(id, dateOverride){
       '<button class="datechip' + (draft.date === today ? ' on' : '') + '" data-action="pickDate" data-date="' + today + '">오늘</button>' +
       '<button class="datechip' + (draft.date === yStr ? ' on' : '') + '" data-action="pickDate" data-date="' + yStr + '">어제</button>' +
     '</div></div>' +
-    '<div class="field"><div class="flabel">메모</div><input class="inp memo" id="memo" type="text" maxlength="60" placeholder="예: 점심 김치찌개 (선택)" value="' + esc(draft.memo) + '"></div>' +
     '<div class="field" id="shotField">' + shotFieldInner() + '</div>' +
+    '<div class="field"><div class="flabel">메모</div><input class="inp memo" id="memo" type="text" maxlength="60" placeholder="예: 점심 김치찌개 (선택)" value="' + esc(draft.memo) + '"></div>' +
     '<input type="file" id="shotInput" class="filehid" accept="image/*" aria-label="스크린샷 이미지 선택">' +
   '</div>' +
   '<div class="sfoot">' +
