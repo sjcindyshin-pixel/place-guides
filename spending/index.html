@@ -2358,14 +2358,23 @@ function onCapFile(e){
   capClearGuard();
   capGuard = setTimeout(function(){    // 너무 오래 걸리면 에러 대신 직접 입력으로
     if (job !== capJob) return;
-    capBusy = false;
-    capJob++;
-    capDraft = null;
-    capCompP = null;
-    capProg(false);
     dropOcrWorker();
-    openCaptureSheet(cap, null);
+    openFallback();
   }, CAP_TOTAL_MS);
+
+  // 사진은 붙인 채로 직접 입력하는 시트 (압축이 끝날 때까지 기다린다)
+  function openFallback(){
+    var go = function(){
+      capBusy = false;
+      capDraft = null;
+      capCompP = null;
+      capClearGuard();
+      capProg(false);
+      openCaptureSheet(cap, null);
+    };
+    capJob++;                  // 진행 중인 OCR 결과는 버린다
+    compP.then(go, go);
+  }
 
   Promise.all([ocrP, libP]).then(function(arr){
     if (job !== capJob) return null;
@@ -2388,12 +2397,7 @@ function onCapFile(e){
     openCaptureSheet(cap, parsed);
   }).catch(function(){
     if (job !== capJob) return;
-    capBusy = false;
-    capDraft = null;
-    capCompP = null;
-    capClearGuard();
-    capProg(false);
-    openCaptureSheet(cap, null);   // OCR이 실패해도 사진은 붙은 채로 열어 직접 입력
+    openFallback();                // OCR이 실패해도 사진은 붙은 채로 열어 직접 입력
   });
 }
 function capSkip(){
