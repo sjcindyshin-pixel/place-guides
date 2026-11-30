@@ -753,7 +753,8 @@ function catBadge(i) {
 }
 /* 📍 지역 배지 — 2순위 행의 메타 줄에 지역명을 작은 배지로 먼저 보여 준다 */
 function regBadge(i) {
-  const a = String((i && i.area) || '').trim();
+  let a = String((i && i.area) || '').trim();
+  if (a.length > 12) a = a.split('·')[0].split('(')[0].trim();   /* '올드타운 · 마하차이로(…) → 올드타운' 처럼 줄임 */
   const t = a || rgLabel(i && i.rg);
   return t ? '<span class="rb">📍 ' + esc(t) + '</span>' : '';
 }
