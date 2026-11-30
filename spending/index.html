@@ -233,7 +233,7 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
 .shtitle h2{font-size:17px;font-weight:800;margin:0;letter-spacing:-.4px}
 .shtitle .x{width:34px;height:34px;border-radius:99px;background:#f2f4f6;color:var(--sub);
   display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;margin:-4px -4px 0 0}
-.sbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 20px 10px}
+.sbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 20px 10px;min-height:0}
 .amtrow{display:flex;align-items:baseline;gap:6px;padding:4px 0 0;border-bottom:2px solid #eef1f4}
 .amtrow input{flex:1;min-width:0;border:0;background:transparent;font-size:37px;font-weight:800;
   letter-spacing:-1.4px;text-align:right;outline:none;padding:0 0 6px;font-variant-numeric:tabular-nums}
@@ -274,6 +274,10 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
 .primary:disabled{background:#cdd9e7;color:#fff}
 .delbtn{height:53px;padding:0 15px;color:var(--red);font-weight:800;font-size:14.5px;flex:none;border-radius:14px}
 .delbtn:active{background:#fff0f1}
+.sfoot .shotq{width:53px;height:53px;border-radius:16px;background:#eef4ff;color:var(--blue-d);flex:none;
+  display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+.sfoot .shotq.has{background:var(--blue);color:#fff}
+.sfoot .shotq:active{opacity:.82}
 
 /* topbar sync mini button */
 .topline .syncmini{margin-left:auto;align-self:center;flex:none;height:30px;padding:0 10px;border-radius:9px;
@@ -317,6 +321,65 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .smsempty{padding:6px 2px 2px}
 .smsempty .es{font-size:12.5px;color:var(--sub2);font-weight:600;line-height:1.55}
+
+/* screenshot attach */
+.filehid{position:fixed!important;left:-9999px!important;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.shotadd{width:100%;display:flex;align-items:center;gap:11px;border:1.5px dashed #d4dde7;border-radius:14px;
+  background:#fbfcfd;padding:13px 14px;text-align:left}
+.shotadd:active{background:#f2f6fb;border-color:#b9d8ff}
+.shotadd .si{font-size:21px;flex:none;line-height:1}
+.shotadd .st{display:block;font-size:13.5px;font-weight:800;color:#3e4a59;letter-spacing:-.2px}
+.shotadd .ss{display:block;font-size:11px;color:#9aa3af;font-weight:600;margin-top:3px;line-height:1.4}
+.shotprev{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:14px;background:#fbfcfd;padding:9px}
+.shotthumb{width:62px;height:62px;border-radius:10px;background:#eef1f4;flex:none;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;border:0;padding:0}
+.shotthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.shotthumb .shotspin{font-size:9.5px;font-weight:800;color:#9aa3af;line-height:1.3;text-align:center;padding:0 4px}
+.shotinfo{flex:1;min-width:0}
+.shotinfo .sn{font-size:13px;font-weight:800;color:#3e4a59;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shotinfo .sd2{font-size:11px;color:#9aa3af;font-weight:600;margin-top:3px}
+.shotacts{display:flex;align-items:center;gap:6px;flex:none}
+.shotacts .shotact{height:34px;padding:0 10px;border-radius:9px;background:#eef4ff;color:var(--blue-d);
+  font-size:12px;font-weight:800}
+.shotacts .shotact:active{background:#dbe9ff}
+.shotacts .shotx{width:34px;height:34px;border-radius:9px;background:#f2f4f6;color:#6b7684;font-size:13px;
+  display:flex;align-items:center;justify-content:center;font-weight:800}
+.shotacts .shotx:active{background:#e5e8eb}
+.shotoff{margin-top:8px;font-size:11.5px;color:#b45309;background:#fff8ee;border-radius:10px;padding:8px 10px;
+  font-weight:700;line-height:1.4}
+
+/* list screenshot badge */
+.txnwrap{display:flex;align-items:center;gap:6px;border-bottom:1px solid #f2f4f6}
+.txnwrap:last-child{border-bottom:0}
+.txnwrap .txn{flex:1;min-width:0;width:auto;border-bottom:0}
+.shotb{flex:none;width:36px;height:36px;border-radius:11px;background:#eef4ff;color:var(--blue-d);
+  display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;margin-right:2px}
+.shotb:active{background:#dbe9ff;transform:scale(.94)}
+
+/* lightbox */
+body.lb-open .topbar,body.lb-open .main,body.lb-open .fabrow,body.lb-open .tabbar{visibility:hidden}
+.lb{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;background:#0b0f16;
+  padding-top:env(safe-area-inset-top)}
+.lb.open{display:flex}
+.lbhead{display:flex;align-items:center;gap:10px;padding:14px 16px 8px;flex:none}
+.lbhead .lbtitle{flex:1;min-width:0;color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbhead .lbx{width:38px;height:38px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;
+  font-size:16px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
+.lbhead .lbx:active{background:rgba(255,255,255,.26)}
+.lbimg{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 14px;overflow:auto}
+.lbimg img{max-width:100%;max-height:100%;border-radius:12px;display:block;background:#fff;
+  box-shadow:0 14px 44px rgba(0,0,0,.45)}
+.lbimg .lbmsg{color:#a7b1bd;font-size:12.5px;font-weight:700}
+.lbimg.zoom{display:block;overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 0}
+.lbimg.zoom img{max-width:none;max-height:none;width:auto;height:auto;margin:0 auto;border-radius:0;
+  box-shadow:none;cursor:zoom-out}
+.lbfoot{display:flex;gap:8px;padding:12px 16px calc(18px + env(safe-area-inset-bottom));flex:none}
+.lbfoot button{flex:1;height:48px;border-radius:14px;background:rgba(255,255,255,.13);color:#fff;
+  font-size:14.5px;font-weight:800;letter-spacing:-.2px}
+.lbfoot button:active{background:rgba(255,255,255,.22)}
+.lbfoot button.danger{background:rgba(240,68,82,.2);color:#ff9aa4}
+.lbfoot button.danger.armed{background:var(--red);color:#fff}
 
 @media (max-width:360px){
   .big{font-size:29px}
@@ -362,6 +425,18 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
   <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="지출 기록"></section>
 </div>
 
+<div class="lb" id="lightbox" data-action="lbClose" aria-hidden="true" role="dialog" aria-modal="true" aria-label="스크린샷">
+  <div class="lbhead">
+    <div class="lbtitle" id="lbTitle">스크린샷</div>
+    <button class="lbx" id="lbClose" data-action="lbClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="lbimg" id="lbBody"><div class="lbmsg">스크린샷</div></div>
+  <div class="lbfoot">
+    <button id="lbDl" data-action="lbDownload">⬇ 저장</button>
+    <button id="lbDel" class="danger" data-action="lbDelete">🗑 삭제</button>
+  </div>
+</div>
+
 <noscript><p style="padding:20px">이 앱은 JavaScript가 필요해요.</p></noscript>
 
 <script>
@@ -369,10 +444,10 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
 'use strict';
 
 /* ============================================================
-   일일 지출 트래킹 — 모든 기록은 이 기기의 localStorage에만 저장됩니다.
+   일일 지출 트래킹 — 지출 기록은 이 기기의 localStorage에, 스크린샷 사진은 IndexedDB에만 저장됩니다.
    ============================================================ */
 
-var VERSION = '1.1.0';
+var VERSION = '1.2.0';
 var KEY = 'spending.tracker.v1';
 
 var CATS = [
@@ -517,6 +592,386 @@ function persist(){
   }
 }
 
+/* ---------- 스크린샷 (IndexedDB + canvas 압축) ----------
+   이미지는 기기에서 최대 1200px · JPEG 0.78로 줄여 IndexedDB에만 저장한다.
+   localStorage(5MB)에는 지출 기록만 두므로 사진을 수십 장 붙여도 넘지 않는다. */
+var SS_DB = 'spending_screenshots_v1';
+var SS_STORE = 'shots';
+var SS_MAX = 1200;
+var SS_Q = 0.78;
+var ssIndex = {};          // { 지출id: 1 } — 목록 📷 배지용 캐시
+var ssDBp = null;
+var lastShotDelete = null; // 실행취소용 { id, rec }
+var lb = null;             // 열려 있는 라이트박스 상태
+var lbTimer = null;
+
+function ssSupported(){ return typeof indexedDB !== 'undefined' && !!indexedDB; }
+function ssDB(){
+  if (ssDBp) return ssDBp;
+  ssDBp = new Promise(function(resolve, reject){
+    if (!ssSupported()){ reject(new Error('unsupported')); return; }
+    var req;
+    try{ req = indexedDB.open(SS_DB, 1); }catch(e){ reject(e); return; }
+    req.onupgradeneeded = function(){
+      var db = req.result;
+      if (!db.objectStoreNames.contains(SS_STORE)) db.createObjectStore(SS_STORE, {keyPath:'id'});
+    };
+    req.onsuccess = function(){ resolve(req.result); };
+    req.onerror = function(){ reject(req.error || new Error('open')); };
+    req.onblocked = function(){ reject(new Error('blocked')); };
+  });
+  ssDBp.catch(function(){ ssDBp = null; });
+  return ssDBp;
+}
+function ssOp(mode, run){
+  return ssDB().then(function(db){
+    return new Promise(function(resolve, reject){
+      var t, out;
+      try{ t = db.transaction(SS_STORE, mode); }catch(e){ reject(e); return; }
+      try{ out = run(t.objectStore(SS_STORE)); }catch(e){ reject(e); return; }
+      t.oncomplete = function(){ resolve(out); };
+      t.onerror = function(){ reject(t.error || new Error('tx')); };
+      t.onabort = function(){ reject(t.error || new Error('abort')); };
+    });
+  });
+}
+function ssPut(rec){ return ssOp('readwrite', function(store){ store.put(rec); }); }
+function ssDel(id){ return ssOp('readwrite', function(store){ store.delete(id); }); }
+function ssGet(id){
+  return ssDB().then(function(db){
+    return new Promise(function(resolve, reject){
+      var rq;
+      try{ rq = db.transaction(SS_STORE, 'readonly').objectStore(SS_STORE).get(id); }catch(e){ reject(e); return; }
+      rq.onsuccess = function(){ resolve(rq.result || null); };
+      rq.onerror = function(){ reject(rq.error || new Error('get')); };
+    });
+  });
+}
+function ssKeys(){
+  return ssDB().then(function(db){
+    return new Promise(function(resolve, reject){
+      var rq;
+      try{ rq = db.transaction(SS_STORE, 'readonly').objectStore(SS_STORE).getAllKeys(); }catch(e){ reject(e); return; }
+      rq.onsuccess = function(){ resolve(rq.result || []); };
+      rq.onerror = function(){ reject(rq.error || new Error('keys')); };
+    });
+  });
+}
+function dataUrlToBlob(u){
+  var parts = String(u).split(',');
+  var m = /:(.*?);/.exec(parts[0] || '');
+  var mime = m ? m[1] : 'image/jpeg';
+  var bin = atob(parts[1] || ''), len = bin.length, arr = new Uint8Array(len);
+  for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], {type:mime});
+}
+function compressImage(file){
+  return new Promise(function(resolve, reject){
+    if (!file || !/^image\//i.test(file.type || '')){ reject(new Error('not-image')); return; }
+    var url;
+    try{ url = URL.createObjectURL(file); }catch(e){ reject(e); return; }
+    var img = new Image();
+    var done = false;
+    function finish(fn, v){
+      if (done) return;
+      done = true;
+      try{ URL.revokeObjectURL(url); }catch(e){}
+      fn(v);
+    }
+    img.onload = function(){
+      try{
+        var w = img.naturalWidth || img.width || 0;
+        var h = img.naturalHeight || img.height || 0;
+        if (!w || !h) throw new Error('size');
+        var sc = Math.min(1, SS_MAX / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * sc));
+        var ch = Math.max(1, Math.round(h * sc));
+        var canvas = document.createElement('canvas');
+        canvas.width = cw; canvas.height = ch;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('canvas');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        var ok = function(blob){
+          if (!blob){ finish(reject, new Error('encode')); return; }
+          finish(resolve, { blob:blob, w:cw, h:ch, srcW:w, srcH:h });
+        };
+        if (canvas.toBlob){
+          canvas.toBlob(function(b){ ok(b); }, 'image/jpeg', SS_Q);
+        } else {
+          ok(dataUrlToBlob(canvas.toDataURL('image/jpeg', SS_Q)));
+        }
+      }catch(e){ finish(reject, e); }
+    };
+    img.onerror = function(){ finish(reject, new Error('decode')); };
+    img.src = url;
+  });
+}
+function shotKB(n){
+  n = Number(n) || 0;
+  return n >= 1024*1024 ? (n/1024/1024).toFixed(1) + 'MB' : Math.max(1, Math.round(n/1024)) + 'KB';
+}
+function shotCount(){ return Object.keys(ssIndex).length; }
+function newShotState(){ return { blob:null, url:null, name:'', size:0, w:0, h:0, existing:false, removed:false }; }
+function revokeShotUrl(sh){
+  if (sh && sh.url){ try{ URL.revokeObjectURL(sh.url); }catch(e){} sh.url = null; }
+}
+function shotFieldInner(){
+  var sh = (draft && draft.shot) ? draft.shot : null;
+  var head = '<div class="flabel">📸 스크린샷 <span style="font-weight:700;color:#9aa3af">선택</span></div>';
+  var hasOne = !!(sh && !sh.removed && (sh.blob || sh.existing));
+  if (hasOne){
+    var thumb = sh.url
+      ? '<img src="' + esc(sh.url) + '" alt="스크린샷 미리보기">'
+      : '<span class="shotspin">불러오는 중…</span>';
+    var meta = (sh.w && sh.h ? sh.w + '×' + sh.h + ' · ' : '') + (sh.size ? shotKB(sh.size) : '저장된 스크린샷');
+    return head +
+      '<div class="shotprev">' +
+        '<button class="shotthumb" data-action="shotView" aria-label="스크린샷 크게 보기">' + thumb + '</button>' +
+        '<div class="shotinfo" data-action="shotView"><div class="sn">' + esc(sh.name || '스크린샷') + '</div>' +
+          '<div class="sd2">' + esc(meta) + '</div></div>' +
+        '<div class="shotacts">' +
+          '<button class="shotact" data-action="shotPick">바꾸기</button>' +
+          '<button class="shotx" data-action="shotRemove" aria-label="스크린샷 빼기">✕</button>' +
+        '</div>' +
+      '</div>';
+  }
+  var off = (sh && sh.removed) ? '<div class="shotoff">저장하면 이 기록의 스크린샷이 빠져요</div>' : '';
+  return head +
+    '<button class="shotadd" data-action="shotPick">' +
+      '<span class="si">📸</span>' +
+      '<span><span class="st">스크린샷 첨부</span>' +
+        '<span class="ss">카드 승인 화면·영수증 캡처 — 기기에서 가볍게 줄여 저장해요</span></span>' +
+    '</button>' + off;
+}
+function refreshShotField(){
+  var el = $('#shotField');
+  if (el) el.innerHTML = shotFieldInner();
+  var qb = $('#shotQuickBtn');
+  if (qb){
+    var has = !!(draft && draft.shot && !draft.shot.removed && (draft.shot.blob || draft.shot.existing));
+    qb.classList.toggle('has', has);
+  }
+}
+function revealShotField(){
+  var el = $('#shotField');
+  if (!el || !el.scrollIntoView) return;
+  try{ el.scrollIntoView({ block:'nearest' }); }catch(e){ try{ el.scrollIntoView(); }catch(err){} }
+}
+function hydrateShot(id){
+  ssGet(id).then(function(rec){
+    if (!draft || !draft.shot || draft.id !== id || draft.shot.blob) return;
+    if (!rec){ draft.shot.existing = false; refreshShotField(); return; }
+    draft.shot.existing = true;
+    draft.shot.url = URL.createObjectURL(rec.blob);
+    draft.shot.size = rec.size || (rec.blob ? rec.blob.size : 0);
+    draft.shot.w = rec.w || 0;
+    draft.shot.h = rec.h || 0;
+    draft.shot.name = rec.name || '';
+    refreshShotField();
+  }).catch(function(){});
+}
+function pickShot(){
+  var input = $('#shotInput');
+  if (input) input.click();
+}
+function onShotFile(e){
+  var input = e.target;
+  var f = input && input.files ? input.files[0] : null;
+  try{ input.value = ''; }catch(err){}
+  if (!f || !draft) return;
+  if (!/^image\//i.test(f.type || '')){
+    toast('이미지 파일만 붙일 수 있어요', {undo:false, tone:'warn', ms:3000});
+    return;
+  }
+  if (f.size > 25 * 1024 * 1024){
+    toast('25MB 이하 이미지를 골라 주세요', {undo:false, tone:'warn', ms:3200});
+    return;
+  }
+  toast('스크린샷을 줄이는 중…', {undo:false, ms:4000});
+  compressImage(f).then(function(out){
+    if (!draft || !draft.shot){ return; }
+    revokeShotUrl(draft.shot);
+    draft.shot.blob = out.blob;
+    draft.shot.url = URL.createObjectURL(out.blob);
+    draft.shot.size = out.blob.size;
+    draft.shot.w = out.w;
+    draft.shot.h = out.h;
+    draft.shot.name = String(f.name || '스크린샷').replace(/\.[^.]+$/, '').slice(0, 40);
+    draft.shot.existing = false;
+    draft.shot.removed = false;
+    refreshShotField();
+    revealShotField();
+    hideToast();
+  }).catch(function(err){
+    hideToast();
+    toast(err && err.message === 'not-image' ? '이미지 파일만 붙일 수 있어요'
+      : '이 사진을 읽지 못했어요 · 다른 이미지로 해 보세요', {undo:false, tone:'warn', ms:3800});
+  });
+}
+function removeDraftShot(){
+  if (!draft || !draft.shot) return;
+  revokeShotUrl(draft.shot);
+  draft.shot.blob = null;
+  draft.shot.existing = false;
+  draft.shot.removed = true;
+  refreshShotField();
+  hideToast();
+  toast('스크린샷을 뺐어요 · 저장하면 반영돼요', {undo:false, ms:2400});
+}
+function viewDraftShot(){
+  if (!draft || !draft.shot) return;
+  var sh = draft.shot;
+  if (!sh.url) return;
+  openLightbox({ kind:'draft', url:sh.url, blob:sh.blob, title:'새 스크린샷 · ' + (sh.size ? shotKB(sh.size) : '') });
+}
+function lbTitleFor(t){
+  var d = parseYmd(t.date);
+  var when = d ? ((d.getMonth()+1) + '월 ' + d.getDate() + '일 · ') : '';
+  return when + t.category + ' · ' + won(t.amount);
+}
+function openShotFor(id){
+  var t = null;
+  for (var i = 0; i < state.txns.length; i++){ if (state.txns[i].id === id){ t = state.txns[i]; break; } }
+  if (!t) return;
+  openLightbox({ kind:'db', id:id, title: lbTitleFor(t) });
+}
+function openLightbox(opts){
+  var el = $('#lightbox');
+  if (!el) return;
+  hideToast();
+  if (lb && lb.ownUrl && lb.url){ try{ URL.revokeObjectURL(lb.url); }catch(e){} }
+  clearTimeout(lbTimer);
+  lb = { id: opts.id || '', kind: opts.kind || 'db', url: opts.url || '', blob: opts.blob || null,
+         rec: null, armed: false, ownUrl: !opts.url };
+  $('#lbTitle').textContent = opts.title || '스크린샷';
+  $('#lbBody').classList.remove('zoom');
+  $('#lbBody').innerHTML = '<div class="lbmsg">불러오는 중…</div>';
+  resetLbDelete();
+  el.classList.add('open');
+  el.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('lb-open');
+  document.body.style.overflow = 'hidden';
+  if (opts.url){
+    $('#lbBody').innerHTML = '<img id="lbImg" data-action="lbZoom" alt="지출 스크린샷">';
+    $('#lbImg').src = opts.url;
+    return;
+  }
+  var wantId = opts.id;
+  ssGet(wantId).then(function(rec){
+    if (!lb || lb.kind !== 'db' || lb.id !== wantId) return;
+    if (!rec){ closeLightbox(); toast('스크린샷을 찾을 수 없어요', {undo:false, tone:'warn', ms:3000}); return; }
+    lb.rec = rec;
+    lb.url = URL.createObjectURL(rec.blob);
+    $('#lbBody').innerHTML = '<img id="lbImg" data-action="lbZoom" alt="지출 스크린샷">';
+    $('#lbImg').src = lb.url;
+  }).catch(function(){
+    closeLightbox();
+    toast('스크린샷을 열지 못했어요', {undo:false, tone:'warn', ms:3200});
+  });
+}
+function resetLbDelete(){
+  clearTimeout(lbTimer);
+  if (lb) lb.armed = false;
+  var btn = $('#lbDel');
+  if (btn){ btn.classList.remove('armed'); btn.textContent = '🗑 삭제'; }
+}
+function closeLightbox(){
+  var el = $('#lightbox');
+  if (el){ el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); }
+  document.body.classList.remove('lb-open');
+  if (lb && lb.ownUrl && lb.url){ try{ URL.revokeObjectURL(lb.url); }catch(e){} }
+  clearTimeout(lbTimer);
+  lb = null;
+  if ($('#lbBody')){ $('#lbBody').classList.remove('zoom'); $('#lbBody').innerHTML = '<div class="lbmsg">스크린샷</div>'; }
+  if ($('#lbTitle')) $('#lbTitle').textContent = '스크린샷';
+  var sheetOpen = document.querySelector('.sheetwrap.open');
+  if (!sheetOpen) document.body.style.overflow = '';
+}
+function lbZoom(){
+  var body = $('#lbBody');
+  if (!body) return;
+  body.classList.toggle('zoom');
+}
+function lbDownload(){
+  if (!lb) return;
+  var blob = lb.rec ? lb.rec.blob : lb.blob;
+  var d = lb.id ? (function(){
+    for (var i = 0; i < state.txns.length; i++){ if (state.txns[i].id === lb.id) return state.txns[i].date; }
+    return todayStr();
+  })() : todayStr();
+  if (!blob){ toast('저장할 이미지가 없어요', {undo:false, tone:'warn', ms:2600}); return; }
+  try{
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '지출스크린샷_' + d + '.jpg';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 2000);
+    toast('스크린샷을 저장했어요', {undo:false, ms:2400});
+  }catch(e){ toast('저장하지 못했어요', {undo:false, tone:'warn', ms:2600}); }
+}
+function lbDelete(){
+  if (!lb) return;
+  var btn = $('#lbDel');
+  if (!lb.armed){
+    lb.armed = true;
+    if (btn){ btn.classList.add('armed'); btn.textContent = '정말 삭제?'; }
+    clearTimeout(lbTimer);
+    lbTimer = setTimeout(resetLbDelete, 4000);
+    return;
+  }
+  clearTimeout(lbTimer);
+  var cur = lb;
+  if (cur.kind === 'draft'){
+    closeLightbox();
+    removeDraftShot();
+    return;
+  }
+  var id = cur.id;
+  closeLightbox();
+  delete ssIndex[id];
+  ssDel(id).then(function(){
+    render();
+    toast('스크린샷을 삭제했어요', {undo:false, ms:2600});
+  }).catch(function(){
+    ssIndex[id] = 1;
+    render();
+    toast('삭제하지 못했어요 · 잠시 뒤 다시 해 주세요', {undo:false, tone:'warn', ms:3200});
+  });
+}
+function deleteShotForExpense(id){
+  if (!ssIndex[id]) return;
+  delete ssIndex[id];
+  ssGet(id).then(function(rec){
+    if (rec) lastShotDelete = { id:id, rec:rec };
+    return ssDel(id);
+  }).catch(function(){});
+}
+function pruneOrphanShots(){
+  var live = {};
+  state.txns.forEach(function(t){ live[t.id] = 1; });
+  ssKeys().then(function(keys){
+    keys.forEach(function(k){
+      if (!live[k]){
+        delete ssIndex[k];
+        ssDel(k).catch(function(){});
+      }
+    });
+  }).catch(function(){});
+}
+function loadShotIndex(mayPrune){
+  ssKeys().then(function(keys){
+    var had = Object.keys(ssIndex).length;
+    keys.forEach(function(k){ ssIndex[k] = 1; });
+    if (mayPrune) pruneOrphanShots();
+    if (keys.length || had) render();
+  }).catch(function(){});
+}
+
 /* ---------- stats ---------- */
 function inRange(t, start, end){
   return t.date >= ymd(start) && t.date <= ymd(end);
@@ -593,6 +1048,18 @@ function doUndo(){
     render();
     hideToast();
     toast('되돌렸어요', {undo:false, ms:1800});
+    var putBack = lastShotDelete;
+    lastShotDelete = null;
+    if (putBack){
+      ssIndex[putBack.id] = 1;
+      ssPut(putBack.rec).then(function(){ render(); pruneOrphanShots(); }, function(){
+        delete ssIndex[putBack.id];
+        render();
+        pruneOrphanShots();
+      });
+    } else {
+      pruneOrphanShots();
+    }
   }catch(e){ undoSnap = null; }
 }
 
@@ -721,7 +1188,7 @@ function weekHTML(){
   (list.length ? listHTML(list) :
     '<section class="card empty"><div class="ei">🧾</div><div class="et">' + (isCur ? '아직 기록이 없어요' : weekWord + '에는 기록이 없어요') + '</div>' +
     '<div class="es">금액만 넣으면 바로 기록되는 3초 입력.<br>카드 문자는 <b>📋 문자</b>, 카드 메일은 설정의 <b>이메일 동기화</b>로도 쌓여요.</div></section>') +
-  '<p class="hint">항목을 누르면 금액·카테고리·날짜를 고치거나 삭제할 수 있어요.</p>';
+  '<p class="hint">항목을 누르면 금액·카테고리·날짜를 고치거나 삭제할 수 있어요. 📷 배지를 누르면 스크린샷을 크게 봐요.</p>';
 }
 
 function listHTML(list){
@@ -748,13 +1215,19 @@ function txnHTML(t){
   for (var j = 0; j < METHODS.length; j++){ if (METHODS[j].k === t.method) { m = METHODS[j]; break; } }
   var methodShort = m ? m.s : (t.method || '');
   var inst = t.method === INSTALLMENT;
-  return '<button class="txn" data-action="editEntry" data-id="' + esc(t.id) + '">' +
-    '<span class="te">' + cat.e + '</span>' +
-    '<span class="tm"><span class="t1"><span>' + esc(cat.k) + '</span>' +
-      '<span class="tag' + (inst ? ' inst' : '') + '">' + esc(methodShort) + '</span></span>' +
-      '<span class="t2">' + (t.memo ? esc(t.memo) : '메모 없음') + '</span></span>' +
-    '<span class="ta num">' + money(t.amount) + '<span class="w1">원</span></span>' +
-  '</button>';
+  var hasShot = !!ssIndex[t.id];
+  var badge = hasShot
+    ? '<button class="shotb" data-action="shotOpen" data-id="' + esc(t.id) + '" aria-label="스크린샷 보기">📷</button>'
+    : '';
+  return '<div class="txnwrap">' +
+    '<button class="txn" data-action="editEntry" data-id="' + esc(t.id) + '">' +
+      '<span class="te">' + cat.e + '</span>' +
+      '<span class="tm"><span class="t1"><span>' + esc(cat.k) + '</span>' +
+        '<span class="tag' + (inst ? ' inst' : '') + '">' + esc(methodShort) + '</span></span>' +
+        '<span class="t2">' + (t.memo ? esc(t.memo) : '메모 없음') + '</span></span>' +
+      '<span class="ta num">' + money(t.amount) + '<span class="w1">원</span></span>' +
+    '</button>' + badge +
+  '</div>';
 }
 
 /* ---------- month view ---------- */
@@ -860,7 +1333,7 @@ function settingsHTML(){
     '<div class="cardtitle">데이터</div>' +
     '<div class="srow"><div><div class="sl">CSV 내보내기</div><div class="sd">엑셀에서 바로 열려요 (UTF-8)</div></div>' +
       '<button class="btn" data-action="exportCsv">내보내기</button></div>' +
-    '<div class="srow"><div><div class="sl">JSON 백업</div><div class="sd">기록 + 설정 전체를 파일로</div></div>' +
+    '<div class="srow"><div><div class="sl">JSON 백업</div><div class="sd">기록 + 설정 (스크린샷 사진은 제외)</div></div>' +
       '<button class="btn" data-action="exportJson">백업</button></div>' +
     '<div class="srow"><div><div class="sl">JSON 불러오기</div><div class="sd">같은 기록은 중복되지 않아요</div></div>' +
       '<button class="btn" data-action="importJson">불러오기</button>' +
@@ -890,8 +1363,9 @@ function settingsHTML(){
   '<section class="card">' +
     '<div class="cardtitle">저장 상태</div>' +
     '<div class="srow"><div class="sl">기록</div><div class="sd" style="margin:0;font-size:13.5px;font-weight:800;color:#191f28">' + count + '건 · ' + won(totalAll) + '</div></div>' +
+    '<div class="srow"><div class="sl">📸 스크린샷</div><div class="sd" style="margin:0;font-size:13.5px;font-weight:800;color:#191f28">' + shotCount() + '장 저장됨</div></div>' +
     '<div class="srow"><div class="sl">마지막 저장</div><div class="sd" style="margin:0;font-size:13px;font-weight:800;color:#191f28">' + lastStr + '</div></div>' +
-    '<p class="note" style="margin:14px 0 0">🔒 입력한 지출 기록과 설정은 <b>이 기기 브라우저(localStorage)</b>에만 저장돼요. 서버로 보내지 않고, 이 사이트는 공개 저장소라 개인 기록이 페이지에 올라가지 않아요. 브라우저 데이터를 지우거나 기기를 바꾸면 사라지니 가끔 JSON으로 백업해 주세요.</p>' +
+    '<p class="note" style="margin:14px 0 0">🔒 입력한 지출 기록과 설정은 <b>이 기기 브라우저(localStorage)</b>에, 📸 스크린샷 사진은 <b>이 기기의 IndexedDB</b>에만 저장돼요. 서버로 보내지 않고, 이 사이트는 공개 저장소라 개인 기록이 페이지에 올라가지 않아요. 브라우저 데이터를 지우거나 기기를 바꾸면 사라지니 가끔 JSON으로 백업해 주세요 (사진은 백업 파일에 담기지 않아요).</p>' +
   '</section>' +
 
   '<p class="hint" style="text-align:center;margin:18px 0 4px">일일 지출 트래킹 v' + VERSION + '</p>';
@@ -918,8 +1392,9 @@ function openSheet(id, dateOverride){
   }
   var today = ymd(todayD());
   draft = editing
-    ? { id:editing.id, amount:editing.amount, category:editing.category, method:editing.method, date:editing.date, memo:editing.memo || '' }
-    : { id:null, amount:0, category:'식비', method:'신용(일시불)', date: dateOverride || today, memo:'' };
+    ? { id:editing.id, amount:editing.amount, category:editing.category, method:editing.method, date:editing.date, memo:editing.memo || '', shot:newShotState() }
+    : { id:null, amount:0, category:'식비', method:'신용(일시불)', date: dateOverride || today, memo:'', shot:newShotState() };
+  if (editing && ssIndex[editing.id]){ draft.shot.existing = true; }
 
   var amtVal = draft.amount ? money(draft.amount) : '';
   var catChips = CATS.map(function(c){
@@ -948,9 +1423,12 @@ function openSheet(id, dateOverride){
       '<button class="datechip' + (draft.date === yStr ? ' on' : '') + '" data-action="pickDate" data-date="' + yStr + '">어제</button>' +
     '</div></div>' +
     '<div class="field"><div class="flabel">메모</div><input class="inp memo" id="memo" type="text" maxlength="60" placeholder="예: 점심 김치찌개 (선택)" value="' + esc(draft.memo) + '"></div>' +
+    '<div class="field" id="shotField">' + shotFieldInner() + '</div>' +
+    '<input type="file" id="shotInput" class="filehid" accept="image/*" aria-label="스크린샷 이미지 선택">' +
   '</div>' +
   '<div class="sfoot">' +
     (editing ? '<button class="delbtn" data-action="deleteEntry">삭제</button>' : '') +
+    '<button class="shotq' + (draft.shot && !draft.shot.removed && (draft.shot.blob || draft.shot.existing) ? ' has' : '') + '" id="shotQuickBtn" data-action="shotPick" aria-label="스크린샷 첨부">📸</button>' +
     '<button class="primary" id="saveBtn" data-action="saveEntry"' + (draft.amount > 0 ? '' : ' disabled') + '>저장</button>' +
   '</div>';
 
@@ -965,6 +1443,7 @@ function openSheet(id, dateOverride){
     try{ input.focus({preventScroll:true}); }catch(e){ input.focus(); }
     if (draft.amount) { input.setSelectionRange(input.value.length, input.value.length); }
   }
+  if (editing && draft.shot.existing) hydrateShot(editing.id);
 }
 
 function syncSheetViewport(){
@@ -979,6 +1458,8 @@ function syncSheetViewport(){
 
 function closeSheet(){
   var wrap = $('#sheetwrap');
+  if (lb && lb.kind === 'draft') closeLightbox();
+  if (draft && draft.shot) revokeShotUrl(draft.shot);
   wrap.classList.remove('open');
   wrap.setAttribute('aria-hidden', 'true');
   wrap.style.height = '';
@@ -1035,6 +1516,7 @@ function saveEntry(){
 
   snapUndo();
   var wasEdit = !!draft.id;
+  var savedId = draft.id;
   if (wasEdit){
     for (var i = 0; i < state.txns.length; i++){
       if (state.txns[i].id === draft.id){
@@ -1047,13 +1529,35 @@ function saveEntry(){
       }
     }
   } else {
-    state.txns.push({
+    var nt = {
       id: uid(), date: date, amount: amount, category: draft.category, method: draft.method,
       memo: memo, createdAt: new Date().toISOString()
-    });
+    };
+    savedId = nt.id;
+    state.txns.push(nt);
   }
+  // 스크린샷: 새로 붙였으면 저장, 뺐으면 삭제
+  var shot = draft.shot || null;
+  var shotPut = (shot && shot.blob) ? { blob:shot.blob, w:shot.w, h:shot.h, name:shot.name } : null;
+  var shotDrop = !!(shot && shot.removed && wasEdit);
   var inst = draft.method === INSTALLMENT;
   if (!persist()){ undoSnap = null; return; }
+
+  if (shotPut){
+    ssIndex[savedId] = 1;
+    ssPut({ id:savedId, blob:shotPut.blob, w:shotPut.w || 0, h:shotPut.h || 0,
+            size:shotPut.blob.size || 0, type:shotPut.blob.type || 'image/jpeg',
+            name:shotPut.name || '', addedAt:new Date().toISOString() })
+      .then(function(){ if (view === 'week') render(); })
+      .catch(function(){
+        delete ssIndex[savedId];
+        render();
+        toast('기록은 저장됐지만 스크린샷은 저장하지 못했어요', {undo:false, tone:'warn', ms:4200});
+      });
+  } else if (shotDrop){
+    delete ssIndex[savedId];
+    ssDel(savedId).catch(function(){});
+  }
 
   // 기록한 날짜가 보이도록 해당 주/달로 이동
   var d = parseYmd(date);
@@ -1074,9 +1578,11 @@ function saveEntry(){
 
 function deleteEntry(){
   if (!draft || !draft.id) return;
+  var delId = draft.id;
   snapUndo();
-  state.txns = state.txns.filter(function(t){ return t.id !== draft.id; });
+  state.txns = state.txns.filter(function(t){ return t.id !== delId; });
   if (!persist()){ undoSnap = null; return; }
+  deleteShotForExpense(delId);
   closeSheet();
   render();
   toast('삭제했어요');
@@ -1788,6 +2294,15 @@ function onClick(e){
   if (a === 'editEntry'){ openSheet(el.getAttribute('data-id')); return; }
   if (a === 'closeSheet'){ closeSheet(); return; }
 
+  if (a === 'shotPick'){ pickShot(); return; }
+  if (a === 'shotRemove'){ removeDraftShot(); return; }
+  if (a === 'shotView'){ viewDraftShot(); return; }
+  if (a === 'shotOpen'){ openShotFor(el.getAttribute('data-id')); return; }
+  if (a === 'lbClose'){ closeLightbox(); return; }
+  if (a === 'lbZoom'){ lbZoom(); return; }
+  if (a === 'lbDownload'){ lbDownload(); return; }
+  if (a === 'lbDelete'){ lbDelete(); return; }
+
   if (a === 'smsOpen'){ openSmsSheet(); return; }
   if (a === 'smsParse'){ smsParse(); return; }
   if (a === 'smsBack'){ smsBack(); return; }
@@ -1853,6 +2368,7 @@ function boot(){
   document.addEventListener('change', function(e){
     if (onSmsField(e)) return;
     if (e.target && e.target.id === 'fileImport') onImportFile(e);
+    if (e.target && e.target.id === 'shotInput') onShotFile(e);
   });
   document.addEventListener('blur', function(e){
     var el = e.target;
@@ -1862,10 +2378,17 @@ function boot(){
     }
   }, true);
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && $('#sheetwrap').classList.contains('open')) closeSheet();
+    if (e.key === 'Escape'){
+      if ($('#lightbox') && $('#lightbox').classList.contains('open')){ closeLightbox(); return; }
+      if ($('#sheetwrap').classList.contains('open')) closeSheet();
+    }
   });
 
   render();
+
+  var hadRaw = false;
+  try{ hadRaw = !!localStorage.getItem(KEY); }catch(e){}
+  loadShotIndex(hadRaw);
 
   applyUrlImport();
 
