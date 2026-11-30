@@ -9,10 +9,10 @@
 <meta name="apple-mobile-web-app-title" content="엄마와 구름이">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="구름이랑 같이 갈 만한 곳 __TOTAL__곳 · 사진 가이드">
-<title>엄마와 구름이 · 저장한 곳 __TOTAL__</title>
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="description" content="구름이랑 같이 갈 만한 곳 372곳 · 사진 가이드">
+<title>엄마와 구름이 · 저장한 곳 372곳</title>
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=2">
 <meta name="application-name" content="엄마와 구름이">
 <style>
 :root{
@@ -47,10 +47,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero .st b{color:var(--accent);font-size:13px}
 
 /* ---------- 고정 컨트롤 ---------- */
-.bar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);
+/* 검색창만 화면 위에 붙고, 칩·필터 줄은 페이지와 함께 스크롤된다 */
+.topfix{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);
   -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
   border-bottom:1px solid var(--line);padding:8px 0 7px;
   box-shadow:0 2px 10px rgba(16,20,25,.05)}
+.bar{background:#fff;border-bottom:1px solid var(--line);padding:2px 0 6px}
 .search{display:flex;align-items:center;gap:6px;margin:0 12px;background:#f1f2f5;
   border:1px solid #e5e7ec;border-radius:12px;padding:0 10px;height:42px}
 .search .mag{font-size:15px;opacity:.55}
@@ -64,6 +66,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .chiprow{display:flex;align-items:center;gap:6px;margin-top:7px;padding-left:12px}
 .chiprow .lab{flex:none;font-size:10.5px;font-weight:800;color:#9aa2ae;letter-spacing:-.2px;
   width:22px;line-height:1.1}
+/* 권역처럼 칩이 많은 줄은 좌우로 넘기지 않고 여러 줄로 접어서 한눈에 보여 준다 */
+.chiprow.wrap{align-items:flex-start;padding-right:12px}
+.chiprow.wrap .lab{padding-top:7px}
+.chiprow.wrap .scroll{flex:1;min-width:0;flex-wrap:wrap;overflow:visible;padding-right:0;gap:5px}
+.chiprow.wrap .chip{height:29px;padding:0 9px;font-size:12.5px}
 .scroll{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:1px 12px 1px 0;
   scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .scroll::-webkit-scrollbar{display:none}
@@ -86,6 +93,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pill .dot{width:7px;height:7px;border-radius:50%;background:#c3c9d2}
 .pill.on .dot{background:var(--green)}
 .pill.fav.on{background:#ffe9ef;border-color:#f7bfcd;color:#c8183a}
+.pill.heart.on{background:#ffe9ef;border-color:#f7bfcd;color:#c8183a}
 .favbar{display:flex;align-items:center;gap:8px;margin:0 10px 9px;padding:9px 13px;
   background:#fff;border:1px solid #f7d3dd;border-radius:12px;
   font-size:12.5px;font-weight:800;color:#c8183a}
@@ -129,7 +137,8 @@ main{padding:10px 10px 30px}
   justify-content:center;transition:background .15s,color .15s,transform .12s;
   margin-top:-3px}
 .hb:active{transform:scale(.9)}
-.hb.on{background:#ffe9ef;color:#e8344e}
+.hb.fav.on{background:#fff8e8;color:#d97706}
+.hb.heart.on{background:#ffe9ef;color:#e8344e}
 .hide{flex:none;width:30px;height:30px;border-radius:50%;color:#aeb6c0;font-size:15px;
   line-height:1;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .hide:active{background:#f1f2f5;color:#8e97a4}
@@ -275,7 +284,7 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
   </div>
 </div>
 
-<header class="bar">
+<div class="topfix">
   <div class="search" id="searchBox">
     <span class="mag">🔍</span>
     <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off"
@@ -283,7 +292,9 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
            placeholder="상호명 · 메뉴 · 주소 · 지역 검색" aria-label="검색">
     <button class="x" id="qx" aria-label="검색어 지우기">✕</button>
   </div>
-  <div class="chiprow"><span class="lab">권역</span><div class="scroll" id="rgRow"></div></div>
+</div>
+<header class="bar">
+  <div class="chiprow wrap"><span class="lab">권역</span><div class="scroll" id="rgRow"></div></div>
   <div class="chiprow"><span class="lab">종류</span><div class="scroll" id="cgRow"></div></div>
   <div class="chiprow"><span class="lab">차량</span><div class="scroll grow" id="tmRow"></div>
     <button class="srt" id="sortBtn" aria-pressed="false">↕ 가까운 순</button></div>
@@ -291,6 +302,7 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
     <div class="pills">
       <button class="pill" id="dogBtn" aria-pressed="false"><span class="dot"></span>🐾 동반확인만</button>
       <button class="pill fav" id="favBtn" aria-pressed="false">⭐ 즐겨찾기만<span class="fc" id="favCnt">0</span></button>
+      <button class="pill heart" id="heartBtn" aria-pressed="false">❤️ 2순위<span class="fc" id="heartCnt">0</span></button>
       <button class="pill memo" id="memoBtn" aria-pressed="false">📝 메모<span class="fc" id="memoCnt">0</span></button>
     </div>
     <span class="cnt" id="cnt"></span>
@@ -304,10 +316,11 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
       <li>카드 위 <b>사진을 좌우로 넘기면</b> 가게 외관·내부·메뉴판·음식 사진을 차례로 볼 수 있어요.
         오른쪽 위 <b>1 / 4</b> 숫자와 아래 점이 지금 몇 번째 사진인지 알려줍니다.</li>
       <li><b>사진을 한 번 탭</b>하면 전체화면으로 커집니다. 좌우로 넘겨 보고, 오른쪽 위 <b>✕</b>를 눌러 닫으세요.</li>
-      <li>위쪽 <b>검색창</b>에 지역(송파, 양평)이나 메뉴(파스타, 국수)를 넣으면 바로 걸러집니다. 화면을 내리면 권역·종류 버튼이 위에 붙어 따라옵니다.</li>
+      <li>위쪽 <b>검색창</b>에 지역(송파, 양평)이나 메뉴(파스타, 국수)를 넣으면 <b>칩과 상관없이 모든 장소</b>에서 찾아 줍니다. 칩으로 좁혀 둔 상태에서 검색하면 잠시 전체에서 찾고, 검색어를 지우면 골라 둔 칩 화면으로 돌아옵니다. 화면을 내리면 검색창만 위에 붙어 따라옵니다.</li>
       <li><b>🐾 동반확인만</b>을 켜면, 구름이 동반이 확인된 곳만 남아요. ‘확인 필요’는 전화로 한 번 물어보고 가는 게 좋아요.</li>
       <li>카드의 <b>🚗 오금동사거리 약 OO분</b>은 오금동사거리에서 <b>일요일 낮 12시에 출발</b>했을 때의 차량 예상 시간이에요. 위쪽 <b>차량</b> 칩(<b>~30분 · 30~60분 · 60~90분 · 90~120분 · 2시간+</b>)으로 걸러 볼 수 있고, 오른쪽 <b>가까운 순</b>을 누르면 가까운 곳부터 정렬돼요.</li>
-      <li>카드 이름 옆 <b>♡</b>를 누르면 즐겨찾기에 담겨요. 위쪽 <b>⭐ 즐겨찾기만</b>을 켜면 담아 둔 곳만 모아 볼 수 있고, 앱을 껐다 켜도 그대로 남습니다. 즐겨찾기 필터를 켜면 <b>전체 해제</b> 버튼이 같이 나타나요.</li>
+      <li>카드 이름 옆 <b>☆</b>를 누르면 <b>1순위 즐겨찾기</b>로 담겨요. 위쪽 <b>⭐ 즐겨찾기만</b>을 켜면 담아 둔 곳만 모아 볼 수 있고, 앱을 껐다 켜도 그대로 남습니다. 즐겨찾기 필터를 켜면 <b>전체 해제</b> 버튼이 같이 나타나요.</li>
+      <li>바로 옆 <b>♡</b>는 <b>2순위 하트</b>예요. 1순위(⭐)와 따로 저장되어 겹치지 않고, 위쪽 <b>❤️ 2순위</b>를 켜면 하트로 담아 둔 곳만 따로 모아 볼 수 있어요.</li>
       <li>카드 이름 옆 <b>✕</b>를 누르면 그 장소를 목록에서 숨깁니다. 아래쪽 <b>숨긴 장소 다시 보기</b>를 누르면 되살릴 수 있어요.</li>
       <li>카드 아래 <b>📝 내 메모 입력...</b> 칸에 적으면 그 자리에 저장돼요. 검색창으로도 찾아지고, 위쪽 <b>📝 메모</b>를 켜면 메모를 남긴 곳만 모아 봐요.</li>
       <li><b>📍 네이버 지도에서 열기</b>를 누르면 네이버 지도 앱으로 연결됩니다. (이 버튼만 인터넷 필요)</li>
@@ -375,7 +388,7 @@ function inTm(r, k) {
   return r.dr >= b.lo && r.dr <= b.hi;
 }
 
-const state = { q: "", rg: "all", cg: "all", tm: "all", dog: false, fav: false, memo: false, sort: "def" };
+const state = { q: "", rg: "all", cg: "all", tm: "all", dog: false, fav: false, heart: false, memo: false, sort: "def" };
 let list = [], shown = 0;
 
 /* 즐겨찾기 (localStorage 영구 저장) */
@@ -390,6 +403,20 @@ try {
 } catch (e) {}
 function saveFavs() {
   try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch (e) {}
+}
+
+/* 2순위 하트 (즐겨찾기와 별도 저장) */
+const HEART_KEY = "gureum_hearts_v1";
+let hearts = new Set();
+try {
+  const raw = localStorage.getItem(HEART_KEY);
+  if (raw) {
+    const a = JSON.parse(raw);
+    if (Array.isArray(a)) for (const s of a) hearts.add(String(s));
+  }
+} catch (e) {}
+function saveHearts() {
+  try { localStorage.setItem(HEART_KEY, JSON.stringify([...hearts])); } catch (e) {}
 }
 
 /* 숚긴 장소 */
@@ -451,6 +478,7 @@ const grid = $("grid"), rgRow = $("rgRow"), cgRow = $("cgRow"), cnt = $("cnt");
 const tmRow = $("tmRow"), sortBtn = $("sortBtn");
 const qEl = $("q"), qx = $("qx"), box = $("searchBox"), dogBtn = $("dogBtn");
 const favBtn = $("favBtn"), favCnt = $("favCnt"), favClear = $("favClear");
+const heartBtn = $("heartBtn"), heartCnt = $("heartCnt");
 const memoBtn = $("memoBtn"), memoCnt = $("memoCnt");
 const favBar = $("favBar"), favBarTxt = $("favBarTxt");
 const empty = $("empty"), more = $("more"), morewrap = $("morewrap"), topBtn = $("top");
@@ -477,19 +505,30 @@ const tokens = () => state.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
 
 function pass(r, skip) {
   if (hidden.has(r.i)) return false;
-  if (state.dog && r.dl === 0) return false;
-  if (state.fav && !favs.has(r.i)) return false;
-  if (state.memo && !hasMemo(r.i)) return false;
-  if (skip !== "rg" && state.rg !== "all" && r.rc !== state.rg) return false;
-  if (skip !== "cg" && state.cg !== "all" && r.cg !== state.cg) return false;
-  if (skip !== "tm" && !inTm(r, state.tm)) return false;
   const tk = tokens();
+  /* 검색어가 있으면 종류·권역·차량·가격·즐겨찾기·사진·메모 칩은 잠시 무시하고
+     숨긴 곳만 빼고 전체에서 찾는다. 검색어를 지우면 칩은 그대로 되살아난다. */
   if (tk.length) {
     const mm = memoOf(r.i);
     for (let i = 0; i < tk.length; i++)
       if (r._h.indexOf(tk[i]) < 0 && mm.indexOf(tk[i]) < 0) return false;
+    return true;
   }
+  if (state.dog && r.dl === 0) return false;
+  if (state.fav && !favs.has(r.i)) return false;
+  if (state.heart && !hearts.has(r.i)) return false;
+  if (state.memo && !hasMemo(r.i)) return false;
+  if (skip !== "rg" && state.rg !== "all" && r.rc !== state.rg) return false;
+  if (skip !== "cg" && state.cg !== "all" && r.cg !== state.cg) return false;
+  if (skip !== "tm" && !inTm(r, state.tm)) return false;
   return true;
+}
+
+/* 검색 중인가 / 검색 중에 무시되는 칩이 켜져 있는가 */
+function searching() { return tokens().length > 0; }
+function chipOn() {
+  return state.rg !== "all" || state.cg !== "all" || state.tm !== "all" ||
+    state.dog || state.fav || state.heart || state.memo;
 }
 
 function chipHTML(arr, active, dim) {
@@ -526,6 +565,7 @@ function drawChips() {
 }
 
 function keepVisible(row) {
+  if (row.scrollWidth <= row.clientWidth + 1) return;   /* 여러 줄로 접힌 줄은 넘길 것이 없다 */
   const el = row.querySelector(".chip.on");
   if (!el) return;
   const rr = row.getBoundingClientRect(), cr = el.getBoundingClientRect();
@@ -578,16 +618,25 @@ function updateFavCount() {
   if (show) favBarTxt.textContent = "⭐ 즐겨찾기 " + favs.size + "곳";
 }
 
+function updateHeartCount() {
+  heartCnt.textContent = hearts.size;
+  heartBtn.classList.toggle("on", state.heart);
+  heartBtn.setAttribute("aria-pressed", String(state.heart));
+}
+
 function updateHiddenBar() {
   hiddenBar.hidden = hidden.size === 0;
   restoreBtn.textContent = "🚫 숨긴 장소 " + hidden.size + "곳 다시 보기";
 }
 
 function favBtnHTML(r) {
-  const on = favs.has(r.i);
-  return '<button class="hb' + (on ? " on" : "") + '" data-fav="' + r.i +
+  const on = favs.has(r.i), hn = hearts.has(r.i);
+  return '<button class="hb fav' + (on ? " on" : "") + '" data-fav="' + r.i +
     '" aria-pressed="' + on + '" aria-label="' + (on ? "즐겨찾기 해제: " : "즐겨찾기 담기: ") +
-    esc(r.nm) + '">' + (on ? "♥" : "♡") + "</button>" +
+    esc(r.nm) + '">' + (on ? "★" : "☆") + "</button>" +
+    '<button class="hb heart' + (hn ? " on" : "") + '" data-heart="' + r.i +
+    '" aria-pressed="' + hn + '" aria-label="' + (hn ? "2순위 해제: " : "2순위 담기: ") +
+    esc(r.nm) + '">' + (hn ? "♥" : "♡") + "</button>" +
     '<button class="hide" data-hide="' + r.i + '" aria-label="목록에서 숨기기: ' + esc(r.nm) +
     '">✕</button>';
 }
@@ -655,18 +704,27 @@ function render(resetScroll) {
   grid.innerHTML = "";
   empty.hidden = list.length > 0;
   morewrap.style.display = list.length > shown ? "flex" : "none";
+  const sch = searching(), con = chipOn();
   cnt.innerHTML = list.length.toLocaleString() + "곳" +
-    (list.length === DATA.length ? "" : ' <span class="of">/ ' + DATA.length + "</span>");
+    (sch && con ? ' <span class="of">· 전체 검색</span>'
+                : (list.length === DATA.length ? "" : ' <span class="of">/ ' + DATA.length + "</span>"));
   if (list.length) append(); else more.hidden = true;
   const ep = empty.querySelector("p");
-  ep.textContent = state.fav
+  const hid = hidden.size ? " · 숨긴 장소 " + hidden.size + "곳 제외" : "";
+  ep.textContent = sch
+    ? (state.q.trim() ? "‘" + state.q.trim() + "’ 검색 결과가 없어요" : "검색 결과가 없어요") + hid
+    : state.heart
+    ? (hearts.size ? "❤️ 2순위로 담은 곳 중 조건에 맞는 곳이 없어요"
+                   : "아직 2순위로 담은 곳이 없어요. 카드 이름 옆 ♡를 눌러 담아 보세요")
+    : state.fav
     ? (favs.size ? "즐겨찾기한 곳 중 조건에 맞는 곳이 없어요"
-                 : "아직 즐겨찾기한 곳이 없어요. 카드 이름 옆 ♡를 눌러 담아 보세요")
+                 : "아직 즐겨찾기한 곳이 없어요. 카드 이름 옆 ☆를 눌러 담아 보세요")
     : (hidden.size && list.length === 0 && !state.q && state.rg === "all" && state.cg === "all" &&
        state.tm === "all" && !state.dog
         ? "숨긴 장소 " + hidden.size + "곳빼고는 남은 곳이 없어요"
         : "조건에 맞는 곳이 없어요");
   updateFavCount();
+  updateHeartCount();
   updateHiddenBar();
   updateMemoCount();
   drawChips();
@@ -674,7 +732,7 @@ function render(resetScroll) {
   box.classList.toggle("has", qEl.value.length > 0);
   if (resetScroll) {
     const y = grid.getBoundingClientRect().top + window.pageYOffset -
-      document.querySelector(".bar").offsetHeight - 8;
+      document.querySelector(".topfix").offsetHeight - 8;
     if (window.pageYOffset > y) window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
   }
 }
@@ -799,10 +857,12 @@ dogBtn.addEventListener("click", () => {
 });
 $("reset").addEventListener("click", () => {
   state.q = ""; state.rg = "all"; state.cg = "all"; state.tm = "all"; state.dog = false; state.fav = false;
+  state.heart = false;
   state.memo = false;
   state.sort = "def";
   qEl.value = ""; dogBtn.classList.remove("on"); dogBtn.setAttribute("aria-pressed", "false");
   favBtn.classList.remove("on"); favBtn.setAttribute("aria-pressed", "false");
+  heartBtn.classList.remove("on"); heartBtn.setAttribute("aria-pressed", "false");
   syncSort();
   render(true);
 });
@@ -810,6 +870,10 @@ favBtn.addEventListener("click", () => {
   state.fav = !state.fav;
   favBtn.classList.toggle("on", state.fav);
   favBtn.setAttribute("aria-pressed", String(state.fav));
+  render(true);
+});
+heartBtn.addEventListener("click", () => {
+  state.heart = !state.heart;
   render(true);
 });
 
@@ -896,17 +960,21 @@ grid.addEventListener("click", (e) => {
   }
   const fb = e.target.closest(".hb");
   if (fb) {
-    const sid = fb.dataset.fav;
-    const on = !favs.has(sid);
-    if (on) favs.add(sid); else favs.delete(sid);
-    saveFavs();
+    const isH = fb.classList.contains("heart");
+    const sid = isH ? fb.dataset.heart : fb.dataset.fav;
+    const set = isH ? hearts : favs;
+    const on = !set.has(sid);
+    if (on) set.add(sid); else set.delete(sid);
+    if (isH) saveHearts(); else saveFavs();
     fb.classList.toggle("on", on);
     fb.setAttribute("aria-pressed", String(on));
-    fb.textContent = on ? "♥" : "♡";
+    fb.textContent = isH ? (on ? "♥" : "♡") : (on ? "★" : "☆");
     const nm = (fb.closest(".card") || {}).dataset;
-    fb.setAttribute("aria-label", (on ? "즐겨찾기 해제: " : "즐겨찾기 담기: ") + ((nm && nm.nm) || ""));
-    updateFavCount();
-    if (state.fav && !on) render(true);
+    fb.setAttribute("aria-label",
+      (isH ? (on ? "2순위 해제: " : "2순위 담기: ") : (on ? "즐겨찾기 해제: " : "즐겨찾기 담기: ")) +
+      ((nm && nm.nm) || ""));
+    if (isH) updateHeartCount(); else updateFavCount();
+    if ((isH ? state.heart : state.fav) && !on) render(true);
     return;
   }
   const img = e.target.closest(".gal .s img");
