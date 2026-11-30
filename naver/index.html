@@ -305,6 +305,7 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
   </div>
 </div>
 <header class="bar">
+  <div class="chiprow wrap"><span class="lab">폴더</span><div class="scroll" id="fdRow"></div></div>
   <div class="chiprow"><span class="lab">종류</span><div class="scroll" id="cgRow"></div></div>
   <div class="chiprow wrap"><span class="lab">지역</span><div class="scroll" id="rgRow"></div></div>
   <div class="chiprow"><span class="lab">차량</span><div class="scroll grow" id="tmRow"></div>
@@ -328,6 +329,7 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
         오른쪽 위 <b>1 / 4</b> 숫자와 아래 점이 지금 몇 번째 사진인지 알려줍니다.</li>
       <li><b>사진을 한 번 탭</b>하면 전체화면으로 커집니다. 좌우로 넘겨 보고, 오른쪽 위 <b>✕</b>를 눌러 닫으세요.</li>
       <li>위쪽 <b>검색창</b>에 지역(용산, 종로)이나 메뉴(파스타), 분위기(루프탑, 데이트)를 넣으면 <b>칩과 상관없이 모든 장소</b>에서 찾아 줍니다. 칩으로 좁혀 둔 상태에서 검색하면 잠시 전체에서 찾고, 검색어를 지우면 골라 둔 칩 화면으로 돌아옵니다. 화면을 내리면 검색창만 위에 붙어 따라옵니다.</li>
+      <li><b>폴더</b> 탭은 네이버 지도에 저장한 <b>원 폴더</b> 그대로예요. <b>📚 북스테이</b>(북카페·북스테이 폴더) · <b>🏔️ 산장분위기</b> · <b>⛺ 캠핑</b>(Camping·캠핑·Glamping·차박노지) · <b>🍻 친구 약속</b>(희영부장님·친구생일·가람·Cocktail·도현소미) · <b>🐾 엄마와 구름이</b> 중에서 고르면 그 폴더에 담은 곳만 모아 볼 수 있어요. 괄호 안 숫자는 지금 다른 조건까지 맞춘 곳의 수예요.</li>
       <li><b>종류</b> 탭(식당 · 바·술집 · 카페·디저트 · 숙박)과 <b>지역</b> 탭으로 좁혀 볼 수 있어요.</li>
       <li>카드의 <b>🚗 오금동사거리 약 OO분</b>은 오금동사거리에서 <b>일요일 낮 12시에 출발</b>했을 때의 차량 예상 시간이에요.
         <b>차량</b> 칩(<b>~30분 · 30~60분 · 60분+</b>)으로 걸러 보고, <b>가까운 순</b>을 누르면 가까운 곳부터 정렬돼요.</li>
@@ -402,7 +404,31 @@ function inTm(r, k) {
   return r.dr >= b.lo && r.dr <= b.hi;
 }
 
-const state = { q: "", rg: "all", cg: "all", tm: "all", fav: false, heart: false, pho: false, memo: false, sort: "def" };
+/* ---------- 원 폴더(테마) 칩 ----------
+   네이버에 저장한 원 폴더 이름을 그대로 묶어서 거른다.
+   폴더 이름은 이모지가 붙어 있어도 앞부분만 맞으면 같은 폴더로 본다. */
+const FDEF = [
+  { k: "all", t: "전체" },
+  { k: "book", t: "📚 북스테이", ps: ["북카페", "북스테이"] },
+  { k: "san", t: "🏔️ 산장분위기", ps: ["산장분위기"] },
+  { k: "camp", t: "⛺ 캠핑", ps: ["Camping", "캠핑", "Glamping", "차박노지", "에어컨 캠핑장"] },
+  { k: "friend", t: "🍻 친구 약속", ps: ["희영부장님", "친구생일", "가람", "Cocktail", "도현소미"] },
+  { k: "mom", t: "🐾 엄마와 구름이", ps: ["엄마와 구름이"] },
+];
+const FDB = {};
+for (const x of FDEF) FDB[x.k] = x;
+function inFd(r, k) {
+  if (k === "all") return true;
+  const b = FDB[k];
+  if (!b || !b.ps) return false;
+  const f = r.f || [];
+  for (let i = 0; i < f.length; i++)
+    for (let j = 0; j < b.ps.length; j++)
+      if (String(f[i]).indexOf(b.ps[j]) === 0) return true;
+  return false;
+}
+
+const state = { q: "", rg: "all", cg: "all", tm: "all", fd: "all", fav: false, heart: false, pho: false, memo: false, sort: "def" };
 let list = [], shown = 0;
 
 /* 즐겨찾기 (localStorage 영구 저장) */
@@ -489,7 +515,7 @@ function memoHTML(r) {
 
 const $ = (id) => document.getElementById(id);
 const grid = $("grid"), rgRow = $("rgRow"), cgRow = $("cgRow"), cnt = $("cnt");
-const tmRow = $("tmRow"), sortBtn = $("sortBtn");
+const tmRow = $("tmRow"), sortBtn = $("sortBtn"), fdRow = $("fdRow");
 const qEl = $("q"), qx = $("qx"), box = $("searchBox");
 const favBtn = $("favBtn"), favCnt = $("favCnt"), favClear = $("favClear");
 const heartBtn = $("heartBtn"), heartCnt = $("heartCnt");
@@ -537,6 +563,7 @@ function pass(r, skip) {
   if (skip !== "rg" && state.rg !== "all" && r.rc !== state.rg) return false;
   if (skip !== "cg" && state.cg !== "all" && r.cg !== state.cg) return false;
   if (skip !== "tm" && !inTm(r, state.tm)) return false;
+  if (skip !== "fd" && !inFd(r, state.fd)) return false;
   return true;
 }
 
@@ -544,6 +571,7 @@ function pass(r, skip) {
 function searching() { return tokens().length > 0; }
 function chipOn() {
   return state.rg !== "all" || state.cg !== "all" || state.tm !== "all" ||
+    state.fd !== "all" ||
     state.fav || state.heart || state.pho || state.memo;
 }
 
@@ -560,11 +588,13 @@ function drawChips() {
   const rgs = RG.map((x) => ({ k: x.k, t: x.t, c: 0 }));
   const cgs = CG.map((x) => ({ k: x.k, t: x.t, c: 0 }));
   const tms = TDEF.map((x) => ({ k: x.k, t: x.t, c: 0 }));
-  const rIdx = {}, cIdx = {}, tIdx = {};
+  const fds = FDEF.map((x) => ({ k: x.k, t: x.t, c: 0 }));
+  const rIdx = {}, cIdx = {}, tIdx = {}, fIdx = {};
   const rgScroll = rgRow.scrollLeft, cgScroll = cgRow.scrollLeft, tmScroll = tmRow.scrollLeft;
   rgs.forEach((x, i) => { rIdx[x.k] = i; });
   cgs.forEach((x, i) => { cIdx[x.k] = i; });
   tms.forEach((x, i) => { tIdx[x.k] = i; });
+  fds.forEach((x, i) => { fIdx[x.k] = i; });
   for (const r of DATA) {
     if (pass(r, "rg")) { rgs[0].c++; rgs[rIdx[r.rc]].c++; }
     if (pass(r, "cg")) { cgs[0].c++; cgs[cIdx[r.cg]].c++; }
@@ -572,10 +602,15 @@ function drawChips() {
       tms[0].c++;
       for (const x of TDEF) if (x.k !== "all" && inTm(r, x.k)) tms[tIdx[x.k]].c++;
     }
+    if (pass(r, "fd")) {
+      fds[0].c++;
+      for (const x of FDEF) if (x.k !== "all" && inFd(r, x.k)) fds[fIdx[x.k]].c++;
+    }
   }
   rgRow.innerHTML = chipHTML(rgs, state.rg, true);
   cgRow.innerHTML = chipHTML(cgs, state.cg, true);
   tmRow.innerHTML = chipHTML(tms, state.tm, true);
+  fdRow.innerHTML = chipHTML(fds, state.fd, true);
   rgRow.scrollLeft = rgScroll; cgRow.scrollLeft = cgScroll; tmRow.scrollLeft = tmScroll;
   keepVisible(rgRow); keepVisible(cgRow); keepVisible(tmRow);
 }
@@ -865,6 +900,10 @@ tmRow.addEventListener("click", (e) => {
   const b = e.target.closest(".chip"); if (!b) return;
   state.tm = b.dataset.k; render(true);
 });
+fdRow.addEventListener("click", (e) => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  state.fd = b.dataset.k; render(true);
+});
 function syncSort() {
   const near = state.sort === "near";
   sortBtn.classList.toggle("on", near);
@@ -877,7 +916,7 @@ sortBtn.addEventListener("click", () => {
   render(true);
 });
 $("reset").addEventListener("click", () => {
-  state.q = ""; state.rg = "all"; state.cg = "all"; state.tm = "all"; state.fav = false; state.pho = false;
+  state.q = ""; state.rg = "all"; state.cg = "all"; state.tm = "all"; state.fd = "all"; state.fav = false; state.pho = false;
   state.heart = false;
   const pb = $("phoBtn"); if (pb) { pb.classList.remove("on"); pb.setAttribute("aria-pressed", "false"); }
   state.memo = false;
