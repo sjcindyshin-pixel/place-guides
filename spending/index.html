@@ -511,7 +511,7 @@ body.lb-open .topbar,body.lb-open .main,body.lb-open .fabrow,body.lb-open .tabba
    일일 지출 트래킹 — 지출 기록은 이 기기의 localStorage에, 스크린샷 사진은 IndexedDB에만 저장됩니다.
    ============================================================ */
 
-var VERSION = '1.3.0';
+var VERSION = '1.4.0';
 var KEY = 'spending.tracker.v1';
 
 var CATS = [
@@ -1878,15 +1878,70 @@ function decodeImportParam(v){
 function cleanUrl(){
   try{
     var u = new URL(location.href);
-    ['import', 'add', 'amount', 'memo', 'category', 'method', 'date'].forEach(function(k){
+    ['import', 'add', 'sms', 'amount', 'memo', 'category', 'method', 'date'].forEach(function(k){
       u.searchParams.delete(k);
     });
-    if (/import=|add=/.test(u.hash || '')) u.hash = '';
+    if (/import=|add=|sms=/.test(u.hash || '')) u.hash = '';
     history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
   }catch(e){}
 }
+
+/* ---------- 단축어 연동: ?sms= / #sms= (URL 인코딩된 문자·알림 본문) ---------- */
+function smsRawParam(){
+  var q = location.search || '', h = location.hash || '';
+  var m = /(?:^|[?&#])sms=([\s\S]*)$/.exec(q);
+  if (m) return trimToOtherParams(m[1]);
+  m = /(?:^#|[#&])sms=([\s\S]*)$/.exec(h);
+  if (m) return trimToOtherParams(m[1]);
+  return null;
+}
+function trimToOtherParams(v){
+  // 인코딩되지 않은 & 가 섞여도 다른 파라미터가 시작되는 곳에서만 자른다
+  var cut = String(v).search(/&(?:import|add|sms|amount|memo|category|method|date)=/);
+  return cut >= 0 ? String(v).slice(0, cut) : String(v);
+}
+function decodeSmsParam(raw){
+  var s = String(raw == null ? '' : raw).replace(/\+/g, ' ');   // x-www-form-urlencoded의 + 는 공백
+  try{ return decodeURIComponent(s); }catch(e){ return s; }
+}
+function handleUrlSms(raw){
+  var text = decodeSmsParam(raw);
+  if (!String(text).trim()) return false;
+  var rows = parseSmsText(text);
+  var picks = (rows || []).filter(function(r){ return r.on && r.amount > 0; });
+  if (picks.length){
+    var r0 = picks[0];
+    openSheet(null, r0.date, {
+      amount: r0.amount,
+      category: r0.category,
+      method: r0.method,
+      date: r0.date,
+      memo: r0.memo
+    });
+    if (picks.length > 1){
+      toast('📋 ' + picks.length + '건을 읽었어요 · 첫 건(' + won(r0.amount) + (r0.memo ? ' ' + r0.memo : '') + ')을 채웠어요', { undo:false, ms:6500 });
+    } else {
+      toast('📋 ' + won(r0.amount) + (r0.memo ? ' ' + r0.memo : '') + ' 을 읽어 채웠어요 · 확인하고 저장하세요', { undo:false, ms:6500 });
+    }
+  } else {
+    // 금액을 못 읽었으면 원문을 붙여넣기 창에 채워 직접 고칠 수 있게 한다
+    openSmsSheet();
+    smsText = text;
+    $('#sheet').innerHTML = smsSheetHTML();
+    toast('금액을 찾지 못했어요 · 붙여넣은 글을 직접 확인해 주세요', { undo:false, tone:'warn', ms:5200 });
+  }
+  cleanUrl();
+  return true;
+}
 function applyUrlImport(){
   var h = location.hash || '', q = location.search || '';
+
+  var rawSms = smsRawParam();
+  if (rawSms != null){
+    if (handleUrlSms(rawSms)) return;
+    cleanUrl();
+  }
+
   var rawParam = null;
   var m = /import=([^&]*)/.exec(h);
   if (m) rawParam = m[1];
