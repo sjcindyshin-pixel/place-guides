@@ -47,6 +47,9 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .tabs button.all{flex:1.6 1 0}
 .tabs button.all{background:#fff}
 .tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs button.dropon{background:var(--gold);border-color:var(--gold);color:#fff}
+.dhint{display:flex;align-items:center;justify-content:center;gap:3px;padding:0 12px 5px;
+ font-size:9.5px;font-weight:800;color:#a2a8b3;letter-spacing:-.2px;line-height:1.35;text-align:center}
 .wrap{max-width:560px;margin:0 auto;padding:10px 12px 0}
 .dh{display:flex;align-items:flex-end;gap:7px;margin:4px 2px 9px;min-width:0}
 .dh h2{font-size:17.5px;margin:0;letter-spacing:-.5px;font-weight:800;line-height:1.25}
@@ -60,6 +63,16 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .sl{display:flex;align-items:center;gap:5px;margin:15px 2px 7px;font-size:12px;font-weight:800;color:#3b4250;letter-spacing:-.2px}
 .sl .cnt{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--sub)}
 .ent{display:flex;gap:9px;align-items:flex-start;margin-bottom:7px}
+.drh{flex:0 0 36px;width:36px;min-height:40px;display:flex;justify-content:center;align-items:flex-start;
+ padding-top:8px;margin-left:-8px;color:#b4bac5;font-size:15px;font-weight:900;letter-spacing:-2px;line-height:1;
+ cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.drh span{pointer-events:none;transform:scaleY(1.25)}
+.ent.grabbing .drh{color:var(--rose)}
+.ent.dragging{position:relative;z-index:70;filter:drop-shadow(0 10px 16px rgba(15,20,25,.22));will-change:transform}
+.ent.dragging.overtab{opacity:.55}
+.ent.dragging .drh{color:var(--rose)}
+.dropline{position:fixed;height:3px;border-radius:3px;background:var(--rose);z-index:75;display:none;
+ box-shadow:0 0 0 2px rgba(224,69,106,.16);pointer-events:none}
 .ent .tm{flex:0 0 40px;font-size:11px;font-weight:800;color:#5b6472;padding-top:10px;
  font-variant-numeric:tabular-nums;letter-spacing:-.2px}
 .bd{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 11px}
@@ -171,6 +184,7 @@ footer button{border:0;background:none;color:#8a919e;font:inherit;font-size:10.5
     <button class="copy" id="copyBtn" type="button">📋 확정 일정 복사</button>
   </div>
   <div class="tabs" id="tabs"></div>
+  <div class="dhint">⋮⋮ 끌어서 순서 변경 · 위 탭으로 끌면 날짜 이동</div>
 </div>
 
 <div class="wrap" id="view"></div>
@@ -213,7 +227,7 @@ const DEFAULT_OFF = [];
 DAYS.forEach(d => d.items.forEach(i => { if (i.star !== 1) DEFAULT_OFF.push(i.id); }));
 
 /* ---------- state ---------- */
-let state = { off: DEFAULT_OFF.slice(), pax: 1, tab: '1', moves: {}, adds: [], open: {} };
+let state = { off: DEFAULT_OFF.slice(), pax: 1, tab: '1', moves: {}, adds: [], orders: {}, open: {} };
 try {
   const raw = JSON.parse(localStorage.getItem(LS) || '{}');
   if (Array.isArray(raw.off)) state.off = raw.off.filter(x => typeof x === 'string' && byId[x]);
@@ -236,12 +250,21 @@ try {
   if (raw.open && typeof raw.open === 'object' && !Array.isArray(raw.open)) {
     Object.keys(raw.open).forEach(k => { if (raw.open[k]) state.open[k] = 1; });
   }
+  if (raw.orders && typeof raw.orders === 'object' && !Array.isArray(raw.orders)) {
+    Object.keys(raw.orders).forEach(k => {
+      const dn = Number(k);
+      if (!DAYBY[dn] || !Array.isArray(raw.orders[k])) return;
+      const arr = raw.orders[k].filter(x => typeof x === 'string' && x).slice(0, 80);
+      if (arr.length > 1) state.orders[dn] = arr;
+    });
+  }
 } catch (e) {}
 function save() {
   try {
     localStorage.setItem(LS, JSON.stringify({
       off: state.off, pax: state.pax, tab: state.tab,
-      moves: state.moves, adds: state.adds.map(a => ({ src: a.src, day: a.day })), open: state.open
+      moves: state.moves, adds: state.adds.map(a => ({ src: a.src, day: a.day })),
+      orders: state.orders, open: state.open
     }));
   } catch (e) {}
 }
@@ -382,11 +405,30 @@ function grandSum() { return DAYS.reduce((a, d) => a + daySum(d), 0); }
 /* ---------- timeline ---------- */
 function dayHasId(d, id) { return dayItems(d).some(x => x.o.id === id); }
 function entries(d) {
-  const out = d.fixed.filter(f => !f.when || f.when.some(id => dayHasId(d, id)))
-    .map(f => ({ fix: true, t: f.t, o: f }));
-  dayItems(d).forEach(x => out.push({ fix: false, t: x.o.t, o: x.o, kind: x.kind, from: x.from, addId: x.addId }));
+  const out = [];
+  d.fixed.forEach((f, fi) => {
+    if (f.when && !f.when.some(id => dayHasId(d, id))) return;
+    out.push({ fix: true, t: f.t, o: f, k: 'f' + fi });
+  });
+  dayItems(d).forEach(x => out.push({ fix: false, t: x.o.t, o: x.o, k: x.o.id, kind: x.kind, from: x.from, addId: x.addId }));
   out.sort((a, b) => (a.t === b.t ? (a.fix === b.fix ? 0 : a.fix ? -1 : 1) : (a.t < b.t ? -1 : 1)));
-  return out;
+  return applyOrder(d, out);
+}
+
+/* 사용자가 드래그로 정한 순서(state.orders)를 시간순 기본 목록에 덮어쓴다. */
+function applyOrder(d, list) {
+  const ord = state.orders[d.n];
+  if (!Array.isArray(ord) || ord.length < 2) return list;
+  const pos = {};
+  ord.forEach((k, i) => { if (pos[k] == null) pos[k] = i; });
+  let last = -1;
+  const w = list.map(e => {
+    if (pos[e.k] != null) { last = pos[e.k]; return pos[e.k]; }
+    return last + 0.5;
+  });
+  return list.map((e, i) => ({ e: e, w: w[i], i: i }))
+    .sort((a, b) => (a.w - b.w) || (a.i - b.i))
+    .map(x => x.e);
 }
 
 function moveSelect(o, e, tday) {
@@ -404,7 +446,8 @@ function moveSelect(o, e, tday) {
 function entryHTML(e, d) {
   const o = e.o;
   if (e.fix) {
-    return '<div class="ent fix"><div class="tm">' + esc(o.t) + '</div><div class="bd">' +
+    return '<div class="ent fix" data-key="' + esc(e.k) + '" data-day="' + d.n + '">' +
+      '<div class="tm">' + esc(o.t) + '</div><div class="bd">' +
       '<div class="r1"><div class="nm">' + (o.icon ? o.icon + ' ' : '') + esc(o.name) + '</div></div>' +
       (o.note ? '<div class="mt">' + esc(o.note) + '</div>' : '') +
       '</div></div>';
@@ -416,7 +459,10 @@ function entryHTML(e, d) {
   const rm = e.kind === 'copied'
     ? '<button type="button" data-unadd="' + esc(e.addId) + '">빼기</button>'
     : '<button type="button" data-toggle="' + esc(o.id) + '" data-tday="' + d.n + '">빼기</button>';
-  return '<div class="ent"><div class="tm">' + esc(o.t) + '</div><div class="bd">' +
+  return '<div class="ent" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-kind="' + esc(e.kind) + '"' +
+    ' data-eid="' + esc(o.id) + '"' + (e.kind === 'copied' ? ' data-addid="' + esc(e.addId) + '"' : '') + '>' +
+    '<div class="drh" role="button" aria-label="끌어서 순서 바꾸기" title="끌어서 순서 바꾸기"><span>⋮⋮</span></div>' +
+    '<div class="tm">' + esc(o.t) + '</div><div class="bd">' +
     '<div class="r1"><div class="nm">' + (o.star === 1 ? '⭐ ' : '') + esc(o.name) + '</div>' +
     '<div class="cost">' + (o.cost ? thb(o.cost * state.pax) : '무료') + '</div></div>' +
     (meta ? '<div class="mt">' + esc(meta) + '</div>' : '') +
@@ -581,6 +627,199 @@ function render() {
   }
 }
 
+/* ---------- drag & drop : 카드 순서 변경 · 다른 날 탭으로 이동 ---------- */
+const DG = { st: null, el: null, key: '', day: '', kind: '', eid: '', addId: '',
+             active: false, tab: null, idx: null, line: null };
+
+function dgNodes() { return Array.prototype.slice.call(document.querySelectorAll('#view .ent[data-key]')); }
+function dgLine() {
+  if (!DG.line) { DG.line = document.createElement('div'); DG.line.className = 'dropline'; document.body.appendChild(DG.line); }
+  return DG.line;
+}
+function dgHideLine() { if (DG.line) DG.line.style.display = 'none'; }
+function dgTabClear() { if (DG.tab) { DG.tab.classList.remove('dropon'); DG.tab = null; } }
+function scrollTop() { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); } }
+
+/* 머리말(탭 바) 위에 오면 그 탭을 드롭 목표로 삼는다. '전체 보기'는 제외. */
+function dgTabAt(x, y) {
+  const tabs = document.getElementById('tabs');
+  if (!tabs) return null;
+  const tr = tabs.getBoundingClientRect();
+  if (y < tr.top - 24 || y > tr.bottom + 22) return null;
+  const btns = Array.prototype.slice.call(tabs.querySelectorAll('button[data-tab]'))
+    .filter(b => b.dataset.tab !== 'all');
+  if (!btns.length) return null;
+  let hit = null, best = 1e9;
+  btns.forEach(b => {
+    const r = b.getBoundingClientRect();
+    if (x >= r.left - 4 && x <= r.right + 4) { hit = b; best = 0; return; }
+    const d = Math.min(Math.abs(x - r.left), Math.abs(x - r.right));
+    if (d < best) { best = d; hit = b; }
+  });
+  return hit;
+}
+
+/* 드롭 위치: 카드들의 세로 중간선을 기준으로 삽입 인덱스를 계산 */
+function dgDropAt(y) {
+  const host = document.getElementById('view').getBoundingClientRect();
+  const els = dgNodes().filter(n => n !== DG.el);
+  let idx = els.length, top = null;
+  for (let i = 0; i < els.length; i++) {
+    const r = els[i].getBoundingClientRect();
+    if (y < r.top + r.height / 2) { idx = i; top = r.top; break; }
+  }
+  if (top == null) top = els.length ? els[els.length - 1].getBoundingClientRect().bottom : host.top + 40;
+  return { idx: idx, y: Math.round(top - 2), left: Math.round(host.left + 1), width: Math.round(host.width - 2) };
+}
+
+function dgDown(target, x, y, id) {
+  const h = target && target.closest ? target.closest('.drh') : null;
+  if (!h || DG.st || DG.active) return false;
+  const ent = h.closest('.ent');
+  if (!ent || !ent.closest('#view') || !ent.dataset.key || ent.classList.contains('fix')) return false;
+  DG.el = ent;
+  DG.key = ent.dataset.key;
+  DG.day = ent.dataset.day;
+  DG.kind = ent.dataset.kind || '';
+  DG.eid = ent.dataset.eid || '';
+  DG.addId = ent.dataset.addid || '';
+  DG.active = false; DG.idx = null;
+  DG.st = { x: x, y: y, id: id };
+  ent.classList.add('grabbing');
+  return true;
+}
+
+function dgMove(x, y, id) {
+  if (!DG.st || !DG.el) return false;
+  if (id != null && DG.st.id != null && id !== DG.st.id) return false;
+  const dx = x - DG.st.x, dy = y - DG.st.y;
+  if (!DG.active) {
+    if (Math.abs(dx) + Math.abs(dy) < 5) return false;
+    DG.active = true;
+    DG.el.classList.add('dragging');
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+  }
+  DG.el.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0)';
+  const b = dgTabAt(x, y);
+  if (b) {
+    DG.el.classList.add('overtab');
+    if (DG.tab !== b) { dgTabClear(); DG.tab = b; b.classList.add('dropon'); }
+    dgHideLine(); DG.idx = null;
+    return true;
+  }
+  DG.el.classList.remove('overtab');
+  dgTabClear();
+  const r = dgDropAt(y);
+  DG.idx = r.idx;
+  const ln = dgLine();
+  ln.style.display = 'block';
+  ln.style.top = r.y + 'px';
+  ln.style.left = r.left + 'px';
+  ln.style.width = r.width + 'px';
+  return true;
+}
+
+function dgReset() {
+  dgTabClear(); dgHideLine();
+  if (DG.el) { DG.el.style.transform = ''; DG.el.classList.remove('dragging', 'grabbing', 'overtab'); }
+  DG.st = null; DG.el = null; DG.active = false; DG.idx = null; DG.key = ''; DG.day = ''; DG.kind = ''; DG.eid = ''; DG.addId = '';
+}
+
+function dgUp() {
+  if (!DG.st) return;
+  const wasActive = DG.active, tab = DG.tab, idx = DG.idx;
+  const info = { day: DG.day, kind: DG.kind, eid: DG.eid, addId: DG.addId, key: DG.key };
+  dgReset();
+  if (!wasActive) return;
+  if (tab) {
+    const nd = Number(tab.dataset.tab);
+    if (nd && String(nd) !== String(info.day)) {
+      if (dropToDay(info, nd)) { state.tab = String(nd); save(); render(); scrollTop(); }
+    }
+    return;
+  }
+  if (idx != null) {
+    const keys = dgNodes().map(n => n.dataset.key).filter(k => k && k !== info.key);
+    keys.splice(Math.max(0, Math.min(idx, keys.length)), 0, info.key);
+    state.orders[info.day] = keys;
+    save(); render();
+    toast('순서를 바꿨어요');
+  }
+}
+
+/* 카드를 다른 날짜 탭에 드롭했을 때: 기존 '다른 날로' 이동과 같은 규칙(중복 방지·휴무 경고) */
+function dropToDay(x, day) {
+  const td = DAYBY[day];
+  if (!td) return false;
+  if (x.kind === 'copied') {
+    const a = state.adds.find(v => v.id === x.addId);
+    if (!a) return false;
+    const s = byId[a.src];
+    if (!s) return false;
+    if (dayItems(td).some(v => pk(v.o) === pk(s))) { toast(day + '일차에 이미 ' + s.name + '이 있어요'); return false; }
+    a.day = day; a.id = 'a:' + a.src + ':' + day;
+    const cb = closedOf(s, td);
+    toast(day + '일차로 옮겼어요' + (cb ? ' · ⚠️ ' + cb : ''));
+    return true;
+  }
+  const i = byId[x.eid];
+  if (!i) return false;
+  if (day === i.homeDay) {
+    delete state.moves[i.id];
+    const k = state.off.indexOf(i.id); if (k >= 0) state.off.splice(k, 1);
+    const cb = closedOf(i, td);
+    toast(i.homeDay + '일차로 되돌렸어요' + (cb ? ' · ⚠️ ' + cb : ''));
+    return true;
+  }
+  if (dayItems(td).some(v => pk(v.o) === pk(i) && v.o.id !== i.id)) {
+    toast(day + '일차에 이미 ' + i.name + '이 있어요');
+    return false;
+  }
+  state.moves[i.id] = day;
+  const cb = closedOf(i, td);
+  toast(day + '일차로 옮겼어요' + (cb ? ' · ⚠️ ' + cb : ''));
+  return true;
+}
+
+/* 포인터 이벤트(아이폰·안드로이드·마우스 한 번에) + 구형 폴백(터치/마우스) */
+if (window.PointerEvent) {
+  document.addEventListener('pointerdown', e => {
+    const h = e.target && e.target.closest ? e.target.closest('.drh') : null;
+    if (!h) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (!dgDown(e.target, e.clientX, e.clientY, e.pointerId)) return;
+    try { h.setPointerCapture(e.pointerId); } catch (err) {}
+    if (e.cancelable) e.preventDefault();
+  }, true);
+  document.addEventListener('pointermove', e => {
+    if (!DG.st) return;
+    if (e.cancelable) e.preventDefault();
+    dgMove(e.clientX, e.clientY, e.pointerId);
+  }, { passive: false });
+  document.addEventListener('pointerup', e => { if (DG.st) { dgMove(e.clientX, e.clientY, e.pointerId); dgUp(); } }, true);
+  document.addEventListener('pointercancel', () => { if (DG.st) dgUp(); }, true);
+} else {
+  document.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1 || DG.st) return;
+    const t = e.touches[0];
+    if (dgDown(e.target, t.clientX, t.clientY, 't') && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('touchmove', e => {
+    if (!DG.st || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    if (e.cancelable) e.preventDefault();
+    dgMove(t.clientX, t.clientY, 't');
+  }, { passive: false });
+  document.addEventListener('touchend', () => { if (DG.st) dgUp(); }, true);
+  document.addEventListener('touchcancel', () => { if (DG.st) dgUp(); }, true);
+  document.addEventListener('mousedown', e => {
+    if (e.button !== 0) return;
+    if (dgDown(e.target, e.clientX, e.clientY, 'm') && e.cancelable) e.preventDefault();
+  }, true);
+  document.addEventListener('mousemove', e => { if (DG.st && DG.active !== undefined) dgMove(e.clientX, e.clientY, 'm'); });
+  document.addEventListener('mouseup', e => { if (DG.st) { dgMove(e.clientX, e.clientY, 'm'); dgUp(); } }, true);
+}
+
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-toggle]');
@@ -631,7 +870,7 @@ document.addEventListener('change', e => {
 
 document.getElementById('resetBtn').addEventListener('click', () => {
   if (!confirm('1순위만 남기고 선택을 처음 상태로 되돌릴까요?')) return;
-  state.off = DEFAULT_OFF.slice(); state.pax = 1; state.moves = {}; state.adds = []; state.open = {};
+  state.off = DEFAULT_OFF.slice(); state.pax = 1; state.moves = {}; state.adds = []; state.orders = {}; state.open = {};
   save(); render(); toast('처음 상태로 되돌렸어요');
 });
 
