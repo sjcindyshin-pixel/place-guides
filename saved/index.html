@@ -71,7 +71,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .filterbar{display:flex;align-items:center;justify-content:space-between;gap:8px;
   margin:7px 12px 0}
-.pills{display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.pills{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none}
 .pills::-webkit-scrollbar{display:none}
 .pill{display:inline-flex;align-items:center;gap:5px;height:33px;padding:0 13px;border-radius:17px;
   background:#f2f3f6;border:1px solid #e6e8ee;font-size:13.5px;font-weight:800;color:#39414d;
@@ -254,6 +254,22 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
   color:#98a0ac;font-size:13px;font-weight:700;text-align:center;padding:0 18px;line-height:1.6}
 .gal.noph .em{font-size:26px}
 .gal.noph a{color:#1f6feb;font-size:12.5px;font-weight:800;text-decoration:underline}
+/* ---------- 개인 메모 ---------- */
+.pill.memo.on{background:#fff8e8;border-color:#f6d49b;color:#8a5300}
+.pill.memo.on .fc{background:rgba(138,83,0,.14)}
+.memo{position:relative;margin:0 12px 10px}
+.memota{display:block;width:100%;box-sizing:border-box;min-height:36px;padding:8px 44px 8px 11px;
+  border:1px solid #e6e8ee;border-radius:11px;background:#fafbfc;color:#2b323b;
+  font-family:inherit;font-size:13px;line-height:1.5;resize:none;overflow-y:hidden;
+  -webkit-appearance:none;appearance:none;
+  transition:border-color .15s,background .15s,box-shadow .15s}
+.memota::placeholder{color:#a3abb8;font-weight:700}
+.memota:focus{outline:0;border-color:#c3cfe2;background:#fff;box-shadow:0 0 0 3px rgba(47,95,158,.07)}
+.memota.filled{background:#fffdf3;border-color:#efe2bd}
+.moks{position:absolute;right:9px;top:9px;font-size:10.5px;font-weight:800;color:#0f9d58;
+  background:#e7f8f0;border-radius:7px;padding:2px 6px;opacity:0;transition:opacity .18s;
+  pointer-events:none}
+.moks.on{opacity:1}
 </style>
 </head>
 <body>
@@ -282,6 +298,7 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
   <div class="filterbar">
     <div class="pills">
       <button class="pill fav" id="favBtn" aria-pressed="false">⭐ 즐겨찾기만<span class="fc" id="favCnt">0</span></button>
+      <button class="pill memo" id="memoBtn" aria-pressed="false">📝 메모<span class="fc" id="memoCnt">0</span></button>
     </div>
     <span class="cnt" id="cnt"></span>
   </div>
@@ -300,6 +317,7 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
         <b>차량</b> 칩(<b>~30분 · 30~60분 · 60분+</b>)으로 걸러 보고, <b>가까운 순</b>을 누르면 가까운 곳부터 정렬돼요.</li>
       <li>카드 이름 옆 <b>♡</b>를 누르면 즐겨찾기에 담겨요. 위쪽 <b>⭐ 즐겨찾기만</b>을 켜면 담아 둔 곳만 모아 볼 수 있고, 앱을 껐다 켜도 그대로 남습니다.</li>
       <li>카드 이름 옆 <b>✕</b>를 누르면 그 장소를 목록에서 숨깁니다. 아래쪽 <b>숨긴 장소 다시 보기</b> 또는 <b>되돌리기</b>로 되살릴 수 있어요.</li>
+      <li>카드 아래 <b>📝 내 메모 입력...</b> 칸에 적으면 그 자리에 저장돼요. 검색창으로도 찾아지고, 위쪽 <b>📝 메모</b>를 켜면 메모를 남긴 곳만 모아 봐요.</li>
       <li><b>📍 네이버 지도에서 열기</b>를 누르면 네이버 지도 앱으로 연결됩니다. (이 버튼만 인터넷 필요)</li>
     </ol>
     <div class="tip">사진·영업시간·메뉴는 바뀔 수 있으니 멀리 가는 날은 출발 전에 전화로 확인하시면 좋아요.
@@ -363,7 +381,7 @@ function inTm(r, k) {
   return r.dr >= b.lo && r.dr <= b.hi;
 }
 
-const state = { q: "", rg: "all", cg: "all", tm: "all", fav: false, sort: "def" };
+const state = { q: "", rg: "all", cg: "all", tm: "all", fav: false, memo: false, sort: "def" };
 let list = [], shown = 0;
 
 /* 즐겨찾기 (localStorage 영구 저장) */
@@ -394,11 +412,52 @@ function saveHidden() {
   try { localStorage.setItem(HID_KEY, JSON.stringify([...hidden])); } catch (e) {}
 }
 
+/* ---------- 개인 메모 (localStorage) ---------- */
+const MEMO_KEY = "saved_memos_v1";
+let memos = {};
+try {
+  const rawM = localStorage.getItem(MEMO_KEY);
+  if (rawM) {
+    const oM = JSON.parse(rawM);
+    if (oM && typeof oM === "object" && !Array.isArray(oM))
+      for (const kM in oM) if (typeof oM[kM] === "string") memos[String(kM)] = oM[kM];
+  }
+} catch (e) {}
+const _memoLc = {};
+const memoOf = (id) => {
+  let v = _memoLc[id];
+  if (v === undefined) { v = String(memos[id] || "").toLowerCase(); _memoLc[id] = v; }
+  return v;
+};
+const hasMemo = (id) => !!(memos[id] && memos[id].trim());
+function saveMemos() {
+  try { localStorage.setItem(MEMO_KEY, JSON.stringify(memos)); } catch (e) {}
+}
+function setMemo(id, v) {
+  const t = String(v || "").trim();
+  if (t) memos[id] = v; else delete memos[id];
+  _memoLc[id] = t ? String(v).toLowerCase() : "";
+}
+const fitMemo = (ta) => {
+  ta.style.height = "auto";
+  const h = ta.scrollHeight + 2;
+  ta.style.height = Math.min(h, 220) + "px";
+  ta.style.overflowY = h > 220 ? "auto" : "hidden";
+};
+function memoHTML(r) {
+  const v = memos[r.i] || "";
+  return '<div class="memo"><textarea class="memota' + (String(v).trim() ? " filled" : "") +
+    '" data-memo="' + esc(r.i) + '" rows="1" placeholder="📝 내 메모 입력..." ' +
+    'enterkeyhint="done" spellcheck="false" aria-label="' + esc(r.nm) + ' 메모">' +
+    esc(v) + '</textarea><span class="moks" aria-live="polite">저장됨</span></div>';
+}
+
 const $ = (id) => document.getElementById(id);
 const grid = $("grid"), rgRow = $("rgRow"), cgRow = $("cgRow"), cnt = $("cnt");
 const tmRow = $("tmRow"), sortBtn = $("sortBtn");
 const qEl = $("q"), qx = $("qx"), box = $("searchBox");
 const favBtn = $("favBtn"), favCnt = $("favCnt"), favClear = $("favClear");
+const memoBtn = $("memoBtn"), memoCnt = $("memoCnt");
 const favBar = $("favBar"), favBarTxt = $("favBarTxt");
 const empty = $("empty"), more = $("more"), morewrap = $("morewrap"), topBtn = $("top");
 const hiddenBar = $("hiddenBar"), restoreBtn = $("restoreBtn");
@@ -426,11 +485,16 @@ const tokens = () => state.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
 function pass(r, skip) {
   if (hidden.has(r.i)) return false;
   if (state.fav && !favs.has(r.i)) return false;
+  if (state.memo && !hasMemo(r.i)) return false;
   if (skip !== "rg" && state.rg !== "all" && r.rc !== state.rg) return false;
   if (skip !== "cg" && state.cg !== "all" && r.cg !== state.cg) return false;
   if (skip !== "tm" && !inTm(r, state.tm)) return false;
   const tk = tokens();
-  for (let i = 0; i < tk.length; i++) if (r._h.indexOf(tk[i]) < 0) return false;
+  if (tk.length) {
+    const mm = memoOf(r.i);
+    for (let i = 0; i < tk.length; i++)
+      if (r._h.indexOf(tk[i]) < 0 && mm.indexOf(tk[i]) < 0) return false;
+  }
   return true;
 }
 
@@ -564,6 +628,7 @@ function cardHTML(r) {
         (r.miss ? '<span class="b miss">플레이스 삭제</span>' : "") + driveBadge(r) + folderTag + "</div>" +
     "</div>" +
     '<div class="rows">' + rows.join("") + "</div>" +
+    memoHTML(r) +
     (r.miss
       ? '<a class="map" href="' + esc(r.lk) + '" target="_blank" rel="noopener">🔎 네이버 지도에서 검색</a>'
       : '<a class="map" href="' + esc(r.lk) + '" target="_blank" rel="noopener">📍 네이버 지도에서 열기</a>') +
@@ -572,6 +637,7 @@ function cardHTML(r) {
 
 function append() {
   if (shown >= list.length) { more.hidden = true; return; }
+  const from = shown;
   const end = Math.min(shown + STEP, list.length);
   let buf = "";
   for (let i = shown; i < end; i++) buf += cardHTML(list[i]);
@@ -579,6 +645,11 @@ function append() {
   shown = end;
   more.hidden = shown >= list.length;
   more.textContent = "더 보기 (" + (list.length - shown) + "곳)";
+  const kids = grid.children;
+  for (let i = kids.length - (end - from); i < kids.length; i++) {
+    const ta = kids[i] && kids[i].querySelector(".memota");
+    if (ta) fitMemo(ta);
+  }
 }
 
 function render(resetScroll) {
@@ -606,6 +677,7 @@ function render(resetScroll) {
         : "조건에 맞는 곳이 없어요");
   updateFavCount();
   updateHiddenBar();
+  updateMemoCount();
   drawChips();
   syncSort();
   box.classList.toggle("has", qEl.value.length > 0);
@@ -730,6 +802,7 @@ sortBtn.addEventListener("click", () => {
 });
 $("reset").addEventListener("click", () => {
   state.q = ""; state.rg = "all"; state.cg = "all"; state.tm = "all"; state.fav = false;
+  state.memo = false;
   state.sort = "def";
   qEl.value = "";
   favBtn.classList.remove("on"); favBtn.setAttribute("aria-pressed", "false");
@@ -741,6 +814,53 @@ favBtn.addEventListener("click", () => {
   favBtn.classList.toggle("on", state.fav);
   favBtn.setAttribute("aria-pressed", String(state.fav));
   render(true);
+});
+
+/* ---------- 메모 이벤트 ---------- */
+let memoTid = null, mokTid = null;
+function flushMemo(ta) {
+  if (memoTid) { clearTimeout(memoTid); memoTid = null; }
+  saveMemos();
+  updateMemoCount();
+  const ok = ta && ta.parentNode && ta.parentNode.querySelector(".moks");
+  if (ok) {
+    ok.classList.add("on");
+    clearTimeout(mokTid);
+    mokTid = setTimeout(() => ok.classList.remove("on"), 1500);
+  }
+}
+function updateMemoCount() {
+  let n = 0;
+  for (const r of DATA) if (!hidden.has(r.i) && hasMemo(r.i)) n++;
+  memoCnt.textContent = n;
+  memoBtn.classList.toggle("on", state.memo);
+  memoBtn.setAttribute("aria-pressed", String(state.memo));
+}
+memoBtn.addEventListener("click", () => {
+  state.memo = !state.memo;
+  render(true);
+});
+grid.addEventListener("input", (e) => {
+  const ta = e.target;
+  if (!ta || !ta.classList || !ta.classList.contains("memota")) return;
+  setMemo(ta.dataset.memo, ta.value);
+  ta.classList.toggle("filled", !!ta.value.trim());
+  fitMemo(ta);
+  clearTimeout(memoTid);
+  memoTid = setTimeout(() => { memoTid = null; flushMemo(ta); }, 350);
+});
+grid.addEventListener("focusout", (e) => {
+  const ta = e.target;
+  if (!ta || !ta.classList || !ta.classList.contains("memota")) return;
+  if (memoTid) flushMemo(ta);
+  if (state.memo && !hasMemo(ta.dataset.memo)) render(true);
+});
+let memoFitTid = null;
+window.addEventListener("resize", () => {
+  clearTimeout(memoFitTid);
+  memoFitTid = setTimeout(() => {
+    grid.querySelectorAll(".memota").forEach((ta) => fitMemo(ta));
+  }, 200);
 });
 favClear.addEventListener("click", () => {
   if (!favs.size) return;

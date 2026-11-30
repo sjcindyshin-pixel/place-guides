@@ -186,6 +186,23 @@ footer b{color:#1f2733}
 #toast button{margin-left:auto;flex:0 0 auto;border:0;border-radius:10px;padding:8px 12px;
  background:rgba(255,255,255,.18);color:#fff;font-family:inherit;font-size:13px;font-weight:800}
 #toast button[hidden]{display:none}
+/* --- 개인 메모 --- */
+.chip.mm{background:#fffdf3;border-color:#efe2bd;color:#8a5300}
+.chip.mm i{color:#b58a2a}
+.chip.mm.on{background:#f0b429;border-color:#d99f16;color:#3a2a00}
+.chip.mm.on i{color:#fff6d8}
+.memo{position:relative;margin:9px 0 0}
+.memota{display:block;width:100%;box-sizing:border-box;min-height:36px;padding:8px 44px 8px 11px;
+ border:1px solid #e6e8ee;border-radius:11px;background:#fbfbfd;color:#333b47;
+ font-family:inherit;font-size:13px;line-height:1.5;resize:none;overflow-y:hidden;
+ -webkit-appearance:none;appearance:none;
+ transition:border-color .15s,background .15s,box-shadow .15s}
+.memota::placeholder{color:#a3abb8;font-weight:700}
+.memota:focus{outline:0;border-color:#c3cfe2;background:#fff;box-shadow:0 0 0 3px rgba(47,95,158,.07)}
+.memota.filled{background:#fffdf3;border-color:#efe2bd}
+.moks{position:absolute;right:9px;top:9px;font-size:10.5px;font-weight:800;color:#0f9d58;
+ background:#e7f8f0;border-radius:7px;padding:2px 6px;opacity:0;transition:opacity .18s;pointer-events:none}
+.moks.on{opacity:1}
 </style>
 </head>
 <body>
@@ -195,7 +212,7 @@ footer b{color:#1f2733}
     <input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="상호명 · 메뉴 · 지역 검색" autocomplete="off" autocapitalize="off" spellcheck="false">
     <button id="clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
   </div>
-  <div class="row" id="rowR" aria-label="권역·즐겨찾기"><button class="chip fav" id="favOnly" type="button" aria-pressed="false">⭐ 즐겨찾기만 <i>0</i></button><button class="chip kh" id="khOnly" type="button" aria-pressed="false">🎬 쿤호 픽 <i>17</i></button><button class="chip clr" id="favClear" type="button" hidden>전체 해제</button><button class="chip on" data-r="all" type="button">전체 <i>0</i></button><button class="chip" data-r="1" type="button">프롬퐁·통로·에까마이 <i>0</i></button><button class="chip" data-r="2" type="button">아속·나나·수쿰빗 <i>0</i></button><button class="chip" data-r="3" type="button">시암·칫롬·룸피니 <i>0</i></button><button class="chip" data-r="4" type="button">올드타운·차이나타운·리버사이드 <i>0</i></button><button class="chip" data-r="5" type="button">아리·짜뚜짝·교외/기타 <i>0</i></button></div>
+  <div class="row" id="rowR" aria-label="권역·즐겨찾기"><button class="chip fav" id="favOnly" type="button" aria-pressed="false">⭐ 즐겨찾기만 <i>0</i></button><button class="chip mm" id="memoOnly" type="button" aria-pressed="false">📝 메모 <i>0</i></button><button class="chip kh" id="khOnly" type="button" aria-pressed="false">🎬 쿤호 픽 <i>17</i></button><button class="chip clr" id="favClear" type="button" hidden>전체 해제</button><button class="chip on" data-r="all" type="button">전체 <i>0</i></button><button class="chip" data-r="1" type="button">프롬퐁·통로·에까마이 <i>0</i></button><button class="chip" data-r="2" type="button">아속·나나·수쿰빗 <i>0</i></button><button class="chip" data-r="3" type="button">시암·칫롬·룸피니 <i>0</i></button><button class="chip" data-r="4" type="button">올드타운·차이나타운·리버사이드 <i>0</i></button><button class="chip" data-r="5" type="button">아리·짜뚜짝·교외/기타 <i>0</i></button></div>
   <div class="row" id="rowT" aria-label="종류"><button class="chip on" data-t="all" type="button">전체 <i>0</i></button><button class="chip" data-t="thai" type="button">🍲 태국식 <i>0</i></button><button class="chip" data-t="west" type="button">🍝 브런치·양식 <i>0</i></button><button class="chip" data-t="spa" type="button">💆 마사지·스파 <i>0</i></button><button class="chip" data-t="cafe" type="button">☕ 카페·디저트 <i>0</i></button><button class="chip" data-t="bar" type="button">🍸 바·루프탑 <i>0</i></button><button class="chip" data-t="shop" type="button">🛍️ 쇼핑·스팟 <i>0</i></button></div>
   <div class="row" id="rowP" aria-label="가격대"><button class="chip on" data-p="all" type="button">전체 <i>0</i></button><button class="chip" data-p="p1" type="button">💵 ~300฿ <i>0</i></button><button class="chip" data-p="p2" type="button">💵 300~800฿ <i>0</i></button><button class="chip" data-p="p3" type="button">💵 800~1,500฿ <i>0</i></button><button class="chip" data-p="p4" type="button">💵 1,500฿+ <i>0</i></button></div>
 </header>
@@ -1555,7 +1572,7 @@ footer b{color:#1f2733}
   var chipsP=[].slice.call(document.querySelectorAll('.chip[data-p]'));
   var q=document.getElementById('q'), clr=document.getElementById('clear'), cnt=document.getElementById('cnt');
   var empty=document.getElementById('empty');
-  var st={r:'all',t:'all',p:'all',q:'',f:false,k:false};
+  var st={r:'all',t:'all',p:'all',q:'',f:false,k:false,m:false};
   /* ---------- 즐겨찾기·즐김(localStorage) ---------- */
   var FKEY='bangkok_favs_v1', HKEY='bangkok_hidden_v1';
   function loadObj(k){
@@ -1568,7 +1585,21 @@ footer b{color:#1f2733}
   }
   function saveObj(k,o){ try{ localStorage.setItem(k,JSON.stringify(o)); }catch(e){} }
   var favs=loadObj(FKEY), hidden=loadObj(HKEY);
+  /* ---------- 개인 메모(localStorage) ---------- */
+  var MKEY='bangkok_memos_v1';
+  var memos={};
+  try{
+    var mo0=JSON.parse(localStorage.getItem(MKEY)||'{}');
+    if(mo0&&typeof mo0==='object'&&!Array.isArray(mo0)){
+      for(var mk in mo0){ if(typeof mo0[mk]==='string') memos[mk]=mo0[mk]; }
+    }
+  }catch(e){}
+  function saveMemos(){ try{ localStorage.setItem(MKEY,JSON.stringify(memos)); }catch(e){} }
+  function hasMemo(k){ return !!(memos[k]&&memos[k].trim()); }
+  function fitMemo(ta){ ta.style.height='auto'; var h=ta.scrollHeight+2;
+    ta.style.height=Math.min(h,220)+'px'; ta.style.overflowY=h>220?'auto':'hidden'; }
   var favOnly=document.getElementById('favOnly'), favClear=document.getElementById('favClear');
+  var memoOnly=document.getElementById('memoOnly');
   var khOnly=document.getElementById('khOnly');
   var restoreWrap=document.getElementById('restoreWrap'), restoreBtn=document.getElementById('restoreBtn'),
       hidNEl=document.getElementById('hidN');
@@ -1636,6 +1667,58 @@ footer b{color:#1f2733}
     });
     syncFav(d);
   });
+
+  /* ---------- 카드별 메모 입력 ---------- */
+  var memoTimer=null;
+  function refitAll(){ data.forEach(function(d){ if(d.ta) fitMemo(d.ta); }); }
+  function flushMemo(ta,ok){
+    if(memoTimer){ clearTimeout(memoTimer); memoTimer=null; }
+    saveMemos();
+    if(ok){ ok.classList.add('on'); clearTimeout(ok.__t);
+      ok.__t=setTimeout(function(){ ok.classList.remove('on'); },1500); }
+    render();
+  }
+  data.forEach(function(d){
+    var body=d.el.querySelector('.body');
+    if(!body) return;
+    var wrap=document.createElement('div');
+    wrap.className='memo';
+    var ta=document.createElement('textarea');
+    ta.className='memota';
+    ta.rows=1;
+    ta.placeholder='📝 내 메모 입력...';
+    ta.setAttribute('data-memo', d.key);
+    ta.setAttribute('aria-label', d.name+' 메모');
+    ta.setAttribute('enterkeyhint','done');
+    ta.spellcheck=false;
+    ta.value=memos[d.key]||'';
+    if(ta.value.trim()) ta.classList.add('filled');
+    var ok=document.createElement('span');
+    ok.className='moks'; ok.textContent='저장됨';
+    ok.setAttribute('aria-live','polite');
+    wrap.appendChild(ta); wrap.appendChild(ok);
+    var map=body.querySelector('.map');
+    if(map){ body.insertBefore(wrap,map); } else { body.appendChild(wrap); }
+    ['pointerdown','touchstart','click'].forEach(function(t){
+      wrap.addEventListener(t,function(e){ e.stopPropagation(); },{passive:true});
+    });
+    ta.addEventListener('input',function(){
+      var v=ta.value;
+      if(v.trim()){ memos[d.key]=v; } else { delete memos[d.key]; }
+      ta.classList.toggle('filled', !!v.trim());
+      fitMemo(ta);
+      clearTimeout(memoTimer);
+      memoTimer=setTimeout(function(){ flushMemo(ta,ok); },420);
+    });
+    ta.addEventListener('blur',function(){
+      if(memoTimer) flushMemo(ta,ok);
+      if(st.m && !hasMemo(d.key)) render();
+    });
+    d.ta=ta;
+    fitMemo(ta);
+  });
+  window.addEventListener('load',refitAll);
+  window.addEventListener('resize',function(){ data.forEach(function(d){ if(d.ta&&!d.el.hidden) fitMemo(d.ta); }); });
   favOnly.addEventListener('click',function(){
     st.f=!st.f; render();
     if(st.f && window.scrollY>140) window.scrollTo({top:0,behavior:'smooth'});
@@ -1643,6 +1726,10 @@ footer b{color:#1f2733}
   khOnly.addEventListener('click',function(){
     st.k=!st.k; render();
     if(st.k && window.scrollY>140) window.scrollTo({top:0,behavior:'smooth'});
+  });
+  memoOnly.addEventListener('click',function(){
+    st.m=!st.m; render();
+    if(st.m && window.scrollY>140) window.scrollTo({top:0,behavior:'smooth'});
   });
   favClear.addEventListener('click',function(){
     var n=0; for(var k in favs){ n++; }
@@ -1654,6 +1741,7 @@ footer b{color:#1f2733}
   restoreBtn.addEventListener('click',function(){
     hidden={}; saveObj(HKEY,hidden); render();
     showToast('숨긴 장소를 모두 다시 표시했습니다', null);
+    setTimeout(refitAll,0);
   });
   toastUndo.addEventListener('click',function(){
     if(undoRun) undoRun();
@@ -1663,7 +1751,8 @@ footer b{color:#1f2733}
   function qmatch(d){
     if(!st.q) return true;
     var parts=st.q.split(' ').filter(Boolean);
-    for(var i=0;i<parts.length;i++){ if(d.s.indexOf(parts[i])<0) return false; }
+    var mm=(memos[d.key]||'').toLowerCase();
+    for(var i=0;i<parts.length;i++){ if(d.s.indexOf(parts[i])<0 && mm.indexOf(parts[i])<0) return false; }
     return true;
   }
   function render(){
@@ -1673,6 +1762,7 @@ footer b{color:#1f2733}
              &&(st.p==='all'||d.p===st.p)&&qmatch(d);
       if(ok && st.f) ok=!!favs[d.key];
       if(ok && st.k) ok=!!d.kh;
+      if(ok && st.m) ok=hasMemo(d.key);
       if(ok && hidden[d.key]) ok=false;
       d.el.hidden=!ok;
       if(ok) shown++;
@@ -1693,6 +1783,15 @@ footer b{color:#1f2733}
       if(st.r!=='all'&&d.r!==st.r) return;
       if(st.t!=='all'&&d.t!==st.t) return;
       favN++;
+    });
+    var memN=0;
+    data.forEach(function(d){
+      if(hidden[d.key]||!hasMemo(d.key)||!qmatch(d)) return;
+      if(st.f&&!favs[d.key]) return;
+      if(st.r!=='all'&&d.r!==st.r) return;
+      if(st.t!=='all'&&d.t!==st.t) return;
+      if(st.p!=='all'&&d.p!==st.p) return;
+      memN++;
     });
     function sum(o){ var n=0; for(var k in o){ n+=o[k]; } return n; }
     chipsR.forEach(function(c){
@@ -1718,6 +1817,7 @@ footer b{color:#1f2733}
     });
     favOnly.querySelector('i').textContent=favN;
     favOnly.classList.toggle('on',st.f);
+    if(memoOnly){ memoOnly.querySelector('i').textContent=memN; memoOnly.classList.toggle('on',st.m); }
     var khN=0;
     data.forEach(function(d){
       if(hidden[d.key]||!d.kh||!qmatch(d)) return;
@@ -1740,6 +1840,7 @@ footer b{color:#1f2733}
       else if(st.f && favAll===0) empty.innerHTML='<b>⭐</b>즐겨찾기한 곳이 없습니다.<br>카드 사진 왼쪽 아래 ☆를 눌러 담아 보세요.';
       else if(st.f) empty.innerHTML='<b>⭐</b>조건에 맞는 즐겨찾기가 없습니다.<br>카드 사진 왼쪽 아래 ☆를 눌러 담거나 칩을 ‘전체’로 바꿔 보세요.';
       else if(st.k) empty.innerHTML='<b>🎬</b>조건에 맞는 쿤호 픽이 없습니다.<br>권역·종류·가격대 칩을 ‘전체’로 바꿔 보세요.';
+      else if(st.m) empty.innerHTML='<b>📝</b>메모를 남긴 곳이 없습니다.<br>카드 아래 메모 칸에 적으면 여기 모여요.';
       else if(st.p!=='all'&&!st.q) empty.innerHTML='<b>💵</b>이 가격대에 맞는 장소가 없습니다.<br>가격 칩을 ‘전체’로 바꿔 보세요.';
       else empty.innerHTML='<b>🔎</b>검색 결과가 없습니다.<br>다른 단어로 찾거나 칩을 ‘전체’로 바꿔 보세요.';
     }
@@ -1889,6 +1990,7 @@ footer b{color:#1f2733}
     chipsT.forEach(function(c){c.setAttribute('aria-pressed', c.getAttribute('data-t')===st.t?'true':'false');});
     chipsP.forEach(function(c){c.setAttribute('aria-pressed', c.getAttribute('data-p')===st.p?'true':'false');});
     favOnly.setAttribute('aria-pressed', st.f?'true':'false');
+    if(memoOnly) memoOnly.setAttribute('aria-pressed', st.m?'true':'false');
   }
   var _render=render;
   render=function(){ _render(); checkAll(); syncAria(); };
