@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f2f4f6">
 <title>일일 지출 트래킹</title>
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" href="apple-touch-icon.png?v=2">
 <style>
 :root{
   --bg:#f2f4f6;--card:#fff;--ink:#191f28;--sub:#6b7684;--sub2:#8b95a1;
@@ -1088,7 +1089,7 @@ function renderTopbar(){
   var syncBtn = state.sync.url
     ? '<button class="syncmini' + (syncing ? ' busy' : '') + '" data-action="syncNow" aria-label="메일 동기화">🔄 이메일 동기화</button>'
     : '';
-  $('#topbar').innerHTML = '<div class="inner"><div class="topline"><a class="back" href="../">← 전체</a><h1>' + esc(t) + '</h1>' +
+  $('#topbar').innerHTML = '<div class="inner"><div class="topline"><h1>' + esc(t) + '</h1>' +
     '<span class="tsub">' + esc(sub) + '</span>' + syncBtn + '</div></div>';
   var tabs = document.querySelectorAll('.tab');
   tabs.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === view); });
