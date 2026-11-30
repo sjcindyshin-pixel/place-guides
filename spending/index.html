@@ -650,10 +650,23 @@ function ssGet(id){
 function ssKeys(){
   return ssDB().then(function(db){
     return new Promise(function(resolve, reject){
-      var rq;
-      try{ rq = db.transaction(SS_STORE, 'readonly').objectStore(SS_STORE).getAllKeys(); }catch(e){ reject(e); return; }
-      rq.onsuccess = function(){ resolve(rq.result || []); };
-      rq.onerror = function(){ reject(rq.error || new Error('keys')); };
+      var t, store;
+      try{ t = db.transaction(SS_STORE, 'readonly'); store = t.objectStore(SS_STORE); }catch(e){ reject(e); return; }
+      if (store.getAllKeys){
+        var rq = store.getAllKeys();
+        rq.onsuccess = function(){ resolve(rq.result || []); };
+        rq.onerror = function(){ reject(rq.error || new Error('keys')); };
+        return;
+      }
+      // getAllKeys가 없는 브라우저는 커서로 키만 읽는다
+      var out = [], cur = store.openCursor();
+      cur.onsuccess = function(){
+        var c = cur.result;
+        if (!c){ resolve(out); return; }
+        out.push(c.primaryKey);
+        c.continue();
+      };
+      cur.onerror = function(){ reject(cur.error || new Error('keys')); };
     });
   });
 }
