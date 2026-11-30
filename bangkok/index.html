@@ -219,6 +219,18 @@ footer b{color:#1f2733}
  letter-spacing:-.2px;color:#8a5200;background:#fff4e5;border:1px solid #ffe0b3;border-radius:999px;
  padding:2px 8px;line-height:1.45;white-space:nowrap;margin-top:1px}
 .rate.na{color:#6b7280;background:#f3f4f6;border-color:#e5e7eb;font-weight:700}
+/* ---------- 권역 접기·펼치기 ---------- */
+.row[hidden]{display:none!important}
+.areatog{display:flex;align-items:center;gap:6px;width:calc(100% - 24px);margin:6px 12px 0;
+ height:30px;padding:0 11px;border:1px dashed #d5dae3;border-radius:999px;background:#f8f9fb;
+ color:#5a626f;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.2px;
+ text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.areatog .sum{color:#1b2027;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.areatog .arr{margin-left:auto;flex:none;font-size:10px;color:#9aa2ae;transition:transform .15s}
+.areatog[aria-expanded="true"]{border-style:solid;border-color:#c9cfda;background:#fff}
+.areatog[aria-expanded="true"] .arr{transform:rotate(180deg)}
+.areatog.on{border-style:solid;border-color:var(--dark);background:var(--dark);color:#fff}
+.areatog.on .sum,.areatog.on .arr{color:#fff}
 </style>
 </head>
 <body>
@@ -231,7 +243,8 @@ footer b{color:#1f2733}
 </div>
 <header>
   <div class="row" id="rowF" aria-label="빠른 필터"><button class="chip fav" id="favOnly" type="button" aria-pressed="false">⭐ 1순위 <i>0</i></button><button class="chip hrt" id="heartOnly" type="button" aria-pressed="false">❤️ 2순위 <i>0</i></button><button class="chip mm" id="memoOnly" type="button" aria-pressed="false">📝 메모 <i>0</i></button><button class="chip kh" id="khOnly" type="button" aria-pressed="false">🎬 쿤호 픽 <i>17</i></button><button class="chip clr" id="favClear" type="button" hidden>전체 해제</button></div>
-  <div class="row wrap" id="rowR" aria-label="권역"><button class="chip on" data-r="all" type="button">전체 <i>0</i></button><button class="chip" data-r="1" type="button">프롬퐁·통로·에까마이 <i>0</i></button><button class="chip" data-r="2" type="button">아속·나나·수쿰빗 <i>0</i></button><button class="chip" data-r="3" type="button">시암·칫롬·룸피니 <i>0</i></button><button class="chip" data-r="4" type="button">올드타운·차이나타운·리버사이드 <i>0</i></button><button class="chip" data-r="5" type="button">아리·짜뚜짝·교외/기타 <i>0</i></button></div>
+  <button class="areatog" id="rgTog" type="button" aria-expanded="false" aria-controls="rowR"><span class="at">📍 권역</span><span class="sum" id="rgSum"></span><span class="arr" aria-hidden="true">▾</span></button>
+  <div class="row wrap" id="rowR" hidden aria-label="권역"><button class="chip on" data-r="all" type="button">전체 <i>0</i></button><button class="chip" data-r="1" type="button">프롬퐁·통로·에까마이 <i>0</i></button><button class="chip" data-r="2" type="button">아속·나나·수쿰빗 <i>0</i></button><button class="chip" data-r="3" type="button">시암·칫롬·룸피니 <i>0</i></button><button class="chip" data-r="4" type="button">올드타운·차이나타운·리버사이드 <i>0</i></button><button class="chip" data-r="5" type="button">아리·짜뚜짝·교외/기타 <i>0</i></button></div>
   <div class="row" id="rowT" aria-label="종류"><button class="chip on" data-t="all" type="button">전체 <i>0</i></button><button class="chip" data-t="thai" type="button">🍲 태국식 <i>0</i></button><button class="chip" data-t="west" type="button">🍝 브런치·양식 <i>0</i></button><button class="chip" data-t="spa" type="button">💆 마사지·스파 <i>0</i></button><button class="chip" data-t="cafe" type="button">☕ 카페·디저트 <i>0</i></button><button class="chip" data-t="bar" type="button">🍸 바·루프탑 <i>0</i></button><button class="chip" data-t="shop" type="button">🛍️ 쇼핑·스팟 <i>0</i></button></div>
   <div class="row" id="rowP" aria-label="가격대"><button class="chip on" data-p="all" type="button">전체 <i>0</i></button><button class="chip" data-p="p1" type="button">💵 ~300฿ <i>0</i></button><button class="chip" data-p="p2" type="button">💵 300~800฿ <i>0</i></button><button class="chip" data-p="p3" type="button">💵 800~1,500฿ <i>0</i></button><button class="chip" data-p="p4" type="button">💵 1,500฿+ <i>0</i></button></div>
 </header>
@@ -1592,7 +1605,10 @@ footer b{color:#1f2733}
   var chipsP=[].slice.call(document.querySelectorAll('.chip[data-p]'));
   var q=document.getElementById('q'), clr=document.getElementById('clear'), cnt=document.getElementById('cnt');
   var empty=document.getElementById('empty');
-  var st={r:'all',t:'all',p:'all',q:'',f:false,h:false,k:false,m:false};
+  var st={r:new Set(),t:new Set(),p:new Set(),q:'',f:false,h:false,k:false,m:false,rgOpen:false};
+  function selOn(set,k){ return k==='all' ? set.size===0 : set.has(k); }
+  function passSel(set,v){ return set.size===0 || set.has(v); }
+  function toggleSel(set,k){ if(k==='all'){ set.clear(); } else if(set.has(k)){ set.delete(k); } else { set.add(k); } }
   /* ---------- 즐겨찾기·즐김(localStorage) ---------- */
   var FKEY='bangkok_favs_v1', HKEY='bangkok_hidden_v1', HEARTKEY='bangkok_hearts_v1';
   function loadObj(k){
@@ -1802,11 +1818,11 @@ footer b{color:#1f2733}
   function render(){
     var shown=0, hidNtot=0;
     var sch=!!st.q;                 /* 검색어가 있으면 칩 필터는 잠시 무시하고 숨긴 곳만 빼고 전체에서 찾는다 */
-    var con=(st.r!=='all'||st.t!=='all'||st.p!=='all'||st.f||st.h||st.k||st.m);
+    var con=(st.r.size||st.t.size||st.p.size||st.f||st.h||st.k||st.m);
     data.forEach(function(d){
       var ok=sch ? qmatch(d)
-             : (st.r==='all'||d.r===st.r)&&(st.t==='all'||d.t===st.t)
-               &&(st.p==='all'||d.p===st.p)&&qmatch(d);
+             : passSel(st.r,d.r)&&passSel(st.t,d.t)
+               &&passSel(st.p,d.p)&&qmatch(d);
       if(ok && !sch){
         if(st.f) ok=!!favs[d.key];
         if(ok && st.h) ok=!!hearts[d.key];
@@ -1824,48 +1840,48 @@ footer b{color:#1f2733}
       if(!qmatch(d)) return;
       if(sch){ rc[d.r]=(rc[d.r]||0)+1; tc[d.t]=(tc[d.t]||0)+1; pc[d.p]=(pc[d.p]||0)+1; return; }
       if(st.f && !favs[d.key]) return;
-      if(st.t==='all'||d.t===st.t){rc[d.r]=(rc[d.r]||0)+1;}
-      if(st.r==='all'||d.r===st.r){tc[d.t]=(tc[d.t]||0)+1;}
-      if((st.r==='all'||d.r===st.r)&&(st.t==='all'||d.t===st.t)){pc[d.p]=(pc[d.p]||0)+1;}
+      if(passSel(st.t,d.t)){rc[d.r]=(rc[d.r]||0)+1;}
+      if(passSel(st.r,d.r)){tc[d.t]=(tc[d.t]||0)+1;}
+      if(passSel(st.r,d.r)&&passSel(st.t,d.t)){pc[d.p]=(pc[d.p]||0)+1;}
     });
     var favN=0;
     data.forEach(function(d){
       if(hidden[d.key]||!favs[d.key]||!qmatch(d)) return;
-      if(!sch && st.r!=='all'&&d.r!==st.r) return;
-      if(!sch && st.t!=='all'&&d.t!==st.t) return;
+      if(!sch && !passSel(st.r,d.r)) return;
+      if(!sch && !passSel(st.t,d.t)) return;
       favN++;
     });
     var heartN=0;
     data.forEach(function(d){
       if(hidden[d.key]||!hearts[d.key]||!qmatch(d)) return;
-      if(!sch && st.r!=='all'&&d.r!==st.r) return;
-      if(!sch && st.t!=='all'&&d.t!==st.t) return;
+      if(!sch && !passSel(st.r,d.r)) return;
+      if(!sch && !passSel(st.t,d.t)) return;
       heartN++;
     });
     var memN=0;
     data.forEach(function(d){
       if(hidden[d.key]||!hasMemo(d.key)||!qmatch(d)) return;
       if(!sch && st.f&&!favs[d.key]) return;
-      if(!sch && st.r!=='all'&&d.r!==st.r) return;
-      if(!sch && st.t!=='all'&&d.t!==st.t) return;
-      if(!sch && st.p!=='all'&&d.p!==st.p) return;
+      if(!sch && !passSel(st.r,d.r)) return;
+      if(!sch && !passSel(st.t,d.t)) return;
+      if(!sch && !passSel(st.p,d.p)) return;
       memN++;
     });
     function sum(o){ var n=0; for(var k in o){ n+=o[k]; } return n; }
     chipsR.forEach(function(c){
       var k=c.getAttribute('data-r');
       c.querySelector('i').textContent = (k==='all' ? sum(rc) : (rc[k]||0));
-      c.classList.toggle('on', st.r===k);
+      c.classList.toggle('on', selOn(st.r,k));
     });
     chipsT.forEach(function(c){
       var k=c.getAttribute('data-t');
       c.querySelector('i').textContent = (k==='all' ? sum(tc) : (tc[k]||0));
-      c.classList.toggle('on', st.t===k);
+      c.classList.toggle('on', selOn(st.t,k));
     });
     chipsP.forEach(function(c){
       var k=c.getAttribute('data-p');
       c.querySelector('i').textContent = (k==='all' ? sum(pc) : (pc[k]||0));
-      c.classList.toggle('on', st.p===k);
+      c.classList.toggle('on', selOn(st.p,k));
     });
     secs.forEach(function(s){
       var any=[].some.call(s.querySelectorAll('.card'),function(c){return !c.hidden;});
@@ -1881,9 +1897,9 @@ footer b{color:#1f2733}
     data.forEach(function(d){
       if(hidden[d.key]||!d.kh||!qmatch(d)) return;
       if(!sch && st.f&&!favs[d.key]) return;
-      if(!sch && st.r!=='all'&&d.r!==st.r) return;
-      if(!sch && st.t!=='all'&&d.t!==st.t) return;
-      if(!sch && st.p!=='all'&&d.p!==st.p) return;
+      if(!sch && !passSel(st.r,d.r)) return;
+      if(!sch && !passSel(st.t,d.t)) return;
+      if(!sch && !passSel(st.p,d.p)) return;
       khN++;
     });
     if(khOnly){ khOnly.querySelector('i').textContent=khN; khOnly.classList.toggle('on',st.k); }
@@ -1904,7 +1920,7 @@ footer b{color:#1f2733}
       else if(st.f) empty.innerHTML='<b>⭐</b>조건에 맞는 즐겨찾기가 없습니다.<br>카드 사진 왼쪽 아래 ☆를 눌러 담거나 칩을 ‘전체’로 바꿔 보세요.';
       else if(st.k) empty.innerHTML='<b>🎬</b>조건에 맞는 쿤호 픽이 없습니다.<br>권역·종류·가격대 칩을 ‘전체’로 바꿔 보세요.';
       else if(st.m) empty.innerHTML='<b>📝</b>메모를 남긴 곳이 없습니다.<br>카드 아래 메모 칸에 적으면 여기 모여요.';
-      else if(st.p!=='all'&&!st.q) empty.innerHTML='<b>💵</b>이 가격대에 맞는 장소가 없습니다.<br>가격 칩을 ‘전체’로 바꿔 보세요.';
+      else if(st.p.size&&!st.q) empty.innerHTML='<b>💵</b>이 가격대에 맞는 장소가 없습니다.<br>가격 칩을 ‘전체’로 바꿔 보세요.';
       else empty.innerHTML='<b>🔎</b>검색 결과가 없습니다.<br>다른 단어로 찾거나 칩을 ‘전체’로 바꿔 보세요.';
     }
   }
@@ -1918,19 +1934,19 @@ footer b{color:#1f2733}
   clr.addEventListener('click',function(){ q.value=''; setQ(''); q.focus(); });
   chipsR.forEach(function(c){
     c.addEventListener('click',function(){
-      st.r=c.getAttribute('data-r'); render();
+      toggleSel(st.r, c.getAttribute('data-r')); render();
       if(window.scrollY>140) window.scrollTo({top:0,behavior:'smooth'});
     });
   });
   chipsT.forEach(function(c){
     c.addEventListener('click',function(){
-      st.t=c.getAttribute('data-t'); render();
+      toggleSel(st.t, c.getAttribute('data-t')); render();
       if(window.scrollY>140) window.scrollTo({top:0,behavior:'smooth'});
     });
   });
   chipsP.forEach(function(c){
     c.addEventListener('click',function(){
-      st.p=c.getAttribute('data-p'); render();
+      toggleSel(st.p, c.getAttribute('data-p')); render();
       if(window.scrollY>140) window.scrollTo({top:0,behavior:'smooth'});
     });
   });
@@ -2048,16 +2064,33 @@ footer b{color:#1f2733}
     up.classList.toggle('show', y>900);
   },{passive:true});
   up.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  var rgTog=document.getElementById('rgTog'), rowR=document.getElementById('rowR'),
+      rgSum=document.getElementById('rgSum'), rgAt=rgTog.querySelector('.at');
+  var RGT={};
+  chipsR.forEach(function(c){
+    var k=c.getAttribute('data-r');
+    if(k!=='all' && c.firstChild) RGT[k]=String(c.firstChild.nodeValue||'').trim();
+  });
+  function syncRgTog(){
+    var n=st.r.size, names=[];
+    st.r.forEach(function(k){ names.push(RGT[k]||k); });
+    rgTog.setAttribute('aria-expanded', st.rgOpen?'true':'false');
+    rgTog.classList.toggle('on', n>0);
+    rgAt.textContent = st.rgOpen ? '📍 권역 접기' : (n ? '📍 권역' : '📍 권역 펼치기');
+    rgSum.textContent = (st.rgOpen||n===0) ? '' : (n<=2 ? names.join(' · ') : names[0]+' 외 '+(n-1));
+    rowR.hidden = !st.rgOpen;
+  }
+  rgTog.addEventListener('click',function(){ st.rgOpen=!st.rgOpen; syncRgTog(); });
   function syncAria(){
-    chipsR.forEach(function(c){c.setAttribute('aria-pressed', c.getAttribute('data-r')===st.r?'true':'false');});
-    chipsT.forEach(function(c){c.setAttribute('aria-pressed', c.getAttribute('data-t')===st.t?'true':'false');});
-    chipsP.forEach(function(c){c.setAttribute('aria-pressed', c.getAttribute('data-p')===st.p?'true':'false');});
+    chipsR.forEach(function(c){c.setAttribute('aria-pressed', selOn(st.r,c.getAttribute('data-r'))?'true':'false');});
+    chipsT.forEach(function(c){c.setAttribute('aria-pressed', selOn(st.t,c.getAttribute('data-t'))?'true':'false');});
+    chipsP.forEach(function(c){c.setAttribute('aria-pressed', selOn(st.p,c.getAttribute('data-p'))?'true':'false');});
     favOnly.setAttribute('aria-pressed', st.f?'true':'false');
     if(heartOnly) heartOnly.setAttribute('aria-pressed', st.h?'true':'false');
     if(memoOnly) memoOnly.setAttribute('aria-pressed', st.m?'true':'false');
   }
   var _render=render;
-  render=function(){ _render(); checkAll(); syncAria(); };
+  render=function(){ _render(); checkAll(); syncAria(); syncRgTog(); };
   render();
   window.addEventListener('load',function(){ render(); setTimeout(checkAll,300); });
   setTimeout(checkAll,700);

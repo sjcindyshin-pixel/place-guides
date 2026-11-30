@@ -282,6 +282,19 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
   background:#e7f8f0;border-radius:7px;padding:2px 6px;opacity:0;transition:opacity .18s;
   pointer-events:none}
 .moks.on{opacity:1}
+
+/* ---------- 지역 접기·펼치기 토글 ---------- */
+.chiprow[hidden]{display:none!important}
+.areatog{display:flex;align-items:center;gap:6px;width:calc(100% - 24px);margin:7px 12px 0;
+  height:30px;padding:0 11px;border:1px dashed #d5dae3;border-radius:999px;background:#f8f9fb;
+  color:#5a626f;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.2px;
+  text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.areatog .sum{color:#1b2027;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.areatog .arr{margin-left:auto;flex:none;font-size:10px;color:#9aa2ae;transition:transform .15s}
+.areatog[aria-expanded="true"]{border-style:solid;border-color:#c9cfda;background:#fff}
+.areatog[aria-expanded="true"] .arr{transform:rotate(180deg)}
+.areatog.on{border-style:solid;border-color:#1b2027;background:#1b2027;color:#fff}
+.areatog.on .sum,.areatog.on .arr{color:#fff}
 </style>
 </head>
 <body>
@@ -307,7 +320,8 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
 <header class="bar">
   <div class="chiprow wrap"><span class="lab">폴더</span><div class="scroll" id="fdRow"></div></div>
   <div class="chiprow"><span class="lab">종류</span><div class="scroll" id="cgRow"></div></div>
-  <div class="chiprow wrap"><span class="lab">지역</span><div class="scroll" id="rgRow"></div></div>
+  <button class="areatog" id="rgTog" type="button" aria-expanded="false" aria-controls="rgRow"><span class="at">📍 지역</span><span class="sum" id="rgSum"></span><span class="arr" aria-hidden="true">▾</span></button>
+  <div class="chiprow wrap" id="rgWrap" hidden><span class="lab">지역</span><div class="scroll" id="rgRow"></div></div>
   <div class="chiprow"><span class="lab">차량</span><div class="scroll grow" id="tmRow"></div>
     <button class="srt" id="sortBtn" aria-pressed="false">↕ 가까운 순</button></div>
   <div class="filterbar">
@@ -403,6 +417,11 @@ function inTm(r, k) {
   if (!b || r.dr == null) return false;
   return r.dr >= b.lo && r.dr <= b.hi;
 }
+function inTms(r, set) {
+  if (!set.size) return true;
+  for (const k of set) if (inTm(r, k)) return true;
+  return false;
+}
 
 /* ---------- 원 폴더(테마) 칩 ----------
    네이버에 저장한 원 폴더 이름을 그대로 묶어서 거른다.
@@ -427,8 +446,13 @@ function inFd(r, k) {
       if (String(f[i]).indexOf(b.ps[j]) === 0) return true;
   return false;
 }
+function inFds(r, set) {
+  if (!set.size) return true;
+  for (const k of set) if (inFd(r, k)) return true;
+  return false;
+}
 
-const state = { q: "", rg: "all", cg: "all", tm: "all", fd: "all", fav: false, heart: false, pho: false, memo: false, sort: "def" };
+const state = { q: "", rgs: new Set(), cgs: new Set(), tms: new Set(), fds: new Set(), fav: false, heart: false, pho: false, memo: false, sort: "def", rgOpen: false };
 let list = [], shown = 0;
 
 /* 즐겨찾기 (localStorage 영구 저장) */
@@ -560,26 +584,26 @@ function pass(r, skip) {
   if (state.heart && !hearts.has(r.i)) return false;
   if (state.memo && !hasMemo(r.i)) return false;
   if (state.pho && !(r.np > 0)) return false;
-  if (skip !== "rg" && state.rg !== "all" && r.rc !== state.rg) return false;
-  if (skip !== "cg" && state.cg !== "all" && r.cg !== state.cg) return false;
-  if (skip !== "tm" && !inTm(r, state.tm)) return false;
-  if (skip !== "fd" && !inFd(r, state.fd)) return false;
+  if (skip !== "rg" && state.rgs.size && !state.rgs.has(r.rc)) return false;
+  if (skip !== "cg" && state.cgs.size && !state.cgs.has(r.cg)) return false;
+  if (skip !== "tm" && !inTms(r, state.tms)) return false;
+  if (skip !== "fd" && !inFds(r, state.fds)) return false;
   return true;
 }
 
 /* 검색 중인가 / 검색 중에 무시되는 칩이 켜져 있는가 */
 function searching() { return tokens().length > 0; }
 function chipOn() {
-  return state.rg !== "all" || state.cg !== "all" || state.tm !== "all" ||
-    state.fd !== "all" ||
+  return state.rgs.size > 0 || state.cgs.size > 0 || state.tms.size > 0 ||
+    state.fds.size > 0 ||
     state.fav || state.heart || state.pho || state.memo;
 }
 
-function chipHTML(arr, active, dim) {
+function chipHTML(arr, sel, dim) {
   return arr.map((x) => {
-    const on = x.k === active ? " on" : "";
-    const z = dim && x.k !== active && x.c === 0 ? " zero" : "";
-    return '<button class="chip' + on + z + '" data-k="' + x.k + '" aria-pressed="' + (x.k === active) + '">' +
+    const on = x.k === "all" ? sel.size === 0 : sel.has(x.k);
+    const z = dim && !on && x.c === 0 ? " zero" : "";
+    return '<button class="chip' + (on ? " on" : "") + z + '" data-k="' + x.k + '" aria-pressed="' + on + '">' +
       esc(x.t) + '<span class="c">' + x.c + "</span></button>";
   }).join("");
 }
@@ -607,13 +631,30 @@ function drawChips() {
       for (const x of FDEF) if (x.k !== "all" && inFd(r, x.k)) fds[fIdx[x.k]].c++;
     }
   }
-  rgRow.innerHTML = chipHTML(rgs, state.rg, true);
-  cgRow.innerHTML = chipHTML(cgs, state.cg, true);
-  tmRow.innerHTML = chipHTML(tms, state.tm, true);
-  fdRow.innerHTML = chipHTML(fds, state.fd, true);
+  rgRow.innerHTML = chipHTML(rgs, state.rgs, true);
+  cgRow.innerHTML = chipHTML(cgs, state.cgs, true);
+  tmRow.innerHTML = chipHTML(tms, state.tms, true);
+  fdRow.innerHTML = chipHTML(fds, state.fds, true);
   rgRow.scrollLeft = rgScroll; cgRow.scrollLeft = cgScroll; tmRow.scrollLeft = tmScroll;
   keepVisible(rgRow); keepVisible(cgRow); keepVisible(tmRow);
 }
+
+/* ---------- 지역 접기·펼치기 ---------- */
+const RG_T = {};
+for (const x of RG) RG_T[x.k] = x.t;
+const rgTog = $("rgTog"), rgWrap = $("rgWrap"), rgSum = $("rgSum");
+const rgAt = rgTog.querySelector(".at");
+function syncRgTog() {
+  const n = state.rgs.size;
+  const names = [];
+  for (const k of state.rgs) names.push(RG_T[k] || k);
+  rgTog.setAttribute("aria-expanded", String(state.rgOpen));
+  rgTog.classList.toggle("on", n > 0);
+  rgAt.textContent = state.rgOpen ? "📍 지역 접기" : (n ? "📍 지역" : "📍 지역 펼치기");
+  rgSum.textContent = (state.rgOpen || n === 0) ? "" : (n <= 2 ? names.join(" · ") : names[0] + " 외 " + (n - 1));
+  rgWrap.hidden = !state.rgOpen;
+}
+rgTog.addEventListener("click", () => { state.rgOpen = !state.rgOpen; syncRgTog(); });
 
 function keepVisible(row) {
   if (row.scrollWidth <= row.clientWidth + 1) return;   /* 여러 줄로 접힌 줄은 넘길 것이 없다 */
@@ -781,8 +822,8 @@ function render(resetScroll) {
     : state.fav
     ? (favs.size ? "즐겨찾기한 곳 중 조건에 맞는 곳이 없어요"
                  : "아직 즐겨찾기한 곳이 없어요. 카드 이름 옆 ☆를 눌러 담아 보세요")
-    : (hidden.size && list.length === 0 && !state.q && state.rg === "all" && state.cg === "all" &&
-       state.tm === "all"
+    : (hidden.size && list.length === 0 && !state.q && !state.rgs.size && !state.cgs.size &&
+       !state.tms.size
         ? "숨긴 장소 " + hidden.size + "곳 빼고는 남은 곳이 없어요"
         : "조건에 맞는 곳이 없어요");
   updateFavCount();
@@ -790,6 +831,7 @@ function render(resetScroll) {
   updateHiddenBar();
   updateMemoCount();
   drawChips();
+  syncRgTog();
   syncSort();
   box.classList.toggle("has", qEl.value.length > 0);
   if (resetScroll) {
@@ -888,21 +930,26 @@ qEl.addEventListener("input", () => {
 qEl.addEventListener("search", () => { state.q = qEl.value; render(true); });
 qx.addEventListener("click", () => { qEl.value = ""; state.q = ""; qEl.focus(); render(true); });
 
+function toggleSel(set, k) {
+  if (k === "all") set.clear();
+  else if (set.has(k)) set.delete(k);
+  else set.add(k);
+}
 rgRow.addEventListener("click", (e) => {
   const b = e.target.closest(".chip"); if (!b) return;
-  state.rg = b.dataset.k; render(true);
+  toggleSel(state.rgs, b.dataset.k); render(true);
 });
 cgRow.addEventListener("click", (e) => {
   const b = e.target.closest(".chip"); if (!b) return;
-  state.cg = b.dataset.k; render(true);
+  toggleSel(state.cgs, b.dataset.k); render(true);
 });
 tmRow.addEventListener("click", (e) => {
   const b = e.target.closest(".chip"); if (!b) return;
-  state.tm = b.dataset.k; render(true);
+  toggleSel(state.tms, b.dataset.k); render(true);
 });
 fdRow.addEventListener("click", (e) => {
   const b = e.target.closest(".chip"); if (!b) return;
-  state.fd = b.dataset.k; render(true);
+  toggleSel(state.fds, b.dataset.k); render(true);
 });
 function syncSort() {
   const near = state.sort === "near";
@@ -916,7 +963,7 @@ sortBtn.addEventListener("click", () => {
   render(true);
 });
 $("reset").addEventListener("click", () => {
-  state.q = ""; state.rg = "all"; state.cg = "all"; state.tm = "all"; state.fd = "all"; state.fav = false; state.pho = false;
+  state.q = ""; state.rgs.clear(); state.cgs.clear(); state.tms.clear(); state.fds.clear(); state.rgOpen = false; state.fav = false; state.pho = false;
   state.heart = false;
   const pb = $("phoBtn"); if (pb) { pb.classList.remove("on"); pb.setAttribute("aria-pressed", "false"); }
   state.memo = false;
