@@ -2407,6 +2407,8 @@ function ocrPrepBlob(file){
         if (!ctx) throw new Error('canvas');
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, cw, ch);
         ctx.drawImage(img, 0, 0, cw, ch);
         if (dark){
           var im = ctx.getImageData(0, 0, cw, ch), d = im.data, lut = ocrContrastLUT();
