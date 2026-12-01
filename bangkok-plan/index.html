@@ -94,6 +94,24 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .rl-trip{background:#e9f2fd;color:#1d4f8a;border-color:#d3e4f9}
 .rl-event{background:#fff0f0;color:#a3302f;border-color:#f8d6d4}
 .rl-sight{background:#eaf5f7;color:#14636e;border-color:#d2e9ee}
+/* 🏷️ 역할 배지를 눌러 직접 고르기 */
+.rl.tap{font:inherit;font-size:9px;font-weight:900;letter-spacing:-.2px;cursor:pointer;
+ display:inline-flex;align-items:center;gap:1px;-webkit-tap-highlight-color:transparent}
+.rl.tap:active{filter:brightness(.95)}
+.rl.tap::after{content:'▾';font-size:6.5px;opacity:.5;margin-left:2px;line-height:1}
+.rl.tap.ov{box-shadow:inset 0 0 0 1px rgba(240,180,41,.55)}
+/* 역할 선택 팝오버 */
+.rolepop{position:fixed;z-index:70;left:0;top:0;max-width:min(302px,calc(100vw - 16px));
+ background:#fff;border:1px solid #dfe4ec;border-radius:13px;box-shadow:0 14px 34px -12px rgba(15,23,42,.42);
+ padding:7px;display:flex;flex-wrap:wrap;gap:4px}
+.rolepop[hidden]{display:none}
+.rolepop .rph{flex:1 0 100%;font-size:9.5px;font-weight:800;color:#8a919e;margin:1px 2px 2px;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rpchip{font:inherit;font-size:10.5px;font-weight:800;border:1px solid #e3e6ec;background:#f7f8fa;color:#3b4250;
+ border-radius:999px;padding:5px 8px;line-height:1.2;white-space:nowrap}
+.rpchip.on{background:#e9f6f3;border-color:#bfe6dd;color:#0f766e}
+.rpchip.auto{color:#6b7280}
+.rpchip:active{background:#eceef3}
 .r1{display:flex;align-items:baseline;gap:6px;min-width:0}
 .r1 .nm{font-size:13.5px;font-weight:800;letter-spacing:-.3px;min-width:0;overflow-wrap:anywhere;line-height:1.35}
 .r1 .cost{margin-left:auto;font-size:12px;font-weight:800;color:var(--teal);white-space:nowrap;
@@ -106,6 +124,9 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .acts a,.acts button{font:inherit;font-size:10.5px;font-weight:800;border-radius:8px;padding:4px 8px;
  border:1px solid var(--line);background:#f7f8fa;color:#3b4250;text-decoration:none;line-height:1.3}
 .acts a:active,.acts button:active{background:#eceef3}
+/* 🗑 삭제 — 일정 카드에서 이 날의 장소를 빼는 버튼(연한 빨강) */
+.acts .delbtn{color:#b42318;background:#fff1f0;border-color:#f7cfca}
+.acts .delbtn:active{background:#ffe1dd}
 .opt{display:flex;gap:8px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;
  background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px;margin-bottom:6px;line-height:1.35}
 .opt .th{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:#eceef3;
@@ -200,14 +221,19 @@ footer button{border:0;background:none;color:#8a919e;font:inherit;font-size:10.5
 .sl2 em{margin-left:auto;font-style:normal;font-size:9.5px;color:#8a919e;font-weight:800}
 .sl3{margin:8px 2px 4px;font-size:9.5px;font-weight:800;color:#8a919e;letter-spacing:-.1px}
 .pl{display:flex;gap:7px;align-items:center;width:100%;text-align:left;font:inherit;
- background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 9px;margin-bottom:5px}
-.pl:active{background:#f5f6f8}
+ background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 9px;margin-bottom:5px;
+ cursor:pointer;-webkit-tap-highlight-color:rgba(37,99,235,.08)}
+.pl:active{background:#eef3ff}
 .pl .ple{flex:0 0 22px;text-align:center;font-size:14px;line-height:1}
 .pl .plm{flex:1;min-width:0}
 .pl .plm b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.2px;line-height:1.3;overflow-wrap:anywhere}
 .pl .plm i{display:block;font-style:normal;font-size:9.5px;color:#8a919e;margin-top:1px;line-height:1.35;overflow-wrap:anywhere}
 .pl .plw{flex:0 0 auto;font-size:8.5px;font-weight:800;color:#b45309;background:#fff7e8;border:1px solid #f5dfb4;border-radius:6px;padding:2px 4px;line-height:1.2}
-.pl .plp{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#eef0f4;color:#3b4250;font-size:13px;font-weight:800}
+.pl .pli{font-size:9px;opacity:.55;margin-left:3px}
+/* 추가 패널 행의 + N일차 버튼 (카드 본문은 정보카드로 이동) */
+.pl .pladd{flex:0 0 auto;font:inherit;font-size:9.5px;font-weight:800;border:1px solid #e3e6ec;
+ background:#f5f6f8;color:#2b303a;border-radius:8px;padding:6px 7px;line-height:1.2;white-space:nowrap}
+.pl .pladd:active{background:#e2e5eb}
 /* 🏷️ 카테고리 배지 (2순위 선택지·추가 패널) */
 .cb{display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:-.2px;line-height:1.2;
  color:#47506b;background:#f1f3f8;border:1px solid #e2e6ef;border-radius:6px;padding:1px 5px;
@@ -258,7 +284,9 @@ footer button{border:0;background:none;color:#8a919e;font:inherit;font-size:10.5
 .cchip.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .cplist{max-height:min(64vh,560px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
  border:1px solid var(--line);border-radius:12px;background:#fff}
-.crow{display:flex;gap:7px;align-items:center;padding:7px 8px;border-bottom:1px solid #f0f1f4}
+.crow{display:flex;gap:7px;align-items:center;padding:7px 8px;border-bottom:1px solid #f0f1f4;
+ cursor:pointer;-webkit-tap-highlight-color:rgba(37,99,235,.08)}
+.crow:active{background:#eef3ff}
 .crow:last-child{border-bottom:0}
 .crm{flex:1;min-width:0}
 .crn{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:-.2px;color:inherit;text-decoration:none;line-height:1.3;overflow-wrap:anywhere}
@@ -272,8 +300,9 @@ footer button{border:0;background:none;color:#8a919e;font:inherit;font-size:10.5
 .cadd{flex:0 0 auto;font:inherit;font-size:9.5px;font-weight:800;border:1px solid #e3e6ec;background:#f5f6f8;
  color:#2b303a;border-radius:8px;padding:5px 7px;line-height:1.2;white-space:nowrap}
 .cadd:active{background:#eceef3}
-.cok{flex:0 0 auto;font-size:9px;font-weight:800;color:#0f766e;background:#e9f6f3;border:1px solid #cdeae3;
- border-radius:8px;padding:6px 7px;line-height:1.2;text-align:center;white-space:nowrap}
+.cdel{flex:0 0 auto;font:inherit;font-size:9.5px;font-weight:800;border:1px solid #f7cfca;background:#fff1f0;
+ color:#b42318;border-radius:8px;padding:5px 7px;line-height:1.2;white-space:nowrap}
+.cdel:active{background:#ffe1dd}
 .cpnone{padding:14px 10px;text-align:center;font-size:11px;color:#8a919e;font-weight:700}
 .cpfoot{font-size:9.5px;color:#8a919e;padding:6px 2px 0;line-height:1.45}
 .tnote{font-size:9.5px;color:#2563eb;font-weight:800;margin:-2px 2px 7px;line-height:1.45}
@@ -326,6 +355,8 @@ footer button{border:0;background:none;color:#8a919e;font:inherit;font-size:10.5
 
 <div class="toast" id="toast"></div>
 
+<div class="rolepop" id="rolePop" hidden></div>
+
 <div class="sheet" id="sheet">
   <div class="in">
     <h3>확정 일정 텍스트</h3>
@@ -371,9 +402,28 @@ DAYS.forEach(d => d.items.forEach(i => {
   if (i.courses && i.courses.length > 1) VSPEC[pk(i)] = i.courses.map(c => c.k);
 }));
 
+/* 🏷️ 역할 목록 — 점심·저녁 배지를 눌러 직접 고를 때 쓰는 목록 (id 는 저장 값, k 는 색상 클래스) */
+const ROLE_OPTS = [
+  { id: 'brunch', k: 'brunch', l: '🥐 브런치' },
+  { id: 'lunch', k: 'lunch', l: '🍚 점심' },
+  { id: 'early', k: 'dinner', l: '🌆 이른 저녁' },
+  { id: 'dinner', k: 'dinner', l: '🌆 저녁' },
+  { id: 'cafe', k: 'cafe', l: '☕ 카페' },
+  { id: 'dessert', k: 'dessert', l: '🍨 디저트' },
+  { id: 'spa', k: 'spa', l: '💆 마사지' },
+  { id: 'bar', k: 'bar', l: '🍸 밤' },
+  { id: 'shop', k: 'shop', l: '🛍️ 쇼핑' },
+  { id: 'trip', k: 'trip', l: '🚗 교외' },
+  { id: 'sight', k: 'sight', l: '📷 관광' },
+  { id: 'snack', k: 'snack', l: '🍗 간식' },
+];
+const ROLE_BYID = {};
+ROLE_OPTS.forEach(r => { ROLE_BYID[r.id] = r; });
+
 /* ---------- state ---------- */
 let state = { off: DEFAULT_OFF.slice(), pax: 1, tab: '1', moves: {}, adds: [], orders: {}, open: {}, variants: {}, trOn: 1,
-              custom: [], catOpen: {}, catT: 'all', catQ: '', panT: 'all', panR: 'all', catR: 'all', optR: {} };
+              custom: [], catOpen: {}, catT: 'all', catQ: '', panT: 'all', panR: 'all', catR: 'all', optR: {},
+              roleOv: {} };
 try {
   const raw = JSON.parse(localStorage.getItem(LS) || '{}');
   if (Array.isArray(raw.off)) state.off = raw.off.filter(x => typeof x === 'string' && byId[x]);
@@ -407,6 +457,13 @@ try {
     Object.keys(raw.optR).forEach(k => {
       const v = raw.optR[k];
       if (DAYBY[Number(k)] && typeof v === 'string' && RGOK.indexOf(v) >= 0) state.optR[Number(k)] = v;
+    });
+  }
+  /* 🏷️ 점심·저녁 배지를 직접 고른 값 — '일차|장소명': 역할 ID */
+  if (raw.roleOverrides && typeof raw.roleOverrides === 'object' && !Array.isArray(raw.roleOverrides)) {
+    Object.keys(raw.roleOverrides).forEach(k => {
+      const v = raw.roleOverrides[k];
+      if (typeof v === 'string' && ROLE_BYID[v] && /^\d+\|/.test(k)) state.roleOv[k] = v;
     });
   }
   if (raw.orders && typeof raw.orders === 'object' && !Array.isArray(raw.orders)) {
@@ -444,7 +501,7 @@ function save() {
       off: state.off, pax: state.pax, tab: state.tab, trOn: state.trOn,
       moves: state.moves, adds: state.adds.map(a => ({ src: a.src, day: a.day })),
       orders: state.orders, open: state.open, variants: state.variants, catOpen: state.catOpen, panT: state.panT,
-      panR: state.panR, catR: state.catR, optR: state.optR
+      panR: state.panR, catR: state.catR, optR: state.optR, roleOverrides: state.roleOv
     }));
   } catch (e) {}
 }
@@ -571,7 +628,7 @@ function toggleInDay(id, day) {
 }
 function unadd(addId) {
   state.adds = state.adds.filter(a => a.id !== addId);
-  save(); render(); toast('이 날에서 뺐어요');
+  save(); render(); toast('이 날에서 삭제했어요 · ➕ 다른 날·뺀 장소에 있음');
 }
 function moveTo(id, day) {
   const i = byId[id], td = DAYBY[day]; if (!i || !td) return;
@@ -815,14 +872,31 @@ function mealSlot(m, lunchOrigin) {
   if (m <= 1019) return { k: 'dinner', l: '🌆 이른 저녁' };            /* 15:30 ~ 16:59 */
   return { k: 'dinner', l: '🌆 저녁' };                               /* 17:00 ~ */
 }
-function roleOf(o, at) {
+/* 사용자가 배지를 눌러 고른 역할 — '일차|장소명' 단위로 저장한다 */
+function roKey(dn, o) { return String(dn) + '|' + pk(o); }
+function roleOvOf(dn, o) { return (dn == null || dn === 'all') ? '' : (state.roleOv[roKey(dn, o)] || ''); }
+function roleOf(o, at, dn) {
+  const ov = roleOvOf(dn, o);
+  if (ov && ROLE_BYID[ov]) return ROLE_BYID[ov];
   const base = roleBase(o);
   if (!base || !isMealCard(o)) return base;
   return mealSlot(toMin(at), LUNCH_TAG.test(String((o && o.tag) || ''))) || base;
 }
-function roleChip(o, at) {
-  const r = roleOf(o, at);
-  return r ? '<span class="rl rl-' + r.k + '">' + r.l + '</span>' : '';
+function setRole(dn, name, id) {
+  const key = String(dn) + '|' + String(name || '').replace(/\s+/g, ' ').trim();
+  if (id && ROLE_BYID[id]) state.roleOv[key] = id;
+  else delete state.roleOv[key];
+  save(); render();
+  const r = id ? ROLE_BYID[id] : null;
+  toast(r ? dn + '일차 ' + String(name).split(' (')[0] + ' · ' + r.l : dn + '일차 역할을 자동으로 되돌렸어요');
+}
+function roleChip(o, at, dn, tap) {
+  const r = roleOf(o, at, dn);
+  if (!r) return '';
+  if (!tap) return '<span class="rl rl-' + r.k + '">' + r.l + '</span>';
+  return '<button type="button" class="rl rl-' + r.k + ' tap' + (roleOvOf(dn, o) ? ' ov' : '') + '" data-role="' +
+    esc(pk(o)) + '" data-roleday="' + esc(dn) + '" aria-label="' + esc(r.l.replace(/^\S+\s*/, '')) +
+    ' 역할 바꾸기" aria-haspopup="true">' + r.l + '</button>';
 }
 
 function entryHTML(e, d) {
@@ -841,15 +915,15 @@ function entryHTML(e, d) {
              e.kind === 'copied' ? ('➕ ' + e.from + '일차에서 가져옴') :
              e.kind === 'custom' ? '🧭 방콕 전체 장소에서 추가' : '';
   const rm = e.kind === 'copied'
-    ? '<button type="button" data-unadd="' + esc(e.addId) + '">빼기</button>'
+    ? '<button type="button" class="delbtn" data-unadd="' + esc(e.addId) + '" aria-label="' + esc(o.name) + ' ' + d.n + '일차에서 삭제">🗑 삭제</button>'
     : e.kind === 'custom'
-    ? '<button type="button" data-cunadd="' + esc(e.cid) + '">빼기</button>'
-    : '<button type="button" data-toggle="' + esc(o.id) + '" data-tday="' + d.n + '">빼기</button>';
+    ? '<button type="button" class="delbtn" data-cunadd="' + esc(e.cid) + '" aria-label="' + esc(o.name) + ' ' + d.n + '일차에서 삭제">🗑 삭제</button>'
+    : '<button type="button" class="delbtn" data-toggle="' + esc(o.id) + '" data-tday="' + d.n + '" aria-label="' + esc(o.name) + ' ' + d.n + '일차에서 삭제">🗑 삭제</button>';
   return '<div class="ent" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-kind="' + esc(e.kind) + '"' +
     ' data-eid="' + esc(o.id) + '"' + (e.kind === 'copied' ? ' data-addid="' + esc(e.addId) + '"' : '') +
     (e.kind === 'custom' ? ' data-cid="' + esc(e.cid) + '"' : '') + '>' +
     '<div class="tm">' + esc(eTime(e)) + '</div><div class="bd">' +
-    '<div class="r1">' + roleChip(o, eTime(e)) + nmHTML(o) +
+    '<div class="r1">' + roleChip(o, eTime(e), d.n, true) + nmHTML(o) +
     '<div class="cost">' + (costOf(o) ? thb(costOf(o) * state.pax) : '무료') + '</div></div>' +
     (areaOf(o) ? '<div class="arl">' + areaPill(o) + '</div>' : '') +
     vchipsHTML(o) +
@@ -928,12 +1002,15 @@ function tagEmoji(i) {
 }
 function plRow(i, d, status) {
   const cb = closedOf(i, d);
-  return '<button type="button" class="pl" data-add="' + esc(i.id) + '" data-ady="' + d.n + '">' +
+  /* 카드 본문을 누르면 정보카드(사진·상세), 오른쪽 + N일차 버튼이 일정에 넣기 */
+  return '<div class="pl" data-plname="' + esc(i.name) + '">' +
     '<span class="ple">' + (i.emoji || tagEmoji(i)) + '</span>' +
-    '<span class="plm"><b>' + esc(i.name) + '</b><i>' + catBadge(i) + (i.cat ? ' ' : '') + esc(status) +
-    (costOf(i) ? ' · ' + thb(costOf(i) * state.pax) : '') + '</i></span>' +
+    '<div class="plm"><b>' + esc(i.name) + '</b><i>' + catBadge(i) + (i.cat ? ' ' : '') + esc(status) +
+    (costOf(i) ? ' · ' + thb(costOf(i) * state.pax) : '') +
+    '<span class="pli" aria-hidden="true">📖</span></i></div>' +
     (cb ? '<span class="plw">⚠️ ' + esc(i.closedNote || '휴무') + '</span>' : '') +
-    '<span class="plp">+</span></button>';
+    '<button type="button" class="pladd" data-add="' + esc(i.id) + '" data-ady="' + d.n +
+    '" aria-label="' + esc(i.name) + ' ' + d.n + '일차에 추가">+ ' + d.n + '일차</button></div>';
 }
 /* 패널 안 카테고리 + 지역 필터 — state.panT (all 또는 thai·west·spa·cafe·bar·shop), state.panR (all 또는 지역 키) */
 function rgOfItem(i) { return (i && i.rg) || 'etc'; }
@@ -1084,7 +1161,7 @@ function catListHTML(day) {
     const others = days.filter(n => n !== d.n);
     const cb = (c.closed || []).indexOf(d.dow) >= 0;
     const meta = [c.ct, c.a || c.rn, (c.rate && c.rate !== '평점 없음') ? c.rate : ''].filter(Boolean).join(' · ');
-    return '<div class="crow">' +
+    return '<div class="crow" data-crow="' + esc(c.k) + '" data-cname="' + esc(c.n) + '">' +
       '<div class="crm">' +
         '<a class="crn" href="' + infoHref({ name: c.n }) + '">' + esc(c.n) +
           '<span class="ci" aria-hidden="true">📖</span></a>' +
@@ -1093,7 +1170,8 @@ function catListHTML(day) {
         '<div class="crp">1인 약 ' + thb(c.cost) + (c.pg ? '<span class="crb"> · ' + esc(c.pg) + '</span>' : '') +
           (others.length ? '<span class="crb"> · ' + others.join('·') + '일차에 있음</span>' : '') + '</div>' +
       '</div>' +
-      (here ? '<span class="cok">✓ ' + d.n + '일차에 있음</span>'
+      (here ? '<button type="button" class="cdel" data-cdel="' + esc(c.k) + '" data-cday="' + d.n +
+                '" aria-label="' + esc(c.n) + ' ' + d.n + '일차에서 삭제">🗑 삭제</button>'
             : '<button type="button" class="cadd" data-cadd="' + esc(c.k) + '" data-cady="' + d.n + '">+ ' +
               d.n + '일차</button>') +
       '</div>';
@@ -1153,7 +1231,39 @@ function catUnadd(cid) {
   const before = state.custom.length;
   state.custom = state.custom.filter(a => a.cid !== cid);
   if (state.custom.length === before) return;
-  saveCustom(); render(); toast('이 날에서 뺐어요');
+  saveCustom(); render(); toast('이 날에서 삭제했어요');
+}
+/* 🗑 이 날에서 장소 하나 빼기 — 원래 일정·옮김·가져옴·전체 장소 추가 모두 같은 결과(뺀 장소로) */
+function removeNameFromDay(day, name) {
+  const td = DAYBY[day]; if (!td) return 0;
+  const nm = pk({ name: name });
+  const its = dayItems(td).filter(x => pk(x.o) === nm);
+  if (!its.length) return 0;
+  let custom = false;
+  its.forEach(x => {
+    if (x.kind === 'custom') { state.custom = state.custom.filter(a => a.cid !== x.cid); custom = true; }
+    else removePlacement(x);
+  });
+  if (custom) saveCustom();
+  save();
+  return its.length;
+}
+/* 화면 위치를 지키며 다시 그린다 (목록 아래쪽에서 삭제해도 보던 자리로) */
+function renderKeepScroll() {
+  const y = Math.round(window.scrollY || window.pageYOffset || 0);
+  render();
+  if (y > 0) {
+    const go = () => { try { window.scrollTo(0, y); } catch (e) {} };
+    requestAnimationFrame(go);
+    setTimeout(go, 120);
+  }
+}
+function catDel(k, day) {
+  const c = catByKey[k]; if (!c) return;
+  const n = removeNameFromDay(day, c.n);
+  if (!n) { toast(day + '일차에 ' + c.n + '이 없어요'); render(); return; }
+  renderKeepScroll();
+  toast(day + '일차에서 ' + c.n + ' 삭제 · ➕ 다른 날·뺀 장소에 있음');
 }
 function moveCustom(cid, day) {
   const a = state.custom.filter(x => x.cid === cid)[0]; if (!a) return;
@@ -1248,7 +1358,7 @@ function overviewHTML() {
       const tag = e.fix ? (o.icon ? o.icon + ' ' : '') : (e.kind === 'moved' ? '↪ ' : e.kind === 'copied' ? '➕ '
         : e.kind === 'custom' ? '🧭 ' : (o.star === 1 ? '⭐ ' : '❤︎ '));
       return '<div class="ovr' + (e.fix ? ' fx' : '') + '"><div class="t">' + esc(eTime(e)) + '</div>' +
-        '<div class="n">' + (e.fix ? '' : roleChip(o, eTime(e))) + '<span class="ovt">' + tag + esc(o.name) + '</span>' +
+        '<div class="n">' + (e.fix ? '' : roleChip(o, eTime(e), d.n)) + '<span class="ovt">' + tag + esc(o.name) + '</span>' +
         areaPill(o) + '</div>' +
         '<div class="c">' + (e.fix ? '' : (costOf(o) ? thb(costOf(o) * state.pax) : '무료')) + '</div></div>';
     }).join('');
@@ -1581,7 +1691,78 @@ if (window.PointerEvent) {
 }
 
 /* ---------- events ---------- */
+/* 🏷️ 역할 배지 → 작은 선택 팝오버 (점심·저녁·카페 … 한 번 눌러 바로 변경) */
+const rolePopEl = document.getElementById('rolePop');
+function closeRolePop() { if (rolePopEl) rolePopEl.hidden = true; }
+function openRolePop(btn) {
+  if (!rolePopEl) return;
+  const name = btn.getAttribute('data-role') || '';
+  const day = btn.getAttribute('data-roleday') || state.tab;
+  const cur = state.roleOv[String(day) + '|' + name] || '';
+  rolePopEl.innerHTML = '<div class="rph">' + esc(String(name).split(' (')[0]) + ' · 역할</div>' +
+    ROLE_OPTS.map(r => '<button type="button" class="rpchip' + (cur === r.id ? ' on' : '') +
+      '" data-setrole="' + r.id + '">' + r.l + '</button>').join('') +
+    '<button type="button" class="rpchip auto' + (cur ? '' : ' on') + '" data-setrole="">🔄 자동</button>';
+  rolePopEl.dataset.rname = name;
+  rolePopEl.dataset.rday = day;
+  rolePopEl.hidden = false;
+  const r = btn.getBoundingClientRect(), pw = rolePopEl.offsetWidth, ph = rolePopEl.offsetHeight;
+  const left = Math.max(8, Math.min(r.left, window.innerWidth - pw - 8));
+  let top = r.bottom + 6;
+  if (top + ph > window.innerHeight - 8) top = Math.max(8, r.top - ph - 6);
+  rolePopEl.style.left = left + 'px';
+  rolePopEl.style.top = top + 'px';
+}
+
+/* 📖 정보카드로 떠날 때 보던 자리(일차·필터·검색·스크롤)를 기억했다가 ← 일정표로 돌아오면 그 자리로 */
+const LSRET = 'bangkok_plan_return_v1';
+const RET_INFO = '../bangkok/?place=';
+function rememberSpot() {
+  try {
+    sessionStorage.setItem(LSRET, JSON.stringify({
+      t: Date.now(),
+      y: Math.round(window.scrollY || window.pageYOffset || 0),
+      tab: String(state.tab),
+      ct: state.catT || 'all',
+      q: state.catQ || ''
+    }));
+  } catch (err) {}
+}
+function readSpot() {
+  try {
+    const r = JSON.parse(sessionStorage.getItem(LSRET) || 'null');
+    sessionStorage.removeItem(LSRET);
+    if (!r || !(Date.now() - (Number(r.t) || 0) < 30 * 60 * 1000)) return null;
+    return r;
+  } catch (err) { return null; }
+}
+/* 이름·📖 링크로 정보카드를 열 때도 같은 자리를 기억한다 */
 document.addEventListener('click', e => {
+  const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a) return;
+  const h = a.getAttribute('href') || '';
+  if (h.indexOf(RET_INFO) !== 0) return;
+  rememberSpot();
+}, true);
+
+document.addEventListener('click', e => {
+  /* 역할 팝오버 항목 선택 */
+  const sr = e.target.closest ? e.target.closest('[data-setrole]') : null;
+  if (sr) {
+    e.preventDefault(); e.stopPropagation();
+    const nm = rolePopEl.dataset.rname, dn = Number(rolePopEl.dataset.rday) || Number(state.tab);
+    closeRolePop();
+    setRole(dn, nm, sr.getAttribute('data-setrole'));
+    return;
+  }
+  /* 역할 배지 누르기 — 카드 정보카드 이동과 겹치지 않게 막고 팝오버를 연다 */
+  const rb = e.target.closest ? e.target.closest('[data-role]') : null;
+  if (rb) {
+    e.preventDefault(); e.stopPropagation();
+    openRolePop(rb);
+    return;
+  }
+  if (!(e.target.closest && e.target.closest('#rolePop'))) closeRolePop();
   const vb = e.target.closest('[data-variant]');
   if (vb) {
     e.preventDefault();
@@ -1593,7 +1774,9 @@ document.addEventListener('click', e => {
   if (t) {
     e.preventDefault();
     const id = t.dataset.toggle;
-    toggleInDay(id, Number(t.dataset.tday) || (byId[id] ? byId[id].homeDay : 1));
+    const dn = Number(t.dataset.tday) || (byId[id] ? byId[id].homeDay : 1);
+    toggleInDay(id, dn);
+    if (t.classList.contains('delbtn')) toast(dn + '일차에서 삭제 · ➕ 다른 날·뺀 장소에 있음');
     return;
   }
   const ua = e.target.closest('[data-unadd]');
@@ -1630,6 +1813,19 @@ document.addEventListener('click', e => {
   }
   const ca = e.target.closest('[data-cadd]');
   if (ca) { e.preventDefault(); catAdd(ca.dataset.cadd, Number(ca.dataset.cady)); return; }
+  const cd = e.target.closest('[data-cdel]');
+  if (cd) { e.preventDefault(); catDel(cd.dataset.cdel, Number(cd.dataset.cday)); return; }
+  /* 카드 본문을 누르면 그 장소의 사진·정보 카드로 (＋ 추가·🗑 삭제·링크 같은 버튼은 제외) */
+  const card = e.target.closest('.crow[data-cname], .pl[data-plname]');
+  if (card) {
+    const btn = e.target.closest('a,button,input,select,textarea');
+    if (!btn) {
+      const nm = card.getAttribute('data-cname') || card.getAttribute('data-plname');
+      rememberSpot();
+      location.href = infoHref({ name: nm });
+      return;
+    }
+  }
   const cu = e.target.closest('[data-cunadd]');
   if (cu) { e.preventDefault(); catUnadd(cu.dataset.cunadd); return; }
   const ptn = e.target.closest('[data-pt]');
@@ -1694,6 +1890,10 @@ document.addEventListener('change', e => {
   }
 });
 
+/* 스크롤·화면 크기가 바뀌면 떠 있던 팝오버는 닫는다 */
+document.addEventListener('scroll', closeRolePop, true);
+window.addEventListener('resize', closeRolePop);
+
 /* 🧭 전체 장소 검색 — 목록만 다시 그려서 입력 포커스를 잃지 않게 */
 document.addEventListener('input', e => {
   const q = e.target && e.target.closest ? e.target.closest('.cqi') : null;
@@ -1706,7 +1906,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   if (!confirm('1순위만 남기고 선택을 처음 상태로 되돌릴까요?')) return;
   state.off = DEFAULT_OFF.slice(); state.pax = 1; state.moves = {}; state.adds = []; state.orders = {}; state.open = {}; state.variants = {}; state.trOn = 1;
   state.custom = []; state.catOpen = {}; state.catT = 'all'; state.catQ = ''; state.panT = 'all';
-  state.panR = 'all'; state.catR = 'all'; state.optR = {};
+  state.panR = 'all'; state.catR = 'all'; state.optR = {}; state.roleOv = {};
   try { localStorage.removeItem(LSC); } catch (e) {}
   save(); render(); toast('처음 상태로 되돌렸어요');
 });
@@ -1737,7 +1937,7 @@ function planText() {
       if (e.fix) L.push(eTime(e) + '  ' + o.name + (o.note ? ' (' + o.note + ')' : ''));
       else {
         const c = courseOf(o);
-        const r = roleOf(o, eTime(e));
+        const r = roleOf(o, eTime(e), d.n);
         L.push(eTime(e) + '  ' + (r ? '[' + r.l + '] ' : '') + o.name + (c ? ' (' + c.n + ' ' + thb(c.c * state.pax) + ')'
           : ' · ' + (costOf(o) ? thb(costOf(o) * state.pax) : '무료')));
       }
@@ -1774,7 +1974,19 @@ document.getElementById('sheetPick').addEventListener('click', () => { sheetText
 document.getElementById('sheetClose').addEventListener('click', () => sheetEl.classList.remove('on'));
 sheetEl.addEventListener('click', e => { if (e.target === sheetEl) sheetEl.classList.remove('on'); });
 
+/* ← 일정표로 돌아왔을 때: 보던 일차·전체 장소 필터·검색어·스크롤 위치 복원 */
+const SPOT = readSpot();
+if (SPOT) {
+  if (SPOT.ct && (SPOT.ct === 'all' || CATS.some(c => c.k === SPOT.ct))) state.catT = SPOT.ct;
+  if (typeof SPOT.q === 'string') state.catQ = SPOT.q;
+}
 render();
+if (SPOT && String(SPOT.tab) === String(state.tab) && Number(SPOT.y) > 40) {
+  const sy = Number(SPOT.y);
+  const go = () => { try { window.scrollTo(0, sy); } catch (e) {} };
+  setTimeout(go, 90);
+  setTimeout(go, 420);      /* 사진·글꼴이 늦게 앉아 높이가 바뀌면 한 번 더 맞춘다 */
+}
 </script>
 </body>
 </html>
