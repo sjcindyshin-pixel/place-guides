@@ -1,5 +1,5 @@
 /* 일일 지출 트래킹 — 오프라인에서도 열리도록 최소 캐시 (network-first) */
-const CACHE = 'spending-v6';
+const CACHE = 'spending-v7';
 const ASSETS = ['./', './index.html', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

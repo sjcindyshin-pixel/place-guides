@@ -398,6 +398,11 @@ body.cap-open .fabrow>*{pointer-events:none}
 .shotb{flex:none;width:36px;height:36px;border-radius:11px;background:#eef4ff;color:var(--blue-d);
   display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;margin-right:2px}
 .shotb:active{background:#dbe9ff;transform:scale(.94)}
+/* 목록에서 바로 삭제 */
+.delb{flex:none;width:36px;height:36px;border-radius:11px;background:#f4f6f8;color:#b6bec8;
+  display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;margin-right:2px;
+  transition:background .12s,color .12s}
+.delb:active{background:#ffe9ec;color:var(--red);transform:scale(.94)}
 
 /* lightbox */
 body.lb-open .topbar,body.lb-open .main,body.lb-open .fabrow,body.lb-open .tabbar{visibility:hidden}
@@ -513,7 +518,7 @@ body.lb-open .topbar,body.lb-open .main,body.lb-open .fabrow,body.lb-open .tabba
    일일 지출 트래킹 — 지출 기록은 이 기기의 localStorage에, 스크린샷 사진은 IndexedDB에만 저장됩니다.
    ============================================================ */
 
-var VERSION = '1.4.0';
+var VERSION = '1.5.0';
 var KEY = 'spending.tracker.v1';
 
 var CATS = [
@@ -1279,7 +1284,7 @@ function weekHTML(){
   (list.length ? listHTML(list) :
     '<section class="card empty"><div class="ei">🧾</div><div class="et">' + (isCur ? '아직 기록이 없어요' : weekWord + '에는 기록이 없어요') + '</div>' +
     '<div class="es">금액만 넣으면 바로 기록되는 3초 입력.<br>카드 문자는 <b>📋 문자</b>, 카드 승인 화면은 <b>📷 캡처</b>, 카드 메일은 설정의 <b>이메일 동기화</b>로도 쌓여요.</div></section>') +
-  '<p class="hint">항목을 누르면 금액·카테고리·날짜를 고치거나 삭제할 수 있어요. 📷 배지를 누르면 스크린샷을 크게 봐요.</p>';
+  '<p class="hint">항목을 누르면 금액·카테고리·날짜를 고치거나 삭제할 수 있어요. 🗑을 누르면 바로 지워지고 <b>실행취소</b>로 되살릴 수 있어요. 📷 배지를 누르면 스크린샷을 크게 봐요.</p>';
 }
 
 function listHTML(list){
@@ -1310,6 +1315,7 @@ function txnHTML(t){
   var badge = hasShot
     ? '<button class="shotb" data-action="shotOpen" data-id="' + esc(t.id) + '" aria-label="스크린샷 보기">📷</button>'
     : '';
+  var delb = '<button class="delb" data-action="delEntry" data-id="' + esc(t.id) + '" aria-label="이 기록 삭제">🗑</button>';
   return '<div class="txnwrap">' +
     '<button class="txn" data-action="editEntry" data-id="' + esc(t.id) + '">' +
       '<span class="te">' + cat.e + '</span>' +
@@ -1317,7 +1323,7 @@ function txnHTML(t){
         '<span class="tag' + (inst ? ' inst' : '') + '">' + esc(methodShort) + '</span></span>' +
         '<span class="t2">' + (t.memo ? esc(t.memo) : '메모 없음') + '</span></span>' +
       '<span class="ta num">' + money(t.amount) + '<span class="w1">원</span></span>' +
-    '</button>' + badge +
+    '</button>' + badge + delb +
   '</div>';
 }
 
@@ -1679,6 +1685,32 @@ function saveEntry(){
   }
 }
 
+/* 목록에서 바로 삭제 — 누르면 즉시 지우고, 토스트의 실행취소로 스크린샷까지 되살린다 */
+function delEntryQuick(id){
+  var rec = null, cat = null;
+  for (var i = 0; i < state.txns.length; i++){ if (state.txns[i].id === id){ rec = state.txns[i]; break; } }
+  if (!rec) return;
+  for (var j = 0; j < CATS.length; j++){ if (CATS[j].k === rec.category){ cat = CATS[j]; break; } }
+  var label = (cat ? cat.k : (rec.category || '지출')) + ' ' + won(rec.amount);
+  var hasShot = !!ssIndex[id];
+  var apply = function(shotRec){
+    snapUndo();
+    lastShotDelete = null;
+    state.txns = state.txns.filter(function(t){ return t.id !== id; });
+    if (!persist()){ undoSnap = null; return; }
+    if (hasShot){
+      delete ssIndex[id];
+      ssDel(id).catch(function(){});
+      if (shotRec) lastShotDelete = { id:id, rec:shotRec };
+    }
+    render();
+    toast('삭제했어요 · ' + label, { ms: 5600 });
+  };
+  // 스크린샷이 있으면 사진을 먼저 붙잡아 두어야 실행취소 때 그대로 되살릴 수 있다
+  if (!hasShot){ apply(null); return; }
+  ssGet(id).then(function(r){ apply(r || null); }, function(){ apply(null); });
+}
+
 function deleteEntry(){
   if (!draft || !draft.id) return;
   var delId = draft.id;
@@ -2038,6 +2070,8 @@ function pickSmsDate(mo, da){
   return ymd(d);
 }
 function parseSmsDate(line){
+  // "12/0108:22"처럼 날짜와 시각이 붙어 찍힌 OCR을 떼어 준다
+  line = String(line == null ? '' : line).replace(/(\d{1,2}\s*[.\-\/]\s*\d{1,2})(\d{2}\s*[:：]\s*\d{2})/g, '$1 $2');
   var m = /(20\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/.exec(line);
   if (m){
     var y = +m[1], mo = +m[2], da = +m[3];
@@ -2060,6 +2094,9 @@ function parseSmsInstallment(line){
 function cleanSmsMerchant(line){
   var s = String(line == null ? '' : line);
   s = s.replace(/\[[^\]]*\]/g, ' ');
+  s = s.replace(/\S*\*\S*/g, ' ');            // 신*현처럼 가린 이름
+  s = s.replace(/[가-힣]{1,5}님/g, ' ');       // 신지현님
+  s = s.replace(/카카오\s*[ㅠㅜ7Tt]/g, '카카오T');  // OCR이 T를 ㅠ·7로 읽는 경우
   SMS_CARD_WORDS.forEach(function(w){ s = s.split(w).join(' '); });
   s = s.replace(/(20\d{2})\s*[.\-\/년]\s*\d{1,2}\s*[.\-\/월]\s*\d{1,2}\s*일?/g, ' ');
   s = s.replace(/\d{1,2}\s*월\s*\d{1,2}\s*일/g, ' ');
@@ -2080,14 +2117,20 @@ function splitSmsBlocks(text){
   var lines = String(text == null ? '' : text).split(/\r?\n/)
     .map(function(x){ return String(x).trim(); })
     .filter(function(x){ return x.length > 0; });
-  var blocks = [];      // { text, has }
-  var pending = '';     // 금액 앞에 나온 머리말(카드사·날짜)
+  var blocks = [];      // { text: 결제 내용, head: 앞에 나온 카드사·날짜 머리말 }
+  var pending = '';     // 다음 결제에 붙일 머리말(카드사·날짜)
   for (var i = 0; i < lines.length; i++){
     var line = lines[i];
     var hasAmt = parseSmsAmount(line) != null;
     if (hasAmt){
-      blocks.push({ text: (pending ? pending + ' ' : '') + line, has: true });
+      blocks.push({ text: line, head: pending });
       pending = '';
+      continue;
+    }
+    // 누적·잔액 줄은 바로 앞 결제의 꼬리 — 다음 결제에 붙이지 않는다
+    if (/누적|잔액|잔여|한도/.test(line) && parseSmsAmount(line) == null){
+      var pr = blocks.length ? blocks[blocks.length - 1] : null;
+      if (pr) pr.text += ' ' + line;
       continue;
     }
     var clean = cleanSmsMerchant(line);
@@ -2095,39 +2138,43 @@ function splitSmsBlocks(text){
     if (!clean){
       // 날짜·카드사 같은 머리말 → 다음 결제에 붙임
       // 단, 할부 구분 같은 꼬리표는 앞 결제에 붙임
-      if (prev && prev.has && /할부|개월|일시불|무이자/.test(line) && !/^\s*(20\d{2}|\d{1,2}\s*월)/.test(line)){
+      if (prev && /할부|개월|일시불|무이자/.test(line) && !/^\s*(20\d{2}|\d{1,2}\s*월)/.test(line)){
         prev.text += ' ' + line;
-      } else {
+      } else if (/카드|은행|뱅크|월\s*\d{1,2}\s*일|(?:20\d{2}|\d{1,2})\s*[.\-\/]\s*\d{1,2}/.test(line)){
         pending = pending ? pending + ' ' + line : line;
       }
+      // 그 밖의 화면 잡음(상태바·대화 구분선)은 버린다
       continue;
     }
-    if (prev && prev.has && cleanSmsMerchant(prev.text).length < 2){
+    if (prev && cleanSmsMerchant(prev.text).length < 2){
       prev.text += ' ' + line;      // 금액 줄에 가맹점이 없으면 바로 다음 줄을 붙임
     } else {
       pending = pending ? pending + ' ' + line : line;
     }
   }
-  return blocks.map(function(b){ return b.text; });
+  return blocks;
 }
 function parseSmsText(text){
   var rows = [];
   splitSmsBlocks(text).forEach(function(block){
-    var amount = parseSmsAmount(block);
+    var body = block.text, head = block.head || '';
+    var amount = parseSmsAmount(body);
     if (amount == null || amount <= 0) return;
-    var date = parseSmsDate(block) || ymd(todayD());
-    var inst = parseSmsInstallment(block);
-    var memo = cleanSmsMerchant(block);
-    var cancel = isSmsCancel(block);
+    var ownDate = parseSmsDate(body) || parseSmsDate(head);
+    var inst = parseSmsInstallment(body + ' ' + head);
+    var memo = cleanSmsMerchant(body);
+    var cancel = isSmsCancel(body);
     rows.push({
       on: !cancel,
       void: cancel,
       amount: Math.min(999999999, amount),
-      date: date,
-      category: guessCategory(block + ' ' + memo),
+      date: ownDate || ymd(todayD()),
+      dateKnown: !!ownDate,
+      time: smsBlockTime(body),
+      category: guessCategory(body + ' ' + memo),
       method: inst ? INSTALLMENT : '신용(일시불)',
       memo: memo,
-      raw: block
+      raw: (head ? head + ' ' : '') + body
     });
   });
   return rows;
@@ -2299,8 +2346,91 @@ var OCR_NOISE = [
   /^(?:결제|승인|거래|이용|상세)\s*(?:상세|내역|완료|성공|정보)?$/,
   /^(?:카드)\s*(?:번호|종류)?$/,
   /^(?:카드\s*)?(?:번호|승인|거래|영수증|전표|가맹)\s*번호/,
-  /이용해\s*주셔서|감사합니다|문의\s*[:：]|고객센터/
+  /이용해\s*주셔서|감사합니다|문의\s*[:：]|고객센터/,
+  /^\(?\s*(?:오늘|어제|그저께|엊그제|방금)\s*\)?\s*(?:오전|오후)?\s*\d{1,2}\s*[:：]\s*\d{2}$/,
+  /^\d{1,2}\s*[:：]\s*\d{2}\s*(?:오전|오후)?$/i
 ];
+
+/* ---------- OCR 전처리 ----------
+   다크 모드 화면은 흰 글씨 · 검은 배경이라 그대로 넘기면 인식률이 크게 떨어진다.
+   평균 밝기(<128)를 보고 반전 + 대비 강화 + 2배 확대한 회색조 사본을 만든다. */
+var OCR_PREP_MAX = 2400;       // 밝은 화면 사본의 긴 변
+var OCR_PREP_MAX_DARK = 3000;  // 다크 화면은 2배로 키우되 이 이상은 느려서 자른다
+function ocrContrastLUT(){
+  var lut = new Uint8ClampedArray(256);
+  for (var i = 0; i < 256; i++){
+    // 255 - i 로 반전한 뒤 가운데(128)를 기준으로 1.45배 대비
+    var v = 255 - i;
+    lut[i] = Math.round(128 + (v - 128) * 1.45);
+  }
+  return lut;
+}
+function ocrPrepBlob(file){
+  return new Promise(function(resolve, reject){
+    if (!file || !/^image\//i.test(file.type || '')){ reject(new Error('not-image')); return; }
+    var url;
+    try{ url = URL.createObjectURL(file); }catch(e){ reject(e); return; }
+    var img = new Image();
+    var done = false;
+    function finish(fn, v){ if (done) return; done = true; try{ URL.revokeObjectURL(url); }catch(e){} fn(v); }
+    img.onload = function(){
+      try{
+        var w0 = img.naturalWidth || img.width || 0;
+        var h0 = img.naturalHeight || img.height || 0;
+        if (!w0 || !h0) throw new Error('size');
+        // 1) 작은 사본으로 평균 밝기 보기
+        var pw = Math.min(96, w0), ph = Math.max(1, Math.round(h0 * pw / w0));
+        var pc = document.createElement('canvas');
+        pc.width = pw; pc.height = ph;
+        var px = pc.getContext('2d', { willReadFrequently: true });
+        if (!px) throw new Error('canvas');
+        px.drawImage(img, 0, 0, pw, ph);
+        var small = px.getImageData(0, 0, pw, ph).data;
+        var sum = 0, n = 0;
+        for (var i = 0; i < small.length; i += 4){
+          sum += 0.299 * small[i] + 0.587 * small[i+1] + 0.114 * small[i+2];
+          n++;
+        }
+        var mean = n ? sum / n : 255;
+        var dark = mean < 128;
+        // 2) 본 사본 — 다크면 반전한다. 화면이 작은 사진만 2배로 키운다
+        //    (이미 글자가 큰 화면 캡처를 늘리면 오히려 획이 뭉개져 오인식이 는다)
+        var longEdge = Math.max(w0, h0);
+        var maxEdge = dark ? OCR_PREP_MAX_DARK : OCR_PREP_MAX;
+        var sc = Math.min(1, maxEdge / longEdge);
+        if (dark && longEdge < 1400) sc = Math.min(2, maxEdge / longEdge);
+        if (!(sc > 0)) sc = 1;
+        var cw = Math.max(1, Math.round(w0 * sc)), ch = Math.max(1, Math.round(h0 * sc));
+        var c = document.createElement('canvas');
+        c.width = cw; c.height = ch;
+        var ctx = c.getContext('2d', { willReadFrequently: true });
+        if (!ctx) throw new Error('canvas');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, cw, ch);
+        if (dark){
+          var im = ctx.getImageData(0, 0, cw, ch), d = im.data, lut = ocrContrastLUT();
+          for (var k = 0; k < d.length; k += 4){
+            var g = Math.round(0.299 * d[k] + 0.587 * d[k+1] + 0.114 * d[k+2]);
+            var v = lut[g];
+            d[k] = v; d[k+1] = v; d[k+2] = v; d[k+3] = 255;
+          }
+          ctx.putImageData(im, 0, 0);
+        }
+        var ok = function(blob){
+          if (!blob){ finish(reject, new Error('encode')); return; }
+          finish(resolve, { blob:blob, w:cw, h:ch, dark:dark, mean:Math.round(mean) });
+        };
+        // 다크 보정본은 글자 가장자리가 뭉개지지 않도록 무손실(PNG)로 넘긴다
+        if (dark && c.toBlob) c.toBlob(function(b){ ok(b); }, 'image/png');
+        else if (c.toBlob) c.toBlob(function(b){ ok(b); }, 'image/jpeg', 0.92);
+        else ok(dataUrlToBlob(c.toDataURL(dark ? 'image/png' : 'image/jpeg', 0.92)));
+      }catch(e){ finish(reject, e); }
+    };
+    img.onerror = function(){ finish(reject, new Error('decode')); };
+    img.src = url;
+  });
+}
 
 function loadTessLib(){
   if (window.Tesseract) return Promise.resolve(window.Tesseract);
@@ -2417,8 +2547,9 @@ function onCapFile(e){
     return out;
   });
   capCompP = compP;
-  // 글자 인식은 원본에 가까운 사본으로 — 저장용 압축(1200px)은 글자가 작아져 오인식이 생긴다
-  var ocrP = compressImage(f, { max: 2400, q: 0.92 });
+  // 글자 인식은 원본에 가까운 사본으로 — 저장용 압축(1200px)은 글자가 작아져 오인식이 생긴다.
+  // 다크 모드 화면이면 반전·대비 강화·확대한 사본을 만들어 넘긴다.
+  var ocrP = ocrPrepBlob(f).catch(function(){ return compressImage(f, { max: 2400, q: 0.92 }); });
   var libP = getOcrWorker();           // CDN + 언어 데이터를 동시에 내려받기 시작
 
   capClearGuard();
@@ -2500,30 +2631,42 @@ function revokeCap(cap){
   if (cap && cap.url){ try{ URL.revokeObjectURL(cap.url); }catch(e){} cap.url = null; }
 }
 function autoSaveCapture(cap, parsed){
-  var picked = (parsed && parsed.cands && parsed.cands.length) ? parsed.cands[parsed.pick || 0] : null;
-  if (!picked || !(picked.amount > 0)){ openCaptureSheet(cap, parsed); return; }
-  var amount = Math.min(999999999, Math.round(picked.amount));
-  var date = (picked.date && parseYmd(picked.date)) ? picked.date : ymd(todayD());
-  var category = canonCategory(picked.category);
-  var method = canonMethod(picked.method);
-  var memo = String(picked.memo || '').trim().slice(0, 60);
+  var list = (parsed && parsed.picks && parsed.picks.length) ? parsed.picks
+           : ((parsed && parsed.cands && parsed.cands.length) ? [parsed.cands[parsed.pick || 0]] : []);
+  var items = list.filter(function(x){ return x && x.amount > 0; }).map(function(x){
+    var dt = (x.date && parseYmd(x.date)) ? x.date : ymd(todayD());
+    return {
+      date: dt,
+      amount: Math.min(999999999, Math.round(x.amount)),
+      category: canonCategory(x.category),
+      method: canonMethod(x.method),
+      memo: String(x.memo || '').trim().slice(0, 60)
+    };
+  });
+  if (!items.length){ openCaptureSheet(cap, parsed); return; }
 
   snapUndo();
-  var nt = {
-    id: uid(), date: date, amount: amount, category: category, method: method,
-    memo: memo, createdAt: new Date().toISOString()
-  };
-  state.txns.push(nt);
+  // 같은 날짜·금액·메모는 두 번 들어가지 않는다 (오늘 다른 건이면 모두 들어간다)
+  var res = mergeItems(items, { byKey:true });
+  if (!res.added.length){
+    undoSnap = null;
+    revokeCap(cap);
+    render();
+    toast('이미 저장된 기록이에요 (' + res.dup + '건)', { undo:false, ms:3600 });
+    return;
+  }
   if (!persist()){ undoSnap = null; revokeCap(cap); return; }
 
+  var added = res.added;
+  var first = added[0];
   if (cap && cap.blob){
-    ssIndex[nt.id] = 1;
-    ssPut({ id:nt.id, blob:cap.blob, w:cap.w || 0, h:cap.h || 0,
+    ssIndex[first.id] = 1;
+    ssPut({ id:first.id, blob:cap.blob, w:cap.w || 0, h:cap.h || 0,
             size:cap.blob.size || 0, type:cap.blob.type || 'image/jpeg',
             name:cap.name || '캡처', addedAt:new Date().toISOString() })
       .then(function(){ if (view === 'week') render(); })
       .catch(function(){
-        delete ssIndex[nt.id];
+        delete ssIndex[first.id];
         render();
         toast('기록은 저장됐지만 스크린샷은 저장하지 못했어요', {undo:false, tone:'warn', ms:4200});
       });
@@ -2531,22 +2674,32 @@ function autoSaveCapture(cap, parsed){
   revokeCap(cap);
 
   // 기록한 날짜가 화면에 보이도록 그 주/달로 이동
-  var d = parseYmd(date);
+  var d = parseYmd(first.date);
   weekOffset = Math.round(diffDays(startOfWeek(todayD()), startOfWeek(d)) / 7);
   monthOffset = (d.getFullYear() - todayD().getFullYear()) * 12 + (d.getMonth() - todayD().getMonth());
   render();
 
-  lastCap = { id: nt.id, ocr: { text: parsed.text, cands: parsed.cands, pick: parsed.pick || 0, isVoid: !!parsed.isVoid } };
-  var inst = method === INSTALLMENT;
-  var msg = '📷 ' + won(amount) + (memo ? ' ' + memo : '') + ' 반영했어요' +
-    (parsed.cands.length > 1 ? ' · 후보 ' + parsed.cands.length + '건' : '') +
-    (inst ? ' · 새 할부 1건' : '');
+  lastCap = { id: first.id, ocr: { text: parsed.text, cands: parsed.cands, pick: parsed.pick || 0, isVoid: !!parsed.isVoid } };
+  var candN = (parsed.cands || []).length;
+  var inst = false;
+  for (var q = 0; q < added.length; q++){ if (added[q].method === INSTALLMENT) inst = true; }
+  var msg;
+  if (added.length === 1){
+    msg = '📷 ' + won(first.amount) + (first.memo ? ' ' + first.memo : '') + ' 반영했어요' +
+      (candN > 1 ? ' · 후보 ' + candN + '건' : '') +
+      (inst ? ' · 새 할부 1건' : '');
+  } else {
+    var names = added.slice(0, 3).map(function(t){ return won(t.amount); }).join(' · ');
+    msg = '📷 ' + added.length + '건 저장했어요 (' + names + (added.length > 3 ? ' 외 ' + (added.length - 3) + '건' : '') + ')' +
+      (res.dup ? ' · 이미 있던 ' + res.dup + '건 제외' : '') +
+      (inst ? ' · 새 할부 포함' : '');
+  }
   toast(msg, {
     ms: inst ? 7600 : 6800,
     tone: inst ? 'warn' : '',
     actions: [
       { action:'undo', label:'실행취소' },
-      { action:'editSaved', id: nt.id, label:'수정', cls:'edit' }
+      { action:'editSaved', id: first.id, label:'수정', cls:'edit' }
     ]
   });
 }
@@ -2669,12 +2822,47 @@ function tidyMerchant(s){
     .replace(/\s{2,}/g, ' ')
     .trim().slice(0, 60);
 }
+/* 문자 대화방을 통째로 찍은 캡처는 오래된 문자가 위, 최신이 아래로 쌓인다.
+   거절·잔액부족·취소 문자는 빼고, 오늘(오늘 건이 없으면 캡처에서 가장 최근 날짜)의
+   승인 건을 모두 건져 한 번에 저장한다. */
+var CAP_SKIP_WORD = /해외거절|승인거절|거절|잔액\s*부족|잔액부족|승인\s*실패|실패|취소/;
+function smsBlockTime(raw){
+  var s = String(raw || '').replace(/(\d{1,2}\s*[.\-\/]\s*\d{1,2})(\d{2}\s*[:：]\s*\d{2})/g, '$1 $2');
+  var m = /(?:^|[^\d])(\d{1,2})\s*[:：]\s*(\d{2})(?!\d)/.exec(s);
+  if (!m) return -1;
+  var h = +m[1], mi = +m[2];
+  return (h < 24 && mi < 60) ? h * 60 + mi : -1;
+}
+function captureRows(rows){
+  rows = rows || [];
+  // 날짜를 못 읽은 문자는 위아래에서 가장 가까운 날짜를 물려받는다(오늘로 둘러대지 않는다)
+  rows.forEach(function(r, i){
+    if (!r || r.dateKnown || !(r.amount > 0)) return;
+    var near = '';
+    for (var k = i - 1; k >= 0 && !near; k--){ if (rows[k] && rows[k].dateKnown) near = rows[k].date; }
+    for (var k2 = i + 1; k2 < rows.length && !near; k2++){ if (rows[k2] && rows[k2].dateKnown) near = rows[k2].date; }
+    if (near) r.date = near;
+  });
+  var out = [];
+  rows.forEach(function(r, i){
+    if (!r || !r.on || !(r.amount > 0)) return;
+    if (CAP_SKIP_WORD.test(r.raw)) return;      // 거절·잔액부족·취소는 결제가 아니다
+    out.push({ row:r, idx:i, date:r.date || '', min:(typeof r.time === 'number' ? r.time : smsBlockTime(r.raw)) });
+  });
+  out.sort(function(a, b){                       // 최신이 먼저: 날짜 → 시각 → 화면 아래
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    if (a.min !== b.min) return b.min - a.min;
+    return b.idx - a.idx;
+  });
+  return out;
+}
 function parseCaptureText(raw){
   var text = String(raw || '');
   var lines = ocrTextLines(text);
   var joined = lines.join('\n');
   var rows = parseSmsText(joined);
-  var first = rows.length ? rows[0] : null;
+  var found = captureRows(rows);                 // 최신 순 · 거절/취소 제외
+  var newest = found.length ? found[0].row : null;
 
   // 1) 라벨이 붙은 값 (capture 상세 화면)
   var labAmt = null;
@@ -2695,31 +2883,53 @@ function parseCaptureText(raw){
     else if (/개월|할부/.test(instv)) labInst = true;
   }
 
-  // 2) 값 합치기 — 라벨이 우선, 없으면 문자 파서 결과
-  var amount = labAmt != null ? labAmt : (first ? first.amount : 0);
-  var memo = tidyMerchant(mer || (first ? first.memo : ''));
-  var date = labDate || (first ? first.date : '') || ymd(todayD());
-  var inst = labInst === true || (labInst == null && !!(first && first.method === INSTALLMENT));
+  // 2) 값 합치기 — 라벨이 우선, 없으면 가장 최근 문자
+  var amount = labAmt != null ? labAmt : (newest ? newest.amount : 0);
+  var memo = tidyMerchant(mer || (newest ? newest.memo : ''));
+  var date = labDate || (newest ? newest.date : '') || ymd(todayD());
+  var inst = labInst === true || (labInst == null && !!(newest && newest.method === INSTALLMENT));
   var method = inst ? INSTALLMENT : (/출금|자동이체|계좌이체|이체\s*완료/.test(joined) ? '이체' : '신용(일시불)');
   var category = guessCategoryFor(memo, joined);
-  var isVoid = rows.length > 0 && rows.every(function(r){ return !!r.void; });
+  var isVoid = rows.length > 0 && !found.length;  // 취소·거절 문자만 있는 사진
+
+  var todayS = ymd(todayD());
+  var target = '';
+  if (found.length){
+    target = todayS;
+    var hasToday = false;
+    for (var t1 = 0; t1 < found.length; t1++){ if (found[t1].date === todayS){ hasToday = true; break; } }
+    if (!hasToday) target = found[0].date;        // 오늘 건이 없으면 가장 최근 날짜만
+  }
 
   var cands = [];
   function pushCand(o){
     if (!o || !(o.amount > 0)) return;
-    for (var i = 0; i < cands.length; i++){ if (cands[i].amount === o.amount) return; }
+    for (var i = 0; i < cands.length; i++){
+      if (cands[i].amount === o.amount && (cands[i].memo || '') === (o.memo || '') && cands[i].date === o.date) return;
+    }
     cands.push(o);
   }
-  if (amount > 0){
-    pushCand({ amount:Math.min(999999999, amount), memo:(memo || '').slice(0, 60), date:date, category:category, method:method });
+  var picks = [];
+  if (labAmt != null && amount > 0){
+    picks.push({ amount:Math.min(999999999, amount), memo:(memo || '').slice(0, 60), date:date, category:category, method:method });
+    pushCand(picks[0]);
+  } else {
+    found.forEach(function(x){
+      var mm = tidyMerchant(x.row.memo);
+      var c = { amount:x.row.amount, memo:mm.slice(0, 60), date:x.row.date,
+                category:guessCategoryFor(mm, x.row.raw + ' ' + mm), method:x.row.method, min:x.min };
+      pushCand(c);
+      if (x.date === target) picks.push(c);
+    });
+    picks.sort(function(a, b){                    // 저장 순서는 시간 순서대로
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      return (a.min || 0) - (b.min || 0);
+    });
   }
-  rows.forEach(function(r){
-    if (!r.on) return;
-    pushCand({ amount:r.amount, memo:tidyMerchant(r.memo), date:r.date, category:r.category, method:r.method });
-  });
+
   // 3) 마지막 보루 — '원'이 안 찍혔어도 콤마 금액·승인/출금 줄의 숫자를 읽는다
   if (!cands.length){
-    var SKIP = /누적|잔액|잔여|한도|합계|번호|할부|개월/;
+    var SKIP = /누적|잔액|잔여|한도|합계|번호|할부|개월|거절|부족|실패|취소/;
     for (var i = 0; i < lines.length; i++){
       var L = lines[i];
       if (SKIP.test(L)) continue;
@@ -2733,7 +2943,8 @@ function parseCaptureText(raw){
       break;
     }
   }
-  return { text:text, cands:cands, pick:0, isVoid:isVoid };
+  if (!picks.length && cands.length) picks = [cands[0]];
+  return { text:text, cands:cands, pick:0, picks:picks, isVoid:isVoid };
 }
 // 금액 줄 말고 '사람이 읽는 가맹점'처럼 보이는 줄을 찾는다
 function guessMerchantLine(lines, amountLine){
@@ -2964,6 +3175,8 @@ function onClick(e){
     document.querySelectorAll('.datechip').forEach(function(b){ b.classList.toggle('on', b === el); });
     return;
   }
+  // 목록의 🗑 — 수정 모달을 열지 않고 바로 삭제 (실행취소로 복구)
+  if (a === 'delEntry'){ e.stopPropagation(); delEntryQuick(el.getAttribute('data-id')); return; }
   if (a === 'saveEntry'){ saveEntry(); return; }
   if (a === 'deleteEntry'){ deleteEntry(); return; }
   if (a === 'undo'){ doUndo(); return; }
