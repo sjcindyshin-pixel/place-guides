@@ -292,7 +292,7 @@ footer button{border:0;background:none;color:#8a919e;font:inherit;font-size:10.5
     <button class="copy" id="copyBtn" type="button">📋 확정 일정 복사</button>
   </div>
   <div class="tabs" id="tabs"></div>
-  <div class="dhint">👈 좌우로 넘겨 일자 이동 · ⋮⋮ 끌어서 순서 변경 · 위 탭으로 끌면 날짜 이동</div>
+  <div class="dhint">👉 넘기면 다음 날 · 👈 이전 날 · ⋮⋮ 끌어서 순서 변경 · 위 탭으로 끌면 날짜 이동</div>
 </div>
 
 <div class="wrap" id="view"></div>
@@ -1407,7 +1407,7 @@ if (window.PointerEvent) {
 }
 
 /* ---------- 👆 좌우 스와이프로 일자 전환 ----------
-   본문을 왼쪽으로 넘기면 다음 일자, 오른쪽으로 넘기면 이전 일자.
+   본문을 오른쪽으로 넘기면 다음 일자, 왼쪽으로 넘기면 이전 일자.
    · ⋮⋮ 드래그 핸들·카드 드래그 중에는 절대 개입하지 않는다
    · 상단 탭 바·가로 스크롤 영역(overflow-x:auto/scroll)·입력창 위에서 시작하면 무시
    · 세로 스크롤과 헷갈리지 않게 |dx| >= 55 이고 |dx| > |dy| * 1.5 일 때만 전환 */
@@ -1454,7 +1454,7 @@ function swEnd(x, y) {
   const dx = x - SW.x, dy = y - SW.y;
   if (Math.abs(dx) < SW_MIN) return;                              /* 짧은 터치는 탭으로 둔다 */
   if (Math.abs(dx) <= Math.abs(dy) * SW_RATIO) return;            /* 세로 스크롤·비스듬한 제스처 */
-  goDay(dx < 0 ? 1 : -1);                                        /* 왼쪽으로 넘기면 다음 일자 */
+  goDay(dx > 0 ? 1 : -1);                                        /* 오른쪽으로 넘기면 다음 일자 */
 }
 
 /* 터치(아이폰 Safari) — passive 로 두어 스크롤을 막지 않는다 */
