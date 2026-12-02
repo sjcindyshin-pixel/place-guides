@@ -1934,7 +1934,7 @@ function openTimeSheet(e, d) {
   timeWhoEl.innerHTML = '<b>' + esc(e.o.name || '') + '</b><span>' + d.n + '일차 · ' + esc(d.date) + '</span>';
   timeSubEl.textContent = ov ? '직접 고른 시각이에요. 🔄 자동 시간을 누르면 순서에 맞춘 시각으로 돌아가요.'
     : '지금은 ' + (e.fix ? '항공권·숙소 일정에 맞춘 고정 시각' : '순서에 맞춰 자동으로 잡힌 시각') + '이에요.';
-  timeInputEl.value = eTime(e);
+  timeInputEl.value = (() => { const m = toMin(eTime(e)); return m == null ? '' : fmtMin(m % 1440); })();
   timeSheetEl.classList.add('on');
   try { timeInputEl.focus(); } catch (err) {}
 }
@@ -1947,7 +1947,7 @@ function applyTime(v) {
   const before = eTime(e);
   if (!v || v === base) delete state.timeOv[key]; else state.timeOv[key] = v;
   closeTimeSheet(); save(); render();
-  toast(v && v !== base ? before + ' → ' + v + ' 로 바꿨습니다' : '자동 시간으로 되돌렸습니다');
+  toast(v && v !== base ? '시간을 ' + v + '으로 바꿨어요' : '자동 시간으로 되돌렸어요');
 }
 function saveTime() {
   if (!timeTarget) return;
@@ -1961,7 +1961,7 @@ function autoTime() {
   if (!d || !e) { closeTimeSheet(); return; }
   delete state.timeOv[ovKey(e, d)];
   closeTimeSheet(); save(); render();
-  toast('자동 시간으로 되돌렸습니다');
+  toast('자동 시간으로 되돌렸어요');
 }
 function nudgeTime(min) {
   const p = timeTarget ? findEntry(timeTarget.day, timeTarget.key) : null;
