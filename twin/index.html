@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="트윈 20분">
+<meta name="application-name" content="트윈 20분">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="여의도 LG트윈타워에서 차로 15분·20분 · 네이버 내 장소 사진 가이드">
+<title>🏢 트윈에서 15분·20분 · 여의도 점심 가이드</title>
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f2f3f7; --card:#ffffff; --ink:#12151b; --sub:#5d6673; --line:#e3e6ec;
+  --accent:#5b5bd6; --accent-bg:#eeedff; --accent-line:#d5d3fb;
+  --green:#0a7f46; --green-bg:#e5f5ea; --amber:#8a5a00; --amber-bg:#fdf0d6;
+  --rose:#c8183a; --rose-bg:#ffe9ef; --naver:#03c75a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+  line-height:1.45;overscroll-behavior-y:contain}
+img{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+/* ---------- 표지 ---------- */
+.hero{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 14px;
+  background:linear-gradient(160deg,#eef0ff 0%,#e9e6ff 45%,#ffe8f1 100%)}
+.hero .back{display:inline-flex;align-items:center;height:27px;padding:0 12px 0 10px;margin:0 0 9px;
+  border-radius:999px;background:rgba(255,255,255,.85);border:1px solid rgba(91,91,214,.18);
+  font-size:12.5px;font-weight:800;color:#3b3b8f}
+.hero h1{margin:0;font-size:23px;letter-spacing:-.5px;font-weight:800;color:#22204d}
+.hero h1 .tw{margin-right:3px}
+.hero .sub{margin-top:4px;font-size:12.8px;color:#5d5a86;font-weight:600;line-height:1.5}
+.hero .stats{margin-top:11px;display:flex;gap:6px;flex-wrap:wrap}
+.hero .st{background:rgba(255,255,255,.82);border:1px solid rgba(91,91,214,.16);
+  border-radius:11px;padding:5px 9px;font-size:12px;font-weight:700;color:#4a4780}
+.hero .st b{color:var(--accent);font-size:13px}
+
+/* ---------- 상단 고정 ---------- */
+.topfix{position:sticky;top:0;z-index:62;background:rgba(255,255,255,.97);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);padding:8px 0 7px;box-shadow:0 2px 10px rgba(16,20,25,.05)}
+
+/* 이동시간 탭 */
+.tabs{display:flex;gap:5px;margin:0 12px 8px;padding:4px;background:#eeeef4;border-radius:14px}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;height:44px;border-radius:11px;color:#5a6070;font-size:12px;font-weight:800}
+.tab .big{font-size:13.5px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:3px}
+.tab .n{font-size:10.5px;font-weight:700;color:#8b93a1;font-variant-numeric:tabular-nums}
+.tab.on{background:#fff;color:#2b2a6b;box-shadow:0 1px 3px rgba(20,20,60,.12)}
+.tab.on .n{color:var(--accent)}
+
+.search{display:flex;align-items:center;gap:6px;margin:0 12px;background:#f1f2f5;
+  border:1px solid #e5e7ec;border-radius:12px;padding:0 10px;height:42px}
+.search .mag{font-size:15px;opacity:.55}
+.search input{flex:1;min-width:0;border:0;background:transparent;font-size:16px;
+  color:var(--ink);outline:none;padding:0;height:40px}
+.search input::placeholder{color:#9aa2ae;font-size:15px}
+.search .x{width:26px;height:26px;border-radius:50%;background:#c9ced6;color:#fff;
+  font-size:13px;line-height:26px;text-align:center;flex:none;display:none}
+.search.has .x{display:block}
+
+.chiprow{display:flex;align-items:center;gap:6px;margin-top:7px;padding-left:12px}
+.chiprow[hidden]{display:none!important}
+.chiprow .lab{flex:none;font-size:10.5px;font-weight:800;color:#9aa2ae;letter-spacing:-.2px;
+  width:22px;line-height:1.1}
+.scroll{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:1px 12px 1px 0;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.scroll::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:baseline;gap:4px;height:31px;padding:0 11px;
+  border-radius:16px;background:#f2f3f6;border:1px solid #e6e8ee;color:#39414d;
+  font-size:13px;font-weight:700;white-space:nowrap}
+.chip .c{font-size:11px;font-weight:700;color:#8e97a4}
+.chip.on{background:#2b2a6b;border-color:#2b2a6b;color:#fff}
+.chip.on .c{color:#c8c6ee}
+.chip.zero{opacity:.38}
+
+.areatog{display:flex;align-items:center;gap:6px;width:calc(100% - 24px);margin:7px 12px 0;
+  height:30px;padding:0 11px;border:1px dashed #d5dae3;border-radius:999px;background:#f8f9fb;
+  color:#5a626f;font-size:12px;font-weight:800;text-align:left}
+.areatog .sum{color:#1b2027;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.areatog .arr{margin-left:auto;flex:none;font-size:10px;color:#9aa2ae;transition:transform .15s}
+.areatog[aria-expanded="true"]{border-style:solid;border-color:#c9cfda;background:#fff}
+.areatog[aria-expanded="true"] .arr{transform:rotate(180deg)}
+.areatog.on{border-style:solid;border-color:#2b2a6b;background:#2b2a6b;color:#fff}
+.areatog.on .sum,.areatog.on .arr{color:#fff}
+
+.filterbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 12px 0}
+.filters{padding-bottom:9px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.97)}
+.pills{display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{display:inline-flex;align-items:center;gap:5px;height:33px;padding:0 12px;border-radius:17px;
+  background:#f2f3f6;border:1px solid #e6e8ee;font-size:13px;font-weight:800;color:#39414d;
+  flex:none;white-space:nowrap}
+.pill .fc{font-size:11px;font-weight:800;background:rgba(16,20,25,.07);border-radius:8px;padding:0 5px;
+  font-variant-numeric:tabular-nums}
+.pill.on{background:var(--accent-bg);border-color:var(--accent-line);color:#3a38a8}
+.pill.fav.on{background:var(--rose-bg);border-color:#f7bfcd;color:var(--rose)}
+.pill.memo.on{background:#fff8e8;border-color:#f6d49b;color:#8a5300}
+.cnt{font-size:13px;font-weight:800;color:#39414d;white-space:nowrap}
+.cnt .of{font-weight:600;color:#98a0ac}
+.srt{flex:none;margin:0 12px 0 0;height:30px;padding:0 9px;border-radius:15px;
+  background:#fff;border:1px solid #dfe3ea;color:#4d5765;font-size:12px;font-weight:800;white-space:nowrap}
+.srt.on{background:#e8f0fb;border-color:#c0d6f2;color:#2f5f9e}
+
+/* ---------- 목록 ---------- */
+main{padding:10px 10px 30px}
+.card{background:var(--card);border-radius:15px;margin:0 0 10px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(16,20,25,.06),0 6px 16px -10px rgba(16,20,25,.18)}
+.gal{position:relative;background:#e9ecf0}
+.strip{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;aspect-ratio:4/3;touch-action:pan-x pan-y}
+.strip::-webkit-scrollbar{display:none}
+.strip .s{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;position:relative;min-width:100%}
+.strip img{width:100%;height:100%;object-fit:cover;background:#e9ecf0}
+.galbadge{position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:9px;
+  background:rgba(15,20,25,.6);color:#fff;font-size:11.5px;font-weight:800;
+  font-variant-numeric:tabular-nums;pointer-events:none}
+.dots{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);
+  box-shadow:0 0 3px rgba(0,0,0,.4);transition:width .18s,background .18s}
+.dots i.on{width:16px;border-radius:3px;background:#fff}
+.gal.noph{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;background:repeating-linear-gradient(135deg,#f4f6f9 0 10px,#eef1f5 10px 20px);
+  color:#98a0ac;font-size:12.5px;font-weight:700;text-align:center;padding:0 18px;line-height:1.6}
+.gal.noph .em{font-size:24px}
+
+.chead{padding:9px 12px 7px;display:flex;flex-direction:column;gap:5px}
+.nrow{display:flex;align-items:flex-start;gap:6px}
+.hb{flex:none;width:34px;height:34px;border-radius:50%;background:#f2f3f6;color:#8b94a1;
+  font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;margin-top:-3px}
+.hb:active{transform:scale(.9)}
+.hb.on{background:var(--rose-bg);color:#e8344e}
+.hide{flex:none;width:28px;height:28px;border-radius:50%;color:#aeb6c0;font-size:15px;
+  line-height:1;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.nm{margin:0;flex:1;min-width:0;font-size:16.5px;font-weight:800;letter-spacing:-.35px;line-height:1.28;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nm .no{display:inline-block;min-width:26px;margin-right:4px;padding:1px 5px;border-radius:6px;
+  background:#f1f2f5;color:#7b8492;font-size:11px;font-weight:800;vertical-align:2px;
+  font-variant-numeric:tabular-nums}
+.meta{font-size:12px;color:var(--sub);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta .star{color:#e8a01a;font-weight:800}
+.badges{display:flex;flex-wrap:wrap;gap:4px}
+.b{font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;line-height:1.5;white-space:nowrap}
+.b.dg{background:#eef1f6;color:#4d5765}
+.b.cg{background:#e8f0fb;color:#2f5f9e}
+.b.dr{background:#fff1e1;color:#a24a05;border:1px solid #f8ddbe;font-variant-numeric:tabular-nums}
+.b.bkn{background:var(--green-bg);color:var(--green)}
+.b.bkp{background:var(--amber-bg);color:var(--amber)}
+.b.bkx{background:#f1f2f5;color:#7b8492}
+.b.fd{background:#f3efff;color:#5b4fb0}
+.b.cl{background:#ffe7e7;color:#b02020}
+
+.rows{padding:0 12px 10px;display:flex;flex-direction:column;gap:3px}
+.row{display:flex;gap:7px;font-size:13px;line-height:1.5;color:#2b323b}
+.row .k{flex:none;width:44px;font-size:11.5px;font-weight:800;color:#98a0ac;padding-top:1px}
+.row .v{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.row.fold .v{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row.fold.open .v{-webkit-line-clamp:unset;display:block}
+.row .more{flex:none;color:#b3bac4;font-size:11px;font-weight:800;padding-top:2px}
+.row.mn .v{color:#243b2c}
+.row.pr .v{color:#a24a05;font-weight:800}
+.row.ds .v{color:#4d5663;font-size:12.5px}
+
+.acts{display:flex;gap:6px;margin:0 12px 10px}
+.acts a{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:44px;
+  border-radius:12px;font-size:14.5px;font-weight:800;letter-spacing:-.2px}
+.acts .map{background:var(--naver);color:#fff;box-shadow:0 2px 8px -2px rgba(3,199,90,.55)}
+.acts .book{background:#03c75a;color:#fff;box-shadow:0 2px 8px -2px rgba(3,199,90,.55)}
+.acts .book.naver{background:#00c73c}
+.acts .book.tel{background:#fff4e3;color:#8a5300;border:1px solid #f0d8ad;box-shadow:none}
+.acts .map.solo{flex:1}
+
+/* 메모 */
+.memo{position:relative;margin:0 12px 12px}
+.memota{display:block;width:100%;box-sizing:border-box;min-height:36px;padding:8px 44px 8px 11px;
+  border:1px solid #e5e8ee;border-radius:10px;background:#fafbfc;font-family:inherit;
+  font-size:13px;font-weight:600;color:#2b323b;resize:none;line-height:1.45;
+  -webkit-appearance:none;appearance:none}
+.memota::placeholder{color:#a3abb8;font-weight:700}
+.memota:focus{outline:0;border-color:#c3cfe2;background:#fff}
+.memota.filled{background:#fffdf3;border-color:#efe2bd}
+.moks{position:absolute;right:9px;top:9px;font-size:10.5px;font-weight:800;color:#0a7f46;
+  opacity:0;transition:opacity .2s}
+.moks.on{opacity:1}
+
+.state{text-align:center;padding:46px 20px;color:#7d8794}
+.state .em{font-size:34px;margin-bottom:8px}
+.state p{margin:0 0 14px;font-size:14px;font-weight:600}
+.state button{height:40px;padding:0 18px;border-radius:20px;background:#1b2027;color:#fff;
+  font-size:14px;font-weight:800}
+.morewrap{display:flex;justify-content:center;padding:6px 0 2px}
+.morebtn{height:44px;padding:0 22px;border-radius:22px;background:#fff;border:1px solid var(--line);
+  font-size:14px;font-weight:800;color:#39414d;box-shadow:0 1px 3px rgba(16,20,25,.06)}
+.morebtn[hidden]{display:none}
+.hiddenbar{display:flex;justify-content:center;padding:4px 12px 8px}
+.restore{height:40px;padding:0 16px;border-radius:20px;background:#fff;border:1px dashed #cfd5de;
+  font-size:13px;font-weight:800;color:#5d6673}
+.favbar{display:flex;align-items:center;gap:8px;margin:0 10px 9px;padding:9px 13px;
+  background:#fff;border:1px solid #f7d3dd;border-radius:12px;font-size:12.5px;font-weight:800;color:var(--rose)}
+.favbar[hidden]{display:none}
+.favbar .sp{flex:1}
+.favbar button{font-size:12.5px;font-weight:800;color:#7d8794;text-decoration:underline}
+
+footer{padding:14px 18px calc(env(safe-area-inset-bottom,0px) + 26px);color:#98a0ac;
+  font-size:11.5px;line-height:1.7;text-align:center}
+footer b{color:#7d8794}
+#top{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:70;
+  width:46px;height:46px;border-radius:50%;background:#fff;color:#39414d;font-size:18px;
+  font-weight:800;box-shadow:0 3px 14px rgba(16,20,25,.22);display:none;
+  align-items:center;justify-content:center}
+#top.show{display:flex}
+
+.howto{margin:0 10px 10px;background:#fff;border-radius:15px;box-shadow:0 1px 2px rgba(16,20,25,.06)}
+.howto summary{list-style:none;display:flex;align-items:center;gap:7px;padding:13px 14px;
+  font-size:13.5px;font-weight:800;color:#39414d}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary .arr{margin-left:auto;color:#b3bac4;font-size:12px}
+.howto[open] summary .arr{transform:rotate(180deg)}
+.howto .body{padding:11px 15px 14px;font-size:13px;color:#4d5663;line-height:1.75;
+  border-top:1px solid #f0f2f5;margin-top:-1px}
+.howto .body ol{margin:0;padding-left:17px}
+.howto .body li{margin-bottom:5px}
+.howto .body .tip{margin-top:8px;background:#f6f8fa;border-radius:10px;padding:9px 11px;
+  color:#5d6673;font-size:12.5px}
+
+.toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);
+  z-index:120;display:flex;align-items:center;gap:10px;background:#1b2027;color:#fff;
+  border-radius:14px;padding:11px 14px;font-size:13px;font-weight:700;
+  box-shadow:0 8px 24px rgba(16,20,25,.3)}
+.toast[hidden]{display:none}
+.toast .tm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast button{flex:none;color:#ffd48a;font-size:13.5px;font-weight:800;padding:2px 4px}
+
+.lbx{position:fixed;inset:0;z-index:300;background:#000;display:flex;flex-direction:column}
+.lbx[hidden]{display:none}
+.lbxbar{display:flex;align-items:center;gap:10px;color:#fff;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px}
+.lbxname{flex:1;min-width:0;font-size:13.5px;font-weight:800;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.lbxnu{flex:none;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;
+  background:rgba(255,255,255,.16);border-radius:10px;padding:3px 9px}
+.lbxclose{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);
+  color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lbxstrip{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.lbxstrip::-webkit-scrollbar{display:none}
+.lbxstrip .s{flex:0 0 100%;min-width:100%;scroll-snap-align:center;scroll-snap-stop:always;
+  display:flex;align-items:center;justify-content:center;padding:0 4px 8px}
+.lbxstrip img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
+@media (prefers-reduced-motion:no-preference){
+  .card{animation:in .18s ease-out both}
+  @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a class="back" href="../">← 전체</a>
+  <h1><span class="tw">🏢</span>트윈에서 15·20분</h1>
+  <div class="sub">여의도 LG트윈타워 출발 · 차로 갈 수 있는 곳<br>네이버 지도 <b>내 장소</b> 저장 목록 기준</div>
+  <div class="stats" id="heroStats"></div>
+</div>
+
+<header class="topfix">
+  <div class="tabs" id="tabs" role="tablist" aria-label="이동시간"></div>
+  <div class="search" id="searchBox">
+    <span class="mag">🔍</span>
+    <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off"
+           autocorrect="off" autocapitalize="off" spellcheck="false" role="searchbox"
+           placeholder="상호명 · 메뉴 · 지역 · 폴더 검색" aria-label="검색">
+    <button class="x" id="qx" aria-label="검색어 지우기">✕</button>
+  </div>
+</header>
+<div class="filters">
+  <button class="areatog" id="rgTog" type="button" aria-expanded="false" aria-controls="rgWrap">
+    <span class="at">📍 지역 펼치기</span><span class="sum" id="rgSum"></span><span class="arr" aria-hidden="true">▾</span></button>
+  <div class="chiprow wrap" id="rgWrap" hidden><span class="lab">지역</span><div class="scroll" id="rgRow"></div></div>
+  <div class="chiprow"><span class="lab">종류</span><div class="scroll" id="cgRow"></div></div>
+  <div class="chiprow"><span class="lab">폴더</span><div class="scroll grow" id="fdRow"></div></div>
+  <div class="filterbar">
+    <div class="pills">
+      <button class="pill" id="bookBtn" aria-pressed="false">🟢 예약 가능만<span class="fc" id="bookCnt">0</span></button>
+      <button class="pill fav" id="favBtn" aria-pressed="false">⭐ 1순위<span class="fc" id="favCnt">0</span></button>
+      <button class="pill" id="heartBtn" aria-pressed="false">❤️ 2순위<span class="fc" id="heartCnt">0</span></button>
+      <button class="pill memo" id="memoBtn" aria-pressed="false">📝 메모<span class="fc" id="memoCnt">0</span></button>
+    </div>
+    <span class="cnt" id="cnt"></span>
+  </div>
+  <div class="chiprow" style="margin-top:6px">
+    <span class="lab">정렬</span><div class="scroll grow" style="align-items:center">
+      <button class="srt" id="sortBtn" aria-pressed="false">🚗 시간순</button>
+    </div>
+  </div>
+</div>
+
+<details class="howto">
+  <summary>📱 이 가이드 쓰는 법 <span class="arr">▾</span></summary>
+  <div class="body">
+    <ol>
+      <li>위쪽 <b>🚗 10분 내 · 15분 내 · 20분 내</b> 탭을 누르면 그 시간 안에 차로 닿는 곳만 남아요. 숫자는 지금 고른 조건의 건수예요.</li>
+      <li>카드 위 <b>사진을 좌우로 넘기면</b> 대표사진을 최대 5장까지 볼 수 있어요. 오른쪽 위 <b>1 / 5</b>와 아래 점이 몇 번째인지 알려줘요. <b>사진을 한 번 탭</b>하면 전체화면으로 커집니다.</li>
+      <li>카드의 <b>🚗 14분 · 3.9km</b>는 <b>평일 낮 12시에 트윈을 출발</b>했을 때의 차량 예상 시간이에요(TMAP 교통예측). 오른쪽 <b>시간순 ↔ 가까운순</b>으로 정렬을 바꿀 수 있어요.</li>
+      <li><b>대표메뉴 · 가격대</b>는 네이버 플레이스 메뉴판 기준이에요. 값이 비어 있으면 메뉴 정보가 등록되지 않은 곳이에요.</li>
+      <li><b>🟢 네이버 예약</b>은 카드의 <b>예약하기</b> 버튼으로 바로 예약 화면이 열려요. <b>📞 전화 예약</b>은 네이버에 예약으로 표시된 곳이지만 온라인 예약이 없어 전화로 걸어야 해요(카드의 <b>네이버 지도</b>에서 매장 전화로 연결). <b>예약 정보 없음</b>은 현장 방문이에요.</li>
+      <li>위쪽 <b>검색창</b>에 메뉴(파스타, 국수)나 지역(망원, 용산)을 넣으면 <b>칩과 상관없이 모든 장소</b>에서 찾아 줘요. 검색어를 지우면 골라 둔 칩 화면으로 돌아옵니다.</li>
+      <li>카드 이름 옆 <b>♡</b>는 <b>1순위</b>, 바로 옆 <b>♡</b>는 <b>2순위</b>예요. 위쪽 <b>⭐ 1순위 / ❤️ 2순위</b>로 모아 볼 수 있고, <b>✕</b>로 숨긴 곳은 아래 <b>숨긴 장소 다시 보기</b>로 되살려요.</li>
+      <li>카드 아래 <b>📝 내 메모 입력...</b>에 적으면 그 자리에 저장되고, 검색으로도 찾아져요. 별표·하트·숨김·메모는 이 아이폰 브라우저에만 저장돼요.</li>
+    </ol>
+    <div class="tip">사진·메뉴·영업시간·예약 정보는 네이버 플레이스에서 2026-12-02에 확인한 값이에요. 바뀔 수 있으니 예약 전에 한 번 더 확인하세요. 🚗 소요시간은 트윈타워 출발·평일 12시 기준 TMAP 교통예측 실측값입니다.</div>
+  </div>
+</details>
+
+<div class="favbar" id="favBar" hidden>
+  <span id="favBarTxt">⭐ 1순위</span><span class="sp"></span>
+  <button id="favClear">전체 해제</button>
+</div>
+
+<main id="grid" aria-live="polite"></main>
+<div class="morewrap" id="morewrap"><button class="morebtn" id="more" hidden>더 보기</button></div>
+<div class="state" id="empty" hidden>
+  <div class="em">🚗</div>
+  <p>조건에 맞는 곳이 없어요</p>
+  <button id="reset">필터 초기화</button>
+</div>
+<div class="hiddenbar" id="hiddenBar" hidden>
+  <button class="restore" id="restoreBtn">🚫 숨긴 장소 다시 보기</button>
+</div>
+
+<footer>
+  여의도 LG트윈타워 출발 차량 <b>20분 이내 109곳</b> · 15분 내 78곳 · 10분 내 40곳<br>
+  네이버 지도 내 장소 저장 목록 기준 · 사진·메뉴·예약 정보: 네이버 플레이스 (2026-12-02 확인)<br>
+  🚗 소요시간: 트윈타워 출발 · 평일 낮 12시 기준 (TMAP 교통예측) · 교통 상황에 따라 달라질 수 있어요
+</footer>
+
+<button id="top" aria-label="맨 위로">↑</button>
+<div class="toast" id="toast" hidden><span class="tm" id="toastMsg"></span><button id="toastUndo">되돌리기</button></div>
+
+<div class="lbx" id="lbx" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="lbxbar">
+    <span class="lbxname" id="lbxname"></span>
+    <span class="lbxnu" id="lbxnu">1 / 1</span>
+    <button class="lbxclose" id="lbxclose" aria-label="사진 닫기">✕</button>
+  </div>
+  <div class="lbxstrip" id="lbxstrip"></div>
+</div>
+
+<script>
+const DATA = [{"n":1,"i":"1605382493","nm":"모와","ct":"양식","cs":"양식·브런치","dg":"여의도","dt":"여의도","a":"서울 영등포구 여의나루로 113 공작상가 2층 모와 MOI","h":"일·화·수·목·금·토 11:00~21:30 (브레이크 15:00~17:00) · 라스트오더 14:00","m":"타르타르(4pc) 20,000원 / 참나물 봉골레 파스타 23,000원 / 한우 채끝 스테이크(저녁) 54,000원","pr":"5,000~54,000원","cv":["단체 이용 가능","남/녀 화장실 구분"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1407957","rv":537,"sc":4.91,"ds":"모와는 감각적인 공간에서 여유롭게 파스타와 와인을 즐길 수 있는 여의도 레스토랑입니다. 신선한 재료로 만든 정통 여의도 파스타와 소믈리에가 추천하는 와인 페어링이 준비되어 있어요. 아늑한 분위기로 여의도 소개팅 장소로도 인기 있으며, 특별한 날을 위한 여의도 데이트…","lk":"https://map.naver.com/p/entry/place/1605382493","gl":"","np":5,"dr":2,"dk":0.4,"f":["내 장소"]},{"n":2,"i":"18594502","nm":"영의정 한정식","ct":"한정식","cs":"한식·고기","dg":"여의도","dt":"여의도","a":"서울 영등포구 국제금융로 72 3층","h":"월·화·수·목·금 11:00~22:00 (브레이크 14:00~16:30) · 라스트오더 21:30","m":"보리굴비 정식 40,000원 / 떡갈비 정식 40,000원","pr":"40,000~68,000원","cv":["단체 이용 가능","포장","무선 인터넷","반려동물 동반","남/녀 화장실 구분","유아의자"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/334309","rv":409,"sc":4.45,"ds":"서울 여의도에 위치한 남도전통 한정식 전문점 [ 영의정 한정식 ] 입니다. 정갈하게 차려지는 한정식을 코스요리로 즐기실 수 있으며, 한 상 가득 정성이 담긴 남도의 맛을 여유롭게 경험하실 수 있습니다. 기본으로 제공되는 따뜻한 돌솥밥은 식사의 완성도를 높여주며, 마…","lk":"https://map.naver.com/p/entry/place/18594502","gl":"","np":5,"dr":4,"dk":1.0,"f":[]},{"n":3,"i":"1704702310","nm":"스타벅스 여의도한강공원점","ct":"카페","cs":"카페·디저트","dg":"여의도","dt":"여의도","a":"서울 영등포구 여의동로 338 (여의도동) 선착장 3층","h":"월(11/30) 08:00~23:00 · 화(12/1)·수(12/2)·목(12/3)·금(12/4) 09:00~22:00 · 토(12/5) 08:00~22:00","m":"카페 아메리카노 4,700원 / 카페 라떼 5,200원 / 스타벅스 돌체 라떼 6,100원","pr":"4,700~6,600원","cv":[],"bk":0,"bu":"","rv":253,"sc":null,"ds":"주차불가","lk":"https://map.naver.com/p/entry/place/1704702310","gl":"","np":5,"dr":5,"dk":0.8,"f":["내 장소"]},{"n":4,"i":"2043768854","nm":"레스토랑 돛","ct":"양식","cs":"양식·브런치","dg":"영등포당산","dt":"영등포·당산","a":"서울 영등포구 여의도한강공원길 231 201호","h":"일·화·수·목·금·토 11:30~22:00 (브레이크 14:30~17:30) · 라스트오더 21:00","m":"아나고 & 칩스 39,000원","pr":"17,000~89,000원","cv":["단체 이용 가능","무선 인터넷","주차","노키즈존"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1535816","rv":18,"sc":null,"ds":"여의도 한강뷰 레스토랑 돛(DOAT)은 바다의 신선함을 한국식 간과 발효의 깊은 맛으로 정성스럽게 완성하는 모던 시푸드 레스토랑입니다. 미쉐린 1스타 레스토랑 세븐스도어에서 오랜 시간 헤드셰프로 활약해 온 박범수 셰프가 직접 주방을 이끌며, 바다의 맛과 계절의 흐름…","lk":"https://map.naver.com/p/entry/place/2043768854","gl":"","np":5,"dr":5,"dk":0.9,"f":["내 장소"]},{"n":5,"i":"1000589520","nm":"이화에 월백하고","ct":"한방카페","cs":"카페·디저트","dg":"여의도","dt":"여의도","a":"서울 영등포구 국제금융로6길 17 지하1층 8호","h":"월·화·수·목·금 09:30~17:00 · 라스트오더 16:30","m":"쌍화차 8,000원 / 대추십전대보차 9,000원","pr":"7,000~9,500원","cv":["단체 이용 가능","포장","남/녀 화장실 구분"],"bk":0,"bu":"","rv":73,"sc":4.95,"ds":"여의도에 위치한 전통 찻집 입니다. 모든 메뉴 수제로 만들고 있습니다. 모든 음료 메뉴 포장 시 1,000원 할인해 드리고 있습니다!","lk":"https://map.naver.com/p/entry/place/1000589520","gl":"","np":5,"dr":5,"dk":0.9,"f":["내 장소"]},{"n":6,"i":"1962405415","nm":"시즈널리티","ct":"양식","cs":"양식·브런치","dg":"여의도","dt":"여의도","a":"서울 영등포구 국제금융로7길 22 대교상가B 2층 시즈널리티","h":"월·화·수·목·금·토·일 11:00~22:00 (브레이크 15:30~17:00) · 라스트오더 21:00","m":"가을 석류 부라타 카프레제 20,000원 / 트러플 감자 뇨끼 24,000원 / 한우 스테이크 59,000원","pr":"13,000~59,000원","cv":["포장","무선 인터넷","남/녀 화장실 구분","단체 이용 가능"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/783956","rv":229,"sc":null,"ds":"계절의 맛을 담은 작은 식당, 여의도 '시즈널리티' 안녕하세요! 여의나루 한강근처에 자리한, 계절의 가장 맛있는 순간을 요리하는 브런치와인바 '시즈널리티(Seasonality)'입니다. 여러분의 평범한 하루를 가장 특별한 순간으로 만들어 드릴게요. '시즈널리티'의…","lk":"https://map.naver.com/p/entry/place/1962405415","gl":"","np":5,"dr":6,"dk":1.1,"f":["내 장소"]},{"n":7,"i":"1437761897","nm":"진가 여의도점","ct":"한식","cs":"한식·고기","dg":"여의도","dt":"여의도","a":"서울 영등포구 국제금융로6길 30 백상빌딩 1층 122호","h":"월·화·수·목·금 11:00~23:00 (브레이크 14:00~16:30) · 라스트오더 22:00","m":"점심특선) 얼큰한 국물 닭갈비 13,000원 / 💁진가 삼촌카세 (1인) 29,000원 / 🥩1+한우 등심 풀코스 (1인) 39,000원","pr":"11,000~39,000원","cv":["주차"],"bk":0,"bu":"","rv":315,"sc":4.68,"ds":"@ 여의도 점심/저녁/술까지 컨셉이 다른 진가! @ 여의도 한우 철판요리 전문 @ 여의도 직장인들 원픽 진가 삼촌카세 ㄴ> 6가지 안주가 무려 1인 29,000원! ※ 20인 이상 예약, 홀 전체 대관 가능 ※ 콜키지 FREE ( 주종 무관, 2인당 1병 ) + 주…","lk":"https://map.naver.com/p/entry/place/1437761897","gl":"","np":5,"dr":6,"dk":1.2,"f":["내 장소"]},{"n":8,"i":"1520443789","nm":"금수옥 능이백숙 삼계탕","ct":"백숙,삼계탕","cs":"한식·고기","dg":"여의도","dt":"여의도","a":"서울 영등포구 국제금융로 70 미원빌딩 지하1층 13,14","h":"월·화·수·목·금 10:30~21:30 (브레이크 14:30~16:30) · 토 11:00~21:00 (브레이크 16:00~17:00) · 라스트오더 20:30","m":"능이오리백숙+찰밥(한마리)예약필수 80,000원 / 능이토종닭백숙+찰밥(한마리)예약필수 75,000원 / 토종닭볶음탕(한마리)예약필수 50,000원","pr":"1,000~80,000원","cv":["단체 이용 가능","포장","배달","무선 인터넷","유아의자","남/녀 화장실 구분"],"bk":0,"bu":"","rv":125,"sc":4.38,"ds":"저희 '금수옥' 은 여러가지 야채와 귀한 약재를 넣어 사장님이 직접 끓인 육수로 국물이 아주 진하고 시원한 맛이 일품입니다. 오리와 닭은 국내산으로 품질 좋은 오리와 닭을 공수하여 사용하고 있으며, 능이버섯의 등급은 항상 최상급 등급만 사용합니다. 저희 '금수옥'…","lk":"https://map.naver.com/p/entry/place/1520443789","gl":"","np":5,"dr":6,"dk":1.3,"f":["내 장소"]},{"n":9,"i":"732892090","nm":"로로커피","ct":"카페","cs":"카페·디저트","dg":"여의도","dt":"여의도","a":"서울 영등포구 국제금융로 86 롯데캐슬 아이비 1층 101호 로로커피","h":"월·화·수·목·금·토·일 09:00~21:00 · 라스트오더 20:30","m":"밀크 비엔나 6,200원 / 에스프레소 비엔나 6,200원 / 카페라떼 5,500원","pr":"2,000~40,000원","cv":["포장","무선 인터넷","남/녀 화장실 구분","배달","단체 이용 가능","간편결제"],"bk":0,"bu":"","rv":1163,"sc":null,"ds":"로로커피(LOLO COFFEE)는 여의도 샛강역 근처에서 직접 볶은 원두로 매일 마시기 좋은 커피를 내리는 로스터리 카페입니다. 아메리카노는 Classica, Midnight, Decaffen 세 가지 하우스 블렌드 중 취향에 맞게 선택할 수 있습니다. 싱글 아메리…","lk":"https://map.naver.com/p/entry/place/732892090","gl":"","np":5,"dr":6,"dk":1.3,"f":["내 장소"]},{"n":10,"i":"1328434793","nm":"오르조 르브텀 여의도","ct":"양식","cs":"양식·브런치","dg":"여의도","dt":"여의도","a":"서울 영등포구 국제금융로 70 미원빌딩 1층 108호","h":"월·화·수·목·금·토·일 11:00~21:30 (브레이크 15:00~17:00) · 라스트오더 20:00","m":"비프타르타르 28,000원 / [브런치]에그베네딕트(2P) 19,000원 / [다이닝]뽈뽀 27,000원","pr":"9,000~29,000원","cv":["유아의자","남/녀 화장실 구분","단체 이용 가능","무선 인터넷","주차"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1024870","rv":1088,"sc":null,"ds":"6년 연속 미쉐린가이드에 빛나는 '오스테리아 오르조' 강진수 쉐프가 선보이는 브런치&다이닝 공간에 많은 관심 부탁드립니다. '르브텀'이란, 프랑스어로 화창한 날씨라는 의미이며, 지친하루에 잠시나마 행복을 드리고자 하는 바램에서 시작되었습니다. 좋은 사람들과 행복한…","lk":"https://map.naver.com/p/entry/place/1328434793","gl":"","np":5,"dr":6,"dk":1.3,"f":["내 장소"]},{"n":11,"i":"38704048","nm":"하얀과자점","ct":"카페,디저트","cs":"카페·디저트","dg":"여의도","dt":"여의도","a":"서울 영등포구 국제금융로 70 미원빌딩 1층 109호","h":"월 10:00~18:00 · 화·수·목·금 09:00~18:00 · 토 10:00~17:00","m":"에그플랑 4,200원 / 푸딩토스트 14,000원 / 감자케익 9,000원","pr":"3,800~80,000원","cv":["무선 인터넷","포장","배달","주차","남/녀 화장실 구분"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/724483","rv":508,"sc":4.43,"ds":"동경제과 출신 파티시에 *NO 밀가루 케이크 <감자케이크> 달인 *KBS동네한바퀴 출연 *tvn핸썸가이즈 출연 *케이크, 스콘, 쿠키, 구움과자 전문점 *답례품 선물 예약 *여의도 대표 케이크&디저트&커피 카페 ::: 방송 출연 ::: *SBS 생활의 달인 816…","lk":"https://map.naver.com/p/entry/place/38704048","gl":"","np":5,"dr":6,"dk":1.3,"f":["내 장소"]},{"n":12,"i":"18583735","nm":"미조리 여의도","ct":"생선회","cs":"한식·고기","dg":"여의도","dt":"여의도","a":"서울 영등포구 여의대방로65길 6 센터빌딩 2층","h":"월·화·수·목·금 10:30~22:00 (브레이크 14:30~17:00)","m":"오마카세 가격 변동 / 혼마구로 참치 100,000원 / [예약필수] 특초밥 33,000원","pr":"19,000~100,000원","cv":["단체 이용 가능","포장","남/녀 화장실 구분","주차"],"bk":2,"bu":"","rv":290,"sc":null,"ds":"여의도 터줏대감 횟집, 자연산 회의 진미를 선사하는 미조리에 오신 것을 환영합니다. 서울 여의도의 중심에서 오랜 시간 동안 자연산 회의 깊은 맛과 정성을 전해온 미조리는 단순한 횟집을 넘어 여의도의 전통을 지닌 맛집으로 자리 잡았습니다. 매일 전국 각지의 바다에서…","lk":"https://map.naver.com/p/entry/place/18583735","gl":"","np":5,"dr":6,"dk":1.4,"f":["내 장소"]},{"n":13,"i":"1096608664","nm":"북창동순두부 여의도점","ct":"두부요리","cs":"한식·고기","dg":"여의도","dt":"여의도","a":"서울 영등포구 여의도동 국제금융로8길 25 지하1층 북창동순두부 여의도점","h":"월·화·수·목·금·토 10:00~21:00 · 라스트오더 20:15","m":"북창동순두부(단품) 11,000원 / 고등어+두부김치 2인한상차림 34,900원 / 고추장불고기1인한상차림 18,900원","pr":"11,000~38,900원","cv":["단체 이용 가능","포장","무선 인터넷","남/녀 화장실 구분"],"bk":0,"bu":"","rv":331,"sc":null,"ds":"NO.1 순두부 찌개 전문점 '북창동순두부'입니다. 낮에는 든든한 한 끼 식사를 할 수 있는 곳, 저녁엔 술 한잔과 함께 하루의 고단함을 풀 수 있는 곳 다양한 사람들과 다양한 일상을 함께할 수 있는 편안한 공간이 될 수 있도록 북창동순두부는 따뜻한 온정이 느껴지는…","lk":"https://map.naver.com/p/entry/place/1096608664","gl":"","np":5,"dr":7,"dk":1.4,"f":["내 장소"]},{"n":14,"i":"1047470396","nm":"수티문","ct":"한식","cs":"한식·고기","dg":"여의도","dt":"여의도","a":"서울 영등포구 국제금융로8길 27-8 지하1층 수티문","h":"월·화·수·목·금 11:30~21:30 (브레이크 15:00~18:00) · 토·일 12:00~22:00 (브레이크 15:00~18:00)","m":"아연 | 雅宴 129,000원 / 화연 | 華宴 229,000원 / 성연 | 盛宴 329,000원","pr":"59,000~329,000원","cv":["단체 이용 가능","남/녀 화장실 구분","주차","발렛파킹","노키즈존"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/855935","rv":228,"sc":4.94,"ds":"수티:숯의 함경북도의 방언과 문:달의 합성어로 숯을 기반으로한 한식 다이닝","lk":"https://map.naver.com/p/entry/place/1047470396","gl":"","np":5,"dr":7,"dk":1.4,"f":["내 장소"]},{"n":15,"i":"1172825681","nm":"원조감자탕일미집 여의도점","ct":"한식","cs":"한식·고기","dg":"여의도","dt":"여의도","a":"서울 영등포구 국제금융로8길 25 B107","h":"월·화·수·목·금 10:00~23:00 (브레이크 15:00~16:30) · 토 11:00~21:00 (브레이크 15:00~16:30) · 라스트오더 22:30","m":"감자탕(소) 23,000원 / 감자탕(중) 31,000원 / 감자탕(대) 39,000원","pr":"23,000~39,000원","cv":["단체 이용 가능","포장","배달","무선 인터넷","남/녀 화장실 구분"],"bk":2,"bu":"","rv":565,"sc":null,"ds":"원조감자탕 일미집 확장 이전해요 09월 19일 부터 국제금융로8길 25(주택건설회관) B107 (신한은행지하107에 있어요)","lk":"https://map.naver.com/p/entry/place/1172825681","gl":"","np":5,"dr":7,"dk":1.4,"f":["내 장소"]},{"n":16,"i":"1386233733","nm":"프리미엄 규카츠 규도 마포공덕 본점","ct":"한식","cs":"한식·고기","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 마포대로 33 오벨리스크 APT 상가 지하1층 138호","h":"월·화·수·목·금·토·일 11:30~21:00 (브레이크 15:00~17:00) · 라스트오더 14:20","m":"🅿️무료 주차🅿️ 무료 / 훈연 규카츠 정식 22,000원 / 훈연 야끼니꾸 정식 22,000원","pr":"3,000~47,000원","cv":["남/녀 화장실 구분","대기공간","무선 인터넷","유아의자","단체 이용 가능","포장"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1235419","rv":10707,"sc":4.9,"ds":"마포 규카츠 맛집, 규도 마포에서 만나는 프리미엄 일본식 규카츠 전문점 '규도'는 부드럽고 육즙 가득한 규카츠와 야끼니꾸를 정성껏 제공합니다. '규카츠의 규범이 되다'는 슬로건 아래, 고품질의 소고기와 바삭한 튀김 옷, 갓 지은 쌀밥으로 최고의 맛을 선사합니다. 일…","lk":"https://map.naver.com/p/entry/place/1386233733","gl":"","np":5,"dr":7,"dk":2.4,"f":["내 장소"]},{"n":17,"i":"1099423683","nm":"능동미나리 여의도점","ct":"한식","cs":"한식·고기","dg":"여의도","dt":"여의도","a":"서울 영등포구 의사당대로 127 1층 1-107호","h":"일·토 10:00~22:30 · 월·화·수·목·금 10:30~22:30 · 라스트오더 21:30","m":"[프리미엄] 차돌 모둠 곰탕 26,000원 / [프리미엄] 도가니 모둠 곰탕 28,000원 / 능동 미나리 곰탕 15,000원","pr":"2,000~65,000원","cv":["단체 이용 가능","포장","무선 인터넷","남/녀 화장실 구분","유아의자","대기공간"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1681567","rv":460,"sc":null,"ds":"가장 한국적인 재료로, 가장 깊은 맛을 빚습니다. 능동미나리는 미나리와 한우, 두 가지 식재료의 본질에 집중합니다. 화려한 양념이나 자극적인 맛 대신, 좋은 재료가 가진 고유의 풍미를 온전히 살리는 것. 그것이 능동미나리가 처음부터 지금까지 변함없이 지켜온 원칙입니…","lk":"https://map.naver.com/p/entry/place/1099423683","gl":"","np":5,"dr":8,"dk":1.4,"f":["내 장소"]},{"n":18,"i":"1097678832","nm":"르뵈프","ct":"양식","cs":"양식·브런치","dg":"여의도","dt":"여의도","a":"서울 영등포구 여의나루로 42 여의도종합상가 3층 326호","h":"화·수·목·금·토·일 11:00~22:00 (브레이크 15:00~17:00) · 라스트오더 14:00","m":"LUNCH PLATTER (평일점심) 23,000원 / DINNER COURSE 43,000원 / Curry de Boeuf 15,800원","pr":"15,800~43,000원","cv":["무선 인터넷","남/녀 화장실 구분","유아의자","간편결제","주차"],"bk":2,"bu":"","rv":179,"sc":null,"ds":"르 뵈프 (Le Boeuf)는 프랑스어로 '소고기' 를 뜻하며, 양질의 소고기를 기존의 조리방식에서 벗어나 새로운 조리방식으로 업그레이드 하여 합리적인 가격과 최상의 맛으로 제공하는 소고기스테이크 전문레스토랑입니다. 국내 유명 파인다이닝부터 그릴하우스, 모던그릴 등…","lk":"https://map.naver.com/p/entry/place/1097678832","gl":"","np":5,"dr":8,"dk":1.4,"f":["내 장소"]},{"n":19,"i":"1978457059","nm":"자연한우","ct":"육류,고기요리","cs":"한식·고기","dg":"여의도","dt":"여의도","a":"서울 영등포구 여의나루로 42 1층 133호 여의도종합상가","h":"월·화·수·목·금 10:00~23:00 · 토·일 10:00~22:00 · 라스트오더 22:00","m":"육회비빔밥(한우) 15,000원 / 한우모듬정식 23,000원","pr":"10,000~40,000원","cv":["단체 이용 가능","포장","무선 인터넷","남/녀 화장실 구분","주차"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1631933","rv":101,"sc":null,"ds":"자연한우는 2010년 4월, 서여의도 태영빌딩에서 태영한우마을로 문을 열어 15년간 고객 여러분과 함께 해왔습니다. 오랜 시간 보내주신 성원에 감사드리며, 보다 편리하고 쾌적한 환경에서 한우의 진정한 맛을 선보이고자 5호선 여의도역 5번 출구 바로 옆, 여의도종합상…","lk":"https://map.naver.com/p/entry/place/1978457059","gl":"","np":5,"dr":8,"dk":1.4,"f":["내 장소"]},{"n":20,"i":"1355763360","nm":"심퍼티쿠시 여의도점","ct":"양식","cs":"양식·브런치","dg":"여의도","dt":"여의도","a":"서울 영등포구 의사당대로 96 2층","h":"월·화·수·목·금 10:30~21:30 · 토·일 11:00~21:30 · 라스트오더 20:30","m":"들기름 마요 알배추 샐러드 19,000원 / 고추오일 명란크림 파스타 23,500원 / 차돌 고사리 오일 파스타 23,500원","pr":"4,500~167,000원","cv":["단체 이용 가능","남/녀 화장실 구분","유아의자","대기공간","포장","배달"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1231303","rv":680,"sc":null,"ds":"Seasoning every moment, SZIMPATIKUS Yeouido 새해의 설렘이 머무는 곳, 심퍼티쿠시 여의도. 신년회 등 단체 회식, 소개팅, 데이트와 가족 모임에도 어울리는 따뜻한 분위기에서 소중한 사람과 함께하세요. [여의도 맛집 심퍼티쿠시 소개]…","lk":"https://map.naver.com/p/entry/place/1355763360","gl":"","np":5,"dr":8,"dk":1.5,"f":["내 장소"]},{"n":21,"i":"1972955139","nm":"도깨비굴","ct":"양식","cs":"양식·브런치","dg":"여의도","dt":"여의도","a":"서울 영등포구 의사당대로 127 지하1층 C-001호","h":"월·화·수·목·금 11:00~22:00 (브레이크 14:00~17:00) · 토 12:00~22:00 (브레이크 15:00~17:00) · 라스트오더 21:00","m":"콜키지서비스 무료","pr":"9,900~69,000원","cv":["무선 인터넷","단체 이용 가능","포장","유아의자","간편결제","주차"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/502015","rv":2294,"sc":4.81,"ds":"안녕하세요 여의도 레스토랑 도깨비굴 입니다. 분위기 좋은 곳에서 각종모임장소 와 접대를 즐기실 수 있는 여의도 [도깨비굴]입니다. [도깨비굴을 선택해야 하는 5가지 이유] 1) 프라이빗한 공간 모던하고 조용한 개별룸이 구비되어 있어 각종 동호회, 직장인 모임, 회식…","lk":"https://map.naver.com/p/entry/place/1972955139","gl":"","np":5,"dr":8,"dk":1.6,"f":["내 장소"]},{"n":22,"i":"1741225396","nm":"빈브라더스 커피하우스 서울","ct":"카페","cs":"카페·디저트","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 토정로9길 2 6층, 7층","h":"매일 10:00~22:00 · 라스트오더 21:00","m":"필터 커피 가격 변동","pr":"8,500~25,000원","cv":["남/녀 화장실 구분"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1078881","rv":672,"sc":null,"ds":"다채로운 커피 경험을 선사하는 곳, 빈브라더스 커피하우스입니다. 한 잔의 훌륭한 커피, 여러 잔의 커피를 마시는 재미있는 경험까지. 커피를 여러 방식으로 즐기고, 빈브라더스팀과 흥미로운 대화를 나누실 수 있습니다.","lk":"https://map.naver.com/p/entry/place/1741225396","gl":"","np":5,"dr":8,"dk":4.3,"f":["내 장소"]},{"n":23,"i":"1198014242","nm":"인솔커피 상수점","ct":"카페,디저트","cs":"카페·디저트","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 독막로18길 16 1층 인솔커피 상수점","h":"월·화·수·목·금·토·일 11:00~21:00 · 라스트오더 20:30","m":"Crispy Lasagna Plate 15,900원 / ICEPRESSO (아이스프레소) 5,500원 / InsoleSpanner(인솔슈페너) 6,500원","pr":"3,000~16,900원","cv":["단체 이용 가능","포장","무선 인터넷","반려동물 동반","남/녀 화장실 구분","배달"],"bk":0,"bu":"","rv":801,"sc":4.82,"ds":"당신의 발걸음에 힘이 되고픈, 인솔커피 상수점입니다. 매일 아침 갓 구운 소금빵과 직접 로스팅한 커피, 정성껏 준비한 브런치로 여러분의 하루를 함께합니다. [ OPEN HOURS ] Open Hours : 매일 11:00 - 21:00 Salt Bread : 매일…","lk":"https://map.naver.com/p/entry/place/1198014242","gl":"","np":5,"dr":8,"dk":4.5,"f":["내 장소"]},{"n":24,"i":"1022336274","nm":"솔솥 여의도점","ct":"한식","cs":"한식·고기","dg":"여의도","dt":"여의도","a":"서울 영등포구 여의대로 66 IM증권 1층","h":"월·화·수·목·금 11:00~21:00 (브레이크 15:00~17:00) · 토 11:00~21:00 · 라스트오더 14:30","m":"[NEW] 랍스터 새우 솥밥 17,900원 / 스테이크솥밥 17,900원 / 도미관자솥밥 17,900원","pr":"7,000~64,600원","cv":["단체 이용 가능","무선 인터넷","남/녀 화장실 구분","대기공간","주차"],"bk":2,"bu":"","rv":3202,"sc":null,"ds":"<신선한 재료와 따뜻한 솥밥을 통해 특별한 기억을 전하는 솔솥 입니다.> 대한민국 대표 프리미엄 솥밥 '솔솥 여의도점' 입니다. 화장한 봄날, 분홍빛으로 물든 여의도 벚꽃길을 따라 걷다보면 금방 닿을 수 있는 도보 3분 거리에 위치해 있습니다. 즐거운 꽃구경 뒤에…","lk":"https://map.naver.com/p/entry/place/1022336274","gl":"","np":5,"dr":9,"dk":1.5,"f":["내 장소"]},{"n":25,"i":"1891132344","nm":"미도인 파이낸스여의도","ct":"양식","cs":"양식·브런치","dg":"여의도","dt":"여의도","a":"서울 영등포구 국제금융로2길 32 파이낸스타워 2층 202, 203호","h":"월·화·수·목·금·토·일 11:00~21:00","m":"미도인 스테이크 덮밥 12,300원 / 한우대창 덮밥 13,800원 / 가정식 스테이크 19,100원","pr":"4,900~27,800원","cv":["포장","배달","남/녀 화장실 구분","무선 인터넷","주차"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1202392","rv":6575,"sc":null,"ds":"미도인 여의도** *주소: 서울특별시 영등포구 국제금융로2길 32 파이낸스타워 2층 202, 203호* *영업시간: 매일 11:00 - 21:00 (브레이크 타임 없음!) 여의도역 3번 출구에서 도보로 약 5분 거리에 위치한 미…","lk":"https://map.naver.com/p/entry/place/1891132344","gl":"","np":5,"dr":9,"dk":1.6,"f":["내 장소"]},{"n":26,"i":"1343621328","nm":"함루 여의도점","ct":"일식당","cs":"일식·중식·아시안","dg":"여의도","dt":"여의도","a":"서울 영등포구 국제금융로2길 32 파이낸스타워 3층 302호","h":"월·화·수·목·금 11:00~21:30 (브레이크 14:30~17:00) · 라스트오더 20:30","m":"히츠마부시 보통 1마리 41,000원 / 한우 큐브스테이크(저녁한정) 39,000원 / (신메뉴) 디너 커플 코스 49,000원","pr":"18,000~105,000원","cv":["단체 이용 가능","포장","배달","무선 인터넷","남/녀 화장실 구분","주차"],"bk":2,"bu":"","rv":277,"sc":null,"ds":"함루 공덕점에 이어 여의도 국제금융로에 새롭게 업그레이드 버전으로 오픈하였습니다. 신라호텔 30년 경력 쉐프의 정성스럽고 특별한 요리를 경험하실 수 있습니다 트랜디한 인테리어와 넉넉한 공간, 비지니스 룸에서 국내산 민물장어로 만든 나고야 장어비빔밥인 히츠마부시와 한…","lk":"https://map.naver.com/p/entry/place/1343621328","gl":"","np":5,"dr":9,"dk":1.6,"f":["내 장소"]},{"n":27,"i":"1664706768","nm":"그로토","ct":"카페","cs":"카페·디저트","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 새창로4길 9 지하1층","h":"월·화·수·목·금·토·일 10:30~20:00","m":"핸드드립 가격 변동 / 얼그레이, 웨딩 임페리얼 밀크 티 6,500원 / 롱 블랙 4,500원","pr":"2,500~9,000원","cv":["무선 인터넷","포장","단체 이용 가능","대기공간","간편결제"],"bk":2,"bu":"","rv":666,"sc":4.58,"ds":"동굴을 닮은 신비로운 공간, 그 안에 놓인 감각적인 오브제, 그리고 그로토만의 방식으로 완성한 특별한 커피. 낯설지만 매혹적인 이곳에서, 각자의 속도로 머물며 커피와 공간이 선사하는 순간을 온전히 경험해 보세요. * 주차안내 : 경보주차장 (마포구 도화동 183-1…","lk":"https://map.naver.com/p/entry/place/1664706768","gl":"","np":5,"dr":9,"dk":3.0,"f":["내 장소"]},{"n":28,"i":"1619195092","nm":"TYPE 한강점","ct":"카페,디저트","cs":"카페·디저트","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 토정로 128 서강8경빌딩 5층 TYPE HANGANG","h":"매일 10:00~22:00 · 라스트오더 21:00","m":"필터커피 11,000원 / 한강 10,000원","pr":"10,000~25,000원","cv":["단체 이용 가능","포장","무선 인터넷","남/녀 화장실 구분","주차","발렛파킹"],"bk":0,"bu":"","rv":248,"sc":null,"ds":"","lk":"https://map.naver.com/p/entry/place/1619195092","gl":"","np":5,"dr":9,"dk":4.5,"f":["내 장소"]},{"n":29,"i":"2046381834","nm":"만월다방 한강점","ct":"카페,디저트","cs":"카페·디저트","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 토정로 130 5층","h":"매일 11:00~23:00","m":"딸기 파플로바 케이크 10,000원 / 크림브륄레 바스크 치즈 케이크 10,000원","pr":"2,800~10,000원","cv":["대기공간","남/녀 화장실 구분","단체 이용 가능","무선 인터넷","반려동물 동반","간편결제"],"bk":0,"bu":"","rv":4562,"sc":4.9,"ds":"한강을 바라보며 차 한 잔의 여유를 누리는 상수역 카페, 만월다방 한강점입니다. 마음에 드는 찻잔을 고르고, 준비된 차도구로 블렌딩 티를 직접 우려 마셔보세요. 차에 대한 경험이 없는 분들도 편안하게 즐기실 수 있습니다. 향긋한 차와 커피, 달콤한 파블로바 케이크를…","lk":"https://map.naver.com/p/entry/place/2046381834","gl":"","np":5,"dr":9,"dk":4.5,"f":["엄마와 구름이🙆‍♀️🐶🍝🛝"]},{"n":30,"i":"2040137477","nm":"그림서재","ct":"북카페","cs":"카페·디저트","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 와우산로 29-18","h":"토 11:00~22:00 · 일 11:00~20:00","m":"예약페이지참고 :) 가격 변동","pr":"","cv":["단체 이용 가능","포장","무선 인터넷","대기공간","간편결제"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1493715","rv":458,"sc":4.98,"ds":"안녕하세요! 어른들을 위한 그림책 공간, 서재형 북카페 그림서재입니다. 그림서재는 책과 함께 여유로운 시간을 보낼 수 있는 시간제 북카페, 독립서점 입니다. 현재 공유서재 이용과 소규모 모임 및 공간 대여를 중심으로 운영하고 있습니다. 네이버 예약을 통해 이용권을…","lk":"https://map.naver.com/p/entry/place/2040137477","gl":"","np":5,"dr":9,"dk":4.6,"f":["북카페📕"]},{"n":31,"i":"1800291064","nm":"서울안심정육 서여의도점","ct":"육류,고기요리","cs":"한식·고기","dg":"영등포당산","dt":"영등포·당산","a":"서울 영등포구 국회대로74길 10 지하1층 서울안심정육","h":"월·화·수·목·금 11:30~22:00 (브레이크 15:00~17:00) · 라스트오더 21:00","m":"육즙 폭발 소한마리 400g 129,000원 / 등안새 300g (등심,안심,새우살) 139,000원 / 스페셜모듬 400g 180,000원","pr":"7,000~789,000원","cv":["단체 이용 가능","무선 인터넷","남/녀 화장실 구분","포장","유아의자","간편결제"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1007885","rv":3220,"sc":4.93,"ds":"서여의도 한우 룸식당, 서울안심정육입니다. 서울안심정육은 서여의도와 국회의사당 인근에서 504시간 숙성 한우와 프라이빗한 룸 식사를 함께 즐길 수 있는 한우 전문점입니다. 서여의도 한우 맛집, 국회의사당역 한우, 여의도 룸 식당, KBS 근처 회식 장소, 여의도공원…","lk":"https://map.naver.com/p/entry/place/1800291064","gl":"","np":5,"dr":10,"dk":1.9,"f":[]},{"n":32,"i":"1489831691","nm":"강변서재","ct":"카페,디저트","cs":"카페·디저트","dg":"여의도","dt":"여의도","a":"서울 영등포구 의사당대로 1 국회 사랑재 옆 건물 2층","h":"월·화·수·목·금 08:30~19:00 · 토 11:00~19:00","m":"캐모마일 4,500원 / 페퍼민트 4,500원 / 루이보스 4,500원","pr":"3,000~6,500원","cv":[],"bk":0,"bu":"","rv":966,"sc":null,"ds":"한강뷰와 함께 책을 읽을 수 있는 북카페","lk":"https://map.naver.com/p/entry/place/1489831691","gl":"","np":5,"dr":10,"dk":2.2,"f":["북카페📕"]},{"n":33,"i":"1628511035","nm":"마포댕댕이놀이터","ct":"생활/문화","cs":"생활·기타","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 마포대로1길 3","h":"","m":"","pr":"","cv":[],"bk":0,"bu":"","rv":49,"sc":null,"ds":"","lk":"https://map.naver.com/p/entry/place/1628511035","gl":"","np":0,"dr":10,"dk":2.8,"f":[]},{"n":34,"i":"1779947303","nm":"돈카츠 준","ct":"돈가스","cs":"일식·중식·아시안","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 백범로 205 펜트라우스 101동 b226호","h":"월·화·수·목·금·토 11:00~20:30 (브레이크 14:30~17:30) · 라스트오더 14:00","m":"로스카츠 정식 13,900원 / 히레카츠 정식 13,900원 / 특 로스카츠 정식 16,900원","pr":"7,000~20,900원","cv":["주차"],"bk":0,"bu":"","rv":476,"sc":4.56,"ds":"돈카츠 준은 엄선된 제주산 돼지고기만을 사용합니다. 모든 고기는 300시간동안 저온숙성 후 누룩을 이용해서 한번 더 숙성을 하고 있습니다. 저희 JUN에서 제공되는 돈카츠는 고기가 두꺼워 보여도 씹으면 질기지 않고 부드럽게 씹히며, 숙성을 통해서 등심의 물렁한 지방…","lk":"https://map.naver.com/p/entry/place/1779947303","gl":"","np":5,"dr":10,"dk":3.2,"f":["내 장소"]},{"n":35,"i":"1324577480","nm":"맘스유외과의원","ct":"병원,의원","cs":"생활·기타","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 백범로37길 26 4층","h":"화·수·목·금·토 10:00~18:00 (브레이크 13:00~14:00) · 라스트오더 17:10","m":"","pr":"","cv":["무선 인터넷","대기공간"],"bk":2,"bu":"","rv":160,"sc":0,"ds":"안녕하세요. 맘스유외과의원 원장 오은미입니다. 저희 의원은 유방, 갑상선 및 외과 일반 종물 관련 진료, 주사 및 수액관련 진료를 하고 있습니다. 정확하고 신속한 검사 및 진단이 이루어지도록 최선을 다하겠습니다. 늘 행복하고 건강하시길 기원합니다. * 여의사 진료입…","lk":"https://map.naver.com/p/entry/place/1324577480","gl":"","np":5,"dr":10,"dk":3.3,"f":["내 장소"]},{"n":36,"i":"1566589951","nm":"언덕커피","ct":"카페,디저트","cs":"카페·디저트","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 새창로 52 상가 13동 104호","h":"월·금 08:00~18:00 · 수·목 10:00~20:00 · 토·일 10:00~18:00","m":"언덕크림라떼 5,500원 / 솔티드 카라멜 쉐이크 5,800원","pr":"2,800~6,000원","cv":["남/녀 화장실 구분","무선 인터넷","반려동물 동반","포장","배달","단체 이용 가능"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/745282","rv":363,"sc":4.76,"ds":"사전적 의미로 언덕은 기대 쉴 수 있는 무언가를 의미합니다. 공간은 아담하지만 방문하셨을 때 편안함과 맛있는 음료로 잠시나마 힐링할 수 있는 공간이 되었으면 하는 작은 바램입니다. 그럼 언덕에서 뵐께요! 언덕언덕한 하루 되세요!","lk":"https://map.naver.com/p/entry/place/1566589951","gl":"","np":5,"dr":10,"dk":3.3,"f":["크림커피🥃"]},{"n":37,"i":"1825727681","nm":"용문 트로께","ct":"와인","cs":"바·술집","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 용산구 새창로14길 30 용문 트로께","h":"화·수·목·금·토 19:00~24:00","m":"1/2 Pichet피셰 (500ml) 18,000원 / 소시송 & 치즈 18,000원","pr":"8,000~25,000원","cv":["단체 이용 가능","무선 인터넷","간편결제"],"bk":2,"bu":"","rv":17,"sc":4.5,"ds":"용산의 작은 프랑스 용문 트로께는 용마루길(효창공원역, 용문동) 에 위치한 와인 선술집입니다. (민생회복 소비쿠폰 사용 가능) 사랑하는 연인과 로맨틱한 추억을 만들고 싶을 때, 소중한 친구들과 깊은 대화를 나누고 싶을 때, 혹은 혼자만의 조용한 사색이 필요할 때.…","lk":"https://map.naver.com/p/entry/place/1825727681","gl":"","np":5,"dr":10,"dk":3.8,"f":["내 장소"]},{"n":38,"i":"1616124276","nm":"가든포에트","ct":"양식","cs":"양식·브런치","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 와우산로14길 12 가든 포에트","h":"월 00:00~24:00","m":"유럽 브런치 무드 케이터링 가격 변동","pr":"","cv":["단체 이용 가능","유아의자","남/녀 화장실 구분","반려동물 동반","주차"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/595097","rv":2590,"sc":4.88,"ds":"하객은 꼭 많아야 할까요? 형식적인 절차를 걷어내고 오직 두 사람의 취향으로만 채워가는 가장 나다운 웨딩. 가든포에트가 함께 그려나갈 하얀 캔버스가 되어주려 합니다. 가벼운 마음으로, 그러나 가장 아름답게. 우리의 숲에서 만나요. 하우스웨딩 대관 문의는 올해 4월부…","lk":"https://map.naver.com/p/entry/place/1616124276","gl":"","np":5,"dr":10,"dk":4.9,"f":["내 장소"]},{"n":39,"i":"59999648","nm":"에꼴리","ct":"이탈리아음식","cs":"양식·브런치","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 와우산로13길 23 지하1층","h":"월·화·수·목·금 17:00~21:30 · 토·일 12:00~21:30 (브레이크 14:30~17:00) · 라스트오더 20:30","m":"디너 쉐어 코스 59,000원 / 게 내장 크림, 새우, 스파게티니 20,000원","pr":"4,000~59,000원","cv":["단체 이용 가능","무선 인터넷","방문접수/출장","유아의자"],"bk":2,"bu":"","rv":218,"sc":4.63,"ds":"[편리하게 캐치테이블에서 예약하세요!]** **홈 탭** **하단에 홈페이지 버튼을 눌러 예약 가능합니다.** 상수 카페거리 근처에 위치한 주류와 곁들이기 좋은 유럽음식을 제공하는 공간 :)","lk":"https://map.naver.com/p/entry/place/59999648","gl":"","np":5,"dr":10,"dk":4.9,"f":["내 장소"]},{"n":40,"i":"1547900223","nm":"옥소반 합정점","ct":"샤브샤브","cs":"한식·고기","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 성지길 30 1층","h":"일·월·화·수·목·금·토 11:00~21:45 (브레이크 15:00~17:00) · 라스트오더 14:00","m":"모든 채소 무.한.리.필 입니다! 무료 / 프라이빗 룸 완비(최대 8명) 무료 / 스키야키란? 무료","pr":"9,000~34,900원","cv":["유아의자","간편결제"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1400210","rv":1761,"sc":null,"ds":"합정 간사이풍 스키야키와 샤브샤브 전문점입니다:) <고급진 분위기>에 <채소 무.한.리.필> 제공으로 가성비까지 더해 데이트,가족 모임,회식 장소로 남녀노소 불문하고 인기 맛집 등극!!","lk":"https://map.naver.com/p/entry/place/1547900223","gl":"","np":5,"dr":10,"dk":5.4,"f":["내 장소"]},{"n":41,"i":"1268167159","nm":"고기꾼김춘배 공덕직영점","ct":"육류,고기요리","cs":"한식·고기","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 독막로 291-5 1층 101호","h":"매일 11:30~23:00 · 라스트오더 22:00","m":"한우+한돈 2인 (600g) 124,000원 / 돼지 한접시 (500g) 59,000원 / 삼겹살 (150g) 17,000원","pr":"5,000~304,000원","cv":["단체 이용 가능","무선 인터넷","남/녀 화장실 구분","유아의자","간편결제"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/980330","rv":4201,"sc":4.85,"ds":"숯불 위 정직한 고기 한 점, 고기꾼김춘배 공덕직영점 경의선숲길과 함께하는 프리미엄 고기 맛집 ㅡ [WHY 고기꾼김춘배 공덕직영점인가요] 삼겹살, 특목살, 가브리살 등 품질 좋은 돼지고기 1++ 한우 등심,갈비,살치살,새우살을 즐기는 프리미엄 구성 2015년 홍대…","lk":"https://map.naver.com/p/entry/place/1268167159","gl":"","np":5,"dr":11,"dk":3.2,"f":[]},{"n":42,"i":"1935776647","nm":"포인핸드 경의숲점","ct":"생활/문화","cs":"생활·기타","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 광성로6길 66","h":"","m":"","pr":"","cv":["포장","반려동물 동반","무선 인터넷"],"bk":0,"bu":"","rv":124,"sc":null,"ds":"유기동물 입양 문화를 경험할 수 있는 포인핸드 경의숲점입니다. * 반려동물 및 미취학 아동 동반 손님은 안전 상의 이유로 유기견 교감 공간 입장이 불가합니다. 사고 예방을 위해 불가피하게 입장을 제한하는 점 너른 이해와 양해 부탁드립니다. * 주차 공간이 없으니 가급적 대중교통 이용 부탁드립니다.","lk":"https://map.naver.com/p/entry/place/1935776647","gl":"","np":5,"dr":11,"dk":3.9,"f":[]},{"n":43,"i":"19494374","nm":"디스틸","ct":"바(BAR)","cs":"바·술집","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 와우산로15길 10 1층","h":"일·월·화·수·목·금·토 19:00~02:00 · 라스트오더 01:00","m":"칵테일 24,000원 / 위스키 22,000원","pr":"22,000~24,000원","cv":["반려동물 동반","남/녀 화장실 구분","무선 인터넷"],"bk":0,"bu":"","rv":109,"sc":4.65,"ds":"2010년 오픈 2016년 아시아 베스트바 TOP 50 2017년 아시아 베스트바 TOP 50 2017년 코리아 베스트바 TOP 10 2010년 오픈 이후 각종 대회 수상 경력이 화려한 칵테일, 위스키 Bar 입니다. 300종 이상의 위스키와 계절별로 준비되는 다양…","lk":"https://map.naver.com/p/entry/place/19494374","gl":"","np":5,"dr":11,"dk":5.2,"f":["내 장소"]},{"n":44,"i":"20027882","nm":"땡스북스","ct":"서점","cs":"생활·기타","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 양화로6길 57-6 1층","h":"월·화·수·목·금·토·일 12:00~21:00","m":"","pr":"","cv":["무선 인터넷"],"bk":0,"bu":"","rv":930,"sc":4.7,"ds":"좋아하는 책을 읽어가는 기쁨도 크지만, 좋아하는 책을 편안한 공간에서 고르는 기쁨도 큽니다. 땡스북스 홍대점은 동네서점의 롤모델을 지향합니다. 홍대앞이라는 특성을 고려해서 선별한 각 분야 주목할 만한 책들과, 신뢰할 수 있는 출판사의 엄선된 책들을 갖춘 친근한 동네…","lk":"https://map.naver.com/p/entry/place/20027882","gl":"","np":5,"dr":11,"dk":5.3,"f":["북카페📕"]},{"n":45,"i":"436111877","nm":"키친갈매기","ct":"일식당","cs":"일식·중식·아시안","dg":"합정망원","dt":"합정·망원·상암","a":"서울 마포구 포은로 73 2층","h":"월·화·수·금·토·일 11:00~20:00 (브레이크 15:00~17:00) · 라스트오더 19:00","m":"연어오차즈케 16,000원 / 치킨난반정식 16,000원 / 삼치파스타 17,000원","pr":"16,000~19,000원","cv":[],"bk":0,"bu":"","rv":523,"sc":4.6,"ds":"망원동에 위치한 작은 밥집이에요. 따뜻한 솥밥과 계절에 어울리는 가정식을 판매합니다.","lk":"https://map.naver.com/p/entry/place/436111877","gl":"","np":5,"dr":11,"dk":6.9,"f":["내 장소"]},{"n":46,"i":"35877451","nm":"글래드 여의도","ct":"호텔","cs":"캠핑·숙박","dg":"여의도","dt":"여의도","a":"서울 영등포구 의사당대로 16","h":"","m":"","pr":"","cv":["주차","발렛파킹","무선 인터넷","남/녀 화장실 구분"],"bk":2,"bu":"","rv":1420,"sc":4.47,"ds":"","lk":"https://map.naver.com/p/entry/place/35877451","gl":"","np":5,"dr":12,"dk":2.9,"f":["내 장소"]},{"n":47,"i":"1496997790","nm":"비스트로 다한","ct":"BAR","cs":"바·술집","dg":"여의도","dt":"여의도","a":"서울 영등포구 여의대방로43나길 10-1","h":"","m":"아롱&스지 수육 20,900원 / 새우샐러드파스타 15,900원 / 수제유린기치킨텐더 13,900원","pr":"13,900~20,900원","cv":["반려동물 동반","무선 인터넷","단체 이용 가능","간편결제"],"bk":0,"bu":"","rv":63,"sc":null,"ds":"병무청역 신길동에 위치한 감성적인 술집 비스트로 다한입니다. 구옥의 감성을 그대로 구현한 따뜻하고 편안한 느낌을 주는 분위기로 커플, 남녀노소 모두 즐길 수 있는 공간을 만들었습니다. 매일 기계청소를 하여 청량한 맛을 느낄 수 있는 생맥주와, 소주, 하이볼, 사케, 와인, 위스키가 준비 되어 있으며 그와 어울리는 수육, 파스타, 탕, 튀김 등 퓨전 요리들이 준비되어 있습니다. 비스트로 다한을","lk":"https://map.naver.com/p/entry/place/1496997790","gl":"","np":5,"dr":12,"dk":3.2,"f":[]},{"n":48,"i":"1937530047","nm":"파평윤씨","ct":"요리주점","cs":"바·술집","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 백범로24길 11-3 1층","h":"월·화·수·목·금 15:00~01:00 · 토·일 13:00~01:00 · 라스트오더 00:00","m":"한우 스지 사태 전골 44,000원 / 한우 사태찜 42,000원 / 한우 육사시미 39,000원","pr":"12,000~44,000원","cv":["단체 이용 가능","무선 인터넷","남/녀 화장실 구분","주차","반려동물 동반"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1124246","rv":2148,"sc":null,"ds":"내 나이 서른... 가끔 어머니가 보고 싶습니다. 어머니가 해주시던 그 맛 어떻게 해도 따라 갈 수 없지만 조금이라도 흉내 내고 싶었습니다. 맛있는 음식과 정겨운 노래로 가득 채웠습니다. 사랑과 정성을 담아 준비했습니다. 과실주,약주,탁주,막걸리,증류주 등 다양한…","lk":"https://map.naver.com/p/entry/place/1937530047","gl":"","np":5,"dr":12,"dk":3.4,"f":[]},{"n":49,"i":"1269183306","nm":"롱브르378","ct":"베이커리","cs":"카페·디저트","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 한강대로10길 11-54 롱브르378","h":"월·화·수·목·금 09:00~19:00 · 토·일 11:00~19:00","m":"바닐라빈라떼 6,000원 / 크림 음료 6,700원","pr":"5,000~8,000원","cv":["단체 이용 가능","남/녀 화장실 구분","무선 인터넷","포장","배달","간편결제"],"bk":0,"bu":"","rv":1039,"sc":null,"ds":"용산 베이커리 카페 롱브르378 은 베이커리 / 디저트 부문 블루리본서베이 7년 연속 선정 된 카페로(2020, 2021, 2022, 2023, 2024, 2025, 2026) 들어가는 '재료'와 만드는 '과정'에 차별성을 두어 만들고 있어요. 최고급 재료를 사용해…","lk":"https://map.naver.com/p/entry/place/1269183306","gl":"","np":5,"dr":12,"dk":4.8,"f":["내 장소"]},{"n":50,"i":"1637769172","nm":"오시 망원본점","ct":"일식당","cs":"일식·중식·아시안","dg":"합정망원","dt":"합정·망원·상암","a":"서울 마포구 월드컵로17길 48 지 1층 오시 망원본점","h":"월·화·수·목·금 11:30~22:00 (브레이크 15:30~17:00) · 토·일 11:30~22:00","m":"오코노미야끼 19,000원","pr":"19,000원~","cv":["대기공간","무선 인터넷","포장","단체 이용 가능","주차"],"bk":2,"bu":"","rv":11418,"sc":4.84,"ds":"오코노미야키의 신세계! 오코노미야키의 새로운 기준을 제시하는 오시 망원본점! 여긴, 그냥 오코노미야키가 아닙니다. 우리는 뻔한 오코노미야키를 거부합니다. 느끼하고 무겁기만 한 오코노미야키? 이제 안녕! 오시는 담백하고 균형 잡힌 맛을 위해 재료 본연의 풍미에 집중합…","lk":"https://map.naver.com/p/entry/place/1637769172","gl":"","np":5,"dr":12,"dk":7.1,"f":["내 장소"]},{"n":51,"i":"1511381174","nm":"필담","ct":"카페,디저트","cs":"카페·디저트","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 동교로 55 남양빌딩 2층 (셀프빨래방 건물 2층입니다)","h":"매일 12:00~20:00","m":"바닐라빈오트-밀크라떼 7,500원 / 카페라떼 7,000원 / 블랙슈거라떼 7,000원","pr":"7,000~7,500원","cv":[],"bk":0,"bu":"","rv":47,"sc":null,"ds":"풍부한 맛과 향이 담긴 커피를 내리는, 기분 좋은 대화와 사색을 환영하는 공간입니다.","lk":"https://map.naver.com/p/entry/place/1511381174","gl":"","np":5,"dr":12,"dk":7.1,"f":["내 장소"]},{"n":52,"i":"1185900712","nm":"폴리 합정","ct":"카페,디저트","cs":"카페·디저트","dg":"합정망원","dt":"합정·망원·상암","a":"서울 마포구 포은로 14","h":"매일 09:00~21:00 · 라스트오더 20:00","m":"필터커피 가격 변동 / 아메리카노 5,500원 / 폴리 크루아상 4,200원","pr":"1,500~45,000원","cv":["무선 인터넷","포장","단체 이용 가능","남/녀 화장실 구분","반려동물 동반","간편결제"],"bk":0,"bu":"","rv":925,"sc":4.81,"ds":"폴리는 1,2층으로 구성된 넓은 공간을 갖추고 있어 채광이 좋고 조용한 분위기 속에서 작업하거나 휴식하기에 매우 좋습니다. 전시와 음악 프로젝트 등 다양한 프로그램도 함께 진행하며 머무는 동안 작은 영감과 여유를 선사합니다. 합정 맛집을 찾는 분들, 합정 카페를 찾…","lk":"https://map.naver.com/p/entry/place/1185900712","gl":"","np":5,"dr":12,"dk":7.2,"f":["내 장소"]},{"n":53,"i":"1861929477","nm":"월드컵공원반려견놀이터","ct":"생활/문화","cs":"생활·기타","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 증산로 32","h":"","m":"","pr":"","cv":[],"bk":0,"bu":"","rv":2,"sc":3.5,"ds":"","lk":"https://map.naver.com/p/entry/place/1861929477","gl":"","np":0,"dr":12,"dk":8.8,"f":[]},{"n":54,"i":"1174037826","nm":"무월식탁 타임스퀘어점","ct":"한식","cs":"한식·고기","dg":"영등포당산","dt":"영등포·당산","a":"서울 영등포구 영중로 15 타임스퀘어 4층","h":"매일 11:00~22:00 · 라스트오더 21:00","m":"한방 보쌈 BBQ 14,800원 / 옛날소불고기쌈밥 16,500원","pr":"5,000~69,000원","cv":["무선 인터넷","남/녀 화장실 구분","단체 이용 가능","간편결제","주차"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/333494","rv":6028,"sc":4.55,"ds":"무월식탁 타임스퀘어점 - 영등포 한식 반상 무월식탁 영등포 타임스퀘어점은 한국의 가정식을 정갈하고 세련된 느낌의 반상으로 차려 나오는 캐주얼 한식당입니다. 유행을 타지 않는 한식의 고유 지속성을 유지하며, 캐주얼하면서도 고급스러움을 담았습니다. '날마다 좋은 날,…","lk":"https://map.naver.com/p/entry/place/1174037826","gl":"","np":5,"dr":13,"dk":3.5,"f":["내 장소"]},{"n":55,"i":"1974899656","nm":"찌마기 공덕점","ct":"조개요리","cs":"한식·고기","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 백범로 129 1층","h":"월·화·수·목·금·토 15:00~23:00 · 일 15:00~22:00 · 라스트오더 22:00","m":"조개찜 모둠(대) 89,000원 / 조개찜 모둠(중) 69,000원 / 조개찜 모둠(소) 49,000원","pr":"20,000~89,000원","cv":["단체 이용 가능","무선 인터넷","남/녀 화장실 구분","유아의자","반려동물 동반"],"bk":2,"bu":"","rv":1516,"sc":5,"ds":"인천 연안 부두에서 매일 공급되는 신선한 조개찜,해산물 전문점입니다!","lk":"https://map.naver.com/p/entry/place/1974899656","gl":"","np":5,"dr":13,"dk":3.8,"f":[]},{"n":56,"i":"1411204022","nm":"서교주담 신촌","ct":"BAR","cs":"바·술집","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 서강로13길 31-4","h":"","m":"","pr":"","cv":[],"bk":0,"bu":"","rv":0,"sc":null,"ds":"","lk":"https://map.naver.com/p/entry/place/1411204022","gl":"https://maps.google.com/?cid=1778279031757831650&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","np":5,"dr":13,"dk":4.9,"f":[]},{"n":57,"i":"1026806889","nm":"비켈드 스테이크하우스","ct":"스테이크,립","cs":"양식·브런치","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 한강대로 37 에피소드용산 3층 302~304호","h":"월·화·수·목·금·토·일 11:30~22:00 (브레이크 15:00~17:30) · 라스트오더 20:30","m":"포터하우스(Porterhouse) 225,000원","pr":"9,000~293,000원","cv":["무선 인터넷","남/녀 화장실 구분","유아의자","대기공간","단체 이용 가능","간편결제"],"bk":2,"bu":"","rv":169,"sc":null,"ds":"고기의 대담함과 이탈리아의 섬세함이 만나는 곳 새로운 스테이크의 기준, 이탈리안 아메리칸 스테이크하우스 기존의 미국식 스테이크가 지닌 강렬한 풍미에 섬세한 이탈리아 감성을 더한 특별한 요리를 선보입니다. 세련된 인테리어와 따뜻한 분위기, 정성껏 준비된 요리로 여러분…","lk":"https://map.naver.com/p/entry/place/1026806889","gl":"","np":5,"dr":13,"dk":5.1,"f":["친구생일🎉🎊🍷"]},{"n":58,"i":"1269648930","nm":"아리수만찬","ct":"한식","cs":"한식·고기","dg":"영등포당산","dt":"영등포·당산","a":"서울 영등포구 노들로 111 양화선착장","h":"일·월·화·수·목·금·토 11:00~02:00 · 월·화·수·목·금·토·일 11:00~23:00 · 월·화·수·목·금·토·일 11:00~20:30","m":"한돈(목살, 삼겹 100g기준) 5,000원 / 오겹살 5,500원 / 항정살(200g) 국내산 20,000원","pr":"5,000~40,000원","cv":["단체 이용 가능","남/녀 화장실 구분","무선 인터넷","반려동물 동반","주차"],"bk":0,"bu":"","rv":2261,"sc":4.26,"ds":"서울 선유도공원 양화한강공원에 위치한 양화나루(양화선착장) 한강을 바라보며 맛있는 식사를 즐기실 수 있는 아리수만찬입니다. 성산대교, 양화한강공원 주차장이 있어 편리하며 트래킹 코스, 캠핑장, 축구경기장 등도 함께 위치하고 있습니다. 아리수만찬 양화점은 1층에는 커…","lk":"https://map.naver.com/p/entry/place/1269648930","gl":"","np":5,"dr":13,"dk":5.1,"f":[]},{"n":59,"i":"1415293723","nm":"퍼멘츠","ct":"BAR","cs":"바·술집","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 한강대로7길 22","h":"","m":"","pr":"","cv":[],"bk":0,"bu":"","rv":0,"sc":null,"ds":"","lk":"https://map.naver.com/p/entry/place/1415293723","gl":"http://place.map.kakao.com/2118116142","np":5,"dr":13,"dk":5.1,"f":["브런치"]},{"n":60,"i":"1612635732","nm":"쇼니노","ct":"양식","cs":"양식·브런치","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 한강대로21길 17-18 1층","h":"월·화·수·목·금 10:00~22:00 (브레이크 16:00~18:00) · 토·일 10:00~22:00 (브레이크 17:30~18:00)","m":"SET MENU 가격 변동 / Only Brunch 무료 / Salmon egg benney 18,300원","pr":"5,500~43,000원","cv":["무선 인터넷","단체 이용 가능"],"bk":2,"bu":"","rv":1512,"sc":4.89,"ds":"이탈리아 레스토랑 <shawnino / 쇼니노> 와인과 함께 페어링 할수 있는 맛있는 이탈리안 음식을 요리합니다. 소중한 사람과 함께 식사하러 오세요! @shawnino_trattoria <예약> 브런치 / 디너 나누어 운영중입니다. <운영시간> 월요일 - 금요일…","lk":"https://map.naver.com/p/entry/place/1612635732","gl":"","np":5,"dr":13,"dk":5.2,"f":["내 장소"]},{"n":61,"i":"1712735640","nm":"우물집 홍대점","ct":"백반,가정식","cs":"한식·고기","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 와우산로29마길 8 지상1층~4층","h":"월·화·수·목 11:30~21:30 · 금·토·일 11:30~22:30 · 라스트오더 20:20","m":"우삼겹매콤토마토전골솥밥 29,500원 / 우삼겹맛간장전골과솥밥 29,500원 / 우삼겹맑은야채전골과솥밥 29,500원","pr":"6,000~71,000원","cv":["단체 이용 가능","무선 인터넷","남/녀 화장실 구분"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1024210","rv":866,"sc":4.76,"ds":"전층 룸입니다. 홍대에 이런 프라이빗 한 공간은 없습니다. - - 글로우서울이 만든 프라이빗한 공간에서 즐기는 전골/솥밥 요리 전문점 참다랑어를 우린 맑은 국물에 신선한 채소, 프리미엄 한우 차돌박이를 넣어 끓여먹는 전골과 솥밥, 그리고 한우 차돌박이 삼합을 고즈넉…","lk":"https://map.naver.com/p/entry/place/1712735640","gl":"","np":5,"dr":13,"dk":5.6,"f":["내 장소"]},{"n":62,"i":"1679712637","nm":"Uig","ct":"카페,디저트","cs":"카페·디저트","dg":"합정망원","dt":"합정·망원·상암","a":"서울 마포구 망원로3길 7 우이그","h":"매일 11:00~22:00","m":"Eton mess 9,500원 / stickytoffee pudding 9,000원 / Tigre gift 16,500원","pr":"1,000~16,500원","cv":["단체 이용 가능","포장","무선 인터넷","남/녀 화장실 구분","반려동물 동반","간편결제"],"bk":2,"bu":"","rv":1138,"sc":null,"ds":"Uig는 스코틀랜드의 마을 우이그를 담은 공간입니다. 지난 여행에서 시작한 우이그는 단순히 음료를 제공하는것을 넘어 공간이 주는 분위기와 다양한 경험을 제공하고자 합니다.","lk":"https://map.naver.com/p/entry/place/1679712637","gl":"","np":5,"dr":13,"dk":7.6,"f":["여의도 마포","내 장소"]},{"n":63,"i":"1215127115","nm":"서울드래곤시티 THE 26","ct":"양식","cs":"양식·브런치","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 청파로20길 95 노보텔 스위트 앰배서더 용산 26F","h":"월·화·수·목·금 11:30~21:30 (브레이크 15:00~17:00) · 토·일 12:00~21:30 (브레이크 15:00~17:00) · 라스트오더 21:00","m":"해산물 토마토 스튜 30,000원 / 브리오슈 타르타르 28,000원 / 해산물 콥샐러드 26,000원","pr":"18,000~140,000원","cv":["단체 이용 가능","무선 인터넷","남/녀 화장실 구분","유아의자","주차","발렛파킹"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/266019","rv":3030,"sc":4.37,"ds":"아름다운 남산 전망을 감상할 수 있는 'THE 26'은 시간에 따라 다채로운 매력을 선사하는 하이브리드 다이닝 공간입니다. 자연 채광이 머무는 여유로운 한낮의 다이닝(Noonish Table)부터, 도심 야경이 빛나는 감각적인 펍 분위기까지 모두 경험해보세요. TH…","lk":"https://map.naver.com/p/entry/place/1215127115","gl":"","np":5,"dr":14,"dk":4.3,"f":["파인다이닝"]},{"n":64,"i":"1608076329","nm":"치스파스","ct":"스페인음식","cs":"양식·브런치","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 원효로93길 22 1층","h":"일·화·수·목·금·토 18:00~23:30 · 라스트오더 22:30","m":"Jamon 18,000원 / Ensalada a la brasa 13,500원 / Espagueti 22,000원","pr":"13,500~23,000원","cv":["단체 이용 가능","무선 인터넷","포장","간편결제","노키즈존"],"bk":0,"bu":"","rv":256,"sc":null,"ds":"치스파스 예약 및 매장 이용 안내 치스파스는 모든 고객님께 더 나은 음식과 서비스를 제공하기 위해 한 타임당 최대 4팀으로 제한하여 운영하고 있습니다. 보다 높은 음식의 완성도와 만족스러운 식사 경험을 위한 운영 방침이오니 양해 부탁드립니다. 원활한 매장 이용을 위…","lk":"https://map.naver.com/p/entry/place/1608076329","gl":"","np":5,"dr":14,"dk":4.9,"f":["가람"]},{"n":65,"i":"1583598574","nm":"오츠커피 용산점","ct":"카페,디저트","cs":"카페·디저트","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 원효로89길 13-12 오츠커피","h":"월·화·수·목·금·토·일 11:00~19:00 · 라스트오더 18:30","m":"아인슈페너 6,500원","pr":"5,000~6,500원","cv":["무선 인터넷","포장"],"bk":0,"bu":"","rv":1781,"sc":null,"ds":"안녕하세요 오츠커피 입니다","lk":"https://map.naver.com/p/entry/place/1583598574","gl":"","np":5,"dr":14,"dk":5.0,"f":["내 장소"]},{"n":66,"i":"1237101159","nm":"담쁨퍼스널컬러진단","ct":"일반","cs":"생활·기타","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 와우산로29길 47","h":"","m":"","pr":"","cv":["무선 인터넷","반려동물 동반","대기공간"],"bk":2,"bu":"","rv":4000,"sc":null,"ds":"본연의 순수한 아름다움을 이끌어 예쁨을 담는 공간! 담쁨 퍼스널컬러 입니다 :-) 저희는 보다 나은 컨설팅을 위하여 100퍼센트 예약제로 운영되어 준비하므로 당일 예약이 어려울 수 있습니다. 당일 예약은 예약 신청주신 후 전화주시면 빠르게 확정까지 도와드리겠습니다! 한 분 한 분이 만족하고 가실 수 있도록, 개인의 성향에 맞는 컨설팅 진단을 즐겁게 받고 가실 수 있도록, 컨설팅 담당 선생님들","lk":"https://map.naver.com/p/entry/place/1237101159","gl":"","np":5,"dr":14,"dk":6.0,"f":[]},{"n":67,"i":"1968041382","nm":"라헬의부엌 홍대점","ct":"카페","cs":"카페·디저트","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 와우산로29길 47","h":"","m":"반가워 딸기 가격 변동 / 초코코수플레 가격 변동 / 벚꽃수플레 가격 변동","pr":"4,300~7,500원","cv":["단체 이용 가능","무선 인터넷","포장","배달","유아의자","반려동물 동반"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/442210","rv":5247,"sc":4.74,"ds":"라헬의부엌은 계절마다 준비되는 정성담은 메뉴를 선보이는 수플레 브런치 맛집 겸 카페 (cafe + meal)입니다. 진심을 담아 정성껏 준비한 모든 메뉴들은 직접 수제로 만들었어요. 라헬의 부엌에는 수플레 펜케이크, 특별한 브런치, 달코롬 예쁜 빙수 등의 디저트들과 건강을 책임질 꿀을 듬뿍넣은 맛좋은 음료들과 해외에서 직접 셀렉한 진귀한 티(tea) 그리고 스페셜티커피를 선보이는 카페입니다.","lk":"https://map.naver.com/p/entry/place/1968041382","gl":"","np":5,"dr":14,"dk":6.0,"f":[]},{"n":68,"i":"34393996","nm":"우동 카덴","ct":"우동,소바","cs":"바·술집","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 양화로7안길 2-1","h":"월·화·수·목·금 11:30~21:00 (브레이크 14:40~17:30) · 토 11:30~20:30 · 라스트오더 20:30","m":"토리텐(닭) 붓카케우동 14,000원 / 카키아게 붓카케우동 14,000원 / 자루우동 9,000원","pr":"8,000~30,000원","cv":[],"bk":0,"bu":"","rv":3578,"sc":4.21,"ds":"월~금 오전 : 11:30 ~ 14:40 오후 : 17:30 ~ 21:00","lk":"https://map.naver.com/p/entry/place/34393996","gl":"","np":5,"dr":14,"dk":6.6,"f":["내 장소"]},{"n":69,"i":"1723496697","nm":"오버트 합정","ct":"카페,디저트","cs":"카페·디저트","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 잔다리로 43 1층","h":"월·화·수·목·금 08:00~21:00 · 토·일 10:00~21:00","m":"뷔릴레라떼 7,000원 / 크림카푸치노 7,000원 / 크림라떼 6,500원","pr":"5,000~7,000원","cv":["단체 이용 가능","반려동물 동반","무선 인터넷"],"bk":0,"bu":"","rv":430,"sc":null,"ds":"크림이 맛있는 햇살커피맛집","lk":"https://map.naver.com/p/entry/place/1723496697","gl":"","np":5,"dr":14,"dk":6.7,"f":["내 장소"]},{"n":70,"i":"2007133521","nm":"더 콘체르토하우스 서울","ct":"도서,음반,문구","cs":"생활·기타","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 동교로22길 14 3층","h":"일·화·수·목·금·토 12:30~21:00","m":"","pr":"","cv":["단체 이용 가능","남/녀 화장실 구분","무선 인터넷","간편결제","주차"],"bk":2,"bu":"","rv":0,"sc":null,"ds":"어느 LP수집가의 특별한 청음 라운지로 초대합니다! 1930년 헤리티지 사운드가 선사하는 음악적 감동을 프라이빗하게 즐기세요. LP세션과 리퀘스트 세션으로 운영되는 감도 높은 청음 경험은 세션별로 최대 18분만 가능합니다. 사전 예약하신 분만 방문하실 수 있습니다.","lk":"https://map.naver.com/p/entry/place/2007133521","gl":"","np":5,"dr":14,"dk":7.0,"f":["청음카페🪵🎷"]},{"n":71,"i":"1076372200","nm":"워크풀니스","ct":"장소대여","cs":"생활·기타","dg":"합정망원","dt":"합정·망원·상암","a":"서울 마포구 희우정로20길 36 지층 동측","h":"매일 10:00~22:00","m":"","pr":"","cv":["무선 인터넷"],"bk":1,"bu":"https://m.booking.naver.com/booking/12/bizes/1294932","rv":16,"sc":null,"ds":"workfulness [Deep Work Space] 몰입형 프라이빗 워크 스페이스 바쁜 일상과 넘쳐나는 정보의 세상 속에서 조용히 몰입해서 일하는 공간의 필요성이 갈수록 커져가고 있습니다. 다양한 영역의 크리에이터들이 집중해서 작업하는 몰입형 프라이빗 워크 스페이…","lk":"https://map.naver.com/p/entry/place/1076372200","gl":"","np":5,"dr":14,"dk":7.5,"f":["내 장소"]},{"n":72,"i":"1890660772","nm":"티노마드모리","ct":"일식당","cs":"일식·중식·아시안","dg":"합정망원","dt":"합정·망원·상암","a":"서울 마포구 망원로2길 19 1층","h":"월·수·목·금·토·일 12:00~20:30 (브레이크 14:00~17:00) · 라스트오더 20:00","m":"모리 스키야키세트 (2인분) 78,000원","pr":"78,000원~","cv":["무선 인터넷","단체 이용 가능","노키즈존"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/631863","rv":2259,"sc":4.86,"ds":"(계절한정) 이상적인 스키야키 오픈했습니다. 교토 현지에서 경험한 맛과 분위기를 티노마드 모리만의 방식으로 담아내기 위해 오랜 시간 연구하고, 여러 번의 실험과 수정을 거쳐 완성했습니다. 이번 모리의 정원은 교토음식인 테마리 스시(手まり寿司) 의 작고 아름다운 형…","lk":"https://map.naver.com/p/entry/place/1890660772","gl":"","np":5,"dr":14,"dk":7.6,"f":["내 장소"]},{"n":73,"i":"1064649290","nm":"난지한강공원 반려동물캠핑장","ct":"생활/문화","cs":"생활·기타","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 마포나루길 216","h":"","m":"","pr":"","cv":[],"bk":0,"bu":"","rv":0,"sc":null,"ds":"","lk":"https://map.naver.com/p/entry/place/1064649290","gl":"","np":0,"dr":14,"dk":11.1,"f":[]},{"n":74,"i":"1608519384","nm":"목계화원 본원","ct":"한식","cs":"한식·고기","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 한강대로42길 6 1층, 2층","h":"월·화·수·목·금·토·일 11:30~22:00 (브레이크 15:00~17:00) · 라스트오더 20:30","m":"[코스] 시그니처 정찬(1인) 59,000원","pr":"15,000~59,000원","cv":["단체 이용 가능","남/녀 화장실 구분","무선 인터넷","유아의자","주차"],"bk":2,"bu":"","rv":1113,"sc":4.8,"ds":"닭을 메인으로 다양한 퓨전 음식을 선보이는 캐주얼한 샤브 다이닝 음식점 [매장 운영안내] 예약은 캐치테이블 링크를 통해서 예약 부탁드립니다. https://app.catchtable.co.kr/ct/shop/mokgyehwawon 예약 시간으로부터 10분 이상 늦으…","lk":"https://map.naver.com/p/entry/place/1608519384","gl":"","np":5,"dr":15,"dk":5.6,"f":["할부지 할부니 샤브샤브👴👵"]},{"n":75,"i":"2036788171","nm":"바게티","ct":"베이커리","cs":"카페·디저트","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 한강대로40길 55","h":"매일 11:00~19:00 · 라스트오더 18:30","m":"피스타치오 리코타 16,000원 / 티티라떼 8,000원","pr":"5,500~16,000원","cv":["포장","간편결제","노키즈존"],"bk":0,"bu":"","rv":139,"sc":null,"ds":"바게티는 매일 아침 직접 구운 바게트를 중심으로 다양한 샌드위치를 선보입니다. 좋은 바게트가 모든 빵의 기본이라는 믿음 아래 프랑스 밀가루와 천연 르방을 사용해 매일 반죽하고 구워냅니다. 샌드위치에 들어가는 크림과 잼, 페이스트는 모두 직접 만들며, 프랑스 고메 버…","lk":"https://map.naver.com/p/entry/place/2036788171","gl":"","np":5,"dr":15,"dk":5.8,"f":["엄마와 구름이🙆‍♀️🐶🍝🛝"]},{"n":76,"i":"1008259968","nm":"스타벅스 망원한강공원점","ct":"카페","cs":"카페·디저트","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울특별시 마포구 망원동 205-5","h":"","m":"카페 아메리카노 4,700원 / 카페 라떼 5,200원 / 스타벅스 돌체 라떼 6,100원","pr":"4,700~6,600원","cv":[],"bk":0,"bu":"","rv":4981,"sc":null,"ds":"주차불가능","lk":"https://map.naver.com/p/entry/place/1008259968","gl":"","np":5,"dr":15,"dk":7.7,"f":[]},{"n":77,"i":"37285935","nm":"아날로그가든","ct":"카페","cs":"카페·디저트","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 동교로 145 1층 아날로그가든","h":"월·화·수·목·금 09:00~17:00 · 토·일 09:00~18:00 · 라스트오더 15:50","m":"가든 스페셜 19,900원 / 파머스 플레이트 20,500원 / 피쉬 아웃 오브 워터 16,900원","pr":"3,500~20,500원","cv":["무선 인터넷","반려동물 동반","간편결제"],"bk":0,"bu":"","rv":1276,"sc":4.53,"ds":"아날로그가든은 2014년 11월에 국내에서 처음으로 호주식 브런치와 커피를 제공하는 공간입니다. 또한, 채식주의자를 위한 음식을 제공 하고 있습니다만 채식주의자 만을 위한 공간이 아닌 모든 고객을 위한 공간입니다. 아날로그가든에서 만나요~","lk":"https://map.naver.com/p/entry/place/37285935","gl":"","np":5,"dr":15,"dk":7.8,"f":["내 장소"]},{"n":78,"i":"2081728899","nm":"푸리","ct":"카페","cs":"카페·디저트","dg":"공덕상수","dt":"공덕·상수·마포","a":"서울 마포구 모래내로3길 2 제상가동 1층 102호","h":"일·토 10:00~18:00 · 월·화·수·금 08:00~18:00 · 라스트오더 17:30","m":"테이크아웃 1000원 할인 무료","pr":"4,800~6,500원","cv":["포장","남/녀 화장실 구분","무선 인터넷","간편결제"],"bk":0,"bu":"","rv":18,"sc":null,"ds":"전화 문의는 받지 않습니다, 문의는 인스타그램을 통해 연락 부탁드립니다. 답변은 상황에 따라 늦을 수 있습니다. 주차 공간은 따로 마련 되어 있지 않습니다, 가까운 주차시설 이용 바랍니다. 애견 이용은 실외 자리만 이용 가능합니다.","lk":"https://map.naver.com/p/entry/place/2081728899","gl":"","np":5,"dr":15,"dk":9.2,"f":["내 장소"]},{"n":79,"i":"1027199496","nm":"맨홀커피","ct":"카페,디저트","cs":"카페·디저트","dg":"영등포당산","dt":"영등포·당산","a":"서울 영등포구 영신로 247 B동상가 지하1층","h":"수·목·금·토·일 12:00~22:00 · 라스트오더 21:30","m":"맨홀 게이샤 티라미슈 12,000원 / 맨홀커피신사옥오픈기념-말차치즈케이크 10,000원 / 맨홀커피신사옥오픈기념맨홀말차아인슈페너 8,000원","pr":"5,500~50,000원","cv":["단체 이용 가능","포장","무선 인터넷","남/녀 화장실 구분","배달","주차"],"bk":0,"bu":"","rv":2638,"sc":null,"ds":"맨홀커피는 맨홀뚜껑을 열고 지하 세계로 들어오면 새로운 세계가 펼쳐진다는 의미로 어딘가 신비로운 느낌의 계단을 두번 꺾어 내려오면 초록색 문이 등장합니다. 문을 열고 들어오면 18-19세기의 영국감성의 가정집을 모티브로 한 공간을 만나 볼 수 있습니다. 흑백티비와…","lk":"https://map.naver.com/p/entry/place/1027199496","gl":"","np":5,"dr":16,"dk":3.8,"f":["내 장소"]},{"n":80,"i":"1250992594","nm":"맨홀커피웨스턴","ct":"카페,디저트","cs":"카페·디저트","dg":"영등포당산","dt":"영등포·당산","a":"서울 영등포구 영등포로27길 26 1층","h":"화·수·목·금·토·일 12:00~22:00 · 라스트오더 21:30","m":"맨홀 게이샤 티라미수 12,000원 / 맨홀 말차 아인슈페너:신사옥 오픈기념 8,000원 / 파나마 잔슨 게이샤 48,000원","pr":"5,500~48,000원","cv":["단체 이용 가능","포장","배달","무선 인터넷"],"bk":0,"bu":"","rv":1023,"sc":null,"ds":"맨홀커피 웨스턴은 기존의 거친 웨스턴의 분위기와 달리 부드럽고 따뜻한 분위기로 재탄생시킨 공간입니다. 날것의 웨스턴이 아닌 아늑한 느낌의 웨스턴으로 여러분들께 경험하지못한 새로운 웨스턴을 보여드립니다.","lk":"https://map.naver.com/p/entry/place/1250992594","gl":"","np":5,"dr":16,"dk":4.0,"f":["내 장소"]},{"n":81,"i":"2097495755","nm":"해방음","ct":"바(BAR)","cs":"바·술집","dg":"영등포당산","dt":"영등포·당산","a":"서울 영등포구 경인로79길 13-1 1층","h":"일·토 12:30~24:00 · 월·화·수·목·금 14:30~24:00","m":"1945-해방(解放) 17,000원 / 무음(無音) 16,000원 / 야상곡(夜想曲) 16,000원","pr":"16,000~20,000원","cv":["단체 이용 가능","무선 인터넷","주차"],"bk":0,"bu":"","rv":3898,"sc":null,"ds":"문래에서 여러분을 취향저격 할 바(bar) 해방음입니다. 음악으로 위로 받고 해방을 느낄 수 있는 감성 공간을 소개합니다 ! 사람들은 각자만의 삶의 고민, 걱정들을 안고 살아갑니다. 해방음은 여러분을 그런 마음들에서 벗어날 수 있는 탈출구를 전달해드리고 싶었습니다.…","lk":"https://map.naver.com/p/entry/place/2097495755","gl":"","np":5,"dr":16,"dk":4.2,"f":["청음카페🪵🎷"]},{"n":82,"i":"38526488","nm":"꾸어먹쇠","ct":"장어,먹장어요리","cs":"한식·고기","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 한강대로62나길 6 꾸어먹쇠","h":"월·화·수·목·금·토·일 16:00~23:55","m":"꼼장어 19,000원 / 쭈꾸미 17,000원 / (생) 벌집 삼겹살 17,000원","pr":"5,000~25,000원","cv":["단체 이용 가능","무선 인터넷"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1353983","rv":619,"sc":4.95,"ds":"꾸어먹쇠는 용리단길, 삼각지역에서 꼼장어, 쭈꾸미 같은 해산물구이와 갈매기살, 벌집삼겹살, 소갈비살 등 다양한 직화구이를 함께 즐길 수 있는 구이 전문 매장입니다. 숯불 직화로 구워 불향이 살아있는 구이 메뉴가 특징으로, 용리단길 맛집과 용리단길 고기집, 삼각지역맛…","lk":"https://map.naver.com/p/entry/place/38526488","gl":"","np":5,"dr":16,"dk":5.4,"f":[]},{"n":83,"i":"2005623126","nm":"남산요이","ct":"한식","cs":"한식·고기","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 한강대로46길 19 2층","h":"일 11:30~22:00 · 월·화·수·목 11:30~22:00 (브레이크 15:00~17:00) · 금 11:30~23:00 (브레이크 15:00~17:00) · 토 11:30~23:00 · 라스트오더 21:00","m":"치라시스시 35,000원 / 동마카세 6종,8종,10종 19,000원 / [점심]오늘의 정식 7첩반상 15,000원","pr":"15,000~49,000원","cv":["단체 이용 가능","간편결제"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1504861","rv":1408,"sc":null,"ds":"용리단길 남산 요이맛집 따뜻한 조명과 고급스러운 원목 인테리어가 어우러져 차분하면서도 따듯하고 세련된 무드로 인테리어를 진행했습니다!친구와의 모임, 연인과의 데이트는 물론이고, 중요한 비즈니스 미팅 ,청첩장 모임 장소로도 좋습니다 복잡한 도심에서 살짝 벗어나 남산의…","lk":"https://map.naver.com/p/entry/place/2005623126","gl":"","np":5,"dr":16,"dk":5.8,"f":["내 장소"]},{"n":84,"i":"38641836","nm":"사운드카페 소리","ct":"바(BAR)","cs":"바·술집","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 와우산로 159 2층","h":"일·월·화·수·목 18:30~24:00 · 금·토 18:30~01:00","m":"먹태 21,000원","pr":"7,000~26,000원","cv":["남/녀 화장실 구분","단체 이용 가능","노키즈존"],"bk":0,"bu":"","rv":1323,"sc":null,"ds":"수천장이 넘는 LP가 있는 분위기 있는 lp바. 오랜기간 수집해온 lp와 턴테이블.스피커.릴테이프등 박물관을 연상케하는 소품들을 감상할수있으며. 박물관에서나 볼수있을것 같은 고가의 스피커에서 흘러나오는 가슴을 저미는 소리를 느낄수 있습니다. 음악과함께 맥주.와인을…","lk":"https://map.naver.com/p/entry/place/38641836","gl":"","np":5,"dr":16,"dk":5.8,"f":["청음카페🪵🎷"]},{"n":85,"i":"1072787710","nm":"도토리 용산점","ct":"카페,디저트","cs":"카페·디저트","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 한강대로52길 25-6 1층","h":"매일 09:00~23:00","m":"리얼 허니 그릭요거트 14,500원 / 리얼스트로베리 18,500원 / 오가닉 아사이 요거트 21,500원","pr":"3,500~25,800원","cv":["무선 인터넷","포장","남/녀 화장실 구분","배달"],"bk":0,"bu":"","rv":6086,"sc":null,"ds":"안녕하세요 용산 용리단길에 위치한 동화 속 오두막집을 연상케 하는 매력적인 베이커리 카페 용산 도토리입니다. 용산카페 도토리는 애니메이션에서 튀어나온 듯한 아기자기한 분위기와 포근한 숲속의 따뜻한 느낌을 자아내며, 방문객들에게 편안하고 아늑한 시간을 제공합니다. 내…","lk":"https://map.naver.com/p/entry/place/1072787710","gl":"","np":5,"dr":16,"dk":5.9,"f":["산장분위기🏚️🔥🎄"]},{"n":86,"i":"1836490166","nm":"아치서울 용산점","ct":"양식","cs":"양식·브런치","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 한강대로52길 25-8 201호, 202호","h":"일·월·화·수·목·금·토 09:00~23:00 · 라스트오더 22:00","m":"스테이크 set 168,000원 / 로메스코 그릴드 문어 set 118,000원 / 아치토스트 19,500원","pr":"3,000~353,000원","cv":["단체 이용 가능","무선 인터넷","남/녀 화장실 구분","유아의자","간편결제","반려동물 동반"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1055470","rv":4717,"sc":null,"ds":"용산 용리단길맛집, 120평 규모의 유럽식 레스토랑 아치서울입니다. 빈티지한 감성에 모던함을 더한 고급스러운 인테리어로 유럽 여행중에 만난듯한, 여유로운 분위기의 레스토랑을 표현했습니다. 고급스러운 테이블과 편안한 의자, 아늑한 조명과 부드럽고 경쾌한 재즈로 아치서…","lk":"https://map.naver.com/p/entry/place/1836490166","gl":"","np":5,"dr":16,"dk":6.0,"f":["가람","희영부장님","친구생일🎉🎊🍷"]},{"n":87,"i":"1630328929","nm":"동물책방 정글핌피","ct":"독립서점","cs":"생활·기타","dg":"영등포당산","dt":"영등포·당산","a":"서울 영등포구 경인로77길 19 남성아파트 상가 203호","h":"일·화·수·목·금 12:00~20:00 · 토 12:00~21:00","m":"","pr":"","cv":["반려동물 동반","무선 인터넷","간편결제"],"bk":0,"bu":"","rv":46,"sc":null,"ds":"유기동물과 함께하는 동물책 전문 책방","lk":"https://map.naver.com/p/entry/place/1630328929","gl":"","np":5,"dr":17,"dk":4.3,"f":["엄마와 구름이🙆‍♀️🐶🍝🛝","북카페📕"]},{"n":88,"i":"1376311087","nm":"크래커","ct":"바(BAR)","cs":"바·술집","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 한강대로 276-2 2층","h":"일 19:00~01:00 · 월·화·수·목·금 19:00~02:00 · 토 18:00~02:00","m":"드레스다운 19,000원 / 마차 킷-사 19,000원 / 나폴리탄 파스타 17,000원","pr":"15,000~20,000원","cv":["단체 이용 가능","무선 인터넷","방문접수/출장"],"bk":2,"bu":"","rv":203,"sc":5,"ds":"크래커는 레트로 무드의 뮤직바입니다. 평일에는 신청곡을 빈티지 사운드로, 주말에는 게스트 디제이와 함께하는 세션을 즐길 수 있습니다. 가끔 사운드가 클 수 있으니 양해 부탁드립니다. 원하는 스타일의 칵테일을 말씀해 주시면 무드에 맞게 제작해 드립니다. 선택이 어려우…","lk":"https://map.naver.com/p/entry/place/1376311087","gl":"","np":5,"dr":17,"dk":5.3,"f":["가람"]},{"n":89,"i":"1442111149","nm":"마라쿠시 용산본점","ct":"요리주점","cs":"바·술집","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 이태원로4길 26 2층 마라쿠시","h":"월·화·수·목 11:30~23:00 (브레이크 14:00~17:00) · 금 11:30~24:00 (브레이크 14:00~17:00) · 토 17:00~24:00 · 일 15:00~22:00 · 라스트오더 22:30","m":"[시그니처]마라촨 (2인 훠궈마라탕) 33,000원 / [시그니처]미나리 블랙 유린기 25,000원 / [시그니처]마쿠 차오판 18,000원","pr":"5,000~33,000원","cv":["무선 인터넷","단체 이용 가능","포장","간편결제","주차","반려동물 동반"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/959302","rv":1209,"sc":4.93,"ds":"< 마라쿠시 > 마라촨(麻辣串)에서 시작된 용산 차이니즈 이자카야입니다. 재료를 하나씩 꿰어 먹는 촨(串)에, 같은 뜻의 일본어 쿠시(くし)를 더해 마라쿠시라는 이름이 만들어졌습니다. 중국에서 일상처럼 즐기던 마라촨과 바이주(고량주) 문화를 조금 더 편안하게 풀어냈…","lk":"https://map.naver.com/p/entry/place/1442111149","gl":"","np":5,"dr":17,"dk":5.5,"f":[]},{"n":90,"i":"1749453026","nm":"오일제","ct":"한식","cs":"한식·고기","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 한강대로62다길 29 1층","h":"월·화·수·목·금 09:30~15:00 · 라스트오더 13:30","m":"들깨미역국 15,000원","pr":"15,000원~","cv":["무선 인터넷"],"bk":2,"bu":"","rv":189,"sc":4.88,"ds":"오일제는 갓 도정한 고시히카리 쌀로 밥을 지었습니다. 갓 나온 밥과 낙지 젓갈, 갓김치와 함께 제공합니다 오일제 미역국은 거금도산 어린미역을 사용하였습니다 미역을 특제소스에 찍어 미역의 맛을 더욱 진하게 느낄수 있습니다 오일제의 김치는 프리미엄 국내산 배추와 고춧가…","lk":"https://map.naver.com/p/entry/place/1749453026","gl":"","np":5,"dr":17,"dk":5.7,"f":["친구생일🎉🎊🍷"]},{"n":91,"i":"1324397948","nm":"파차마마 베이커리","ct":"카페","cs":"카페·디저트","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 한강대로62다길 9","h":"","m":"피스타치오 페스츄리 슬라이스 8,900원 / 애플파이 5,800원 / 피스타치오 크림라떼 6,500원","pr":"3,500~8,900원","cv":["무선 인터넷","포장","간편결제","반려동물 동반"],"bk":0,"bu":"","rv":2530,"sc":null,"ds":":: 전참시, 르세라핌이 반한 그 맛, 베이커리 전문점 용리단길카페 파차마마입니다 :: [ 용산 빵지순례 필수코스 ] 프랑스산 밀가루와 풍미 깊은 콜만버터와. 호텔 출신 파티시에의 섬세한 손길이 더해져 매일 아침 더 특별하고 맛있는 빵이 완성됩니다. 한 입 베어 물면 버터의 풍미가 입안 가득 퍼지는 쫄깃한 ’소금빵’부터 고소한 피스타치오가 듬뿍 들어간 ’피스타치오 페이스트리’까지, 용산빵지순","lk":"https://map.naver.com/p/entry/place/1324397948","gl":"","np":5,"dr":17,"dk":5.8,"f":[]},{"n":92,"i":"1709333822","nm":"삼각지임시공영주차장입구","ct":"방면정보","cs":"나들이·체험","dg":"용산한남","dt":"용산·한남","a":"서울 용산구","h":"","m":"","pr":"","cv":[],"bk":0,"bu":"","rv":0,"sc":null,"ds":"","lk":"https://map.naver.com/p/entry/place/1709333822","gl":"","np":0,"dr":17,"dk":6.1,"f":["내 장소"]},{"n":93,"i":"1195904847","nm":"스타벅스 이대점","ct":"카페","cs":"카페·디저트","dg":"신촌이대","dt":"신촌·이대","a":"서울특별시 서대문구 대현동 54-4","h":"","m":"카페 아메리카노 4,700원 / 카페 라떼 5,200원 / 스타벅스 돌체 라떼 6,100원","pr":"4,700~6,600원","cv":[],"bk":0,"bu":"","rv":3082,"sc":null,"ds":"1. 주차 불가능","lk":"https://map.naver.com/p/entry/place/1195904847","gl":"","np":5,"dr":17,"dk":6.1,"f":[]},{"n":94,"i":"1045211823","nm":"에피하우스 용산점","ct":"카페,디저트","cs":"카페·디저트","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 한강대로62길 35 1, 2층","h":"월·일 10:00~21:00 · 화·수·목·금·토 10:00~21:30 · 라스트오더 20:20","m":"에피오렌지슈페너 7,000원 / 넛츠 크림 라떼 6,800원 / 에피라떼 6,500원","pr":"5,000~11,000원","cv":["단체 이용 가능"],"bk":0,"bu":"","rv":327,"sc":4.7,"ds":"안녕하세요. 용리단길에 위치한 에피하우스 용산점 입니다. 2층 상가건물의 여러 공간을 <하나의 키워드 집으로> 풀어내어 커피만 판매하는 단순한 개념보다는 '집'이 줄 수 있는 요소들을 과 함께 시간을 보낼 수 있는 공간으로 탄생시켜 보았습니다. 1층의 공간은 한국의…","lk":"https://map.naver.com/p/entry/place/1045211823","gl":"","np":5,"dr":17,"dk":6.3,"f":["내 장소"]},{"n":95,"i":"20468464","nm":"라 룬 비올렛 홍대본점","ct":"양식","cs":"양식·브런치","dg":"합정망원","dt":"합정·망원·상암","a":"서울 마포구 월드컵북로4길 25 1층","h":"일 11:30~21:00 · 월·화·수·목·금·토 11:30~22:00 · 라스트오더 20:00","m":"런치코스(1인) 32,000원 / 디너코스(1인) 48,000원","pr":"16,000~48,000원","cv":["단체 이용 가능","무선 인터넷","포장","남/녀 화장실 구분","대기공간","배달"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/927198","rv":1737,"sc":4.84,"ds":"French Bistro La Lune Violette 라 룬 비올렛은 홍대입구역과 동교동에 위치한 프렌치 비스트로입니다. 파스타와 스테이크를 중심으로 정통 프렌치의 매력을 보다 편안하고 합리적인 가격으로 즐길 수 있도록 코스요리를 선보이고 있습니다. 런치 코스 3…","lk":"https://map.naver.com/p/entry/place/20468464","gl":"","np":5,"dr":17,"dk":7.4,"f":["희영부장님","친구생일🎉🎊🍷"]},{"n":96,"i":"2028443180","nm":"로프트하우스 그라운드","ct":"카페,디저트","cs":"카페·디저트","dg":"영등포당산","dt":"영등포·당산","a":"서울 영등포구 도림로139길 4-1 1층","h":"일·월·화·수·목·금·토 12:00~22:00","m":"머랭롤라드 + 생과일 8,500원 / 카라멜라이즈드 브리오슈+ 아이스크림 8,500원 / 초코크런치브리오슈 + 아이스크림 9,000원","pr":"500~9,000원","cv":["단체 이용 가능","무선 인터넷","포장","간편결제"],"bk":0,"bu":"","rv":15,"sc":null,"ds":"로프트하우스, 그라운드 지난 1년간 로프트하우스에 보내주신 사랑에 보답하고자, 저희는 더욱 포근한 다락방을 준비하고 있습니다. 로프트하우스 그라운드로 이름 지은 이 공간은 2층과 연결된 1층 공간으로, 60년 된 적벽돌을 내벽으로 사용하는 박공지붕의 다락방입니다.…","lk":"https://map.naver.com/p/entry/place/2028443180","gl":"","np":5,"dr":18,"dk":4.2,"f":["엄마와 구름이🙆‍♀️🐶🍝🛝"]},{"n":97,"i":"1419213967","nm":"카페버킷리스트","ct":"카페,디저트","cs":"카페·디저트","dg":"영등포당산","dt":"영등포·당산","a":"서울 영등포구 당산로 109-2 1층, 지하1층","h":"월·화·수·목·금 08:00~22:00 · 토 11:00~20:00 · 라스트오더 21:30","m":"송찬범커피 5,500원 / 송찬범커피(수제우유)안내\" 무료 / 코코시나몬 5,500원","pr":"3,000~15,000원","cv":["포장","배달","단체 이용 가능","무선 인터넷","대기공간","간편결제"],"bk":0,"bu":"","rv":1296,"sc":null,"ds":"안녕하세요, 11년차 바리스타 송찬범 입니다. 저는 매순간 여러분을 위해 영업합니다, 정말 감사합니다. @영등포_고봉크림성지 @영등포_라떼맛집 @영등포_아인슈페너맛집 @영등포_커피맛집 안녕하세요, 카페버킷리스트입니다. 쫀득한 수제크림이 듬뿍 올라간 아인슈페너와 구청…","lk":"https://map.naver.com/p/entry/place/1419213967","gl":"","np":5,"dr":18,"dk":4.3,"f":["내 장소"]},{"n":98,"i":"1742887384","nm":"돼지한약방","ct":"한식","cs":"한식·고기","dg":"동작구","dt":"동작구","a":"서울 동작구 양녕로 274 그룹메가에프앤비타워 1층","h":"매일 11:50~22:30 (브레이크 15:00~16:30) · 라스트오더 21:50","m":"돼지갈비(250g) 16,000원 / 약방한첩(640g) 62,000원 / 본초삼목(감초) 세트 (800g) 80,000원","pr":"3,000~80,000원","cv":["단체 이용 가능","무선 인터넷","남/녀 화장실 구분","주차"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1008968","rv":3196,"sc":4.89,"ds":"[찾아오시는 길 안내드립니다.] 주소 : 서울 동작구 양녕로 274 그룹메가에프앤비타워 1층 (상도동 메인거리 위치) 대중교통 이용 시 : 상도역(7호선) 5번 출구로 나오셔서 다이소 반대방향으로 코너를 돌아오시면 조금 걸어오시면 파리바게트가 있습니다. 그 방향으로…","lk":"https://map.naver.com/p/entry/place/1742887384","gl":"","np":5,"dr":18,"dk":5.9,"f":[]},{"n":99,"i":"1086377447","nm":"대충유원지","ct":"카페,디저트","cs":"카페·디저트","dg":"합정망원","dt":"합정·망원·상암","a":"서울 마포구 월드컵북로6길 37","h":"월·화·수·목·금·일 12:00~21:00 · 토 12:00~22:00 · 라스트오더 20:30","m":"coffee 가격 변동 / dessert 가격 변동 / wine 가격 변동","pr":"5,500~6,500원","cv":[],"bk":0,"bu":"","rv":550,"sc":null,"ds":"www.daechungpark.com","lk":"https://map.naver.com/p/entry/place/1086377447","gl":"","np":5,"dr":18,"dk":7.6,"f":["내 장소"]},{"n":100,"i":"1612839292","nm":"코티지블루","ct":"브런치","cs":"양식·브런치","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 동교로27길 61 2층 코티지블루","h":"월·화·목·금·토·일 08:00~17:00 · 라스트오더 16:00","m":"아보카도 스크램블 에그토스트 13,000원 / 치폴레 후무스 14,000원 / 감자뇨끼 22,000원","pr":"4,000~23,000원","cv":["포장","단체 이용 가능","무선 인터넷","대기공간","배달","간편결제"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/1010975","rv":471,"sc":4.85,"ds":"작은집의 여름을 모티브로 시작한 저희 매장은, 친한 친구 집에 놀러 온 듯 편안한 분위기 속에서 브런치와 커피를 즐길 수 있도록 공간과 메뉴를 준비했습니다. *제철 식재료와 신선한 재료만 사용한 브런치 *흔한 브런치와는 다른, 코티지블루만의 창의적인 메뉴 구성 *코…","lk":"https://map.naver.com/p/entry/place/1612839292","gl":"","np":5,"dr":18,"dk":7.9,"f":["브런치"]},{"n":101,"i":"791078109","nm":"맛있는집","ct":"한식","cs":"한식·고기","dg":"신촌이대","dt":"신촌·이대","a":"서울 서대문구 거북골로20길 55","h":"","m":"떡볶이 3,000원 / 튀김 1,000원 / 계란 1,000원","pr":"1,000~3,000원","cv":[],"bk":0,"bu":"","rv":11,"sc":null,"ds":"","lk":"https://map.naver.com/p/entry/place/791078109","gl":"","np":5,"dr":18,"dk":11.2,"f":["분식집🍜🥟🥢","내 장소"]},{"n":102,"i":"32762172","nm":"제로컴플렉스","ct":"프랑스음식","cs":"한식·고기","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 서빙고로59길 11-8","h":"월·화·목·금·토·일 12:00~22:30 (브레이크 15:30~18:00)","m":"Lunch Course 230,000원 / Dinner Course 290,000원","pr":"230,000~290,000원","cv":["주차","발렛파킹"],"bk":0,"bu":"","rv":787,"sc":null,"ds":"","lk":"https://map.naver.com/p/entry/place/32762172","gl":"","np":5,"dr":19,"dk":7.3,"f":["내 장소"]},{"n":103,"i":"1061513977","nm":"노버든","ct":"카페,디저트","cs":"카페·디저트","dg":"영등포당산","dt":"영등포·당산","a":"서울 영등포구 당산로31길 25 2층 201호","h":"월·화·수·목·금 10:30~21:00 · 토·일 12:00~21:00","m":"무화과얼그레이바치케 9,500원 / 초당옥수수바스크치즈케이크 8,500원 / 제주산말차라떼 7,500원","pr":"7,500~9,500원","cv":["단체 이용 가능","포장","배달","간편결제","반려동물 동반"],"bk":0,"bu":"","rv":945,"sc":null,"ds":"주차: 영등포구청 별관 유료 공영주차장 *디저트 예약/기타 문의는 인스타그램 DM","lk":"https://map.naver.com/p/entry/place/1061513977","gl":"","np":5,"dr":20,"dk":4.7,"f":["내 장소"]},{"n":104,"i":"1178563354","nm":"스타벅스 신촌로점","ct":"카페","cs":"카페·디저트","dg":"신촌이대","dt":"신촌·이대","a":"서울특별시 서대문구 창천동 29-81","h":"","m":"카페 아메리카노 4,700원 / 카페 라떼 5,200원 / 스타벅스 돌체 라떼 6,100원","pr":"4,700~6,600원","cv":["주차"],"bk":0,"bu":"","rv":129,"sc":null,"ds":"1. 주차가능 2. 주차가능위치 : 건물뒷편 기계식 주차시설 (소형 승용차만 가능) 3. 주차가능대수 : 52대 4.주차요금정산방법 : 최대 2시간 무료 (추가 10분당 200원)","lk":"https://map.naver.com/p/entry/place/1178563354","gl":"","np":5,"dr":20,"dk":6.5,"f":[]},{"n":105,"i":"1818714238","nm":"레인리포트 브리티시","ct":"카페,디저트","cs":"카페·디저트","dg":"서교연남","dt":"서교·연남·홍대","a":"서울 마포구 동교로51안길 17 아드떼카페","h":"월·화·목·금 12:00~20:00 · 토 12:00~22:00 · 일 10:00~21:00","m":"아메리카노 5,800원 / 카페라떼 6,300원 / 페퍼 클라우드 7,800원","pr":"5,800~32,000원","cv":["단체 이용 가능","포장","무선 인터넷","남/녀 화장실 구분","주차"],"bk":2,"bu":"","rv":821,"sc":null,"ds":"안내드립니다. (구)레인리포트브리티시는 현재 아드떼카페(ADTE Cafe)로 상호가 변경되어 동일한 위치에서 운영 중 입니다. 처음 오시는 분들은 골목 안쪽이라 매장이 바로 보이지 않을 수 있습니다. 하지만 레이어드 연남에서 도보 64m 거리라, 큰 길에서 골목으로…","lk":"https://map.naver.com/p/entry/place/1818714238","gl":"","np":5,"dr":20,"dk":6.9,"f":["내 장소"]},{"n":106,"i":"1162811035","nm":"로우키 연희점","ct":"카페,디저트","cs":"카페·디저트","dg":"신촌이대","dt":"신촌·이대","a":"서울 서대문구 연희로11가길 48-4","h":"일·월·화·수·목·금·토 10:00~19:00","m":"에스프레소 5,000원 / 아메리카노 5,000원 / 카페라떼 5,000원","pr":"5,000~6,000원","cv":["단체 이용 가능","남/녀 화장실 구분"],"bk":0,"bu":"","rv":190,"sc":null,"ds":"구옥 4채와 신축 건물 2채가 이어지면서 생긴 공간을 편안히 배회하며, 연희동과 잘 어울리는 브랜드들을 즐길 수 있는 동네의 공원입니다. 함께하는 브랜드의 자세한 내용은 각 브랜드의 인스타그램을 참고해주세요. 로우키 : @lowkey_coffee 잭슨카멜레온 : @…","lk":"https://map.naver.com/p/entry/place/1162811035","gl":"","np":5,"dr":20,"dk":7.1,"f":["엄마와 구름이🙆‍♀️🐶🍝🛝","내 장소"]},{"n":107,"i":"1325753690","nm":"HOTEL CHICORY","ct":"여관","cs":"캠핑·숙박","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 서빙고로 295","h":"","m":"","pr":"","cv":[],"bk":0,"bu":"","rv":6,"sc":null,"ds":"- 카페 운영시간 화 - 일 12:00 - 22:00 (라스트오더 21:00) 브레이크타임 15:00 - 18:00 매주 월요일 정기 휴무 - 레스토랑 shallot 캐치테이블에서 예약하실 수 있습니다. - 이용 안내 노키즈존으로 운영합니다. 매장 주차가 어려우니…","lk":"https://map.naver.com/p/entry/place/1325753690","gl":"","np":5,"dr":20,"dk":7.7,"f":["가람","희영부장님"]},{"n":108,"i":"1829812822","nm":"제비댁","ct":"게스트하우스","cs":"캠핑·숙박","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 서빙고로71길 7-6 제비댁","h":"","m":"","pr":"","cv":["주차"],"bk":0,"bu":"","rv":137,"sc":4.86,"ds":"서빙고역 도보 7분, 한강공원 도보 4분 거리에 있는 이태원게스트하우스 숙소입니다! 재개발로 인해 3년의 기한을 가진 집에 낭만을 찾아 둥지를 차려 여러분들을 맞이하고 있습니다. 제비댁은 오래된 대저택을 정성스럽게 직접 고쳐 만든 공간이에요. 호텔처럼 완벽하진 않을…","lk":"https://map.naver.com/p/entry/place/1829812822","gl":"","np":5,"dr":20,"dk":7.7,"f":["독채별장"]},{"n":109,"i":"1025204673","nm":"방이옥 한남점","ct":"육류,고기요리","cs":"한식·고기","dg":"용산한남","dt":"용산·한남","a":"서울 용산구 대사관로31길 7-2 1층","h":"월·화·수·목·금·토·일 11:00~23:00 · 라스트오더 22:00","m":"김치찌개 10,000원 / 된장찌개 10,000원 / 후라이드목살 18,000원","pr":"10,000~155,000원","cv":["단체 이용 가능","남/녀 화장실 구분","무선 인터넷","반려동물 동반","주차","발렛파킹"],"bk":1,"bu":"https://m.booking.naver.com/booking/6/bizes/969372","rv":465,"sc":null,"ds":"대한민국NO.1 우대갈비 전문 브랜드 오픈할 때마다 사람들로 붐빈다는 역대급 우대갈비 맛집 방.이.옥!! 콜키지 프리(6시 이전 입장시) (6시이후 15,000원) 소고기는 역시 회식으로 먹어야 제맛이지! 모든고기를 구워주는 최고의 서비스 손님접대 가족외식으로 최고…","lk":"https://map.naver.com/p/entry/place/1025204673","gl":"","np":5,"dr":20,"dk":9.7,"f":[]}];
+const RG = [{"k":"all","t":"전체","c":109},{"k":"여의도","t":"여의도","c":25},{"k":"용산한남","t":"용산·한남","c":23},{"k":"공덕상수","t":"공덕·상수·마포","c":21},{"k":"서교연남","t":"서교·연남·홍대","c":16},{"k":"영등포당산","t":"영등포·당산","c":11},{"k":"합정망원","t":"합정·망원·상암","c":8},{"k":"신촌이대","t":"신촌·이대","c":4},{"k":"동작구","t":"동작구","c":1}];
+const CG = [{"k":"all","t":"전체","c":109},{"k":"카페·디저트","t":"카페·디저트","c":36},{"k":"한식·고기","t":"한식·고기","c":26},{"k":"양식·브런치","t":"양식·브런치","c":17},{"k":"바·술집","t":"바·술집","c":11},{"k":"생활·기타","t":"생활·기타","c":10},{"k":"일식·중식·아시안","t":"일식·중식·아시안","c":5},{"k":"캠핑·숙박","t":"캠핑·숙박","c":3},{"k":"나들이·체험","t":"나들이·체험","c":1}];
+const FD = [{"k":"all","t":"전체","c":109},{"k":"내 장소","t":"내 장소","c":63},{"k":"엄마와 구름이🙆‍♀️🐶🍝🛝","t":"엄마와 구름이🙆‍♀️🐶🍝🛝","c":5},{"k":"북카페📕","t":"북카페📕","c":4},{"k":"친구생일🎉🎊🍷","t":"친구생일🎉🎊🍷","c":4},{"k":"가람","t":"가람","c":4},{"k":"청음카페🪵🎷","t":"청음카페🪵🎷","c":3},{"k":"희영부장님","t":"희영부장님","c":3},{"k":"브런치","t":"브런치","c":2},{"k":"크림커피🥃","t":"크림커피🥃","c":1},{"k":"여의도 마포","t":"여의도 마포","c":1},{"k":"파인다이닝","t":"파인다이닝","c":1},{"k":"할부지 할부니 샤브샤브👴👵","t":"할부지 할부니 샤브샤브👴👵","c":1},{"k":"산장분위기🏚️🔥🎄","t":"산장분위기🏚️🔥🎄","c":1},{"k":"분식집🍜🥟🥢","t":"분식집🍜🥟🥢","c":1},{"k":"독채별장","t":"독채별장","c":1}];
+const STATS = {"total": 109, "t15": 78, "t10": 40, "photos": 525, "book": 35, "phone": 21, "regions": 8};
+
+const STEP = 25;
+const TABS = [
+  { k: 't10', t: '🚗 10분 내', sub: '바로 근처', hi: 10 },
+  { k: 't15', t: '🚗 15분 내', sub: '점심 산책', hi: 15 },
+  { k: 't20', t: '🚗 20분 내', sub: '전체', hi: 20 }
+];
+const state = { q: '', tab: 't15', rgs: new Set(), cgs: new Set(), fds: new Set(),
+                book: false, fav: false, heart: false, memo: false, sort: 'time', rgOpen: false };
+let list = [], shown = 0;
+
+const READ = (k, def) => { try { const v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch (e) { return def; } };
+const WRITE = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+const FAV_KEY = 'twin_favs_v1', HEART_KEY = 'twin_hearts_v1', HID_KEY = 'twin_hidden_v1', MEMO_KEY = 'twin_memos_v1';
+const favs = new Set((READ(FAV_KEY, []) || []).map(String));
+const hearts = new Set((READ(HEART_KEY, []) || []).map(String));
+const hidden = new Set((READ(HID_KEY, []) || []).map(String));
+let memos = {};
+{ const o = READ(MEMO_KEY, {}); if (o && typeof o === 'object' && !Array.isArray(o))
+    for (const k in o) if (typeof o[k] === 'string') memos[String(k)] = o[k]; }
+const saveFavs = () => WRITE(FAV_KEY, [...favs]);
+const saveHearts = () => WRITE(HEART_KEY, [...hearts]);
+const saveHidden = () => WRITE(HID_KEY, [...hidden]);
+const saveMemos = () => WRITE(MEMO_KEY, memos);
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+for (const r of DATA) {
+  r._h = (r.nm + ' ' + r.ct + ' ' + r.cs + ' ' + r.a + ' ' + r.dt + ' ' + r.m + ' ' + r.pr + ' ' +
+          (r.cv || []).join(' ') + ' ' + r.ds + ' ' + (r.f || []).join(' ')).toLowerCase().replace(/\s+/g, ' ');
+}
+const tokens = () => state.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+const memoOf = (id) => String(memos[id] || '').toLowerCase();
+const hasMemo = (id) => !!(memos[id] && memos[id].trim());
+const inTab = (r) => (TABS.find((t) => t.k === state.tab) || TABS[0]).hi >= r.dr;
+
+function pass(r, skip) {
+  if (hidden.has(r.i)) return false;
+  const tk = tokens();
+  if (tk.length) {
+    const mm = memoOf(r.i);
+    for (let i = 0; i < tk.length; i++) if (r._h.indexOf(tk[i]) < 0 && mm.indexOf(tk[i]) < 0) return false;
+    return true;
+  }
+  if (state.book && r.bk === 0) return false;
+  if (state.fav && !favs.has(r.i)) return false;
+  if (state.heart && !hearts.has(r.i)) return false;
+  if (state.memo && !hasMemo(r.i)) return false;
+  if (skip !== 'rg' && state.rgs.size && !state.rgs.has(r.dg)) return false;
+  if (skip !== 'cg' && state.cgs.size && !state.cgs.has(r.cs)) return false;
+  if (skip !== 'fd' && state.fds.size && !(r.f || []).some((f) => state.fds.has(f))) return false;
+  if (skip !== 'tm' && !inTab(r)) return false;
+  return true;
+}
+
+/* ---------- 상단 ---------- */
+function hero() {
+  $('heroStats').innerHTML =
+    '<span class="st">20분 내 <b>' + STATS.total + '</b>곳</span>' +
+    '<span class="st">15분 내 <b>' + STATS.t15 + '</b>곳</span>' +
+    '<span class="st">10분 내 <b>' + STATS.t10 + '</b>곳</span>' +
+    '<span class="st">사진 <b>' + STATS.photos.toLocaleString() + '</b>장</span>' +
+    '<span class="st">🟢 예약 <b>' + STATS.book + '</b>곳</span>';
+}
+function drawTabs() {
+  $('tabs').innerHTML = TABS.map((t) => {
+    const n = DATA.filter((r) => pass(r, 'tm') && r.dr <= t.hi).length;
+    return '<button class="tab' + (state.tab === t.k ? ' on' : '') + '" data-tab="' + t.k + '" role="tab" ' +
+      'aria-selected="' + (state.tab === t.k) + '"><span class="big">' + t.t + '</span>' +
+      '<span class="n">' + n + '곳</span></button>';
+  }).join('');
+}
+
+function chipHTML(arr, sel, dim) {
+  return arr.map((x) => {
+    const on = x.k === 'all' ? sel.size === 0 : sel.has(x.k);
+    const z = dim && !on && x.c === 0 ? ' zero' : '';
+    return '<button class="chip' + (on ? ' on' : '') + z + '" data-k="' + esc(x.k) + '" aria-pressed="' + on + '">' +
+      esc(x.t) + '<span class="c">' + x.c + '</span></button>';
+  }).join('');
+}
+function drawChips() {
+  const mk = (arr, key) => arr.map((x) => ({ k: x.k, t: x.t, c: 0 }));
+  const rgs = mk(RG), cgs = mk(CG), fds = mk(FD);
+  const rIdx = {}, cIdx = {}, fIdx = {};
+  rgs.forEach((x, i) => rIdx[x.k] = i); cgs.forEach((x, i) => cIdx[x.k] = i); fds.forEach((x, i) => fIdx[x.k] = i);
+  for (const r of DATA) {
+    if (pass(r, 'rg')) { rgs[0].c++; if (rIdx[r.dg] != null) rgs[rIdx[r.dg]].c++; }
+    if (pass(r, 'cg')) { cgs[0].c++; if (cIdx[r.cs] != null) cgs[cIdx[r.cs]].c++; }
+    if (pass(r, 'fd')) { if (fds[0] && fds[0].k === 'all') fds[0].c++; for (const f of (r.f || [])) if (fIdx[f] != null) fds[fIdx[f]].c++; }
+  }
+  const sc = [ $('rgRow').scrollLeft, $('cgRow').scrollLeft, $('fdRow').scrollLeft ];
+  $('rgRow').innerHTML = chipHTML(rgs, state.rgs, true);
+  $('cgRow').innerHTML = chipHTML(cgs, state.cgs, true);
+  $('fdRow').innerHTML = chipHTML(fds, state.fds, true);
+  $('fdRow').scrollLeft = sc[2];
+  $('rgSum').textContent = state.rgs.size ? (state.rgs.size <= 2 ? [...state.rgs].join(' · ') : [...state.rgs][0] + ' 외 ' + (state.rgs.size - 1)) : '';
+  $('rgTog').classList.toggle('on', state.rgs.size > 0);
+  $('rgTog').querySelector('.at').textContent = state.rgOpen ? '📍 지역 접기' : (state.rgs.size ? '📍 지역' : '📍 지역 펼치기');
+}
+
+/* ---------- 카드 ---------- */
+function galHTML(r) {
+  if (!r.np) {
+    return '<div class="gal noph"><span class="em">🗺️</span><span>네이버에 사진이 없는 곳이에요<br>지도에서 위치를 확인해 주세요</span></div>';
+  }
+  let s = '<div class="gal" data-sid="' + r.i + '" data-n="' + r.np + '"><div class="strip">';
+  for (let k = 1; k <= r.np; k++)
+    s += '<div class="s"><img src="./photos/' + r.i + '_' + k + '.jpg" alt="' + esc(r.nm) + ' 사진 ' + k +
+      '" width="560" height="420" loading="lazy" decoding="async"></div>';
+  s += '</div>';
+  if (r.np > 1) {
+    s += '<span class="galbadge">1 / ' + r.np + '</span><div class="dots">';
+    for (let k = 1; k <= r.np; k++) s += '<i' + (k === 1 ? ' class="on"' : '') + '></i>';
+    s += '</div>';
+  }
+  return s + '</div>';
+}
+function bkBadge(r) {
+  if (r.bk === 1) return '<span class="b bkn">🟢 네이버 예약</span>';
+  if (r.bk === 2) return '<span class="b bkp">📞 전화 예약</span>';
+  return '<span class="b bkx">예약 정보 없음</span>';
+}
+function actsHTML(r) {
+  let s = '<div class="acts">';
+  const mlabel = r.gl ? (/kakao/.test(r.gl) ? '📍 카카오맵' : '📍 지도 열기') : '📍 네이버 지도';
+  s += '<a class="map' + (r.bk === 1 ? '' : ' solo') + '" href="' + esc(r.gl || r.lk) + '" target="_blank" rel="noopener">' + mlabel + '</a>';
+  if (r.bk === 1) s += '<a class="book naver" href="' + esc(r.bu) + '" target="_blank" rel="noopener">예약하기</a>';
+  s += '</div>';
+  return s;
+}
+function rowHTML(label, value, cls, fold) {
+  return '<div class="row' + (cls ? ' ' + cls : '') + (fold ? ' fold' : '') + '"><span class="k">' + label +
+    '</span><span class="v">' + esc(value) + '</span>' + (fold ? '<span class="more">▾</span>' : '') + '</div>';
+}
+function cardHTML(r) {
+  const fold = (s, n) => (s || '').length > n;
+  const fbs = (r.f || []).filter((f) => f !== '내 장소').slice(0, 2)
+    .map((f) => '<span class="b fd">📁 ' + esc(f) + '</span>').join('');
+  const meta = [];
+  if (r.sc) meta.push('<span class="star">★ ' + r.sc + '</span>');
+  if (r.rv) meta.push('리뷰 ' + Number(r.rv).toLocaleString());
+  if (r.ct && r.ct !== r.cs) meta.push(esc(r.ct));
+  const rows = [];
+  rows.push(rowHTML('주소', r.a));
+  if (r.h) rows.push(rowHTML('영업', r.h, '', fold(r.h, 44)));
+  if (r.m) rows.push(rowHTML('대표메뉴', r.m, 'mn', fold(r.m, 32)));
+  if (r.pr) rows.push(rowHTML('가격대', r.pr, 'pr'));
+  if (r.cv && r.cv.length) {
+    const cv = r.cv.join(' · ');
+    rows.push(rowHTML('편의', cv, '', fold(cv, 38)));
+  }
+  if (r.ds) rows.push(rowHTML('소개', r.ds, 'ds', true));
+  const on = hearts.has(r.i);
+  return '<article class="card" data-sid="' + r.i + '" data-nm="' + esc(r.nm) + '">' +
+    galHTML(r) +
+    '<div class="chead">' +
+      '<div class="nrow"><h3 class="nm"><span class="no">' + String(r.n).padStart(3, '0') + '</span>' + esc(r.nm) + '</h3>' +
+        '<button class="hb' + (on ? ' on' : '') + '" data-heart="' + r.i + '" aria-pressed="' + on +
+          '" aria-label="2순위 하트: ' + esc(r.nm) + '">' + (on ? '♥' : '♡') + '</button>' +
+        '<button class="hide" data-hide="' + r.i + '" aria-label="목록에서 숨기기: ' + esc(r.nm) + '">✕</button>' +
+      '</div>' +
+      '<div class="meta">' + meta.join(' · ') + '</div>' +
+      '<div class="badges"><span class="b cg">' + esc(r.cs) + '</span><span class="b dg">' + esc(r.dt) + '</span>' +
+        '<span class="b dr">🚗 ' + r.dr + '분 · ' + (r.dk >= 10 ? Math.round(r.dk) : r.dk) + 'km</span>' +
+        bkBadge(r) + '</div>' +
+      (fbs ? '<div class="badges" style="margin-top:3px">' + fbs + '</div>' : '') +
+    '</div>' +
+    '<div class="rows">' + rows.join('') + '</div>' +
+    actsHTML(r) +
+    '<div class="memo"><textarea class="memota' + (hasMemo(r.i) ? ' filled' : '') + '" data-memo="' + r.i +
+      '" rows="1" placeholder="📝 내 메모 입력..." enterkeyhint="done" spellcheck="false" aria-label="' +
+      esc(r.nm) + ' 메모">' + esc(memos[r.i] || '') + '</textarea><span class="moks">저장됨</span></div>' +
+    '</article>';
+}
+
+/* ---------- 렌더 ---------- */
+function append() {
+  if (shown >= list.length) { $('more').hidden = true; return; }
+  const end = Math.min(shown + STEP, list.length);
+  let buf = '';
+  for (let i = shown; i < end; i++) buf += cardHTML(list[i]);
+  $('grid').insertAdjacentHTML('beforeend', buf);
+  shown = end;
+  $('more').hidden = shown >= list.length;
+  $('more').textContent = '더 보기 (' + (list.length - shown) + '곳)';
+  document.querySelectorAll('.memota:not([data-fit])').forEach((t) => { t.dataset.fit = '1'; fitMemo(t); });
+}
+function fitMemo(ta) {
+  ta.style.height = 'auto';
+  const h = ta.scrollHeight + 2;
+  ta.style.height = Math.min(h, 220) + 'px';
+  ta.style.overflowY = h > 220 ? 'auto' : 'hidden';
+}
+function render(scrollTop) {
+  list = DATA.filter((r) => pass(r, null));
+  if (state.sort === 'near') list = list.slice().sort((a, b) => (a.dk - b.dk) || (a.dr - b.dr) || (a.n - b.n));
+  shown = 0;
+  $('grid').innerHTML = '';
+  $('empty').hidden = list.length > 0;
+  $('morewrap').style.display = list.length > shown ? 'flex' : 'none';
+  $('cnt').innerHTML = list.length + '곳' + (list.length === DATA.length ? '' : ' <span class="of">/ ' + DATA.length + '</span>');
+  if (list.length) append(); else $('more').hidden = true;
+  $('empty').querySelector('p').textContent = state.fav ? '1순위로 담은 곳 중 조건에 맞는 곳이 없어요'
+    : state.heart ? '2순위 하트로 담은 곳 중 조건에 맞는 곳이 없어요'
+    : state.memo ? '메모를 남긴 곳 중 조건에 맞는 곳이 없어요' : '조건에 맞는 곳이 없어요';
+  drawTabs(); drawChips();
+  $('bookCnt').textContent = list.filter((r) => r.bk > 0).length;
+  $('favCnt').textContent = favs.size;
+  $('heartCnt').textContent = hearts.size;
+  $('memoCnt').textContent = Object.keys(memos).filter((k) => memos[k] && memos[k].trim()).length;
+  $('favBar').hidden = !(state.fav && favs.size);
+  if (state.fav && favs.size) $('favBarTxt').textContent = '⭐ 1순위 ' + favs.size + '곳';
+  $('hiddenBar').hidden = hidden.size === 0;
+  $('restoreBtn').textContent = '🚫 숨긴 장소 ' + hidden.size + '곳 다시 보기';
+  $('bookBtn').classList.toggle('on', state.book);
+  $('favBtn').classList.toggle('on', state.fav);
+  $('heartBtn').classList.toggle('on', state.heart);
+  $('memoBtn').classList.toggle('on', state.memo);
+  $('sortBtn').textContent = state.sort === 'near' ? '📍 가까운순' : '🚗 시간순';
+  $('sortBtn').classList.toggle('on', state.sort === 'near');
+  $('searchBox').classList.toggle('has', $('q').value.length > 0);
+  if (scrollTop) {
+    const y = $('grid').getBoundingClientRect().top + window.pageYOffset - 210;
+    if (window.pageYOffset > y) window.scrollTo({ top: Math.max(0, y) });
+  }
+}
+
+/* ---------- 갤러리 ---------- */
+function galIdx(strip) { return Math.round(strip.scrollLeft / (strip.clientWidth || 1)); }
+function syncGal(strip) {
+  const gal = strip.parentNode, n = +gal.dataset.n || 1;
+  const i = Math.max(0, Math.min(n - 1, galIdx(strip)));
+  const b = gal.querySelector('.galbadge');
+  if (b) b.textContent = (i + 1) + ' / ' + n;
+  const ds = gal.querySelectorAll('.dots i');
+  for (let k = 0; k < ds.length; k++) ds[k].classList.toggle('on', k === i);
+}
+let galTick = false;
+document.addEventListener('scroll', (e) => {
+  const el = e.target;
+  if (el && el.classList && el.classList.contains('strip')) {
+    if (galTick) return;
+    galTick = true;
+    requestAnimationFrame(() => { syncGal(el); galTick = false; });
+  } else if (el && el.id === 'lbxstrip') {
+    setLbNum(lbIdx());
+  }
+}, true);
+
+const lbx = $('lbx'), lbxstrip = $('lbxstrip'), lbxnu = $('lbxnu'), lbxname = $('lbxname');
+let lbSrc = null, lbN = 1, lastFocus = null;
+function lbIdx() { return Math.max(0, Math.min(lbN - 1, Math.round(lbxstrip.scrollLeft / (lbxstrip.clientWidth || 1)))); }
+function setLbNum(i) { lbxnu.textContent = (i + 1) + ' / ' + lbN; }
+function openLB(card, idx) {
+  const gal = card.querySelector('.gal');
+  if (!gal || !gal.dataset.n) return;
+  const n = +gal.dataset.n;
+  lbSrc = card.querySelector('.strip'); lbN = n; lastFocus = document.activeElement;
+  lbxname.textContent = card.dataset.nm || '';
+  let s = '';
+  for (let k = 1; k <= n; k++)
+    s += '<div class="s"><img src="./photos/' + gal.dataset.sid + '_' + k + '.jpg" alt="' + esc(card.dataset.nm) + ' 사진 ' + k + '"></div>';
+  lbxstrip.innerHTML = s;
+  lbx.hidden = false;
+  document.documentElement.classList.add('lbopen');
+  requestAnimationFrame(() => { lbxstrip.scrollLeft = idx * lbxstrip.clientWidth; setLbNum(idx); });
+  $('lbxclose').focus({ preventScroll: true });
+}
+function closeLB() {
+  if (lbx.hidden) return;
+  const i = lbIdx();
+  lbx.hidden = true;
+  document.documentElement.classList.remove('lbopen');
+  lbxstrip.innerHTML = '';
+  if (lbSrc) { lbSrc.scrollLeft = 0; lbSrc.scrollLeft = i * lbSrc.clientWidth; syncGal(lbSrc); lbSrc = null; }
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  lastFocus = null;
+}
+$('lbxclose').addEventListener('click', closeLB);
+lbx.addEventListener('click', (e) => {
+  if (e.target.closest('.lbxbar')) return;
+  if (e.target === lbx || e.target.classList.contains('s')) closeLB();
+});
+document.addEventListener('keydown', (e) => {
+  if (lbx.hidden) return;
+  if (e.key === 'Escape') return closeLB();
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    const d = e.key === 'ArrowRight' ? 1 : -1;
+    const i = Math.max(0, Math.min(lbN - 1, lbIdx() + d));
+    lbxstrip.scrollTo({ left: i * lbxstrip.clientWidth, behavior: 'smooth' });
+  }
+});
+window.addEventListener('resize', () => { if (!lbx.hidden) lbxstrip.scrollLeft = lbIdx() * lbxstrip.clientWidth; });
+
+/* ---------- 이벤트 ---------- */
+let tid = null;
+$('q').addEventListener('input', () => {
+  clearTimeout(tid);
+  tid = setTimeout(() => { state.q = $('q').value; render(true); }, 110);
+});
+$('q').addEventListener('search', () => { state.q = $('q').value; render(true); });
+$('qx').addEventListener('click', () => { $('q').value = ''; state.q = ''; $('q').focus(); render(true); });
+
+$('tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  state.tab = b.dataset.tab; render(true);
+});
+$('rgTog').addEventListener('click', () => {
+  state.rgOpen = !state.rgOpen;
+  $('rgWrap').hidden = !state.rgOpen;
+  $('rgTog').setAttribute('aria-expanded', String(state.rgOpen));
+  drawChips();
+});
+$('rgRow').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const k = b.dataset.k;
+  if (k === 'all') state.rgs.clear();
+  else if (state.rgs.has(k)) state.rgs.delete(k); else state.rgs.add(k);
+  render(true);
+});
+$('cgRow').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const k = b.dataset.k;
+  if (k === 'all') state.cgs.clear();
+  else if (state.cgs.has(k)) state.cgs.delete(k); else state.cgs.add(k);
+  render(true);
+});
+$('fdRow').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const k = b.dataset.k;
+  if (k === 'all') state.fds.clear();
+  else if (state.fds.has(k)) state.fds.delete(k); else state.fds.add(k);
+  render(true);
+});
+$('sortBtn').addEventListener('click', () => {
+  state.sort = state.sort === 'near' ? 'time' : 'near';
+  render(true);
+});
+$('bookBtn').addEventListener('click', () => { state.book = !state.book; render(true); });
+$('favBtn').addEventListener('click', () => { state.fav = !state.fav; render(true); });
+$('heartBtn').addEventListener('click', () => { state.heart = !state.heart; render(true); });
+$('memoBtn').addEventListener('click', () => { state.memo = !state.memo; render(true); });
+$('favClear').addEventListener('click', () => {
+  if (!favs.size) return;
+  if (!window.confirm('1순위 ' + favs.size + '곳을 모두 해제할까요?')) return;
+  favs.clear(); saveFavs(); render(true);
+});
+$('restoreBtn').addEventListener('click', () => { hidden.clear(); saveHidden(); render(false); });
+$('reset').addEventListener('click', () => {
+  state.q = ''; state.tab = 't15'; state.rgs.clear(); state.cgs.clear(); state.fds.clear();
+  state.book = state.fav = state.heart = state.memo = false; state.sort = 'time';
+  $('q').value = ''; render(true);
+});
+$('more').addEventListener('click', append);
+
+let toastTid = null, lastHidden = null;
+function showToast(msg, sid) {
+  $('toastMsg').textContent = msg; lastHidden = sid; $('toast').hidden = false;
+  clearTimeout(toastTid);
+  toastTid = setTimeout(() => { $('toast').hidden = true; lastHidden = null; }, 6000);
+}
+$('toastUndo').addEventListener('click', () => {
+  if (!lastHidden) return;
+  hidden.delete(lastHidden); saveHidden(); $('toast').hidden = true; lastHidden = null; render(false);
+});
+
+$('grid').addEventListener('click', (e) => {
+  const hd = e.target.closest('.hide');
+  if (hd) {
+    const sid = hd.dataset.hide, card = hd.closest('.card');
+    hidden.add(sid); saveHidden(); render(false);
+    showToast('‘' + ((card && card.dataset.nm) || '') + '’ 숨김', sid);
+    return;
+  }
+  const hb = e.target.closest('.hb');
+  if (hb) {
+    const sid = hb.dataset.heart, on = !hearts.has(sid);
+    if (on) hearts.add(sid); else hearts.delete(sid);
+    saveHearts();
+    hb.classList.toggle('on', on);
+    hb.setAttribute('aria-pressed', String(on));
+    hb.textContent = on ? '♥' : '♡';
+    $('heartCnt').textContent = hearts.size;
+    if (state.heart && !on) render(true);
+    return;
+  }
+  const img = e.target.closest('.gal .s img');
+  if (img) {
+    const strip = img.closest('.strip'), card = img.closest('.card');
+    if (strip && card) openLB(card, Math.max(0, galIdx(strip)));
+    return;
+  }
+  const row = e.target.closest('.row.fold');
+  if (row) row.classList.toggle('open');
+});
+$('grid').addEventListener('input', (e) => {
+  const ta = e.target.closest('.memota');
+  if (!ta) return;
+  const v = ta.value;
+  if (v.trim()) memos[ta.dataset.memo] = v; else delete memos[ta.dataset.memo];
+  ta.classList.toggle('filled', !!v.trim());
+  fitMemo(ta);
+  const ok = ta.parentNode.querySelector('.moks');
+  ok.classList.add('on');
+  clearTimeout(ta._t);
+  ta._t = setTimeout(() => { saveMemos(); ok.classList.remove('on'); $('memoCnt').textContent =
+    Object.keys(memos).filter((k) => memos[k] && memos[k].trim()).length; }, 500);
+});
+
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => {
+    for (const en of es) if (en.isIntersecting && !$('more').hidden) append();
+  }, { rootMargin: '600px 0px' });
+  io.observe($('morewrap'));
+}
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => { $('top').classList.toggle('show', window.pageYOffset > 700); ticking = false; });
+}, { passive: true });
+$('top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+hero();
+render(false);
+</script>
+</body>
+</html>
