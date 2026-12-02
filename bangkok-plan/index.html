@@ -918,7 +918,7 @@ function scheduleList(d, list) {
     const dur = durOf(e.o);
     let st;
     if (pin != null) {
-      st = (!soft && cur != null) ? Math.max(pin, cur) : pin;
+      st = pin;                                 /* 손으로 고른 시각은 순서를 다시 잡은 날에도 그대로 */
       pinned = true;
     } else if (soft) {
       /* 시각만 고친 날 — 고른 시각 앞의 카드는 원래 시각 그대로, 뒤의 카드는 고른 시각에 맞춰 민다 */
