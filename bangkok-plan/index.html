@@ -195,14 +195,44 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .ovh b{font-size:13px;letter-spacing:-.3px}
 .ovh span{font-size:10.5px;color:var(--sub);font-weight:800;white-space:nowrap}
 .ovh .v{margin-left:auto;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
-.ovr{display:flex;gap:7px;font-size:11px;padding:1.5px 0;color:#2b303a;min-width:0}
-.ovr .t{flex:0 0 36px;color:#7a8290;font-weight:800;font-variant-numeric:tabular-nums}
+.ovr{display:flex;align-items:center;gap:6px;font-size:11px;padding:2px 0;color:#2b303a;min-width:0;min-height:26px}
+.ovr .t{flex:0 0 33px;color:#7a8290;font-weight:800;font-variant-numeric:tabular-nums;font-size:10.5px;letter-spacing:-.2px}
 .ovr .n{flex:1;min-width:0;display:flex;align-items:center;gap:4px;font-weight:700}
 .ovr .n .ovt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ovr .rl{font-size:8.5px;padding:1px 4px;border-radius:5px;vertical-align:0;min-width:46px;text-align:center}
-.ovr .rb{flex:0 0 auto;font-size:8.5px;padding:1px 5px;border-radius:999px;vertical-align:0;margin-left:5px}
-.ovr .c{flex:0 0 auto;font-weight:800;color:var(--teal)}
+.ovr .rl{font-size:8.5px;padding:1px 4px;border-radius:5px;min-width:0;text-align:center}
+.ovr .rb{flex:0 1 auto;font-size:8.5px;padding:1px 5px;border-radius:999px;margin-left:3px;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+.ovr .c{flex:0 0 auto;font-weight:800;color:var(--teal);font-size:10px;letter-spacing:-.2px;white-space:nowrap}
+.ovr .c .krw{font-size:8px;margin-left:3px}
 .ovr.fx .n{color:#6b7280;font-weight:600}
+/* 전체 보기 줄 오른쪽 — ⋯ 이동·삭제 메뉴 + ⋮⋮ 드래그 핸들 */
+.ova{flex:0 0 auto;display:flex;align-items:center;margin-left:1px}
+.ova .ovm{border:0;background:transparent;width:22px;height:28px;display:grid;place-items:center;
+ font:inherit;font-size:14px;font-weight:900;color:#98a0ad;line-height:1;border-radius:7px;padding:0;
+ -webkit-tap-highlight-color:transparent}
+.ova .ovm:active{background:#eceef3;color:#4b5563}
+.ovr .drh{flex:0 0 18px;width:18px;min-height:28px;padding-top:5px;margin:0 0 0 -2px;font-size:12px;color:#b4bac5}
+.ovr .drh:active,.ovr.grabbing .drh{color:var(--rose)}
+/* 전체 보기 줄을 끌 때 — 다른 줄 위로 떠 보이게 */
+.ovr.dragging{position:relative;z-index:70;background:#fff;border-radius:8px;
+ filter:drop-shadow(0 8px 14px rgba(15,20,25,.22));will-change:transform}
+.ovr.dragging.overtab{opacity:.55}
+.ovr.dragging .drh{color:var(--rose)}
+/* ⋯ 눌렀을 때 — 날짜 이동 칩 + 삭제 */
+.ovpop{position:fixed;z-index:72;left:0;top:0;max-width:min(324px,calc(100vw - 16px));
+ background:#fff;border:1px solid #dfe4ec;border-radius:14px;box-shadow:0 14px 34px -12px rgba(15,23,42,.42);padding:8px}
+.ovpop[hidden]{display:none}
+.ovpop .oph{font-size:10px;font-weight:800;color:#8a919e;margin:1px 2px 7px;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ovpop .opd{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.ovpop .opchip{font:inherit;font-size:11px;font-weight:800;border:1px solid #e3e6ec;background:#f7f8fa;color:#3b4250;
+ border-radius:9px;padding:7px 4px;line-height:1.2;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.ovpop .opchip.on{background:#e9f6f3;border-color:#bfe6dd;color:#0f766e}
+.ovpop .opchip .w{font-size:9px}
+.ovpop .opa{display:flex;gap:5px;margin-top:7px}
+.ovpop .opa button{flex:1;font:inherit;font-size:11px;font-weight:800;border:1px solid #e3e6ec;background:#f7f8fa;
+ color:#3b4250;border-radius:9px;padding:8px 6px;line-height:1.2;-webkit-tap-highlight-color:transparent}
+.ovpop .opa .del{background:#fff1f0;border-color:#f7cfca;color:#b42318}
+.ovpop .opa .del:active{background:#ffe1dd}
 .grand{display:flex;align-items:baseline;gap:7px;background:var(--ink);color:#fff;border-radius:16px;
  padding:12px 14px;margin:6px 0 4px}
 .grand b{font-size:19px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
@@ -215,6 +245,12 @@ footer button{border:0;background:none;color:#8a919e;font:inherit;font-size:10.5
  background:rgba(20,22,26,.94);color:#fff;font-size:12px;font-weight:800;padding:9px 15px;border-radius:999px;
  opacity:0;pointer-events:none;transition:.22s;z-index:80;max-width:86vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.act{display:flex;align-items:center;gap:10px;pointer-events:auto;padding:7px 8px 7px 15px;text-align:left;max-width:92vw}
+.toast.act #toastMsg{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast .tact{border:0;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-size:11.5px;font-weight:900;
+ padding:5px 10px;border-radius:999px;line-height:1.2;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.toast .tact:active{background:rgba(255,255,255,.34)}
+.toast .tact[hidden]{display:none}
 .sheet{position:fixed;inset:0;background:rgba(10,12,16,.45);z-index:90;display:none;align-items:flex-end}
 .sheet.on{display:flex}
 .sheet .in{background:#fff;width:100%;max-height:82vh;border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));overflow:auto}
@@ -394,7 +430,7 @@ footer button{border:0;background:none;color:#8a919e;font:inherit;font-size:10.5
     <button class="copy" id="copyBtn" type="button">📋 확정 일정 복사</button>
   </div>
   <div class="tabs" id="tabs"></div>
-  <div class="dhint">← 넘기면 다음 날 · → 넘기면 이전 날 · 🕒 시간을 눌러 변경 · ⋮⋮ 끌어서 순서 변경 · 위 탭으로 끌면 날짜 이동</div>
+  <div class="dhint">← → 넘기면 날짜 이동 · 🕒 시각 변경 · ⋮⋮ 끌어서 순서·날짜 이동 · 전체 보기는 ⋯ 눌러 삭제·이동</div>
 </div>
 
 <div class="wrap" id="view"></div>
@@ -402,12 +438,13 @@ footer button{border:0;background:none;color:#8a919e;font:inherit;font-size:10.5
 <footer>
   <div>항공·숙소 제외 · 현지 식음·마사지·바 + 🚕 교통비(공항 그랩/볼트 · 시내 바이크·택시) 추정 · <b>1฿ ≈ 39원</b>(2026-12-03 환율 38.97원 기준)</div>
   <div>가격·영업시간은 <a href="../bangkok/">방콕 저장 가이드</a>에서 그대로 가져왔어요. 카드 사이 🚗 이동 시간은 그랩/볼트 통상 소요(정체 포함 평균)예요. 선택·바꾼 시각은 이 기기 브라우저에만 저장됩니다.</div>
-  <div style="margin-top:6px"><button type="button" id="resetBtn">선택 초기화</button> · 업데이트 2026-12-02</div>
+  <div style="margin-top:6px"><button type="button" id="resetBtn">선택 초기화</button> · 업데이트 2026-12-03</div>
 </footer>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast"><span id="toastMsg"></span><button type="button" class="tact" id="toastAct" hidden>실행취소</button></div>
 
 <div class="rolepop" id="rolePop" hidden></div>
+<div class="ovpop" id="ovPop" hidden></div>
 
 <div class="sheet" id="sheet">
   <div class="in">
@@ -1502,6 +1539,82 @@ function moveCustom(cid, day) {
   toast(day + '일차로 옮겼어요' + (cb ? ' · ⚠️ ' + cb : '') + ' · 시간 자동 배치');
 }
 
+/* ---------- 🗑 전체 보기에서 바로 이동·삭제 (+ 실행취소) ----------
+   일자별 탭의 규칙(중복 방지·휴무 경고·시간 자동 배치)을 그대로 따른다. */
+const SNAP_KEYS = ['off', 'pax', 'trOn', 'moves', 'adds', 'custom', 'orders', 'open', 'variants',
+  'catOpen', 'catT', 'catQ', 'panT', 'panR', 'catR', 'optR', 'roleOv', 'timeOv', 'tab'];
+function snapState() {
+  const o = {};
+  SNAP_KEYS.forEach(k => { o[k] = JSON.parse(JSON.stringify(state[k] == null ? null : state[k])); });
+  return o;
+}
+function restoreState(s) {
+  if (!s) return;
+  SNAP_KEYS.forEach(k => { if (k in s) state[k] = s[k]; });
+  save(); saveCustom(); renderKeepScroll();
+}
+
+const ovPopEl = document.getElementById('ovPop');
+function closeOvPop() { if (ovPopEl) ovPopEl.hidden = true; }
+function placeOvPop(btn) {
+  if (!ovPopEl || !btn) return;
+  const r = btn.getBoundingClientRect(), pw = ovPopEl.offsetWidth, ph = ovPopEl.offsetHeight;
+  const left = Math.max(8, Math.min(r.right - pw, window.innerWidth - pw - 8));
+  let top = r.bottom + 6;
+  if (top + ph > window.innerHeight - 8) top = Math.max(8, r.top - ph - 6);
+  ovPopEl.style.left = left + 'px';
+  ovPopEl.style.top = top + 'px';
+}
+function openOvPop(btn, row) {
+  if (!ovPopEl || !row) return;
+  closeRolePop();
+  const day = Number(row.dataset.ovday), key = row.dataset.ovkey;
+  const e = findEntry(day, key);
+  if (!e || e.fix) return;
+  const o = e.o;
+  ovPopEl.dataset.ovday = String(day);
+  ovPopEl.dataset.ovkey = key;
+  ovPopEl.dataset.ovkind = row.dataset.ovkind || '';
+  ovPopEl.dataset.oveid = row.dataset.oveid || '';
+  ovPopEl.dataset.ovaddid = row.dataset.ovaddid || '';
+  ovPopEl.dataset.ovcid = row.dataset.ovcid || '';
+  let h = '<div class="oph">' + esc(o.name) + ' · ' + day + '일차</div><div class="opd">';
+  DAYS.forEach(t => {
+    const cb = (o.closed || []).indexOf(t.dow) >= 0;
+    h += '<button type="button" class="opchip' + (t.n === day ? ' on' : '') + '" data-ovmv="' + t.n + '"' +
+      (t.n === day ? ' aria-current="true"' : '') + ' aria-label="' + t.n + '일차로 이동' +
+      (cb ? ' (' + esc(o.closedNote || '휴무') + ')' : '') + '">' + t.n + '일차' + (cb ? ' <span class="w">⚠️</span>' : '') + '</button>';
+  });
+  h += '</div><div class="opa"><button type="button" class="del" data-ovdel="' + day + '" aria-label="' +
+    esc(o.name) + ' ' + day + '일차에서 삭제">🗑 이 날에서 삭제</button></div>';
+  ovPopEl.innerHTML = h;
+  ovPopEl.hidden = false;
+  placeOvPop(btn);
+}
+function ovDel(day) {
+  const key = ovPopEl ? ovPopEl.dataset.ovkey : '';
+  const d = DAYBY[day];
+  const e = (d && key) ? findEntry(day, key) : null;
+  closeOvPop();
+  if (!e || e.fix) { render(); return; }
+  const name = pk(e.o);
+  const snap = snapState();
+  const n = removeNameFromDay(day, name);
+  if (!n) { toast(day + '일차에 ' + name + '이 없어요'); render(); return; }
+  renderKeepScroll();
+  toastUndo(day + '일차에서 ' + name + ' 삭제', () => restoreState(snap));
+}
+function ovMove(day) {
+  if (!ovPopEl) return;
+  const cur = Number(ovPopEl.dataset.ovday), key = ovPopEl.dataset.ovkey;
+  const info = { day: cur, kind: ovPopEl.dataset.ovkind, eid: ovPopEl.dataset.oveid,
+                 addId: ovPopEl.dataset.ovaddid, cid: ovPopEl.dataset.ovcid, key: key };
+  closeOvPop();
+  if (!day || day === cur) { render(); return; }
+  if (dropToDay(info, day)) { save(); saveCustom(); renderKeepScroll(); }
+  else render();
+}
+
 /* ---------- 2순위 선택지 지역 필터 (지역이 2곳 이상 섞였을 때만) ---------- */
 function optRchipsHTML(d, opts) {
   const seen = [];
@@ -1575,22 +1688,31 @@ function dayHTML(d) {
 
 /* ---------- overview ---------- */
 function overviewHTML() {
-  let h = '<div class="ovhint">👆 일정을 누르면 상세 정보(사진·가격·지도)가 열려요 · 일자별 탭에서 시간을 눌러 시각을 바꿀 수 있어요</div>';
+  let h = '<div class="ovhint">👆 일정을 누르면 상세 정보(사진·가격·지도) · ⋮⋮ 끌어서 순서·날짜 이동 · ⋯ 눌러 이동·삭제</div>';
   DAYS.forEach(d => {
     const list = entries(d);
-    h += '<div class="ovd"><div class="ovh"><b>' + d.n + '일차</b><span>' + esc(d.date) + ' · ' + esc(d.title) + '</span>' +
+    h += '<div class="ovd" data-ovd="' + d.n + '"><div class="ovh"><b>' + d.n + '일차</b><span>' + esc(d.date) + ' · ' + esc(d.title) + '</span>' +
       '<div class="v">' + (dayTotal(d) ? thb(dayTotal(d)) + krBlk(dayTotal(d)) : '–') + '</div></div>';
     h += list.map(e => {
       const o = e.o;
       const tag = e.fix ? (o.icon ? o.icon + ' ' : '') : (e.kind === 'moved' ? '↪ ' : e.kind === 'copied' ? '➕ '
         : e.kind === 'custom' ? '🧭 ' : (o.star === 1 ? '⭐ ' : '❤︎ '));
+      /* 고정(항공·숙소) 줄만 › 화살표, 나머지는 ⋯ 이동·삭제 메뉴 + ⋮⋮ 드래그 핸들 */
+      const right = e.fix
+        ? '<div class="chev" aria-hidden="true">›</div>'
+        : '<div class="ova"><button type="button" class="ovm" data-ovmore="1" aria-haspopup="true" aria-label="' +
+            esc(o.name) + ' ' + d.n + '일차 이동·삭제">⋯</button>' +
+          '<div class="drh" role="button" aria-label="끌어서 순서·날짜 이동" title="끌어서 순서·날짜 이동"><span>⋮⋮</span></div></div>';
       return '<div class="ovr' + (e.fix ? ' fx' : '') + '" data-ovkey="' + esc(e.k) + '" data-ovday="' + d.n +
-        '" data-ovinfo="' + ((!e.fix && o.info) ? '1' : '') + '">' +
+        '" data-ovkind="' + esc(e.kind || '') + '" data-oveid="' + esc(e.kind ? o.id : '') + '"' +
+        (e.kind === 'copied' ? ' data-ovaddid="' + esc(e.addId) + '"' : '') +
+        (e.kind === 'custom' ? ' data-ovcid="' + esc(e.cid) + '"' : '') +
+        ' data-ovinfo="' + ((!e.fix && o.info) ? '1' : '') + '">' +
         '<div class="t">' + esc(eTime(e)) + '</div>' +
         '<div class="n">' + (e.fix ? '' : roleChip(o, eTime(e), d.n)) + '<span class="ovt">' + tag + esc(o.name) + '</span>' +
         areaPill(o) + '</div>' +
         '<div class="c">' + (e.fix ? '' : (costOf(o) ? thb(costOf(o) * state.pax) + krOf(costOf(o) * state.pax) : '무료')) + '</div>' +
-        '<div class="chev" aria-hidden="true">›</div></div>';
+        right + '</div>';
     }).join('');
     if (trOn() && trDay(d)) {
       h += '<div class="ovr tr"><div class="t"></div><div class="n">🚕 예상 교통비</div>' +
@@ -1631,13 +1753,21 @@ function render() {
     view.innerHTML = dayHTML(d);
   }
   krwify(view);                                /* 💱 바트 옆에 원화 병기 */
+  closeOvPop();                                /* 다시 그러면 열려 있던 ⋯ 메뉴는 닫는다 */
 }
 
 /* ---------- drag & drop : 카드 순서 변경 · 다른 날 탭으로 이동 ---------- */
 const DG = { st: null, el: null, key: '', day: '', kind: '', eid: '', addId: '', cid: '',
-             active: false, tab: null, idx: null, line: null };
+             active: false, tab: null, idx: null, line: null, ov: false, dropDay: null };
 
-function dgNodes() { return Array.prototype.slice.call(document.querySelectorAll('#view .ent[data-key]')); }
+/* 같은 날 안의 카드들 — 전체 보기는 지금 보고 있는 일차 카드(.ovd) 안으로만 한정한다 */
+function dgNodes() {
+  if (DG.ov && DG.el) {
+    const g = DG.el.closest('.ovd');
+    if (g) return Array.prototype.slice.call(g.querySelectorAll('.ovr[data-ovkey]'));
+  }
+  return Array.prototype.slice.call(document.querySelectorAll('#view .ent[data-key]'));
+}
 function dgLine() {
   if (!DG.line) { DG.line = document.createElement('div'); DG.line.className = 'dropline'; document.body.appendChild(DG.line); }
   return DG.line;
@@ -1667,6 +1797,7 @@ function dgTabAt(x, y) {
 
 /* 드롭 위치: 카드들의 세로 중간선을 기준으로 삽입 인덱스를 계산 */
 function dgDropAt(y) {
+  if (DG.ov) return dgDropAtOv(y);
   const host = document.getElementById('view').getBoundingClientRect();
   const els = dgNodes().filter(n => n !== DG.el);
   let idx = els.length, top = null;
@@ -1678,20 +1809,58 @@ function dgDropAt(y) {
   return { idx: idx, y: Math.round(top - 2), left: Math.round(host.left + 1), width: Math.round(host.width - 2) };
 }
 
+/* 전체 보기 드롭 위치 — 가장 가까운 일차 카드를 찾아 그 안의 삽입 위치를 돌려준다.
+   다른 일차 카드 위에 놓으면 그 날짜로 이동, 같은 일차 안이면 순서 변경. */
+function dgDropAtOv(y) {
+  const groups = Array.prototype.slice.call(document.querySelectorAll('#view .ovd[data-ovd]'));
+  if (!groups.length) return { idx: null, y: 0, left: 0, width: 0, day: null };
+  let g = null, best = 1e9;
+  groups.forEach(el => {
+    const r = el.getBoundingClientRect();
+    const d = y < r.top ? r.top - y : (y > r.bottom ? y - r.bottom : 0);
+    if (d < best) { best = d; g = el; }
+  });
+  if (!g) return { idx: null, y: 0, left: 0, width: 0, day: null };
+  const gr = g.getBoundingClientRect();
+  const els = Array.prototype.slice.call(g.querySelectorAll('.ovr[data-ovkey]')).filter(n => n !== DG.el);
+  let idx = els.length, top = null;
+  for (let i = 0; i < els.length; i++) {
+    const r = els[i].getBoundingClientRect();
+    if (y < r.top + r.height / 2) { idx = i; top = r.top; break; }
+  }
+  if (top == null) top = els.length ? els[els.length - 1].getBoundingClientRect().bottom : gr.bottom - 8;
+  return { idx: idx, y: Math.round(top - 2), left: Math.round(gr.left + 1), width: Math.round(gr.width - 2),
+           day: Number(g.dataset.ovd) };
+}
+
+/* 끌어서 화면 가장자리에 닿으면 자동 스크롤 — 전체 보기에서 멀리 있는 일차 카드로도 옮길 수 있게 */
+function dgAutoScroll(y) {
+  const vh = window.innerHeight, edge = 56;
+  let d = 0;
+  if (y < edge) d = -Math.min(20, Math.ceil((edge - y) / 3));
+  else if (y > vh - edge) d = Math.min(20, Math.ceil((y - (vh - edge)) / 3));
+  if (d) { try { window.scrollBy(0, d); } catch (e) {} }
+}
+
 function dgDown(target, x, y, id) {
   const h = target && target.closest ? target.closest('.drh') : null;
   if (!h || DG.st || DG.active) return false;
-  const ent = h.closest('.ent');
-  if (!ent || !ent.closest('#view') || !ent.dataset.key || ent.classList.contains('fix')) return false;
+  const ent = h.closest('.ent, .ovr[data-ovkey]');
+  if (!ent || !ent.closest('#view')) return false;
+  if (ent.classList.contains('fix') || ent.classList.contains('fx')) return false;
+  const ov = ent.classList.contains('ovr');
+  const key = ov ? ent.dataset.ovkey : ent.dataset.key;
+  if (!key) return false;
   DG.el = ent;
-  DG.key = ent.dataset.key;
-  DG.day = ent.dataset.day;
-  DG.kind = ent.dataset.kind || '';
-  DG.eid = ent.dataset.eid || '';
-  DG.addId = ent.dataset.addid || '';
-  DG.cid = ent.dataset.cid || '';
-  DG.active = false; DG.idx = null;
-  DG.st = { x: x, y: y, id: id };
+  DG.ov = ov;
+  DG.key = key;
+  DG.day = ov ? ent.dataset.ovday : ent.dataset.day;
+  DG.kind = ov ? (ent.dataset.ovkind || '') : (ent.dataset.kind || '');
+  DG.eid = ov ? (ent.dataset.oveid || '') : (ent.dataset.eid || '');
+  DG.addId = ov ? (ent.dataset.ovaddid || '') : (ent.dataset.addid || '');
+  DG.cid = ov ? (ent.dataset.ovcid || '') : (ent.dataset.cid || '');
+  DG.active = false; DG.idx = null; DG.dropDay = null;
+  DG.st = { x: x, y: y, id: id, sy: window.scrollY || window.pageYOffset || 0 };
   ent.classList.add('grabbing');
   return true;
 }
@@ -1699,25 +1868,29 @@ function dgDown(target, x, y, id) {
 function dgMove(x, y, id) {
   if (!DG.st || !DG.el) return false;
   if (id != null && DG.st.id != null && id !== DG.st.id) return false;
-  const dx = x - DG.st.x, dy = y - DG.st.y;
+  const dx = x - DG.st.x;
+  const sy = window.scrollY || window.pageYOffset || 0;
+  const dy = y - DG.st.y + (sy - DG.st.sy);      /* 끌면서 화면이 스크롤되면 그만큼 보정 */
   if (!DG.active) {
     if (Math.abs(dx) + Math.abs(dy) < 5) return false;
     DG.active = true;
     DG.el.classList.add('dragging');
     try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
   }
-  DG.el.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0)';
+  DG.el.style.transform = 'translate3d(' + (DG.ov ? 0 : dx) + 'px,' + dy + 'px,0)';   /* 전체 보기 줄은 세로로만 따라온다 */
+  if (DG.ov) dgAutoScroll(y);          /* 전체 보기에서만 — 일차 카드가 여러 장이라 멀리까지 끌 수 있게 */
   const b = dgTabAt(x, y);
   if (b) {
     DG.el.classList.add('overtab');
     if (DG.tab !== b) { dgTabClear(); DG.tab = b; b.classList.add('dropon'); }
-    dgHideLine(); DG.idx = null;
+    dgHideLine(); DG.idx = null; DG.dropDay = null;
     return true;
   }
   DG.el.classList.remove('overtab');
   dgTabClear();
   const r = dgDropAt(y);
   DG.idx = r.idx;
+  DG.dropDay = r.day != null ? r.day : null;
   const ln = dgLine();
   ln.style.display = 'block';
   ln.style.top = r.y + 'px';
@@ -1730,12 +1903,16 @@ function dgReset() {
   dgTabClear(); dgHideLine();
   if (DG.el) { DG.el.style.transform = ''; DG.el.classList.remove('dragging', 'grabbing', 'overtab'); }
   DG.st = null; DG.el = null; DG.active = false; DG.idx = null; DG.key = ''; DG.day = ''; DG.kind = ''; DG.eid = ''; DG.addId = ''; DG.cid = '';
+  DG.ov = false; DG.dropDay = null;
 }
 
 function dgUp() {
   if (!DG.st) return;
   const wasActive = DG.active, tab = DG.tab, idx = DG.idx;
+  const wasOv = DG.ov, dropDay = DG.dropDay;
   const info = { day: DG.day, kind: DG.kind, eid: DG.eid, addId: DG.addId, cid: DG.cid, key: DG.key };
+  /* 다시 그리기 전에 같은 일차 카드의 순서(키)를 잡아 둔다 */
+  const keysNow = dgNodes().map(n => n.dataset.key || n.dataset.ovkey).filter(k => k && k !== info.key);
   dgReset();
   if (!wasActive) return;
   if (tab) {
@@ -1746,10 +1923,14 @@ function dgUp() {
     return;
   }
   if (idx != null) {
-    const keys = dgNodes().map(n => n.dataset.key).filter(k => k && k !== info.key);
-    keys.splice(Math.max(0, Math.min(idx, keys.length)), 0, info.key);
+    /* 전체 보기에서 다른 일차 카드 위에 놓으면 그 날짜로 이동 (같은 일차면 아래 순서 변경) */
+    if (wasOv && dropDay != null && String(dropDay) !== String(info.day)) {
+      if (dropToDay(info, Number(dropDay))) { save(); saveCustom(); renderKeepScroll(); }
+      return;
+    }
+    keysNow.splice(Math.max(0, Math.min(idx, keysNow.length)), 0, info.key);
     dropOv(info.kind, info.eid, info.addId, info.cid);
-    state.orders[info.day] = keys;
+    state.orders[info.day] = keysNow;
     save(); render();
     toast('순서를 바꿨어요');
   }
@@ -2090,6 +2271,17 @@ document.addEventListener('click', e => {
 }, true);
 
 document.addEventListener('click', e => {
+  /* 전체 보기 줄의 ⋯ 메뉴 — 날짜 이동·삭제 */
+  const omo = e.target.closest ? e.target.closest('[data-ovmore]') : null;
+  if (omo) {
+    e.preventDefault(); e.stopPropagation();
+    openOvPop(omo, omo.closest('.ovr'));
+    return;
+  }
+  const ovd = e.target.closest ? e.target.closest('[data-ovdel]') : null;
+  if (ovd) { e.preventDefault(); e.stopPropagation(); ovDel(Number(ovd.dataset.ovdel)); return; }
+  const ovm = e.target.closest ? e.target.closest('[data-ovmv]') : null;
+  if (ovm) { e.preventDefault(); e.stopPropagation(); ovMove(Number(ovm.dataset.ovmv)); return; }
   /* 🕒 카드의 시간을 누르면 그 자리에서 시각 바꾸기 */
   const tmb = e.target.closest ? e.target.closest('[data-tedit]') : null;
   if (tmb) {
@@ -2098,7 +2290,8 @@ document.addEventListener('click', e => {
     openTimeSheet(findEntry(tmb.dataset.teday, tmb.dataset.tedit), d0);
     return;
   }
-  /* 📖 전체 보기에서 일정을 누르면 상세(정보카드 또는 간단 정보 시트) */
+  /* 📖 전체 보기에서 일정을 누르면 상세(정보카드 또는 간단 정보 시트) — ⋯ 메뉴·드래그 핸들은 제외 */
+  if (e.target.closest && e.target.closest('.ova')) { e.preventDefault(); return; }
   const ovr = e.target.closest ? e.target.closest('.ovr[data-ovkey]') : null;
   if (ovr) {
     e.preventDefault();
@@ -2123,6 +2316,7 @@ document.addEventListener('click', e => {
     return;
   }
   if (!(e.target.closest && e.target.closest('#rolePop'))) closeRolePop();
+  if (!(e.target.closest && e.target.closest('#ovPop'))) closeOvPop();
   const vb = e.target.closest('[data-variant]');
   if (vb) {
     e.preventDefault();
@@ -2135,8 +2329,13 @@ document.addEventListener('click', e => {
     e.preventDefault();
     const id = t.dataset.toggle;
     const dn = Number(t.dataset.tday) || (byId[id] ? byId[id].homeDay : 1);
-    toggleInDay(id, dn);
-    if (t.classList.contains('delbtn')) toast(dn + '일차에서 삭제 · ➕ 다른 날·뺀 장소에 있음');
+    if (t.classList.contains('delbtn')) {
+      const snap = snapState();
+      toggleInDay(id, dn);
+      toastUndo(dn + '일차에서 삭제', () => restoreState(snap));
+    } else {
+      toggleInDay(id, dn);
+    }
     return;
   }
   const ua = e.target.closest('[data-unadd]');
@@ -2265,6 +2464,9 @@ document.addEventListener('scroll', () => {
   });
 }, true);
 window.addEventListener('resize', closeRolePop);
+/* ⋯ 메뉴는 스크롤·크기 변경 때 닫는다 (엉뚱한 위치에 떠 있지 않게) */
+document.addEventListener('scroll', () => { if (ovPopEl && !ovPopEl.hidden) closeOvPop(); }, true);
+window.addEventListener('resize', closeOvPop);
 
 /* 🕒 시각 시트 · 📖 상세 시트 버튼 */
 document.getElementById('timeSave').addEventListener('click', saveTime);
@@ -2296,11 +2498,33 @@ document.getElementById('resetBtn').addEventListener('click', () => {
 });
 
 const toastEl = document.getElementById('toast');
-let toastT = null;
-function toast(msg) {
-  toastEl.textContent = msg; toastEl.classList.add('on');
-  clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 1900);
+const toastMsgEl = document.getElementById('toastMsg');
+const toastActEl = document.getElementById('toastAct');
+let toastT = null, toastUndoFn = null;
+function toastHide() {
+  toastEl.classList.remove('on', 'act');
+  toastActEl.hidden = true; toastUndoFn = null;
 }
+function toast(msg) {
+  clearTimeout(toastT);
+  toastMsgEl.textContent = msg; toastActEl.hidden = true; toastUndoFn = null;
+  toastEl.classList.remove('act'); toastEl.classList.add('on');
+  toastT = setTimeout(toastHide, 1900);
+}
+/* 🗑 삭제 토스트에 실행취소 버튼 — 누르면 삭제 전 상태로 되돌린다 */
+function toastUndo(msg, fn) {
+  clearTimeout(toastT);
+  toastMsgEl.textContent = msg; toastUndoFn = fn || null;
+  toastActEl.hidden = !fn;
+  toastEl.classList.toggle('act', !!fn); toastEl.classList.add('on');
+  toastT = setTimeout(toastHide, 6000);
+}
+toastActEl.addEventListener('click', ev => {
+  ev.preventDefault(); ev.stopPropagation();
+  const fn = toastUndoFn;
+  toastHide();
+  if (fn) fn();
+});
 
 /* ---------- copy ---------- */
 function planText() {
