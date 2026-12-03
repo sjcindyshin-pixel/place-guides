@@ -789,8 +789,8 @@ function wonSeq(seq) {
 function convBaht(txt) {
   txt = txt.replace(/([\d,]+(?:\s*[~–-]\s*[\d,]+)*)(\s?)฿(\+)?(?![\d,])/g, (m, seq, sp, plus) =>
     seq + sp + '฿' + (plus || '') + '\u0001₩' + wonSeq(seq) + (plus ? '+' : '') + '\u0001');
-  txt = txt.replace(/฿(\s?)([\d,]+(?:(?:\s*[~\/–]\s*|\s*-\s*)[\d,]+)*)(\s*~)?(\+\+)?/g, (m, sp, seq, tilde, plus) =>
-    '฿' + sp + seq + (tilde || '') + (plus || '') + '\u0001₩' + wonSeq(seq) + (tilde ? '~' : '') + (plus ? '+' : '') + '\u0001');
+  txt = txt.replace(/฿(\s?)([\d,]+(?:(?:\s*[~\/–]\s*|\s*-\s*)[\d,]+)*)(\s*~)?(\+\+)?/g, (m, sp, seq, tilde, plus, off, str) =>
+    '฿' + sp + seq + (tilde || '') + (plus || '') + '\u0001₩' + wonSeq(seq) + (tilde ? '~' : '') + (plus ? '+' : '') + '\u0001' + (str.charAt(off + m.length) === '(' ? ' ' : ''));
   return txt;
 }
 function krwify(root) {

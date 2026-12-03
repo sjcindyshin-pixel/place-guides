@@ -2506,8 +2506,9 @@ footer b{color:#1f2733}
       });
     /* ฿1,000 · ฿80~105 · ฿300/450/600 · ฿450~ · ฿890++ */
     txt = txt.replace(/฿(\s?)([\d,]+(?:(?:\s*[~\/–]\s*|\s*-\s*)[\d,]+)*)(\s*~)?(\+\+)?/g,
-      function(m, sp, seq, tilde, plus){
-        return '฿' + sp + seq + (tilde||'') + (plus||'') + MARK + '₩' + wonSeq(seq) + (tilde?'~':'') + (plus?'+':'') + MARK;
+      function(m, sp, seq, tilde, plus, off, str){
+        var tail = (str.charAt(off + m.length) === '(') ? ' ' : '';   /* ฿1,599(정가 2,000) → (₩…) (정가 2,000) */
+        return '฿' + sp + seq + (tilde||'') + (plus||'') + MARK + '₩' + wonSeq(seq) + (tilde?'~':'') + (plus?'+':'') + MARK + tail;
       });
     return txt;
   }
