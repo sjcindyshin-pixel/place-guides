@@ -135,6 +135,10 @@ header.scrolled{box-shadow:0 6px 18px -14px rgba(16,24,40,.5)}
 footer{margin:18px 4px 0;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--line);
  font-size:12.5px;color:#4d5462;line-height:1.65}
 footer h4{margin:0 0 6px;font-size:13px}
+/* 💱 바트(฿) 옆에 원화(₩) 병기 — 1฿ ≈ 39원 */
+.krw{font-size:.85em;font-weight:700;color:#8a7a66;letter-spacing:0;white-space:nowrap}
+.b .krw,.chip .krw{color:#6b7280}
+.rate{margin:3px 14px 1px;font-size:11px;color:#8d95a3;font-weight:700;letter-spacing:-.1px;text-align:right}
 footer details{margin-top:10px}
 footer summary{cursor:pointer;font-weight:800;color:#1f2733}
 footer p{margin:6px 0 0}
@@ -289,6 +293,7 @@ footer b{color:#1f2733}
   <div class="row wrap" id="rowR" hidden aria-label="권역"><button class="chip on" data-r="all" type="button">전체 <i>0</i></button><button class="chip" data-r="1" type="button">프롬퐁·통로·에까마이 <i>0</i></button><button class="chip" data-r="2" type="button">아속·나나·수쿰빗 <i>0</i></button><button class="chip" data-r="3" type="button">시암·칫롬·룸피니 <i>0</i></button><button class="chip" data-r="4" type="button">올드타운·차이나타운·리버사이드 <i>0</i></button><button class="chip" data-r="5" type="button">아리·짜뚜짝·교외/기타 <i>0</i></button></div>
   <div class="row" id="rowT" aria-label="종류"><button class="chip on" data-t="all" type="button">전체 <i>0</i></button><button class="chip" data-t="thai" type="button">🍲 태국식 <i>0</i></button><button class="chip" data-t="west" type="button">🍝 브런치·양식 <i>0</i></button><button class="chip" data-t="spa" type="button">💆 마사지·스파 <i>0</i></button><button class="chip" data-t="cafe" type="button">☕ 카페·디저트 <i>0</i></button><button class="chip" data-t="bar" type="button">🍸 바·루프탑 <i>0</i></button><button class="chip" data-t="shop" type="button">🛍️ 쇼핑·스팟 <i>0</i></button></div>
   <div class="row" id="rowP" aria-label="가격대"><button class="chip on" data-p="all" type="button">전체 <i>0</i></button><button class="chip" data-p="p1" type="button">💵 ~300฿ <i>0</i></button><button class="chip" data-p="p2" type="button">💵 300~800฿ <i>0</i></button><button class="chip" data-p="p3" type="button">💵 800~1,500฿ <i>0</i></button><button class="chip" data-p="p4" type="button">💵 1,500฿+ <i>0</i></button></div>
+  <div class="rate" id="fxNote">💱 1฿ ≈ 39원 기준 · 가격 옆 원화는 참고 금액이에요</div>
 </header>
 <main>
 <section data-r="1">
@@ -1767,7 +1772,7 @@ footer b{color:#1f2733}
 <p><b>즐겨찾기·2순위·숨기기</b> — 카드 사진 왼쪽 아래 <b>☆</b> 1순위 즐겨찾기(★)와 <b>♡</b> 2순위 하트(♥)가 따로 저장되고, 상단 <b>⭐ 1순위</b> · <b>❤️ 2순위</b>로 각각 모아 볼 수 있어요. <b>✕</b>를 누르면 그 장소가 목록에서 숨겨지고, 페이지 아래 <b>‘숨긴 장소 다시 보기’</b>로 되살릴 수 있습니다. 즐겨찾기·숨김은 이 기기 브라우저에만 저장됩니다.</p>
 <p><b>📋 내 픽 복사</b> — 상단 <b>📋 내 픽 복사</b> 버튼을 누르면 담아 둔 <b>⭐ 1순위</b>·<b>❤️ 2순위</b> 장소를 권역·카테고리·메모와 함께 텍스트로 복사합니다. 메시지나 메모 앱에 붙여넣어 쓸 수 있어요.</p>
 <details><summary>가격·영업시간 주의사항</summary>
-<p>가격은 2025~2026년 매장 공식 메뉴·배달 메뉴·Wongnai/미쉐린·각 샵 공식 사이트·Google Maps 확인값(THB)이고, <b>++</b>는 서비스 10%·VAT 7% 별도입니다. 지점·시기에 따라 달라질 수 있습니다.</p>
+<p>가격은 2025~2026년 매장 공식 메뉴·배달 메뉴·Wongnai/미쉐린·각 샵 공식 사이트·Google Maps 확인값(THB)이고, <b>++</b>는 서비스 10%·VAT 7% 별도입니다. 지점·시기에 따라 달라질 수 있습니다. 가격 옆에 함께 적은 원화(₩)는 2026-12-03 환율 1฿ = 38.97원을 반올림한 <b>1฿ ≈ 39원</b> 기준의 참고 금액입니다. Klook처럼 이미 원화로만 적힌 가격은 그대로 두었습니다.</p>
 <p>‘영업 확인 필요’ 표시: <b>Ok สเต็กพรีเมียม</b>은 Google 지도에 영구 종료로 표시되지만 최근 리스팅은 영업 중이라 정보가 엇갈립니다(가격 미확인).</p>
 <p>‘일시 휴업/영구 폐업’ 표시는 Google Maps 상태 기준 — dash.space·Destiny @Songwat·AP Cafe Bkk·The T’s Room 56은 일시 휴업, Sessions Bangkok은 영구 폐업입니다.</p>
 <p>THE QUEEN SALON &amp; SPA는 마사지샵이 아니라 헤어살롱+헤드스파이고, LeLé Studio는 원 목록에 카페로 분류돼 있지만 실제로는 태국식 헤어·두피 스파입니다.</p>
@@ -2477,6 +2482,66 @@ footer b{color:#1f2733}
     if(pr.q){ q.value=pr.q; setQ(pr.q); }
   })();
   window.__ok=true;
+})();
+</script>
+<script>
+/* ---------- 💱 바트(฿) 금액 옆에 원화(₩) 병기 · 1฿ ≈ 39원 (2026-12-03 기준) ----------
+   카드 가격·필터 칩·가격대 범례·푸터 안내까지 화면에 보이는 ฿ 표기를 한 번에 훑어
+   바로 뒤에 (₩…)를 붙인다. 이미 원화(₩)로만 적힌 Klook 가격은 건드리지 않는다. */
+(function(){
+  var FX = 39;                                  /* 2026-12-03 1 THB = 38.97원 → 39원 */
+  var MARK = '\u0001';
+  function toNum(s){ return parseInt(String(s).replace(/,/g,''),10); }
+  function wonNum(s){ return Math.round(toNum(s)*FX).toLocaleString('en-US'); }
+  function wonSeq(seq){
+    return seq.split(/(\s*[~\/–]\s*)/).map(function(p){
+      return /^[\d,]+$/.test(p) ? wonNum(p) : p.replace(/\s+/g,'');
+    }).join('');
+  }
+  function conv(txt){
+    /* 숫자가 앞에 오는 가격대: ~300฿ · 300~800฿ · 800~1,500฿ · 1,500฿+ */
+    txt = txt.replace(/([\d,]+(?:\s*[~–-]\s*[\d,]+)*)(\s?)฿(\+)?(?![\d,])/g,
+      function(m, seq, sp, plus){
+        return seq + sp + '฿' + (plus||'') + MARK + '₩' + wonSeq(seq) + (plus?'+':'') + MARK;
+      });
+    /* ฿1,000 · ฿80~105 · ฿300/450/600 · ฿450~ · ฿890++ */
+    txt = txt.replace(/฿(\s?)([\d,]+(?:(?:\s*[~\/–]\s*|\s*-\s*)[\d,]+)*)(\s*~)?(\+\+)?/g,
+      function(m, sp, seq, tilde, plus){
+        return '฿' + sp + seq + (tilde||'') + (plus||'') + MARK + '₩' + wonSeq(seq) + (tilde?'~':'') + (plus?'+':'') + MARK;
+      });
+    return txt;
+  }
+  function collect(node, out){
+    var kids = node.childNodes, i, k;
+    for(i=0;i<kids.length;i++){
+      k = kids[i];
+      if(k.nodeType===3){
+        if(k.nodeValue.indexOf('฿')>=0) out.push(k);
+      } else if(k.nodeType===1){
+        var tg = k.tagName, cn = String(k.className||'');
+        if(tg==='SCRIPT'||tg==='STYLE'||tg==='TEXTAREA'||tg==='NOSCRIPT') continue;
+        if(cn.indexOf('krw')>=0 || cn.indexOf('rate')>=0 || k.id==='fxNote') continue;
+        collect(k, out);
+      }
+    }
+  }
+  function run(){
+    var nodes = [], i, txt, parts, frag, j, sp, node;
+    try{ collect(document.body, nodes); }catch(e){ return; }
+    for(i=0;i<nodes.length;i++){
+      node = nodes[i]; txt = node.nodeValue;
+      txt = conv(txt);
+      if(txt.indexOf(MARK)<0) continue;
+      parts = txt.split(MARK);
+      frag = document.createDocumentFragment();
+      for(j=0;j<parts.length;j++){
+        if(j%2){ sp = document.createElement('span'); sp.className='krw'; sp.textContent=' ('+parts[j]+')'; frag.appendChild(sp); }
+        else if(parts[j]){ frag.appendChild(document.createTextNode(parts[j])); }
+      }
+      node.parentNode.replaceChild(frag, node);
+    }
+  }
+  run();
 })();
 </script>
 </body>
