@@ -301,6 +301,8 @@ footer b{color:#1f2733}
 .top h1{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 💱 환율 안내 줄 — 글씨를 키워도 한 줄에 고정하지 않고 접히게 (가로 넘침 방지) */
 #fxNote{white-space:normal;display:block;flex:none}
+/* 📖 정보카드 배지는 통째로 — 긴 이름에서 낱말 중간에 끊기지 않게 */
+.card.pin h3::after{white-space:nowrap}
 /* 🔠 상단 바는 한 줄을 지키려고 배율 상한(1.25)을 둔다 — 본문은 100~145% 그대로 */
 .top .back{font-size:calc(12px*min(var(--fs),1.25))}
 .top h1{font-size:calc(16px*min(var(--fs),1.25))}
