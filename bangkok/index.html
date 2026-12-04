@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>방콕 저장 가이드 · 152곳</title>
+<title>방콕 저장 가이드 · 162곳</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="방콕 즐겨찾기">
@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=2">
 <style>
-:root{--bg:#f5f5f7;--card:#fff;--ink:#14161a;--sub:#646b78;--line:#e4e6ec;--dark:#14161a}
+:root{--fs:1;--bg:#f5f5f7;--card:#fff;--ink:#14161a;--sub:#646b78;--line:#e4e6ec;--dark:#14161a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
- font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ font:calc(16px*var(--fs))/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
  padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 /* 검색창만 화면 위에 붙고, 칩 줄은 페이지와 함께 스크롤된다 */
 .stickyhead{position:-webkit-sticky;position:sticky;top:0;z-index:30;
@@ -27,37 +27,37 @@ header{background:var(--bg);border-bottom:1px solid var(--line);padding:0 0 2px}
 .top{display:flex;align-items:center;gap:8px;padding:1px 14px 5px}
 .top .back{flex:0 0 auto;display:inline-flex;align-items:center;height:26px;padding:0 9px;
  border-radius:999px;background:#fff;border:1px solid var(--line);color:#39404d;
- font-size:12px;font-weight:800;letter-spacing:-.2px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+ font-size:calc(12px*var(--fs));font-weight:800;letter-spacing:-.2px;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .top .back:active{background:#eceef3}
-.top h1{font-size:16px;margin:0;letter-spacing:-.3px;font-weight:800}
-.top .cnt{margin-left:auto;font-size:12.5px;color:var(--sub);font-weight:700}
+.top h1{font-size:calc(16px*var(--fs));margin:0;letter-spacing:-.3px;font-weight:800}
+.top .cnt{margin-left:auto;font-size:calc(12.5px*var(--fs));color:var(--sub);font-weight:700}
 .search{display:flex;align-items:center;gap:7px;margin:0 12px 3px;padding:0 11px;height:40px;
  background:#fff;border:1px solid var(--line);border-radius:12px}
-.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px;color:var(--ink);
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:calc(16px*var(--fs));color:var(--ink);
  font-family:inherit;padding:0}
 .search input::-webkit-search-cancel-button{display:none}
 .search .ic{font-size:15px;opacity:.55}
 .search button[hidden]{display:none}
 .search button{border:0;background:#eceef3;color:#56606f;width:22px;height:22px;border-radius:50%;
- font-size:12px;line-height:1;display:grid;place-items:center;padding:0;font-weight:700}
+ font-size:calc(12px*var(--fs));line-height:1;display:grid;place-items:center;padding:0;font-weight:700}
 .row{display:flex;gap:6px;overflow-x:auto;padding:4px 12px;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain;
  -webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 .row::-webkit-scrollbar{display:none}
 .row.wrap{flex-wrap:wrap;overflow:visible;touch-action:auto;overscroll-behavior-x:auto;scroll-behavior:auto}
-.row.wrap .chip{padding:5px 9px;font-size:12.5px;gap:3px}
+.row.wrap .chip{padding:5px 9px;font-size:calc(12.5px*var(--fs));gap:3px}
 .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;
- border:1px solid var(--line);background:#fff;color:#39404d;font-size:13px;font-weight:700;
+ border:1px solid var(--line);background:#fff;color:#39404d;font-size:calc(13px*var(--fs));font-weight:700;
  font-family:inherit;white-space:nowrap}
-.chip i{font-style:normal;font-size:11px;color:#8d95a3;font-weight:800}
+.chip i{font-style:normal;font-size:calc(11px*var(--fs));color:#8d95a3;font-weight:800}
 .chip.on{background:var(--dark);border-color:var(--dark);color:#fff}
 .chip.on i{color:#aeb6c4}
 main{padding:0 12px}
 section{margin:0 0 6px}
 section[hidden]{display:none}
 .sech{display:flex;align-items:baseline;gap:7px;margin:16px 4px 9px}
-.sech h2{font-size:15px;margin:0;letter-spacing:-.3px}
-.sech span{font-size:11.5px;color:var(--sub)}
-.sech em{margin-left:auto;font-style:normal;font-size:12px;color:var(--sub);font-weight:700}
+.sech h2{font-size:calc(15px*var(--fs));margin:0;letter-spacing:-.3px}
+.sech span{font-size:calc(11.5px*var(--fs));color:var(--sub)}
+.sech em{margin-left:auto;font-style:normal;font-size:calc(12px*var(--fs));color:var(--sub);font-weight:700}
 .card{background:var(--card);border:1px solid #eceef2;border-radius:16px;overflow:hidden;
  margin:0 0 11px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 20px -16px rgba(16,24,40,.35)}
 .card[hidden]{display:none}
@@ -69,7 +69,7 @@ section[hidden]{display:none}
 .gal .track::-webkit-scrollbar{display:none}
 .gal img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;
  scroll-snap-align:center;scroll-snap-stop:always;background:#e2e5ea}
-.gal .cnt{position:absolute;right:9px;bottom:9px;font-size:11px;font-weight:800;letter-spacing:.3px;
+.gal .cnt{position:absolute;right:9px;bottom:9px;font-size:calc(11px*var(--fs));font-weight:800;letter-spacing:.3px;
  color:#fff;background:rgba(15,23,42,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
  padding:3px 8px;border-radius:999px;pointer-events:none}
 .gal .dots{position:absolute;left:0;right:0;bottom:9px;display:flex;justify-content:center;gap:5px;
@@ -80,16 +80,16 @@ section[hidden]{display:none}
 .gal.none{display:flex;align-items:center;justify-content:center;gap:10px;height:104px;background:#eef0f4}
 .gal.none .ph{font-size:22px;background:#fff;width:42px;height:42px;border-radius:13px;
  display:grid;place-items:center;box-shadow:0 2px 8px rgba(16,24,40,.08)}
-.gal.none .nlab{font-size:12.5px;font-weight:700;color:#8d95a3;letter-spacing:-.2px}
-.num,.stat{position:absolute;top:9px;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;
+.gal.none .nlab{font-size:calc(12.5px*var(--fs));font-weight:700;color:#8d95a3;letter-spacing:-.2px}
+.num,.stat{position:absolute;top:9px;font-size:calc(11.5px*var(--fs));font-weight:800;padding:3px 8px;border-radius:999px;
  color:#fff;letter-spacing:.3px;z-index:2}
 .num{left:9px;background:rgba(15,23,42,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .stat{right:9px;background:#b42318}
 .stat.soft{background:#b45309}
 .body{padding:12px 14px 13px}
-.card h3{margin:0 0 6px;font-size:16.5px;line-height:1.3;letter-spacing:-.35px}
+.card h3{margin:0 0 6px;font-size:calc(16.5px*var(--fs));line-height:1.3;letter-spacing:-.35px}
 .badges{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 9px}
-.b{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;background:#f1f2f6;color:#4d5462;
+.b{font-size:calc(11px*var(--fs));font-weight:700;padding:3px 7px;border-radius:6px;background:#f1f2f6;color:#4d5462;
  white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .b.r{background:#edf1ff;color:#3a4ea8}
 .b.t{color:#fff}
@@ -100,21 +100,21 @@ section[hidden]{display:none}
 .b.p3{background:#fff1e4;color:#a04a08}
 .b.p4{background:#fde9f1;color:#971a4f}
 .pr{margin:0 0 8px;background:#fff8ee;border:1px solid #ffe4c2;border-radius:9px;
- padding:6px 9px;font-size:12.5px;line-height:1.45;color:#7a4a10;overflow-wrap:anywhere}
+ padding:6px 9px;font-size:calc(12.5px*var(--fs));line-height:1.45;color:#7a4a10;overflow-wrap:anywhere}
 .price{margin:0 0 8px;background:#fff8ee;border:1px solid #ffe4c2;border-radius:10px;
- padding:8px 10px;font-size:13px;line-height:1.5;color:#7a4a10;overflow-wrap:anywhere}
-.price b{display:block;font-size:10.5px;letter-spacing:.4px;color:#c2410c;margin-bottom:2px;font-weight:800}
-.meta{margin:0 0 7px;font-size:12.5px;color:#4d5462;line-height:1.45;overflow-wrap:anywhere}
-.feat{margin:0;font-size:13.5px;color:#333b47;line-height:1.55;overflow-wrap:anywhere;
+ padding:8px 10px;font-size:calc(13px*var(--fs));line-height:1.5;color:#7a4a10;overflow-wrap:anywhere}
+.price b{display:block;font-size:calc(10.5px*var(--fs));letter-spacing:.4px;color:#c2410c;margin-bottom:2px;font-weight:800}
+.meta{margin:0 0 7px;font-size:calc(12.5px*var(--fs));color:#4d5462;line-height:1.45;overflow-wrap:anywhere}
+.feat{margin:0;font-size:calc(13.5px*var(--fs));color:#333b47;line-height:1.55;overflow-wrap:anywhere;
  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card.open .feat{-webkit-line-clamp:unset;display:block}
-.more{margin:6px 0 0;font-size:12px;color:#8d95a3;font-weight:700}
+.more{margin:6px 0 0;font-size:calc(12px*var(--fs));color:#8d95a3;font-weight:700}
 .map{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:11px;padding:12px;
- border-radius:12px;background:var(--dark);color:#fff;text-decoration:none;font-size:14.5px;
+ border-radius:12px;background:var(--dark);color:#fff;text-decoration:none;font-size:calc(14.5px*var(--fs));
  font-weight:800;letter-spacing:-.3px}
 .map:active{background:#000;transform:scale(.99)}
 .klook{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;padding:11px;
- border-radius:12px;background:#ff5722;color:#fff;text-decoration:none;font-size:14px;
+ border-radius:12px;background:#ff5722;color:#fff;text-decoration:none;font-size:calc(14px*var(--fs));
  font-weight:800;letter-spacing:-.3px}
 .klook:active{background:#e64a19;transform:scale(.99)}
 .mini .hd{display:flex;align-items:flex-start;gap:10px}
@@ -130,21 +130,21 @@ header.scrolled{box-shadow:0 6px 18px -14px rgba(16,24,40,.5)}
  display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s;
  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #top.show{opacity:1;pointer-events:auto}
-.empty{margin:36px 12px;text-align:center;color:var(--sub);font-size:14px;line-height:1.7}
-.empty b{display:block;font-size:30px;margin-bottom:6px}
+.empty{margin:36px 12px;text-align:center;color:var(--sub);font-size:calc(14px*var(--fs));line-height:1.7}
+.empty b{display:block;font-size:calc(30px*var(--fs));margin-bottom:6px}
 footer{margin:18px 4px 0;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--line);
- font-size:12.5px;color:#4d5462;line-height:1.65}
-footer h4{margin:0 0 6px;font-size:13px}
+ font-size:calc(12.5px*var(--fs));color:#4d5462;line-height:1.65}
+footer h4{margin:0 0 6px;font-size:calc(13px*var(--fs))}
 /* 💱 바트(฿) 옆에 원화(₩) 병기 — 1฿ ≈ 39원 */
 .krw{font-size:.85em;font-weight:700;color:#8a7a66;letter-spacing:0;white-space:nowrap}
 .b .krw,.chip .krw{color:#6b7280}
-.rate{margin:3px 14px 1px;font-size:11px;color:#8d95a3;font-weight:700;letter-spacing:-.1px;text-align:right}
+.rate{margin:3px 14px 1px;font-size:calc(11px*var(--fs));color:#8d95a3;font-weight:700;letter-spacing:-.1px;text-align:right}
 footer details{margin-top:10px}
 footer summary{cursor:pointer;font-weight:800;color:#1f2733}
 footer p{margin:6px 0 0}
 footer b{color:#1f2733}
 .tip{margin:10px 4px 0;padding:12px 14px;border-radius:14px;background:#eef4ff;border:1px solid #d8e4ff;
- font-size:12.5px;color:#28406e;line-height:1.6}
+ font-size:calc(12.5px*var(--fs));color:#28406e;line-height:1.6}
 /* --- 전체화면 라이트박스 --- */
 #lb{position:fixed;inset:0;z-index:60;background:#000;display:none;
  padding:0 0 env(safe-area-inset-bottom)}
@@ -152,8 +152,8 @@ footer b{color:#1f2733}
 .lbbar{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;gap:8px;
  padding:calc(8px + env(safe-area-inset-top)) 12px 8px;pointer-events:none;
  background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
-.lbbar span{color:#fff;font-size:13px;font-weight:800;letter-spacing:.3px}
-.lbbar .nm{font-size:12.5px;font-weight:600;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbbar span{color:#fff;font-size:calc(13px*var(--fs));font-weight:800;letter-spacing:.3px}
+.lbbar .nm{font-size:calc(12.5px*var(--fs));font-weight:600;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #lbx{margin-left:auto;pointer-events:auto;width:34px;height:34px;border-radius:50%;border:0;
  background:rgba(255,255,255,.16);color:#fff;font-size:16px;line-height:1;display:grid;place-items:center}
 .lbtrack{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
@@ -190,52 +190,52 @@ footer b{color:#1f2733}
 .restore{margin:4px 0 0}
 .restore[hidden]{display:none}
 .restore button{width:100%;padding:13px 12px;border:1px solid #e3e6ec;border-radius:14px;
- background:#fff;color:#39404d;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.2px}
+ background:#fff;color:#39404d;font-family:inherit;font-size:calc(13.5px*var(--fs));font-weight:800;letter-spacing:-.2px}
 .restore button:active{background:#f7f8fa}
 .restore b{color:#b42318}
 #toast{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;
  display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:14px;
- background:rgba(20,22,26,.95);color:#fff;font-size:13px;font-weight:700;
+ background:rgba(20,22,26,.95);color:#fff;font-size:calc(13px*var(--fs));font-weight:700;
  box-shadow:0 12px 30px -12px rgba(0,0,0,.6);opacity:0;transform:translateY(10px);
  transition:opacity .18s ease,transform .18s ease;pointer-events:none}
 #toast.on{opacity:1;transform:none;pointer-events:auto}
 #toast span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #toast button{margin-left:auto;flex:0 0 auto;border:0;border-radius:10px;padding:8px 12px;
- background:rgba(255,255,255,.18);color:#fff;font-family:inherit;font-size:13px;font-weight:800}
+ background:rgba(255,255,255,.18);color:#fff;font-family:inherit;font-size:calc(13px*var(--fs));font-weight:800}
 #toast button[hidden]{display:none}
 /* --- 개인 메모 --- */
 .chip.mm{background:#fffdf3;border-color:#efe2bd;color:#8a5300}
 .chip.mm i{color:#b58a2a}
 /* --- 일정표에서 넘어온 장소(?place=) --- */
 .pnav{display:flex;align-items:center;gap:7px;margin:3px 12px 4px;padding:0 9px;min-height:29px;
- background:#eef3ff;border:1px solid #d4e0fa;border-radius:10px;font-size:11px;font-weight:800;color:#1f3f7a}
+ background:#eef3ff;border:1px solid #d4e0fa;border-radius:10px;font-size:calc(11px*var(--fs));font-weight:800;color:#1f3f7a}
 .pnav[hidden]{display:none}
 .pnav a{flex:0 0 auto;display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;
- background:#fff;border:1px solid #cbd9f5;color:#1f3f7a;text-decoration:none;font-size:10.5px;font-weight:800}
+ background:#fff;border:1px solid #cbd9f5;color:#1f3f7a;text-decoration:none;font-size:calc(10.5px*var(--fs));font-weight:800}
 .pnav a:active{background:#e6eeff}
 .pnav span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:#3a5687}
 .card.pin{border-color:#2563eb;
  box-shadow:0 0 0 3px rgba(37,99,235,.16),0 12px 26px -18px rgba(37,99,235,.75)}
 .card.pin h3::after{content:'📖 정보카드';margin-left:6px;padding:1px 5px;border-radius:6px;
- background:#eaf1ff;color:#2563eb;font-size:9.5px;font-weight:800;letter-spacing:0;vertical-align:middle}
+ background:#eaf1ff;color:#2563eb;font-size:calc(9.5px*var(--fs));font-weight:800;letter-spacing:0;vertical-align:middle}
 .chip.mm.on{background:#f0b429;border-color:#d99f16;color:#3a2a00}
 .chip.mm.on i{color:#fff6d8}
 .memo{position:relative;margin:9px 0 0}
 .memota{display:block;width:100%;box-sizing:border-box;min-height:36px;padding:8px 44px 8px 11px;
  border:1px solid #e6e8ee;border-radius:11px;background:#fbfbfd;color:#333b47;
- font-family:inherit;font-size:13px;line-height:1.5;resize:none;overflow-y:hidden;
+ font-family:inherit;font-size:calc(13px*var(--fs));line-height:1.5;resize:none;overflow-y:hidden;
  -webkit-appearance:none;appearance:none;
  transition:border-color .15s,background .15s,box-shadow .15s}
 .memota::placeholder{color:#a3abb8;font-weight:700}
 .memota:focus{outline:0;border-color:#c3cfe2;background:#fff;box-shadow:0 0 0 3px rgba(47,95,158,.07)}
 .memota.filled{background:#fffdf3;border-color:#efe2bd}
-.moks{position:absolute;right:9px;top:9px;font-size:10.5px;font-weight:800;color:#0f9d58;
+.moks{position:absolute;right:9px;top:9px;font-size:calc(10.5px*var(--fs));font-weight:800;color:#0f9d58;
  background:#e7f8f0;border-radius:7px;padding:2px 6px;opacity:0;transition:opacity .18s;pointer-events:none}
 .moks.on{opacity:1}
 /* --- 구글 평점 배지(전 카드 공통, 제목 우측) --- */
 .hrow{display:flex;align-items:flex-start;gap:8px;margin:0 0 6px}
 .hrow h3{flex:1;min-width:0;margin:0}
-.rate{flex:0 0 auto;display:inline-flex;align-items:center;font-size:12.5px;font-weight:800;
+.rate{flex:0 0 auto;display:inline-flex;align-items:center;font-size:calc(12.5px*var(--fs));font-weight:800;
  letter-spacing:-.2px;color:#8a5200;background:#fff4e5;border:1px solid #ffe0b3;border-radius:999px;
  padding:2px 8px;line-height:1.45;white-space:nowrap;margin-top:1px}
 .rate.na{color:#6b7280;background:#f3f4f6;border-color:#e5e7eb;font-weight:700}
@@ -243,7 +243,7 @@ footer b{color:#1f2733}
 .row[hidden]{display:none!important}
 .areatog{display:flex;align-items:center;gap:6px;width:calc(100% - 24px);margin:6px 12px 0;
  height:30px;padding:0 11px;border:1px dashed #d5dae3;border-radius:999px;background:#f8f9fb;
- color:#5a626f;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.2px;
+ color:#5a626f;font-family:inherit;font-size:calc(12px*var(--fs));font-weight:800;letter-spacing:-.2px;
  text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .areatog .sum{color:#1b2027;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .areatog .arr{margin-left:auto;flex:none;font-size:10px;color:#9aa2ae;transition:transform .15s}
@@ -255,10 +255,10 @@ footer b{color:#1f2733}
 .copybar{padding:5px 12px 1px}
 #copyPicks{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:38px;
  padding:0 12px;border:1px solid var(--dark);border-radius:12px;background:var(--dark);color:#fff;
- font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.2px;cursor:pointer;
+ font-family:inherit;font-size:calc(13.5px*var(--fs));font-weight:800;letter-spacing:-.2px;cursor:pointer;
  -webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,opacity .1s}
 #copyPicks .ico{font-size:14px;line-height:1}
-#copyPicks .sum{font-size:11.5px;font-weight:700;color:#aeb6c4;letter-spacing:0}
+#copyPicks .sum{font-size:calc(11.5px*var(--fs));font-weight:700;color:#aeb6c4;letter-spacing:0}
 #copyPicks:active{opacity:.82}
 #copyPicks.done{background:#0b8a3e;border-color:#0b8a3e}
 #copyPicks.done .sum{color:#d6f5e0}
@@ -268,18 +268,53 @@ footer b{color:#1f2733}
 #copySheet .csbox{width:100%;max-width:520px;background:#fff;border-radius:16px 16px 0 0;
  padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.18)}
 #copySheet .csh{display:flex;align-items:center;gap:8px;margin:0 0 6px}
-#copySheet .csh b{flex:1;font-size:14.5px;letter-spacing:-.3px}
+#copySheet .csh b{flex:1;font-size:calc(14.5px*var(--fs));letter-spacing:-.3px}
 #copySheet .csh button{flex:none;border:0;background:#eceef3;color:#56606f;width:26px;height:26px;
  border-radius:50%;font-size:13px;font-weight:800;line-height:1;display:grid;place-items:center;padding:0;font-family:inherit}
-#copySheet .csn{margin:0 0 8px;font-size:12px;color:#646b78;line-height:1.5}
+#copySheet .csn{margin:0 0 8px;font-size:calc(12px*var(--fs));color:#646b78;line-height:1.5}
 #copySheet textarea{display:block;width:100%;height:44vh;min-height:170px;padding:10px 11px;
  border:1px solid #e6e8ee;border-radius:11px;background:#fbfbfd;color:#14161a;
- font-family:inherit;font-size:13px;line-height:1.55;resize:none;-webkit-appearance:none;appearance:none}
+ font-family:inherit;font-size:calc(13px*var(--fs));line-height:1.55;resize:none;-webkit-appearance:none;appearance:none}
+/* ---------- 🔠 사용자 글자 크기 조절 ---------- */
+.fsbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;height:27px;padding:0 8px;
+ border-radius:999px;background:#fff;border:1px solid var(--line);color:#39404d;
+ font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.2px;line-height:1;
+ -webkit-tap-highlight-color:transparent;cursor:pointer}
+.fsbtn b{font-size:11px;font-weight:800;color:#8a919e;font-variant-numeric:tabular-nums;letter-spacing:0}
+.fsbtn:active{background:#eceef3}
+.fsbtn[aria-expanded="true"]{background:#e9f6f3;border-color:#bfe6dd;color:#0f766e}
+.fsbtn[aria-expanded="true"] b{color:#0f766e}
+.fspop{position:fixed;z-index:78;width:196px;background:#fff;border:1px solid #dfe4ec;border-radius:14px;
+ box-shadow:0 14px 34px -12px rgba(15,23,42,.42);padding:8px}
+.fspop[hidden]{display:none}
+.fspop .fsh{font-size:11.5px;font-weight:800;color:#8a919e;margin:1px 3px 6px;letter-spacing:-.1px}
+.fspop .fsopt{display:flex;align-items:center;gap:6px;width:100%;box-sizing:border-box;
+ border:1px solid #e3e6ec;background:#f7f8fa;color:#3b4250;border-radius:9px;padding:7px 9px;margin-bottom:4px;
+ font-family:inherit;font-size:clamp(12.5px,calc(13px*var(--fs)),18px);font-weight:800;line-height:1.2;
+ letter-spacing:-.2px;text-align:left;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.fspop .fsopt:last-child{margin-bottom:0}
+.fspop .fsopt .pct{margin-left:auto;font-size:clamp(10.5px,calc(11px*var(--fs)),15px);color:#8a919e;font-weight:800;
+ font-variant-numeric:tabular-nums}
+.fspop .fsopt.on{background:#e9f6f3;border-color:#bfe6dd;color:#0f766e}
+.fspop .fsopt.on .pct{color:#0f766e}
+.fspop .fsopt:active{background:#eceef3}
+.top h1{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 💱 환율 안내 줄 — 글씨를 키워도 한 줄에 고정하지 않고 접히게 (가로 넘침 방지) */
+#fxNote{white-space:normal;display:block;flex:none}
+/* 🔠 상단 바는 한 줄을 지키려고 배율 상한(1.25)을 둔다 — 본문은 100~145% 그대로 */
+.top .back{font-size:calc(12px*min(var(--fs),1.25))}
+.top h1{font-size:calc(16px*min(var(--fs),1.25))}
+.top .cnt{font-size:calc(12.5px*min(var(--fs),1.25));white-space:nowrap;flex:0 0 auto}
 </style>
+<script>
+/* 🔠 글자 크기 — 첫 화면을 그리기 전에 저장된 배율을 먼저 적용해 깜빡임을 막는다 */
+try{var _fsN=parseFloat(localStorage.getItem('bangkok_guide_font'));if(_fsN>=0.8&&_fsN<=1.5)document.documentElement.style.setProperty('--fs',String(_fsN))}catch(e){}
+</script>
 </head>
 <body>
+<div class="fspop" id="fsPop" hidden role="dialog" aria-label="글자 크기"></div>
 <div class="stickyhead">
-  <div class="top"><a class="back" href="../">← 전체</a><h1>🗺️ 방콕 저장 가이드</h1><span class="cnt" id="cnt">152곳</span></div>
+  <div class="top"><a class="back" href="../">← 전체</a><h1>🗺️ 방콕 저장 가이드</h1><button class="fsbtn" id="fsBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="글자 크기 조절">가<b id="fsNow">100%</b></button><span class="cnt" id="cnt">162곳</span></div>
   <div class="search"><span class="ic">🔍</span>
     <input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="상호명 · 메뉴 · 지역 검색" autocomplete="off" autocapitalize="off" spellcheck="false">
     <button id="clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
@@ -297,7 +332,7 @@ footer b{color:#1f2733}
 </header>
 <main>
 <section data-r="1">
-<div class="sech"><h2>1. 프롬퐁·통로·에까마이</h2><span>수쿰빗 동쪽</span><em data-c>42곳</em></div>
+<div class="sech"><h2>1. 프롬퐁·통로·에까마이</h2><span>수쿰빗 동쪽</span><em data-c>44곳</em></div>
 <article class="card photo" data-r="1" data-t="thai" data-p="p1" data-n="9" data-s="사바이자이 레스토랑 에까마이 3 프롬퐁·통로·에까마이 태국식 태국 로컬 이산식 까이양·쏨땀. 야외 라이브 공연과 세트 메뉴가 인기. 2000년부터 영업한 에까마이 노포(현재도 단일 지점). 닭구이 한마리 ฿260 / 반마리 ฿130 · 세트1(반마리+쏨땀+랍+찹쌀) ฿390 · 세트2 ฿450 · 쏨땀 ฿80~105 · 똠얌꿍 M ฿245 · 1인 ฿101~250 10:30–22:00 1인 ฿101~250 · 세트 ฿390 ~300฿ -300฿">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/p09_1.jpg" width="600" height="400" alt="사바이자이 레스토랑 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/p09_2.jpg" width="600" height="400" alt="사바이자이 레스토랑 사진 2" loading="lazy" decoding="async"><img src="./photos/p09_3.jpg" width="600" height="400" alt="사바이자이 레스토랑 사진 3" loading="lazy" decoding="async"><img src="./photos/p09_4.jpg" width="600" height="400" alt="사바이자이 레스토랑 사진 4" loading="lazy" decoding="async"></div><span class="num">09</span><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
@@ -705,8 +740,31 @@ footer b{color:#1f2733}
 <p class="more" hidden>더 보기 ▾</p>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Mareeji Cafe &amp; Casual Dining Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article>
+
+<article class="card photo" data-r="1" data-t="cafe" data-p="p1" data-n="" data-s="Roots at the COMMONS (통로) 통로 · 더커먼스 17 프롬퐁·통로·에까마이 카페·디저트 통로 · 더커먼스 17 스페셜티 커피 로스터리 ★4.5 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250 ~300฿ -300฿">
+<div class="gal" data-n="5" data-i="0"><div class="track"><img src="./photos/roots_thong_1.jpg" width="560" height="373" alt="Roots at the COMMONS (통로) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/roots_thong_2.jpg" width="560" height="373" alt="Roots at the COMMONS (통로) 사진 2" loading="lazy" decoding="async"><img src="./photos/roots_thong_3.jpg" width="560" height="373" alt="Roots at the COMMONS (통로) 사진 3" loading="lazy" decoding="async"><img src="./photos/roots_thong_4.jpg" width="560" height="373" alt="Roots at the COMMONS (통로) 사진 4" loading="lazy" decoding="async"><img src="./photos/roots_thong_5.jpg" width="560" height="373" alt="Roots at the COMMONS (통로) 사진 5" loading="lazy" decoding="async"></div><span class="cnt">1 / 5</span><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hrow"><h3>Roots at the COMMONS (통로)</h3><span class="rate">★4.5</span></div>
+<div class="badges"><span class="b r">프롬퐁·통로·에까마이</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b">통로 · 더커먼스 17</span><span class="b p p1">💵 ~300฿</span></div>
+<p class="price"><b>주 메뉴·가격</b> 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250</p>
+<p class="meta">🕒 매일 07:00–17:00</p>
+<p class="feat">2013년부터 태국 스페셜티 커피를 이끈 로스터리. theCOMMONS(통로 17) 마켓층이라 1층 마켓 구경과 함께 들르기 좋고, 통로 숙소에서 도보 10분입니다. 07:00 오픈이라 아침 커피로도 좋아요. 4.5(676) · 097-059-4517.</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=2476825380999189822" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article>
+<article class="card photo" data-r="1" data-t="cafe" data-p="p1" data-n="" data-s="Roots at Bhiraj EmQuartier (엠쿼티어) 프롬퐁 · 엠쿼티어 M층 프롬퐁·통로·에까마이 카페·디저트 프롬퐁 · 엠쿼티어 비라지타워 M층 ★4.3 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250 ~300฿ -300฿">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/roots_emq_1.jpg" width="560" height="373" alt="Roots at Bhiraj EmQuartier (엠쿼티어) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/roots_emq_3.jpg" width="560" height="373" alt="Roots at Bhiraj EmQuartier (엠쿼티어) 사진 2" loading="lazy" decoding="async"><img src="./photos/roots_emq_4.jpg" width="560" height="373" alt="Roots at Bhiraj EmQuartier (엠쿼티어) 사진 3" loading="lazy" decoding="async"><img src="./photos/roots_emq_5.jpg" width="560" height="373" alt="Roots at Bhiraj EmQuartier (엠쿼티어) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hrow"><h3>Roots at Bhiraj EmQuartier (엠쿼티어)</h3><span class="rate">★4.3</span></div>
+<div class="badges"><span class="b r">프롬퐁·통로·에까마이</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b">프롬퐁 · 엠쿼티어 M층</span><span class="b p p1">💵 ~300฿</span></div>
+<p class="price"><b>주 메뉴·가격</b> 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250</p>
+<p class="meta">🕒 평일 08:00–17:00</p>
+<p class="feat">비라지 타워 엠쿼티어 M층. BTS 프롬퐁역 직결이라 Karun 타이밀크티·엠쿼티어 쇼핑과 같은 동선입니다. 주말 휴무라 평일 오전에만 들를 수 있어요. 4.3(43) · 08-0045-6394.</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=3769240935825773885" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article>
 </section><section data-r="2">
-<div class="sech"><h2>2. 아속·나나·수쿰빗</h2><span>중심가</span><em data-c>13곳</em></div>
+<div class="sech"><h2>2. 아속·나나·수쿰빗</h2><span>중심가</span><em data-c>14곳</em></div>
 <article class="card photo" data-r="2" data-t="thai" data-p="p2" data-n="8" data-s="더로컬 수쿰빗 23 아속·나나·수쿰빗 태국식 태국 모던·가정식 전통 태국 가정식(미쉐린 셀렉티드). 식민지풍 저택, 튀김 농어(deep-fried sea bass)가 대표. 튀긴 농어(소스 8종 모두 동일) ฿680 · 4인 식사 총 ฿2,500 내외(서비스 10%·VAT 7% 별도) 11:30–22:30 1인 ฿600 내외 · 농어튀김 ฿680 300~800฿ 300-800฿">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/p08_1.jpg" width="600" height="400" alt="더로컬 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/p08_2.jpg" width="600" height="400" alt="더로컬 사진 2" loading="lazy" decoding="async"><img src="./photos/p08_3.jpg" width="600" height="400" alt="더로컬 사진 3" loading="lazy" decoding="async"><img src="./photos/p08_4.jpg" width="600" height="400" alt="더로컬 사진 4" loading="lazy" decoding="async"></div><span class="num">08</span><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
@@ -840,8 +898,20 @@ footer b{color:#1f2733}
 <a class="klook" href="https://www.klook.com/ko/activity/149360-makkha-health-and-spa-heritage-asoke-experience-in-bangkok/" target="_blank" rel="noopener">🎟 Klook에서 예약</a>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Makkha Health &amp; Spa Bangkok Heritage Asoke" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article>
+
+<article class="card photo" data-r="2" data-t="thai" data-p="p2" data-n="" data-s="MK Restaurant (MK 수끼) 터미널21 아속 · 터미널21 4F 아속·나나·수쿰빗 태국식 아속 · 터미널21 4F 수끼(샤브샤브)·로스트덕 ★4.1 수끼 세트 ฿219~259 · 로스트덕(소) ฿215 · 덕+그린누들 ฿105 · 1인 ฿400 내외 300~800฿ 300-800฿">
+<div class="gal" data-n="5" data-i="0"><div class="track"><img src="./photos/mkt21_1.jpg" width="560" height="373" alt="MK Restaurant (MK 수끼) 터미널21 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/mkt21_2.jpg" width="560" height="373" alt="MK Restaurant (MK 수끼) 터미널21 사진 2" loading="lazy" decoding="async"><img src="./photos/mkt21_3.jpg" width="560" height="373" alt="MK Restaurant (MK 수끼) 터미널21 사진 3" loading="lazy" decoding="async"><img src="./photos/mkt21_4.jpg" width="560" height="373" alt="MK Restaurant (MK 수끼) 터미널21 사진 4" loading="lazy" decoding="async"><img src="./photos/mkt21_5.jpg" width="560" height="373" alt="MK Restaurant (MK 수끼) 터미널21 사진 5" loading="lazy" decoding="async"></div><span class="cnt">1 / 5</span><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hrow"><h3>MK Restaurant (MK 수끼) 터미널21</h3><span class="rate">★4.1</span></div>
+<div class="badges"><span class="b r">아속·나나·수쿰빗</span><span class="b t" style="background:#d9661f">🍲 태국식</span><span class="b">아속 · 터미널21 4F</span><span class="b p p2">💵 300~800฿</span></div>
+<p class="price"><b>주 메뉴·가격</b> 수끼 세트 ฿219~259 · 로스트덕(소) ฿215 · 덕+그린누들 ฿105 · 1인 ฿400 내외</p>
+<p class="meta">🕒 매일 10:00–22:00</p>
+<p class="feat">BTS 아속 1번 출구 직결 터미널21 4층. 수끼(샤브샤브)·로스트덕·그린누들 전문 체인이라 여럿이 나눠 먹기 좋습니다. 공항 터미널 콘셉트 몰 안이라 쇼핑·마사지와 같은 동선으로 묶입니다. 4.1(1,073) · 083-099-6342.</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=6912393818894005637" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article>
 </section><section data-r="3">
-<div class="sech"><h2>3. 시암·칫롬·룸피니</h2><span>도심·실롬·사톤</span><em data-c>36곳</em></div>
+<div class="sech"><h2>3. 시암·칫롬·룸피니</h2><span>도심·실롬·사톤</span><em data-c>39곳</em></div>
 <article class="card photo" data-r="3" data-t="thai" data-p="p3" data-n="3" data-s="르두깐 EA Rooftop at The Empire 56F 시암·칫롬·룸피니 태국식 태국 모던·가정식 미쉐린 셰프 톤(Thitid Tassanakajohn)의 모던 타이. 방콕 첫 루프탑 타이 레스토랑, 56층. 런치 2코스 ฿890++ / 3코스 ฿1,190++ (채식 ฿790++) · 애피타이저 ฿320~680++ · 런치 메인 ฿490~890++ · 와규 ฿2,250~5,500++ · 좌석 최소주문 ฿1,000~1,500++/인 런치 11:30–14:30 / 디너 17:00–22:00 / 바 17:00–01:00 런치 2코스 ฿890++ · 3코스 ฿1,190++ 800~1,500฿ 800-1,500฿">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/p03_1.jpg" width="600" height="400" alt="르두깐 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/p03_2.jpg" width="600" height="400" alt="르두깐 사진 2" loading="lazy" decoding="async"><img src="./photos/p03_3.jpg" width="600" height="400" alt="르두깐 사진 3" loading="lazy" decoding="async"><img src="./photos/p03_4.jpg" width="600" height="400" alt="르두깐 사진 4" loading="lazy" decoding="async"></div><span class="num">03</span><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
@@ -1197,6 +1267,40 @@ footer b{color:#1f2733}
 <a class="klook" href="https://www.klook.com/ko/activity/95631-once-upon-a-thai-wellness-spa-private-thai-onsen-experience-bangkok/" target="_blank" rel="noopener">🎟 Klook에서 예약</a>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Once Upon A Thai Wellness and Spa Ratchadamri Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article>
+
+<article class="card photo" data-r="3" data-t="cafe" data-p="p1" data-n="" data-s="Roots at Ratchathewi (라차테위) 라차테위 · 아시아호텔 시암·칫롬·룸피니 카페·디저트 라차테위 · 아시아호텔 로비층 ★4.4 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250 ~300฿ -300฿">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/roots_ratcha_1.jpg" width="560" height="373" alt="Roots at Ratchathewi (라차테위) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/roots_ratcha_2.jpg" width="560" height="373" alt="Roots at Ratchathewi (라차테위) 사진 2" loading="lazy" decoding="async"><img src="./photos/roots_ratcha_4.jpg" width="560" height="373" alt="Roots at Ratchathewi (라차테위) 사진 3" loading="lazy" decoding="async"><img src="./photos/roots_ratcha_5.jpg" width="560" height="373" alt="Roots at Ratchathewi (라차테위) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hrow"><h3>Roots at Ratchathewi (라차테위)</h3><span class="rate">★4.4</span></div>
+<div class="badges"><span class="b r">시암·칫롬·룸피니</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b">라차테위 · 아시아호텔</span><span class="b p p1">💵 ~300฿</span></div>
+<p class="price"><b>주 메뉴·가격</b> 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250</p>
+<p class="meta">🕒 매일 07:30–17:30</p>
+<p class="feat">아시아 호텔 로비층(파야타이 로드). BTS 라차테위 도보 3분이라 시암·프라투남 쪽 일정과 붙이기 좋습니다. 4.4(297) · 064-575-7384.</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=12308024655555691244" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article>
+<article class="card photo" data-r="3" data-t="cafe" data-p="p1" data-n="" data-s="Roots at Saladaeng (살라댕) 실롬 · 살라댕 시암·칫롬·룸피니 카페·디저트 실롬 · theCOMMONS 살라댕 G층 ★4.4 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250 ~300฿ -300฿">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/roots_sala_1.jpg" width="560" height="373" alt="Roots at Saladaeng (살라댕) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/roots_sala_3.jpg" width="560" height="373" alt="Roots at Saladaeng (살라댕) 사진 2" loading="lazy" decoding="async"><img src="./photos/roots_sala_4.jpg" width="560" height="373" alt="Roots at Saladaeng (살라댕) 사진 3" loading="lazy" decoding="async"><img src="./photos/roots_sala_5.jpg" width="560" height="373" alt="Roots at Saladaeng (살라댕) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hrow"><h3>Roots at Saladaeng (살라댕)</h3><span class="rate">★4.4</span></div>
+<div class="badges"><span class="b r">시암·칫롬·룸피니</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b">실롬 · 살라댕</span><span class="b p p1">💵 ~300฿</span></div>
+<p class="price"><b>주 메뉴·가격</b> 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250</p>
+<p class="meta">🕒 매일 07:30–17:30</p>
+<p class="feat">theCOMMONS 살라댕 G층. BTS 살라댕 도보 5분이라 룸피니 공원 산책·실롬 식당과 묶기 좋습니다. 4.4(131) · 080-958-0255.</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=11513889360065177366" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article>
+<article class="card photo" data-r="3" data-t="cafe" data-p="p1" data-n="" data-s="Roots at Sathon (사톤) 사톤 · 비라지타워 시암·칫롬·룸피니 카페·디저트 사톤 · 비라지타워 1층 ★4.6 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250 ~300฿ -300฿">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/roots_sathon_1.jpg" width="560" height="373" alt="Roots at Sathon (사톤) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/roots_sathon_2.jpg" width="560" height="373" alt="Roots at Sathon (사톤) 사진 2" loading="lazy" decoding="async"><img src="./photos/roots_sathon_4.jpg" width="560" height="373" alt="Roots at Sathon (사톤) 사진 3" loading="lazy" decoding="async"><img src="./photos/roots_sathon_5.jpg" width="560" height="373" alt="Roots at Sathon (사톤) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hrow"><h3>Roots at Sathon (사톤)</h3><span class="rate">★4.6</span></div>
+<div class="badges"><span class="b r">시암·칫롬·룸피니</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b">사톤 · 비라지타워</span><span class="b p p1">💵 ~300฿</span></div>
+<p class="price"><b>주 메뉴·가격</b> 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250</p>
+<p class="meta">🕒 매일 07:00–17:00</p>
+<p class="feat">비라지 타워 사톤 1층. 사톤·실롬 업무지구 한가운데라 평일 낮에 붐비고, 주차는 ฿100 이상 결제하면 1시간 무료입니다. 4.6(982) · 082-091-6175.</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=9771809329987725028" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article>
 </section><section data-r="4">
 <div class="sech"><h2>4. 올드타운·차이나타운·리버사이드</h2><span>강변·올드타운</span><em data-c>34곳</em></div>
 <article class="card photo" data-r="4" data-t="thai" data-p="p2" data-n="4" data-s="반 왕랑 리버사이드 왕랑 올드타운·차이나타운·리버사이드 태국식 태국 모던·가정식 왕랑 지구 리버사이드 호텔 &#x27;반 왕랑&#x27;의 톤마콕 레스토랑. 차오프라야 강변, 왓아룬 방향 뷰. 돼지목살 숯불구이 ฿250 · 남부 옐로커리(새우) ฿320 · 똠얌 농어 맑은탕 ฿300 · 바삭삼겹 칠리솔트 ฿220 · 2인 세트 ฿599 왓락앙 근처 1인 ฿300~400 · 2인 세트 ฿599 300~800฿ 300-800฿">
@@ -1522,7 +1626,7 @@ footer b{color:#1f2733}
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Serene Massage Charoenkrung 42/1 Bangrak Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article>
 </section><section data-r="5">
-<div class="sech"><h2>5. 아리·짜뚜짝·교외/기타</h2><span>북부·외곽</span><em data-c>27곳</em></div>
+<div class="sech"><h2>5. 아리·짜뚜짝·교외/기타</h2><span>북부·외곽</span><em data-c>31곳</em></div>
 <article class="card photo" data-r="5" data-t="thai" data-p="p1" data-n="1" data-s="ไก่ย่างมหานคร สาขาลาดพร้าวซอย1 라차다(짬뽕) 아리·짜뚜짝·교외/기타 태국식 태국 로컬 이산식 숯불 닭구이 &#x27;까이양&#x27; + 쏨땀. 닭 반 마리 ฿169 정도, 매장에서 숯불에 굽는다. 까이양(닭구이) 반마리 ฿169 · 한마리 ฿310 · 쏨땀 ฿79~89 · 쿠어무양(돼지목살구이) ฿149 · 찹쌀밥 ฿20 10:30–22:00 · MRT 라차다/유니언몰 근처 닭구이 ½ ฿169 · 한마리 ฿310 ~300฿ -300฿">
 <div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/p01_1.jpg" width="600" height="400" alt="ไก่ย่างมหานคร สาขาลาดพร้าวซอย1 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/p01_2.jpg" width="600" height="400" alt="ไก่ย่างมหานคร สาขาลาดพร้าวซอย1 사진 2" loading="lazy" decoding="async"><img src="./photos/p01_3.jpg" width="600" height="400" alt="ไก่ย่างมหานคร สาขาลาดพร้าวซอย1 사진 3" loading="lazy" decoding="async"><img src="./photos/p01_4.jpg" width="600" height="400" alt="ไก่ย่างมหานคร สาขาลาดพร้าวซอย1 사진 4" loading="lazy" decoding="async"></div><span class="num">01</span><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 <div class="body">
@@ -1781,13 +1885,58 @@ footer b{color:#1f2733}
 <p class="more" hidden>더 보기 ▾</p>
 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=ARMARAPA Phahon Yothin 11 Bangkok" target="_blank" rel="noopener">📍 Google 지도 열기</a>
 </div></article>
+
+<article class="card photo" data-r="5" data-t="cafe" data-p="p1" data-n="" data-s="Roots at Ari (아리) 아리 · 파혼요틴 7 아리·짜뚜짝·교외/기타 카페·디저트 아리 · 파혼요틴 7 조용한 골목 매장 ★4.7 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250 ~300฿ -300฿">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/roots_ari_1.jpg" width="560" height="373" alt="Roots at Ari (아리) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/roots_ari_3.jpg" width="560" height="373" alt="Roots at Ari (아리) 사진 2" loading="lazy" decoding="async"><img src="./photos/roots_ari_4.jpg" width="560" height="373" alt="Roots at Ari (아리) 사진 3" loading="lazy" decoding="async"><img src="./photos/roots_ari_5.jpg" width="560" height="373" alt="Roots at Ari (아리) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hrow"><h3>Roots at Ari (아리)</h3><span class="rate">★4.7</span></div>
+<div class="badges"><span class="b r">아리·짜뚜짝·교외/기타</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b">아리 · 파혼요틴 7</span><span class="b p p1">💵 ~300฿</span></div>
+<p class="price"><b>주 메뉴·가격</b> 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250</p>
+<p class="meta">🕒 매일 07:30–17:30</p>
+<p class="feat">아리 소이 4(파혼요틴 7). 아리역에서 도보 5~7분, 주택가 골목의 조용한 매장으로 지점 중 평점이 가장 높습니다. 4.7(231) · 063-973-3123.</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=3617922284089950112" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article>
+<article class="card photo" data-r="5" data-t="cafe" data-p="p1" data-n="" data-s="Roots at 111 Praditmanutham 라드프라오 · 프라디트마누탐 아리·짜뚜짝·교외/기타 카페·디저트 라드프라오 · 프라디트마누탐 111 ★4.5 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250 ~300฿ -300฿">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/roots_pradit_1.jpg" width="560" height="373" alt="Roots at 111 Praditmanutham 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/roots_pradit_3.jpg" width="560" height="373" alt="Roots at 111 Praditmanutham 사진 2" loading="lazy" decoding="async"><img src="./photos/roots_pradit_4.jpg" width="560" height="373" alt="Roots at 111 Praditmanutham 사진 3" loading="lazy" decoding="async"><img src="./photos/roots_pradit_5.jpg" width="560" height="373" alt="Roots at 111 Praditmanutham 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hrow"><h3>Roots at 111 Praditmanutham</h3><span class="rate">★4.5</span></div>
+<div class="badges"><span class="b r">아리·짜뚜짝·교외/기타</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b">라드프라오 · 프라디트마누탐</span><span class="b p p1">💵 ~300฿</span></div>
+<p class="price"><b>주 메뉴·가격</b> 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250</p>
+<p class="meta">🕒 매일 07:30–17:30</p>
+<p class="feat">프라디트마누탐 111 빌딩 B 1층(라드프라오). 차량 이동 위주의 교외형 매장이라 주차가 넉넉하고, 짜뚜짝·라드프라오 쪽 드라이브 동선에 넣기 좋습니다. 4.5(278) · 064-506-3911.</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=9019547626968533646" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article>
+<article class="card photo" data-r="5" data-t="cafe" data-p="p1" data-n="" data-s="Roots at Bitec (방나) 방나 · 비텍 아리·짜뚜짝·교외/기타 카페·디저트 방나 · 비텍 비라지타워 G층 ★4.5 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250 ~300฿ -300฿">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/roots_bitec_1.jpg" width="560" height="373" alt="Roots at Bitec (방나) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/roots_bitec_3.jpg" width="560" height="373" alt="Roots at Bitec (방나) 사진 2" loading="lazy" decoding="async"><img src="./photos/roots_bitec_4.jpg" width="560" height="373" alt="Roots at Bitec (방나) 사진 3" loading="lazy" decoding="async"><img src="./photos/roots_bitec_5.jpg" width="560" height="373" alt="Roots at Bitec (방나) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hrow"><h3>Roots at Bitec (방나)</h3><span class="rate">★4.5</span></div>
+<div class="badges"><span class="b r">아리·짜뚜짝·교외/기타</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b">방나 · 비텍</span><span class="b p p1">💵 ~300฿</span></div>
+<p class="price"><b>주 메뉴·가격</b> 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250</p>
+<p class="meta">🕒 평일 07:30–17:30</p>
+<p class="feat">비텍(BITEC) 비라지 타워 G층. 전시장 안쪽이라 전시·행사 일정이 있을 때만 들를 만하고, 주말은 닫습니다. 4.5(47) · 064-241-6945.</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=1416060138085175333" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article>
+<article class="card photo" data-r="5" data-t="cafe" data-p="p1" data-n="" data-s="Roots at La Salle (라살) 방나 · 라살 아리·짜뚜짝·교외/기타 카페·디저트 방나 · 서머 라살 ★4.4 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250 ~300฿ -300฿">
+<div class="gal" data-n="4" data-i="0"><div class="track"><img src="./photos/roots_lasalle_1.jpg" width="560" height="373" alt="Roots at La Salle (라살) 사진 1" loading="lazy" decoding="async" fetchpriority="high"><img src="./photos/roots_lasalle_3.jpg" width="560" height="373" alt="Roots at La Salle (라살) 사진 2" loading="lazy" decoding="async"><img src="./photos/roots_lasalle_4.jpg" width="560" height="373" alt="Roots at La Salle (라살) 사진 3" loading="lazy" decoding="async"><img src="./photos/roots_lasalle_5.jpg" width="560" height="373" alt="Roots at La Salle (라살) 사진 4" loading="lazy" decoding="async"></div><span class="cnt">1 / 4</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="body">
+<div class="hrow"><h3>Roots at La Salle (라살)</h3><span class="rate">★4.4</span></div>
+<div class="badges"><span class="b r">아리·짜뚜짝·교외/기타</span><span class="b t" style="background:#8a5a2b">☕ 카페·디저트</span><span class="b">방나 · 라살</span><span class="b p p1">💵 ~300฿</span></div>
+<p class="price"><b>주 메뉴·가격</b> 콜드브루 ฿120 · 오렌지 토닉 ฿120~130 · 카카오닙스 콜드브루 ฿120 · 라떼 ฿130~140 · 에스프레소 ฿100 · 1인 ฿101~250</p>
+<p class="meta">🕒 매일 07:30–17:30</p>
+<p class="feat">서머 라살(방나). 라살·방나 지역 차량 동선 매장으로, 아이콘시암·방나 쪽에서 차로 15분 거리입니다. 4.4(228) · 096-213-5839.</p>
+<p class="more" hidden>더 보기 ▾</p>
+<a class="map" href="https://maps.google.com/?cid=16794745908903845005" target="_blank" rel="noopener">📍 Google 지도 열기</a>
+</div></article>
 </section>
 <div class="empty" id="empty" hidden><b>🔎</b>검색 결과가 없습니다.<br>다른 단어로 찾거나 칩을 ‘전체’로 바꿔 보세요.</div>
 <div class="restore" id="restoreWrap" hidden><button id="restoreBtn" type="button">♻️ 숨긴 장소 <b id="hidN">0</b>곳 다시 보기</button></div>
 <div class="tip">📸 <b>사진은 옆으로 넘겨 보세요.</b> 카드 위 사진을 좌우로 스와이프하면 다음 사진이 나오고, 사진을 톡 누르면 크게 볼 수 있어요. 사진은 <b>photos 폴더</b>에 들어 있습니다(index.html과 함께 보관).</div>
 <footer>
 <h4>📌 쓰는 법</h4>
-<p><b>152곳 · 사진 617장</b> — 각 카드에 최대 5장(외관·내부·메뉴·음식)이 붙어 있습니다. 식당·마사지·스파 73곳은 주메뉴·THB 가격·영업시간 포함, 나머지 79곳은 목록 카드입니다. 12/2에 권역별 가성비 마사지 9곳(아로마 90분 기준)을, 12/3에 Klook 스파 3곳과 지현 님이 보내준 에까마이 루프탑 무까타 <b>Tuengnua Tuengtua</b>·통로 <b>Mareeji</b>를 더했습니다.</p>
+<p><b>162곳 · 사진 659장</b> — 각 카드에 최대 5장(외관·내부·메뉴·음식)이 붙어 있습니다. 식당·마사지·스파 73곳은 주메뉴·THB 가격·영업시간 포함, 나머지 79곳은 목록 카드입니다. 12/2에 권역별 가성비 마사지 9곳(아로마 90분 기준)을, 12/3에 Klook 스파 3곳과 지현 님이 보내준 에까마이 루프탑 무까타 <b>Tuengnua Tuengtua</b>·통로 <b>Mareeji</b>, 12/4에 <b>MK 수끼 터미널21</b>과 <b>Roots Coffee</b> 영업 중인 9개 지점(통로·엠쿼티어·라차테위·아리·살라댕·사톤·프라디트마누탐·비텍·라살)을 더했습니다. <b>Roots 아속·센트럴월드점은 폐점</b>이라 넣지 않았습니다.</p>
 <p><b>🎬 쿤호 픽</b> — 유튭브 <b>쿤호 KNOKNO</b> 좋아요·저장 영상에서 정리한 방콕 맛집·카페·야시장 17곳입니다. 상단 <b>🎬 쿤호 픽</b> 칩을 누르면 권역·종류·가격대·검색·즐겨찾기와 함께 모아 볼 수 있습니다. 이미 목록에 있던 엉클 타이 커피·크래프트맨 로스터리·캄능캄딴에는 같은 배지를 붙였습니다. 이름이 확인되지 않은 곳(싸오칭차 74년 화교 커피숍, 아속 신 야시장 등)은 넣지 않았습니다.</p>
 <p><b>검색</b> — 위 검색창에 넣으면 지금 골라 둔 칩과 상관없이 <b>모든 장소</b>에서 찾습니다. 검색어를 지우면 골라 둔 칩 화면으로 그대로 돌아옵니다. 검색 중에는 오른쪽 위 숫자 옆에 ‘전체 검색’이 같이 뜽니다. 화면을 내리면 검색창만 위에 붙어 따라옵니다.</p>
 <p><b>가격대 필터</b> — 💵 칩으로 1인·1회 기준 가격대를 골라 권역·종류와 함께 좁힐 수 있습니다. <b>~300฿</b> 가성비/로컬/음료 · <b>300~800฿</b> 캐주얼·보통 마사지 · <b>800~1,500฿</b> 분위기 식당·루프탑·스파 · <b>1,500฿+</b> 파인다이닝·고급 스파. 카드의 💵 배지가 그 장소의 가격대이고, 목록 카드(61곳)에 적힌 금액은 대표 메뉴의 공개 가격·매장 유형별 일반 가격대로 잡은 추정값입니다.</p>
@@ -1816,7 +1965,7 @@ footer b{color:#1f2733}
 </div>
 <div id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastUndo" type="button" hidden>되돌리기</button></div>
 <button id="top" type="button" aria-label="맨 위로">↑</button>
-<noscript><p style="padding:12px;font-size:13px">검색과 필터를 쓰려면 JavaScript가 필요합니다. 아래 전체 목록은 그대로 볼 수 있어요.</p></noscript>
+<noscript><p style="padding:12px;font-size:calc(13px*var(--fs))">검색과 필터를 쓰려면 JavaScript가 필요합니다. 아래 전체 목록은 그대로 볼 수 있어요.</p></noscript>
 <script>
 (function(){
   var cards=[].slice.call(document.querySelectorAll('.card'));
@@ -2042,7 +2191,7 @@ footer b{color:#1f2733}
     ta.setAttribute('aria-hidden','true');
     ta.style.cssText='position:fixed;top:0;left:0;width:2px;height:2px;margin:0;padding:0;'+
       'border:0;outline:0;box-shadow:none;background:transparent;color:transparent;'+
-      'font-size:16px;line-height:1;z-index:9999;';
+      'font-size:calc(16px*var(--fs));line-height:1;z-index:9999;';
     document.body.appendChild(ta);
     try{
       var sel=window.getSelection(), rng=document.createRange();
@@ -2244,7 +2393,7 @@ footer b{color:#1f2733}
       var favAll=0; for(var fk in favs){ if(!hidden[fk]) favAll++; }
       if(total===0) empty.innerHTML='<b>🗂️</b>모든 장소를 숨겼습니다.<br>아래 ‘숨긴 장소 다시 보기’로 되살릴 수 있어요.';
       else if(sch) empty.innerHTML='<b>🔎</b>검색 결과가 없습니다.<br>다른 단어로 찾아보세요.'+
-        (hidNtot?'<br><span style="font-size:12.5px;color:#8d95a3">숨긴 장소 '+hidNtot+'곳은 빼고 찾았습니다</span>':'');
+        (hidNtot?'<br><span style="font-size:calc(12.5px*var(--fs));color:#8d95a3">숨긴 장소 '+hidNtot+'곳은 빼고 찾았습니다</span>':'');
       else if(st.f && favAll===0) empty.innerHTML='<b>⭐</b>즐겨찾기한 곳이 없습니다.<br>카드 사진 왼쪽 아래 ☆를 눌러 담아 보세요.';
       else if(st.h && heartN===0) empty.innerHTML='<b>❤️</b>2순위로 담은 곳이 없습니다.<br>카드 사진 왼쪽 아래 ♡를 눌러 담아 보세요.';
       else if(st.f) empty.innerHTML='<b>⭐</b>조건에 맞는 즐겨찾기가 없습니다.<br>카드 사진 왼쪽 아래 ☆를 눌러 담거나 칩을 ‘전체’로 바꿔 보세요.';
@@ -2566,6 +2715,54 @@ footer b{color:#1f2733}
     }
   }
   run();
+})();
+
+/* ---------- 🔠 글자 크기 조절 ---------- */
+(function(){
+  var KEY='bangkok_guide_font';
+  var STEPS=[[0.85,'작게'],[1,'보통'],[1.15,'크게'],[1.3,'아주 크게'],[1.45,'최대']];
+  var btn=document.getElementById('fsBtn'),pop=document.getElementById('fsPop'),now=document.getElementById('fsNow');
+  if(!btn||!pop||!now)return;
+  pop.innerHTML='<div class="fsh">🔠 글자 크기</div>'+STEPS.map(function(s){
+    return '<button type="button" class="fsopt" data-v="'+s[0]+'" aria-pressed="false">'+s[1]+
+      '<span class="pct">'+Math.round(s[0]*100)+'%</span></button>';
+  }).join('');
+  function cur(){var n=parseFloat(localStorage.getItem(KEY));
+    for(var i=0;i<STEPS.length;i++){if(Math.abs(STEPS[i][0]-n)<1e-6)return n}return 1}
+  function paint(v){
+    document.documentElement.style.setProperty('--fs',String(v));
+    now.textContent=Math.round(v*100)+'%';
+    var bs=pop.querySelectorAll('.fsopt');
+    for(var i=0;i<bs.length;i++){
+      var on=Math.abs(parseFloat(bs[i].getAttribute('data-v'))-v)<1e-6;
+      bs[i].classList.toggle('on',on);bs[i].setAttribute('aria-pressed',on?'true':'false');
+    }
+  }
+  function set(v){try{localStorage.setItem(KEY,String(v))}catch(e){}paint(v)}
+  function place(){
+    var r=btn.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    var left=Math.max(8,Math.min(r.right-w,window.innerWidth-w-8));
+    var top=r.bottom+6;
+    if(top+h>window.innerHeight-8)top=Math.max(8,r.top-h-6);
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function close(){pop.hidden=true;btn.setAttribute('aria-expanded','false')}
+  function open(){pop.hidden=false;btn.setAttribute('aria-expanded','true');place()}
+  btn.addEventListener('click',function(e){e.stopPropagation();pop.hidden?open():close()});
+  pop.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.fsopt'):null;
+    if(!b)return;
+    set(parseFloat(b.getAttribute('data-v')));
+    setTimeout(close,120);
+  });
+  document.addEventListener('pointerdown',function(e){
+    if(pop.hidden)return;
+    if(pop.contains(e.target)||btn.contains(e.target))return;
+    close();
+  },{passive:true});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  window.addEventListener('resize',function(){if(!pop.hidden)place()});
+  paint(cur());
 })();
 </script>
 </body>
