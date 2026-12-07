@@ -42,8 +42,17 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .copy:active{opacity:.8}
 .tabs{display:flex;flex-wrap:wrap;gap:4px;padding:1px 12px 7px}
 .tabs button{flex:1 1 calc(25% - 4px);min-width:0;border:1px solid var(--line);background:#fff;color:#4b5563;font:inherit;
- font-size:calc(14px*var(--fs));font-weight:800;letter-spacing:-.5px;padding:7px 1px;border-radius:999px;line-height:1.35;
- white-space:nowrap;text-align:center}
+ font-size:calc(14px*var(--fs));font-weight:800;letter-spacing:-.5px;padding:5px 2px 6px;border-radius:999px;line-height:1.2;
+ white-space:nowrap;text-align:center;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+/* 📅 일차 탭 — 위 `1일차`, 아래 `12/26(토)` 두 줄 */
+.tabs button .dn{font-size:calc(14px*var(--fs));font-weight:800;letter-spacing:-.5px;line-height:1.15}
+.tabs button .dd{font-size:calc(11px*var(--fs));font-weight:800;letter-spacing:-.4px;line-height:1.15;color:#8a919e;
+ font-variant-numeric:tabular-nums}
+.tabs button.on .dd{color:rgba(255,255,255,.78)}
+.tabs button.dropon .dd{color:rgba(255,255,255,.85)}
+/* `전체 보기`는 한 줄이라 긴 배율에서는 살짝 상한을 둔다(좁은 화면에서도 안 넘치게) */
+.tabs button.all .dn{font-size:min(calc(14px*var(--fs)),18.9px);letter-spacing:-.6px}
 .tabs button.all{flex:1 1 calc(25% - 4px)}
 .tabs button.all{background:#fff}
 .tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -1787,8 +1796,9 @@ function overviewHTML() {
 function render() {
   const tabs = document.getElementById('tabs');
   if (!tabs.dataset.built) {
-    tabs.innerHTML = DAYS.map(d => '<button type="button" data-tab="' + d.n + '">' + d.n + '일차</button>').join('') +
-      '<button type="button" class="all" data-tab="all">전체 보기</button>';
+    tabs.innerHTML = DAYS.map(d => '<button type="button" data-tab="' + d.n + '" aria-label="' + d.n + '일차 ' + esc(d.date || '') + '">' +
+        '<span class="dn">' + d.n + '일차</span>' + (d.date ? '<span class="dd">' + esc(d.date) + '</span>' : '') + '</button>').join('') +
+      '<button type="button" class="all" data-tab="all"><span class="dn">전체 보기</span></button>';
     tabs.dataset.built = '1';
   }
   Array.prototype.forEach.call(tabs.querySelectorAll('button'), b => {
