@@ -40,20 +40,23 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .copy{margin-left:auto;flex:0 0 auto;border:0;background:var(--ink);color:#fff;font:inherit;font-size:calc(14px*var(--fs));
  font-weight:800;padding:7px 9px;border-radius:10px;letter-spacing:-.2px}
 .copy:active{opacity:.8}
-.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:1px 12px 7px}
-.tabs button{flex:1 1 calc(25% - 4px);min-width:0;border:1px solid var(--line);background:#fff;color:#4b5563;font:inherit;
- font-size:calc(14px*var(--fs));font-weight:800;letter-spacing:-.5px;padding:5px 2px 6px;border-radius:999px;line-height:1.2;
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:4px;padding:1px 12px 7px}
+.tabs button{min-width:0;border:1px solid var(--line);background:#fff;color:#4b5563;font:inherit;
+ font-size:calc(14px*var(--fs));font-weight:800;letter-spacing:-.5px;padding:5px 2px 6px;border-radius:17px;line-height:1.2;
  white-space:nowrap;text-align:center;
  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-/* 📅 일차 탭 — 위 `1일차`, 아래 `12/26(토)` 두 줄 */
-.tabs button .dn{font-size:calc(14px*var(--fs));font-weight:800;letter-spacing:-.5px;line-height:1.15}
-.tabs button .dd{font-size:calc(11px*var(--fs));font-weight:800;letter-spacing:-.4px;line-height:1.15;color:#8a919e;
+/* 📅 일차 탭 — `1일차` / `12/26(토)` / 그날 지역(`프롬퐁·통로·에까마이`) 세 줄 */
+.tabs button .dn{font-size:min(calc(14px*var(--fs)),19px);font-weight:800;letter-spacing:-.5px;line-height:1.15}
+.tabs button .dd{font-size:min(calc(11px*var(--fs)),14px);font-weight:800;letter-spacing:-.4px;line-height:1.15;color:#8a919e;
  font-variant-numeric:tabular-nums}
+.tabs button .dr{font-size:min(calc(9.6px*var(--fs)),9.6px);font-weight:800;letter-spacing:-.5px;line-height:1.15;
+ color:#8b93a1;white-space:normal;word-break:keep-all;max-width:100%;margin-top:1px}
 .tabs button.on .dd{color:rgba(255,255,255,.78)}
 .tabs button.dropon .dd{color:rgba(255,255,255,.85)}
+.tabs button.on .dr{color:rgba(255,255,255,.72)}
+.tabs button.dropon .dr{color:rgba(255,255,255,.82)}
 /* `전체 보기`는 한 줄이라 긴 배율에서는 살짝 상한을 둔다(좁은 화면에서도 안 넘치게) */
 .tabs button.all .dn{font-size:min(calc(14px*var(--fs)),18.9px);letter-spacing:-.6px}
-.tabs button.all{flex:1 1 calc(25% - 4px)}
 .tabs button.all{background:#fff}
 .tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .tabs button.dropon{background:var(--gold);border-color:var(--gold);color:#fff}
@@ -576,6 +579,8 @@ DAYS.forEach(d => d.items.forEach(i => { i.homeDay = d.n; byId[i.id] = i; }));
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 const pk = i => String(i && i.name != null ? i.name : '').replace(/\s+/g, ' ').trim();
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/* 탭의 지역 줄 — 좁은 버튼 폭에 맞게 가운데점 좌우 공백을 없앤다(`프롬퐁·통로·에까마이`) */
+const rgTxt = s => String(s == null ? '' : s).replace(/\s*·\s*/g, '·').trim();
 
 const DEFAULT_OFF = [];
 DAYS.forEach(d => d.items.forEach(i => { if (i.star !== 1) DEFAULT_OFF.push(i.id); }));
@@ -1796,8 +1801,10 @@ function overviewHTML() {
 function render() {
   const tabs = document.getElementById('tabs');
   if (!tabs.dataset.built) {
-    tabs.innerHTML = DAYS.map(d => '<button type="button" data-tab="' + d.n + '" aria-label="' + d.n + '일차 ' + esc(d.date || '') + '">' +
-        '<span class="dn">' + d.n + '일차</span>' + (d.date ? '<span class="dd">' + esc(d.date) + '</span>' : '') + '</button>').join('') +
+    tabs.innerHTML = DAYS.map(d => '<button type="button" data-tab="' + d.n + '" aria-label="' + d.n + '일차 ' + esc(d.date || '') +
+        (d.title ? ' ' + esc(d.title) : '') + '">' +
+        '<span class="dn">' + d.n + '일차</span>' + (d.date ? '<span class="dd">' + esc(d.date) + '</span>' : '') +
+        (d.title ? '<span class="dr">' + esc(rgTxt(d.title)) + '</span>' : '') + '</button>').join('') +
       '<button type="button" class="all" data-tab="all"><span class="dn">전체 보기</span></button>';
     tabs.dataset.built = '1';
   }
