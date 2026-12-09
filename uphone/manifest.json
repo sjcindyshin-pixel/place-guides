@@ -1,0 +1,24 @@
+{
+  "name": "유폰 복습 카드",
+  "short_name": "유폰 복습",
+  "start_url": "/place-guides/uphone/",
+  "scope": "/place-guides/uphone/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ko",
+  "background_color": "#F3ECDD",
+  "theme_color": "#F4EDDF",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>유폰 복습 카드</title>
+<meta name="theme-color" id="tcolor" content="#F4EDDF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="유폰 복습">
+<meta name="application-name" content="유폰 복습">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="민병철유폰 회의 표현 수업 복습 카드 — 오늘 배운 문장·교정 포인트">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=1">
+<link rel="manifest" href="manifest.json">
+<style>
+  :root{
+    --paper:#F3ECDD;
+    --paper-2:#EDE4D2;
+    --card:#FFFCF4;
+    --card-2:#FBF5E7;
+    --ink:#1B2440;
+    --ink-2:#3E4864;
+    --muted:#8C8878;
+    --line:#E4D9C2;
+    --line-soft:#EFE7D5;
+    --coral:#D95E43;
+    --coral-soft:#FBEDE6;
+    --coral-line:#F0C6B8;
+    --blue:#35689B;
+    --blue-soft:#E4EDF6;
+    --blue-line:#BFD4E7;
+    --gold:#A9801F;
+    --gold-soft:#F6EDD6;
+    --dot:rgba(27,36,64,.075);
+    --fade-0:rgba(255,252,244,0);
+    --shadow:0 22px 44px -26px rgba(27,36,64,.55), 0 2px 8px rgba(27,36,64,.06);
+    --scale:1.1;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#111420;
+      --paper-2:#0B0E16;
+      --card:#1B1F2C;
+      --card-2:#20252F;
+      --ink:#F4F0E6;
+      --ink-2:#C8CEDC;
+      --muted:#8A90A0;
+      --line:#2C3242;
+      --line-soft:#242937;
+      --coral:#FF8E74;
+      --coral-soft:#31221E;
+      --coral-line:#5A382F;
+      --blue:#93B8E3;
+      --blue-soft:#1D2837;
+      --blue-line:#2F4560;
+      --gold:#E6BC69;
+      --gold-soft:#2E2717;
+      --dot:rgba(244,240,230,.06);
+      --fade-0:rgba(27,31,44,0);
+      --shadow:0 22px 44px -22px rgba(0,0,0,.8), 0 2px 8px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+    background-color:var(--paper);
+    background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size:23px 23px;
+    color:var(--ink);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:100%;overflow:hidden}
+
+  /* ── header ─────────────────────────────── */
+  .top{
+    flex:0 0 auto;position:relative;z-index:6;
+    padding:calc(env(safe-area-inset-top) + 12px) 0 0;
+    background:linear-gradient(180deg,var(--paper) 76%,rgba(0,0,0,0));
+  }
+  .top-row{display:flex;align-items:flex-start;gap:10px;padding:0 16px;max-width:668px;margin:0 auto}
+  .brand{min-width:0;flex:1}
+  .brand h1{
+    margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.2;
+    display:flex;align-items:center;gap:6px;
+  }
+  .brand h1 .spark{font-size:15px;filter:saturate(.9)}
+  .brand .sub{
+    margin:3px 0 0;font-size:11.5px;color:var(--muted);font-weight:600;
+    letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .brand .sub em{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-weight:400;color:var(--ink-2)}
+
+  .fs{display:flex;align-items:center;gap:0;flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 1px 2px rgba(27,36,64,.05)}
+  .fs button{
+    appearance:none;border:0;background:transparent;color:var(--ink-2);
+    font-family:inherit;font-weight:800;font-size:13px;line-height:1;
+    width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:background .15s,color .15s;
+  }
+  .fs button:active{background:var(--paper-2)}
+  .fs button:disabled{opacity:.3}
+  .fs .fs-val{
+    width:auto;min-width:48px;padding:0 6px;font-size:11.5px;font-weight:800;letter-spacing:.02em;
+    color:var(--ink);font-variant-numeric:tabular-nums;
+  }
+
+  .chips-wrap{margin-top:10px;min-width:0;max-width:668px;margin-left:auto;margin-right:auto}
+  .chips{
+    display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;
+    padding:2px 16px 9px;margin:0;min-width:0;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    appearance:none;flex:0 0 auto;font-family:inherit;font-size:12.5px;font-weight:700;
+    color:var(--ink-2);background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:7px 12px;display:flex;align-items:center;gap:5px;
+    cursor:pointer;transition:all .16s ease;white-space:nowrap;
+  }
+  .chip b{font-weight:800;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .chip:active{transform:scale(.97)}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:var(--card)}
+  .chip.on b{color:rgba(255,252,244,.66)}
+  @media (prefers-color-scheme: dark){ .chip.on b{color:rgba(17,20,32,.6)} }
+
+  .prog{display:flex;align-items:center;gap:10px;padding:0 16px 9px;max-width:668px;margin:0 auto}
+  .prog-num{
+    font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:15px;font-weight:600;
+    letter-spacing:.05em;color:var(--ink);font-variant-numeric:tabular-nums;flex:0 0 auto;
+  }
+  .prog-num .tot{color:var(--muted);font-weight:500}
+  .bar{flex:1;height:4px;border-radius:99px;background:var(--line-soft);overflow:hidden;min-width:0}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--coral),var(--blue));transition:width .28s cubic-bezier(.2,.8,.2,1)}
+  .list-btn{
+    flex:0 0 auto;appearance:none;font-family:inherit;font-size:11.5px;font-weight:800;
+    color:var(--ink-2);background:transparent;border:0;padding:5px 0 5px 4px;
+    display:flex;align-items:center;gap:4px;cursor:pointer;letter-spacing:-.01em;
+  }
+  .list-btn:active{opacity:.6}
+
+  /* ── stage / card ───────────────────────── */
+  .stage{flex:1 1 auto;min-height:0;display:flex;justify-content:center;padding:2px 16px 6px;max-width:668px;margin:0 auto;width:100%}
+  .cardwrap{flex:1 1 auto;min-height:0;display:flex;position:relative;width:100%;max-width:620px;margin:0 auto}
+  .cardwrap::before{
+    content:"";position:absolute;left:7px;right:-5px;top:8px;bottom:-7px;
+    background:var(--card-2);border:1px solid var(--line);border-radius:22px;
+    transform:rotate(-1.1deg);z-index:0;
+  }
+  .card{
+    position:relative;z-index:1;flex:1 1 auto;min-height:0;width:100%;
+    display:flex;flex-direction:column;
+    font-size:calc(1rem * var(--scale));
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    will-change:transform;
+  }
+  .card-top{
+    flex:0 0 auto;display:flex;align-items:center;gap:8px;
+    padding:.72em .95em .6em;border-bottom:1px solid var(--line-soft);
+  }
+  .no{
+    font-family:"Bodoni Moda",Georgia,serif;font-size:1.02em;font-weight:600;line-height:1;
+    color:var(--ink);letter-spacing:.01em;font-variant-numeric:tabular-nums;
+  }
+  .no small{font-family:"Pretendard",sans-serif;font-size:.56em;font-weight:800;color:var(--muted);letter-spacing:.08em;margin-left:.25em;vertical-align:.18em}
+  .tc{
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.62em;font-weight:500;
+    color:var(--muted);letter-spacing:-.02em;background:var(--paper-2);
+    padding:.28em .45em;border-radius:5px;
+  }
+  .badge{
+    margin-left:auto;font-size:.6em;font-weight:800;letter-spacing:.01em;
+    padding:.34em .6em;border-radius:999px;white-space:nowrap;
+    display:flex;align-items:center;gap:.25em;
+  }
+  .badge.teacher{background:var(--coral-soft);color:var(--coral);border:1px solid var(--coral-line)}
+  .badge.perfect{background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue-line)}
+
+  .body-wrap{position:relative;flex:1 1 auto;min-height:0;display:flex}
+  .card-body{
+    flex:1 1 auto;min-width:0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:1em .95em .5em;display:flex;flex-direction:column;
+    overscroll-behavior:contain;
+  }
+  .fade{
+    position:absolute;left:0;right:0;bottom:0;height:34px;pointer-events:none;
+    background:linear-gradient(180deg,var(--fade-0),var(--card) 78%);
+    opacity:0;transition:opacity .18s ease;
+  }
+  .fade.on{opacity:1}
+  .hint{
+    margin:auto 0 0;padding-top:1.1em;text-align:center;
+    font-size:.62em;font-weight:700;letter-spacing:.09em;color:var(--muted);opacity:.72;
+  }
+  .hint span{display:inline-block;animation:nudge 2.6s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+  .lbl-row{display:flex;align-items:center;gap:.5em;margin:0 0 .35em}
+  .lbl{
+    font-size:.6em;font-weight:800;letter-spacing:.14em;color:var(--muted);
+    text-transform:uppercase;
+  }
+  .speak{
+    margin-left:auto;appearance:none;font-family:inherit;font-size:.62em;font-weight:800;
+    display:flex;align-items:center;gap:.28em;
+    background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue-line);
+    border-radius:999px;padding:.4em .68em;cursor:pointer;transition:all .16s ease;
+  }
+  .speak:active{transform:scale(.95)}
+  .speak.speaking{background:var(--blue);color:var(--card);border-color:var(--blue)}
+  .speak .ico{font-size:1.05em;line-height:1}
+
+  .en{
+    margin:0 0 .85em;font-size:1.24em;line-height:1.34;font-weight:700;
+    letter-spacing:-.012em;color:var(--ink);
+    overflow-wrap:break-word;word-break:break-word;
+  }
+  .en .hl{background:linear-gradient(180deg,transparent 64%,var(--gold-soft) 64%);padding:0 .06em;border-radius:2px}
+  @media (prefers-color-scheme: dark){ .en .hl{background:linear-gradient(180deg,transparent 64%,rgba(230,188,105,.22) 64%)} }
+
+  .ko{
+    margin:0 0 1em;font-size:1em;line-height:1.66;font-weight:500;
+    color:var(--ink-2);letter-spacing:-.005em;
+  }
+  .rule{height:1px;background:var(--line-soft);margin:0 0 .9em;flex:0 0 auto}
+
+  .said{
+    background:var(--coral-soft);border:1px dashed var(--coral-line);
+    border-radius:12px;padding:.7em .8em;margin:0 0 .75em;
+  }
+  .said .lbl{color:var(--coral)}
+  .said p{
+    margin:.3em 0 0;font-size:.86em;line-height:1.55;color:var(--ink-2);
+    font-weight:500;overflow-wrap:break-word;word-break:break-word;
+  }
+  .said.perfect{background:var(--blue-soft);border-color:var(--blue-line);border-style:solid}
+  .said.perfect .lbl{color:var(--blue)}
+  .said.perfect p{font-weight:600}
+
+  .tip{
+    margin:0 0 .6em;display:flex;gap:.45em;align-items:flex-start;
+    font-size:.78em;line-height:1.55;color:var(--ink-2);font-weight:500;
+  }
+  .tip .b{
+    flex:0 0 auto;font-size:.92em;line-height:1.35;filter:saturate(.8);
+  }
+  .tip .t{min-width:0;overflow-wrap:break-word}
+
+  /* ── marks ──────────────────────────────── */
+  .marks{
+    flex:0 0 auto;display:flex;gap:8px;padding:.7em .95em .85em;
+    border-top:1px solid var(--line-soft);background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.012));
+  }
+  @media (prefers-color-scheme: dark){ .marks{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.16))} }
+  .mark{
+    flex:1 1 0;appearance:none;font-family:inherit;font-size:.8em;font-weight:800;
+    display:flex;align-items:center;justify-content:center;gap:.35em;
+    padding:.72em .4em;border-radius:12px;cursor:pointer;
+    background:var(--card);color:var(--ink-2);border:1px solid var(--line);
+    transition:all .18s cubic-bezier(.2,.8,.2,1);
+  }
+  .mark .ico{font-size:1.05em;line-height:1;filter:saturate(.75)}
+  .mark:active{transform:scale(.975)}
+  .mark.again.on{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 6px 16px -8px var(--coral)}
+  .mark.done.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px -8px var(--blue)}
+  .mark.on .ico{filter:none}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.045)}100%{transform:scale(1)}}
+  .mark.pop{animation:pop .34s cubic-bezier(.2,.8,.2,1)}
+
+  /* ── bottom nav ─────────────────────────── */
+  .bottom{
+    flex:0 0 auto;display:flex;gap:8px;align-items:center;
+    padding:6px 16px calc(env(safe-area-inset-bottom) + 10px);
+    max-width:668px;margin:0 auto;width:100%;
+  }
+  .navbtn{
+    flex:1 1 0;appearance:none;font-family:inherit;cursor:pointer;
+    border-radius:14px;padding:14px 8px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .14s ease,opacity .14s ease;
+  }
+  .navbtn:active{transform:scale(.975)}
+  .navbtn:disabled{opacity:.35}
+  .navbtn.prev{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 3px rgba(27,36,64,.05)}
+  .navbtn.next{background:var(--ink);color:var(--paper);border:1px solid var(--ink);box-shadow:0 8px 18px -12px rgba(27,36,64,.8)}
+  @media (prefers-color-scheme: dark){ .navbtn.next{background:#F0EBDE;color:#131722;border-color:#F0EBDE} }
+  .navbtn .ar{font-size:15px;line-height:1;opacity:.8;font-weight:600}
+
+  /* ── sheet ──────────────────────────────── */
+  .scrim{
+    position:fixed;inset:0;background:rgba(16,20,32,.42);backdrop-filter:blur(2px);
+    opacity:0;pointer-events:none;transition:opacity .24s ease;z-index:40;
+  }
+  .scrim.on{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:41;
+    max-height:86dvh;display:flex;flex-direction:column;
+    background:var(--card);border-top-left-radius:22px;border-top-right-radius:22px;
+    border-top:1px solid var(--line);
+    box-shadow:0 -18px 50px -20px rgba(16,20,32,.5);
+    transform:translateY(102%);transition:transform .3s cubic-bezier(.2,.85,.2,1);
+  }
+  .sheet.on{transform:translateY(0)}
+  .sheet-grab{width:38px;height:4px;border-radius:99px;background:var(--line);margin:9px auto 0;flex:0 0 auto}
+  .sheet-head{display:flex;align-items:baseline;gap:8px;padding:10px 20px 8px;flex:0 0 auto}
+  .sheet-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .sheet-head .cnt{font-size:12px;font-weight:800;color:var(--muted)}
+  .sheet-head .x{
+    margin-left:auto;appearance:none;border:0;background:var(--paper-2);color:var(--ink-2);
+    font-family:inherit;font-size:12px;font-weight:800;border-radius:999px;padding:7px 13px;cursor:pointer;
+  }
+  .sheet-list{flex:1 1 auto;min-height:0;overflow-y:auto;padding:2px 12px 8px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .li{
+    width:100%;appearance:none;font-family:inherit;text-align:left;cursor:pointer;
+    display:flex;align-items:center;gap:10px;
+    background:transparent;border:0;border-radius:12px;padding:10px 8px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .li:active{background:var(--paper-2)}
+  .li.now{background:var(--paper-2)}
+  .li-no{
+    flex:0 0 auto;width:30px;font-family:"Bodoni Moda",Georgia,serif;font-size:13px;font-weight:600;
+    color:var(--muted);font-variant-numeric:tabular-nums;
+  }
+  .li.now .li-no{color:var(--ink)}
+  .li-en{
+    flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.4;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .li.now .li-en{color:var(--ink);font-weight:700}
+  .li-st{flex:0 0 auto;width:9px;height:9px;border-radius:99px;border:1.5px solid var(--line)}
+  .li-st.again{background:var(--coral);border-color:var(--coral)}
+  .li-st.done{background:var(--blue);border-color:var(--blue)}
+  .habit{
+    flex:0 0 auto;margin:0;padding:12px 20px calc(env(safe-area-inset-bottom) + 14px);
+    font-size:11.5px;line-height:1.65;color:var(--muted);border-top:1px solid var(--line-soft);
+    background:var(--card-2);
+  }
+  .habit b{color:var(--ink-2);font-weight:800;display:block;margin-bottom:3px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+
+  /* ── empty / toast ──────────────────────── */
+  .empty{
+    flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:2em 1.2em;gap:.5em;
+  }
+  .empty .big{font-size:2em;line-height:1}
+  .empty h3{margin:.4em 0 0;font-size:1.02em;font-weight:800}
+  .empty p{margin:0;font-size:.84em;line-height:1.6;color:var(--muted);max-width:22em}
+  .empty button{
+    margin-top:.7em;appearance:none;font-family:inherit;font-size:.82em;font-weight:800;
+    background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:.75em 1.3em;cursor:pointer;
+  }
+  @media (prefers-color-scheme: dark){ .empty button{background:#F0EBDE;color:#131722} }
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translate(-50%,14px);
+    background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:700;
+    padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .2s,transform .2s;z-index:60;white-space:nowrap;max-width:88vw;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  @media (prefers-color-scheme: dark){ .toast{background:#F0EBDE;color:#131722} }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ── wide ───────────────────────────────── */
+  @media (min-width:700px){
+    .top-row,.prog{padding-left:24px;padding-right:24px}
+    .chips{padding-left:24px;padding-right:24px}
+    .brand h1{font-size:21px}
+    .stage{padding:10px 24px}
+    .bottom{padding-left:24px;padding-right:24px}
+    .card{font-size:calc(1.06rem * var(--scale))}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="top-row">
+      <div class="brand">
+        <h1><span class="spark">🗣️</span>유폰 복습 카드</h1>
+        <p class="sub">UNIT.01 · Orla · <em>Can Money Buy Happiness?</em></p>
+      </div>
+      <div class="fs" role="group" aria-label="글자 크기">
+        <button id="fsDown" aria-label="글자 작게">A−</button>
+        <button id="fsVal" class="fs-val" aria-label="글자 크기 초기화">110%</button>
+        <button id="fsUp" aria-label="글자 크게">A+</button>
+      </div>
+    </div>
+
+    <div class="chips-wrap">
+      <nav class="chips" id="chips" aria-label="문장 필터">
+        <button class="chip on" data-f="all">전체 <b id="cAll">42</b></button>
+        <button class="chip" data-f="again">다시 볼 문장 <b id="cAgain">0</b></button>
+        <button class="chip" data-f="teacher">★ 강사 교정 <b id="cTeacher">3</b></button>
+        <button class="chip" data-f="perfect">완벽 문장 <b id="cPerfect">7</b></button>
+      </nav>
+    </div>
+
+    <div class="prog">
+      <span class="prog-num" id="progNum">1 <span class="tot">/ 42</span></span>
+      <div class="bar"><i id="barFill"></i></div>
+      <button class="list-btn" id="openList">☰ 전체 목록</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="cardwrap">
+      <article class="card" id="card"></article>
+    </div>
+  </main>
+
+  <footer class="bottom">
+    <button class="navbtn prev" id="prev"><span class="ar">←</span> 이전</button>
+    <button class="navbtn next" id="next">다음 <span class="ar">→</span></button>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" aria-label="전체 문장 목록">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head">
+    <h2>전체 문장</h2><span class="cnt" id="sheetCnt">42</span>
+    <button class="x" id="sheetClose">닫기</button>
+  </div>
+  <div class="sheet-list" id="sheetList"></div>
+  <p class="habit"><b>이번 주 습관 노트</b>‘I think’ 반복 줄이기 → In my opinion / From my perspective · ‘like · so · yeah’ 필러 대신 잠깐 침묵하고 문장 정돈</p>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── 데이터 : 2026-12-04(금) UNIT.01 · Orla 강사님 ───────── */
+  var ITEMS = [
+    {k:"uphone_20261204_1", no:"01", t:"0:12", tag:"fix",
+     en:"It was a good day — happy Friday!",
+     ko:"좋은 하루였어요 — 해피 프라이데이!",
+     said:"It was a good day, so happy Friday.",
+     tip:"인과관계가 아닌데 ‘so’를 붙였어요. 대시(—)나 마침표로 끊으면 자연스러워요."},
+
+    {k:"uphone_20261204_2", no:"02", t:"0:22", tag:"fix",
+     en:"Not yet — I’ve caught a cold. I think I need some time to recharge this weekend.",
+     ko:"아직요 — 감기에 걸렸어요. 이번 주말엔 좀 충전할 시간이 필요할 것 같아요.",
+     said:"Not yet since I caught a cold. I think I need to take some good breaths during the weekend.",
+     tip:"‘take some good breaths’ → ‘time to recharge’. ‘since’ 대신 대시로 끊어 주세요."},
+
+    {k:"uphone_20261204_3", no:"03", t:"0:54", tag:"fix",
+     en:"Ah, okay. I thought you said you were flying?",
+     ko:"아, 그렇군요. 비행기 탄다고 하셨던 걸로 알아들었어요?",
+     said:"Ah, okay. I think you just said you are flying?",
+     tip:"과거에 한 말을 옮길 때는 ‘I thought you were ~’ — 시제를 한 칸 뒤로."},
+
+    {k:"uphone_20261204_4", no:"04", t:"1:04", tag:"fix",
+     en:"Do you have to fly somewhere to watch K-dramas?",
+     ko:"K-드라마 보려고 비행기를 타고 어디까지 가야 하는 거예요?",
+     said:"Do you have to fly to watch the K-drama?",
+     tip:"‘K-drama’는 관사 없이 복수 ‘K-dramas’로 쓰는 게 자연스러워요."},
+
+    {k:"uphone_20261204_5", no:"05", t:"1:23", tag:"fix",
+     en:"I’m not really a big fan of K-dramas these days, but I’m watching a survival show from Korea.",
+     ko:"요즘은 K-드라마를 그렇게 즐겨 보진 않는데, 한국에서 나온 서바이벌 예능을 하나 보고 있어요.",
+     said:"I am not really a big fan of the K-drama recently, but I am watching the like survival show in Korea.",
+     tip:"‘recently’보다 회화엔 ‘these days’. ‘like’ 같은 필러는 빼고, ‘a survival show’로."},
+
+    {k:"uphone_20261204_6", no:"06", t:"1:33", tag:"fix",
+     en:"I find survival shows more fun.",
+     ko:"저는 서바이벌 프로그램이 더 재미있더라고요.",
+     said:"So this, yeah, I find more fun in like survival programs.",
+     tip:"‘find A more fun’ 어순으로 짧게. ‘so, this, yeah, like’는 정리하고 한 문장으로."},
+
+    {k:"uphone_20261204_7", no:"07", t:"1:41", tag:"fix",
+     en:"Sorry about that. But if you’d like to watch it, I can definitely recommend some.",
+     ko:"그건 죄송해요. 그래도 보고 싶으시면 제가 몇 개는 확실히 추천해 드릴 수 있어요.",
+     said:"So sorry for that. But if you would like to watch that, I can definitely make a recommendation.",
+     tip:"‘sorry for that’ → ‘sorry about that’. ‘make a recommendation’ → ‘recommend some’."},
+
+    {k:"uphone_20261204_8", no:"08", t:"1:54", tag:"fix",
+     en:"Yes, it’s like Squid Game. Have you ever watched Squid Game?",
+     ko:"네, ‘오징어 게임’ 같은 거예요. ‘오징어 게임’ 보신 적 있어요?",
+     said:"Yes, it’s like a squid game. Have you ever watched a squid game?",
+     tip:"작품 제목 앞에는 관사(a/the)를 붙이지 않아요. 제목은 고유명사예요."},
+
+    {k:"uphone_20261204_9", no:"09", t:"2:01~2:12", tag:"fix",
+     en:"The Devil’s Plan is kind of a real-life version of Squid Game. Squid Game is fiction, right? But there are some smart contestants gathered together to play the game and team up to win.",
+     ko:"‘데블스 플랜’은 ‘오징어 게임’의 실사판 같은 거예요. ‘오징어 게임’은 픽션이잖아요? 그런데 똑똑한 참가자들이 모여서 게임을 하고, 힘을 합쳐 이기려고 하죠.",
+     said:"So the devil’s game is kind of a real... / I think it’s a nonfiction version of the Squid Game. Squid Game is a fiction, right? But there are some smart characters gathered together to do the game and get united to win.",
+     tip:"‘fiction’엔 관사 없이 · characters → contestants · do the game → play the game · get united → team up."},
+
+    {k:"uphone_20261204_10", no:"10", t:"2:42", tag:"fix",
+     en:"And see who’s going to be the last one standing?",
+     ko:"그리고 누가 마지막까지 살아남는지 보는 거죠?",
+     said:"And serve so who’s going to be the last one?",
+     tip:"‘serve’가 아니라 ‘see’로 들려요. ‘the last one standing’이 훨씬 자연스러워요."},
+
+    {k:"uphone_20261204_11", no:"11", t:"3:57", tag:"fix",
+     en:"Person A and B debated whether money can buy happiness. Person A argued that people underestimate the role money plays, while Person B countered that happiness is possible as long as one’s basic needs and a reasonable cushion are covered.",
+     ko:"A와 B는 돈으로 행복을 살 수 있는지 토론했어요. A는 사람들이 돈의 역할을 과소평가한다고 주장했고, 반면 B는 기본적인 필요와 어느 정도의 여유만 충당되면 행복은 가능하다고 반박했어요.",
+     said:"Persons A and B debated whether money can buy happiness. Person A argued that people underestimate money’s role. While the person being countered, that happiness places one’s basic needs and a reasonable cushion are covered.",
+     tip:"‘While the person being countered’ → ‘while Person B countered’. 주어를 살려 두면 절이 정리돼요."},
+
+    {k:"uphone_20261204_12", no:"12", t:"4:40", tag:"fix",
+     en:"They agreed that chasing more money can become its own trap.",
+     ko:"그들은 돈을 더 좇는 일이 그 자체로 함정이 될 수 있다는 데 동의했어요.",
+     said:"They agreed that chasing more money can become its own job.",
+     tip:"지문의 ‘trap(함정)’을 ‘job’으로 말했어요. 단어 하나로 뜻이 정반대로 기울어요."},
+
+    {k:"uphone_20261204_13", no:"13", t:"5:00", tag:"teacher",
+     en:"It’s very difficult to strike a balance between my personal time and my career.",
+     ko:"제 개인 시간과 커리어 사이에서 균형을 잡기가 정말 어려워요.",
+     said:"That’s a very difficult to balance between my personal time and chasing career.",
+     tip:"‘That’s a + very difficult’ 혼용에 주의. ‘between A and B’는 같은 형태(명사)로 맞춰 주세요. ★강사 교정"},
+
+    {k:"uphone_20261204_14", no:"14", t:"5:11", tag:"fix",
+     en:"But for me, I’m focusing more on my career right now so that when I get older, it may make my life easier.",
+     ko:"그런데 저는 지금 커리어에 더 집중하고 있어요. 나이가 들었을 때 삶이 좀 더 편해지라고요.",
+     said:"But for me, I think I’m more focusing on the career right now so that when I get old, get older, probably like that may make my life easier.",
+     tip:"‘more focusing’ → ‘focusing more’. ‘get old, get older’는 하나만 남기세요."},
+
+    {k:"uphone_20261204_15", no:"15", t:"5:38", tag:"fix",
+     en:"Chasing my career at this point makes my life easier, so I’m sort of giving up some of my personal time — that’s my case.",
+     ko:"지금은 커리어를 좇는 게 제 삶을 더 편하게 해 주니까, 개인 시간을 조금 포기하는 셈이에요 — 그게 제 경우예요.",
+     said:"The chasing career at this point makes my life easier so I think I’m sort of a little bit give up my personal time and yeah so yeah that’s my case.",
+     tip:"‘The chasing career’ → ‘Chasing my career’. ‘give up’은 ‘giving up’(동명사)으로."},
+
+    {k:"uphone_20261204_16", no:"16", t:"7:34", tag:"fix",
+     en:"A woman is sitting in a chair with a very gloomy face, and the room is very dark.",
+     ko:"한 여성이 아주 우울한 표정으로 의자에 앉아 있고, 방은 아주 어두워요.",
+     said:"Oh a woman is sitting in the chair with a very gloomy face in the room is very dark",
+     tip:"‘in the chair’ → ‘in a chair’(처음 언급). 두 절은 ‘and’로 이어 주세요."},
+
+    {k:"uphone_20261204_17", no:"17", t:"8:12", tag:"fix",
+     en:"It looks like an apartment, and behind her, on her desk, there are lots of envelopes and maybe some invoices she can’t really pay right now. So she’s very stressed and worried about how to pay them all.",
+     ko:"아파트처럼 보이는데, 그녀 뒤 책상 위에 봉투가 잔뜩 있고, 아마 지금은 도저히 낼 수 없는 청구서도 있는 것 같아요. 그래서 전부 어떻게 낼지 몹시 스트레스받고 걱정하는 모습이에요.",
+     said:"an apartment looks like but behind her and on her desk there are lots of envelopes and maybe some invoices she cannot really pay right now. So she’s very stressed and worried how to pay up all these.",
+     tip:"‘an apartment looks like’ → ‘It looks like an apartment’. ‘worried about how’, ‘pay them all’."},
+
+    {k:"uphone_20261204_18", no:"18", t:"9:08~9:12", tag:"fix",
+     en:"Yeah, I find it very difficult to keep track of my expenses.",
+     ko:"네, 저는 지출을 파악하는 게 정말 어렵게 느껴져요.",
+     said:"Yeah, I feel / very difficult to track my expenses.",
+     tip:"‘feel difficult’ → ‘find it difficult’. ‘track’보다 ‘keep track of’가 정확해요."},
+
+    {k:"uphone_20261204_19", no:"19", t:"9:18", tag:"fix",
+     en:"However, after I started using an AI, I found a way to organize my expenses and balance things out.",
+     ko:"그런데 AI를 쓰기 시작한 뒤로는 지출을 정리하고 균형을 맞추는 방법을 찾았어요.",
+     said:"However, after the introduction of an AI, I found a way to organize my expenses and meet the balance. So.",
+     tip:"‘the introduction of an AI’ → ‘after I started using an AI’. ‘meet the balance’ → ‘balance things out’."},
+
+    {k:"uphone_20261204_20", no:"20", t:"9:42", tag:"fix",
+     en:"Yeah, I’m drinking some water. I’m fine, so no worries.",
+     ko:"네, 물 좀 마시고 있어요. 괜찮아요, 걱정 마세요.",
+     said:"Yeah, I’m drinking water, but please. I am OK, so no worries.",
+     tip:"‘but please.’는 뜻이 전달되지 않아요. 문장을 끊고 ‘I’m fine’으로 받아 주세요."},
+
+    {k:"uphone_20261204_21", no:"21", t:"9:54", tag:"teacher",
+     en:"This AI gives me a real-time reflection of my spending.",
+     ko:"이 AI가 제 지출을 실시간으로 보여 줘요.",
+     said:"So this AI makes a real time reflection of my.",
+     tip:"‘make’ → ‘give’, ‘real time’ → ‘real-time’(하이픈), ‘my spend’ → ‘my spending’. ★강사 교정"},
+
+    {k:"uphone_20261204_22", no:"22", t:"10:14", tag:"fix",
+     en:"spending, and it translates my spending into a certain app it created so that I can track how much I spend — like my daily or weekly spending.",
+     ko:"…지출을요. 그리고 제 지출을 자기가 만든 앱으로 옮겨 담아서, 하루에 얼마나 쓰는지, 일주일 단위로 얼마나 쓰는지 추적할 수 있게 해 줘요.",
+     said:"spend and this say I translates my spend to a certain app it created so that I can track how much my spend like daily spend or real-time or weekly spend is like",
+     tip:"돈을 ‘쓰는 것’은 명사 ‘spending’. 옮겨 담는 방향은 ‘to’가 아니라 ‘into’."},
+
+    {k:"uphone_20261204_23", no:"23", t:"10:51", tag:"fix",
+     en:"it makes a plan for me on how to save more / how to turn a profit",
+     ko:"제가 더 많이 모을 방법, 혹은 이익을 낼 방법을 계획해 줘요.",
+     said:"makes a plan for me how to make a profit",
+     tip:"‘make a profit’은 ‘이익을 내다’. 저축 맥락이면 ‘how to save more’가 맞아요."},
+
+    {k:"uphone_20261204_24", no:"24", t:"11:11", tag:"fix",
+     en:"like other friends who are better than me at managing their finances",
+     ko:"재테크를 저보다 잘하는 다른 친구들처럼요.",
+     said:"Like other maybe friends who are like better than me in managing finance",
+     tip:"‘better than me in ~ing’ → ‘at ~ing’. ‘finances’는 복수로."},
+
+    {k:"uphone_20261204_25", no:"25", t:"11:22", tag:"fix",
+     en:"or a financial advisor.",
+     ko:"아니면 재무 전문가처럼요.",
+     said:"or like expert finance advisor.",
+     tip:"‘finance advisor’ → ‘financial advisor’. 셀 수 있는 명사엔 관사 ‘a’를 붙여요."},
+
+    {k:"uphone_20261204_26", no:"26", t:"11:28", tag:"fix",
+     en:"It can also give me solutions and advice on how I can build a healthy financial status. So yes, AI is my financial consultant.",
+     ko:"제가 건강한 재무 상태를 만들 수 있게 해결책과 조언도 줘요. 그래서 네, AI는 제 재무 상담사예요.",
+     said:"Also can like gives me solution and consulting how to how I can make a like constructive financial status. So yes, AI is my financial finance consultant.",
+     tip:"‘can gives’ → ‘can give’. ‘consulting’ → ‘advice’, ‘financial finance’ 중복은 지우기."},
+
+    {k:"uphone_20261204_27", no:"27", t:"12:10", tag:"fix",
+     en:"it doesn’t really cost much. It’s, let’s say, not expensive compared to a human advisor.",
+     ko:"그렇게 돈이 많이 들지도 않아요. 사람 상담사에 비하면, 뭐랄까, 비싸지 않죠.",
+     said:"it doesn’t really cost well. It’s very, let’s say, not expensive compared to the human advisor.",
+     tip:"‘cost well’ → ‘cost much’. ‘the human advisor’ → ‘a human advisor’."},
+
+    {k:"uphone_20261204_28", no:"28", t:"12:33", tag:"fix",
+     en:"Do you know AI assistants? It’s not like ChatGPT or Claude, but this AI assistant can now make a call or a reservation for me. So it’s not just delivering information like ChatGPT — it also does secretarial work for me. And this app can manage my finances too.",
+     ko:"AI 어시스턴트 아세요? ChatGPT나 Claude 같은 건 아니고요, 이 AI 어시스턴트는 이제 저 대신 전화를 걸거나 예약을 해 줘요. 그래서 ChatGPT처럼 정보만 전달하는 게 아니라 비서 일도 해 주는 거죠. 그리고 이 앱은 제 재무 관리도 해 줘요.",
+     said:"Do you know the AI assistant? It’s not like a chat GPT or cloud, but this AI assistant now can make a call for me or make a reservation for me. So it’s not just transmitting or providing information like chat GPT, but it also does a secretary work for me. So this app. Yeah, I got to know this app exists and this app also can manage my finance. So yeah, that’s yes.",
+     tip:"‘cloud’는 받아쓰기 오류 — ‘Claude’. ‘transmitting’ → ‘delivering’, ‘a secretary work’ → ‘secretarial work’."},
+
+    {k:"uphone_20261204_29", no:"29", t:"13:54", tag:"fix",
+     en:"All the family members are gathered around the table to celebrate the daughter’s birthday. It looks like she’s maybe 15 or 16 years old. The atmosphere of the house is very warm, and the lighting is warm too.",
+     ko:"가족들이 모두 식탁에 둘러앉아 딸의 생일을 축하하고 있어요. 딸은 아마 15~16살쯤 되어 보여요. 집안 분위기가 아주 따뜻하고, 조명도 따뜻해요.",
+     said:"So all the family members We gather together around the table to celebrate the daughter’s birthday. It seems like she’s not sure, maybe 16 years old or 15 years old. And the atmosphere of the house is very warm. The light is also very warm.",
+     tip:"‘We gather’ → ‘are gathered’. ‘the light’는 ‘불빛’이라 ‘the lighting’(조명)이 맞아요."},
+
+    {k:"uphone_20261204_30", no:"30", t:"14:33", tag:"teacher",
+     en:"The family consists of a father, a mother, and three sisters. They look very happy.",
+     ko:"가족은 아버지, 어머니, 세 자매로 이루어져 있어요. 모두 아주 행복해 보여요.",
+     said:"And family member, family consists of father, mother, and three sisters. They look very happy.",
+     tip:"관사를 붙이고 ‘family member’ 중복은 빼기. ★강사: ‘They are beaming with happiness.’"},
+
+    {k:"uphone_20261204_31", no:"31", t:"15:07", tag:"fix",
+     en:"Of course — money can’t buy a moment like this, or a family like this. Money can’t buy friendship.",
+     ko:"그럼요 — 돈으로는 이런 순간도, 이런 가족도 살 수 없어요. 돈으로 우정은 살 수 없죠.",
+     said:"Yeah, of course, money cannot buy a moment like this. And also money cannot buy a family like this. Money cannot buy a friend.",
+     tip:"‘a friend’ → ‘friendship’. 사람 한 명이 아니라 관계 자체는 셀 수 없어요."},
+
+    {k:"uphone_20261204_32", no:"32", t:"16:03~16:14", tag:"fix",
+     en:"I think people underestimate how much that actually contributes to happiness.",
+     ko:"사람들이 그게 실제로 행복에 얼마나 기여하는지 과소평가하는 것 같아요.",
+     said:"I think. / People underestimate how much / that actually contributes to happens.",
+     tip:"‘happens’가 아니라 ‘happiness’. 끊어 말하지 말고 한 문장으로 이어 주세요."},
+
+    {k:"uphone_20261204_33", no:"33", t:"17:27", tag:"fix",
+     en:"I think tracking my spending is the best strategy to save money. These days people, including me, use a credit card instead of a debit card, so it’s very difficult to keep track of my spending — I end up spending beyond my income. So I think I need to earn more.",
+     ko:"돈을 아끼는 가장 좋은 전략은 지출을 기록하는 거라고 생각해요. 요즘은 저를 포함해 사람들이 체크카드 대신 신용카드를 쓰니까 지출을 파악하기가 아주 어려워요 — 결국 수입보다 더 쓰게 되죠. 그래서 더 벌어야겠다고 생각해요.",
+     said:"think tracking my spend is the best strategy to save money. And since now people are including me using a credit card. Instead of debit card. So it’s very difficult to track down my spend, go beyond my income. And so I think earn a lot.",
+     tip:"‘since now’ → ‘these days’. ‘go beyond my income’ → ‘end up spending beyond my income’, ‘earn a lot’ → ‘I need to earn more’."},
+
+    {k:"uphone_20261204_34", no:"34", t:"18:16", tag:"fix",
+     en:"That’s the only way to make a fortune — or at least to save a little.",
+     ko:"그게 큰돈을 모으는 유일한 방법이에요 — 적어도 조금이라도 모으려면요.",
+     said:"That is the only way to make the fortune or at least a little bit of savings.",
+     tip:"‘make the fortune’ → ‘make a fortune’. 뒤는 ‘at least to save a little’로 간결하게."},
+
+    {k:"uphone_20261204_35", no:"35", t:"19:29", tag:"fix",
+     en:"Thank you so much, teacher.",
+     ko:"선생님, 정말 감사합니다.",
+     said:"Thank you so much teacher.",
+     tip:"호칭 앞에는 쉼표를 찍어요 — ‘Thank you so much, teacher.’"},
+
+    /* ── 이미 정확히 말한 문장 (7) ───────────── */
+    {k:"uphone_20261204_p1", no:"P1", t:"6:53", tag:"perfect",
+     en:"It’s difficult to strike a balance between my life and career.",
+     ko:"제 삶과 커리어 사이의 균형을 잡기가 어려워요.",
+     said:"", tip:"핵심 표현 · ‘strike a balance between A and B’ — A와 B 사이의 균형을 잡다."},
+
+    {k:"uphone_20261204_p2", no:"P2", t:"13:36", tag:"perfect",
+     en:"This AI gives me a real-time reflection of my spending.",
+     ko:"이 AI가 제 지출을 실시간으로 보여 줘요.",
+     said:"", tip:"핵심 표현 · ‘a real-time reflection of my spending’ — 내 지출의 실시간 현황."},
+
+    {k:"uphone_20261204_p3", no:"P3", t:"15:42", tag:"perfect",
+     en:"They are beaming with happiness.",
+     ko:"모두 행복으로 활짝 웃고 있어요.",
+     said:"", tip:"핵심 표현 · ‘be beaming with happiness’ — 행복으로 얼굴이 환해지다."},
+
+    {k:"uphone_20261204_p4", no:"P4", t:"15:52", tag:"perfect",
+     en:"I think people underestimate how much money actually contributes to happiness.",
+     ko:"사람들이 돈이 실제로 행복에 얼마나 기여하는지 과소평가하는 것 같아요.",
+     said:"", tip:"핵심 표현 · ‘contribute to ~’ — ~에 기여하다 / ‘underestimate’ — 과소평가하다."},
+
+    {k:"uphone_20261204_p5", no:"P5", t:"16:58", tag:"perfect",
+     en:"Once your basic needs and a reasonable cushion are covered, more money doesn’t necessarily translate into more happiness.",
+     ko:"기본적인 필요와 어느 정도의 여유가 충당되면, 돈이 더 많다고 해서 반드시 더 행복해지는 건 아니에요.",
+     said:"", tip:"핵심 표현 · ‘translate into ~’ — ~로 이어지다 / ‘a reasonable cushion’ — 넉넉한 여유 자금."},
+
+    {k:"uphone_20261204_p6", no:"P6", t:"18:48", tag:"perfect",
+     en:"I’m also trying to put some money aside but it’s not easy.",
+     ko:"저도 돈을 좀 모아 두려고 하는데 쉽지 않네요.",
+     said:"", tip:"핵심 표현 · ‘put money aside’ — 돈을 떼어 두다, 저축하다."},
+
+    {k:"uphone_20261204_p7", no:"P7", t:"19:06", tag:"perfect",
+     en:"It’s very difficult to keep track of my spending when I’m living beyond my means.",
+     ko:"수입보다 더 쓰고 있을 때는 지출을 파악하기가 아주 어려워요.",
+     said:"", tip:"핵심 표현 · ‘live beyond one’s means’ — 분수에 넘게 쓰다."}
+  ];
+
+  var FS_KEY = "uphone_font_scale";
+  var POS_KEY = "uphone_pos";
+  var FILT_KEY = "uphone_filter";
+  var LS = null;
+  try { LS = window.localStorage; } catch(e){ LS = null; }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var cardEl = $("card"), bodyEl = null;
+  var filter = "all", list = [], idx = 0;
+  var toastEl = $("toast"), toastTimer = null;
+
+  /* ── 저장 ───────────────────────────────── */
+  function getMark(it){
+    try { return LS ? LS.getItem(it.k) : null; } catch(e){ return null; }
+  }
+  function setMark(it, val){
+    try {
+      if(!LS) return;
+      if(val) LS.setItem(it.k, val); else LS.removeItem(it.k);
+    } catch(e){}
+  }
+  function norm(v){ return v === "again" || v === "done" ? v : null; }
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 1700);
+  }
+
+  /* ── 글자 크기 ──────────────────────────── */
+  var scale = 110;
+  function readScale(){
+    try {
+      var v = LS ? parseInt(LS.getItem(FS_KEY), 10) : NaN;
+      if(!isNaN(v) && v >= 85 && v <= 145) scale = v;
+    } catch(e){}
+  }
+  function applyScale(){
+    document.documentElement.style.setProperty("--scale", (scale/100).toFixed(2));
+    $("fsVal").textContent = scale + "%";
+    $("fsDown").disabled = scale <= 85;
+    $("fsUp").disabled = scale >= 145;
+  }
+  function setScale(v){
+    scale = Math.max(85, Math.min(145, v));
+    try { if(LS) LS.setItem(FS_KEY, String(scale)); } catch(e){}
+    applyScale();
+  }
+
+  /* ── 목록 만들기 ────────────────────────── */
+  function buildList(){
+    if(filter === "again") return ITEMS.filter(function(x){ return getMark(x) === "again"; });
+    if(filter === "teacher") return ITEMS.filter(function(x){ return x.tag === "teacher"; });
+    if(filter === "perfect") return ITEMS.filter(function(x){ return x.tag === "perfect"; });
+    return ITEMS.slice();
+  }
+
+  function refreshCounts(){
+    var again = 0;
+    for(var i=0;i<ITEMS.length;i++) if(getMark(ITEMS[i]) === "again") again++;
+    $("cAll").textContent = ITEMS.length;
+    $("cAgain").textContent = again;
+  }
+
+  function curItem(){ return list.length ? list[idx] : null; }
+
+  /* ── 카드 그리기 ────────────────────────── */
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  function renderCard(){
+    var it = curItem();
+    if(!it){
+      cardEl.innerHTML =
+        '<div class="empty">' +
+          '<div class="big">🌿</div>' +
+          '<h3>' + (filter === "again" ? "다시 볼 문장이 없어요" : "문장이 없어요") + '</h3>' +
+          '<p>' + (filter === "again"
+              ? "카드에서 ‘다시 볼래요 🔁’를 누르면 여기에 모여요. 지금은 전부 정리된 상태예요."
+              : "다른 필터를 골라 보세요.") + '</p>' +
+          '<button id="emptyAll">전체 문장 보기</button>' +
+        '</div>';
+      bodyEl = null;
+      var b = $("emptyAll");
+      if(b) b.addEventListener("click", function(){ setFilter("all"); });
+      $("prev").disabled = true;
+      $("next").disabled = true;
+      $("progNum").innerHTML = '0 <span class="tot">/ 0</span>';
+      $("barFill").style.width = "0%";
+      return;
+    }
+
+    var mk = norm(getMark(it));
+    var badge = it.tag === "teacher"
+      ? '<span class="badge teacher">★ 강사 교정</span>'
+      : (it.tag === "perfect" ? '<span class="badge perfect">완벽 문장</span>' : '');
+
+    var saidBlock = it.tag === "perfect"
+      ? '<div class="said perfect"><span class="lbl">Perfect · 교정 없음</span><p>이미 정확히 말한 문장이에요. 이 표현을 그대로 내 것으로 굳혀 두세요.</p></div>'
+      : '<div class="said"><span class="lbl">내가 말한 문장</span><p>' + esc(it.said) + '</p></div>';
+
+    cardEl.innerHTML =
+      '<div class="card-top">' +
+        '<span class="no">' + it.no + '</span>' +
+        '<span class="tc">[' + it.t + ']</span>' +
+        badge +
+      '</div>' +
+      '<div class="body-wrap">' +
+        '<div class="card-body" id="cardBody">' +
+          '<div class="lbl-row"><span class="lbl">Natural English</span>' +
+            '<button class="speak" id="speak" aria-label="영어 문장 듣기"><span class="ico">🔊</span>듣기</button>' +
+          '</div>' +
+          '<p class="en" id="enText">' + esc(it.en) + '</p>' +
+          '<div class="lbl-row"><span class="lbl">한국어 해석</span></div>' +
+          '<p class="ko">' + esc(it.ko) + '</p>' +
+          '<div class="rule"></div>' +
+          saidBlock +
+          '<p class="tip"><span class="b">💡</span><span class="t">' + esc(it.tip) + '</span></p>' +
+          '<p class="hint"><span>← 좌우로 넘겨 보세요 →</span></p>' +
+        '</div>' +
+        '<div class="fade" id="fade"></div>' +
+      '</div>' +
+      '<div class="marks">' +
+        '<button class="mark again' + (mk === "again" ? " on" : "") + '" id="mAgain" aria-pressed="' + (mk === "again") + '"><span class="ico">🔁</span>다시 볼래요</button>' +
+        '<button class="mark done' + (mk === "done" ? " on" : "") + '" id="mDone" aria-pressed="' + (mk === "done") + '"><span class="ico">✅</span>외웠어요</button>' +
+      '</div>';
+
+    bodyEl = $("cardBody");
+    if(bodyEl) bodyEl.scrollTop = 0;
+    setupScroll();
+
+    $("speak").addEventListener("click", function(){ speak(it.en, this); });
+    $("mAgain").addEventListener("click", function(){ toggleMark("again", this); });
+    $("mDone").addEventListener("click", function(){ toggleMark("done", this); });
+
+    $("prev").disabled = idx <= 0;
+    $("next").disabled = idx >= list.length - 1;
+    $("progNum").innerHTML = (idx + 1) + ' <span class="tot">/ ' + list.length + '</span>';
+    $("barFill").style.width = (list.length ? ((idx + 1) / list.length * 100) : 0).toFixed(2) + "%";
+  }
+
+  function toggleMark(kind, btn){
+    var it = curItem();
+    if(!it) return;
+    var now = norm(getMark(it));
+    var next = (now === kind) ? null : kind;
+    setMark(it, next);
+
+    var againBtn = $("mAgain"), doneBtn = $("mDone");
+    againBtn.classList.toggle("on", next === "again");
+    doneBtn.classList.toggle("on", next === "done");
+    againBtn.setAttribute("aria-pressed", String(next === "again"));
+    doneBtn.setAttribute("aria-pressed", String(next === "done"));
+    btn.classList.remove("pop");
+    void btn.offsetWidth;
+    btn.classList.add("pop");
+
+    refreshCounts();
+    if(next === "again") toast("다시 볼 문장에 담았어요");
+    else if(next === "done") toast("외운 문장으로 표시했어요");
+    else toast("표시를 지웠어요");
+
+    if(filter === "again"){
+      var kept = it.k;
+      list = buildList();
+      var found = -1;
+      for(var i=0;i<list.length;i++) if(list[i].k === kept){ found = i; break; }
+      if(list.length === 0){ idx = 0; renderCard(); }
+      else { idx = found >= 0 ? found : Math.min(idx, list.length - 1); renderCard(); }
+    }
+  }
+
+  /* ── 스크롤 안내 (카드 안에 더 있을 때) ── */
+  function setupScroll(){
+    var bd = $("cardBody"), fb = $("fade");
+    if(!bd || !fb) return;
+    function upd(){
+      var over = (bd.scrollHeight - bd.clientHeight - bd.scrollTop) > 8;
+      fb.classList.toggle("on", over);
+    }
+    bd.addEventListener("scroll", upd, { passive:true });
+    bodyEl = bd;
+    bd._upd = upd;
+    upd();
+    setTimeout(upd, 150);
+  }
+
+  /* ── 이동 ───────────────────────────────── */
+  function goTo(i, dir){
+    if(!list.length) return;
+    var next = Math.max(0, Math.min(list.length - 1, i));
+    if(next === idx && dir !== undefined) return;
+    idx = next;
+    renderCard();
+    rememberPos();
+    if(dir !== undefined && cardEl.animate){
+      var from = dir > 0 ? 34 : -34;
+      cardEl.animate(
+        [{ opacity:.25, transform:"translateX(" + from + "px) rotate(" + (dir>0?1.1:-1.1) + "deg)" },
+         { opacity:1, transform:"translateX(0px) rotate(0deg)" }],
+        { duration:230, easing:"cubic-bezier(.2,.85,.2,1)" }
+      );
+    }
+    if("speechSynthesis" in window) { try{ window.speechSynthesis.cancel(); }catch(e){} }
+    resetSpeakBtn();
+  }
+
+  function resetSpeakBtn(){
+    var b = $("speak");
+    if(b){ b.classList.remove("speaking"); b.querySelector(".ico").textContent = "🔊"; }
+  }
+
+  function rememberPos(){
+    var it = curItem();
+    try { if(window.sessionStorage && it) sessionStorage.setItem(POS_KEY, it.k); } catch(e){}
+  }
+
+  /* ── 필터 ───────────────────────────────── */
+  function setFilter(f){
+    var keep = curItem() ? curItem().k : null;
+    filter = f;
+    var chips = document.querySelectorAll(".chip");
+    for(var i=0;i<chips.length;i++) chips[i].classList.toggle("on", chips[i].getAttribute("data-f") === f);
+    list = buildList();
+    idx = 0;
+    if(keep){
+      for(var j=0;j<list.length;j++) if(list[j].k === keep){ idx = j; break; }
+    }
+    try { if(window.sessionStorage) sessionStorage.setItem(FILT_KEY, f); } catch(e){}
+    renderCard();
+    rememberPos();
+  }
+
+  /* ── 듣기 ───────────────────────────────── */
+  function speak(text, btn){
+    if(!("speechSynthesis" in window)){
+      toast("이 화면에서는 듣기가 안 돼요");
+      return;
+    }
+    var synth = window.speechSynthesis;
+    try { synth.cancel(); } catch(e){}
+
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.92;
+    u.pitch = 1;
+    var voices = [];
+    try { voices = synth.getVoices() || []; } catch(e){}
+    var pick = null;
+    for(var i=0;i<voices.length;i++){
+      var v = voices[i];
+      if(/^en[-_]US/i.test(v.lang)){ if(!pick) pick = v; if(v.localService){ pick = v; break; } }
+    }
+    if(!pick) for(var m=0;m<voices.length;m++){ if(/^en/i.test(voices[m].lang)){ pick = voices[m]; break; } }
+    if(pick) u.voice = pick;
+
+    if(btn){
+      btn.classList.add("speaking");
+      btn.querySelector(".ico").textContent = "🔈";
+    }
+    u.onend = function(){ resetSpeakBtn(); };
+    u.onerror = function(){ resetSpeakBtn(); };
+    // iOS는 cancel 직후 speak를 무시할 때가 있어요.
+    if(synth.speaking || synth.pending){
+      setTimeout(function(){ try{ synth.speak(u); }catch(e){ resetSpeakBtn(); } }, 110);
+    } else {
+      try{ synth.speak(u); }catch(e){ resetSpeakBtn(); toast("듣기를 시작하지 못했어요"); }
+    }
+  }
+  // 목소리 목록은 늦게 채워질 수 있어요.
+  if("speechSynthesis" in window){
+    try { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function(){}; } catch(e){}
+  }
+
+  /* ── 전체 목록 시트 ─────────────────────── */
+  function openSheet(){
+    var wrap = $("sheetList");
+    var html = "";
+    for(var i=0;i<ITEMS.length;i++){
+      var it = ITEMS[i], mk = norm(getMark(it));
+      var cur = curItem() && curItem().k === it.k;
+      html += '<button class="li' + (cur ? " now" : "") + '" data-k="' + it.k + '">' +
+                '<span class="li-no">' + it.no + '</span>' +
+                '<span class="li-en">' + esc(it.en) + '</span>' +
+                '<span class="li-st ' + (mk || "") + '"></span>' +
+              '</button>';
+    }
+    wrap.innerHTML = html;
+    wrap.scrollTop = 0;
+    var rows = wrap.querySelectorAll(".li");
+    for(var r=0;r<rows.length;r++){
+      rows[r].addEventListener("click", function(){
+        var k = this.getAttribute("data-k");
+        var target = -1;
+        for(var q=0;q<list.length;q++) if(list[q].k === k){ target = q; break; }
+        closeSheet();
+        if(target >= 0){
+          goTo(target, target > idx ? 1 : -1);
+        } else {
+          // 지금 필터에 없는 문장 → 전체로 바꿔 이동
+          filter = "all";
+          var chips = document.querySelectorAll(".chip");
+          for(var c=0;c<chips.length;c++) chips[c].classList.toggle("on", chips[c].getAttribute("data-f") === "all");
+          list = buildList();
+          for(var q2=0;q2<list.length;q2++) if(list[q2].k === k){ target = q2; break; }
+          if(target >= 0){ idx = target; renderCard(); rememberPos(); }
+        }
+      });
+    }
+    $("sheetCnt").textContent = ITEMS.length;
+    $("scrim").classList.add("on");
+    $("sheet").classList.add("on");
+  }
+  function closeSheet(){
+    $("scrim").classList.remove("on");
+    $("sheet").classList.remove("on");
+  }
+
+  /* ── 스와이프 / 키보드 ──────────────────── */
+  var stage = $("stage");
+  var sx = 0, sy = 0, dragging = false, axis = null, dxNow = 0;
+
+  stage.addEventListener("touchstart", function(e){
+    if(e.touches.length !== 1) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    dragging = true; axis = null; dxNow = 0;
+    cardEl.style.transition = "none";
+  }, { passive:true });
+
+  stage.addEventListener("touchmove", function(e){
+    if(!dragging || e.touches.length !== 1) return;
+    var dx = e.touches[0].clientX - sx;
+    var dy = e.touches[0].clientY - sy;
+    if(!axis){
+      if(Math.abs(dx) > 9 || Math.abs(dy) > 9){
+        axis = Math.abs(dx) > Math.abs(dy) * 1.3 ? "x" : "y";
+      }
+    }
+    if(axis !== "x") return;
+    e.preventDefault();
+    dxNow = dx;
+    var lim = Math.max(-110, Math.min(110, dx));
+    cardEl.style.transform = "translateX(" + (lim * 0.9) + "px) rotate(" + (lim * 0.016) + "deg)";
+    cardEl.style.opacity = String(1 - Math.min(0.32, Math.abs(lim) / 460));
+  }, { passive:false });
+
+  function endDrag(){
+    if(!dragging) return;
+    dragging = false;
+    cardEl.style.transition = "";
+    cardEl.style.transform = "";
+    cardEl.style.opacity = "";
+    if(axis === "x" && Math.abs(dxNow) > 62){
+      if(dxNow < 0){
+        if(idx < list.length - 1) goTo(idx + 1, 1);
+        else bounce(-1);
+      } else {
+        if(idx > 0) goTo(idx - 1, -1);
+        else bounce(1);
+      }
+    }
+    axis = null; dxNow = 0;
+  }
+  function bounce(dir){
+    if(!cardEl.animate) return;
+    cardEl.animate(
+      [{ transform:"translateX(" + (dir * 16) + "px)" }, { transform:"none" }],
+      { duration:200, easing:"ease-out" }
+    );
+  }
+  stage.addEventListener("touchend", endDrag);
+  stage.addEventListener("touchcancel", endDrag);
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight"){ if(idx < list.length - 1) goTo(idx + 1, 1); }
+    else if(e.key === "ArrowLeft"){ if(idx > 0) goTo(idx - 1, -1); }
+    else if(e.key === "Escape"){ closeSheet(); }
+  });
+
+  /* ── 연결 ───────────────────────────────── */
+  $("prev").addEventListener("click", function(){ if(idx > 0) goTo(idx - 1, -1); });
+  $("next").addEventListener("click", function(){ if(idx < list.length - 1) goTo(idx + 1, 1); });
+  $("openList").addEventListener("click", openSheet);
+  $("sheetClose").addEventListener("click", closeSheet);
+  $("scrim").addEventListener("click", closeSheet);
+
+  var chipEls = document.querySelectorAll(".chip");
+  for(var ci=0; ci<chipEls.length; ci++){
+    chipEls[ci].addEventListener("click", function(){ setFilter(this.getAttribute("data-f")); });
+  }
+
+  $("fsDown").addEventListener("click", function(){ setScale(scale - 5); });
+  $("fsUp").addEventListener("click", function(){ setScale(scale + 5); });
+  $("fsVal").addEventListener("click", function(){ setScale(110); toast("글자 크기 110%"); });
+
+  window.addEventListener("resize", function(){
+    if(bodyEl && bodyEl._upd) bodyEl._upd();
+  });
+  window.addEventListener("orientationchange", function(){
+    setTimeout(function(){ if(bodyEl && bodyEl._upd) bodyEl._upd(); }, 260);
+  });
+
+  /* ── 시작 ───────────────────────────────── */
+  readScale();
+  applyScale();
+  refreshCounts();
+
+  try {
+    var sf = window.sessionStorage ? sessionStorage.getItem(FILT_KEY) : null;
+    if(sf === "again" || sf === "teacher" || sf === "perfect" || sf === "all") filter = sf;
+  } catch(e){}
+
+  (function initChips(){
+    var chips = document.querySelectorAll(".chip");
+    for(var i=0;i<chips.length;i++) chips[i].classList.toggle("on", chips[i].getAttribute("data-f") === filter);
+  })();
+
+  list = buildList();
+  idx = 0;
+  try {
+    var sp = window.sessionStorage ? sessionStorage.getItem(POS_KEY) : null;
+    if(sp) for(var p=0;p<list.length;p++) if(list[p].k === sp){ idx = p; break; }
+  } catch(e){}
+  renderCard();
+
+  // 첫 화면 잠금 해제용: 스크롤 위치 복원 방지
+  if("scrollRestoration" in history) { try{ history.scrollRestoration = "manual"; }catch(e){} }
+
+  var tc = $("tcolor");
+  function syncTheme(){
+    var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if(tc) tc.setAttribute("content", dark ? "#111420" : "#F3ECDD");
+  }
+  syncTheme();
+  if(window.matchMedia){
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if(mq.addEventListener) mq.addEventListener("change", syncTheme);
+    else if(mq.addListener) mq.addListener(syncTheme);
+  }
+})();
+</script>
+</body>
+</html>
