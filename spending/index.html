@@ -1066,11 +1066,17 @@ function inRange(t, start, end){
 function sum(list){
   return list.reduce(function(s,t){ return s + t.amount; }, 0);
 }
+/* 고정지출(구독·고정)은 주간 변동비 예산에서 빼고 따로 보여 줍니다 */
+var FIXED_CAT = '구독·고정';
+function isFixedSpend(t){ return t.category === FIXED_CAT; }
 function weekStats(start){
   var end = addDays(start, 6);
   var list = state.txns.filter(function(t){ return inRange(t, start, end); });
+  var variable = list.filter(function(t){ return !isFixedSpend(t); });
+  var fixed = list.filter(isFixedSpend);
   return {
-    start: start, end: end, list: list, spent: sum(list),
+    start: start, end: end, list: list, variable: variable, fixed: fixed,
+    spent: sum(variable), fixedSum: sum(fixed),
     delivery: list.filter(function(t){ return t.category === '배달'; }).length,
     install: list.filter(function(t){ return t.method === INSTALLMENT; }).length,
     big: list.filter(function(t){ return t.amount >= BIG_SPEND; }).length
@@ -1199,7 +1205,7 @@ function weekHTML(){
   var badge = weekWord;
 
   var today = todayD();
-  var todayList = st.list.filter(function(t){ return t.date === ymd(today); });
+  var todayList = st.variable.filter(function(t){ return t.date === ymd(today); });
   var todayTotal = sum(todayList);
 
   var dl = state.settings.deliveryLimit;
@@ -1211,7 +1217,7 @@ function weekHTML(){
   for (var i = 0; i < 7; i++){
     var d = addDays(ws, i);
     var amt = 0;
-    st.list.forEach(function(t){ if (t.date === ymd(d)) amt += t.amount; });
+    st.variable.forEach(function(t){ if (t.date === ymd(d)) amt += t.amount; });
     days.push({d:d, amt:amt});
     if (amt > maxDay) maxDay = amt;
   }
@@ -1247,6 +1253,9 @@ function weekHTML(){
       '<span class="muted">주간 목표 <b style="color:#191f28">' + won(budget) + '</b></span></div>' +
     '<div class="big num">' + money(st.spent) + '<span class="u">원</span></div>' +
     '<div class="pbar"><i class="' + (pct > 100 ? 'bad' : (pct >= 80 ? 'warn' : '')) + '" style="width:' + Math.min(100, Math.max(0, pct)).toFixed(1) + '%"></i></div>' +
+    (st.fixedSum > 0
+      ? '<div class="metarow"><span>고정지출 <b>' + won(st.fixedSum) + '</b>은 예산에서 빼고 계산</span><span class="r">이번 주 ' + st.fixed.length + '건</span></div>'
+      : '') +
     '<div class="metarow">' +
       (weekOffset < 0
         ? '<span>예산의 <b>' + Math.round(pct) + '%</b> 사용</span>'
@@ -1280,7 +1289,7 @@ function weekHTML(){
     '<div class="legend"><span>요일을 누르면 그날 지출을 기록해요</span><span class="num">하루 가이드 ' + money(Math.round(dailyGuide)) + '원</span></div>' +
   '</section>' : '') +
 
-  '<div class="ghead"><b>' + weekWord + ' 기록</b><span class="sum num">' + st.list.length + '건 · ' + won(st.spent) + '</span></div>' +
+  '<div class="ghead"><b>' + weekWord + ' 기록</b><span class="sum num">' + st.list.length + '건 · ' + won(sum(st.list)) + '</span></div>' +
   (list.length ? listHTML(list) :
     '<section class="card empty"><div class="ei">🧾</div><div class="et">' + (isCur ? '아직 기록이 없어요' : weekWord + '에는 기록이 없어요') + '</div>' +
     '<div class="es">금액만 넣으면 바로 기록되는 3초 입력.<br>카드 문자는 <b>📋 문자</b>, 카드 승인 화면은 <b>📷 캡처</b>, 카드 메일은 설정의 <b>이메일 동기화</b>로도 쌓여요.</div></section>') +
