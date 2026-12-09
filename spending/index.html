@@ -1254,7 +1254,7 @@ function weekHTML(){
     '<div class="big num">' + money(st.spent) + '<span class="u">원</span></div>' +
     '<div class="pbar"><i class="' + (pct > 100 ? 'bad' : (pct >= 80 ? 'warn' : '')) + '" style="width:' + Math.min(100, Math.max(0, pct)).toFixed(1) + '%"></i></div>' +
     (st.fixedSum > 0
-      ? '<div class="metarow"><span>고정지출 <b>' + won(st.fixedSum) + '</b>은 예산에서 빼고 계산</span><span class="r">이번 주 ' + st.fixed.length + '건</span></div>'
+      ? '<div class="metarow"><span>고정지출 <b>' + won(st.fixedSum) + '</b>은 빼고 계산</span></div>'
       : '') +
     '<div class="metarow">' +
       (weekOffset < 0
