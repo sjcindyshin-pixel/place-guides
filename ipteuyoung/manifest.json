@@ -1,0 +1,24 @@
+{
+  "name": "입트영 복습 카드",
+  "short_name": "입트영 카드",
+  "start_url": "/place-guides/ipteuyoung/",
+  "scope": "/place-guides/ipteuyoung/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ko",
+  "background_color": "#F7EFE0",
+  "theme_color": "#F7EFE0",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
