@@ -518,8 +518,12 @@ body.lb-open .topbar,body.lb-open .main,body.lb-open .fabrow,body.lb-open .tabba
    일일 지출 트래킹 — 지출 기록은 이 기기의 localStorage에, 스크린샷 사진은 IndexedDB에만 저장됩니다.
    ============================================================ */
 
-var VERSION = '1.5.0';
+var VERSION = '1.5.1';
 var KEY = 'spending.tracker.v1';
+/* 고정지출(구독·고정) — 주간 변동비 예산에서 빼고 따로 보여 줍니다.
+   월정기주차·정기구독처럼 매달 나가는 건은 예전에 교통/기타로 저장돼 있어도 여기로 모읍니다. */
+var FIXED_CAT = '구독·고정';
+var FIXED_HINT_RE = /월정기주차|월주차|정기주차|국민체육진흥공단|서울올림픽기념|올림픽공원\s*(?:월|정기)?\s*주차/i;
 
 var CATS = [
   {k:'식비', e:'🍚', c:'#3182f6'},
@@ -618,6 +622,7 @@ function normalizeTxn(t){
   if (!d || !isFinite(amount) || amount <= 0) return null;
   var category = typeof t.category === 'string' && t.category ? t.category : '기타';
   var method = typeof t.method === 'string' && t.method ? t.method : '신용(일시불)';
+  if (category !== FIXED_CAT && FIXED_HINT_RE.test(typeof t.memo === 'string' ? t.memo : '')) category = FIXED_CAT;
   return {
     id: typeof t.id === 'string' && t.id ? t.id : uid(),
     date: ymd(d),
@@ -1066,8 +1071,6 @@ function inRange(t, start, end){
 function sum(list){
   return list.reduce(function(s,t){ return s + t.amount; }, 0);
 }
-/* 고정지출(구독·고정)은 주간 변동비 예산에서 빼고 따로 보여 줍니다 */
-var FIXED_CAT = '구독·고정';
 function isFixedSpend(t){ return t.category === FIXED_CAT; }
 function weekStats(start){
   var end = addDays(start, 6);
@@ -1825,8 +1828,9 @@ function onImportFile(e){
 var CAT_HINTS = [
   ['배달', /배달의민족|배달의\s*민족|배민|쿠팡이츠|요기요|땡겨요|위메프오|땡기|배달|딜리버리|부릉/i],
   ['카페·간식', /스타벅스|투썸|이디야|메가커피|메가엠지씨|컴포즈|커피|카페|베이커리|파리바게|뚜레쥬르|던킨|크리스피|배스킨|베스킨|아이스크림|디저트|빙수|와플|도넛|공차|쥬씨|설빙|폴바셋|할리스|탐앤탐스|엔제리너스|브런치|빵집/i],
+  // 구독·고정을 교통보다 먼저 본다 — 월정기주차·정기구독·통신은 주간 변동비가 아니라 고정지출
+  ['구독·고정', /넷플릭스|디즈니|Disney|유튜브|YouTube|유튜브프리미엄|스포티파이|애플뮤직|아이클라우드|iCloud|멜론|지니뮤직|챗GPT|OpenAI|네이버플러스|정기결제|구독|티빙|TVING|웨이브|Wavve|왓챠|쿠팡플레이|밀리의서재|리디|통신요금|통신비|통신|휴대폰\s*요금|인터넷\s*요금|인터넷\s*통신|SKT|LG\s*U\+|LGU\+|LG\s*U|유플러스|KT올레|KT\s*(?:통신|요금|인터넷|멤버십)|U\+\s*통신|보험|월세|관리비|전기요금|도시가스|수도요금|월정기주차|월주차|정기주차|국민체육진흥공단|서울올림픽기념|올림픽공원\s*(?:월|정기)?\s*주차/i],
   ['교통', /택시|카카오T|카카오택시|우버|버스|지하철|티머니|캐시비|코레일|KTX|SRT|공항철도|주유|칼텍스|S-?OIL|SK에너지|오일뱅크|하이패스|주차|교통|대한항공|아시아나|제주항공|진에어|티웨이|에어부산/i],
-  ['구독·고정', /넷플릭스|유튜브|YouTube|스포티파이|애플뮤직|멜론|지니뮤직|챗GPT|OpenAI|네이버플러스|정기결제|구독|통신|SKT|KT|LGU|유플러스|보험|월세|관리비|전기요금|도시가스|수도요금/i],
   ['쇼핑', /쿠팡|무신사|29CM|지그재그|에이블리|브랜디|스마트스토어|네이버쇼핑|이마트|홈플러스|롯데마트|코스트코|다이소|올리브영|유니클로|자라|H&M|백화점|아울렛|SSG|티켓베이|애플|Apple|아이패드|아이튠즈|편의점|GS25|CU|세븐일레븐|이마트24/i],
   ['반려동물', /동물병원|동물|펫프렌즈|펫|반려|애견|멍냥|아미오|사료|개간식|고양이|강아지/i],
   ['의료·건강', /병원|의원|약국|치과|한의원|클리닉|피부과|정형외과|내과|이비인후과|안과|산부인과|건강|필라테스|헬스|요가|운동|검진|의료/i],
