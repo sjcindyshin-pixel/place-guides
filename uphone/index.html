@@ -389,7 +389,7 @@
     <div class="top-row">
       <div class="brand">
         <h1><span class="spark">🗣️</span>유폰 복습 카드</h1>
-        <p class="sub">UNIT.02 · Gwyneth · <em>What Makes a True Friend?</em></p>
+        <p class="sub">UNIT.03 · Yannie · <em>Are White Lies Okay?</em></p>
       </div>
       <div class="fs" role="group" aria-label="글자 크기">
         <button id="fsDown" aria-label="글자 작게">A−</button>
@@ -400,15 +400,15 @@
 
     <div class="chips-wrap">
       <nav class="chips" id="chips" aria-label="문장 필터">
-        <button class="chip on" data-f="all">전체 <b id="cAll">19</b></button>
+        <button class="chip on" data-f="all">전체 <b id="cAll">29</b></button>
         <button class="chip" data-f="again">다시 볼 문장 <b id="cAgain">0</b></button>
         <button class="chip" data-f="teacher">★ 강사 교정 <b id="cTeacher">5</b></button>
-        <button class="chip" data-f="perfect">완벽 문장 <b id="cPerfect">5</b></button>
+        <button class="chip" data-f="perfect">완벽 문장 <b id="cPerfect">6</b></button>
       </nav>
     </div>
 
     <div class="prog">
-      <span class="prog-num" id="progNum">1 <span class="tot">/ 19</span></span>
+      <span class="prog-num" id="progNum">1 <span class="tot">/ 29</span></span>
       <div class="bar"><i id="barFill"></i></div>
       <button class="list-btn" id="openList">☰ 전체 목록</button>
     </div>
@@ -430,11 +430,11 @@
 <section class="sheet" id="sheet" aria-label="전체 문장 목록">
   <div class="sheet-grab"></div>
   <div class="sheet-head">
-    <h2>전체 문장</h2><span class="cnt" id="sheetCnt">19</span>
+    <h2>전체 문장</h2><span class="cnt" id="sheetCnt">29</span>
     <button class="x" id="sheetClose">닫기</button>
   </div>
   <div class="sheet-list" id="sheetList"></div>
-  <p class="habit"><b>이번 주 습관 노트</b>‘I think’ 반복 줄이기 → In my opinion / From my perspective · ‘talk · depend’ 같은 단어 중복 대신 동의어(converse · vary) 쓰기</p>
+  <p class="habit"><b>이번 주 습관 노트</b>‘I think’ 반복 줄이기 → In my opinion / From my perspective · ‘a person · people’ 반복 대신 someone · others · an individual · 일상 단어는 더 세련된 형용사로 (country style → old-fashioned, 설탕 발림 → sugarcoating)</p>
 </section>
 
 <div class="toast" id="toast"></div>
@@ -443,117 +443,176 @@
 (function(){
   "use strict";
 
-  /* ── 데이터 : 2026-12-09(수) UNIT.02 · Gwyneth 강사님 ────── */
+  /* ── 데이터 : 2026-12-10(목) UNIT.03 · Yannie 강사님 ────── */
   var ITEMS = [
-    {k:"uphone_20261209_1", no:"01", t:"0:08", tag:"fix",
-     en:"Good evening. It’s really nice to talk to you.",
-     ko:"안녕하세요. 이야기 나누게 되어 정말 반가워요.",
-     said:"Good evening. It’s really pleased to talk to you.",
-     tip:"‘It’s’ 뒤에는 ‘pleased’가 올 수 없어요. ‘It’s nice to ~’ 또는 ‘I’m pleased to ~’로."},
+    {k:"uphone_20261210_1", no:"01", t:"0:09", tag:"fix",
+     en:"It was really great. It was a rainy day, so it was a bit of a gloomy start, but I’m on annual leave starting tomorrow.",
+     ko:"정말 좋았어요. 비가 오는 날이라 시작은 조금 우울했지만, 내일부터 연차예요.",
+     said:"was very great. It was a rainy day so it was kind of a little bit gloomy start but I’m going to take my annual leave from tomorrow.",
+     tip:"‘very great’보다 ‘really great’. ‘a little bit gloomy start’는 ‘a bit of a gloomy start’로. 연차는 ‘be on annual leave starting tomorrow’."},
 
-    {k:"uphone_20261209_2", no:"02", t:"0:20", tag:"teacher",
-     en:"This is one of the busiest times of the year. I’m just trying to get through this busy season, and I’m doing okay.",
-     ko:"일 년 중 가장 바쁜 시기 중 하나예요. 이 바쁜 시기를 겨우 버텨 내고 있지만, 그래도 괜찮아요.",
-     said:"This is the one of the pieces the season of the year. So I am surviving this rushing season, but it’s still okay.",
-     tip:"연말의 바쁜 시기는 ‘busiest times of the year’, 버텨 내다는 ‘get through’. ★강사 교정"},
+    {k:"uphone_20261210_2", no:"02", t:"0:23", tag:"fix",
+     en:"So basically, today was the end of my week, and it wasn’t too busy, so it was okay.",
+     ko:"그래서 오늘은 사실상 제 한 주의 마지막 날이었고, 그렇게 바쁘지 않아서 괜찮았어요.",
+     said:"So basically today was the end of the week and it was not too busy so that day was okay.",
+     tip:"‘that day’는 방금 말한 오늘을 받지 못해요 → ‘it’/‘today’. 내 기준의 주말이면 ‘the end of my week’."},
 
-    {k:"uphone_20261209_3", no:"03", t:"1:02", tag:"fix",
-     en:"Person A and Person B discussed why making close friends becomes harder in adulthood. Person A noted that friendships fade without conflict, while Person B argued that a true friend shows up consistently and can be honest with you without you doubting they still care.",
-     ko:"A와 B는 어른이 되면서 가까운 친구를 사귀기 어려워지는 이유를 이야기했어요. A는 갈등 없이도 우정이 옅어진다고 했고, B는 진정한 친구는 꾸준히 곁을 지키며 여전한 애정을 의심하지 않게 솔직해질 수 있다고 주장했어요.",
-     said:"Persons A and B discussed why making close friends becomes harder in adulthood. ... argued that A true friend shows up consistently and can be honest without you doubting. They still care.",
-     tip:"‘without you doubting (that) they still care’는 끊지 말고 한 문장으로 이어 주세요."},
+    {k:"uphone_20261210_3", no:"03", t:"2:11", tag:"fix",
+     en:"I don’t think I tell a lot of white lies. I’m more of an honest person, from my point of view. But I genuinely just don’t say things that could hurt other people’s feelings.",
+     ko:"저는 선의의 거짓말을 많이 하는 편은 아니에요. 제 기준에서는 오히려 솔직한 사람 쪽이고, 그냥 남의 감정을 상하게 할 말은 안 하는 편이에요.",
+     said:"I don’t think I’m... I’m saying lots of white lies. I am more of a kind of honest person from my point of view. But I am very genuinely just don’t say things that could hurt other people’s feelings.",
+     tip:"‘more of a kind of honest person’은 군더더기 → ‘more of an honest person’. 거짓말은 ‘say’보다 ‘tell a lie’."},
 
-    {k:"uphone_20261209_4", no:"04", t:"1:49", tag:"fix",
-     en:"Friendships fade without conflict.",
-     ko:"갈등이 없어도 우정은 서서히 옅어지곤 하죠.",
-     said:"The friendships fade without conflict.",
-     tip:"일반적인 우정을 말할 때는 정관사 ‘The’ 없이 ‘Friendships’로 시작해요."},
+    {k:"uphone_20261210_4", no:"04", t:"2:58", tag:"teacher",
+     en:"Because if we don’t trust people, we start to close our minds. Lack of trust can make us close ourselves off from others.",
+     ko:"사람을 믿지 못하면 마음을 닫기 시작하니까요. 신뢰가 없으면 다른 사람에게서 스스로를 닫아 버리게 돼요.",
+     said:"Because if we do not trust people, then you’re gonna start to close your mind.",
+     tip:"‘we’로 시작했으면 ‘we start to close our minds’. 강사님은 ‘close ourselves off from others’로 다듬어 주셨어요. ★강사 교정"},
 
-    {k:"uphone_20261209_5", no:"05", t:"2:12~2:26", tag:"teacher",
-     en:"I’m not very good at socializing when I have a lot of work to do. Once my workload increases, I usually shut down my messenger and focus on getting things done as quickly as possible.",
-     ko:"일이 많을 때는 사람들과 어울리는 걸 잘 못 해요. 업무량이 늘면 보통 메신저를 닫고 최대한 빨리 일을 끝내는 데 집중해요.",
-     said:"I am not really good at it. Once the workload increases, I normally shut down my window and stop talking to other colleagues... get it done as quick as possible.",
-     tip:"‘not good at it’보다 ‘socializing when I have a lot of work to do’로 구체화! ‘as quickly as possible’ 부사 쓰기. ★강사 교정"},
+    {k:"uphone_20261210_5", no:"05", t:"3:18", tag:"teacher",
+     en:"Shut yourself off from that person, and no relationship will develop in that situation. I tend to build a wall when I don’t trust someone.",
+     ko:"그 사람에게서 마음을 닫아 버리면 그 관계는 더 자라지 못해요. 저는 누군가를 믿지 못하면 벽을 쌓는 편이에요.",
+     said:"Shut yourself down to that person and no relationship will evolve in the situation.",
+     tip:"‘shut yourself down to’ → ‘shut yourself off from’. 관계가 자란다는 ‘develop’. 강사님이 ‘I tend to build a wall when I don’t trust someone’을 붙여 주셨어요. ★강사 교정"},
 
-    {k:"uphone_20261209_6", no:"06", t:"3:44~4:17", tag:"fix",
-     en:"In this picture, there are two people in the foreground while the crowd in the background is blurred out. A woman and a man are talking, radiating warmth with big smiles. The woman is holding a phone in her hands.",
-     ko:"이 사진 앞쪽에는 두 사람이 있고, 뒤쪽 사람들은 흐릿하게 처리되어 있어요. 남녀가 환하게 웃으며 이야기하고 있고, 여자는 손에 휴대폰을 들고 있어요.",
-     said:"there are many people in the background being fade out. ... they are beaming with their smiles. ... the woman is grabbing a mobile in her hands.",
-     tip:"‘being fade out’ → ‘blurred out’. ‘beaming’ → ‘radiating’, ‘grabbing’ → ‘holding a phone’. ★어휘 UP"},
+    {k:"uphone_20261210_6", no:"06", t:"3:49", tag:"fix",
+     en:"I think it depends on the nature of the lie and the intention of the person who told it.",
+     ko:"거짓말의 성격과 그 말을 한 사람의 의도에 따라 달라지는 것 같아요.",
+     said:"I think it’s depending on the nature of lie and the intention of the people who made that lie.",
+     tip:"‘it’s depending’ → ‘it depends’. ‘the nature of the lie’에 ‘the’ 하나 더. 한 사람이면 ‘the person who told it’."},
 
-    {k:"uphone_20261209_7", no:"07", t:"4:50~5:34", tag:"teacher",
-     en:"I value having a good sense of humor and being on the same wavelength in a relationship.",
-     ko:"저는 관계에서 유머 감각이 잘 맞고 말이 잘 통하는 걸 중요하게 생각해요.",
-     said:"I value laughing and talking the same language I mean in a relationship.",
-     tip:"‘말이 잘 통한다’는 ‘talking the same language’보다 ‘being on the same wavelength’! ★강사 교정"},
+    {k:"uphone_20261210_7", no:"07", t:"4:12", tag:"fix",
+     en:"I haven’t experienced that. Have you? Could you give me an example?",
+     ko:"저는 그런 경험은 없어요. 선생님은 있으세요? 예를 하나 들어 주실 수 있어요?",
+     said:"Haven’t experienced that. Have you experienced that? can you would you be able to give me an example so that yeah thank you",
+     tip:"되묻는 질문은 ‘Have you?’까지만. ‘can you would you be able to’가 세 개 겹쳤어요 → ‘Could you ~?’ 하나면 충분해요."},
 
-    {k:"uphone_20261209_8", no:"08", t:"5:55~7:01", tag:"fix",
-     en:"It looks like an outdoor train platform, with tracks on both sides. Two women are in the foreground — one is hugging the other, saying goodbye for now. The woman on the left seems to be going on a short business trip, so her friend came along to see her off.",
-     ko:"야외 기차역 플랫폼처럼 보이고, 양옆에 선로가 있어요. 두 여성 중 한 명이 당분간 작별 인사를 하며 안아 주고 있어요. 왼쪽 여성이 짧은 출장을 가는 듯해서 친구가 배웅하러 나온 것 같아요.",
-     said:"It looks like a station outside platform. ... seems like having a short trip to her business site. ... her friend came with the woman to say goodbye.",
-     tip:"‘station outside platform’ → ‘outdoor train platform’. 배웅하다는 ‘see someone off’!"},
+    {k:"uphone_20261210_8", no:"08", t:"5:34", tag:"teacher",
+     en:"If they are a real friend, they would be able to give honest criticism without hurting my feelings.",
+     ko:"진짜 친구라면 내 기분을 상하게 하지 않으면서 솔직한 비판을 해 줄 수 있을 거예요.",
+     said:"If she or he is a real friend of me and she would be able to say something honest like critics without me hurt my feelings.",
+     tip:"‘friend of me’ → ‘my friend’/‘a real friend’. ‘critics’는 비평가(사람)라서 ‘criticism’. ‘without me hurt my feelings’ → ‘without hurting my feelings’. ★강사 교정"},
 
-    {k:"uphone_20261209_9", no:"09", t:"9:38~10:37", tag:"teacher",
-     en:"My reaction would vary depending on the situation if an old friend approached me unexpectedly. If she reached out out of the blue after 10 years just to invite me to her wedding, I wouldn’t feel like I was being invited out of genuine friendship.",
-     ko:"오랜 친구가 갑자기 연락해 온다면 상황에 따라 반응이 달라질 것 같아요. 10년 만에 갑자기 연락해서 결혼식 청첩장을 주려는 거라면, 진정한 우정으로 초대받았다는 느낌이 들지 않을 거예요.",
-     said:"I think it depends on the situation. It depends on the reason why my old friend talked to me out of nowhere. ... I don’t think I am being invited for friendship.",
-     tip:"‘I think · depends’ 반복 대신 ‘My reaction would vary depending on the situation if ~’! ★강사 교정"},
+    {k:"uphone_20261210_9", no:"09", t:"5:59", tag:"fix",
+     en:"I think that kind of white lie is often told at work, because colleagues aren’t that close to each other.",
+     ko:"그런 선의의 거짓말은 회사에서 자주 오가는 것 같아요. 동료끼리는 그렇게 가깝지 않으니까요.",
+     said:"So, but I think that kind of white lies are often made in company because our colleagues are not that close to each other.",
+     tip:"‘that kind of white lie is’ — kind of 뒤는 단수. ‘in company’ → ‘at work’. 거짓말은 ‘made’보다 ‘told’."},
 
-    {k:"uphone_20261209_10", no:"10", t:"10:44~11:00", tag:"fix",
-     en:"So in that case, since we haven’t been in touch for such a long time, I would politely tell her that I wouldn’t be able to make it.",
-     ko:"그래서 그런 경우엔 서로 연락 안 한 지 너무 오래됐으니, 정중하게 참석하기 어렵겠다고 말할 거예요.",
-     said:"So in that case, since we haven’t talked to each other for such a long time, I would politely say, talk to her that I wouldn’t be able to make it.",
-     tip:"‘say, talk to her that’처럼 동사를 겹쳐 쓰지 말고 ‘tell her that’으로 깔끔하게."},
+    {k:"uphone_20261210_10", no:"10", t:"5:59", tag:"fix",
+     en:"So I would understand those kinds of white lies, even though they’re not true.",
+     ko:"그래서 그런 종류의 선의의 거짓말은 이해해요, 사실이 아니더라도요.",
+     said:"So I would understand those kind of white lies, even though it’s not true.",
+     tip:"‘those kind of’ → ‘those kinds of’. 거짓말이 복수면 ‘they’re not true’로 받아요."},
 
-    {k:"uphone_20261209_11", no:"11", t:"11:12~11:52", tag:"fix",
-     en:"But if someone reached out out of the blue for no particular reason — just to say hello and check in on how I’m doing — I’d be more than happy to catch up and ask how she’s been too.",
-     ko:"하지만 별다른 이유 없이 그냥 안부를 묻고 인사하려고 오랜만에 갑자기 연락한 거라면, 기쁘게 이야기를 나누고 그 친구 근황도 물어볼 거예요.",
-     said:"just to say hello or just to ask about my regard, then I would be more than happy to talk to her. And I would also ask her regards.",
-     tip:"안부를 묻다는 ‘ask about my regard’가 아니라 ‘check in on how I’m doing’ / ‘ask how she’s been’."},
+    {k:"uphone_20261210_11", no:"11", t:"6:47", tag:"teacher",
+     en:"She wore a very vivid pink knit, and honestly, it looked a bit old-fashioned.",
+     ko:"그 동료가 아주 선명한 분홍색 니트를 입었는데, 솔직히 조금 촌스러워 보였어요.",
+     said:"she wore a very vivid pink knit. And to me, honestly, it looked like a very not modern. The style, the color of that knit was too blent and too... it’s kind of a little bit country style.",
+     tip:"‘a very not modern’은 어색해요. ‘country style’도 강사님이 ‘old-fashioned’으로 바꿔 주셨어요. ★어휘 UP"},
 
-    {k:"uphone_20261209_12", no:"12", t:"12:52~13:49", tag:"teacher",
-     en:"It varies depending on my stage of life. Back in college, my friends and I used to have conversations about love and relationships. Once you start working, the topic naturally shifts to work — what you’ve been through at the office and what kind of troubles you’ve had.",
-     ko:"제 나이와 시기에 따라 달라지는 것 같아요. 대학 시절에는 친구들과 사랑이나 연애에 대해 이야기하곤 했어요. 일을 시작하면 대화 주제가 자연스럽게 회사 이야기로 넘어가죠.",
-     said:"I think it depends depending on my age. So when you are in college, I used to talk about love, friends, friendship... the topic naturally transfers to the ones relating to work.",
-     tip:"과거 습관은 ‘used to have conversations about ~’. ‘depends depending on’ 중복 피하기! ★강사 교정"},
+    {k:"uphone_20261210_12", no:"12", t:"8:01", tag:"fix",
+     en:"But I complimented her on her sense of style.",
+     ko:"그래도 저는 그 동료의 센스를 칭찬해 줬어요.",
+     said:"But I complimented on her sense of clothing.",
+     tip:"‘compliment on ~’이 아니라 ‘compliment someone on ~’. 옷 센스는 ‘sense of style’."},
 
-    {k:"uphone_20261209_13", no:"13", t:"15:56~16:21", tag:"fix",
-     en:"I’m afraid I’m not the type of person who reaches out frequently. I’m quite an introvert, so I love spending time by myself. When I do reach out, it means that relationship really matters to me.",
-     ko:"아쉽지만 저는 자주 먼저 연락하는 타입이 아니에요. 꽤 내향적인 편이라 혼자만의 시간을 보내는 걸 좋아하거든요. 제가 먼저 연락한다는 건 그 관계가 저에게 정말 소중하다는 뜻이에요.",
-     said:"I am not a type of person who reaches out frequently. ... I’m really an introvert person so I like love to spend time by myself.",
-     tip:"‘a type’ → ‘the type’. ‘introvert’ 자체가 명사라 ‘person’은 빼고 ‘an introvert’로."},
+    {k:"uphone_20261210_13", no:"13", t:"8:29", tag:"fix",
+     en:"And I think it’s true, because she wouldn’t have worn that color or that knit if she didn’t think it was pretty.",
+     ko:"그 말도 맞는 것 같아요. 예쁘다고 생각하지 않았다면 그 색, 그 니트를 입지 않았을 테니까요.",
+     said:"And I think it’s true because she would have not worn that color, that knit, if she didn’t think it was pretty.",
+     tip:"‘would have not worn’ → ‘wouldn’t have worn’ (어순). 가정법 과거완료 모양 그대로 익혀 두세요."},
 
-    {k:"uphone_20261209_14", no:"14", t:"18:04", tag:"fix",
-     en:"It depends. I personally prefer hanging out with friends at a coffee shop, though sometimes I also like to grab a glass of whiskey or wine.",
-     ko:"그때그때 달라요. 저는 개인적으로 친구들과 카페에서 시간 보내는 걸 더 좋아하지만, 가끔은 위스키나 와인을 한잔하기도 해요.",
-     said:"I personally prefer a coffee shop for hanging out with friends and sometimes I also would like to grab a whiskey or wine.",
-     tip:"‘prefer ~ing’로 간결하게! 평상시 취향엔 ‘would like to’ 대신 ‘like to’를 써요."},
+    {k:"uphone_20261210_14", no:"14", t:"11:05", tag:"fix",
+     en:"She’s wearing a brown knit and she’s holding a glass, glancing at the person in front of her.",
+     ko:"갈색 니트를 입고 잔을 들고 있으면서, 앞에 있는 사람을 흘깃 보고 있어요.",
+     said:"She’s wearing a brown knit and she’s glint.",
+     tip:"‘glint’는 ‘반짝이다’라서 사람 상태를 묘사할 수 없어요. ‘glancing’(흘깃 보다)이나 ‘holding a glass’로 바꿔 보세요."},
 
-    /* ── 이미 정확히 말한 문장 · 핵심 표현 (5) ───────────── */
-    {k:"uphone_20261209_p1", no:"P1", t:"7:43", tag:"perfect",
-     en:"It’s less about opportunity and more about the effort required to actually maintain something.",
-     ko:"기회보다는 실제로 무언가를 유지하는 데 드는 노력의 문제예요.",
-     said:"", tip:"핵심 표현 · ‘It’s less about A and more about B’ — A보다는 B의 문제다."},
+    {k:"uphone_20261210_15", no:"15", t:"11:08", tag:"fix",
+     en:"In the background, there are many people eating together, and someone is standing. Others are sitting at their tables having a meal. She’s looking at the person in front of her, and it looks like she’s listening to something and feeling happy about it.",
+     ko:"뒤쪽에는 같이 식사하는 사람들이 많고 누군가는 서 있어요. 다른 사람들은 테이블에 앉아 식사 중이에요. 그녀는 앞사람을 바라보고 있고, 뭔가를 들으며 기뻐하는 것처럼 보여요.",
+     said:"And in her background, there are so many people eating together and someone is standing. And others are sitting on their table to have a meal and she’s staring at a person in front of her and it looks like she’s listening to something and she is feeling happy about it.",
+     tip:"‘in her background’ → ‘in the background’. ‘sitting on their table’ → ‘sitting at their tables’. ‘staring’은 부정적 뉘앙스라 ‘looking at’이 자연스러워요."},
 
-    {k:"uphone_20261209_p2", no:"P2", t:"8:00", tag:"perfect",
-     en:"Drifting apart doesn’t always mean the friendship failed.",
-     ko:"거리가 멀어진다고 해서 항상 우정이 실패한 건 아니에요.",
-     said:"", tip:"핵심 표현 · ‘drift apart’ — (관계가) 서서히 멀어지다."},
+    {k:"uphone_20261210_16", no:"16", t:"11:58", tag:"fix",
+     en:"She’s trying to be very attentive, but it doesn’t look like she’s very comfortable with this person.",
+     ko:"아주 잘 들어 주려고 애쓰고 있지만, 이 사람과 그렇게 편안해 보이지는 않아요.",
+     said:"She’s trying to be very attentive, but doesn’t look like she is very comfortable with this person.",
+     tip:"‘but doesn’t look like’ 앞에 주어 ‘it’이 필요해요."},
 
-    {k:"uphone_20261209_p3", no:"P3", t:"9:05", tag:"perfect",
-     en:"A real friend can be honest with you and you’ll never question whether they still care.",
-     ko:"진짜 친구는 너에게 솔직할 수 있고, 넌 그들이 여전히 널 아끼는지 의심하지 않을 거야.",
-     said:"", tip:"직접 만든 패러프레이징 완벽 문장 · 강사님 극찬(‘Spot on!’)"},
+    {k:"uphone_20261210_17", no:"17", t:"11:58", tag:"fix",
+     en:"And the person in front of her seems like a close friend or someone close to her.",
+     ko:"그리고 앞에 있는 사람은 친한 친구이거나 그녀와 가까운 사람인 것 같아요.",
+     said:"And the person in front of her is a totally close friend or people to her.",
+     tip:"‘is a totally close friend or people to her’가 꼬였어요 → ‘seems like a close friend or someone close to her’. 추측이면 ‘seems like’."},
 
-    {k:"uphone_20261209_p4", no:"P4", t:"15:03", tag:"perfect",
-     en:"Yes, a true friend can go months without contact and still pick up right where you left off because trust and shared history matter far more than daily texts or constant company.",
-     ko:"네, 진정한 친구는 몇 달 연락이 없어도 마치 어제 본 것처럼 다시 이어갈 수 있어요. 매일 보내는 문자나 늘 함께 있는 것보다 신뢰와 공유한 시간이 훨씬 중요하니까요.",
-     said:"", tip:"오픈 디스커션 완벽 답변 · ‘pick up right where you left off’ — 끊겼던 곳에서 바로 이어가다."},
+    {k:"uphone_20261210_18", no:"18", t:"13:09", tag:"fix",
+     en:"She’s an artist, and the picture she’s holding is a masterpiece she recently finished as a gift for the person in front of her.",
+     ko:"그녀는 화가이고, 들고 있는 그림은 앞에 있는 사람에게 선물하려고 얼마 전에 완성한 작품이에요.",
+     said:"She’s an artist and recently the picture she’s holding is the masterpiece she recently completed for a gift to the person in front of her.",
+     tip:"‘recently’가 두 번 나와요 → 하나는 지우기. ‘a gift to’보다 ‘a gift for’."},
 
-    {k:"uphone_20261209_p5", no:"P5", t:"16:44", tag:"perfect",
-     en:"Spending time with another person in my free time means a lot to me.",
-     ko:"내 자유 시간에 다른 사람과 시간을 보낸다는 건 나에게 정말 큰 의미가 있어요.",
-     said:"", tip:"핵심 표현 · 동명사 주어(‘Spending time ~’) + 단수 동사(‘means a lot to me’)."}
+    {k:"uphone_20261210_19", no:"19", t:"16:18", tag:"teacher",
+     en:"I can think of white lies that make people feel good — a bit of sugarcoating.",
+     ko:"사람 기분을 좋게 해 주는 선의의 거짓말이 떠올라요. 말하자면 설탕을 입히는 거죠.",
+     said:"I can think of the white lies making people feeling good.",
+     tip:"‘making people feeling good’ → ‘that make people feel good’. 강사님은 이걸 ‘sugarcoating’ 한 단어로 정리해 주셨어요. ★어휘 UP"},
+
+    {k:"uphone_20261210_20", no:"20", t:"16:28", tag:"fix",
+     en:"Beyond that, it’s just a lie, not a white lie.",
+     ko:"그 선을 넘으면 선의의 거짓말이 아니라 그냥 거짓말이에요.",
+     said:"And beyond that, it’s going to be a lie, not white lie.",
+     tip:"‘white lie’는 셀 수 있는 명사라 ‘a white lie’로. 지금 상황을 말할 땐 ‘it’s just a lie’."},
+
+    {k:"uphone_20261210_21", no:"21", t:"17:14", tag:"fix",
+     en:"Mercy is a good thing, right? Deception is a bad thing.",
+     ko:"자비는 좋은 거죠? 기만은 나쁜 거고요.",
+     said:"Mercy is a good thing, right? Deception is not a bad thing.",
+     tip:"말한 뜻이 반대로 들려요. ‘not a bad thing’은 ‘나쁘지 않다’라서 기만을 옹호하는 문장이 돼요 → ‘a bad thing’."},
+
+    {k:"uphone_20261210_22", no:"22", t:"17:52", tag:"fix",
+     en:"From my perspective, mercy is good from the other person’s point of view.",
+     ko:"제 생각에는 자비는 상대방 입장에서 좋은 거예요.",
+     said:"from my perspective, mercy is a good point of view of a people, of a person.",
+     tip:"‘a people’은 ‘민족’이라 여기엔 못 써요 → ‘a person’. ‘point of view’를 붙여 쓰면 문장이 꼬여요."},
+
+    {k:"uphone_20261210_23", no:"23", t:"19:50", tag:"fix",
+     en:"I give her the benefit of the doubt because I believe she means well.",
+     ko:"그 사람이 좋은 뜻으로 한 거라고 믿기 때문에, 저는 일단 선하게 해석해 주는 편이에요.",
+     said:"I give her the benefit of doubt because I believe she means well.",
+     tip:"‘the benefit of the doubt’ — ‘the’를 빼면 안 되는 굳은 표현이에요."},
+
+    /* ── 이미 정확히 말한 문장 · 핵심 표현 (6) ───────────── */
+    {k:"uphone_20261210_p1", no:"P1", t:"1:07", tag:"perfect",
+     en:"Persons A and B debated whether white lies are acceptable. Person A argued that small lies help preserve relationships, while Person B insisted they erode trust and are often just avoidance dressed up as kindness. They found some common ground on lies that offer mercy rather than deception.",
+     ko:"A와 B는 선의의 거짓말이 괜찮은지 토론했어요. A는 작은 거짓말이 관계를 지켜 준다고 했고, B는 신뢰를 갉아먹으며 친절로 포장한 회피일 뿐이라고 맞섰죠. 두 사람은 기만이 아닌 자비로서의 거짓말에는 공통점을 찾았어요.",
+     said:"", tip:"교재 대화를 한 번에 요약한 문장 · ‘erode trust’, ‘dressed up as kindness’, ‘find common ground’까지 정확하게 썼어요."},
+
+    {k:"uphone_20261210_p2", no:"P2", t:"5:59", tag:"perfect",
+     en:"It’s kind of an ear candy that makes you feel good.",
+     ko:"듣기만 해도 기분 좋아지는, 일종의 ‘귀가 즐거운’ 말이에요.",
+     said:"", tip:"핵심 표현 · ‘ear candy’ — 듣기 좋은 말. (눈이 즐거운 건 ‘eye candy’)"},
+
+    {k:"uphone_20261210_p3", no:"P3", t:"15:13", tag:"perfect",
+     en:"Small lies quietly wear down trust over time, whether we realize it or not.",
+     ko:"작은 거짓말은 우리가 알아차리든 못 하든, 시간이 지나며 조용히 신뢰를 갉아먹어요.",
+     said:"", tip:"핵심 표현 재구성 · ‘chip away at trust’를 ‘wear down trust’로 바꿔 썼어요. ‘realize it or not’처럼 ‘it’ 하나만 넣으면 완벽!"},
+
+    {k:"uphone_20261210_p4", no:"P4", t:"15:32", tag:"perfect",
+     en:"That’s really cowardice wearing the mask of kindness.",
+     ko:"그건 친절의 가면을 쓴 비겁함이에요.",
+     said:"", tip:"핵심 표현 재구성 · ‘dressed up as kindness’를 ‘wearing the mask of kindness’로 멋지게 바꿨어요."},
+
+    {k:"uphone_20261210_p5", no:"P5", t:"15:50", tag:"perfect",
+     en:"Most white lies are avoidance, wearing the costume of tact.",
+     ko:"선의의 거짓말 대부분은 재치로 분장한 회피예요.",
+     said:"", tip:"핵심 표현 재구성 · ‘wearing the costume of tact’ — 강사님이 ‘good’이라고 한 문장이에요."},
+
+    {k:"uphone_20261210_p6", no:"P6", t:"17:02", tag:"perfect",
+     en:"That counts as mercy, not dishonesty.",
+     ko:"그건 기만이 아니라 자비로 봐야 해요.",
+     said:"", tip:"핵심 표현 재구성 · ‘count as ~’ — ~로 여겨지다. 강사 표현을 바로 내 문장으로 만들었어요."}
   ];
 
   var FS_KEY = "uphone_font_scale";
