@@ -92,6 +92,12 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .ent .tm:active .tv{background:#fff7e8;border-bottom-color:#e0a96b;border-radius:3px}
 .ent .tm.ov{color:#b45309}
 .ent .tm.ov .tv{border-bottom:1px dashed #e0a96b}
+/* 🌙 24시를 넘긴 시각 — 시간 위에 '익일'을 작게 달고 숫자는 00~23시로 되돌린다 (27:00 같은 표기 없음) */
+.ent .tm.late{color:#b45309}
+.ent .tm .tl{display:block;font-size:calc(9.5px*var(--fs));font-weight:900;color:#b45309;
+ letter-spacing:-.1px;line-height:1.05;margin-bottom:1px}
+.ovr .t.late{color:#b45309}
+.ovr .t .tl{display:block;font-size:calc(9.5px*var(--fs));font-weight:900;color:#b45309;line-height:1.05}
 /* 🚗 카드 사이 이동 시간 (같은 동네는 도보, 먼 곳은 연한 주황) */
 .trw{padding:0 0 7px 58px;line-height:1.2}
 .trw .pil{display:inline-block;font-size:calc(12.5px*var(--fs));font-weight:800;color:#3f4756;
@@ -104,6 +110,15 @@ body{margin:0;background:var(--bg);color:var(--ink);
 /* 🏠 숙소(통로)에서 그날 첫 장소까지 — 같은 모양, 숙소 출발임을 알리는 보라색 */
 .trw.home .pil{background:#f3efff;border-color:#e0d7fb;color:#5b3fa8}
 .trw.home .pil b{color:#4b2f96}
+/* 🚕🛵 이동시간 아래 예상 요금 — 두 줄 칩, 좁은 화면에서는 자동으로 줄바꿈 */
+.trw .far{display:flex;flex-wrap:wrap;gap:3px 5px;margin:4px 0 1px}
+.trw .far span{display:inline-block;font-size:calc(11px*var(--fs));font-weight:700;color:#5f6875;line-height:1.5;
+ background:#f6f8fb;border:1px solid #e9edf4;border-radius:7px;padding:0 6px;letter-spacing:-.2px;
+ white-space:nowrap;font-variant-numeric:tabular-nums}
+.trw .far span i{font-style:normal;font-weight:700;color:#98a1ae}
+.trw.walk .far span{background:#f4faf5;border-color:#e2f0e5;color:#4b7a56}
+.trw.long .far span{background:#fffaf1;border-color:#f6e8cd;color:#8a6320}
+.trw.home .far span{background:#f8f5ff;border-color:#eae3fb;color:#5b4a8a}
 .bd{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .ent.fix .bd{background:#e9ecf1;border-color:#dfe3ea}
 .ent.off .bd{opacity:.55}
@@ -162,6 +177,11 @@ body{margin:0;background:var(--bg);color:var(--ink);
 /* 🗑 삭제 — 일정 카드에서 이 날의 장소를 빼는 버튼(연한 빨강) */
 .acts .delbtn{color:#b42318;background:#fff1f0;border-color:#f7cfca}
 .acts .delbtn:active{background:#ffe1dd}
+/* ▲ ▼ — 끌지 않고 한 칸 위·아래로 순서를 바꾸는 버튼 (카드 조작 줄 맨 앞) */
+.acts .mvb{min-width:34px;padding:4px 7px;line-height:1.1;color:#2f5bd0;background:#eef3ff;border-color:#d7e2fb;
+ font-variant-numeric:tabular-nums}
+.acts .mvb:active{background:#dfe9ff}
+.acts .mvb[disabled]{color:#a7aeba;background:#f4f6f9;border-color:var(--line);opacity:.75}
 .opt{display:flex;gap:8px;align-items:center;width:100%;max-width:100%;min-width:0;text-align:left;font:inherit;color:inherit;
  background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px;margin-bottom:6px;line-height:1.35}
 .opt .th{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:#eceef3;
@@ -499,7 +519,7 @@ try{var _fsN=parseFloat(localStorage.getItem('bangkok_plan_font'));if(_fsN>=0.8&
     <button class="copy" id="copyBtn" type="button">📋 확정 일정 복사</button>
   </div>
   <div class="tabs" id="tabs"></div>
-  <div class="dhint">← → 넘기면 날짜 이동 · 🕒 시각 변경 · ⋮⋮ 끌어서 순서·날짜 이동 · 전체 보기는 ⋯ 눌러 삭제·이동</div>
+  <div class="dhint">← → 넘기면 날짜 이동 · 🕒 시각 변경 · ▲▼ 한 칸 이동 · ⋮⋮ 끌어서 순서·날짜 이동 · 전체 보기는 ⋯ 눌러 삭제·이동</div>
 </div>
 
 <div class="wrap" id="view"></div>
@@ -688,7 +708,7 @@ try {
   if (raw.timeOverrides && typeof raw.timeOverrides === 'object' && !Array.isArray(raw.timeOverrides)) {
     Object.keys(raw.timeOverrides).forEach(k => {
       const v = raw.timeOverrides[k];
-      if (typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v) && /^[fiac]:/.test(k)) state.timeOv[k] = v;
+      if (typeof v === 'string' && /^(?:(?:익일|다음날)\s*)?([01]\d|2[0-3]):[0-5]\d$/.test(v) && /^[fiac]:/.test(k)) state.timeOv[k] = v;
     });
   }
   if (raw.orders && typeof raw.orders === 'object' && !Array.isArray(raw.orders)) {    Object.keys(raw.orders).forEach(k => {
@@ -992,14 +1012,59 @@ function travelInfo(a, b) {
   const m = ((TRV.matrix || {})[za] || {})[zb] || 0;
   return m ? { m: m, walk: false } : null;
 }
-/* 카드의 체류 시간에는 짧은 이동·준비 30분이 이미 들어 있다 — 계산에서는 넘는 만큼만 민다 */
-const TRV_FREE = 30;
-function travelExtra(a, b) { const t = travelInfo(a, b); return t ? Math.max(0, t.m - TRV_FREE) : 0; }
+/* 카드 사이 이동은 그랩/볼트 통상 소요(t.m)를 그대로 더한다 — 5분 단위로 올림.
+   (예전에는 30분까지를 카드 체류에 들어 있다고 보고 빼서, 10~30분 이동은 시간표에 전혀 안 잡혔다.) */
+function travelExtra(a, b) { const t = travelInfo(a, b); return t ? Math.ceil(t.m / 5) * 5 : 0; }
+/* 🚕🛵 같은 이동의 예상 요금(฿) — 이동 시간(분)으로 방콕 현지 통상 요금을 추정한다.
+   볼트가 그랩보다 20~30% 싸고, 바이크는 택시의 45~55% 수준. 5·10·20·30·45·70분 구간값 사이는 직선 보간.
+   (10·20·30·45분 값은 브리프의 현지 시세표 그대로 — 예: 20분 통로↔아속 택시 볼트 ฿80~110 / 그랩 ฿110~140) */
+const FARES = [
+  { m: 5,  t: [50, 68],   g: [70, 88],   b: [25, 34],   bg: [35, 46] },
+  { m: 10, t: [50, 70],   g: [70, 90],   b: [25, 40],   bg: [35, 50] },
+  { m: 20, t: [80, 110],  g: [110, 140], b: [40, 60],   bg: [55, 75] },
+  { m: 30, t: [120, 160], g: [160, 200], b: [60, 85],   bg: [80, 110] },
+  { m: 45, t: [170, 220], g: [220, 270], b: [90, 120],  bg: [120, 150] },
+  { m: 70, t: [450, 600], g: [600, 750], b: [250, 350], bg: [320, 420] }
+];
+/* 공항(수완나품) 구간은 거리(24km+)와 톨비 때문에 분 모델보다 훨씬 비싸다 — 따로 잡는다 */
+const FARE_AIR = { t: [350, 450], g: [450, 600] };
+function fareAt(m) {
+  const A = FARES;
+  if (m <= A[0].m) return A[0];
+  if (m >= A[A.length - 1].m) return A[A.length - 1];
+  let i = 0;
+  while (A[i + 1].m < m) i++;
+  const a = A[i], b = A[i + 1], k = (m - a.m) / (b.m - a.m);
+  const mix = (p, q) => {
+    const lo = Math.round((p[0] + (q[0] - p[0]) * k) / 5) * 5;
+    const hi = Math.max(lo + 10, Math.round((p[1] + (q[1] - p[1]) * k) / 5) * 5);
+    return [lo, hi];
+  };
+  return { m: m, t: mix(a.t, b.t), g: mix(a.g, b.g), b: mix(a.b, b.b), bg: mix(a.bg, b.bg) };
+}
+const rng = r => '฿' + r[0] + '~' + r[1];
+/* 배지 아래 두 줄 — 🚕 택시(볼트·그랩) / 🛵 바이크(볼트·그랩). ฿ 금액은 원화 병기에서 뺀다(data-nokrw) */
+function faresHTML(t) {
+  const zip = (t.za === 'airport' || t.zb === 'airport');
+  let rows;
+  if (zip) {
+    rows = '<span>🚕 볼트 ' + rng(FARE_AIR.t) + ' · 그랩 ' + rng(FARE_AIR.g) + '</span>' +
+      '<span>🛵 바이크 불가</span><span>⛽ 톨비 별도</span>';  /* 공항은 바이크 호출이 없다 */
+  } else {
+    const f = fareAt(t.m);
+    rows = '<span>🚕 볼트 ' + rng(f.t) + ' · 그랩 ' + rng(f.g) + '</span>' +
+      (t.m > 55
+        ? '<span>🛵 장거리 · 바이크 비추천</span>'
+        : '<span>🛵 볼트 ' + rng(f.b) + ' · 그랩 ' + rng(f.bg) + '</span>');
+  }
+  return '<div class="far" data-nokrw>' + rows + '</div>';
+}
 function travelHTML(a, b) {
   const t = travelInfo(a, b);
   if (!t) return '';
+  t.za = tzOf(a.o); t.zb = tzOf(b.o);
   return '<div class="trw' + (t.walk ? ' walk' : '') + (t.m >= 35 ? ' long' : '') + '">' +
-    '<span class="pil">' + (t.walk ? '🚶 도보' : '🚗 그랩/볼트') + ' 약 <b>' + t.m + '분</b></span></div>';
+    '<span class="pil">' + (t.walk ? '🚶 도보' : '🚗 그랩/볼트') + ' 약 <b>' + t.m + '분</b></span>' + faresHTML(t) + '</div>';
 }
 /* 🏠 숙소(통로) → 그날 첫 장소 — 권역 간 이동시간(TRAVEL) 계산을 그대로 쓴다 */
 const HOME_STAY = { o: { tz: 'thonglor', name: '숙소(통로)' } };
@@ -1007,8 +1072,9 @@ function homeTravelHTML(e) {
   if (!e || e.fix) return '';
   const t = travelInfo(HOME_STAY, e);
   if (!t) return '';
+  t.za = 'thonglor'; t.zb = tzOf(e.o);
   return '<div class="trw home' + (t.walk ? ' walk' : '') + (t.m >= 35 ? ' long' : '') + '">' +
-    '<span class="pil">🏠 숙소(통로)에서 ' + (t.walk ? '🚶 도보' : '🚗 그랩/볼트') + ' 약 <b>' + t.m + '분</b></span></div>';
+    '<span class="pil">🏠 숙소(통로)에서 ' + (t.walk ? '🚶 도보' : '🚗 그랩/볼트') + ' 약 <b>' + t.m + '분</b></span>' + faresHTML(t) + '</div>';
 }
 function annotateTravel(list) {
   let prev = null;
@@ -1055,8 +1121,17 @@ function entries(d) {
    위에서부터 여유 있게(카페 1시간 30분 · 식사·바·쇼핑 2시간 · 마사지·야시장 2시간 30분) 시간을 다시 잡는다.
    카드 사이 지역 이동이 20분을 넘으면(예: 통로→나콘빠톰 65분) 그만큼 뒤 카드를 민다.
    고정 일정(항공편·체크인·체크아웃)과 손으로 고른 시각(🕒)은 그 시각을 지킨다. */
-const toMin = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || '')); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+/* 시각 문자열 ↔ 분 — '익일 03:30'처럼 하루를 넘긴 표기도 1650분으로 읽는다 */
+const toMin = t => {
+  const m = /^(?:(익일|다음날)\s*)?(\d{1,2}):(\d{2})$/.exec(String(t || '').trim());
+  return m ? (+m[2]) * 60 + (+m[3]) + (m[1] ? 1440 : 0) : null;
+};
 const fmtMin = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+/* 화면·복사에 쓰는 시각 — 24시(1440분)를 넘으면 '익일'을 붙이고 숫자는 00~23시로 되돌린다 */
+const fmtClock = m => String(Math.floor((((m % 1440) + 1440) % 1440) / 60)).padStart(2, '0') + ':' +
+  String(((m % 60) + 60) % 60).padStart(2, '0');
+const fmtDisp = m => (m >= 1440 ? '익일 ' : '') + fmtClock(m);
+const isLate = m => m != null && m >= 1440;
 const FIX_GAP = 20;   /* 고정 일정 뒤 이동·준비 버퍼(분) */
 function durOf(o) {
   if (!o) return 120;
@@ -1099,7 +1174,7 @@ function scheduleList(d, list) {
     if (e.fix) {
       const st = pin != null ? pin : toMin(e.o.t);
       const s2 = st == null ? (cur == null ? floor : cur) : st;
-      e.rt = fmtMin(s2);
+      e.rt = fmtDisp(s2); e.rm = s2;
       cur = Math.max(cur == null ? s2 : cur, s2) + FIX_GAP;
       if (pin != null) pinned = true;
       prev = e;
@@ -1126,19 +1201,21 @@ function scheduleList(d, list) {
       }
     }
     st = Math.ceil(st / 5) * 5;
-    e.rt = fmtMin(st);
+    e.rt = fmtDisp(st); e.rm = st;
     cur = st + dur;
     prev = e;
   });
   /* 다시 잡은 시각 순으로 다시 늘어놓는다 — 카드가 고정 일정(예: 동생 도착 21:50)을 넘기면
      고정 일정 줄이 제 시각 자리로 올라와 표시 순서와 시각이 엇갈리지 않는다. */
   list.sort((a, b) => {
-    const x = toMin(eTime(a)), y = toMin(eTime(b));
+    const x = eMin(a), y = eMin(b);
     return (x == null ? 9999 : x) - (y == null ? 9999 : y);
   });
   return list;
 }
 function eTime(e) { return (e && e.rt) ? e.rt : (e && e.o ? e.o.t : ''); }
+/* 정렬·계산에 쓰는 분 단위 시각 — 익일은 1440분을 더한 값 */
+function eMin(e) { return (e && e.rm != null) ? e.rm : ((e && e.o) ? toMin(e.o.t) : null); }
 
 /* 사용자가 드래그로 정한 순서(state.orders)를 시간순 기본 목록에 덮어쓴다. */
 function applyOrder(d, list) {
@@ -1154,6 +1231,26 @@ function applyOrder(d, list) {
   return list.map((e, i) => ({ e: e, w: w[i], i: i }))
     .sort((a, b) => (a.w - b.w) || (a.i - b.i))
     .map(x => x.e);
+}
+
+/* ▲ ▼ — 같은 날 목록에서 바로 위/아래 일반 카드와 자리를 맞바꾼 뒤 시각을 다시 잡는다.
+   고정 일정(항공·숙소)은 제자리를 지키고 그 너머의 일반 카드와 바꾼다. */
+function stepEntry(day, key, dir) {
+  const d = DAYBY[Number(day)];
+  if (!d) return;
+  const list = entries(d);
+  const i = list.map(e => e.k).indexOf(key);
+  if (i < 0) return;
+  let j = i + dir;
+  while (j >= 0 && j < list.length && list[j].fix) j += dir;
+  if (j < 0 || j >= list.length) return;
+  const keys = list.map(e => e.k);
+  keys[i] = list[j].k; keys[j] = list[i].k;
+  const e = list[i];
+  dropOv(e.kind || '', e.kind ? e.o.id : '', e.addId || '', e.cid || '');
+  state.orders[d.n] = keys;
+  save(); render();
+  toast('순서를 바꿨어요 · 시각 다시 계산');
 }
 
 function moveSelect(o, e, tday) {
@@ -1257,13 +1354,24 @@ function roleChip(o, at, dn, tap) {
 /* 🕒 카드의 시간 — 누르면 시각을 바꾸는 시트가 열린다 (직접 고른 시각은 주황 점선) */
 function tmHTML(e, d) {
   const ov = ovRaw(e, d);
-  return '<button type="button" class="tm' + (ov ? ' ov' : '') + '" data-tedit="' + esc(e.k) + '"' +
+  const m = eMin(e), late = isLate(m);
+  return '<button type="button" class="tm' + (ov ? ' ov' : '') + (late ? ' late' : '') + '" data-tedit="' + esc(e.k) + '"' +
     ' data-teday="' + d.n + '" aria-label="' + esc(eTime(e)) + ' ' + esc(pk(e.o) || '일정') +
     ' 시간 바꾸기"' + (ov ? ' title="직접 고른 시각"' : '') + '>' +
-    '<span class="tv">' + esc(eTime(e)) + '</span></button>';
+    (late ? '<span class="tl">익일</span>' : '') +
+    '<span class="tv">' + esc(late ? fmtClock(m) : eTime(e)) + '</span></button>';
+}
+/* ▲ ▼ — 같은 날 안에서 한 칸 위·아래로 순서 바꾸기 (모바일에서 길게 끌지 않아도 된다) */
+function mvBtnHTML(e, d, mv) {
+  const up = !mv || mv.up, dn = !mv || mv.dn;
+  const nm = esc(pk(e.o) || e.o.name || '일정');
+  return '<button type="button" class="mvb" data-mvup="' + esc(e.k) + '" data-mvday="' + d.n + '"' +
+      (up ? '' : ' disabled') + ' aria-label="' + nm + ' 위로 한 칸 이동" title="위로 한 칸">▲</button>' +
+    '<button type="button" class="mvb" data-mvdown="' + esc(e.k) + '" data-mvday="' + d.n + '"' +
+      (dn ? '' : ' disabled') + ' aria-label="' + nm + ' 아래로 한 칸 이동" title="아래로 한 칸">▼</button>';
 }
 
-function entryHTML(e, d) {
+function entryHTML(e, d, mv) {
   const o = e.o;
   if (e.fix) {
     return '<div class="ent fix" data-key="' + esc(e.k) + '" data-day="' + d.n + '">' +
@@ -1297,7 +1405,8 @@ function entryHTML(e, d) {
     (basisOf(o) ? '<div class="basis">추정 근거 · ' + esc(basisOf(o)) + '</div>' : '') +
     (e.kind === 'native' && o.why ? '<div class="why">✓ ' + esc(o.why) + '</div>' : '') +
     (o.warn ? '<div class="warn">⚠️ ' + esc(o.warn) + '</div>' : '') +
-    '<div class="acts">' + (o.map ? '<a href="' + esc(o.map) + '" target="_blank" rel="noopener">📍 지도</a>' : '') +
+    '<div class="acts">' + mvBtnHTML(e, d, mv) +
+    (o.map ? '<a href="' + esc(o.map) + '" target="_blank" rel="noopener">📍 지도</a>' : '') +
     moveSelect(o, e, d.n) + rm + '</div>' +
     '</div>' +
     '<div class="drh" role="button" aria-label="끌어서 순서 바꾸기" title="끌어서 순서 바꾸기"><span>⋮⋮</span></div>' +
@@ -1571,7 +1680,7 @@ function catalogHTML(d) {
   if (open) {
     h += '<div class="cpbody">' + catToolsHTML(d.n) + '<div class="cplist">' + catListHTML(d.n) + '</div>' +
       '<div class="cpfoot">칩·검색으로 찾고 <b>+ ' + d.n + '일차</b>를 누르면 일정에 들어가요. ';
-    h += '시간은 위에서부터 여유 있게 자동 배치되고, 끌어서 순서를 바꾸면 다시 계산돼요.</div></div>';
+    h += '시간은 위에서부터 자동 배치되고(체류 + 이동 시간), ▲▼나 끌어서 순서를 바꾸면 다시 계산돼요.</div></div>';
   }
   h += '</div>';
   return h;
@@ -1773,17 +1882,20 @@ function dayHTML(d) {
   let h = '<div class="dh"><div><h2>' + d.n + '일차 · ' + esc(d.title) + '</h2><div class="d">' + esc(d.date) + '</div></div>' +
     '<div class="sum">' + (s ? '<b data-nokrw>' + thbAll(s) + '</b><i>일정만 ' + krwAll(s) + '</i>' : '<b>–</b><i>추가 지출 없음</i>') + '</div></div>';
   if (d.banner) h += '<div class="banner' + (d.bannerWarm ? ' warm' : '') + '">' + d.banner + '</div>';
-  if (dayNeedsRecalc(d)) h += '<div class="tnote">🕒 순서에 맞춰 시간을 다시 잡았어요 — 카페 1시간 30분 · 식사·바 2시간 · 마사지 2시간 30분(이동 포함) 간격</div>';
+  if (dayNeedsRecalc(d)) h += '<div class="tnote">🕒 순서에 맞춰 시간을 다시 잡았어요 — 체류(카페 1시간 30분 · 식사·바 2시간 · 마사지 2시간 30분)에 🚗 이동 시간(그랩/볼트 예상)을 더했어요</div>';
   else if (list.some(e => ovRaw(e, d))) h += '<div class="tnote">🕒 직접 고른 시각에 맞춰 뒤 일정을 밀었어요 — 시각을 누르면 바꾸고, 🔄 로 되돌릴 수 있어요</div>';
   h += transportHTML(d);
   h += '<div class="sl">📌 오늘 확정 일정 <span class="cnt">' + list.length + '개 · ' +
     (state.pax === 2 ? '2인' : '1인') + ' 기준</span></div>';
   /* 🏠 확정 일정의 첫 장소 앞에 숙소(통로)에서 오는 이동 시간을 붙인다 (1일차는 체크인 카드 다음 첫 장소 앞) */
   let homeShown = false;
+  /* ▲▼는 고정 일정(항공·숙소)을 건너뛰고 일반 카드끼리 자리를 바꾼다 — 맨 위·아래는 비활성 */
+  const mvIdx = list.map((e, i) => e.fix ? -1 : i).filter(i => i >= 0);
+  const mvFirst = mvIdx.length ? mvIdx[0] : -1, mvLast = mvIdx.length ? mvIdx[mvIdx.length - 1] : -1;
   h += list.map((e, i) => {
     let pre = i ? travelHTML(list[i - 1], e) : '';
     if (!homeShown && !e.fix) { pre += homeTravelHTML(e); homeShown = true; }
-    return pre + entryHTML(e, d);
+    return pre + entryHTML(e, d, { up: i !== mvFirst, dn: i !== mvLast });
   }).join('');
   if (!list.length) h += '<div class="note">아직 확정된 일정이 없어요. 아래 선택지를 눌러 채워 보세요.</div>';
 
@@ -1830,7 +1942,8 @@ function overviewHTML() {
         (e.kind === 'copied' ? ' data-ovaddid="' + esc(e.addId) + '"' : '') +
         (e.kind === 'custom' ? ' data-ovcid="' + esc(e.cid) + '"' : '') +
         ' data-ovinfo="' + ((!e.fix && o.info) ? '1' : '') + '">' +
-        '<div class="t">' + esc(eTime(e)) + '</div>' +
+        '<div class="t' + (isLate(eMin(e)) ? ' late' : '') + '">' +
+        (isLate(eMin(e)) ? '<span class="tl">익일</span>' + esc(fmtClock(eMin(e))) : esc(eTime(e))) + '</div>' +
         '<div class="n"><span class="ovt">' + tag + esc(o.name) + '</span></div>' +
         badges +
         '<div class="c">' + (e.fix ? '' : (costOf(o) ? thb(costOf(o) * state.pax) + krOf(costOf(o) * state.pax) : '무료')) + '</div>' +
@@ -2300,13 +2413,18 @@ function openTimeSheet(e, d) {
   try { timeInputEl.focus(); } catch (err) {}
 }
 function closeTimeSheet() { timeSheetEl.classList.remove('on'); timeTarget = null; }
+/* 자정을 넘겨 잡힌 카드는 오전 시각(00~11시)을 고르면 그대로 익일로 본다 */
+function pinLate(e, v) {
+  if (!e || !isLate(eMin(e))) return v;
+  const m = toMin(v);
+  return (m != null && m < 720) ? '익일 ' + v : v;
+}
 function applyTime(v) {
   const d = DAYBY[timeTarget.day], e = findEntry(timeTarget.day, timeTarget.key);
   if (!d || !e) { closeTimeSheet(); render(); return; }
   const key = ovKey(e, d);
   const base = String(e.o.t || '');
-  const before = eTime(e);
-  if (!v || v === base) delete state.timeOv[key]; else state.timeOv[key] = v;
+  if (!v || v === base) delete state.timeOv[key]; else state.timeOv[key] = pinLate(e, v);
   closeTimeSheet(); save(); render();
   toast(v && v !== base ? '시간을 ' + v + '으로 바꿨어요' : '자동 시간으로 되돌렸어요');
 }
@@ -2411,6 +2529,14 @@ document.addEventListener('click', e => {
   if (ovd) { e.preventDefault(); e.stopPropagation(); ovDel(Number(ovd.dataset.ovdel)); return; }
   const ovm = e.target.closest ? e.target.closest('[data-ovmv]') : null;
   if (ovm) { e.preventDefault(); e.stopPropagation(); ovMove(Number(ovm.dataset.ovmv)); return; }
+  /* ▲ ▼ — 카드 조작 줄의 한 칸 위·아래 이동 */
+  const mvbtn = e.target.closest ? e.target.closest('[data-mvup],[data-mvdown]') : null;
+  if (mvbtn) {
+    e.preventDefault(); e.stopPropagation();
+    if (mvbtn.disabled) return;
+    stepEntry(mvbtn.dataset.mvday, mvbtn.dataset.mvup || mvbtn.dataset.mvdown, mvbtn.dataset.mvup ? -1 : 1);
+    return;
+  }
   /* 🕒 카드의 시간을 누르면 그 자리에서 시각 바꾸기 */
   const tmb = e.target.closest ? e.target.closest('[data-tedit]') : null;
   if (tmb) {
@@ -2671,7 +2797,7 @@ function planText() {
              ' + 🚕 교통 ' + thb(trOn() ? trSum() : 0) + (trOn() ? '' : ' (제외)'),
            '  교통 기준 · ' + TR_BASIS];
   if (DAYS.some(d => dayNeedsRecalc(d)))
-    L.push('· 시간은 카드 순서에 맞춰 여유 있게 자동 배치 (카페 1시간 30분 · 식사·바 2시간 · 마사지 2시간 30분) · 지역 이동은 그랩/볼트 통상 시간 반영');
+    L.push('· 시간은 카드 순서에 맞춰 자동 배치 — 체류(카페 1시간 30분 · 식사·바 2시간 · 마사지 2시간 30분) + 그랩/볼트 이동 시간을 더해 다음 일정 시작을 잡아요');
   L.push('');
   DAYS.forEach(d => {
     L.push('── ' + d.n + '일차 · ' + d.date + ' ' + d.title + ' ──');
