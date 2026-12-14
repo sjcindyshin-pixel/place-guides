@@ -815,6 +815,8 @@ function catItem(c) {
     id: 'c:' + c.k, name: c.n, cost: c.cost, dur: c.dur,
     basis: c.cb,
     tag: c.tl, area: c.a || c.rn, hours: c.hours, map: c.map, rate: c.rate,
+    /* 권역(tz)·지역(rg)을 같이 옮겨야 전체 장소에서 추가한 카드도 이동 시간·지역 배지가 계산된다 */
+    tz: c.tz, rg: c.rg, ab: c.a,
     img: '', why: '', warn: '', info: 1, cat: true,
     closed: c.closed || [], closedNote: c.cn || '', t: '99:99'
   };
@@ -1175,7 +1177,11 @@ function scheduleList(d, list) {
       const st = pin != null ? pin : toMin(e.o.t);
       const s2 = st == null ? (cur == null ? floor : cur) : st;
       e.rt = fmtDisp(s2); e.rm = s2;
-      cur = Math.max(cur == null ? s2 : cur, s2) + FIX_GAP;
+      /* 바로 다음 카드까지 이동 시간이 있으면 그게 곰 이동이라, 준비 버픠를 겹쳐 더하지 않는다
+         (예: 08:10 숙소 출발 + 65분 이동 → 첫 카드 09:15) */
+      const nxt = list[i + 1];
+      const hopN = (nxt && !nxt.fix) ? travelExtra(e, nxt) : 0;
+      cur = Math.max(cur == null ? s2 : cur, s2) + (hopN ? 0 : FIX_GAP);
       if (pin != null) pinned = true;
       prev = e;
       return;
