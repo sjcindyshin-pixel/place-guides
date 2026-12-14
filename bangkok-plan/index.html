@@ -907,9 +907,11 @@ function removePlacement(x) {
     state.adds = state.adds.filter(a => a.id !== x.addId);
   } else if (x.kind === 'moved') {
     delete state.moves[x.o.id];
+    delete state.alts[x.o.id];                 /* 🅾 빼 둔 카드는 옵션 표시도 함께 지운다 — 다시 넣으면 정식 일정 */
     if (state.off.indexOf(x.o.id) < 0) state.off.push(x.o.id);
-  } else if (state.off.indexOf(x.o.id) < 0) {
-    state.off.push(x.o.id);
+  } else {
+    delete state.alts[x.o.id];
+    if (state.off.indexOf(x.o.id) < 0) state.off.push(x.o.id);
   }
 }
 function toggleInDay(id, day) {
