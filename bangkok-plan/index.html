@@ -181,6 +181,39 @@ html[data-fs=big] .r1 .nm{font-size:calc(16px*var(--fs))}
 /* 🗑 삭제 — 일정 카드에서 이 날의 장소를 빼는 버튼(연한 빨강) */
 .acts .delbtn{color:#b42318;background:#fff1f0;border-color:#f7cfca}
 .acts .delbtn:active{background:#ffe1dd}
+/* 🅾 옵션 토글 — 이 카드를 '정식 일정'과 '옵션(대안)' 사이에서 오가는 버튼 */
+.acts .altbtn{flex:0 0 auto;white-space:nowrap;padding:4px 7px}
+.acts .altbtn:active{background:#eceef3}
+.acts .altbtn.on{color:#5b6472;background:#eef0f3;border-color:#cfd5df;box-shadow:inset 0 0 0 1px rgba(120,131,148,.12)}
+/* 390px 좁은 화면 — 📍 지도 · 다른 날 ▾ · 옵션 · 🗑 삭제 네 버튼이 넘치지 않고 두 줄로 가지런히
+   (1줄: 지도·다른 날 / 2줄: 옵션·삭제) — 큰 글자에서도 같은 모양으로 앉는다 */
+@media (max-width:430px){
+ .acts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 5px;align-items:center}
+ .acts>a{grid-column:1;grid-row:1}
+ .acts>select.mvsel{grid-column:2;grid-row:1;width:100%;max-width:none;padding:4px 5px}
+ .acts>.altbtn{grid-column:1;grid-row:2}
+ .acts>.delbtn{grid-column:2;grid-row:2;justify-self:end}
+}
+/* 🅾 옵션(대안) 카드 — 정식 일정(흰 배경·실선·선명한 색)과 한눈에 구분되는 차분한 연회색 점선 카드 */
+.ent.alt .bd{background:#f4f5f7;border:1.5px dashed #cfd5df}
+.ent.alt .r1 .nm,.ent.alt .r1 a.nm{color:#7c8592;font-weight:700}
+.ent.alt .r1 .cost{color:#939ba7}
+.ent.alt .rl{opacity:.72;filter:saturate(.5)}
+.ent.alt .rb{opacity:.75}
+.ent.alt .mt{color:#98a0ad}
+.ent.alt .vchip{opacity:.8}
+.ent.alt .warn,.ent.alt .mvtag{opacity:.85}
+/* 옵션 배지 — 옵션 카드 첫 줄 맨 앞에 작게 */
+.altb{flex:none;display:inline-block;font-size:calc(11.5px*var(--fs));font-weight:900;letter-spacing:-.2px;line-height:1.3;
+ padding:1px 5px;border-radius:5px;background:#e7eaef;color:#6b7280;border:1px solid #d6dbe3;white-space:nowrap;vertical-align:1px}
+.r1 .altb{order:1}
+/* 옵션 카드의 왼쪽 시간 칸 — 정식 일정의 시각 흐름에 섞이지 않도록 '옵션'만 흐린 회색으로 */
+.ent .tm.alt{color:#9aa2ae}
+.ent .tm.alt .tv{border-bottom:1px dashed #cfd5df;font-size:calc(12.5px*var(--fs))}
+.ent .tm.alt:active .tv{background:#eceff4;border-bottom-color:#b9c1cd}
+/* 📖 전체 보기에서 옵션 줄은 흐리게 */
+.ovr.alt{opacity:.62}
+.ovr.alt .n{color:#6b7280}
 /* ▲ ▼ — 끌지 않고 한 칸 위·아래로 순서를 바꾸는 버튼 */
 .mvb{font:inherit;font-size:calc(13px*var(--fs));font-weight:800;border-radius:8px;padding:0 0 1px;line-height:1.1;
  color:#2f5bd0;background:#eef3ff;border:1px solid #d7e2fb;font-variant-numeric:tabular-nums;
@@ -663,7 +696,7 @@ function selToggle(sel, k) {
 /* ---------- state ---------- */
 let state = { off: DEFAULT_OFF.slice(), pax: 1, tab: '1', moves: {}, adds: [], orders: {}, open: {}, variants: {}, trOn: 1,
               custom: [], catOpen: {}, catT: [], catQ: '', panT: [], panR: [], catR: [], optR: {},
-              roleOv: {}, timeOv: {} };
+              roleOv: {}, timeOv: {}, alts: {} };
 try {
   const raw = JSON.parse(localStorage.getItem(LS) || '{}');
   if (Array.isArray(raw.off)) state.off = raw.off.filter(x => typeof x === 'string' && byId[x]);
@@ -728,6 +761,14 @@ try {
       if (VSPEC[k] && typeof v === 'string' && VSPEC[k].indexOf(v) > 0) state.variants[k] = v;
     });
   }
+  /* 🅾 옵션(대안)으로 돌려 둔 카드 — 키는 일정 카드 키(entry.k), 값은 1 */
+  if (raw.alts && typeof raw.alts === 'object' && !Array.isArray(raw.alts)) {
+    Object.keys(raw.alts).forEach(k => {
+      if (!raw.alts[k]) return;
+      if (typeof k !== 'string' || (!byId[k] && !/^c:/.test(k))) return;
+      state.alts[k] = 1;
+    });
+  }
 } catch (e) {}
 /* 전체 장소에서 추가한 카드는 따로 저장한다 (bangkok_plan_v1.customAdded) */
 try {
@@ -750,11 +791,19 @@ function save() {
       moves: state.moves, adds: state.adds.map(a => ({ src: a.src, day: a.day })),
       orders: state.orders, open: state.open, variants: state.variants, catOpen: state.catOpen, catT: state.catT,
       panT: state.panT, panR: state.panR, catR: state.catR, optR: state.optR, roleOverrides: state.roleOv,
-      timeOverrides: state.timeOv
+      timeOverrides: state.timeOv, alts: state.alts
     }));
   } catch (e) {}
 }
 function isOn(id) { return state.off.indexOf(id) < 0; }
+/* 🅾 옵션(대안) 카드인가 — 값이 있으면 정식 일정이 아니라 '그때그때 상황 봐서 고를 수 있는 선택'이다 */
+function isAlt(k) { return !!(k && state.alts[k]); }
+/* 🅾 옵션 토글 — 누를 때마다 정식 일정 ↔ 옵션(대안). 옵션은 보이되 시간·금액 계산에서는 빠진다 */
+function setAlt(k) {
+  if (!k) return;
+  if (state.alts[k]) { delete state.alts[k]; save(); render(); toast('정식 일정으로'); }
+  else { state.alts[k] = 1; save(); render(); toast('옵션으로 전환'); }
+}
 
 /* ---------- course (타이 / 아로마) ---------- */
 function courseOf(o) {
@@ -976,7 +1025,7 @@ function krwify(root) {
     node.parentNode.replaceChild(frag, node);
   });
 }
-function daySum(d) { return dayItems(d).reduce((a, x) => a + costOf(x.o), 0); }
+function daySum(d) { return dayItems(d).filter(x => !isAlt(x.o.id)).reduce((a, x) => a + costOf(x.o), 0); }
 function grandSum() { return DAYS.reduce((a, d) => a + daySum(d), 0); }
 
 /* ---------- 🚕 예상 교통비 ----------
@@ -1083,8 +1132,13 @@ function homeTravelHTML(e) {
     '<span class="pil">🏠 숙소(통로)에서 ' + (t.walk ? '🚶 도보' : '🚗 그랩/볼트') + ' 약 <b>' + t.m + '분</b></span>' + faresHTML(t) + '</div>';
 }
 function annotateTravel(list) {
+  /* 🅾 옵션 카드는 시각·이동 시간 흐름에서 빠진다 — 정식 일정끼리만 이어 계산한다 */
   let prev = null;
-  list.forEach(e => { e.tr = prev ? travelInfo(prev, e) : null; prev = e; });
+  list.forEach(e => {
+    if (e.alt) { e.tr = null; return; }
+    e.tr = prev ? travelInfo(prev, e) : null;
+    prev = e;
+  });
   return list;
 }
 
@@ -1117,6 +1171,7 @@ function entries(d) {
     t: (x.kind === 'copied' || x.kind === 'custom') ? '99:99' : x.o.t,
     o: x.o, k: x.o.id, kind: x.kind, from: x.from, addId: x.addId, cid: x.cid }));
   out.sort((a, b) => (a.t === b.t ? (a.fix === b.fix ? 0 : a.fix ? -1 : 1) : (a.t < b.t ? -1 : 1)));
+  out.forEach(e => { e.alt = e.fix ? false : isAlt(e.k); });   /* 🅾 옵션(대안) 카드 표시 */
   let list = applyOrder(d, out);
   if (dayNeedsRecalc(d) || list.some(e => ovRaw(e, d))) list = scheduleList(d, list);
   return annotateTravel(list);
@@ -1176,6 +1231,13 @@ function scheduleList(d, list) {
   let prev = null;
   let pinned = false;                 /* 손으로 고른 시각을 이미 지났는지 — 그 뒤 카드만 밀어 준다 */
   list.forEach((e, i) => {
+    /* 🅾 옵션 카드는 시간을 차지하지 않는다 — 제 자리에만 줄을 두고, 앞뒤 정식 일정의 시각은 그대로 둔다 */
+    if (e.alt) {
+      const pin = toMin(ovRaw(e, d));
+      const at = pin != null ? pin : (cur == null ? floor : cur);
+      e.rt = fmtDisp(at); e.rm = at;
+      return;
+    }
     const pin = toMin(ovRaw(e, d));
     if (e.fix) {
       const st = pin != null ? pin : toMin(e.o.t);
@@ -1365,6 +1427,12 @@ function roleChip(o, at, dn, tap) {
 function tmHTML(e, d) {
   const ov = ovRaw(e, d);
   const m = eMin(e), late = isLate(m);
+  if (e.alt) {
+    /* 🅾 옵션 카드 — 정식 일정의 시각 흐름에 섞이지 않게 시간 대신 '옵션'만 흐리게 (시간은 눌러서 바꿀 수 있다) */
+    return '<button type="button" class="tm alt" data-tedit="' + esc(e.k) + '"' +
+      ' data-teday="' + d.n + '" aria-label="' + esc(pk(e.o) || '일정') + ' 옵션 · ' + esc(eTime(e)) +
+      ' 시간 바꾸기" title="옵션 카드 · ' + esc(eTime(e)) + '"><span class="tv">옵션</span></button>';
+  }
   return '<button type="button" class="tm' + (ov ? ' ov' : '') + (late ? ' late' : '') + '" data-tedit="' + esc(e.k) + '"' +
     ' data-teday="' + d.n + '" aria-label="' + esc(eTime(e)) + ' ' + esc(pk(e.o) || '일정') +
     ' 시간 바꾸기"' + (ov ? ' title="직접 고른 시각"' : '') + '>' +
@@ -1381,6 +1449,15 @@ function mvBtnHTML(e, d, mv, dir) {
     ' data-mvday="' + d.n + '"' + (on ? '' : ' disabled') +
     ' aria-label="' + nm + ' ' + (isUp ? '위로' : '아래로') + ' 한 칸 이동" title="' + (isUp ? '위로' : '아래로') + ' 한 칸">' +
     (isUp ? '▲' : '▼') + '</button>';
+}
+
+/* 🅾 옵션 토글 버튼 — 정식 일정이면 `옵션`, 옵션이면 `정식으로` */
+function altBtnHTML(e) {
+  const on = !!e.alt;
+  const nm = esc(pk(e.o) || e.o.name || '일정');
+  return '<button type="button" class="altbtn' + (on ? ' on' : '') + '" data-alt="' + esc(e.k) + '"' +
+    ' aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + nm +
+    (on ? ' 정식 일정으로 되돌리기' : ' 옵션으로 두기') + '">' + (on ? '정식으로' : '옵션') + '</button>';
 }
 
 function entryHTML(e, d, mv) {
@@ -1403,11 +1480,11 @@ function entryHTML(e, d, mv) {
     : e.kind === 'custom'
     ? '<button type="button" class="delbtn" data-cunadd="' + esc(e.cid) + '" aria-label="' + esc(o.name) + ' ' + d.n + '일차에서 삭제">🗑 삭제</button>'
     : '<button type="button" class="delbtn" data-toggle="' + esc(o.id) + '" data-tday="' + d.n + '" aria-label="' + esc(o.name) + ' ' + d.n + '일차에서 삭제">🗑 삭제</button>';
-  return '<div class="ent" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-kind="' + esc(e.kind) + '"' +
+  return '<div class="ent' + (e.alt ? ' alt' : '') + '" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-kind="' + esc(e.kind) + '"' +
     ' data-eid="' + esc(o.id) + '"' + (e.kind === 'copied' ? ' data-addid="' + esc(e.addId) + '"' : '') +
-    (e.kind === 'custom' ? ' data-cid="' + esc(e.cid) + '"' : '') + '>' +
+    (e.kind === 'custom' ? ' data-cid="' + esc(e.cid) + '"' : '') + (e.alt ? ' data-altcard="1"' : '') + '>' +
     tmHTML(e, d) + '<div class="bd">' +
-    '<div class="r1">' + roleChip(o, eTime(e), d.n, true) + nmHTML(o) +
+    '<div class="r1">' + (e.alt ? '<span class="altb">옵션</span>' : '') + roleChip(o, eTime(e), d.n, true) + nmHTML(o) +
     '<div class="cost">' + (costOf(o) ? thb(costOf(o) * state.pax) + krBlk(costOf(o) * state.pax) : '무료') + '</div></div>' +
     ((areaOf(o) || meta) ? '<div class="arl">' + (areaOf(o) ? areaPill(o) : '') +
       (meta ? '<span class="mt">' + esc(meta) + '</span>' : '') + '</div>' : '') +
@@ -1417,7 +1494,7 @@ function entryHTML(e, d, mv) {
     (o.warn ? '<div class="warn">⚠️ ' + esc(o.warn) + '</div>' : '') +
     '<div class="acts">' +
     (o.map ? '<a href="' + esc(o.map) + '" target="_blank" rel="noopener">📍 지도</a>' : '') +
-    moveSelect(o, e, d.n) + rm + '</div>' +
+    moveSelect(o, e, d.n) + altBtnHTML(e) + rm + '</div>' +
     '</div>' +
     '<div class="mvc">' + mvBtnHTML(e, d, mv, 'up') +
     '<div class="drh" role="button" aria-label="끌어서 순서 바꾸기" title="끌어서 순서 바꾸기"><span>⋮⋮</span></div>' +
@@ -1780,7 +1857,7 @@ function moveCustom(cid, day) {
 /* ---------- 🗑 전체 보기에서 바로 이동·삭제 (+ 실행취소) ----------
    일자별 탭의 규칙(중복 방지·휴무 경고·시간 자동 배치)을 그대로 따른다. */
 const SNAP_KEYS = ['off', 'pax', 'trOn', 'moves', 'adds', 'custom', 'orders', 'open', 'variants',
-  'catOpen', 'catT', 'catQ', 'panT', 'panR', 'catR', 'optR', 'roleOv', 'timeOv', 'tab'];
+  'catOpen', 'catT', 'catQ', 'panT', 'panR', 'catR', 'optR', 'roleOv', 'timeOv', 'tab', 'alts'];
 function snapState() {
   const o = {};
   SNAP_KEYS.forEach(k => { o[k] = JSON.parse(JSON.stringify(state[k] == null ? null : state[k])); });
@@ -1898,16 +1975,24 @@ function dayHTML(d) {
   let h = '<div class="dh"><div><h2>' + d.n + '일차 · ' + esc(d.title) + '</h2><div class="d">' + esc(d.date) + '</div></div>' +
     '<div class="sum">' + (s ? '<b data-nokrw>' + thbAll(s) + '</b><i>일정만 ' + krwAll(s) + '</i>' : '<b>–</b><i>추가 지출 없음</i>') + '</div></div>';
   h += transportHTML(d);
-  h += '<div class="sl">📌 오늘 확정 일정 <span class="cnt">' + list.length + '개 · ' +
+  const offN = list.filter(e => !e.alt).length, altN = list.length - offN;
+  h += '<div class="sl">📌 오늘 확정 일정 <span class="cnt">' + offN + '개' +
+    (altN ? ' · 옵션 ' + altN + '개' : '') + ' · ' +
     (state.pax === 2 ? '2인' : '1인') + ' 기준</span></div>';
   /* 🏠 확정 일정의 첫 장소 앞에 숙소(통로)에서 오는 이동 시간을 붙인다 (1일차는 체크인 카드 다음 첫 장소 앞) */
   let homeShown = false;
   /* ▲▼는 고정 일정(항공·숙소)을 건너뛰고 일반 카드끼리 자리를 바꾼다 — 맨 위·아래는 비활성 */
   const mvIdx = list.map((e, i) => e.fix ? -1 : i).filter(i => i >= 0);
   const mvFirst = mvIdx.length ? mvIdx[0] : -1, mvLast = mvIdx.length ? mvIdx[mvIdx.length - 1] : -1;
+  /* 🅾 옵션 카드는 시각·이동 시간 계산에서 빠진다 — 카드 사이 이동 표시도 정식 일정끼리만 잇는다 */
+  let prevOff = null;
   h += list.map((e, i) => {
-    let pre = i ? travelHTML(list[i - 1], e) : '';
-    if (!homeShown && !e.fix) { pre += homeTravelHTML(e); homeShown = true; }
+    let pre = '';
+    if (!e.alt) {
+      pre = prevOff ? travelHTML(prevOff, e) : '';
+      if (!homeShown && !e.fix) { pre += homeTravelHTML(e); homeShown = true; }
+      prevOff = e;
+    }
     return pre + entryHTML(e, d, { up: i !== mvFirst, dn: i !== mvLast });
   }).join('');
   if (!list.length) h += '<div class="note">확정 일정 없음 — 아래에서 추가</div>';
@@ -1938,8 +2023,8 @@ function overviewHTML() {
       '<div class="v">' + (dayTotal(d) ? thb(dayTotal(d)) + krBlk(dayTotal(d)) : '–') + '</div></div>';
     h += list.map(e => {
       const o = e.o;
-      const tag = e.fix ? (o.icon ? o.icon + ' ' : '') : (e.kind === 'moved' ? '↪ ' : e.kind === 'copied' ? '➕ '
-        : e.kind === 'custom' ? '🧭 ' : (o.star === 1 ? '⭐ ' : '❤︎ '));
+      const tag = e.fix ? (o.icon ? o.icon + ' ' : '') : (e.alt ? '○ ' : (e.kind === 'moved' ? '↪ ' : e.kind === 'copied' ? '➕ '
+        : e.kind === 'custom' ? '🧭 ' : (o.star === 1 ? '⭐ ' : '❤︎ ')));
       /* 🏷️ 역할·지역 배지는 이름 아래 두번째 줄로 — 이름이 잘려도 어디 동네인지 보이게 */
       const ovRole = e.fix ? '' : roleChip(o, eTime(e), d.n);
       const ovArea = e.fix ? '' : areaPill(o);
@@ -1950,7 +2035,7 @@ function overviewHTML() {
         : '<div class="ova"><button type="button" class="ovm" data-ovmore="1" aria-haspopup="true" aria-label="' +
             esc(o.name) + ' ' + d.n + '일차 이동·삭제">⋯</button>' +
           '<div class="drh" role="button" aria-label="끌어서 순서·날짜 이동" title="끌어서 순서·날짜 이동"><span>⋮⋮</span></div></div>';
-      return '<div class="ovr' + (e.fix ? ' fx' : '') + '" data-ovkey="' + esc(e.k) + '" data-ovday="' + d.n +
+      return '<div class="ovr' + (e.fix ? ' fx' : '') + (e.alt ? ' alt' : '') + '" data-ovkey="' + esc(e.k) + '" data-ovday="' + d.n +
         '" data-ovkind="' + esc(e.kind || '') + '" data-oveid="' + esc(e.kind ? o.id : '') + '"' +
         (e.kind === 'copied' ? ' data-ovaddid="' + esc(e.addId) + '"' : '') +
         (e.kind === 'custom' ? ' data-ovcid="' + esc(e.cid) + '"' : '') +
@@ -2588,6 +2673,8 @@ document.addEventListener('click', e => {
     if (o) setCourse(o, vb.dataset.variant);
     return;
   }
+  const ab = e.target.closest ? e.target.closest('[data-alt]') : null;
+  if (ab) { e.preventDefault(); e.stopPropagation(); setAlt(ab.dataset.alt); return; }
   const t = e.target.closest('[data-toggle]');
   if (t) {
     e.preventDefault();
@@ -2762,7 +2849,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   if (!confirm('1순위만 남기고 선택을 처음 상태로 되돌릴까요?')) return;
   state.off = DEFAULT_OFF.slice(); state.pax = 1; state.moves = {}; state.adds = []; state.orders = {}; state.open = {}; state.variants = {}; state.trOn = 1;
   state.custom = []; state.catOpen = {}; state.catT = []; state.catQ = ''; state.panT = [];
-  state.panR = []; state.catR = []; state.optR = {}; state.roleOv = {}; state.timeOv = {};
+  state.panR = []; state.catR = []; state.optR = {}; state.roleOv = {}; state.timeOv = {}; state.alts = {};
   try { localStorage.removeItem(LSC); } catch (e) {}
   save(); render(); toast('초기화됨');
 });
@@ -2808,7 +2895,9 @@ function planText() {
   L.push('');
   DAYS.forEach(d => {
     L.push('── ' + d.n + '일차 · ' + d.date + ' ' + d.title + ' ──');
-    entries(d).forEach((e, i) => {
+    const ls = entries(d);
+    const alts = ls.filter(e => e.alt);
+    ls.filter(e => !e.alt).forEach((e, i) => {
       const o = e.o;
       const mv = (i && e.tr) ? '  · ' + (e.tr.walk ? '🚶 도보' : '🚗') + ' ' + e.tr.m + '분' : '';
       if (e.fix) L.push(eTime(e) + '  ' + o.name + (o.note ? ' (' + o.note + ')' : '') + mv);
@@ -2819,6 +2908,15 @@ function planText() {
           : ' · ' + (costOf(o) ? thb(costOf(o) * state.pax) : '무료')) + mv);
       }
     });
+    /* 🅾 옵션 카드는 합계·시간에서 빠진 것으로 따로 모아 보여 준다 */
+    if (alts.length) {
+      L.push('  ○ 옵션 (합계·교통 제외)');
+      alts.forEach(e => {
+        const c = courseOf(e.o);
+        L.push('    ' + eTime(e) + '  ' + e.o.name +
+          (c ? ' (' + c.n + ' ' + thb(c.c * state.pax) + ')' : ' · ' + (costOf(e.o) ? thb(costOf(e.o) * state.pax) : '무료')));
+      });
+    }
     if (trOn() && trDay(d)) L.push('  🚕 교통 ' + thb(trDay(d)) + ' (' + krwRaw(trDay(d)) + ')');
     L.push('  소계 ' + thb(dayTotal(d)) + ' (' + krwRaw(dayTotal(d)) + ')' +
       (trOn() ? ' · 일정 ' + thb(daySum(d) * state.pax) + ' + 교통 ' + thb(trDay(d)) : ''));
