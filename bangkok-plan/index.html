@@ -191,6 +191,7 @@ html[data-fs=big] .r1 .nm{font-size:calc(16px*var(--fs))}
  .acts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 5px;align-items:center}
  .acts>a{grid-column:1;grid-row:1}
  .acts>select.mvsel{grid-column:2;grid-row:1;width:100%;max-width:none;padding:4px 5px}
+ .acts>select.mvsel:first-child{grid-column:1 / -1}   /* 📍 지도가 없는 카드(예: 숙소로 복귀)는 다른 날이 한 줄을 다 쓴다 */
  .acts>.altbtn{grid-column:1;grid-row:2}
  .acts>.delbtn{grid-column:2;grid-row:2;justify-self:end}
 }
