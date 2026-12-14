@@ -416,7 +416,20 @@ footer button{border:0;background:none;color:#8a919e;font:inherit;font-size:calc
 .rb{display:inline-block;font-size:calc(13px*var(--fs));font-weight:900;letter-spacing:-.2px;line-height:1.25;
  color:#16309c;background:#e3ecff;border:1px solid #b9cbf8;border-radius:999px;padding:2px 8px;
  vertical-align:1.5px;overflow-wrap:anywhere;white-space:nowrap}
+.rb[data-areamap]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rb[data-areamap]:active{background:#cfe0ff;transform:scale(.97)}
 .opt .od .rb{margin-right:0;font-size:calc(12.5px*var(--fs));padding:1px 6px}
+/* 🗺️ 지역 지도 그림 모달 */
+.sheet.msheet .in{max-height:92vh;display:flex;flex-direction:column}
+.sheet.msheet .mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sheet.msheet .mhead h3{margin:0}
+.sheet.msheet .msub{font-size:calc(13px*var(--fs));font-weight:800;color:#1d4ed8;background:#eef4ff;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.sheet.msheet .mtabs{display:flex;gap:6px;margin-bottom:9px}
+.sheet.msheet .mtab{flex:1;border:1px solid var(--line);background:#f5f6f8;font:inherit;font-size:calc(14px*var(--fs));
+ font-weight:800;padding:8px 10px;border-radius:10px;color:#3b4250;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sheet.msheet .mtab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.sheet.msheet .mimgw{overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid #e7eaf0;border-radius:12px;background:#faf8f4;max-height:64vh}
+.sheet.msheet .mimgw img{display:block;width:100%;height:auto}
 .arl{display:flex;align-items:center;gap:4px 7px;margin-top:5px;flex-wrap:wrap}
 .arl .mt{margin:0}
 .ent.fix .arl{margin-top:3px}
@@ -616,6 +629,27 @@ try{var _fsN=parseFloat(localStorage.getItem('bangkok_plan_font'));if(_fsN>=0.8&
     <div class="isb" id="infoBody"></div>
     <div class="row">
       <button type="button" class="pri" id="infoClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🗺️ 지역 배지(📍)를 눌렀을 때 — 방콕 동네 한눈에 보기 / 실제 지도 그림 -->
+<div class="sheet msheet" id="areaMapSheet" data-noswipe>
+  <div class="in">
+    <div class="mhead">
+      <h3>🗺️ 방콕 지역 지도</h3>
+      <span class="msub" id="areaMapSub" hidden></span>
+    </div>
+    <div class="mtabs" id="areaMapTabs">
+      <button type="button" class="mtab on" data-amtab="areas">🧭 동네 한눈에 보기</button>
+      <button type="button" class="mtab" data-amtab="places">📍 실제 방콕 지도</button>
+    </div>
+    <div class="mimgw">
+      <img id="areaMapImg" src="areas-map.png" alt="방콕 주요 동네 한눈에 보기">
+    </div>
+    <div class="row">
+      <a id="areaMapFull" href="areas-map.png" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#f5f6f8;font:inherit;font-size:calc(15px*var(--fs));font-weight:800;padding:11px;border-radius:12px;color:#2b303a;text-decoration:none">크게 보기 ↗</a>
+      <button type="button" class="pri" id="areaMapClose">닫기</button>
     </div>
   </div>
 </div>
@@ -1572,7 +1606,7 @@ function areaOf(o) {
 }
 function areaPill(o) {
   const t = areaOf(o);
-  return t ? '<span class="rb">📍 ' + esc(t) + '</span>' : '';
+  return t ? '<span class="rb" role="button" tabindex="0" data-areamap="' + esc(t) + '">📍 ' + esc(t) + '</span>' : '';
 }
 /* 📍 지역 배지 — 2순위 행의 메타 줄에 지역명을 작은 배지로 먼저 보여 준다 */
 function regBadge(i) {
@@ -2677,6 +2711,13 @@ document.addEventListener('click', e => {
 }, true);
 
 document.addEventListener('click', e => {
+  /* 📍 지역 배지(라차테위·사톤 등)를 누르면 방콕 동네 지도 그림 모달 */
+  const amRb = e.target.closest ? e.target.closest('.rb[data-areamap]') : null;
+  if (amRb) {
+    e.preventDefault(); e.stopPropagation();
+    openAreaMap(amRb.getAttribute('data-areamap'));
+    return;
+  }
   /* 전체 보기 줄의 ⋯ 메뉴 — 날짜 이동·삭제 */
   const omo = e.target.closest ? e.target.closest('[data-ovmore]') : null;
   if (omo) {
@@ -2901,6 +2942,34 @@ Array.prototype.forEach.call(document.querySelectorAll('#timeSheet [data-tadj]')
 });
 document.getElementById('infoClose').addEventListener('click', () => infoSheetEl.classList.remove('on'));
 infoSheetEl.addEventListener('click', ev => { if (ev.target === infoSheetEl) infoSheetEl.classList.remove('on'); });
+
+/* 🗺️ 지역 지도 그림 모달 */
+const areaMapSheetEl = document.getElementById('areaMapSheet');
+const areaMapSubEl = document.getElementById('areaMapSub');
+const areaMapImgEl = document.getElementById('areaMapImg');
+const areaMapFullEl = document.getElementById('areaMapFull');
+function setAreaMapTab(kind) {
+  const isPlaces = kind === 'places';
+  const src = isPlaces ? 'places-map.png' : 'areas-map.png';
+  areaMapImgEl.src = src;
+  areaMapImgEl.alt = isPlaces ? '방콕 주요 장소 실제 지도' : '방콕 주요 동네 한눈에 보기';
+  areaMapFullEl.href = src;
+  Array.prototype.forEach.call(document.querySelectorAll('#areaMapTabs [data-amtab]'), b => {
+    b.classList.toggle('on', b.getAttribute('data-amtab') === kind);
+  });
+}
+function openAreaMap(areaName) {
+  const label = String(areaName || '').trim();
+  if (label) { areaMapSubEl.textContent = label; areaMapSubEl.hidden = false; }
+  else { areaMapSubEl.hidden = true; }
+  setAreaMapTab('areas');
+  areaMapSheetEl.classList.add('on');
+}
+Array.prototype.forEach.call(document.querySelectorAll('#areaMapTabs [data-amtab]'), b => {
+  b.addEventListener('click', () => setAreaMapTab(b.getAttribute('data-amtab')));
+});
+document.getElementById('areaMapClose').addEventListener('click', () => areaMapSheetEl.classList.remove('on'));
+areaMapSheetEl.addEventListener('click', ev => { if (ev.target === areaMapSheetEl) areaMapSheetEl.classList.remove('on'); });
 
 /* 🧭 전체 장소 검색 — 목록만 다시 그려서 입력 포커스를 잃지 않게 */
 document.addEventListener('input', e => {
