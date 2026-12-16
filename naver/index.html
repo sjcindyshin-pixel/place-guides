@@ -168,6 +168,7 @@ main{padding:10px 10px 30px}
 .b.cl{background:#ffe7e7;color:#b02020}
 .b.dr{background:#fff1e1;color:#a24a05;border:1px solid #f8ddbe;font-variant-numeric:tabular-nums}
 .chiprow .scroll.grow{flex:1;min-width:0;padding-right:8px}
+.chiprow .scroll .srt{margin:0 0 0 2px;height:28px;padding:0 10px;font-size:12px}
 .srt{flex:none;margin:0 12px 0 0;height:30px;padding:0 9px;border-radius:15px;
   background:#fff;border:1px solid #dfe3ea;color:#4d5765;font-size:12px;font-weight:800;
   white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -306,12 +307,11 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
   </div>
 </div>
 <header class="bar">
-  <div class="chiprow wrap"><span class="lab">폴더</span><div class="scroll" id="fdRow"></div></div>
+  <div class="chiprow"><span class="lab">폴더</span><div class="scroll grow" id="fdRow"></div></div>
   <div class="chiprow"><span class="lab">종류</span><div class="scroll" id="cgRow"></div></div>
   <button class="areatog" id="rgTog" type="button" aria-expanded="false" aria-controls="rgRow"><span class="at">📍 지역</span><span class="sum" id="rgSum"></span><span class="arr" aria-hidden="true">▾</span></button>
   <div class="chiprow wrap" id="rgWrap" hidden><span class="lab">지역</span><div class="scroll" id="rgRow"></div></div>
-  <div class="chiprow wrap"><span class="lab">차량</span><div class="scroll" id="tmRow"></div>
-    <button class="srt" id="sortBtn" aria-pressed="false">↕ 가까운 순</button></div>
+  <div class="chiprow wrap"><span class="lab">차량</span><div class="scroll" id="tmRow"><button class="srt" id="sortBtn" aria-pressed="false">↕ 가까운 순</button></div></div>
   <div class="filterbar">
     <div class="pills">
       <button class="pill fav" id="favBtn" aria-pressed="false">⭐ 1순위<span class="fc" id="favCnt">0</span></button>
@@ -596,6 +596,7 @@ function drawChips() {
   rgRow.innerHTML = chipHTML(rgs, state.rgs, true);
   cgRow.innerHTML = chipHTML(cgs, state.cgs, true);
   tmRow.innerHTML = chipHTML(tms, state.tms, true);
+  tmRow.appendChild(sortBtn);   /* 정렬 버튼은 시간 칩 줄 끝에 붙여 둔다 */
   fdRow.innerHTML = chipHTML(fds, state.fds, true);
   rgRow.scrollLeft = rgScroll; cgRow.scrollLeft = cgScroll; tmRow.scrollLeft = tmScroll;
   keepVisible(rgRow); keepVisible(cgRow); keepVisible(tmRow);
