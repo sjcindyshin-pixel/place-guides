@@ -1,0 +1,396 @@
+/**
+ * 방콕 정산 동기화  v1.0.0
+ * 방콕 6박 7일(12/26~1/1) 지현·동생 2인 정산용 독립 시트 + 웹 앱 API
+ * 시트: 방콕 정산 데이터  (탭: 정산내역, 설정)
+ */
+var SHEET_ID = '1ALhO-ImiopqpizDNyfgBQJYMEXwVOBnlLDrBJWqqK9E';
+var TAB_ITEMS = '정산내역';
+var TAB_CONFIG = '설정';
+var HEADER = ['id', 'ts', 'day', 'payer', 'title', 'currency', 'amount', 'krw', 'split', 'source', 'raw'];
+var VERSION = '1.0.0';
+var TZ = 'Asia/Seoul';
+var TRIP_DAYS = ['12/26', '12/27', '12/28', '12/29', '12/30', '12/31', '1/1'];
+var SEED = {
+  id: 'seed_stay',
+  day: '사전',
+  payer: 'jihyun',
+  title: '숙소 6박 (패밀리 스위트 통로)',
+  currency: 'KRW',
+  amount: 693161,
+  krw: 693161,
+  split: 'half',
+  source: 'seed',
+  raw: ''
+};
+var OVERSEAS_RE = /해외|THB|USD|EUR|JPY|SGD|VND|GBP|BKK|BANGKOK|THAILAND|GRAB|BOLT|AGODA|AIRBNB|7-ELEVEN|BOOTS|WATSONS|ICONSIAM|SIAM|EMSPHERE|TERMINAL/i;
+var CARD_RE = /삼성카드|신한카드|KB국민카드|국민카드|현대카드|NH농협카드|농협카드|롯데카드|하나카드|우리카드|BC카드|카카오뱅크|토스뱅크|케이뱅크|IBK기업은행|기업은행|SC제일은행|씨티카드/g;
+var STATUS_RE = /해외승인|해외결제|승인취소|승인|일시불|할부|결제|취소|입금|출금|누적|잔액/g;
+
+/* ------------------------------------------------------------------ setup */
+
+function setupSheet() {
+  var ss = SpreadsheetApp.openById(SHEET_ID);
+  try { if (ss.getName() !== '방콕 정산 데이터') ss.rename('방콕 정산 데이터'); } catch (e) {}
+
+  var sh = ss.getSheetByName(TAB_ITEMS) || ss.insertSheet(TAB_ITEMS);
+  if (sh.getLastRow() === 0 || String(sh.getRange(1, 1).getValue()) !== 'id') {
+    sh.getRange(1, 1, 1, HEADER.length).setValues([HEADER]);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, HEADER.length).setFontWeight('bold').setBackground('#efeae0');
+  }
+  if (sh.getLastRow() < 2) {
+    sh.appendRow(rowFromSeed_());
+  }
+
+  var cf = ss.getSheetByName(TAB_CONFIG) || ss.insertSheet(TAB_CONFIG);
+  cf.getRange('A1:B1').setValues([['key', 'value']]).setFontWeight('bold').setBackground('#efeae0');
+  if (String(cf.getRange('A2').getValue()) !== 'rate') {
+    cf.getRange('A2:B2').setValues([['rate', 39]]);
+  }
+  if (String(cf.getRange('A3').getValue()) !== 'usd') {
+    cf.getRange('A3:B3').setValues([['usd', 1430]]);
+  }
+  cf.getRange('B2:B3').setNumberFormat('0.##');
+
+  // remove other default tabs (keep only 정산내역, 설정)
+  ss.getSheets().forEach(function (s) {
+    var n = s.getName();
+    if (n !== TAB_ITEMS && n !== TAB_CONFIG && ss.getSheets().length > 2) ss.deleteSheet(s);
+  });
+  try { if (ss.getSheetByName(TAB_ITEMS).getIndex() !== 1) ss.setActiveSheet(ss.getSheetByName(TAB_ITEMS)); ss.moveActiveSheet(1); } catch (e) {}
+
+  Logger.log('OK ' + ss.getUrl() + ' | rate=' + getRate_(ss) + ' | rows=' + sh.getLastRow());
+  return ss.getUrl();
+}
+
+function rowFromSeed_() {
+  return [SEED.id, Date.now(), SEED.day, SEED.payer, SEED.title, SEED.currency, SEED.amount, SEED.krw, SEED.split, SEED.source, SEED.raw];
+}
+
+function getRate_(ss) { return getNumSetting_((ss || SpreadsheetApp.openById(SHEET_ID)), 'rate', 39); }
+function getUsdRate_(ss) { return getNumSetting_((ss || SpreadsheetApp.openById(SHEET_ID)), 'usd', 1430); }
+
+function getNumSetting_(ss, key, dflt) {
+  var cf = ss.getSheetByName(TAB_CONFIG);
+  if (!cf) return dflt;
+  var last = Math.max(cf.getLastRow(), 1);
+  var vals = cf.getRange(1, 1, last, 2).getValues();
+  for (var i = 0; i < vals.length; i++) {
+    if (String(vals[i][0]).trim() === key) {
+      var n = Number(String(vals[i][1]).replace(/,/g, ''));
+      return (isFinite(n) && n > 0) ? n : dflt;
+    }
+  }
+  return dflt;
+}
+
+function setNumSetting_(ss, key, value) {
+  var cf = ss.getSheetByName(TAB_CONFIG) || ss.insertSheet(TAB_CONFIG);
+  var last = Math.max(cf.getLastRow(), 1);
+  var vals = cf.getRange(1, 1, last, 2).getValues();
+  for (var i = 0; i < vals.length; i++) {
+    if (String(vals[i][0]).trim() === key) {
+      cf.getRange(i + 1, 2).setValue(value);
+      return value;
+    }
+  }
+  cf.appendRow([key, value]);
+  return value;
+}
+
+/* -------------------------------------------------------------------- api */
+
+function doGet(e) {
+  return handle_(e, true);
+}
+
+function doPost(e) {
+  return handle_(e, false);
+}
+
+function handle_(e, isGet) {
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+  } catch (err) {
+    return out_({ ok: false, error: 'busy' });
+  }
+  try {
+    var p = readParams_(e);
+    var action = String(p.action || '').trim();
+    if (!action) {
+      if (p.id && p.action === '') action = '';
+      action = (p.text || p.sms) ? 'sms' : 'list';
+    }
+    var ss = SpreadsheetApp.openById(SHEET_ID);
+
+    if (action === 'ping') return out_({ ok: true, version: VERSION, rate: getRate_(ss) });
+    if (action === 'list') return out_(listPayload_(ss));
+    if (action === 'add') return out_(addItem_(ss, p));
+    if (action === 'delete') return out_(deleteItem_(ss, p));
+    if (action === 'setRate') return out_(setRate_(ss, p));
+    if (action === 'sms') return out_(addFromSms_(ss, p));
+    return out_({ ok: false, error: 'unknown_action', action: action });
+  } catch (err) {
+    return out_({ ok: false, error: String(err && err.message ? err.message : err) });
+  } finally {
+    try { lock.releaseLock(); } catch (e2) {}
+  }
+}
+
+function out_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function readParams_(e) {
+  var p = {};
+  var i;
+  if (e && e.parameter) {
+    for (i in e.parameter) p[i] = e.parameter[i];
+  }
+  var raw = (e && e.postData && e.postData.contents) ? String(e.postData.contents) : '';
+  if (raw) {
+    var body = null;
+    try { body = JSON.parse(raw); } catch (err2) { body = null; }
+    if (body && typeof body === 'object') {
+      for (i in body) p[i] = body[i];
+    } else if (!p.text && !p.sms) {
+      p.text = raw;
+    }
+  }
+  return p;
+}
+
+function listPayload_(ss) {
+  var sh = ss.getSheetByName(TAB_ITEMS);
+  var items = [];
+  if (sh && sh.getLastRow() >= 2) {
+    var vals = sh.getRange(2, 1, sh.getLastRow() - 1, HEADER.length).getValues();
+    for (var i = 0; i < vals.length; i++) {
+      var r = vals[i];
+      if (!r[0]) continue;
+      items.push(itemObj_(r));
+    }
+  }
+  return { ok: true, version: VERSION, rate: getRate_(ss), usd: getUsdRate_(ss), items: items };
+}
+
+function itemObj_(r) {
+  return {
+    id: String(r[0]),
+    ts: Number(r[1]) || 0,
+    day: String(r[2] || ''),
+    payer: String(r[3] || 'jihyun'),
+    title: String(r[4] || ''),
+    currency: String(r[5] || 'KRW'),
+    amount: Number(r[6]) || 0,
+    krw: Number(r[7]) || 0,
+    split: String(r[8] || 'half'),
+    source: String(r[9] || ''),
+    raw: String(r[10] || '')
+  };
+}
+
+function addItem_(ss, p) {
+  var rate = getRate_(ss);
+  var usd = getUsdRate_(ss);
+  var payer = normPayer_(p.payer);
+  var cur = String(p.currency || 'THB').toUpperCase();
+  if (cur === '바트' || cur === '฿') cur = 'THB';
+  if (cur === '원' || cur === '₩') cur = 'KRW';
+  if (['THB', 'KRW', 'USD'].indexOf(cur) < 0) return { ok: false, error: 'bad_currency' };
+  var amount = num_(p.amount);
+  if (!(amount > 0)) return { ok: false, error: 'bad_amount' };
+  var title = String(p.title || '').trim() || '지출';
+  var day = String(p.day || '').trim() || dayFor_(new Date());
+  var split = (String(p.split || 'half').toLowerCase() === 'mine') ? 'mine' : 'half';
+  var krw = krwOf_(cur, amount, rate, usd);
+  var row = [
+    'p_' + Date.now() + '_' + rand_(),
+    Date.now(),
+    day,
+    payer,
+    title.slice(0, 80),
+    cur,
+    amount,
+    krw,
+    split,
+    'manual',
+    String(p.raw || '')
+  ];
+  var sh = sheet_(ss);
+  sh.appendRow(row);
+  return { ok: true, item: itemObj_(row) };
+}
+
+function deleteItem_(ss, p) {
+  var id = String(p.id || '').trim();
+  if (!id) return { ok: false, error: 'bad_id' };
+  var sh = sheet_(ss);
+  var last = sh.getLastRow();
+  if (last >= 2) {
+    var ids = sh.getRange(2, 1, last - 1, 1).getValues();
+    for (var i = ids.length - 1; i >= 0; i--) {
+      if (String(ids[i][0]) === id) {
+        sh.deleteRow(i + 2);
+        return { ok: true, deleted: id };
+      }
+    }
+  }
+  return { ok: false, error: 'not_found', id: id };
+}
+
+function setRate_(ss, p) {
+  var r = num_(p.rate);
+  if (!(r > 0 && r < 1000)) return { ok: false, error: 'bad_rate' };
+  setNumSetting_(ss, 'rate', r);
+  return { ok: true, rate: r };
+}
+
+/* ------------------------------------------------------------------- sms */
+
+function addFromSms_(ss, p) {
+  var raw = String(p.text || p.sms || p.raw || '').trim();
+  if (!raw) return { ok: false, error: 'empty_text' };
+  if (!OVERSEAS_RE.test(raw)) return { ok: true, skipped: true, reason: 'non_overseas' };
+
+  var rate = getRate_(ss);
+  var usd = getUsdRate_(ss);
+  var money = parseMoney_(raw, rate, usd);
+  var payer = normPayer_(p.payer);
+  var title = cleanMerchant_(raw);
+  var amount = money ? money.amount : 0;
+
+  // 중복 방지: 최근 5분 내 같은 payer + 같은 amount + 같은 raw
+  var sh = sheet_(ss);
+  var last = sh.getLastRow();
+  if (last >= 2) {
+    var from = Math.max(2, last - 49);
+    var vals = sh.getRange(from, 1, last - from + 1, HEADER.length).getValues();
+    var now = Date.now();
+    for (var i = vals.length - 1; i >= 0; i--) {
+      var r = itemObj_(vals[i]);
+      if (r.payer === payer && r.amount === amount && String(r.raw) === raw && (now - r.ts) < 5 * 60 * 1000) {
+        return { ok: true, duplicate: true, reason: 'recent_same', item: r };
+      }
+    }
+  }
+
+  var row = [
+    'sms-' + Date.now() + '-' + rand_(),
+    Date.now(),
+    dayFor_(new Date()),
+    payer,
+    title,
+    money ? money.currency : 'THB',
+    amount,
+    money ? money.krw : 0,
+    'half',
+    'sms',
+    raw
+  ];
+  sh.appendRow(row);
+  return { ok: true, item: itemObj_(row) };
+}
+
+function normPayer_(v) {
+  var s = String(v || '').toLowerCase();
+  return (s === 'sis' || s === '동생' || s === 'sister') ? 'sis' : 'jihyun';
+}
+
+function num_(v) {
+  if (typeof v === 'number') return v;
+  var s = String(v === null || v === undefined ? '' : v).replace(/[^0-9.\-]/g, '');
+  var n = parseFloat(s);
+  return isFinite(n) ? n : 0;
+}
+
+function rand_() {
+  return Math.random().toString(36).slice(2, 6);
+}
+
+function krwOf_(cur, amount, rate, usd) {
+  if (cur === 'THB') return Math.round(amount * rate);
+  if (cur === 'USD') return Math.round(amount * usd);
+  return Math.round(amount);
+}
+
+function parseMoney_(text, rate, usd) {
+  var s = String(text || '');
+  var m;
+  m = s.match(/(?:THB|฿)\s*([0-9][0-9,]*(?:\.[0-9]+)?)/i) ||
+      s.match(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:THB|바트|฿)/i);
+  if (m) {
+    var a = num_(m[1]);
+    if (a > 0) return { currency: 'THB', amount: a, krw: Math.round(a * rate) };
+  }
+  m = s.match(/(?:USD|US\$|\$)\s*([0-9][0-9,]*(?:\.[0-9]+)?)/i) ||
+      s.match(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*USD/i);
+  if (m) {
+    var u = num_(m[1]);
+    if (u > 0) return { currency: 'USD', amount: u, krw: Math.round(u * usd) };
+  }
+  m = s.match(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*원/);
+  if (m) {
+    var k = num_(m[1]);
+    if (k > 0) return { currency: 'KRW', amount: k, krw: Math.round(k) };
+  }
+  return null;
+}
+
+function cleanMerchant_(raw) {
+  var s = String(raw || '');
+  s = s.replace(/\[Web\s*발신\]|\[WEB발신\]|\(Web발신\)|\(광고\)|\[광고\]/gi, ' ');
+  s = s.replace(CARD_RE, ' ');
+  s = s.replace(STATUS_RE, ' ');
+  // 카드 소유자 마스킹: 신*현, 신 * 현, 신지현, 신*현님
+  s = s.replace(/신\s?지현|신\s?\*\s?현/g, ' ');
+  s = s.replace(/[가-힣]{1,3}\s?\*{1,4}\s?[가-힣]?님?/g, ' ');
+  // 날짜·시간·카드번호
+  s = s.replace(/20\d{2}[-.\/년]\s*\d{1,2}[-.\/월]\s*\d{1,2}일?/g, ' ');
+  s = s.replace(/\d{4}-?\d{2}-?\*{2,4}-?\d{2,4}/g, ' ');
+  s = s.replace(/\d{1,2}\/\d{1,2}/g, ' ');
+  s = s.replace(/\d{1,2}:\d{2}(?::\d{2})?/g, ' ');
+  // 금액
+  s = s.replace(/(?:THB|USD|US\$|\$|฿)\s*[0-9][0-9,]*(?:\.[0-9]+)?/gi, ' ');
+  s = s.replace(/[0-9][0-9,]*(?:\.[0-9]+)?\s*(?:THB|USD|원|바트|฿)/gi, ' ');
+  // 남은 구분자·기호
+  s = s.replace(/[*:;|\\\/]+/g, ' ');
+  s = s.replace(/[,]{1}/g, ' ');
+  s = s.replace(/\s{2,}/g, ' ');
+  s = s.replace(/^[-–·\s]+|[-–·\s]+$/g, '');
+  // 괄호만 남은 조각 정리
+  s = s.replace(/\(\s*\)/g, ' ').replace(/\s{2,}/g, ' ').trim();
+  if (!s) return '해외결제';
+  return s.slice(0, 70);
+}
+
+function dayFor_(d) {
+  var md = Number(Utilities.formatDate(d, TZ, 'M')) + '/' + Number(Utilities.formatDate(d, TZ, 'd'));
+  if (TRIP_DAYS.indexOf(md) >= 0) return md;
+  var y = Number(Utilities.formatDate(d, TZ, 'yyyy'));
+  var mo = Number(Utilities.formatDate(d, TZ, 'M'));
+  var da = Number(Utilities.formatDate(d, TZ, 'd'));
+  var key = y * 10000 + mo * 100 + da;
+  if (key < 20261226) return '사전';
+  if (key > 20270101) return md;
+  return md;
+}
+
+function sheet_(ss) {
+  var sh = ss.getSheetByName(TAB_ITEMS);
+  if (!sh) {
+    setupSheet();
+    sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(TAB_ITEMS);
+  }
+  return sh;
+}
+
+/* --------------------------------------------------------------- helpers */
+
+function pingTest() {
+  var p = { action: 'ping' };
+  Logger.log(doGet({ parameter: p }).getContent());
+}
+
+function version() { return VERSION; }
