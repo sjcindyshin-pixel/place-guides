@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="방콕 정산">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=1">
+<link rel="icon" type="image/png" href="./apple-touch-icon.png?v=1">
+<title>방콕 정산 수첩</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --surface: #fffdf8;
+    --surface-2: #efeae0;
+    --ink: #1e1c18;
+    --muted: #6e685c;
+    --line: #e2dacb;
+    --accent: #0f766e;
+    --accent-soft: #dff4f0;
+    --jihyun: #d97706;
+    --jihyun-bg: #fef3c7;
+    --sis: #0f766e;
+    --sis-bg: #ccfbf1;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --shadow: 0 2px 10px rgba(30, 28, 24, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151411;
+      --surface: #1f1d18;
+      --surface-2: #2a2721;
+      --ink: #f4f0e6;
+      --muted: #a69e8e;
+      --line: #343028;
+      --accent: #2dd4bf;
+      --accent-soft: #133834;
+      --jihyun: #fbbf24;
+      --jihyun-bg: #3b2d12;
+      --sis: #2dd4bf;
+      --sis-bg: #123531;
+      --danger: #f87171;
+      --danger-bg: #3f1919;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 16px; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.45;
+  }
+  body { font-size: 1rem; }
+
+  .wrap {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 1rem 1rem calc(2rem + env(safe-area-inset-bottom));
+  }
+
+  /* header */
+  .top-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .6rem;
+    margin-bottom: .85rem;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 1.55rem;
+    font-weight: 400;
+    letter-spacing: -.02em;
+  }
+  .title-sub { font-size: .8rem; color: var(--muted); margin-top: .1rem; }
+  .top-right { display: flex; align-items: center; gap: .35rem; }
+  .pill-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: .4rem .7rem;
+    font-size: .8rem;
+    font-weight: 700;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pill-btn.icon { font-family: "Pretendard", sans-serif; padding: .4rem .55rem; }
+
+  /* status line */
+  .status {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .76rem;
+    color: var(--muted);
+    margin: -.35rem 0 .75rem;
+    min-height: 1.1rem;
+  }
+  .dot { width: .45rem; height: .45rem; border-radius: 50%; background: var(--accent); flex: none; }
+  .dot.off { background: #c2410c; }
+  .dot.busy { background: var(--muted); animation: blink 1s infinite; }
+  @keyframes blink { 0%,100% { opacity: 1 } 50% { opacity: .25 } }
+  .status .refresh {
+    margin-left: auto;
+    border: none;
+    background: none;
+    color: var(--accent);
+    font-size: .76rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: .15rem .2rem;
+    font-family: inherit;
+  }
+
+  /* rate editor */
+  .rate-editor {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: .85rem;
+    padding: .75rem .85rem;
+    margin-bottom: .85rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+  }
+  .rate-editor.open { display: flex; }
+  .rate-editor label { font-size: .88rem; font-weight: 700; }
+  .rate-editor-right { display: flex; align-items: center; gap: .5rem; }
+  .rate-editor input {
+    width: 5rem;
+    padding: .42rem .6rem;
+    border: 1px solid var(--line);
+    border-radius: .6rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: .95rem;
+    font-family: "JetBrains Mono", monospace;
+    text-align: right;
+  }
+  .btn-sm {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    padding: .5rem .85rem;
+    border-radius: .6rem;
+    font-size: .82rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  @media (prefers-color-scheme: dark) { .btn-sm { color: #0b2421; } }
+
+  /* hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.1rem;
+    padding: 1.1rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1rem;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: .74rem;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: .18rem .6rem;
+    border-radius: 999px;
+    margin-bottom: .5rem;
+  }
+  .hero-result {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    margin: 0 0 .85rem;
+  }
+  .hero-result .num { font-family: "JetBrains Mono", "Pretendard", monospace; }
+  .split-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+    border-top: 1px dashed var(--line);
+    padding-top: .75rem;
+  }
+  .stat { background: var(--surface-2); border-radius: .75rem; padding: .6rem .6rem; }
+  .stat-label { font-size: .72rem; color: var(--muted); margin-bottom: .15rem; }
+  .stat-val {
+    font-size: .92rem;
+    font-weight: 700;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    word-break: break-all;
+  }
+
+  /* layout */
+  .main-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 46rem) {
+    .main-grid { grid-template-columns: 21rem 1fr; align-items: start; }
+  }
+
+  /* form */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.1rem;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .6rem; }
+  .seg-btn {
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    border-radius: .75rem;
+    padding: .6rem .5rem;
+    font-size: .95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all .12s ease;
+    font-family: inherit;
+  }
+  .seg-btn.active-jihyun { border-color: var(--jihyun); background: var(--jihyun-bg); color: var(--jihyun); }
+  .seg-btn.active-sis { border-color: var(--sis); background: var(--sis-bg); color: var(--sis); }
+  .seg-btn.active-plain { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+  .amount-wrap { position: relative; margin-bottom: .3rem; }
+  .amount-input {
+    width: 100%;
+    padding: .7rem 3.1rem .7rem .85rem;
+    border: 1.5px solid var(--line);
+    border-radius: .75rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    outline: none;
+  }
+  .amount-input:focus { border-color: var(--accent); }
+  .unit-tag {
+    position: absolute;
+    right: .85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .conv-hint {
+    font-size: .8rem;
+    color: var(--accent);
+    font-weight: 700;
+    min-height: 1.15rem;
+    margin-bottom: .6rem;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+  }
+  .field-row { display: grid; grid-template-columns: 1fr 7.2rem; gap: .5rem; margin-bottom: .6rem; }
+  .text-input, .select-input {
+    width: 100%;
+    padding: .62rem .7rem;
+    border: 1.5px solid var(--line);
+    border-radius: .75rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: .92rem;
+    font-family: inherit;
+    outline: none;
+  }
+  .text-input:focus, .select-input:focus { border-color: var(--accent); }
+  .split-toggle { display: flex; gap: .4rem; margin-bottom: .75rem; }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: .35rem .75rem;
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .submit-btn {
+    width: 100%;
+    padding: .8rem;
+    border: none;
+    border-radius: .8rem;
+    background: var(--accent);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  @media (prefers-color-scheme: dark) { .submit-btn { color: #0b2421; } }
+  .submit-btn:active { transform: scale(.99); }
+  .submit-btn[disabled] { opacity: .55; }
+
+  /* list */
+  .list-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-bottom: .6rem;
+    flex-wrap: wrap;
+  }
+  .filter-chips { display: flex; gap: .35rem; flex-wrap: wrap; }
+  .list-count { font-size: .8rem; color: var(--muted); font-weight: 700; }
+  .items { display: flex; flex-direction: column; gap: .5rem; }
+  .item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: .85rem;
+    padding: .7rem .85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+  }
+  .item.private { opacity: .78; }
+  .item-left { min-width: 0; flex: 1; }
+  .item-top { display: flex; align-items: center; gap: .35rem; margin-bottom: .15rem; flex-wrap: wrap; }
+  .payer-pill { font-size: .68rem; font-weight: 800; padding: .1rem .5rem; border-radius: 999px; }
+  .payer-jihyun { background: var(--jihyun-bg); color: var(--jihyun); }
+  .payer-sis { background: var(--sis-bg); color: var(--sis); }
+  .meta-tag { font-size: .74rem; color: var(--muted); }
+  .item-title { font-size: .98rem; font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
+  .item-right { text-align: right; display: flex; align-items: center; gap: .55rem; flex-shrink: 0; }
+  .item-amt-krw { font-size: .98rem; font-weight: 800; font-family: "JetBrains Mono", "Pretendard", monospace; }
+  .item-amt-thb { font-size: .74rem; color: var(--muted); font-family: "JetBrains Mono", "Pretendard", monospace; }
+  .del-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    border-radius: .55rem;
+    padding: .35rem .55rem;
+    font-size: .74rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .del-btn.confirming { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+  .empty {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--muted);
+    font-size: .88rem;
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: .85rem;
+  }
+
+  /* toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(1.2rem + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(1rem);
+    background: rgba(30, 28, 24, .93);
+    color: #fff;
+    font-size: .84rem;
+    font-weight: 700;
+    padding: .6rem .95rem;
+    border-radius: .75rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+    max-width: 88vw;
+    text-align: center;
+    z-index: 20;
+  }
+  @media (prefers-color-scheme: dark) {
+    .toast { background: rgba(244, 240, 230, .95); color: #151411; }
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <div class="title-block">
+      <h1>방콕 정산 수첩</h1>
+      <div class="title-sub">12.26 – 1.1 · 지현 · 동생</div>
+    </div>
+    <div class="top-right">
+      <button type="button" class="pill-btn icon" id="fontMinus" aria-label="글씨 작게">가−</button>
+      <button type="button" class="pill-btn icon" id="fontPlus" aria-label="글씨 크게">가+</button>
+      <button type="button" class="pill-btn" id="rateToggle">1฿ = 39원 ✎</button>
+    </div>
+  </div>
+
+  <div class="status" id="statusLine">
+    <span class="dot busy" id="statusDot"></span>
+    <span id="statusText">시트에 연결하는 중…</span>
+    <button type="button" class="refresh" id="refreshBtn">새로고침</button>
+  </div>
+
+  <div class="rate-editor" id="rateEditor">
+    <label for="rateInput">적용 환율 (1바트당 원)</label>
+    <div class="rate-editor-right">
+      <input type="number" id="rateInput" step="0.5" min="1" inputmode="decimal">
+      <button type="button" class="btn-sm" id="rateSave">저장</button>
+    </div>
+  </div>
+
+  <section class="hero" aria-live="polite">
+    <span class="hero-badge" id="heroBadge">공동 정산 (1/2 기준)</span>
+    <p class="hero-result" id="heroResult">정산 계산 중…</p>
+    <div class="split-grid">
+      <div class="stat">
+        <div class="stat-label">공동 지출 합계</div>
+        <div class="stat-val" id="statTotal">0원</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">지현 결제</div>
+        <div class="stat-val" id="statJihyun">0원</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">동생 결제</div>
+        <div class="stat-val" id="statSis">0원</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="main-grid">
+    <section class="card">
+      <div class="seg-row">
+        <button type="button" class="seg-btn active-jihyun" id="btnPayerJihyun">지현 결제</button>
+        <button type="button" class="seg-btn" id="btnPayerSis">동생 결제</button>
+      </div>
+
+      <div class="seg-row">
+        <button type="button" class="seg-btn active-plain" id="btnCurrThb">฿ 바트</button>
+        <button type="button" class="seg-btn" id="btnCurrKrw">₩ 원화</button>
+      </div>
+
+      <div class="amount-wrap">
+        <input type="number" id="amountInput" class="amount-input" placeholder="0" inputmode="decimal" min="0" step="any">
+        <span class="unit-tag" id="unitTag">฿</span>
+      </div>
+      <div class="conv-hint" id="convHint"></div>
+
+      <div class="field-row">
+        <input type="text" id="titleInput" class="text-input" placeholder="어디서 썼나요?" maxlength="50">
+        <select id="daySelect" class="select-input" aria-label="날짜">
+          <option value="사전">사전 예약</option>
+          <option value="12/26">12/26 (토)</option>
+          <option value="12/27">12/27 (일)</option>
+          <option value="12/28">12/28 (월)</option>
+          <option value="12/29">12/29 (화)</option>
+          <option value="12/30">12/30 (수)</option>
+          <option value="12/31">12/31 (목)</option>
+          <option value="1/1">1/1 (금)</option>
+        </select>
+      </div>
+
+      <div class="split-toggle">
+        <button type="button" class="chip active" id="btnSplitHalf">같이 쓴 돈</button>
+        <button type="button" class="chip" id="btnSplitMine">내 지출</button>
+      </div>
+
+      <button type="button" class="submit-btn" id="addBtn">기록 추가</button>
+    </section>
+
+    <section>
+      <div class="list-head">
+        <div class="filter-chips">
+          <button type="button" class="chip active" data-filter="all">전체</button>
+          <button type="button" class="chip" data-filter="jihyun">지현</button>
+          <button type="button" class="chip" data-filter="sis">동생</button>
+        </div>
+        <div class="list-count" id="listCount">0건</div>
+      </div>
+      <div class="items" id="itemsList"></div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbyIzXfCNbRnjVywgKqVNMEAFD7sGO5wjH-H3Jqku1XjGAhU2hQqAA0WqC-gMsn6T6Oa/exec";
+  var CACHE_KEY = "bkk_split_cache_v1";
+  var FONT_KEY = "bkk_split_font";
+  var SEED_ID = "seed_stay";
+
+  var state = {
+    items: [],
+    rate: 39,
+    usd: 1430,
+    filter: "all",
+    payer: "jihyun",
+    currency: "THB",
+    split: "half",
+    confirmId: null,
+    busy: false,
+    lastSync: null,
+    online: true,
+    font: 100
+  };
+
+  var els = {};
+  function $(id) { return document.getElementById(id); }
+
+  function initEls() {
+    ["rateToggle", "rateEditor", "rateInput", "rateSave", "heroBadge", "heroResult",
+     "statTotal", "statJihyun", "statSis", "btnPayerJihyun", "btnPayerSis", "btnCurrThb",
+     "btnCurrKrw", "amountInput", "unitTag", "convHint", "titleInput", "daySelect",
+     "btnSplitHalf", "btnSplitMine", "addBtn", "listCount", "itemsList", "statusDot",
+     "statusText", "refreshBtn", "fontMinus", "fontPlus", "toast"].forEach(function (id) {
+      els[id] = $(id);
+    });
+  }
+
+  /* ---------- format ---------- */
+  function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  function thb(n) {
+    var v = Math.round(n * 100) / 100;
+    return "฿" + v.toLocaleString("ko-KR", { maximumFractionDigits: 2 });
+  }
+  function krwOf(it, rate, usd) {
+    if (it.currency === "THB") return Math.round(Number(it.amount) * rate);
+    if (it.currency === "USD") return Math.round(Number(it.amount) * usd);
+    return Math.round(Number(it.amount));
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg, ms) {
+    els.toast.textContent = msg;
+    els.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.remove("show"); }, ms || 2600);
+  }
+
+  /* ---------- status ---------- */
+  function setStatus(kind, text) {
+    els.statusDot.className = "dot" + (kind === "ok" ? "" : kind === "busy" ? " busy" : " off");
+    els.statusText.textContent = text;
+  }
+
+  /* ---------- api ---------- */
+  function apiUrl(params) {
+    var q = [];
+    for (var k in params) {
+      if (!params.hasOwnProperty(k)) continue;
+      q.push(encodeURIComponent(k) + "=" + encodeURIComponent(params[k]));
+    }
+    q.push("_=" + Date.now());
+    return API + (API.indexOf("?") < 0 ? "?" : "&") + q.join("&");
+  }
+
+  function apiGet(params) {
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var guard = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    return fetch(apiUrl(params), {
+      method: "GET", cache: "no-store", redirect: "follow",
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    }).then(function (txt) {
+      clearTimeout(guard);
+      return JSON.parse(String(txt || "").trim());
+    }).catch(function (err) {
+      clearTimeout(guard);
+      throw err;
+    });
+  }
+
+  function apiPost(payload) {
+    // text/plain keeps it a simple request (no CORS preflight), which Apps Script accepts.
+    return fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      redirect: "follow"
+    }).then(function (res) {
+      return res.text().catch(function () { return ""; });
+    });
+  }
+
+  /* ---------- cache ---------- */
+  function saveCache() {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({
+        rate: state.rate, usd: state.usd, items: state.items, at: Date.now()
+      }));
+    } catch (e) {}
+  }
+  function loadCache() {
+    try {
+      var raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return false;
+      var obj = JSON.parse(raw);
+      if (!obj || !Array.isArray(obj.items)) return false;
+      state.items = obj.items;
+      state.rate = Number(obj.rate) || 39;
+      state.usd = Number(obj.usd) || 1430;
+      state.lastSync = obj.at ? new Date(obj.at) : null;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- sync ---------- */
+  var syncing = false;
+  function sync(opts) {
+    opts = opts || {};
+    if (syncing) return Promise.resolve(false);
+    syncing = true;
+    if (!opts.silent) setStatus("busy", "시트에서 불러오는 중…");
+    return apiGet({ action: "list" }).then(function (data) {
+      if (!data || data.ok !== true || !Array.isArray(data.items)) throw new Error("bad_payload");
+      state.items = data.items;
+      state.rate = Number(data.rate) || state.rate || 39;
+      state.usd = Number(data.usd) || state.usd || 1430;
+      state.lastSync = new Date();
+      state.online = true;
+      state.confirmId = null;
+      saveCache();
+      render();
+      setStatus("ok", "시트 연결됨 · " + timeLabel(state.lastSync));
+      syncing = false;
+      return true;
+    }).catch(function () {
+      state.online = false;
+      syncing = false;
+      if (loadCache()) render();
+      setStatus("off", "시트에 연결하지 못했어요 · " + (state.lastSync ? timeLabel(state.lastSync) + " 저장본" : "저장본 없음"));
+      return false;
+    });
+  }
+
+  function timeLabel(d) {
+    if (!d) return "";
+    var h = d.getHours(), m = d.getMinutes();
+    return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+  }
+
+  /* ---------- render ---------- */
+  function render() {
+    els.rateToggle.textContent = "1฿ = " + state.rate + "원 ✎";
+
+    var total = 0, jihyun = 0, sis = 0, mine = 0;
+    state.items.forEach(function (it) {
+      var krw = krwOf(it, state.rate, state.usd);
+      if (it.split === "mine") { mine += krw; return; }
+      total += krw;
+      if (it.payer === "jihyun") jihyun += krw; else sis += krw;
+    });
+
+    els.statTotal.textContent = won(total);
+    els.statJihyun.textContent = won(jihyun);
+    els.statSis.textContent = won(sis);
+
+    var diff = Math.round((jihyun - sis) / 2);
+    els.heroResult.textContent = "";
+    if (diff > 0) {
+      els.heroBadge.textContent = "지금 정산하면";
+      var a = document.createElement("span");
+      a.textContent = "동생 → 지현 ";
+      var b = document.createElement("span");
+      b.className = "num";
+      b.textContent = won(diff);
+      els.heroResult.appendChild(a);
+      els.heroResult.appendChild(b);
+    } else if (diff < 0) {
+      els.heroBadge.textContent = "지금 정산하면";
+      var c = document.createElement("span");
+      c.textContent = "지현 → 동생 ";
+      var d = document.createElement("span");
+      d.className = "num";
+      d.textContent = won(Math.abs(diff));
+      els.heroResult.appendChild(c);
+      els.heroResult.appendChild(d);
+    } else {
+      els.heroBadge.textContent = "공동 정산 (1/2 기준)";
+      els.heroResult.textContent = state.items.length ? "딱 맞아요! (0원)" : "기록을 기다리는 중";
+    }
+    if (mine > 0) els.heroBadge.textContent += " · 개인 " + won(mine) + " 제외";
+
+    var filtered = state.items.filter(function (it) {
+      if (state.filter === "all") return true;
+      return it.payer === state.filter;
+    });
+    filtered.sort(function (x, y) { return (y.ts || 0) - (x.ts || 0); });
+
+    els.listCount.textContent = filtered.length + "건";
+    els.itemsList.textContent = "";
+
+    if (!filtered.length) {
+      var empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = state.online ? "아직 기록이 없어요." : "불러오지 못했어요. 새로고침을 눌러 주세요.";
+      els.itemsList.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(function (it) {
+      var row = document.createElement("div");
+      row.className = "item" + (it.split === "mine" ? " private" : "");
+
+      var left = document.createElement("div");
+      left.className = "item-left";
+
+      var top = document.createElement("div");
+      top.className = "item-top";
+
+      var pill = document.createElement("span");
+      pill.className = "payer-pill " + (it.payer === "jihyun" ? "payer-jihyun" : "payer-sis");
+      pill.textContent = it.payer === "jihyun" ? "지현" : "동생";
+      top.appendChild(pill);
+
+      var meta = document.createElement("span");
+      meta.className = "meta-tag";
+      meta.textContent = it.day + (it.split === "mine" ? " · 개인" : "");
+      top.appendChild(meta);
+
+      if (it.source === "sms") {
+        var src = document.createElement("span");
+        src.className = "meta-tag";
+        src.textContent = "· 문자";
+        top.appendChild(src);
+      }
+
+      var title = document.createElement("div");
+      title.className = "item-title";
+      title.textContent = it.title || "지출";
+
+      left.appendChild(top);
+      left.appendChild(title);
+
+      var right = document.createElement("div");
+      right.className = "item-right";
+
+      var amts = document.createElement("div");
+      var krwEl = document.createElement("div");
+      krwEl.className = "item-amt-krw";
+      krwEl.textContent = won(krwOf(it, state.rate, state.usd));
+      amts.appendChild(krwEl);
+
+      if (it.currency !== "KRW") {
+        var sub = document.createElement("div");
+        sub.className = "item-amt-thb";
+        sub.textContent = it.currency === "USD"
+          ? "$" + Number(it.amount).toLocaleString("ko-KR")
+          : thb(Number(it.amount));
+        amts.appendChild(sub);
+      }
+
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      var confirming = state.confirmId === it.id;
+      delBtn.className = "del-btn" + (confirming ? " confirming" : "");
+      delBtn.textContent = confirming ? "삭제?" : "삭제";
+      delBtn.addEventListener("click", function () {
+        if (state.confirmId === it.id) deleteItem(it);
+        else {
+          state.confirmId = it.id;
+          render();
+        }
+      });
+
+      right.appendChild(amts);
+      right.appendChild(delBtn);
+
+      row.appendChild(left);
+      row.appendChild(right);
+      els.itemsList.appendChild(row);
+    });
+  }
+
+  /* ---------- actions ---------- */
+  function deleteItem(it) {
+    state.confirmId = null;
+    render();
+    setStatus("busy", "삭제하는 중…");
+    apiPost({ action: "delete", id: it.id }).then(function () {
+      return sync({ silent: true });
+    }).then(function (ok) {
+      if (ok) toast("삭제했어요");
+      else toast("삭제를 확인하지 못했어요");
+    }).catch(function () {
+      setStatus("off", "삭제하지 못했어요");
+      toast("삭제하지 못했어요. 다시 시도해 주세요");
+    });
+  }
+
+  function addItem() {
+    var amt = parseFloat(els.amountInput.value);
+    if (isNaN(amt) || amt <= 0) { els.amountInput.focus(); return; }
+    if (state.busy) return;
+    var title = (els.titleInput.value || "").trim() || "지출";
+    var payload = {
+      action: "add",
+      payer: state.payer,
+      currency: state.currency,
+      amount: amt,
+      title: title,
+      day: els.daySelect.value,
+      split: state.split
+    };
+    state.busy = true;
+    els.addBtn.disabled = true;
+    els.addBtn.textContent = "저장 중…";
+    setStatus("busy", "시트에 저장하는 중…");
+    apiPost(payload).then(function () {
+      return sync({ silent: true });
+    }).then(function (ok) {
+      state.busy = false;
+      els.addBtn.disabled = false;
+      els.addBtn.textContent = "기록 추가";
+      if (!ok) { toast("저장을 확인하지 못했어요"); return; }
+      els.amountInput.value = "";
+      els.titleInput.value = "";
+      els.convHint.textContent = "";
+      toast((payload.currency === "KRW" ? won(amt) : thb(amt)) + " 기록했어요");
+    }).catch(function () {
+      state.busy = false;
+      els.addBtn.disabled = false;
+      els.addBtn.textContent = "기록 추가";
+      setStatus("off", "저장하지 못했어요");
+      toast("저장하지 못했어요. 연결을 확인해 주세요");
+    });
+  }
+
+  function saveRate() {
+    var v = parseFloat(els.rateInput.value);
+    if (isNaN(v) || v <= 0) return;
+    setStatus("busy", "환율 저장 중…");
+    apiPost({ action: "setRate", rate: v }).then(function () {
+      return sync({ silent: true });
+    }).then(function (ok) {
+      els.rateEditor.classList.remove("open");
+      state.rate = v;
+      render();
+      updateConvHint();
+      toast(ok ? "환율을 " + v + "원으로 바꿨어요" : "환율을 저장하지 못했어요");
+    }).catch(function () { toast("환율을 저장하지 못했어요"); });
+  }
+
+  /* ---------- form events ---------- */
+  function updateConvHint() {
+    var v = parseFloat(els.amountInput.value);
+    if (isNaN(v) || v <= 0) { els.convHint.textContent = ""; return; }
+    if (state.currency === "THB") els.convHint.textContent = "≈ " + won(v * state.rate);
+    else if (state.currency === "KRW") els.convHint.textContent = "≈ " + thb(v / state.rate);
+    else els.convHint.textContent = "≈ " + won(v * state.usd);
+  }
+
+  function setPayer(p) {
+    state.payer = p;
+    els.btnPayerJihyun.className = "seg-btn" + (p === "jihyun" ? " active-jihyun" : "");
+    els.btnPayerSis.className = "seg-btn" + (p === "sis" ? " active-sis" : "");
+  }
+  function setCurrency(c) {
+    state.currency = c;
+    els.btnCurrThb.className = "seg-btn" + (c === "THB" ? " active-plain" : "");
+    els.btnCurrKrw.className = "seg-btn" + (c === "KRW" ? " active-plain" : "");
+    els.unitTag.textContent = c === "THB" ? "฿" : "₩";
+    updateConvHint();
+  }
+  function setSplit(s) {
+    state.split = s;
+    els.btnSplitHalf.className = "chip" + (s === "half" ? " active" : "");
+    els.btnSplitMine.className = "chip" + (s === "mine" ? " active" : "");
+  }
+
+  function applyFont(scale) {
+    state.font = scale;
+    document.documentElement.style.fontSize = (16 * scale / 100) + "px";
+    try { localStorage.setItem(FONT_KEY, String(scale)); } catch (e) {}
+  }
+
+  function defaultDay() {
+    var now = new Date();
+    var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+    var key = y * 10000 + m * 100 + d;
+    var map = {
+      20261226: "12/26", 20261227: "12/27", 20261228: "12/28", 20261229: "12/29",
+      20261230: "12/30", 20261231: "12/31", 20270101: "1/1"
+    };
+    if (map[key]) return map[key];
+    if (key < 20261226) return "사전";
+    return "1/1";
+  }
+
+  function bind() {
+    els.btnPayerJihyun.addEventListener("click", function () { setPayer("jihyun"); });
+    els.btnPayerSis.addEventListener("click", function () { setPayer("sis"); });
+    els.btnCurrThb.addEventListener("click", function () { setCurrency("THB"); });
+    els.btnCurrKrw.addEventListener("click", function () { setCurrency("KRW"); });
+    els.btnSplitHalf.addEventListener("click", function () { setSplit("half"); });
+    els.btnSplitMine.addEventListener("click", function () { setSplit("mine"); });
+    els.amountInput.addEventListener("input", updateConvHint);
+    els.addBtn.addEventListener("click", addItem);
+    els.titleInput.addEventListener("keydown", function (e) { if (e.key === "Enter") addItem(); });
+
+    els.rateToggle.addEventListener("click", function () {
+      els.rateInput.value = String(state.rate);
+      els.rateEditor.classList.toggle("open");
+    });
+    els.rateSave.addEventListener("click", saveRate);
+    els.refreshBtn.addEventListener("click", function () { sync(); });
+
+    els.fontMinus.addEventListener("click", function () {
+      applyFont(Math.max(85, state.font - 10));
+    });
+    els.fontPlus.addEventListener("click", function () {
+      applyFont(Math.min(145, state.font + 10));
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function (btn) {
+      btn.addEventListener("click", function () {
+        state.filter = btn.getAttribute("data-filter");
+        Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function (b) {
+          b.className = "chip" + (b === btn ? " active" : "");
+        });
+        state.confirmId = null;
+        render();
+      });
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && state.lastSync &&
+          (Date.now() - state.lastSync.getTime()) > 20000) sync({ silent: true });
+    });
+
+    setInterval(function () {
+      if (document.visibilityState === "visible") sync({ silent: true });
+    }, 60000);
+  }
+
+  function start() {
+    initEls();
+    try {
+      var f = parseFloat(localStorage.getItem(FONT_KEY));
+      if (isFinite(f) && f >= 85 && f <= 145) state.font = f;
+    } catch (e) {}
+    applyFont(state.font);
+    els.daySelect.value = defaultDay();
+    bind();
+    if (loadCache()) render();
+    sync();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+</body>
+</html>
