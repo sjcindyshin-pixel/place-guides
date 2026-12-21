@@ -389,7 +389,7 @@
     <div class="top-row">
       <div class="brand">
         <h1><span class="spark">🗣️</span>유폰 복습 카드</h1>
-        <p class="sub">UNIT.01 · Desi · <em>Sounding Sharp in a Debate</em></p>
+        <p class="sub">UNIT.02 · Amy · <em>Figurative Idioms with Hidden Meaning</em></p>
       </div>
       <div class="fs" role="group" aria-label="글자 크기">
         <button id="fsDown" aria-label="글자 작게">A−</button>
@@ -400,7 +400,7 @@
 
     <div class="chips-wrap">
       <nav class="chips" id="chips" aria-label="문장 필터">
-        <button class="chip on" data-f="all">전체 <b id="cAll">28</b></button>
+        <button class="chip on" data-f="all">전체 <b id="cAll">30</b></button>
         <button class="chip" data-f="again">다시 볼 문장 <b id="cAgain">0</b></button>
         <button class="chip" data-f="teacher">★ 강사 교정 <b id="cTeacher">6</b></button>
         <button class="chip" data-f="perfect">완벽 문장 <b id="cPerfect">4</b></button>
@@ -408,7 +408,7 @@
     </div>
 
     <div class="prog">
-      <span class="prog-num" id="progNum">1 <span class="tot">/ 28</span></span>
+      <span class="prog-num" id="progNum">1 <span class="tot">/ 30</span></span>
       <div class="bar"><i id="barFill"></i></div>
       <button class="list-btn" id="openList">☰ 전체 목록</button>
     </div>
@@ -430,11 +430,11 @@
 <section class="sheet" id="sheet" aria-label="전체 문장 목록">
   <div class="sheet-grab"></div>
   <div class="sheet-head">
-    <h2>전체 문장</h2><span class="cnt" id="sheetCnt">28</span>
+    <h2>전체 문장</h2><span class="cnt" id="sheetCnt">30</span>
     <button class="x" id="sheetClose">닫기</button>
   </div>
   <div class="sheet-list" id="sheetList"></div>
-  <p class="habit"><b>이번 주 습관 노트</b>‘um/uh’ 필러와 단어 반복 줄이기 · swamped → overwhelmed · determination → consensus · unending → protracted · conducive to productivity / compensates for / reach a consensus 활용</p>
+  <p class="habit"><b>이번 주 습관 노트</b>과거 일화 시제 통일(yelled·achieved) · ‘um/like’ 필러 줄이기 · blame me for / responsible for / unreasonable / demanding / game-changer 활용</p>
 </section>
 
 <div class="toast" id="toast"></div>
@@ -443,287 +443,307 @@
 (function(){
   "use strict";
 
-  /* ── 데이터 : 2026-12-16(수) UNIT.01 · Desi 강사님 ────── */
+  /* ── 데이터 : 2026-12-18(금) UNIT.02 · Amy 강사님 ────── */
   var ITEMS = [
   {
-    "k": "uphone_20261216_1",
+    "k": "uphone_20261218_1",
     "no": "01",
-    "t": "0:36",
+    "t": "0:19",
     "tag": "fix",
-    "en": "Honestly, I’ve been overwhelmed all week, so I haven’t thought about it yet—maybe I’ll go to a jazz concert or visit a shopping mall with a Christmas vibe.",
-    "ko": "솔직히 이번 주 내내 너무 바빠서 아직 생각을 못 해봤는데, 재즈 콘서트에 가거나 크리스마스 분위기가 나는 쇼핑몰에 갈지도 몰라요.",
-    "said": "So, uh, but, um, honestly I was being swamped. Throughout the week, so I haven’t thought of that, but maybe I am going to go to a jazz concert. Yes, or, um, visit the shopping mall with a Christmas vibe.",
-    "tip": "‘was being swamped’ 대신 현재완료 ‘have been overwhelmed/swamped’가 자연스럽고, ‘a shopping mall’처럼 단수 가산명사 앞에는 관사를 챙겨 주세요."
+    "en": "It’s been a really busy week.",
+    "ko": "이번 주는 정말 바쁜 한 주였어요.",
+    "said": "well, um, it was a very busy, it's been a very busy week, um, because I'm, uh, um,",
+    "tip": "‘it was’에서 ‘it’s been’으로 잘 고쳐 말했어요. 필러(‘um/uh’)만 빼고 바로 시작하면 훨씬 매끄러워요."
   },
   {
-    "k": "uphone_20261216_2",
+    "k": "uphone_20261218_2",
     "no": "02",
-    "t": "1:39",
+    "t": "0:32",
     "tag": "fix",
-    "en": "My ideal plan is to go to a café with lots of Christmas trees and decorations with my mom and my little dog to soak up the Christmas vibe.",
-    "ko": "제 바람은 엄마랑 강아지와 함께 크리스마스 트리랑 장식이 가득한 카페에 가서 연말 분위기를 만끽하는 거예요.",
-    "said": "So, so for me, um, My best plan is to go to the, a cafe with lots of, like, Christmas trees and decorations, um, with my mom and with my little dog. Yeah, to enjoy the Christmas vibe.",
-    "tip": "‘My best plan’보다 ‘My ideal plan’, ‘with my mom and my little dog’처럼 전치사 ‘with’는 한 번만 써도 깔끔해요."
+    "en": "Year-end is always busy at my company because everyone is rushing to wrap everything up before the end of the year.",
+    "ko": "연말에는 다들 해가 바뀌기 전에 모든 일을 마무리하려고 서둘러서 회사가 항상 바빠요.",
+    "said": "Year end is always busy in company because people are rushing to complete everything within the year.",
+    "tip": "‘in company’ 대신 ‘at my company’ 또는 ‘at the office’, ‘complete within the year’ 대신 ‘wrap everything up before the end of the year’가 자연스러워요."
   },
   {
-    "k": "uphone_20261216_p1",
-    "no": "P1",
-    "t": "2:38",
-    "tag": "perfect",
-    "en": "Person A and Person B debated a return-to-office policy. Person A worried the plan could backfire while Person B tested the idea by playing devil’s advocate. They weighed the double-edged sword of flexibility versus collaboration and ultimately agreed to disagree until a pilot program produced real data.",
-    "ko": "A와 B는 사무실 복귀 정책을 두고 토론했어요. A는 역효과를 걱정했고 B는 일부러 반대 입장을 취해 아이디어를 시험해 봤어요. 둘 다 유연성과 협업이라는 양날의 검을 저울질하다가, 파일럿 프로그램에서 실제 데이터가 나올 때까지 견해 차이를 인정하기로 했어요.",
-    "said": "Persons A and B debated a return to office policy. Person A worried the plan could backfire while Person B tested the idea by playing devil’s advocate. They weighed a double-edged sword of flexibility versus collaboration and ultimately agreed to disagree until a pilot program produced real data.",
-    "tip": "backfire, playing devil’s advocate, double-edged sword, agreed to disagree까지 고급 토론 표현을 막힘없이 요약했어요!"
-  },
-  {
-    "k": "uphone_20261216_t1",
-    "no": "★1",
-    "t": "3:14",
-    "tag": "teacher",
-    "en": "I find working remotely more conducive to productivity because it minimizes distractions.",
-    "ko": "원격 근무가 방해 요소를 최소화해서 업무 생산성에 더 도움이 된다고 생각해요.",
-    "said": "I do prefer working from home because it makes me focus on work.",
-    "tip": "‘conducive to productivity(~에 도움이 되는)’를 쓰면 업무 효율성에 대해 훨씬 세련된 비즈니스 영어로 말할 수 있어요. ★ 강사 교정"
-  },
-  {
-    "k": "uphone_20261216_t2",
-    "no": "★2",
-    "t": "3:24",
-    "tag": "teacher",
-    "en": "I am easily distracted by my surroundings.",
-    "ko": "저는 주변 환경에 쉽게 산만해지는 편이에요.",
-    "said": "I am easily affected by or disturbed by the surroundings around me.",
-    "tip": "‘affected by or disturbed by’ + ‘around me’처럼 겹치는 표현을 ‘distracted by my surroundings’로 줄이면 훨씬 간결해져요. ★ 강사 교정"
-  },
-  {
-    "k": "uphone_20261216_3",
+    "k": "uphone_20261218_3",
     "no": "03",
-    "t": "3:35",
+    "t": "0:40",
     "tag": "fix",
-    "en": "Often it’s colleagues talking on the phone or chatting with each other.",
-    "ko": "주로 동료들이 전화 통화를 하거나 서로 대화를 나누는 소리 때문이에요.",
-    "said": "That could be often, um, maybe colleagues, you know, talking, talking through the phone and any conversation between the colleagues.",
-    "tip": "전화 통화는 ‘talking through the phone’ 대신 ‘talking on the phone’! 같은 단어 반복도 줄여 보세요."
+    "en": "It’s been quite a busy week and today was really demanding, too, but now I’m finally relaxing and enjoying a nice evening.",
+    "ko": "꽤 바쁜 한 주였고 오늘도 정말 벅찬 하루였지만, 지금은 드디어 쉬면서 기분 좋은 저녁을 보내고 있어요.",
+    "said": "As, as always. So yeah, it's been a quite busy week and, um, today was also a hectic day, but afterwards I am now finally relaxing and having a very good evening.",
+    "tip": "‘a quite busy’가 아니라 ‘quite a busy’ 어순이에요! 강사가 추천한 ‘demanding’을 쓰면 어휘력이 한 단계 올라가요."
   },
   {
-    "k": "uphone_20261216_4",
+    "k": "uphone_20261218_p1",
+    "no": "P1",
+    "t": "1:48",
+    "tag": "perfect",
+    "en": "Person A and Person B discussed a workplace conflict where A was unfairly blamed in front of a client. B named what had happened using vivid figurative language, and A revealed that shifting goals and public blame had finally pushed them toward leaving the team.",
+    "ko": "A와 B는 A가 고객 앞에서 부당하게 비난받은 직장 내 갈등을 이야기했어요. B는 생생한 비유 표현으로 상황을 짚어 주었고, A는 계속 바뀌는 목표와 공개적 비난 때문에 결국 팀을 떠날 생각을 하게 됐다고 털어놓았어요.",
+    "said": "Persons A and B, sorry, discussed a workplace conflict where A was unfairly blamed, uh, in front of a client. B named what had happened using vivid figurative language. And A revealed that shifting goals and public blame had finally pushed them toward leaving the team.",
+    "tip": "had been/had finally pushed 과거완료 시제와 shifting goals까지 완벽하게 요약했어요!"
+  },
+  {
+    "k": "uphone_20261218_4",
     "no": "04",
-    "t": "3:47",
+    "t": "2:26",
     "tag": "fix",
-    "en": "Even though I try not to listen to them, the noise still makes me lose focus.",
-    "ko": "안 들으려고 애써도 그 소리 때문에 여전히 집중력이 흐트러져요.",
-    "said": "even though I do not... Like, try to listen to them, but the sounds makes me, uh, a bit, uh, losing focus, uh, to make me, like, lose, lose focus.",
-    "tip": "‘even though’와 ‘but’은 한 문장에 같이 쓰지 않아요! ‘make + 목적어 + 동사원형(lose focus)’ 구조도 기억해 두세요."
+    "en": "Well, it happens pretty often—except for a few quiet days.",
+    "ko": "음, 조용한 며칠을 빼면 꽤 자주 있는 편이에요.",
+    "said": "Well, except for a few days.",
+    "tip": "앞 질문(‘부당한 비난을 받은 적 있나요?’)에 이어 말할 때 ‘며칠 빼고는 거의 그렇다’는 뜻이 살도록 앞 문장을 붙여 주면 명확해요."
   },
   {
-    "k": "uphone_20261216_5",
+    "k": "uphone_20261218_5",
     "no": "05",
-    "t": "4:15",
+    "t": "2:33",
     "tag": "fix",
-    "en": "Sometimes, if I keep working from home without going into the office, I also lose focus a bit.",
-    "ko": "가끔 사무실에 안 나가고 계속 재택만 하면 그것도 집중력이 좀 떨어지더라고요.",
-    "said": "Um, it... Sometimes if I keep working from home without going to the office, that also makes me a bit, um, lose focus.",
-    "tip": "‘makes me a bit lose focus’ 대신 ‘I also lose focus a bit’ 또는 ‘makes me lose focus a bit’처럼 부사 위치를 문장 뒤로 두세요."
+    "en": "Actually, I’m on the legal team, and I review contracts for daily operations as well as investment projects.",
+    "ko": "사실 저는 법무팀에서 일상 영업 계약부터 투자 프로젝트 계약까지 검토하고 있어요.",
+    "said": "actually, I am, uh, in the legal team reviewing the contracts of the project, um, or, um, for a daily business, or sometimes it's, it could be, uh, investment projects",
+    "tip": "소속 부서는 ‘on the legal team’, 일상 업무는 ‘daily operations’라고 하면 훨씬 자연스러운 비즈니스 영어가 돼요."
   },
   {
-    "k": "uphone_20261216_t3",
-    "no": "★3",
-    "t": "4:29",
+    "k": "uphone_20261218_t1",
+    "no": "★1",
+    "t": "2:58",
     "tag": "teacher",
-    "en": "It sometimes makes me less motivated because nobody is monitoring my work.",
-    "ko": "아무도 제 업무를 지켜보지 않다 보니 가끔 의욕이 떨어지기도 해요.",
-    "said": "It makes me lazy sometimes because nobody is watching me.",
-    "tip": "‘lazy’ 대신 ‘less motivated’, ‘watching’ 대신 ‘monitoring’을 쓰면 훨씬 정중하고 전문적인 느낌이 납니다. ★ 강사 교정"
+    "en": "The sales team often blames me for the delay in the review process.",
+    "ko": "영업팀은 검토 과정이 지연된다며 종종 제 탓을 해요.",
+    "said": "Salespersons who are pushing the contracts are always blaming me on the delay of the reviewing.",
+    "tip": "‘blame me on’ 대신 ‘blame me for’를 써야 자연스러워요. ★ 강사 교정"
   },
   {
-    "k": "uphone_20261216_6",
+    "k": "uphone_20261218_t2",
+    "no": "★2",
+    "t": "3:15",
+    "tag": "teacher",
+    "en": "I am not solely responsible for their contracts or their team.",
+    "ko": "제가 그 팀이나 그 팀의 계약만 전담하는 게 아니거든요.",
+    "said": "But I am not taking charge of their contracts or their team only.",
+    "tip": "‘taking charge of ~ only’보다 ‘solely responsible for’가 업무 책임을 말할 때 훨씬 명확하고 전문적으로 들려요. ★ 강사 교정"
+  },
+  {
+    "k": "uphone_20261218_6",
     "no": "06",
-    "t": "4:35",
+    "t": "4:05",
     "tag": "fix",
-    "en": "I can do whatever I want—like lying on the sofa for a long time—which I would never do in the office.",
-    "ko": "소파에 한참 누워 있는 것처럼 사무실에선 절대 못 할 일도 마음대로 할 수 있거든요.",
-    "said": "so I can do whatever I... I want to do, like, lying on the sofa for quite a, for quite a long time, um, that I would never do in the office.",
-    "tip": "앞 문장 전체나 추가 설명을 이어 붙일 때는 ‘that’보다 콤마 뒤 ‘which’를 쓰면 자연스러워요."
+    "en": "They need to take this review timeline into account.",
+    "ko": "계약 검토에 걸리는 이 일정을 감안해 줘야 해요.",
+    "said": "They need to consider this timeline for reviewing the contract.",
+    "tip": "‘consider’도 좋지만 ‘take ~ into account’를 쓰면 조율 요청 느낌이 훨씬 매끄럽게 살아요."
   },
   {
-    "k": "uphone_20261216_7",
+    "k": "uphone_20261218_7",
     "no": "07",
-    "t": "4:50",
+    "t": "4:26",
     "tag": "fix",
-    "en": "So I think the best approach is a combination of both—working from home once or twice a week works best for me.",
-    "ko": "그래서 둘을 섞는 게 최선인 것 같아요. 일주일에 한두 번 정도 재택근무하는 게 저한테 가장 잘 맞아요.",
-    "said": "So I think the best approach is the combination of the both. So, um, working from home once in a while, like a week, like once a week or twice a week, it works the best for me.",
-    "tip": "‘the combination of the both’는 ‘a combination of both’로 줄이고, 동명사 주어 뒤에 ‘it’을 중복하지 마세요."
+    "en": "Seeing how many requests are already in the queue ahead of theirs helps—that’s how we handle those complaints.",
+    "ko": "본인들 앞에 이미 몇 건의 요청이 대기 중인지 알려 주면 효과가 있어요. 그렇게 불만을 조율하곤 해요.",
+    "said": "sometimes it's very effective to tell them how many contracts are ahead of their contract. So how many people had already asked, um, to review their contract before them. So, um, yeah, that's how we handle the claims.",
+    "tip": "회사 내부 불만·독촉은 ‘claims’보다 ‘complaints’나 ‘pushback’이 자연스럽고, ‘in the queue’로 대기열을 표현할 수 있어요."
   },
   {
-    "k": "uphone_20261216_8",
+    "k": "uphone_20261218_8",
     "no": "08",
-    "t": "5:28",
+    "t": "5:11",
     "tag": "fix",
-    "en": "Usually it’s once a week, and actually, I worked from home today as well.",
-    "ko": "보통은 주 1회 정도고, 사실 오늘도 재택근무를 했어요.",
-    "said": "And more often once a week. And, uh, actually, I worked from home today as well.",
-    "tip": "‘more often once a week’보다 ‘usually once a week’ 또는 ‘more often than not, it’s once a week’가 자연스러워요."
+    "en": "Fortunately, since we introduced AI, the process has sped up significantly, so I can meet their deadlines.",
+    "ko": "다행히 AI를 도입한 뒤로 속도가 크게 빨라져서 요청 기한을 맞출 수 있게 됐어요.",
+    "said": "But fortunately, uh, after the introduction of an AI, the speed becomes, um, like, faster. Yeah, so I can, um, like, satisfy their needs.",
+    "tip": "‘AI’ 앞에는 ‘an’을 붙이지 않아요. 강사가 짚어 준 ‘sped up the process’와 ‘meet their deadlines’를 함께 써 보세요."
   },
   {
-    "k": "uphone_20261216_p2",
-    "no": "P2",
-    "t": "5:35",
-    "tag": "perfect",
-    "en": "I really enjoyed it, and I felt my work pace picked up since I could focus better—I love working from home once in a while.",
-    "ko": "정말 좋았고 집중이 더 잘돼서 일하는 속도도 빨라진 느낌이었어요. 가끔 이렇게 재택근무하는 게 참 좋아요.",
-    "said": "And I did enjoy it. And I actually felt that my, um, like, working speed increased since I could more focus. Yeah, so I love it. I love working from home once in a while.",
-    "tip": "강조의 ‘did enjoy’와 ‘once in a while’ 활용이 아주 좋아요! (‘could more focus’ → ‘could focus better’로 어순만 살짝)"
-  },
-  {
-    "k": "uphone_20261216_t4",
-    "no": "★4",
-    "t": "6:47",
-    "tag": "teacher",
-    "en": "I have to take responsibility for the consequences.",
-    "ko": "그 결과에 대해서는 제가 책임을 져야죠.",
-    "said": "I just should bear the consequence.",
-    "tip": "‘bear the consequence’도 좋지만 ‘take responsibility for’를 쓰면 더 능동적이고, ‘consequences’는 보통 복수로 씁니다. ★ 강사 교정"
-  },
-  {
-    "k": "uphone_20261216_p3",
-    "no": "P3",
-    "t": "8:09",
-    "tag": "perfect",
-    "en": "There’s a man and a woman, and it looks like they’re arguing—a one-way argument from the man on the left. He’s pointing his finger upward and explaining something very vigorously.",
-    "ko": "남녀가 한 쌍 있고 다투는 것처럼 보여요. 왼쪽 남자가 일방적으로 따지는 분위기인데, 손가락을 위로 치켜세우고 아주 격렬하게 뭔가 설명하고 있어요.",
-    "said": "Um, there are a man and a woman, and it looks like they are arguing. And it looks like it’s a one-way, um, argument from the man on the left side. He is pointing his finger upwards and explaining about something very vigorously.",
-    "tip": "‘one-way argument’, ‘vigorously’ 같은 묘사 어휘가 아주 생생해요! ‘explain’ 뒤엔 ‘about’ 없이 바로 목적어가 옵니다."
-  },
-  {
-    "k": "uphone_20261216_9",
+    "k": "uphone_20261218_9",
     "no": "09",
-    "t": "9:33",
+    "t": "6:54",
     "tag": "fix",
-    "en": "The man and woman are a couple. She wants to have pasta for lunch, while he, on the other hand, wants Korean food.",
-    "ko": "그 남녀는 커플이에요. 여자는 점심으로 파스타를 먹고 싶어 하고, 반면에 남자는 한식을 먹고 싶어 해요.",
-    "said": "Men and women are a couple. And the woman wants to have pasta for lunch. And the man, otherwise, um, on the other hand, he wants to eat some Korean food.",
-    "tip": "사진 속 특정 두 사람이니 ‘The man and woman’. ‘otherwise(그렇지 않으면)’와 ‘on the other hand’가 겹치지 않게 하나만 쓰세요."
+    "en": "The man in the center is pointing his finger at the woman on his right, complaining and criticizing her performance for not meeting his expectations.",
+    "ko": "가운데 있는 남자가 오른쪽 여성에게 손가락질을 하며, 기대에 못 미쳤다며 업무 성과를 불평하고 비판하고 있어요.",
+    "said": "The man in the center of the picture is pointing, like, pointing his finger to the woman on his right side and making complaints and criticizing, um, her performance or her, uh, what she... Couldn't satisfy him.",
+    "tip": "‘point to’ 대신 비난의 손가락질은 ‘point at’, ‘what she couldn’t satisfy him’은 ‘not meeting his expectations’로 정리하면 깔끔해요."
   },
   {
-    "k": "uphone_20261216_10",
+    "k": "uphone_20261218_10",
     "no": "10",
-    "t": "9:56",
+    "t": "7:39",
     "tag": "fix",
-    "en": "He’s vigorously explaining why Korean food is better than having pasta, and the woman doesn’t look happy about it.",
-    "ko": "남자가 파스타보다 한식이 왜 더 나은지 격렬하게 설명하고 있고, 여자는 그 얘기가 탐탁지 않은 표정이에요.",
-    "said": "And... He’s explaining why the Korean food is better than a pasta, having pasta, um, very vigorously. And the woman is not happy with that.",
-    "tip": "일반적인 음식을 말할 때는 ‘the Korean food’나 ‘a pasta’처럼 관사를 붙이지 않고 그냥 ‘Korean food’, ‘pasta’라고 해요."
+    "en": "She looks like she feels guilty for not doing well while listening to his criticism.",
+    "ko": "그녀는 그의 비판을 들으면서 자신이 잘하지 못했다는 죄책감을 느끼는 것 같아요.",
+    "said": "She feels that she didn't do, didn't do well. And listening to the man's criticizing her.",
+    "tip": "‘And listening to ~’처럼 동사 없이 분사로 끊기지 않게 ‘while listening to his criticism’으로 연결해 주세요."
   },
   {
-    "k": "uphone_20261216_11",
+    "k": "uphone_20261218_11",
     "no": "11",
-    "t": "11:28",
+    "t": "8:21",
     "tag": "fix",
-    "en": "I don’t know how to cook—which is a shame—but I just love eating good kimchi stew from a great restaurant.",
-    "ko": "저는 요리를 할 줄 몰라서 아쉽긴 한데, 그냥 맛집에서 맛있는 김치찌개 사 먹는 걸 좋아해요.",
-    "said": "I don’t know how to cook. It’s very, it’s a shame, but, um, I just love, um, kimchi, like, eating a good kimchi stew from a good place.",
-    "tip": "‘stew’는 셀 수 없는 명사라 ‘a’를 빼고 ‘good kimchi stew’, ‘good’ 반복 대신 ‘a great restaurant’로 바꿔 보세요."
+    "en": "I could confront him, stand up for myself, and explain why his requests were unreasonable in the first place.",
+    "ko": "맞서서 제 입장을 당당히 밝히고, 애초에 그 요청이 왜 무리했는지 설명할 수도 있을 것 같아요.",
+    "said": "I could also confront and stand up against him and make my arguments that, uh, why his requests were, um...",
+    "tip": "‘stand up against’보다 자기 입장을 지킬 때는 ‘stand up for myself’, 그리고 강사 추천 어휘 ‘unreasonable’을 쓰면 딱이에요."
   },
   {
-    "k": "uphone_20261216_12",
+    "k": "uphone_20261218_t3",
+    "no": "★3",
+    "t": "8:39",
+    "tag": "teacher",
+    "en": "He cannot blame me for not meeting his goals.",
+    "ko": "목표를 못 맞췄다고 저를 탓할 수는 없어요.",
+    "said": "He cannot really blame on me, um, for not, um, meeting his, um, goals.",
+    "tip": "‘blame on me’가 아니라 전치사 없이 바로 목적어 ‘blame me’를 쓰는 게 맞아요. ★ 강사 교정"
+  },
+  {
+    "k": "uphone_20261218_12",
     "no": "12",
-    "t": "11:44",
+    "t": "9:08",
     "tag": "fix",
-    "en": "Recently I’ve been eating a lot of kimchi stew because I came down with Influenza A. It was so severe—I woke up ten times during the night, and my fever spiked to 40 degrees.",
-    "ko": "요즘 A형 독감에 걸려서 김치찌개를 자주 먹었어요. 증상이 너무 심해서 밤새 열 번이나 깼고 열이 40도까지 올랐거든요.",
-    "said": "And, um, recently I had lots of kimchi stew because I got the flu. Yeah, A-type flu, and it was so severe, and I, uh, that was so painful. I, like, woke up 10 times, uh, uh, overnight, and, yes, and, um, um, the fever went up to 40 degrees.",
-    "tip": "A형 독감은 ‘A-type flu’보다 ‘Influenza A’ 또는 ‘Flu A’, 열이 치솟을 땐 ‘spiked to 40 degrees’라고 하면 생생해요."
+    "en": "If I actually dropped the ball—like failing to finish a contract review within three weeks—then I would owe him an apology and own up to it until things are resolved.",
+    "ko": "만약 제가 3주 안에 계약서 검토를 못 끝내는 등 실제로 실수를 했다면, 사과하고 상황이 풀릴 때까지 책임을 다할 거예요.",
+    "said": "if I did, um... Do something bad like, you know, um, not making a complete review of a contract within three weeks, then I should be sorry for that. And like this woman, I will lower myself and make sufficient apologies until he's satisfied",
+    "tip": "‘do something bad’나 ‘lower myself’ 대신 ‘drop the ball(실수하다)’·‘own up to it(책임을 인정하다)’을 쓰면 훨씬 세련돼요."
   },
   {
-    "k": "uphone_20261216_13",
+    "k": "uphone_20261218_13",
     "no": "13",
-    "t": "12:21",
+    "t": "9:58",
     "tag": "fix",
-    "en": "Somehow my body craved that stew, and I think it actually helped me recover. It might not be scientific, but its bold flavor warmed my body right up and sped up my recovery.",
-    "ko": "이상하게 몸이 그 찌개를 당겨 했는데 실제로 회복에 도움이 된 것 같아요. 과학적이진 않아도 자극적이고 칼칼한 맛이 몸을 확 데워 줬거든요.",
-    "said": "And somehow my body craved that stew and that really, um, cured the flu, I think. Um, maybe, it’s not scientific, but I felt good after having kimchi stew and, um, it’s kind of very stimulating taste and maybe my body got... Hotter after having that. And, yeah, it helped my recovery.",
-    "tip": "‘stimulating taste’ 대신 ‘bold/spicy flavor’가 음식 표현에 딱 맞아요. 마지막 ‘it helped my recovery’는 정말 좋은 표현!"
+    "en": "I’m not sure what went wrong, but they’re still stuck in the office.",
+    "ko": "무슨 문제가 있었는지는 모르겠지만 아직도 사무실에 남아 있네요.",
+    "said": "Not sure what they did, um, do something bad, but they are now living in the, they are now staying in the office.",
+    "tip": "야근으로 사무실에 갇혀 있는 느낌은 ‘staying in the office’보다 ‘stuck in the office’가 훨씬 생생해요."
   },
   {
-    "k": "uphone_20261216_14",
+    "k": "uphone_20261218_14",
     "no": "14",
-    "t": "13:02",
+    "t": "10:18",
     "tag": "fix",
-    "en": "Except for an occasional cough, I’m totally fine—my fever went down and my temperature is back to normal.",
-    "ko": "가끔 기침이 나오는 것 빼고는 완전히 괜찮아요. 열도 내리고 체온도 정상으로 돌아왔어요.",
-    "said": "Um, yeah, except for having some, um, cough sometimes. But it’s totally fine. The fever went up. I went to normal.",
-    "tip": "열이 내렸을 땐 ‘went up’이 아니라 ‘went down’(또는 ‘broke’), 체온이 정상일 땐 ‘my temperature is back to normal’!"
+    "en": "The third woman from the left looks like the team leader, while the others look like they’re just pretending to focus when all they really want is to go home.",
+    "ko": "왼쪽에서 세 번째 여성이 팀장 같고, 나머지 팀원들은 집에 가고 싶어 하면서 집중하는 척만 하는 것 같아요.",
+    "said": "And the woman in the third, um, Third woman from the left looks like a boss of the team and the team members. They look like they are pretending to focus on something, but they are thinking of going home.",
+    "tip": "‘third woman from the left’ 앞에는 ‘the’, 직책은 ‘the team leader’가 자연스럽고 ‘all they really want is ~’로 강조할 수 있어요."
   },
   {
-    "k": "uphone_20261216_15",
+    "k": "uphone_20261218_t4",
+    "no": "★4",
+    "t": "10:41",
+    "tag": "teacher",
+    "en": "Why should I leave this company?",
+    "ko": "내가 왜 이 회사를 떠나야 하지?",
+    "said": "Why I should leave this company?",
+    "tip": "의문문에서는 주어와 조동사의 어순을 바꿔 ‘Why should I ~’로 말해야 해요. ★ 강사 교정"
+  },
+  {
+    "k": "uphone_20261218_15",
     "no": "15",
-    "t": "13:37",
+    "t": "11:40",
     "tag": "fix",
-    "en": "There are three people in a meeting room, and the office has a very cozy atmosphere with warm lighting.",
-    "ko": "회의실에 세 사람이 있고, 사무실은 따뜻한 조명이 켜진 아주 아늑한 분위기예요.",
-    "said": "there are three people in the room, and it looks like they are in the meeting room, and the office is very, um, in a cozy mood. In warm light, lighting.",
-    "tip": "공간 분위기를 말할 때는 ‘is in a cozy mood’ 대신 ‘has a cozy atmosphere’가 자연스러워요."
+    "en": "If I have too many contracts to finish within three weeks and can’t get through them all, I have to stay late—even working early Friday mornings or over the weekend.",
+    "ko": "3주 안에 끝내야 할 계약서가 너무 많아서 다 처리하지 못하면, 금요일 이른 아침이나 주말까지도 늦게 남아 일해야 해요.",
+    "said": "if there are, like, um, so many contracts that I need to finish within three weeks and I couldn't do that, then I should work until late time, like, you know, in the Friday morning, on the weekends.",
+    "tip": "‘until late time’은 어색한 표현이라 ‘stay late / work late’, ‘in the Friday morning’ 대신 ‘early Friday mornings’·‘over the weekend’를 써 보세요."
   },
   {
-    "k": "uphone_20261216_16",
+    "k": "uphone_20261218_16",
     "no": "16",
-    "t": "13:51",
+    "t": "12:08",
     "tag": "fix",
-    "en": "The woman in the center has a headache from their protracted discussion without any solution or agreement.",
-    "ko": "가운데 있는 여성분은 해결책도 합의도 없이 끝없이 이어지는 논의 때문에 머리가 아파 보여요.",
-    "said": "And the woman in the center is having a headache due to their, uh, unending discussion without a, any solution or, um, agreement among themselves.",
-    "tip": "‘두통이 있다’는 보통 진행형 대신 ‘has a headache’! 오늘 어휘 UP ‘unending → protracted(장기화된)’도 같이 써 보세요."
+    "en": "If there’s some reward afterward for my hard work, I can let it slide temporarily—though only for a little while before I get frustrated again.",
+    "ko": "고생한 만큼 나중에 보상이 있다면 잠깐은 넘길 수 있어요. 물론 잠깐뿐이고 그다음엔 다시 화가 나지만요.",
+    "said": "if there are some rewards afterwards for my hard working, then I should, I could forgive them temporarily. Only for a short period of time. After that, I get mad again.",
+    "tip": "명사로는 ‘hard working’이 아니라 ‘hard work’, ‘forgive them’보다 구어에서는 ‘let it slide(그냥 넘어가다)’가 훨씬 자연스러워요."
   },
   {
-    "k": "uphone_20261216_17",
+    "k": "uphone_20261218_17",
     "no": "17",
-    "t": "14:15",
+    "t": "13:36",
     "tag": "fix",
-    "en": "The man on the left is checking his watch, which suggests it’s getting late, the debate still isn’t over, and he’s annoyed and ready to go home.",
-    "ko": "왼쪽 남자는 시계를 보고 있는데, 시간이 너무 늦었고 토론은 아직 안 끝났으며 짜증이 나서 집에 가고 싶다는 뜻이죠.",
-    "said": "And the man is, man on the left side is looking at his watch. Meaning, um, it’s too late and the debate is still not finished and he is annoyed and he wants to go home.",
-    "tip": "시계를 확인할 땐 ‘checking his watch’, 앞 문장을 받아 설명할 땐 ‘Meaning, ...’ 대신 ‘which suggests ~’로 이어 보세요."
+    "en": "He really shifted all the blame onto you right in front of the client.",
+    "ko": "그가 고객 바로 앞에서 모든 책임을 당신에게 떠넘겼네요.",
+    "said": "He really shifted all the blame onto your right, onto, onto your right in front of the client.",
+    "tip": "‘onto you’와 ‘right in front of’가 겹치면서 발음이 꼬였어요. ‘onto you / right in front of’를 끊어 읽으면 정확해요."
   },
   {
-    "k": "uphone_20261216_18",
-    "no": "18",
-    "t": "14:35",
-    "tag": "fix",
-    "en": "And the man on the far right looks completely drained by this protracted discussion—he doesn’t feel like talking or doing anything.",
-    "ko": "그리고 맨 오른쪽 남자는 이 길어지는 토론에 완전히 지쳐 보여요. 말도 하기 싫고 아무것도 하기 싫은 표정이에요.",
-    "said": "And the third, um, the man on the far right side is being exhausted by this unending discussions. He looks quite exhausted and, um, doesn’t feel like talking, doesn’t feel like doing anything.",
-    "tip": "감정·상태는 ‘is being exhausted’ 대신 ‘looks exhausted/drained’, ‘this’ 뒤에는 단수 ‘discussion’으로 수 일치!"
-  },
-  {
-    "k": "uphone_20261216_t5",
-    "no": "★5",
-    "t": "15:20",
-    "tag": "teacher",
-    "en": "They haven’t reached a consensus or a resolution yet.",
-    "ko": "그들은 아직 합의나 해결책에 도달하지 못했어요.",
-    "said": "They haven’t made any solution or, yeah, the determination, resolution.",
-    "tip": "회의 상황에서는 ‘make a solution’보다 ‘reach a consensus(합의에 도달하다)’를 자주 씁니다. ★ 강사 교정"
-  },
-  {
-    "k": "uphone_20261216_p4",
-    "no": "P4",
-    "t": "16:12",
+    "k": "uphone_20261218_p2",
+    "no": "P2",
+    "t": "14:20",
     "tag": "perfect",
-    "en": "Just to challenge that idea for a moment, could in-person work actually help team culture?",
-    "ko": "잠깐 반대 입장에서 생각해 보자면, 대면 근무가 실제로 팀 문화를 만드는 데 도움이 되지 않을까요?",
-    "said": "Just to challenge that idea for a moment, could in-person work actually help team culture?",
-    "tip": "‘playing devil’s advocate’를 즉석에서 아주 자연스럽게 바꿔 말한 완벽한 반론 문장! (대체 표현: Let me offer a counterargument.)"
+    "en": "No one brought up the obvious issue that he had approved the original timeline.",
+    "ko": "그가 원래 일정을 승인했었다는 명백한 문제를 아무도 꺼내지 않았어요.",
+    "said": "No one brought up the obvious issue that he had approved the original timeline.",
+    "tip": "‘the elephant in the room’을 ‘the obvious issue’로, 과거완료 ‘had approved’까지 정확하게 바꿔 말했어요!"
   },
   {
-    "k": "uphone_20261216_t6",
-    "no": "★6",
-    "t": "17:34",
+    "k": "uphone_20261218_p3",
+    "no": "P3",
+    "t": "15:14",
+    "tag": "perfect",
+    "en": "Leadership kept changing the requirements right after we met them.",
+    "ko": "우리가 기준을 맞추자마자 경영진이 요구사항을 계속 바꿨어요.",
+    "said": "leadership kept changing the requirements right after we met them.",
+    "tip": "‘move the goalposts’의 핵심 뜻을 자연스러운 동사구로 완벽하게 풀어냈어요!"
+  },
+  {
+    "k": "uphone_20261218_t5",
+    "no": "★5",
+    "t": "15:34",
     "tag": "teacher",
-    "en": "It’s uncertain whether that improvement compensates for lower team morale.",
-    "ko": "그 개선 효과가 팀 사기 저하를 상쇄할 수 있을지는 불확실해요.",
-    "said": "Honestly, it’s still unclear whether that’s worth to hit the morale.",
-    "tip": "‘compensates for(~을 상쇄하다)’를 쓰면 훨씬 전문적인 비즈니스 표현이 됩니다. (‘be worth ~ing’ 구조도 체크!) ★ 강사 교정"
+    "en": "Every time we achieved our goals, management raised the bar.",
+    "ko": "우리가 목표를 달성할 때마다 경영진은 기준을 더 높였어요.",
+    "said": "Every time we achieve the goals, management raised the bar.",
+    "tip": "뒷절 ‘raised’에 맞춰 앞절 동사도 과거형 ‘achieved’로 시제를 통일해야 매끄러워요. ★ 강사 교정"
+  },
+  {
+    "k": "uphone_20261218_p4",
+    "no": "P4",
+    "t": "16:15",
+    "tag": "perfect",
+    "en": "Being blamed in public is what finally pushed me over the edge.",
+    "ko": "공개적으로 비난받은 게 결국 제 인내심의 한계를 넘게 만들었어요.",
+    "said": "Being blamed in public is what finally pushed me over the edge.",
+    "tip": "‘the last straw’를 ‘pushed me over the edge’로 원어민처럼 멋지게 바꿔 말했어요!"
+  },
+  {
+    "k": "uphone_20261218_18",
+    "no": "18",
+    "t": "17:35",
+    "tag": "fix",
+    "en": "I got mad and yelled at them because they kept complaining to me.",
+    "ko": "그들이 계속 불평해서 화가 나서 소리를 질렀어요.",
+    "said": "I got mad and yell at them because they are complaining to me.",
+    "tip": "과거 일화를 말할 때는 ‘yelled’·‘kept complaining’처럼 시제를 과거형으로 끝까지 맞춰 주세요."
+  },
+  {
+    "k": "uphone_20261218_t6",
+    "no": "★6",
+    "t": "17:43",
+    "tag": "teacher",
+    "en": "I did! I regretted it right after, but I yelled at them.",
+    "ko": "그랬어요! 바로 직후에 후회하긴 했지만, 그때 소리를 질렀어요.",
+    "said": "I did! I did! And then I regretted, like, right after that. But I yell at them.",
+    "tip": "과거의 일을 설명할 때는 ‘yell’ 대신 과거형 ‘yelled’로 시제를 통일해 주세요. ★ 강사 교정"
+  },
+  {
+    "k": "uphone_20261218_19",
+    "no": "19",
+    "t": "17:53",
+    "tag": "fix",
+    "en": "I felt it was so unfair of him to ask me to review a 60-page contract in just two days.",
+    "ko": "60페이지짜리 계약서를 단 이틀 만에 검토해 달라고 한 건 정말 부당하다고 느꼈어요.",
+    "said": "Because I was so mad because I felt it was so unfair that he makes that request to me, like, to review the contract within two days for, like, 60 pages of the contract",
+    "tip": "‘it was unfair of him to ask ~’, ‘a 60-page contract in two days’로 줄이면 훨씬 명쾌해요."
+  },
+  {
+    "k": "uphone_20261218_20",
+    "no": "20",
+    "t": "18:19",
+    "tag": "fix",
+    "en": "I tried to act calm and logical, even though inside I was furious—and the colleagues around us overheard the whole argument.",
+    "ko": "속으로는 정말 화가 났지만 겉으로는 차분하고 논리적인 척하려 했고, 주변 동료들이 우리가 언쟁하는 걸 다 들었어요.",
+    "said": "Very emotional, but pretending I'm very logical, but actually inside I got really emotional and very mad. Uh, and in front of them, the people, colleagues around me, um, really heard them, heard our, uh, heard us arguing.",
+    "tip": "‘pretending I’m logical’은 ‘tried to act calm and logical’, 우연히 엿듣다/다 들렸다 할 때는 ‘overheard’가 딱 맞아요."
   }
 ];
 
