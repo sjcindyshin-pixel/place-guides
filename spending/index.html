@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,8 @@
   --red:#f04452;--red-w:#feecee;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:clip}
+@supports not (overflow: clip){ html,body{overflow-x:hidden} }
 body{
   background:var(--bg);color:var(--ink);
   font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
@@ -96,7 +97,7 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
 
 /* chart */
 .chart{margin-top:16px}
-.plot{position:relative;height:138px;padding-top:18px}
+.plot{position:relative;height:138px;padding-top:18px;overflow-x:clip}
 .cols{display:flex;align-items:flex-end;gap:6px;height:100%}
 .col{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}
 .bar{width:74%;max-width:26px;min-height:3px;border-radius:7px 7px 4px 4px;background:#c9dcfa;position:relative;
@@ -107,6 +108,8 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
 .col.is-over.is-today .bar{background:var(--red)}
 .bv{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:9.5px;font-weight:800;
   color:#9aa3af;white-space:nowrap}
+.col:first-child .bv{left:0;transform:none}
+.col:last-child .bv{left:auto;right:0;transform:none}
 .col.is-today .bv{color:var(--blue-d)}
 .bv.neg,.col.is-today .bv.neg{color:var(--green)}
 .guide{position:absolute;left:0;right:0;border-top:1.5px dashed #c9d2de;z-index:2;pointer-events:none}
@@ -129,11 +132,11 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
 .txn:active{background:#fafbfc}
 .te{width:38px;height:38px;border-radius:12px;background:#f4f6f8;display:flex;align-items:center;justify-content:center;
   font-size:18px;flex:none}
-.tm{flex:1;min-width:0}
+.tm{flex:1;min-width:0;overflow:hidden}
 .t1{font-size:14.5px;font-weight:700;display:flex;gap:6px;align-items:center}
 .tag{font-size:10px;font-weight:800;color:var(--sub);background:#f2f4f6;border-radius:6px;padding:2px 5px;letter-spacing:-.2px}
 .tag.inst{color:#c2410c;background:#fff1e6}
-.t2{font-size:12px;color:var(--sub2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.t2{display:block;max-width:100%;font-size:12px;color:var(--sub2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .ta{font-size:15px;font-weight:800;letter-spacing:-.4px;white-space:nowrap}
 .ta .w1{font-size:11.5px;font-weight:700;color:var(--sub);margin-left:1px}
 .ta.neg{color:var(--green)}
@@ -175,7 +178,7 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
 .srow .sd{font-size:11.5px;color:var(--sub2);margin-top:3px;font-weight:600;line-height:1.45}
 .inlineinp{display:flex;align-items:center;gap:5px;flex:none}
 .inlineinp input{width:104px;height:42px;border-radius:11px;border:1px solid var(--line);background:#fbfcfd;
-  text-align:right;padding:0 10px;font-size:15px;font-weight:800;outline:none}
+  text-align:right;padding:0 10px;font-size:16px;font-weight:800;outline:none}
 .inlineinp input:focus{border-color:#b9d8ff;background:#fff}
 .inlineinp span{font-size:13px;color:var(--sub);font-weight:700}
 .inlineinp .narrow{width:60px}
@@ -314,7 +317,7 @@ body.cap-open .fabrow>*{pointer-events:none}
 .dategrid{display:flex;gap:7px;align-items:center}
 .dategrid .inp{flex:1;min-width:0}
 .inp{height:46px;border-radius:12px;border:1px solid var(--line);background:#fbfcfd;padding:0 12px;
-  font-size:14.5px;font-weight:700;outline:none;width:100%;-webkit-appearance:none;appearance:none}
+  font-size:16px;font-weight:700;outline:none;width:100%;-webkit-appearance:none;appearance:none}
 .inp:focus{border-color:#b9d8ff;background:#fff}
 .inp.memo{font-weight:600}
 .datechip{padding:9px 11px;border-radius:10px;background:#f2f4f6;font-size:12.5px;font-weight:800;color:#4e5968;flex:none}
@@ -341,7 +344,7 @@ body.cap-open .fabrow>*{pointer-events:none}
 
 /* sms paste sheet */
 .smsbox{width:100%;height:150px;border-radius:14px;border:1px solid var(--line);background:#fbfcfd;
-  padding:12px 13px;font:inherit;font-size:13.5px;font-weight:600;line-height:1.6;outline:none;
+  padding:12px 13px;font:inherit;font-size:16px;font-weight:600;line-height:1.6;outline:none;
   resize:none;-webkit-appearance:none;appearance:none}
 .smsbox:focus{border-color:#b9d8ff;background:#fff}
 .smsbox::placeholder{color:#c2cad3;font-weight:500}
@@ -363,8 +366,8 @@ body.cap-open .fabrow>*{pointer-events:none}
 .smsflag.inst{background:#fff1e6;color:#c2410c}
 .smsflag.void{background:#feecee;color:var(--red)}
 .smsmeta{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
-.smsmeta select,.smsmeta input{height:38px;border-radius:10px;border:1px solid var(--line);background:#fbfcfd;
-  font:inherit;font-size:12.5px;font-weight:700;padding:0 9px;width:100%;outline:none;min-width:0;
+.smsmeta select,.smsmeta input{height:40px;border-radius:10px;border:1px solid var(--line);background:#fbfcfd;
+  font:inherit;font-size:16px;font-weight:700;padding:0 9px;width:100%;outline:none;min-width:0;
   -webkit-appearance:none;appearance:none}
 .smsmeta input.txt{grid-column:1/-1;font-weight:600}
 .smsmeta select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239aa3af' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
