@@ -183,6 +183,40 @@ main{padding:10px 10px 30px}
 .srt.on{background:#e8f0fb;border-color:#c0d6f2;color:#2f5f9e}
 .srt[hidden]{display:none}
 
+/* ---------- 첫 화면 간결 필터 요약 ---------- */
+.sumrow{display:flex;align-items:flex-start;gap:6px;margin:7px 12px 0}
+.sumchips{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.sumchip{display:inline-flex;align-items:center;height:29px;padding:0 3px 0 10px;border-radius:15px;
+  background:#1b2027;border:1px solid #1b2027;color:#fff;font-size:12px;font-weight:800;
+  white-space:nowrap}
+.sumchip .sbody{color:#fff;font-size:12px;font-weight:800;line-height:1}
+.sumchip .sx{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.2);
+  color:#fff;font-size:9.5px;line-height:1;display:inline-flex;align-items:center;justify-content:center;
+  margin-left:4px}
+.sumchip:active{opacity:.85}
+.sreset{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;
+  background:#fff;border:1px dashed #cfd5de;color:#5d6673;font-size:11.5px;font-weight:800;white-space:nowrap}
+.ftog{flex:none;display:inline-flex;align-items:center;gap:4px;height:29px;padding:0 11px;
+  border-radius:15px;background:#fff;border:1px solid #dfe3ea;color:#39414d;
+  font-size:12.5px;font-weight:800;white-space:nowrap}
+.ftog .farr{font-size:10px;line-height:1;color:#7d8794}
+.ftog[aria-expanded="true"]{background:#e8f0fb;border-color:#c0d6f2;color:#2f5f9e}
+.ftog[aria-expanded="true"] .farr{color:#2f5f9e}
+.metarow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 12px 0}
+.sumsort{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;
+  background:#e8f0fb;border:1px solid #c0d6f2;color:#2f5f9e;font-size:11.5px;font-weight:800;
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.sumsort.def{background:#f2f3f6;border-color:#e6e8ee;color:#5d6673}
+.sorts{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
+.sumloc{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;
+  background:#fff;border:1px solid #dfe3ea;color:#39414d;font-size:11.5px;font-weight:800;
+  white-space:nowrap}
+.sumloc.on{background:#e6f4ff;border-color:#8fc3f2;color:#1b5e9e}
+.sumloc[aria-busy="true"]{opacity:.6}
+.b.gl{background:#e6f4ff;color:#1b5e9e;border:1px solid #c9e2fb;font-variant-numeric:tabular-nums}
+.fpanel[hidden]{display:none}
+.toast button[hidden]{display:none}
+
 .rows{padding:0 12px 10px;display:flex;flex-direction:column;gap:3px}
 .row{display:flex;gap:7px;font-size:13px;line-height:1.5;color:#2b323b}
 .row .k{flex:none;width:38px;font-size:11.5px;font-weight:800;color:#98a0ac;padding-top:1px}
@@ -315,23 +349,36 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
   </div>
 </div>
 <header class="bar">
-  <div class="chiprow"><span class="lab">폴더</span><div class="scroll grow" id="fdRow"></div></div>
-  <div class="cgwrap" id="cgRow">
-    <div class="cgg"><span class="glab">식당</span><div class="gchips" id="cgG1"></div></div>
-    <div class="cgg"><span class="glab">카페</span><div class="gchips" id="cgG2"></div></div>
-    <div class="cgg"><span class="glab">기타</span><div class="gchips" id="cgG3"></div></div>
+  <div class="sumrow">
+    <div class="sumchips" id="sumChips"></div>
+    <button class="ftog" id="fTog" type="button" aria-expanded="false" aria-controls="fPanel">필터 <span class="farr" aria-hidden="true">▾</span></button>
   </div>
-  <button class="areatog" id="rgTog" type="button" aria-expanded="false" aria-controls="rgRow"><span class="at">📍 지역</span><span class="sum" id="rgSum"></span><span class="arr" aria-hidden="true">▾</span></button>
-  <div class="chiprow wrap" id="rgWrap" hidden><span class="lab">지역</span><div class="scroll" id="rgRow"></div></div>
-  <div class="chiprow wrap"><span class="lab">차량</span><div class="scroll" id="tmRow"></div></div>
-  <div class="filterbar">
-    <div class="pills">
-      <button class="pill fav" id="favBtn" aria-pressed="false">⭐ 1순위<span class="fc" id="favCnt">0</span></button>
-      <button class="pill heart" id="heartBtn" aria-pressed="false">❤️ 2순위<span class="fc" id="heartCnt">0</span></button>
-      <button class="pill pho" id="phoBtn" aria-pressed="false">📷 사진 있는 곳</button>
-      <button class="pill memo" id="memoBtn" aria-pressed="false">📝 메모<span class="fc" id="memoCnt">0</span></button>
+  <div class="metarow">
+    <div class="sorts">
+      <button class="sumsort" id="sumSort" type="button" data-sort="1" aria-pressed="true">↕ 거리순</button>
+      <button class="sumloc" id="locBtn" type="button" aria-pressed="false">📍 내 위치</button>
+      <span id="sumResetSlot"></span>
     </div>
     <span class="cnt" id="cnt"></span>
+  </div>
+  <div class="fpanel" id="fPanel" hidden>
+    <div class="chiprow"><span class="lab">폴더</span><div class="scroll grow" id="fdRow"></div></div>
+    <div class="cgwrap" id="cgRow">
+      <div class="cgg"><span class="glab">식당</span><div class="gchips" id="cgG1"></div></div>
+      <div class="cgg"><span class="glab">카페</span><div class="gchips" id="cgG2"></div></div>
+      <div class="cgg"><span class="glab">기타</span><div class="gchips" id="cgG3"></div></div>
+    </div>
+    <button class="areatog" id="rgTog" type="button" aria-expanded="false" aria-controls="rgRow"><span class="at">📍 지역</span><span class="sum" id="rgSum"></span><span class="arr" aria-hidden="true">▾</span></button>
+    <div class="chiprow wrap" id="rgWrap" hidden><span class="lab">지역</span><div class="scroll" id="rgRow"></div></div>
+    <div class="chiprow wrap"><span class="lab">차량</span><div class="scroll" id="tmRow"></div></div>
+    <div class="filterbar">
+      <div class="pills">
+        <button class="pill fav" id="favBtn" aria-pressed="false">⭐ 1순위<span class="fc" id="favCnt">0</span></button>
+        <button class="pill heart" id="heartBtn" aria-pressed="false">❤️ 2순위<span class="fc" id="heartCnt">0</span></button>
+        <button class="pill pho" id="phoBtn" aria-pressed="false">📷 사진 있는 곳</button>
+        <button class="pill memo" id="memoBtn" aria-pressed="false">📝 메모<span class="fc" id="memoCnt">0</span></button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -379,6 +426,8 @@ const CGGROUPS = [
   { id: "cgG2", keys: ["D", "D2", "D3", "K"] },
   { id: "cgG3", keys: ["F", "G", "H"] },
 ];
+const CGB = {};
+for (const x of CG) CGB[x.k] = x;
 const STEP = 30;
 const TDEF = [
   { k: "all", t: "전체" },
@@ -431,7 +480,9 @@ function inFds(r, set) {
   return false;
 }
 
-const state = { q: "", rgs: new Set(), cgs: new Set(), tms: new Set(), fds: new Set(), fav: false, heart: false, pho: false, memo: false, sort: "def", rgOpen: false };
+/* 첫 화면 기본값: 원폴더 🐾 엄마와 구름이 + 종류 🍝 브런치·식사카페 + 거리순 */
+const DEF_FD = "mom", DEF_CG = "D3", DEF_SORT = "near";
+const state = { q: "", rgs: new Set(), cgs: new Set([DEF_CG]), tms: new Set(), fds: new Set([DEF_FD]), fav: false, heart: false, pho: false, memo: false, sort: DEF_SORT, rgOpen: false, fOpen: false, geo: null, locBusy: false };
 let list = [], shown = 0;
 
 /* 즐겨찾기 (localStorage 영구 저장) */
@@ -519,6 +570,7 @@ function memoHTML(r) {
 const $ = (id) => document.getElementById(id);
 const grid = $("grid"), rgRow = $("rgRow"), cgRow = $("cgRow"), cnt = $("cnt");
 const tmRow = $("tmRow"), fdRow = $("fdRow");
+const fTog = $("fTog"), fPanel = $("fPanel"), sumChips = $("sumChips"), sumSort = $("sumSort"), locBtn = $("locBtn"), sumResetSlot = $("sumResetSlot");
 const qEl = $("q"), qx = $("qx"), box = $("searchBox");
 const favBtn = $("favBtn"), favCnt = $("favCnt"), favClear = $("favClear");
 const heartBtn = $("heartBtn"), heartCnt = $("heartCnt");
@@ -530,10 +582,11 @@ const toast = $("toast"), toastMsg = $("toastMsg"), toastUndo = $("toastUndo");
 let toastTid = null, lastHidden = null;
 function showToast(msg, sid) {
   toastMsg.textContent = msg;
-  lastHidden = sid;
+  lastHidden = sid || null;
+  toastUndo.hidden = !lastHidden;
   toast.hidden = false;
   clearTimeout(toastTid);
-  toastTid = setTimeout(() => { toast.hidden = true; lastHidden = null; }, 6000);
+  toastTid = setTimeout(() => { toast.hidden = true; lastHidden = null; }, lastHidden ? 6000 : 3200);
 }
 
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => (
@@ -748,7 +801,10 @@ function cardHTML(r) {
       '<div class="meta">' + meta.join(" · ") + "</div>" +
       '<div class="badges"><span class="b cg">' + esc(r.cs) + '</span><span class="b rg">' + esc(r.rg) + "</span>" +
         ((r.cv || []).indexOf("반려동물 동반") >= 0 ? '<span class="b pet">🐶 동반</span>' : "") +
-        (r.miss ? '<span class="b miss">플레이스 삭제</span>' : "") + driveBadge(r) + folderTag + "</div>" +
+        (r.miss ? '<span class="b miss">플레이스 삭제</span>' : "") + driveBadge(r) +
+        (state.sort === "loc" ? (r._gd != null ? '<span class="b gl">📍 ' + fmtDist(r._gd) + "</span>"
+                                               : '<span class="b gl">📍 거리 미상</span>') : "") +
+        folderTag + "</div>" +
     "</div>" +
     '<div class="rows">' + rows.join("") + "</div>" +
     memoHTML(r) +
@@ -777,7 +833,13 @@ function append() {
 
 function render(resetScroll) {
   list = DATA.filter((r) => pass(r, null));
-  if (state.sort === "near") {
+  if (state.sort === "loc" && state.geo) {
+    computeGeoDist();
+    list = list.slice().sort((a, b) => {
+      const x = a._gd == null ? Infinity : a._gd, y = b._gd == null ? Infinity : b._gd;
+      return x - y || a.n - b.n;
+    });
+  } else if (state.sort === "near") {
     list = list.slice().sort((a, b) => {
       const x = a.dr == null ? Infinity : a.dr, y = b.dr == null ? Infinity : b.dr;
       return x - y || a.n - b.n;
@@ -790,7 +852,7 @@ function render(resetScroll) {
   const sch = searching(), con = chipOn();
   cnt.innerHTML = list.length.toLocaleString() + "곳" +
     (sch && con ? ' <span class="of">· 전체 검색</span>'
-                : (list.length === DATA.length ? "" : ' <span class="of">/ ' + DATA.length + "</span>"));
+                : (list.length === DATA.length ? "" : ' <span class="of">/ ' + DATA.length.toLocaleString() + "</span>"));
   if (list.length) append(); else more.hidden = true;
   const ep = empty.querySelector("p");
   const hid = hidden.size ? " · 숨긴 장소 " + hidden.size + "곳 제외" : "";
@@ -810,9 +872,11 @@ function render(resetScroll) {
   updateHeartCount();
   updateHiddenBar();
   updateMemoCount();
+  syncPills();
   drawChips();
   syncRgTog();
   syncSort();
+  drawSum();
   box.classList.toggle("has", qEl.value.length > 0);
   if (resetScroll) {
     const y = grid.getBoundingClientRect().top + window.pageYOffset -
@@ -924,6 +988,7 @@ cgRow.addEventListener("click", (e) => {
   toggleSel(state.cgs, b.dataset.k); render(true);
 });
 tmRow.addEventListener("click", (e) => {
+  if (e.target.closest("[data-loc]")) { toggleLocSort(); return; }
   if (e.target.closest("[data-sort]")) {
     state.sort = state.sort === "near" ? "def" : "near";
     render(true);
@@ -937,23 +1002,164 @@ fdRow.addEventListener("click", (e) => {
   toggleSel(state.fds, b.dataset.k); render(true);
 });
 function sortHTML() {
-  const near = state.sort === "near";
+  const near = state.sort === "near", loc = state.sort === "loc";
   return '<button class="srt' + (near ? " on" : "") + '" data-sort="1" aria-pressed="' + near +
-    '">' + (near ? "↕ 기본순" : "↕ 가까운 순") + "</button>";
+    '">' + (state.sort === "def" ? "↕ 기본순" : "↕ 거리순") + "</button>" +
+    '<button class="srt' + (loc ? " on" : "") + '" data-loc="1" aria-pressed="' + loc +
+    '" aria-busy="' + !!state.locBusy + '">' + (state.locBusy ? "📍 찾는 중…" : "📍 내 위치") + "</button>";
 }
-function syncSort() { /* 정렬 버튼은 drawChips가 상태에 맞춰 다시 그린다 */ }
-$("reset").addEventListener("click", () => {
-  state.q = ""; state.rgs.clear(); state.cgs.clear(); state.tms.clear(); state.fds.clear(); state.rgOpen = false; state.fav = false; state.pho = false;
-  state.heart = false;
-  const pb = $("phoBtn"); if (pb) { pb.classList.remove("on"); pb.setAttribute("aria-pressed", "false"); }
-  state.memo = false;
-  state.sort = "def";
-  qEl.value = "";
-  favBtn.classList.remove("on"); favBtn.setAttribute("aria-pressed", "false");
-  heartBtn.classList.remove("on"); heartBtn.setAttribute("aria-pressed", "false");
+function syncSort() {
+  const near = state.sort === "near", loc = state.sort === "loc";
+  sumSort.textContent = state.sort === "def" ? "↕ 기본순" : "↕ 거리순";
+  sumSort.classList.toggle("def", !near);
+  sumSort.setAttribute("aria-pressed", String(near));
+  locBtn.textContent = state.locBusy ? "📍 찾는 중…" : "📍 내 위치";
+  locBtn.classList.toggle("on", loc);
+  locBtn.setAttribute("aria-busy", String(state.locBusy));
+  locBtn.setAttribute("aria-pressed", String(loc));
+}
+
+/* ---------- 📍 내 위치 정렬 (좌표는 브라우저 메모리에만 쓰고 저장·전송하지 않는다) ---------- */
+const GEO_OPTS = { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 };
+let locReq = 0;
+function havKm(lat1, lon1, lat2, lon2) {
+  const R = 6371.0088, rad = Math.PI / 180;
+  const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+function fmtDist(km) {
+  const m = Math.round(km * 1000);
+  if (m < 1000) return m + "m";
+  return km.toFixed(1) + "km";
+}
+function computeGeoDist() {
+  const g = state.geo;
+  for (const r of DATA)
+    r._gd = (g && r.px != null && r.py != null) ? havKm(g.lat, g.lon, +r.py, +r.px) : null;
+}
+function setLocBusy(b) {
+  state.locBusy = !!b;
+  tmRow.querySelectorAll("[data-loc]").forEach((x) => {
+    x.textContent = state.locBusy ? "📍 찾는 중…" : "📍 내 위치";
+    x.setAttribute("aria-busy", String(state.locBusy));
+  });
+}
+function applyLoc(lat, lon) {
+  state.geo = { lat, lon };
+  state.sort = "loc";
+  setLocBusy(false);
+  render(true);
+}
+function locFail(msg) {
+  setLocBusy(false);
   syncSort();
+  showToast(msg);
+}
+function toggleLocSort() {
+  if (state.sort === "loc") { state.sort = "near"; render(true); return; }
+  if (!navigator.geolocation || !navigator.geolocation.getCurrentPosition) {
+    showToast("이 브라우저에서는 내 위치를 쓸 수 없어요");
+    return;
+  }
+  if (state.locBusy) return;
+  const rid = ++locReq;
+  setLocBusy(true);
+  syncSort();
+  try {
+    navigator.geolocation.getCurrentPosition(
+      (pos) => { if (rid !== locReq) return; applyLoc(pos.coords.latitude, pos.coords.longitude); },
+      (err) => {
+        if (rid !== locReq) return;
+        const c = err && err.code;
+        locFail(c === 1 ? "위치 권한이 필요해요 · 거리순 유지"
+             : c === 3 ? "위치 확인이 늦어졌어요 · 거리순 유지"
+             : "위치를 확인할 수 없어요 · 거리순 유지");
+      }, GEO_OPTS);
+  } catch (e) { locFail("위치를 확인할 수 없어요 · 거리순 유지"); }
+}
+
+/* ---------- 접힌 첫 화면 요약 칩 · 필터 패널 토글 ---------- */
+function isDefaultState() {
+  return state.fds.size === 1 && state.fds.has(DEF_FD) &&
+    state.cgs.size === 1 && state.cgs.has(DEF_CG) &&
+    state.tms.size === 0 && state.rgs.size === 0 &&
+    !state.fav && !state.heart && !state.pho && !state.memo &&
+    state.sort === DEF_SORT;
+}
+function sumChipHTML(sk, k, t) {
+  const et = esc(t), ek = esc(k);
+  return '<span class="sumchip"><button class="sbody" type="button" data-sk="' + sk + '" data-k="' + ek +
+    '" aria-label="' + et + ' 필터 펼치기">' + et + '</button><button class="sx" type="button" data-sk="' +
+    sk + '" data-k="' + ek + '" aria-label="' + et + ' 빼기">✕</button></span>';
+}
+function drawSum() {
+  let h = "";
+  for (const k of state.fds) h += sumChipHTML("fd", k, (FDB[k] || {}).t || k);
+  for (const k of state.cgs) h += sumChipHTML("cg", k, (CGB[k] || {}).t || k);
+  for (const k of state.tms) h += sumChipHTML("tm", k, "🚗 " + ((TB[k] || {}).t || k));
+  for (const k of state.rgs) h += sumChipHTML("rg", k, "📍 " + (RG_T[k] || k));
+  if (state.fav) h += sumChipHTML("pill", "fav", "⭐ 1순위");
+  if (state.heart) h += sumChipHTML("pill", "heart", "❤️ 2순위");
+  if (state.pho) h += sumChipHTML("pill", "pho", "📷 사진 있는 곳");
+  if (state.memo) h += sumChipHTML("pill", "memo", "📝 메모");
+  sumChips.innerHTML = h;
+  sumResetSlot.innerHTML = isDefaultState() ? ""
+    : '<button class="sreset" id="sumReset" type="button">초기화</button>';
+}
+function syncPills() {
+  favBtn.classList.toggle("on", state.fav);
+  favBtn.setAttribute("aria-pressed", String(state.fav));
+  heartBtn.classList.toggle("on", state.heart);
+  heartBtn.setAttribute("aria-pressed", String(state.heart));
+  const pb = $("phoBtn");
+  pb.classList.toggle("on", state.pho);
+  pb.setAttribute("aria-pressed", String(state.pho));
+  memoBtn.classList.toggle("on", state.memo);
+  memoBtn.setAttribute("aria-pressed", String(state.memo));
+}
+function removeSumFilter(sk, k) {
+  if (sk === "fd") state.fds.delete(k);
+  else if (sk === "cg") state.cgs.delete(k);
+  else if (sk === "tm") state.tms.delete(k);
+  else if (sk === "rg") state.rgs.delete(k);
+  else if (sk === "pill" && (k === "fav" || k === "heart" || k === "pho" || k === "memo")) state[k] = false;
+}
+function setPanelOpen(v) {
+  state.fOpen = !!v;
+  fPanel.hidden = !state.fOpen;
+  fTog.setAttribute("aria-expanded", String(state.fOpen));
+  fTog.innerHTML = "필터 <span class=\"farr\" aria-hidden=\"true\">" + (state.fOpen ? "▴" : "▾") + "</span>";
+  if (state.fOpen) requestAnimationFrame(() => { keepVisible(fdRow); keepVisible(rgRow); keepVisible(tmRow); });
+}
+function resetDefaults() {
+  locReq++;
+  state.q = ""; qEl.value = "";
+  state.rgs.clear(); state.cgs.clear(); state.cgs.add(DEF_CG);
+  state.tms.clear(); state.fds.clear(); state.fds.add(DEF_FD);
+  state.rgOpen = false;
+  state.fav = false; state.heart = false; state.pho = false; state.memo = false;
+  state.sort = DEF_SORT;
+  state.geo = null;
+  setLocBusy(false);
+  render(true);
+}
+sumChips.addEventListener("click", (e) => {
+  const x = e.target.closest(".sx");
+  if (x) { removeSumFilter(x.dataset.sk, x.dataset.k); render(true); return; }
+  if (e.target.closest(".sbody")) setPanelOpen(true);
+});
+sumResetSlot.addEventListener("click", (e) => {
+  if (e.target.closest("#sumReset")) resetDefaults();
+});
+fTog.addEventListener("click", () => setPanelOpen(!state.fOpen));
+locBtn.addEventListener("click", toggleLocSort);
+sumSort.addEventListener("click", () => {
+  state.sort = state.sort === "near" ? "def" : "near";
   render(true);
 });
+$("reset").addEventListener("click", resetDefaults);
 favBtn.addEventListener("click", () => {
   state.fav = !state.fav;
   favBtn.classList.toggle("on", state.fav);
