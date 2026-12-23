@@ -474,8 +474,29 @@ const FDEF = [
 ];
 const FDB = {};
 for (const x of FDEF) FDB[x.k] = x;
+/* 🐾 엄마와 구름이 = 애견동반 합집합
+   엄마와 구름이 폴더 · 실내/실외 가능 폴더 · 강아지 관련 개인 폴더(🐶 애견 반려 강아지 구름) · 편의 '반려동물 동반'
+   단 '애견 안됨'·'노펫존' 폴더는 무엇보다 먼저 빼고, 구독 리스트(lf)는 넣지 않는다. */
+const PET_NO = ["애견 안됨", "노펫존"];
+const PET_ADD = ["실내실외 다됨", "실외만 가능"];
+const PET_KW = ["🐶", "애견", "반려", "강아지", "구름"];
+function isMomPet(r) {
+  const f = r.f || [];
+  for (let i = 0; i < f.length; i++) {
+    const s = String(f[i]);
+    for (let j = 0; j < PET_NO.length; j++) if (s.indexOf(PET_NO[j]) >= 0) return false;
+  }
+  for (let i = 0; i < f.length; i++) {
+    const s = String(f[i]);
+    if (s.indexOf("엄마와 구름이") === 0) return true;
+    for (let j = 0; j < PET_ADD.length; j++) if (s.indexOf(PET_ADD[j]) >= 0) return true;
+    for (let j = 0; j < PET_KW.length; j++) if (s.indexOf(PET_KW[j]) >= 0) return true;
+  }
+  return (r.cv || []).indexOf("반려동물 동반") >= 0;
+}
 function inFd(r, k) {
   if (k === "all") return true;
+  if (k === "mom") return isMomPet(r);
   const b = FDB[k];
   if (!b || !b.ps) return false;
   const f = r.f || [];
@@ -729,7 +750,7 @@ function galHTML(r) {
   if (n < 1) {
     if (r.miss) return '<div class="gal noph"><span class="em">🔍</span>' +
       "<span>네이버 플레이스에서 삭제된 장소예요<br>사진 대신 검색으로 확인해 주세요</span>" +
-      '<a href="' + esc(r.lk) + '" target="_blank" rel="noopener">네이버 지도에서 검색</a></div>';
+      '<a href="' + esc(mapSearchHref(r)) + '" target="_blank" rel="noopener">네이버 지도에서 검색</a></div>';
     return '<div class="gal noph"><span class="em">🗺️</span>' +
       "<span>사진은 아직 없어요<br>네이버 지도에서 확인해 보세요</span>" +
       '<a href="' + esc(r.lk) + '" target="_blank" rel="noopener">네이버 지도에서 열기</a></div>';
@@ -811,7 +832,7 @@ function cardHTML(r) {
         favBtnHTML(r) + "</div>" +
       '<div class="meta">' + meta.join(" · ") + "</div>" +
       '<div class="badges"><span class="b cg">' + esc(r.cs) + '</span><span class="b rg">' + esc(r.rg) + "</span>" +
-        ((r.cv || []).indexOf("반려동물 동반") >= 0 ? '<span class="b pet">🐶 동반</span>' : "") +
+        (isMomPet(r) ? '<span class="b pet">🐶 동반</span>' : "") +
         (r.miss ? '<span class="b miss">플레이스 삭제</span>' : "") + driveBadge(r) +
         (state.geo ? (r._gd != null ? '<span class="b gl">📍 ' + fmtDist(r._gd) + "</span>"
                                    : '<span class="b gl">📍 거리 미상</span>') : "") +
@@ -821,10 +842,10 @@ function cardHTML(r) {
     memoHTML(r) +
     '<div class="maprow">' +
     (r.miss
-      ? '<a class="map' + (hasDir ? " mini" : "") + '" href="' + esc(r.lk) + '" target="_blank" rel="noopener" aria-label="네이버 지도에서 검색">' +
-        (hasDir ? "🔎 지도" : "🔎 네이버 지도에서 검색") + '</a>'
-      : '<a class="map' + (hasDir ? " mini" : "") + '" href="' + esc(r.lk) + '" target="_blank" rel="noopener" aria-label="네이버 지도에서 열기">' +
-        (hasDir ? "📍 지도" : "📍 네이버 지도에서 열기") + '</a>') +
+      ? '<a class="map' + (hasDir ? " mini" : "") + '" href="' + esc(mapSearchHref(r)) + '" target="_blank" rel="noopener" aria-label="' + esc(r.nm) + ' 네이버 지도에서 검색">' +
+        (hasDir ? "🔎 지도검색" : "🔎 네이버 지도에서 검색") + '</a>'
+      : '<a class="map' + (hasDir ? " mini" : "") + '" href="' + esc(placeHref(r)) + '" target="_blank" rel="noopener" aria-label="' + esc(r.nm) + ' 네이버 플레이스 정보 보기">' +
+        "📋 식당정보</a>") +
     (hasDir
       ? '<a class="dirbtn" href="' + esc(dirHref(r)) + '" target="_blank" rel="noopener" aria-label="' +
         esc(r.nm) + '까지 운전 길찾기">🚗 길찾기</a>'
@@ -1059,6 +1080,16 @@ function toMercator(lat, lng) {
   const x = lng * k / 180;
   const y = Math.log(Math.tan((90 + lat) * Math.PI / 360)) / (Math.PI / 180) * k / 180;
   return { x, y };
+}
+/* 네이버 플레이스(식당정보) 바로가기: 식당·카페는 /restaurant/{id}/home 이 정규 주소(리다이렉트 없음),
+   숙소(F)·병원처럼 다른 유형은 /place/{id}/home 이 해당 유형 페이지로 보낸다. */
+const REST_CG = { A: 1, B: 1, C: 1, E: 1, D: 1, D2: 1, D3: 1, K: 1 };
+function placeHref(r) {
+  return "https://m.place.naver.com/" + (REST_CG[r.cg] ? "restaurant" : "place") + "/" + encodeURIComponent(r.i) + "/home";
+}
+/* 플레이스에서 삭제된 곳(place id 없음)은 이름·주소로 네이버 지도 검색 */
+function mapSearchHref(r) {
+  return "https://map.naver.com/p/search/" + encodeURIComponent(r.nm + (r.a ? " " + r.a : ""));
 }
 /* 네이버 지도 자동차 길찾기: 내 위치 → 장소(placeId, PLACE_POI) · EPSG:3857 + 경유지 슬롯 '-/' */
 function dirHref(r) {
