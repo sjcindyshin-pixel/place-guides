@@ -232,12 +232,16 @@ main{padding:10px 10px 30px}
   height:46px;border-radius:12px;background:var(--naver);color:#fff;font-size:15.5px;
   font-weight:800;letter-spacing:-.2px;box-shadow:0 2px 8px -2px rgba(3,199,90,.6)}
 .map:active{background:#02b351}
-.maprow{display:flex;gap:6px;margin:0 12px 12px}
+.maprow{display:flex;gap:8px;margin:0 12px 12px}
 .maprow .map{flex:1;min-width:0;margin:0}
-.dirbtn{flex:none;display:flex;align-items:center;justify-content:center;gap:4px;height:46px;
-  padding:0 13px;border-radius:12px;background:#e6f4ff;border:1px solid #c9e2fb;color:#1b5e9e;
-  font-size:13px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
-.dirbtn:active{background:#d6ebfc}
+.maprow .map.mini{flex:1;height:48px;gap:4px;background:#eef3f8;color:#374758;font-size:15px;
+  box-shadow:none;padding:0 8px}
+.maprow .map.mini:active{background:#e1e9f1}
+.dirbtn{flex:1.7;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:48px;
+  padding:0 14px;border-radius:12px;background:var(--naver);color:#fff;
+  font-size:17px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;
+  box-shadow:0 3px 10px -2px rgba(3,199,90,.55)}
+.dirbtn:active{background:#02b351}
 
 .state{text-align:center;padding:46px 20px;color:#7d8794}
 .state .em{font-size:34px;margin-bottom:8px}
@@ -408,7 +412,7 @@ html.lbopen,html.lbopen body{overflow:hidden;touch-action:none}
 
 <footer>
   내 리스트 <b>94</b> + 저장 <b>8</b> · <b>3,805</b>곳 · 사진 <b>6,755</b>장 · 2026-11-29 조회 · 2026-12-16 갱신<br>
-  🚗 오금동사거리 출발 · 일요일 낮 12시 기준 · *는 직선거리 추정(📍 차 약 N분 = 직선거리×1.35÷25km/h×60분 반올림) · 사진·정보: 네이버 플레이스
+  🚗 오금동사거리 출발 · 일요일 낮 12시 기준 · 사진·정보: 네이버 플레이스
 </footer>
 
 <button id="top" aria-label="맨 위로">↑</button>
@@ -799,6 +803,7 @@ function cardHTML(r) {
     (r.f || []).length ? '<span class="b fd">📁 ' + r.f.map(esc).join(" · ") + "</span>" : "",
     (r.lf || []).length ? '<span class="b ls">📚 ' + r.lf.map(esc).join(" · ") + "</span>" : "",
   ].join("");
+  const hasDir = !!(state.geo && r.px != null && r.py != null);
   return '<article class="card" data-sid="' + r.i + '" data-nm="' + esc(r.nm) + '">' +
     galHTML(r) +
     '<div class="chead">' +
@@ -808,7 +813,7 @@ function cardHTML(r) {
       '<div class="badges"><span class="b cg">' + esc(r.cs) + '</span><span class="b rg">' + esc(r.rg) + "</span>" +
         ((r.cv || []).indexOf("반려동물 동반") >= 0 ? '<span class="b pet">🐶 동반</span>' : "") +
         (r.miss ? '<span class="b miss">플레이스 삭제</span>' : "") + driveBadge(r) +
-        (state.geo ? (r._gd != null ? '<span class="b gl">📍 ' + fmtDist(r._gd) + " · 차 약 " + estDriveMin(r._gd) + "분*</span>"
+        (state.geo ? (r._gd != null ? '<span class="b gl">📍 ' + fmtDist(r._gd) + "</span>"
                                    : '<span class="b gl">📍 거리 미상</span>') : "") +
         folderTag + "</div>" +
     "</div>" +
@@ -816,9 +821,11 @@ function cardHTML(r) {
     memoHTML(r) +
     '<div class="maprow">' +
     (r.miss
-      ? '<a class="map" href="' + esc(r.lk) + '" target="_blank" rel="noopener">🔎 네이버 지도에서 검색</a>'
-      : '<a class="map" href="' + esc(r.lk) + '" target="_blank" rel="noopener">📍 네이버 지도에서 열기</a>') +
-    (state.geo && r.px != null && r.py != null
+      ? '<a class="map' + (hasDir ? " mini" : "") + '" href="' + esc(r.lk) + '" target="_blank" rel="noopener" aria-label="네이버 지도에서 검색">' +
+        (hasDir ? "🔎 지도" : "🔎 네이버 지도에서 검색") + '</a>'
+      : '<a class="map' + (hasDir ? " mini" : "") + '" href="' + esc(r.lk) + '" target="_blank" rel="noopener" aria-label="네이버 지도에서 열기">' +
+        (hasDir ? "📍 지도" : "📍 네이버 지도에서 열기") + '</a>') +
+    (hasDir
       ? '<a class="dirbtn" href="' + esc(dirHref(r)) + '" target="_blank" rel="noopener" aria-label="' +
         esc(r.nm) + '까지 운전 길찾기">🚗 길찾기</a>'
       : "") +
@@ -1046,15 +1053,21 @@ function fmtDist(km) {
   if (m < 1000) return m + "m";
   return km.toFixed(1) + "km";
 }
-/* 내 위치에서의 추정 운전 시간: 직선거리(km) × 1.35(도심 우회) ÷ 25km/h × 60분 → 반올림, 최소 1분 */
-function estDriveMin(km) {
-  return Math.max(1, Math.round(km * 1.35 / 25 * 60));
+/* WGS84 → EPSG:3857 (Web Mercator): 네이버 지도 길찾기 URL이 쓰는 좌표계 */
+function toMercator(lat, lng) {
+  const k = 20037508.342789244;
+  const x = lng * k / 180;
+  const y = Math.log(Math.tan((90 + lat) * Math.PI / 360)) / (Math.PI / 180) * k / 180;
+  return { x, y };
 }
-/* 네이버 지도 웹 자동차 길찾기: 내 위치 → 장소 좌표(px=경도, py=위도) */
+/* 네이버 지도 자동차 길찾기: 내 위치 → 장소(placeId, PLACE_POI) · EPSG:3857 + 경유지 슬롯 '-/' */
 function dirHref(r) {
   const g = state.geo;
-  return "https://map.naver.com/p/directions/" + g.lon + "," + g.lat + ",내위치,,/" +
-    r.px + "," + r.py + "," + encodeURIComponent(r.nm) + ",,/car";
+  const sm = toMercator(g.lat, g.lon);
+  const dm = toMercator(+r.py, +r.px);
+  const nm = String(r.nm).replace(/\//g, " ");
+  return "https://map.naver.com/p/directions/" + sm.x + "," + sm.y + "," + encodeURIComponent("내위치") + ",,/" +
+    dm.x + "," + dm.y + "," + encodeURIComponent(nm) + "," + encodeURIComponent(r.i) + ",PLACE_POI/-/car";
 }
 function computeGeoDist() {
   const g = state.geo;
