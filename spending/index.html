@@ -408,6 +408,12 @@ body.cap-open .fabrow>*{pointer-events:none}
 .txnwrap{display:flex;align-items:center;gap:6px;border-bottom:1px solid #f2f4f6}
 .txnwrap:last-child{border-bottom:0}
 .txnwrap .txn{flex:1;min-width:0;width:auto;border-bottom:0}
+/* 고정지출(구독·고정) 행 — 연노랑 음영으로 변동비와 구분 */
+.txnwrap.fixed{background:#fffbeb;border-radius:12px;margin:2px -6px;padding:0 6px;border-bottom-color:transparent}
+.txnwrap.fixed .te{background:#fff3cf}
+.txnwrap.fixed .tag{background:#f7e6b5;color:#7a5c14}
+.txnwrap.fixed .tag.inst{background:#ffe3c2;color:#c2410c}
+.txnwrap.fixed .txn:active{background:#fff6d6}
 .shotb{flex:none;width:36px;height:36px;border-radius:11px;background:#eef4ff;color:var(--blue-d);
   display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;margin-right:2px}
 .shotb:active{background:#dbe9ff;transform:scale(.94)}
@@ -1343,7 +1349,7 @@ function txnHTML(t){
     ? '<button class="shotb" data-action="shotOpen" data-id="' + esc(t.id) + '" aria-label="스크린샷 보기">📷</button>'
     : '';
   var delb = '<button class="delb" data-action="delEntry" data-id="' + esc(t.id) + '" aria-label="이 기록 삭제">🗑</button>';
-  return '<div class="txnwrap">' +
+  return '<div class="txnwrap' + (isFixedSpend(t) ? ' fixed' : '') + '">' +
     '<button class="txn" data-action="editEntry" data-id="' + esc(t.id) + '">' +
       '<span class="te">' + cat.e + '</span>' +
       '<span class="tm"><span class="t1"><span>' + esc(cat.k) + '</span>' +
