@@ -258,7 +258,7 @@
     padding: 1rem;
     box-shadow: var(--shadow);
   }
-  .seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .6rem; }
+  .seg-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; margin-bottom: .6rem; }
   .seg-btn {
     border: 1.5px solid var(--line);
     background: var(--bg);
@@ -270,11 +270,12 @@
     cursor: pointer;
     transition: all .12s ease;
     font-family: inherit;
+    min-width: 0;
   }
   .seg-btn.active-jihyun { border-color: var(--jihyun); background: var(--jihyun-bg); color: var(--jihyun); }
   .seg-btn.active-sis { border-color: var(--sis); background: var(--sis-bg); color: var(--sis); }
   .seg-btn.active-plain { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-  .payer-row.settle .seg-btn { font-size: .84rem; padding-left: .25rem; padding-right: .25rem; letter-spacing: -.02em; white-space: nowrap; }
+  .payer-row.settle .seg-btn { font-size: .84rem; padding-left: .25rem; padding-right: .25rem; letter-spacing: -.02em; white-space: normal; word-break: keep-all; line-height: 1.2; }
 
   .amount-wrap { position: relative; margin-bottom: .3rem; }
   .amount-input {
@@ -517,7 +518,7 @@
   <div class="top-bar">
     <div class="title-block">
       <h1>방콕 정산 수첩</h1>
-      <div class="title-sub">12.26 – 1.1 · 지현 · 동생</div>
+      <div class="title-sub">12.26 – 1.1 · 지현 · 도빙이</div>
     </div>
     <div class="top-right">
       <button type="button" class="pill-btn icon" id="fontMinus" aria-label="글씨 작게">가−</button>
@@ -559,7 +560,7 @@
         <div class="stat-val" id="statJihyun">0원</div>
       </div>
       <div class="stat">
-        <div class="stat-label">동생 결제</div>
+        <div class="stat-label">도빙이 결제</div>
         <div class="stat-val" id="statSis">0원</div>
       </div>
     </div>
@@ -569,7 +570,7 @@
     <section class="card">
       <div class="seg-row payer-row" id="payerRow">
         <button type="button" class="seg-btn active-jihyun" id="btnPayerJihyun">지현 결제</button>
-        <button type="button" class="seg-btn" id="btnPayerSis">동생 결제</button>
+        <button type="button" class="seg-btn" id="btnPayerSis">도빙이 결제</button>
       </div>
 
       <div class="seg-row">
@@ -611,7 +612,7 @@
         <div class="filter-chips">
           <button type="button" class="chip active" data-filter="all">전체</button>
           <button type="button" class="chip" data-filter="jihyun">지현</button>
-          <button type="button" class="chip" data-filter="sis">동생</button>
+          <button type="button" class="chip" data-filter="sis">도빙이</button>
         </div>
         <div class="list-count" id="listCount">0건</div>
       </div>
@@ -635,7 +636,7 @@
           <div class="stat-val" id="tripJihyun">0원</div>
         </div>
         <div class="stat">
-          <div class="stat-label">동생 결제 총합</div>
+          <div class="stat-label">도빙이 결제 총합</div>
           <div class="stat-val" id="tripSis">0원</div>
         </div>
         <div class="stat">
@@ -753,7 +754,7 @@
       if (isSettle(it)) {
         s.settleSum += krw;
         s.settleItems.push({ item: it, krw: krw });
-        // sis(동생 → 지현)면 동생이 줄 돈에서 차감, jihyun(지현 → 동생)이면 지현이 줄 돈에서 차감
+        // sis(도빙이 → 지현)면 도빙이가 줄 돈에서 차감, jihyun(지현 → 도빙이)이면 지현이 줄 돈에서 차감
         if (it.payer === "sis") s.settleAdj -= krw; else s.settleAdj += krw;
         return;
       }
@@ -765,15 +766,15 @@
     return s;
   }
   function balanceText(d) {
-    if (d > 0) return "동생 → 지현 " + won(d);
-    if (d < 0) return "지현 → 동생 " + won(Math.abs(d));
+    if (d > 0) return "도빙이 → 지현 " + won(d);
+    if (d < 0) return "지현 → 도빙이 " + won(Math.abs(d));
     return "0원";
   }
   function fillBalance(el, diff) {
     el.textContent = "";
     if (diff === 0) { el.textContent = "딱 맞아요! (0원)"; return; }
     var dir = document.createElement("span");
-    dir.textContent = diff > 0 ? "동생 → 지현 " : "지현 → 동생 ";
+    dir.textContent = diff > 0 ? "도빙이 → 지현 " : "지현 → 도빙이 ";
     var num = document.createElement("span");
     num.className = "num";
     num.textContent = won(Math.abs(diff));
@@ -911,7 +912,7 @@
     if (diff > 0) {
       badge = "지금 정산하면";
       var a = document.createElement("span");
-      a.textContent = "동생 → 지현 ";
+      a.textContent = "도빙이 → 지현 ";
       var b = document.createElement("span");
       b.className = "num";
       b.textContent = won(diff);
@@ -920,7 +921,7 @@
     } else if (diff < 0) {
       badge = "지금 정산하면";
       var c = document.createElement("span");
-      c.textContent = "지현 → 동생 ";
+      c.textContent = "지현 → 도빙이 ";
       var d = document.createElement("span");
       d.className = "num";
       d.textContent = won(Math.abs(diff));
@@ -970,7 +971,7 @@
         pill.textContent = "정산 송금";
       } else {
         pill.className = "payer-pill " + (it.payer === "jihyun" ? "payer-jihyun" : "payer-sis");
-        pill.textContent = it.payer === "jihyun" ? "지현" : "동생";
+        pill.textContent = it.payer === "jihyun" ? "지현" : "도빙이";
       }
       top.appendChild(pill);
 
@@ -982,7 +983,7 @@
       if (settle) {
         var dir = document.createElement("span");
         dir.className = "dir-tag";
-        dir.textContent = it.payer === "jihyun" ? "지현 → 동생" : "동생 → 지현";
+        dir.textContent = it.payer === "jihyun" ? "지현 → 도빙이" : "도빙이 → 지현";
         top.appendChild(dir);
       }
 
@@ -1083,7 +1084,7 @@
         pill.textContent = "정산 송금";
       } else {
         pill.className = "payer-pill " + (it.payer === "jihyun" ? "payer-jihyun" : "payer-sis");
-        pill.textContent = it.payer === "jihyun" ? "지현" : "동생";
+        pill.textContent = it.payer === "jihyun" ? "지현" : "도빙이";
       }
       top.appendChild(pill);
 
@@ -1095,7 +1096,7 @@
       if (settle) {
         var dir = document.createElement("span");
         dir.className = "dir-tag";
-        dir.textContent = it.payer === "jihyun" ? "지현 → 동생" : "동생 → 지현";
+        dir.textContent = it.payer === "jihyun" ? "지현 → 도빙이" : "도빙이 → 지현";
         top.appendChild(dir);
       }
 
@@ -1117,7 +1118,7 @@
       if (!settle && it.split === "half") {
         var share = document.createElement("div");
         share.className = "item-amt-thb";
-        share.textContent = "동생 몫 " + won(Math.round(krw / 2));
+        share.textContent = "도빙이 몫 " + won(Math.round(krw / 2));
         amts.appendChild(share);
       }
 
@@ -1234,8 +1235,8 @@
   function updateFormLabels() {
     var settle = state.split === "settle";
     els.payerRow.className = "seg-row payer-row" + (settle ? " settle" : "");
-    els.btnPayerJihyun.textContent = settle ? "지현 → 동생 송금" : "지현 결제";
-    els.btnPayerSis.textContent = settle ? "동생 → 지현 송금" : "동생 결제";
+    els.btnPayerJihyun.textContent = settle ? "지현 → 도빙이 송금" : "지현 결제";
+    els.btnPayerSis.textContent = settle ? "도빙이 → 지현 송금" : "도빙이 결제";
     els.titleInput.placeholder = settle ? "예: 숙소비 송금" : "어디서 썼나요?";
     if (!state.busy) els.addBtn.textContent = settle ? "송금 기록 추가" : "기록 추가";
   }
