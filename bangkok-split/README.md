@@ -20,7 +20,8 @@
 
 `GET  ?action=ping` → `{"ok":true,"version":"1.0.0","rate":39}`
 `GET  ?action=list` → `{"ok":true,"rate":39,"usd":1430,"items":[...]}`
-`POST {"action":"add","payer":"jihyun|sis","currency":"THB|KRW|USD","amount":500,"title":"그랩","day":"12/26","split":"half|mine"}`
+`POST {"action":"add","payer":"jihyun|sis","currency":"THB|KRW|USD","amount":500,"title":"그랩","day":"12/26","split":"half|mine|settle"}`
+— 정산 송금은 `split: "mine"` + 제목 `[정산송금]` 접두어(또는 `split: "settle"`, v1.1.0)로 저장하면 공동 지출 합계에는 빠지고 정산액에서만 차감됩니다. 앱의 `정산 송금` 칩은 이 조합으로 보냅니다.
 `POST {"action":"delete","id":"..."}`
 `POST {"action":"setRate","rate":39.5}`
 `POST {"payer":"jihyun","text":"<카드 승인 문자>"}` — 해외결제가 아니면 `{"ok":true,"skipped":true,"reason":"non_overseas"}`

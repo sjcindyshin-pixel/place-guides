@@ -1,13 +1,14 @@
 /**
- * 방콕 정산 동기화  v1.0.0
+ * 방콕 정산 동기화  v1.1.0
  * 방콕 6박 7일(12/26~1/1) 지현·동생 2인 정산용 독립 시트 + 웹 앱 API
  * 시트: 방콕 정산 데이터  (탭: 정산내역, 설정)
+ * v1.1.0: split 'settle'(정산 송금) 저장 지원 — 앱은 하위 호환을 위해 split 'mine' + 제목 '[정산송금]' 접두어로도 보낸다.
  */
 var SHEET_ID = '1ALhO-ImiopqpizDNyfgBQJYMEXwVOBnlLDrBJWqqK9E';
 var TAB_ITEMS = '정산내역';
 var TAB_CONFIG = '설정';
 var HEADER = ['id', 'ts', 'day', 'payer', 'title', 'currency', 'amount', 'krw', 'split', 'source', 'raw'];
-var VERSION = '1.0.0';
+var VERSION = '1.1.0';
 var TZ = 'Asia/Seoul';
 var TRIP_DAYS = ['12/26', '12/27', '12/28', '12/29', '12/30', '12/31', '1/1'];
 var SEED = {
@@ -203,7 +204,8 @@ function addItem_(ss, p) {
   if (!(amount > 0)) return { ok: false, error: 'bad_amount' };
   var title = String(p.title || '').trim() || '지출';
   var day = String(p.day || '').trim() || dayFor_(new Date());
-  var split = (String(p.split || 'half').toLowerCase() === 'mine') ? 'mine' : 'half';
+  var sp = String(p.split || 'half').toLowerCase();
+  var split = (sp === 'mine') ? 'mine' : (sp === 'settle' ? 'settle' : 'half');
   var krw = krwOf_(cur, amount, rate, usd);
   var row = [
     'p_' + Date.now() + '_' + rand_(),

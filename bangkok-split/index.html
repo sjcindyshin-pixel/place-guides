@@ -30,6 +30,8 @@
     --sis-bg: #ccfbf1;
     --danger: #dc2626;
     --danger-bg: #fee2e2;
+    --settle-bg: #e7f4f0;
+    --settle-line: #bfe3da;
     --shadow: 0 2px 10px rgba(30, 28, 24, 0.06);
   }
   @media (prefers-color-scheme: dark) {
@@ -48,6 +50,8 @@
       --sis-bg: #123531;
       --danger: #f87171;
       --danger-bg: #3f1919;
+      --settle-bg: #15302c;
+      --settle-line: #27524a;
       --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
   }
@@ -237,6 +241,7 @@
   .seg-btn.active-jihyun { border-color: var(--jihyun); background: var(--jihyun-bg); color: var(--jihyun); }
   .seg-btn.active-sis { border-color: var(--sis); background: var(--sis-bg); color: var(--sis); }
   .seg-btn.active-plain { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .payer-row.settle .seg-btn { font-size: .84rem; padding-left: .25rem; padding-right: .25rem; letter-spacing: -.02em; white-space: nowrap; }
 
   .amount-wrap { position: relative; margin-bottom: .3rem; }
   .amount-input {
@@ -283,6 +288,7 @@
   }
   .text-input:focus, .select-input:focus { border-color: var(--accent); }
   .split-toggle { display: flex; gap: .4rem; margin-bottom: .75rem; }
+  .split-toggle .chip { flex: 1 1 0; text-align: center; white-space: nowrap; padding-left: .4rem; padding-right: .4rem; }
   .chip {
     border: 1px solid var(--line);
     background: var(--bg);
@@ -334,6 +340,11 @@
     gap: .6rem;
   }
   .item.private { opacity: .78; }
+  .item.settle { background: var(--settle-bg); border-color: var(--settle-line); }
+  .item.settle .item-amt-krw { color: var(--accent); }
+  .settle-pill { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .settle-pill { color: #0b2421; } }
+  .dir-tag { font-size: .76rem; font-weight: 800; color: var(--accent); }
   .item-left { min-width: 0; flex: 1; }
   .item-top { display: flex; align-items: center; gap: .35rem; margin-bottom: .15rem; flex-wrap: wrap; }
   .payer-pill { font-size: .68rem; font-weight: 800; padding: .1rem .5rem; border-radius: 999px; }
@@ -440,7 +451,7 @@
 
   <div class="main-grid">
     <section class="card">
-      <div class="seg-row">
+      <div class="seg-row payer-row" id="payerRow">
         <button type="button" class="seg-btn active-jihyun" id="btnPayerJihyun">지현 결제</button>
         <button type="button" class="seg-btn" id="btnPayerSis">동생 결제</button>
       </div>
@@ -473,6 +484,7 @@
       <div class="split-toggle">
         <button type="button" class="chip active" id="btnSplitHalf">같이 쓴 돈</button>
         <button type="button" class="chip" id="btnSplitMine">내 지출</button>
+        <button type="button" class="chip" id="btnSplitSettle">정산 송금</button>
       </div>
 
       <button type="button" class="submit-btn" id="addBtn">기록 추가</button>
@@ -520,9 +532,9 @@
 
   function initEls() {
     ["rateToggle", "rateEditor", "rateInput", "rateSave", "heroBadge", "heroResult",
-     "statTotal", "statJihyun", "statSis", "btnPayerJihyun", "btnPayerSis", "btnCurrThb",
+     "statTotal", "statJihyun", "statSis", "btnPayerJihyun", "btnPayerSis", "payerRow", "btnCurrThb",
      "btnCurrKrw", "amountInput", "unitTag", "convHint", "titleInput", "daySelect",
-     "btnSplitHalf", "btnSplitMine", "addBtn", "listCount", "itemsList", "statusDot",
+     "btnSplitHalf", "btnSplitMine", "btnSplitSettle", "addBtn", "listCount", "itemsList", "statusDot",
      "statusText", "refreshBtn", "fontMinus", "fontPlus", "toast"].forEach(function (id) {
       els[id] = $(id);
     });
@@ -538,6 +550,20 @@
     if (it.currency === "THB") return Math.round(Number(it.amount) * rate);
     if (it.currency === "USD") return Math.round(Number(it.amount) * usd);
     return Math.round(Number(it.amount));
+  }
+
+  /* ---------- settle ---------- */
+  // 정산 송금은 공동 지출에 더하지 않고 정산액에서만 차감한다.
+  // 구버전 Apps Script는 split을 mine/half로만 저장하므로 제목 접두어도 함께 판별한다.
+  var SETTLE_PREFIX = "[정산송금]";
+  function isSettle(it) {
+    if (!it) return false;
+    if (it.split === "settle") return true;
+    return String(it.title || "").replace(/^\s+/, "").indexOf(SETTLE_PREFIX) === 0;
+  }
+  function plainTitle(it) {
+    var t = String(it.title || "").replace(/^\s*\[정산송금\]\s*/, "");
+    return t || (isSettle(it) ? "송금" : "지출");
   }
 
   /* ---------- toast ---------- */
@@ -657,9 +683,15 @@
   function render() {
     els.rateToggle.textContent = "1฿ = " + state.rate + "원 ✎";
 
-    var total = 0, jihyun = 0, sis = 0, mine = 0;
+    var total = 0, jihyun = 0, sis = 0, mine = 0, settleAdj = 0, settleSum = 0;
     state.items.forEach(function (it) {
       var krw = krwOf(it, state.rate, state.usd);
+      if (isSettle(it)) {
+        settleSum += krw;
+        // sis(동생 → 지현)면 동생이 줄 돈에서 차감, jihyun(지현 → 동생)이면 지현이 줄 돈에서 차감
+        if (it.payer === "sis") settleAdj -= krw; else settleAdj += krw;
+        return;
+      }
       if (it.split === "mine") { mine += krw; return; }
       total += krw;
       if (it.payer === "jihyun") jihyun += krw; else sis += krw;
@@ -669,10 +701,11 @@
     els.statJihyun.textContent = won(jihyun);
     els.statSis.textContent = won(sis);
 
-    var diff = Math.round((jihyun - sis) / 2);
+    var diff = Math.round((jihyun - sis) / 2) + settleAdj;
+    var badge;
     els.heroResult.textContent = "";
     if (diff > 0) {
-      els.heroBadge.textContent = "지금 정산하면";
+      badge = "지금 정산하면";
       var a = document.createElement("span");
       a.textContent = "동생 → 지현 ";
       var b = document.createElement("span");
@@ -681,7 +714,7 @@
       els.heroResult.appendChild(a);
       els.heroResult.appendChild(b);
     } else if (diff < 0) {
-      els.heroBadge.textContent = "지금 정산하면";
+      badge = "지금 정산하면";
       var c = document.createElement("span");
       c.textContent = "지현 → 동생 ";
       var d = document.createElement("span");
@@ -690,10 +723,12 @@
       els.heroResult.appendChild(c);
       els.heroResult.appendChild(d);
     } else {
-      els.heroBadge.textContent = "공동 정산 (1/2 기준)";
+      badge = "공동 정산 (1/2 기준)";
       els.heroResult.textContent = state.items.length ? "딱 맞아요! (0원)" : "기록을 기다리는 중";
     }
-    if (mine > 0) els.heroBadge.textContent += " · 개인 " + won(mine) + " 제외";
+    if (mine > 0) badge += " · 개인 " + won(mine) + " 제외";
+    if (settleSum > 0) badge += " · 송금 " + won(settleSum) + " 반영";
+    els.heroBadge.textContent = badge;
 
     var filtered = state.items.filter(function (it) {
       if (state.filter === "all") return true;
@@ -713,8 +748,9 @@
     }
 
     filtered.forEach(function (it) {
+      var settle = isSettle(it);
       var row = document.createElement("div");
-      row.className = "item" + (it.split === "mine" ? " private" : "");
+      row.className = "item" + (settle ? " settle" : (it.split === "mine" ? " private" : ""));
 
       var left = document.createElement("div");
       left.className = "item-left";
@@ -723,14 +759,26 @@
       top.className = "item-top";
 
       var pill = document.createElement("span");
-      pill.className = "payer-pill " + (it.payer === "jihyun" ? "payer-jihyun" : "payer-sis");
-      pill.textContent = it.payer === "jihyun" ? "지현" : "동생";
+      if (settle) {
+        pill.className = "payer-pill settle-pill";
+        pill.textContent = "정산 송금";
+      } else {
+        pill.className = "payer-pill " + (it.payer === "jihyun" ? "payer-jihyun" : "payer-sis");
+        pill.textContent = it.payer === "jihyun" ? "지현" : "동생";
+      }
       top.appendChild(pill);
 
       var meta = document.createElement("span");
       meta.className = "meta-tag";
-      meta.textContent = it.day + (it.split === "mine" ? " · 개인" : "");
+      meta.textContent = it.day + (!settle && it.split === "mine" ? " · 개인" : "");
       top.appendChild(meta);
+
+      if (settle) {
+        var dir = document.createElement("span");
+        dir.className = "dir-tag";
+        dir.textContent = it.payer === "jihyun" ? "지현 → 동생" : "동생 → 지현";
+        top.appendChild(dir);
+      }
 
       if (it.source === "sms") {
         var src = document.createElement("span");
@@ -741,7 +789,7 @@
 
       var title = document.createElement("div");
       title.className = "item-title";
-      title.textContent = it.title || "지출";
+      title.textContent = settle ? plainTitle(it) : (it.title || "지출");
 
       left.appendChild(top);
       left.appendChild(title);
@@ -806,15 +854,17 @@
     var amt = parseFloat(els.amountInput.value);
     if (isNaN(amt) || amt <= 0) { els.amountInput.focus(); return; }
     if (state.busy) return;
-    var title = (els.titleInput.value || "").trim() || "지출";
+    var settle = state.split === "settle";
+    var rawTitle = (els.titleInput.value || "").trim() || (settle ? "송금" : "지출");
     var payload = {
       action: "add",
       payer: state.payer,
       currency: state.currency,
       amount: amt,
-      title: title,
+      // 구버전 Apps Script와 예전 캐시에서도 공동 지출로 합산되지 않도록 split=mine + [정산송금] 접두어
+      title: settle ? (SETTLE_PREFIX + " " + rawTitle) : rawTitle,
       day: els.daySelect.value,
-      split: state.split
+      split: settle ? "mine" : state.split
     };
     state.busy = true;
     els.addBtn.disabled = true;
@@ -825,16 +875,16 @@
     }).then(function (ok) {
       state.busy = false;
       els.addBtn.disabled = false;
-      els.addBtn.textContent = "기록 추가";
+      updateFormLabels();
       if (!ok) { toast("저장을 확인하지 못했어요"); return; }
       els.amountInput.value = "";
       els.titleInput.value = "";
       els.convHint.textContent = "";
-      toast((payload.currency === "KRW" ? won(amt) : thb(amt)) + " 기록했어요");
+      toast((payload.currency === "KRW" ? won(amt) : thb(amt)) + (settle ? " 송금 기록했어요" : " 기록했어요"));
     }).catch(function () {
       state.busy = false;
       els.addBtn.disabled = false;
-      els.addBtn.textContent = "기록 추가";
+      updateFormLabels();
       setStatus("off", "저장하지 못했어요");
       toast("저장하지 못했어요. 연결을 확인해 주세요");
     });
@@ -876,10 +926,27 @@
     els.unitTag.textContent = c === "THB" ? "฿" : "₩";
     updateConvHint();
   }
+  function updateFormLabels() {
+    var settle = state.split === "settle";
+    els.payerRow.className = "seg-row payer-row" + (settle ? " settle" : "");
+    els.btnPayerJihyun.textContent = settle ? "지현 → 동생 송금" : "지현 결제";
+    els.btnPayerSis.textContent = settle ? "동생 → 지현 송금" : "동생 결제";
+    els.titleInput.placeholder = settle ? "예: 숙소비 송금" : "어디서 썼나요?";
+    if (!state.busy) els.addBtn.textContent = settle ? "송금 기록 추가" : "기록 추가";
+  }
   function setSplit(s) {
+    var prev = state.split;
     state.split = s;
     els.btnSplitHalf.className = "chip" + (s === "half" ? " active" : "");
     els.btnSplitMine.className = "chip" + (s === "mine" ? " active" : "");
+    els.btnSplitSettle.className = "chip" + (s === "settle" ? " active" : "");
+    if (s === "settle" && prev !== "settle") {
+      if (state.currency !== "KRW") { state.currBeforeSettle = state.currency; setCurrency("KRW"); }
+    } else if (s !== "settle" && prev === "settle") {
+      if (state.currBeforeSettle && state.currency === "KRW") setCurrency(state.currBeforeSettle);
+      state.currBeforeSettle = null;
+    }
+    updateFormLabels();
   }
 
   function applyFont(scale) {
@@ -908,6 +975,7 @@
     els.btnCurrKrw.addEventListener("click", function () { setCurrency("KRW"); });
     els.btnSplitHalf.addEventListener("click", function () { setSplit("half"); });
     els.btnSplitMine.addEventListener("click", function () { setSplit("mine"); });
+    els.btnSplitSettle.addEventListener("click", function () { setSplit("settle"); });
     els.amountInput.addEventListener("input", updateConvHint);
     els.addBtn.addEventListener("click", addItem);
     els.titleInput.addEventListener("keydown", function (e) { if (e.key === "Enter") addItem(); });
