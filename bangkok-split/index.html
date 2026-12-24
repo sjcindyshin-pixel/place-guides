@@ -169,6 +169,39 @@
   }
   @media (prefers-color-scheme: dark) { .btn-sm { color: #0b2421; } }
 
+  /* tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .3rem;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: .95rem;
+    padding: .3rem;
+    margin-bottom: .85rem;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    border-radius: .7rem;
+    padding: .62rem .4rem;
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .12s ease, color .12s ease;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(30, 28, 24, .18);
+  }
+  @media (prefers-color-scheme: dark) { .tab-btn.active { color: #0b2421; } }
+  .tab-panel[hidden] { display: none; }
+
   /* hero */
   .hero {
     background: var(--surface);
@@ -377,6 +410,83 @@
     border-radius: .85rem;
   }
 
+  /* 숙소 · 전체 탭 */
+  .trip-bal-label { font-size: .76rem; font-weight: 700; color: var(--muted); margin-bottom: .1rem; }
+  .hero-trip .hero-result { margin-bottom: 0; }
+  .trip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+    border-top: 1px dashed var(--line);
+    padding-top: .75rem;
+    margin-top: .8rem;
+  }
+  .stat-sub {
+    font-size: .68rem;
+    line-height: 1.3;
+    color: var(--muted);
+    margin-top: .12rem;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+  }
+  .tally {
+    margin-top: .8rem;
+    border-top: 1px dashed var(--line);
+    padding-top: .2rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .tally-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: .5rem;
+    row-gap: .05rem;
+    align-items: baseline;
+    padding: .5rem .1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .tally-label { font-size: .84rem; font-weight: 700; }
+  .tally-amt {
+    font-size: .92rem;
+    font-weight: 800;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    white-space: nowrap;
+    text-align: right;
+  }
+  .tally-bal {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem;
+    font-size: .76rem;
+    color: var(--muted);
+  }
+  .tally-bal strong {
+    color: var(--ink);
+    font-weight: 800;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .tally-row.sum {
+    margin-top: .4rem;
+    border-bottom: none;
+    background: var(--accent-soft);
+    border-radius: .7rem;
+    padding: .55rem .65rem;
+  }
+  .tally-row.sum .tally-amt { color: var(--accent); }
+  .stay-head { font-size: .98rem; font-weight: 800; }
+  .stay-state {
+    font-size: .74rem;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: .18rem .6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
   /* toast */
   .toast {
     position: fixed;
@@ -422,6 +532,11 @@
     <button type="button" class="refresh" id="refreshBtn">새로고침</button>
   </div>
 
+  <div class="tabs" role="tablist" aria-label="정산 화면">
+    <button type="button" class="tab-btn active" id="tabActive" role="tab" aria-selected="true" aria-controls="panelActive">정산 수첩</button>
+    <button type="button" class="tab-btn" id="tabStay" role="tab" aria-selected="false" aria-controls="panelStay">숙소 · 전체</button>
+  </div>
+
   <div class="rate-editor" id="rateEditor">
     <label for="rateInput">적용 환율 (1바트당 원)</label>
     <div class="rate-editor-right">
@@ -430,6 +545,7 @@
     </div>
   </div>
 
+  <div class="tab-panel" id="panelActive" role="tabpanel" aria-labelledby="tabActive">
   <section class="hero" aria-live="polite">
     <span class="hero-badge" id="heroBadge">공동 정산 (1/2 기준)</span>
     <p class="hero-result" id="heroResult">정산 계산 중…</p>
@@ -502,6 +618,59 @@
       <div class="items" id="itemsList"></div>
     </section>
   </div>
+  </div>
+
+  <div class="tab-panel" id="panelStay" role="tabpanel" aria-labelledby="tabStay" hidden>
+    <section class="hero hero-trip" aria-live="polite">
+      <span class="hero-badge">숙소 포함 전체 · 1/2 기준</span>
+      <div class="trip-bal-label">현재 정산 잔액</div>
+      <p class="hero-result" id="tripBalance">정산 계산 중…</p>
+      <div class="trip-grid">
+        <div class="stat">
+          <div class="stat-label">전체 공동 지출 총합</div>
+          <div class="stat-val" id="tripTotal">0원</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">지현 결제 총합</div>
+          <div class="stat-val" id="tripJihyun">0원</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">동생 결제 총합</div>
+          <div class="stat-val" id="tripSis">0원</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">숙소 마감 송금</div>
+          <div class="stat-val" id="tripStaySettle">0원</div>
+          <div class="stat-sub" id="tripStaySettleSub"></div>
+        </div>
+      </div>
+      <div class="tally">
+        <div class="tally-row">
+          <div class="tally-label">숙소 (마감)</div>
+          <div class="tally-amt" id="tallyStayAmt">0원</div>
+          <div class="tally-bal"><span>잔액</span><strong id="tallyStayBal">0원</strong></div>
+        </div>
+        <div class="tally-row">
+          <div class="tally-label">현재 수첩 지출</div>
+          <div class="tally-amt" id="tallyActiveAmt">0원</div>
+          <div class="tally-bal"><span>잔액</span><strong id="tallyActiveBal">0원</strong></div>
+        </div>
+        <div class="tally-row sum">
+          <div class="tally-label">전체 합계</div>
+          <div class="tally-amt" id="tallyAllAmt">0원</div>
+          <div class="tally-bal"><span>잔액</span><strong id="tallyAllBal">0원</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="list-head">
+        <div class="stay-head">숙소 정산</div>
+        <div class="stay-state" id="stayState">마감 완료 · 0원</div>
+      </div>
+      <div class="items" id="stayList"></div>
+    </section>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -512,11 +681,19 @@
   var FONT_KEY = "bkk_split_font";
   var SEED_ID = "seed_stay";
 
+  // 마감(잔액 0원) 완료된 숙소 정산 3건 — 활성 시트에서는 분리 보관, 이 탭에서만 표시
+  var STAY_ITEMS = [
+    { id: "seed_stay", ts: 1797475797314, day: "사전", payer: "jihyun", title: "숙소 6박 (패밀리 스위트 통로)", currency: "KRW", amount: 693161, krw: 693161, split: "half", source: "seed", raw: "" },
+    { id: "stay_transfer", ts: 1798080612705, day: "사전", payer: "sis", title: "[정산송금] 숙소비 송금 완료", currency: "KRW", amount: 300000, krw: 300000, split: "mine", source: "manual", raw: "" },
+    { id: "stay_adjust", ts: 1798080615304, day: "사전", payer: "sis", title: "[정산송금] 숙소비 차액 마감 조정 (30만 원 마감)", currency: "KRW", amount: 46581, krw: 46581, split: "mine", source: "manual", raw: "" }
+  ];
+
   var state = {
     items: [],
     rate: 39,
     usd: 1430,
     filter: "all",
+    tab: "active",
     payer: "jihyun",
     currency: "THB",
     split: "half",
@@ -535,7 +712,10 @@
      "statTotal", "statJihyun", "statSis", "btnPayerJihyun", "btnPayerSis", "payerRow", "btnCurrThb",
      "btnCurrKrw", "amountInput", "unitTag", "convHint", "titleInput", "daySelect",
      "btnSplitHalf", "btnSplitMine", "btnSplitSettle", "addBtn", "listCount", "itemsList", "statusDot",
-     "statusText", "refreshBtn", "fontMinus", "fontPlus", "toast"].forEach(function (id) {
+     "statusText", "refreshBtn", "fontMinus", "fontPlus", "toast",
+     "tabActive", "tabStay", "panelActive", "panelStay", "tripBalance", "tripTotal", "tripJihyun",
+     "tripSis", "tripStaySettle", "tripStaySettleSub", "tallyStayAmt", "tallyStayBal", "tallyActiveAmt",
+     "tallyActiveBal", "tallyAllAmt", "tallyAllBal", "stayState", "stayList"].forEach(function (id) {
       els[id] = $(id);
     });
   }
@@ -564,6 +744,41 @@
   function plainTitle(it) {
     var t = String(it.title || "").replace(/^\s*\[정산송금\]\s*/, "");
     return t || (isSettle(it) ? "송금" : "지출");
+  }
+
+  function summarize(items) {
+    var s = { total: 0, jihyun: 0, sis: 0, mine: 0, settleAdj: 0, settleSum: 0, settleItems: [] };
+    items.forEach(function (it) {
+      var krw = krwOf(it, state.rate, state.usd);
+      if (isSettle(it)) {
+        s.settleSum += krw;
+        s.settleItems.push({ item: it, krw: krw });
+        // sis(동생 → 지현)면 동생이 줄 돈에서 차감, jihyun(지현 → 동생)이면 지현이 줄 돈에서 차감
+        if (it.payer === "sis") s.settleAdj -= krw; else s.settleAdj += krw;
+        return;
+      }
+      if (it.split === "mine") { s.mine += krw; return; }
+      s.total += krw;
+      if (it.payer === "jihyun") s.jihyun += krw; else s.sis += krw;
+    });
+    s.diff = Math.round((s.jihyun - s.sis) / 2) + s.settleAdj;
+    return s;
+  }
+  function balanceText(d) {
+    if (d > 0) return "동생 → 지현 " + won(d);
+    if (d < 0) return "지현 → 동생 " + won(Math.abs(d));
+    return "0원";
+  }
+  function fillBalance(el, diff) {
+    el.textContent = "";
+    if (diff === 0) { el.textContent = "딱 맞아요! (0원)"; return; }
+    var dir = document.createElement("span");
+    dir.textContent = diff > 0 ? "동생 → 지현 " : "지현 → 동생 ";
+    var num = document.createElement("span");
+    num.className = "num";
+    num.textContent = won(Math.abs(diff));
+    el.appendChild(dir);
+    el.appendChild(num);
   }
 
   /* ---------- toast ---------- */
@@ -683,25 +898,14 @@
   function render() {
     els.rateToggle.textContent = "1฿ = " + state.rate + "원 ✎";
 
-    var total = 0, jihyun = 0, sis = 0, mine = 0, settleAdj = 0, settleSum = 0;
-    state.items.forEach(function (it) {
-      var krw = krwOf(it, state.rate, state.usd);
-      if (isSettle(it)) {
-        settleSum += krw;
-        // sis(동생 → 지현)면 동생이 줄 돈에서 차감, jihyun(지현 → 동생)이면 지현이 줄 돈에서 차감
-        if (it.payer === "sis") settleAdj -= krw; else settleAdj += krw;
-        return;
-      }
-      if (it.split === "mine") { mine += krw; return; }
-      total += krw;
-      if (it.payer === "jihyun") jihyun += krw; else sis += krw;
-    });
+    var sum = summarize(state.items);
+    var total = sum.total, jihyun = sum.jihyun, sis = sum.sis, mine = sum.mine, settleSum = sum.settleSum;
 
     els.statTotal.textContent = won(total);
     els.statJihyun.textContent = won(jihyun);
     els.statSis.textContent = won(sis);
 
-    var diff = Math.round((jihyun - sis) / 2) + settleAdj;
+    var diff = sum.diff;
     var badge;
     els.heroResult.textContent = "";
     if (diff > 0) {
@@ -729,6 +933,8 @@
     if (mine > 0) badge += " · 개인 " + won(mine) + " 제외";
     if (settleSum > 0) badge += " · 송금 " + won(settleSum) + " 반영";
     els.heroBadge.textContent = badge;
+
+    renderTrip(sum);
 
     var filtered = state.items.filter(function (it) {
       if (state.filter === "all") return true;
@@ -832,6 +1038,105 @@
       row.appendChild(right);
       els.itemsList.appendChild(row);
     });
+  }
+
+  /* ---------- 숙소 · 전체 탭 ---------- */
+  function renderTrip(active) {
+    var stay = summarize(STAY_ITEMS);
+    var allTotal = stay.total + active.total;
+    var allJihyun = stay.jihyun + active.jihyun;
+    var allSis = stay.sis + active.sis;
+    var allDiff = stay.diff + active.diff;
+
+    fillBalance(els.tripBalance, active.diff);
+    els.tripTotal.textContent = won(allTotal);
+    els.tripJihyun.textContent = won(allJihyun);
+    els.tripSis.textContent = won(allSis);
+    els.tripStaySettle.textContent = won(stay.settleSum);
+    els.tripStaySettleSub.textContent = stay.settleItems.map(function (x) {
+      return won(x.krw) + (/조정/.test(plainTitle(x.item)) ? " 마감 조정" : " 송금");
+    }).join(" + ");
+
+    els.tallyStayAmt.textContent = won(stay.total);
+    els.tallyStayBal.textContent = balanceText(stay.diff);
+    els.tallyActiveAmt.textContent = won(active.total);
+    els.tallyActiveBal.textContent = balanceText(active.diff);
+    els.tallyAllAmt.textContent = won(allTotal);
+    els.tallyAllBal.textContent = balanceText(allDiff);
+    els.stayState.textContent = stay.diff === 0 ? "마감 완료 · 0원" : "잔액 " + balanceText(stay.diff);
+
+    els.stayList.textContent = "";
+    STAY_ITEMS.forEach(function (it) {
+      var settle = isSettle(it);
+      var krw = krwOf(it, state.rate, state.usd);
+      var row = document.createElement("div");
+      row.className = "item" + (settle ? " settle" : "");
+
+      var left = document.createElement("div");
+      left.className = "item-left";
+      var top = document.createElement("div");
+      top.className = "item-top";
+
+      var pill = document.createElement("span");
+      if (settle) {
+        pill.className = "payer-pill settle-pill";
+        pill.textContent = "정산 송금";
+      } else {
+        pill.className = "payer-pill " + (it.payer === "jihyun" ? "payer-jihyun" : "payer-sis");
+        pill.textContent = it.payer === "jihyun" ? "지현" : "동생";
+      }
+      top.appendChild(pill);
+
+      var meta = document.createElement("span");
+      meta.className = "meta-tag";
+      meta.textContent = it.day;
+      top.appendChild(meta);
+
+      if (settle) {
+        var dir = document.createElement("span");
+        dir.className = "dir-tag";
+        dir.textContent = it.payer === "jihyun" ? "지현 → 동생" : "동생 → 지현";
+        top.appendChild(dir);
+      }
+
+      var title = document.createElement("div");
+      title.className = "item-title";
+      title.textContent = settle ? plainTitle(it) : (it.title || "지출");
+
+      left.appendChild(top);
+      left.appendChild(title);
+
+      var right = document.createElement("div");
+      right.className = "item-right";
+      var amts = document.createElement("div");
+      var krwEl = document.createElement("div");
+      krwEl.className = "item-amt-krw";
+      krwEl.textContent = won(krw);
+      amts.appendChild(krwEl);
+
+      if (!settle && it.split === "half") {
+        var share = document.createElement("div");
+        share.className = "item-amt-thb";
+        share.textContent = "동생 몫 " + won(Math.round(krw / 2));
+        amts.appendChild(share);
+      }
+
+      right.appendChild(amts);
+      row.appendChild(left);
+      row.appendChild(right);
+      els.stayList.appendChild(row);
+    });
+  }
+
+  function setTab(tab) {
+    var stay = tab === "stay";
+    state.tab = stay ? "stay" : "active";
+    els.tabActive.className = "tab-btn" + (stay ? "" : " active");
+    els.tabStay.className = "tab-btn" + (stay ? " active" : "");
+    els.tabActive.setAttribute("aria-selected", stay ? "false" : "true");
+    els.tabStay.setAttribute("aria-selected", stay ? "true" : "false");
+    els.panelActive.hidden = stay;
+    els.panelStay.hidden = !stay;
   }
 
   /* ---------- actions ---------- */
@@ -969,6 +1274,8 @@
   }
 
   function bind() {
+    els.tabActive.addEventListener("click", function () { setTab("active"); });
+    els.tabStay.addEventListener("click", function () { setTab("stay"); });
     els.btnPayerJihyun.addEventListener("click", function () { setPayer("jihyun"); });
     els.btnPayerSis.addEventListener("click", function () { setPayer("sis"); });
     els.btnCurrThb.addEventListener("click", function () { setCurrency("THB"); });
@@ -1023,6 +1330,7 @@
     } catch (e) {}
     applyFont(state.font);
     els.daySelect.value = defaultDay();
+    setTab("active");
     bind();
     if (loadCache()) render();
     sync();
