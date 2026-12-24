@@ -1,0 +1,25 @@
+{
+  "name": "방콕 짐 체크리스트",
+  "short_name": "방콕 짐 체크",
+  "description": "방콕 6박 7일 짐 챙기기 체크리스트",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E86BD",
+  "theme_color": "#0E86BD",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png?v=20261224",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png?v=20261224",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
