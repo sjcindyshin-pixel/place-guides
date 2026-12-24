@@ -10,9 +10,9 @@
 <meta name="theme-color" content="#0E86BD">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B2531">
 <title>방콕 짐 체크리스트</title>
-<link rel="manifest" href="./manifest.json?v=20261224">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261224">
-<link rel="icon" type="image/png" href="./apple-touch-icon.png?v=20261224">
+<link rel="manifest" href="./manifest.json?v=20261225">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261225">
+<link rel="icon" type="image/png" href="./apple-touch-icon.png?v=20261225">
 <style>
   :root {
     --ground: #F3F6F9;
@@ -33,6 +33,18 @@
     --hero-b: #0E86BD;
     --hero-c: #096285;
     --topbg: rgba(243, 246, 249, 0.86);
+    --hl-bg-a: #FFF6B0;
+    --hl-bg-b: #FDE878;
+    --hl-ink: #2A2100;
+    --hl-ink-soft: #5E4B00;
+    --hl-edge: rgba(190, 145, 0, 0.38);
+    --hl-warn: #A82024;
+    --hl-tip: #7A4B00;
+    --hl-checked-ink: #5B4E1C;
+    --hl-btn-bg: #FDE878;
+    --hl-btn-ink: #6B4E00;
+    --hl-btn-ring: rgba(190, 145, 0, 0.5);
+    --hl-swatch: #FDE878;
     --scale: 1;
   }
   @media (prefers-color-scheme: dark) {
@@ -55,6 +67,18 @@
       --hero-b: #0B6D97;
       --hero-c: #06455F;
       --topbg: rgba(14, 19, 24, 0.86);
+      --hl-bg-a: #4A3F12;
+      --hl-bg-b: #3E3510;
+      --hl-ink: #FFF6C9;
+      --hl-ink-soft: #E2D49B;
+      --hl-edge: rgba(250, 204, 21, 0.34);
+      --hl-warn: #FF9C9E;
+      --hl-tip: #FFD27A;
+      --hl-checked-ink: #CFC592;
+      --hl-btn-bg: rgba(250, 204, 21, 0.22);
+      --hl-btn-ink: #FFD966;
+      --hl-btn-ring: rgba(250, 204, 21, 0.45);
+      --hl-swatch: #E6C643;
     }
   }
 
@@ -255,8 +279,19 @@
     cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
     box-shadow: inset 0 0 0 1px var(--line);
     transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  }
+  .chip-swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 6px;
+    background: var(--hl-swatch);
+    box-shadow: inset 0 0 0 1px var(--hl-edge);
   }
   .chip.active {
     background: var(--key);
@@ -411,7 +446,7 @@
   .row {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 9px;
     min-height: 50px;
     padding: 8px 5px;
     border-radius: 12px;
@@ -424,9 +459,14 @@
 
   .chk-wrap {
     position: relative;
-    width: 25px;
-    height: 25px;
+    width: 44px;
+    height: 44px;
+    margin: -10px -9px -10px -10px;
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
   }
   .chk {
     appearance: none;
@@ -460,50 +500,84 @@
   .chk-icon .glyph { width: 16px; height: 16px; }
 
   .row-body {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
     flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 1px;
+    padding: 4px 8px;
+    margin: -4px 0;
+    border-radius: 10px;
+    transition: background 140ms ease-out, box-shadow 140ms ease-out;
+  }
+  .row-body.hl {
+    background: linear-gradient(180deg, var(--hl-bg-a) 0%, var(--hl-bg-b) 100%);
+    box-shadow: inset 0 0 0 1px var(--hl-edge);
   }
   .row-name {
     font-size: calc(15px * var(--scale));
     font-weight: 600;
     color: var(--text);
     line-height: 1.36;
-    transition: opacity 140ms ease-out;
+    transition: opacity 140ms ease-out, color 140ms ease-out;
   }
   .row-note {
     font-size: calc(12.5px * var(--scale));
     color: var(--quiet);
     line-height: 1.38;
+    transition: color 140ms ease-out;
   }
   .row-note.warn { color: var(--red); font-weight: 700; }
   .row-note.tip { color: var(--amber); font-weight: 600; }
+  .row-body.hl .row-name { color: var(--hl-ink); }
+  .row-body.hl .row-note { color: var(--hl-ink-soft); }
+  .row-body.hl .row-note.warn { color: var(--hl-warn); }
+  .row-body.hl .row-note.tip { color: var(--hl-tip); }
   .row.checked .row-name {
     color: var(--quiet);
     text-decoration: line-through;
     opacity: 0.72;
   }
   .row.checked .row-note { opacity: 0.5; }
+  .row.checked .row-body.hl .row-name { color: var(--hl-checked-ink); opacity: 0.9; }
+  .row.checked .row-body.hl .row-note { opacity: 0.78; }
 
-  .del-btn {
+  .icon-btn {
     appearance: none;
     border: 0;
     background: transparent;
     color: var(--quiet);
     width: 44px;
     height: 44px;
-    margin-right: -6px;
     border-radius: 12px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
-    transition: transform 120ms ease-out, opacity 120ms ease-out;
+    transition: transform 120ms ease-out, opacity 120ms ease-out, background 140ms ease-out, color 140ms ease-out;
   }
+  .icon-btn:active { transform: scale(0.92); opacity: 0.6; }
+  .hl-btn { margin: 0 -4px; }
+  .hl-btn[aria-pressed="true"] {
+    background: var(--hl-btn-bg);
+    color: var(--hl-btn-ink);
+    box-shadow: inset 0 0 0 1px var(--hl-btn-ring);
+  }
+  .hl-btn .glyph { width: 19px; height: 19px; }
+  .del-btn { margin-right: -6px; }
   .del-btn:active { transform: scale(0.92); opacity: 0.6; }
+  .row-body:focus-visible, .icon-btn:focus-visible, .chk:focus-visible {
+    outline: 2px solid var(--key);
+    outline-offset: 2px;
+  }
 
   .empty {
     text-align: center;
@@ -535,6 +609,7 @@
   <symbol id="g-tech" viewBox="0 0 24 24"><rect x="2.5" y="7" width="16" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M21.5 11v2M11.2 9.2l-2.3 3.1h3l-2.2 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="g-prep" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="g-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.8" cy="7.8" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="g-marker" viewBox="0 0 24 24"><path d="M14.8 3.7a2 2 0 0 1 2.8 0l2.7 2.7a2 2 0 0 1 0 2.8L11.2 18.3 5.5 19.5l1.2-5.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 5.9l5.5 5.5M5.5 19.7h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>
 
 <header class="topbar">
@@ -562,6 +637,7 @@
       <button type="button" class="chip active" data-filter="all" role="tab" aria-selected="true">전체</button>
       <button type="button" class="chip" data-filter="todo" role="tab" aria-selected="false">안 챙긴 것</button>
       <button type="button" class="chip" data-filter="done" role="tab" aria-selected="false">챙긴 것</button>
+      <button type="button" class="chip" data-filter="hl" role="tab" aria-selected="false"><span class="chip-swatch" aria-hidden="true"></span>노란 표시</button>
     </div>
     <div class="reset-wrap">
       <button type="button" class="ghost-btn" id="resetBtn">
@@ -580,7 +656,7 @@
   </form>
 
   <div class="grid" id="grid"></div>
-  <div class="foot">체크는 이 기기에만 저장돼요</div>
+  <div class="foot">체크·노란 표시는 이 기기에만 저장돼요</div>
 </main>
 
 <script>
@@ -589,6 +665,7 @@
 
   var PREFIX = "bkk_pack_web_";
   var CUSTOM_PREFIX = "bkk_pack_web_custom_";
+  var HL_PREFIX = "bkk_pack_web_hl_";
   var SCALE_KEY = "bkk_pack_web_scale";
   var FILTER_KEY = "bkk_pack_web_filter";
 
@@ -682,7 +759,7 @@
 
   var currentFilter = "all";
   var savedFilter = storeGet(FILTER_KEY);
-  if (savedFilter === "all" || savedFilter === "todo" || savedFilter === "done") currentFilter = savedFilter;
+  if (savedFilter === "all" || savedFilter === "todo" || savedFilter === "done" || savedFilter === "hl") currentFilter = savedFilter;
 
   var resetArmed = false;
   var resetTimer = null;
@@ -697,6 +774,11 @@
   function setChecked(id, val) {
     if (val) storeSet(PREFIX + id, "1");
     else storeDel(PREFIX + id);
+  }
+  function isHighlighted(id) { return storeGet(HL_PREFIX + id) === "1"; }
+  function setHighlighted(id, val) {
+    if (val) storeSet(HL_PREFIX + id, "1");
+    else storeDel(HL_PREFIX + id);
   }
 
   function getCustomItems() {
@@ -736,7 +818,7 @@
     track.setAttribute("aria-valuenow", String(pct));
     var note = document.getElementById("doneNote");
     if (total > 0 && done === total) note.textContent = "다 챙기셨어요! 방콕 조심히 다녀오세요.";
-    else if (done === 0) note.textContent = "항목을 누르면 바로 체크돼요.";
+    else if (done === 0) note.textContent = "체크박스로 챙김 · 글자는 노란 표시";
     else note.textContent = (total - done) + "개 남았어요.";
   }
 
@@ -775,6 +857,7 @@
         var c = isChecked(it.id);
         if (currentFilter === "todo") return !c;
         if (currentFilter === "done") return c;
+        if (currentFilter === "hl") return isHighlighted(it.id);
         return true;
       });
       if (filtered.length === 0) return;
@@ -804,70 +887,85 @@
 
       filtered.forEach(function (it) {
         var checked = isChecked(it.id);
+        var highlighted = isHighlighted(it.id);
         var row = document.createElement("div");
-        row.className = "row" + (checked ? " checked" : "");
-        row.setAttribute("role", "checkbox");
-        row.setAttribute("aria-checked", checked ? "true" : "false");
-        row.setAttribute("tabindex", "0");
+        row.className = "row" + (checked ? " checked" : "") + (highlighted ? " hl" : "");
         row.dataset.id = it.id;
 
-        var chkWrap = document.createElement("div");
+        var chkWrap = document.createElement("label");
         chkWrap.className = "chk-wrap";
         var input = document.createElement("input");
         input.type = "checkbox";
         input.className = "chk";
         input.checked = checked;
-        input.tabIndex = -1;
-        input.setAttribute("aria-hidden", "true");
+        input.setAttribute("aria-label", it.name + " 챙기기");
         var iconSpan = document.createElement("span");
         iconSpan.className = "chk-icon";
         iconSpan.appendChild(makeGlyph("g-check"));
         chkWrap.appendChild(input);
         chkWrap.appendChild(iconSpan);
 
-        var body = document.createElement("div");
-        body.className = "row-body";
-        var nameEl = document.createElement("div");
+        var body = document.createElement("button");
+        body.type = "button";
+        body.className = "row-body" + (highlighted ? " hl" : "");
+        body.setAttribute("aria-pressed", highlighted ? "true" : "false");
+        var nameEl = document.createElement("span");
         nameEl.className = "row-name";
         nameEl.textContent = it.name;
         body.appendChild(nameEl);
         if (it.note) {
-          var noteEl = document.createElement("div");
+          var noteEl = document.createElement("span");
           noteEl.className = "row-note" + (it.tone ? " " + it.tone : "");
           noteEl.textContent = it.note;
           body.appendChild(noteEl);
         }
 
-        row.appendChild(chkWrap);
-        row.appendChild(body);
+        var hlBtn = document.createElement("button");
+        hlBtn.type = "button";
+        hlBtn.className = "icon-btn hl-btn";
+        hlBtn.setAttribute("aria-label", it.name + " 노란 표시");
+        hlBtn.setAttribute("aria-pressed", highlighted ? "true" : "false");
+        hlBtn.appendChild(makeGlyph("g-marker"));
 
-        function toggle() {
-          var next = !isChecked(it.id);
-          setChecked(it.id, next);
+        function toggleCheck() {
+          setChecked(it.id, !isChecked(it.id));
           render();
         }
+        function toggleHighlight() {
+          setHighlighted(it.id, !isHighlighted(it.id));
+          render();
+        }
+
+        chkWrap.addEventListener("click", function (ev) { ev.stopPropagation(); });
+        input.addEventListener("change", toggleCheck);
+        hlBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          toggleHighlight();
+        });
+
+        row.appendChild(chkWrap);
+        row.appendChild(body);
+        row.appendChild(hlBtn);
 
         if (it.custom) {
           var del = document.createElement("button");
           del.type = "button";
-          del.className = "del-btn";
+          del.className = "icon-btn del-btn";
           del.setAttribute("aria-label", it.name + " 삭제");
           del.appendChild(makeGlyph("g-trash"));
           del.addEventListener("click", function (ev) {
             ev.stopPropagation();
             storeDel(it.rawKey);
             storeDel(PREFIX + it.id);
+            storeDel(HL_PREFIX + it.id);
             render();
           });
           row.appendChild(del);
         }
 
-        row.addEventListener("click", toggle);
-        row.addEventListener("keydown", function (ev) {
-          if (ev.key === " " || ev.key === "Enter") {
-            ev.preventDefault();
-            toggle();
-          }
+        row.addEventListener("click", function (ev) {
+          if (ev.target.closest && ev.target.closest(".chk-wrap, .hl-btn, .del-btn")) return;
+          toggleHighlight();
         });
 
         list.appendChild(row);
@@ -882,6 +980,7 @@
       empty.className = "empty";
       if (currentFilter === "todo") empty.textContent = "남은 항목이 없어요. 준비 끝!";
       else if (currentFilter === "done") empty.textContent = "아직 체크한 항목이 없어요.";
+      else if (currentFilter === "hl") empty.textContent = "노란 표시한 항목이 없어요.";
       else empty.textContent = "항목이 없어요.";
       grid.appendChild(empty);
     }
@@ -917,7 +1016,7 @@
     var key = CUSTOM_PREFIX + Date.now();
     storeSet(key, val);
     input.value = "";
-    if (currentFilter === "done") {
+    if (currentFilter === "done" || currentFilter === "hl") {
       currentFilter = "all";
       storeSet(FILTER_KEY, "all");
     }
