@@ -10,9 +10,9 @@
 <meta name="theme-color" content="#0E86BD">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B2531">
 <title>방콕 짐 체크리스트</title>
-<link rel="manifest" href="./manifest.json?v=20261225">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261225">
-<link rel="icon" type="image/png" href="./apple-touch-icon.png?v=20261225">
+<link rel="manifest" href="./manifest.json?v=20261225b">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261225b">
+<link rel="icon" type="image/png" href="./apple-touch-icon.png?v=20261225b">
 <style>
   :root {
     --ground: #F3F6F9;
@@ -536,10 +536,13 @@
   }
   .row-note.warn { color: var(--red); font-weight: 700; }
   .row-note.tip { color: var(--amber); font-weight: 600; }
+  .row-note.denom { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .row-note.denom .dm { white-space: nowrap; }
   .row-body.hl .row-name { color: var(--hl-ink); }
   .row-body.hl .row-note { color: var(--hl-ink-soft); }
   .row-body.hl .row-note.warn { color: var(--hl-warn); }
   .row-body.hl .row-note.tip { color: var(--hl-tip); }
+  .row-body.hl .row-note.denom { color: var(--hl-ink); }
   .row.checked .row-name {
     color: var(--quiet);
     text-decoration: line-through;
@@ -682,7 +685,7 @@
         { id: "doc_stay", name: "숙소 영수증 · 주소 메모", note: "체크인 14:00 이후 (오프라인 캡처 추천)" },
         { id: "doc_tw", name: "트래블월렛 실물 카드", note: "바트 충전 · 현지 결제 시 THB 선택" },
         { id: "doc_card", name: "비상용 신용카드", note: "해외 결제 가능 카드 1장 이상" },
-        { id: "doc_cash", name: "태국 현금 4,000~6,000바트", note: "100바트 소액권 섞어서 (ATM 수수료 건당 220바트)" }
+        { id: "doc_cash", name: "태국 현금 1인 6,000바트", note: "5만 원권 5장(25만 원) → BKK 지하 B1층 환전 · ATM 수수료 Visa 250฿ / Master 350฿", denom: "1,000฿×3 · 500฿×2 · 100฿×15 · 50฿×6 · 20฿×10", tip: "소액권 없으면 100฿ 위주로 요청 (볼트 통행료·노포·팁)" }
       ]
     },
     {
@@ -918,6 +921,25 @@
           noteEl.className = "row-note" + (it.tone ? " " + it.tone : "");
           noteEl.textContent = it.note;
           body.appendChild(noteEl);
+        }
+        if (it.denom) {
+          var denomEl = document.createElement("span");
+          denomEl.className = "row-note denom";
+          var parts = it.denom.split(" · ");
+          parts.forEach(function (part, idx) {
+            var tok = document.createElement("span");
+            tok.className = "dm";
+            tok.textContent = part + (idx < parts.length - 1 ? " ·" : "");
+            denomEl.appendChild(tok);
+            if (idx < parts.length - 1) denomEl.appendChild(document.createTextNode(" "));
+          });
+          body.appendChild(denomEl);
+        }
+        if (it.tip) {
+          var tipEl = document.createElement("span");
+          tipEl.className = "row-note tip";
+          tipEl.textContent = it.tip;
+          body.appendChild(tipEl);
         }
 
         var hlBtn = document.createElement("button");
