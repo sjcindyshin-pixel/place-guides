@@ -120,6 +120,16 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .trw.walk .far span{color:#4b7a56}
 .trw.long .far span{color:#8a6320}
 .trw.home .far span{color:#5b4a8a}
+/* 🚇 일정 사이 이동 — 구글 지도 대중교통(BTS) 경로 열기 (한 줄 링크, 탭 영역 34px, 연한 파랑·초록) */
+.trw .trg{display:inline-flex;align-items:center;gap:5px;min-height:34px;max-width:100%;box-sizing:border-box;
+ margin:4px 0 0;padding:4px 10px;border-radius:10px;background:#e8f4fc;border:1px solid #c6e0f5;
+ color:#145b91;font-size:calc(12.5px*var(--fs));font-weight:800;letter-spacing:-.2px;line-height:1.15;
+ text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.trw .trg:active{background:#d9ebfa}
+.trw .trg .trgm{display:inline-block;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.trw .trg .trgo{flex:none;padding-left:6px;border-left:1px solid #b6d6ef;color:#1c6b40;font-weight:900}
+.trw.walk .trg{background:#eaf6ee;border-color:#c9e6d2;color:#25633a}
+.trw.walk .trg .trgo{border-left-color:#b5dcc2}
 .bd{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .ent.fix .bd{background:#e9ecf1;border-color:#dfe3ea}
 .ent.off .bd{opacity:.55}
@@ -1255,22 +1265,44 @@ function faresHTML(t) {
   }
   return '<div class="far" data-nokrw>' + rows + '</div>';
 }
+/* 🚇 대중교통(BTS) 구글 지도 길찾기 링크 — 지금 화면의 앞 일정 → 뒤 일정 좌표(ll)로 매번 새로 만든다.
+   순서 변경(▲▼·드래그)·2순위 켜기/끄기·다른 날로 이동·삭제 뒤 다시 그릴 때마다 이 값도 함께 바뀐다. */
+function transitPoint(ll, o) {
+  return (ll && ll.length === 2) ? ll[0] + ',' + ll[1]
+    : encodeURIComponent(String((o && o.name) || '') + ' Bangkok');
+}
+function transitLinkHTML(a, b) {
+  const la = llOf(a && a.o), lb = llOf(b && b.o);
+  if (la && lb && kmBetween(la, lb) < 0.03) return '';        /* 같은 자리(0m) — 대중교통 경로를 달지 않는다 */
+  const nmA = (a && a.o && a.o.name) || '', nmB = (b && b.o && b.o.name) || '';
+  const url = 'https://www.google.com/maps/dir/?api=1&origin=' + transitPoint(la, a && a.o) +
+    '&destination=' + transitPoint(lb, b && b.o) + '&travelmode=transit';
+  return '<a class="trg" href="' + esc(url) + '" target="_blank" rel="noopener" data-trg="1" data-from="' +
+    esc(nmA) + '" data-to="' + esc(nmB) + '" aria-label="' +
+    esc('대중교통(BTS) 경로 구글 지도에서 열기: ' + nmA + ' → ' + nmB) + '">' +
+    '<span class="trgm"><span aria-hidden="true">🚇</span> BTS·대중교통</span>' +
+    '<span class="trgo">구글 지도 ↗</span></a>';
+}
 function travelHTML(a, b) {
   const t = travelInfo(a, b);
   if (!t) return '';
   t.za = tzOf(a.o); t.zb = tzOf(b.o);
   return '<div class="trw' + (t.walk ? ' walk' : '') + (t.m >= 35 ? ' long' : '') + '">' +
-    '<span class="pil">' + (t.walk ? '🚶 도보' : '🚗 그랩/볼트') + ' 약 <b>' + t.m + '분</b></span>' + faresHTML(t) + '</div>';
+    '<span class="pil">' + (t.walk ? '🚶 도보' : '🚗 그랩/볼트') + ' 약 <b>' + t.m + '분</b></span>' + faresHTML(t) +
+    transitLinkHTML(a, b) + '</div>';
 }
 /* 🏠 숙소(통로) → 그날 첫 장소 — 권역 간 이동시간(TRAVEL) 계산을 그대로 쓴다 */
 const HOME_STAY = { o: { tz: 'thonglor', name: '숙소(통로)' } };
-function homeTravelHTML(e) {
+function homeTravelHTML(e, prev) {
   if (!e || e.fix) return '';
   const t = travelInfo(HOME_STAY, e);
   if (!t) return '';
   t.za = 'thonglor'; t.zb = tzOf(e.o);
+  /* 바로 앞 카드 이동 배너가 이미 숙소에서 출발하면(1일차 체크인 → 첫 장소 등) 같은 경로 링크가 겹치므로 숙소 배너에는 달지 않는다 */
+  const dupHome = !!(prev && travelInfo(prev, e) && kmBetween(llOf(prev.o), llOf(HOME_STAY.o)) < 0.03);
   return '<div class="trw home' + (t.walk ? ' walk' : '') + (t.m >= 35 ? ' long' : '') + '">' +
-    '<span class="pil">🏠 숙소(통로)에서 ' + (t.walk ? '🚶 도보' : '🚗 그랩/볼트') + ' 약 <b>' + t.m + '분</b></span>' + faresHTML(t) + '</div>';
+    '<span class="pil">🏠 숙소(통로)에서 ' + (t.walk ? '🚶 도보' : '🚗 그랩/볼트') + ' 약 <b>' + t.m + '분</b></span>' + faresHTML(t) +
+    (dupHome ? '' : transitLinkHTML(HOME_STAY, e)) + '</div>';
 }
 function annotateTravel(list) {
   /* 🅾 옵션 카드는 시각·이동 시간 흐름에서 빠진다 — 정식 일정끼리만 이어 계산한다 */
@@ -2262,7 +2294,7 @@ function dayHTML(d) {
     let pre = '';
     if (!e.alt) {
       pre = prevOff ? travelHTML(prevOff, e) : '';
-      if (!homeShown && !e.fix) { pre += homeTravelHTML(e); homeShown = true; }
+      if (!homeShown && !e.fix) { pre += homeTravelHTML(e, prevOff); homeShown = true; }
       prevOff = e;
     }
     return pre + entryHTML(e, d, { up: i !== mvFirst, dn: i !== mvLast });
