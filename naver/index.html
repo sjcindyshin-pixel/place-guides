@@ -659,6 +659,40 @@ for (const r of DATA) {
 }
 const tokens = () => state.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
 
+/* ---------- 지역 이름 검색은 dt(실제 지역 태그)만 본다 ----------
+   '판교'로 찾을 때 소개글·상호·메뉴에 "판교 ..."가 적혀 있다는 이유만으로
+   송파 가락동·용인 고기동·광주 신현동 가게가 섞이지 않게 한다.
+   동네·지역 이름(판교·송파·하남·남양주·성수·위례·제주…)은 그 가게의 실제 지역 태그(dt)에서만 찾고
+   소개글(ds)·상호·메뉴·편의·폴더·메모·최근접역은 보지 않는다.
+   '판교 카페'처럼 다른 말이 함께 있으면 '카페'는 지금처럼 전체 색인(_h)+메모에서 따로 찾는다.
+   (dt+주소(a)는 쓰지 않는다 — '강남대로'·'강남로'·'위례성대로'·'미사대로'·'화부산로' 같은 도로명 오탐이 생김) */
+const DT_BOUND = /^(시|군|구|동|읍|면|가|리|[0-9]+가)/;
+/* 동네 이름과 글자가 겹치는 일반 단어는 지역 전용으로 바꾸지 않는다(기존 글자 검색 유지).
+   고기(고기동)·식사(식사동)·우동(우동)·수영(수영구)·이동(이동면)·가능(가능동)·구정·동남·압구정(압구정동 2곳뿐)·
+   합정(합정동 2곳뿐)·안국·오전·중앙·동안·조리·청계·고등·중대·남산·대화·삼청 */
+const REGION_SKIP = { 고기: 1, 식사: 1, 우동: 1, 수영: 1, 가능: 1, 구정: 1, 동남: 1, 이동: 1, 압구정: 1, 합정: 1,
+  안국: 1, 오전: 1, 중앙: 1, 동안: 1, 조리: 1, 청계: 1, 고등: 1, 중대: 1, 남산: 1, 대화: 1, 삼청: 1 };
+const regionMemo = {};
+function isRegionTok(t) {
+  if (t.length < 2 || REGION_SKIP[t]) return false;      /* '구'·'시' 같은 1글자 조각은 제외 */
+  if (t in regionMemo) return regionMemo[t];
+  let ok = false;
+  for (let i = 0; i < DTVALS.length; i++) {
+    const v = DTVALS[i];
+    if (v === t || (v.indexOf(t) === 0 && DT_BOUND.test(v.slice(t.length)))) { ok = true; break; }
+  }
+  regionMemo[t] = ok;
+  return ok;
+}
+function inRegion(r, t) {
+  const d = r.dt || [];
+  for (let i = 0; i < d.length; i++) {
+    const v = d[i];
+    if (v === t || (v.indexOf(t) === 0 && DT_BOUND.test(v.slice(t.length)))) return true;
+  }
+  return false;
+}
+
 function pass(r, skip) {
   if (hidden.has(r.i)) return false;
   /* 역·핫플 반경 검색: 그 지점에서 직선 반경 안의 모든 장소(종류·지역 칩 무시, 검색처럼) */
@@ -669,6 +703,11 @@ function pass(r, skip) {
   if (tk.length) {
     const mm = memoOf(r.i);
     for (let i = 0; i < tk.length; i++) {
+      /* 동네·지역 이름으로 찾을 땐 실제 지역 태그(dt)만 본다(소개글·메뉴·폴더·메모·역 이름 제외). */
+      if (isRegionTok(tk[i])) {
+        if (!inRegion(r, tk[i])) return false;
+        continue;
+      }
       /* '위례'는 도로명 '위례성대로'(송파 방이동·오륜동)와 겹쳐 오탐이 나므로 그 도로명을 뺀 색인에서 찾고,
          '하남'은 전남 장성군 '하남실길'과 겹치지 않게 한다. */
       let hay = r._h;
