@@ -130,6 +130,16 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .trw .trg .trgo{flex:none;padding-left:6px;border-left:1px solid #b6d6ef;color:#1c6b40;font-weight:900}
 .trw.walk .trg{background:#eaf6ee;border-color:#c9e6d2;color:#25633a}
 .trw.walk .trg .trgo{border-left-color:#b5dcc2}
+/* 🚗 그랩 원클릭 호출 — BTS 링크와 나란히(좁으면 줄바꿈), 그랩 시그니처 초록 */
+.trw .trl{display:flex;flex-wrap:wrap;align-items:center;gap:5px 4px;margin:4px 0 0}
+.trw .trl .trg{margin:0}
+.trw .trgrab{display:inline-flex;align-items:center;gap:4px;height:34px;max-width:100%;box-sizing:border-box;
+ padding:0 9px;border-radius:10px;background:#eaf7ef;border:1px solid #bfe3cb;
+ color:#008833;font-size:calc(12.5px*var(--fs));font-weight:800;letter-spacing:-.2px;line-height:1.15;
+ text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.trw .trgrab:active{background:#d8eee0}
+.trw .trgrab .grbm{display:inline-block;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.trw .trgrab .grbo{flex:none;color:#008833;font-weight:900}
 .bd{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .ent.fix .bd{background:#e9ecf1;border-color:#dfe3ea}
 .ent.off .bd{opacity:.55}
@@ -280,6 +290,11 @@ html[data-fs=big] .opt .od .odh{flex:1 1 100%;white-space:normal;overflow:visibl
 .r1 a.nm .nt{text-decoration:underline;text-decoration-color:rgba(37,99,235,.32);text-decoration-thickness:1px;
  text-underline-offset:2.5px}
 .r1 a.nm .mi{font-size:calc(12.5px*var(--fs));opacity:.82;margin-left:3px;vertical-align:1px}
+/* 🗺️ 전체 보기 장소명 → 구글 지도 새 탭 (카드 이름과 같은 은은한 밑줄·탭 피드백) */
+.ovr .ovt a.ovn{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ovr .ovt a.ovn .nt{text-decoration:underline;text-decoration-color:rgba(37,99,235,.32);text-decoration-thickness:1px;
+ text-underline-offset:2.5px}
+.ovr .ovt a.ovn:active{color:#2563eb}
 .optw{display:flex;gap:5px;align-items:stretch;margin-bottom:6px}
 .optw .opt{flex:1;min-width:0;width:auto;margin-bottom:0}
 .optw .optbox{flex:1;min-width:0;margin-bottom:0}
@@ -1283,13 +1298,48 @@ function transitLinkHTML(a, b) {
     '<span class="trgm"><span aria-hidden="true">🚇</span> BTS·대중교통</span>' +
     '<span class="trgo">구글 지도 ↗</span></a>';
 }
+/* 🚗 그랩(Grab) 원클릭 호출 딥링크 — 지금 화면의 앞 일정 → 뒤 일정 좌표(ll)와 주소로 매번 새로 만든다.
+   공식 규칙(https://developer.grab.com/docs/partner-farefeed/):
+   grab://open?dropOffAddress={주소}&dropOffLatitude={위도}&dropOffLongitude={경도}&pickUpAddress={주소}&pickUpLatitude={위도}&pickUpLongitude={경도}&screenType=BOOKING
+   를 af_dp 로 한 번 더 인코딩해 https://grab.onelink.me/2695613898?af_dp=... 를 연다.
+   앱이 깔려 있으면 출발·도착지가 미리 찍힌 호출 화면이 열리고, 없으면 스토어/웹으로 안내한다. */
+function grabPlace(o) {
+  const nm = (o && o.name) || '';
+  if (tzOf(o) === 'airport') return 'Suvarnabhumi Airport';   /* 공항은 그랩 주소로 짧은 영문 */
+  if (/숙소|체크인|체크아웃/.test(nm)) return 'CJ ELAND, Sukhumvit 36';   /* 숙소(통로) */
+  return nm;
+}
+function grabURL(a, b) {
+  const la = llOf(a && a.o), lb = llOf(b && b.o);
+  let inner = 'grab://open?dropOffAddress=' + encodeURIComponent(grabPlace(b && b.o));
+  if (lb && lb.length === 2) inner += '&dropOffLatitude=' + lb[0] + '&dropOffLongitude=' + lb[1];
+  inner += '&pickUpAddress=' + encodeURIComponent(grabPlace(a && a.o));
+  if (la && la.length === 2) inner += '&pickUpLatitude=' + la[0] + '&pickUpLongitude=' + la[1];
+  inner += '&screenType=BOOKING';
+  return 'https://grab.onelink.me/2695613898?af_dp=' + encodeURIComponent(inner);
+}
+function grabLinkHTML(a, b) {
+  const la = llOf(a && a.o), lb = llOf(b && b.o);
+  if (la && lb && kmBetween(la, lb) < 0.03) return '';        /* 대중교통 링크와 같은 조건 — 같은 자리(0m)에는 달지 않는다 */
+  const nmA = (a && a.o && a.o.name) || '', nmB = (b && b.o && b.o.name) || '';
+  return '<a class="trgrab" href="' + esc(grabURL(a, b)) + '" target="_blank" rel="noopener" data-grab="1" data-from="' +
+    esc(nmA) + '" data-to="' + esc(nmB) + '" aria-label="' +
+    esc('그랩 호출 화면 열기: ' + nmA + ' → ' + nmB) + '">' +
+    '<span class="grbm"><span aria-hidden="true">🚗</span> 그랩 호출</span>' +
+    '<span class="grbo">↗</span></a>';
+}
+/* 이동 배너 링크 줄 — 🚇 BTS·대중교통 | 구글 지도 ↗ 와 🚗 그랩 호출 ↗ 을 나란히(좁으면 줄바꿈) */
+function transitRowHTML(a, b) {
+  const tr = transitLinkHTML(a, b), gr = grabLinkHTML(a, b);
+  return (tr || gr) ? '<div class="trl">' + tr + gr + '</div>' : '';
+}
 function travelHTML(a, b) {
   const t = travelInfo(a, b);
   if (!t) return '';
   t.za = tzOf(a.o); t.zb = tzOf(b.o);
   return '<div class="trw' + (t.walk ? ' walk' : '') + (t.m >= 35 ? ' long' : '') + '">' +
     '<span class="pil">' + (t.walk ? '🚶 도보' : '🚗 그랩/볼트') + ' 약 <b>' + t.m + '분</b></span>' + faresHTML(t) +
-    transitLinkHTML(a, b) + '</div>';
+    transitRowHTML(a, b) + '</div>';
 }
 /* 🏠 숙소(통로) → 그날 첫 장소 — 권역 간 이동시간(TRAVEL) 계산을 그대로 쓴다 */
 const HOME_STAY = { o: { tz: 'thonglor', name: '숙소(통로)' } };
@@ -1302,7 +1352,7 @@ function homeTravelHTML(e, prev) {
   const dupHome = !!(prev && travelInfo(prev, e) && kmBetween(llOf(prev.o), llOf(HOME_STAY.o)) < 0.03);
   return '<div class="trw home' + (t.walk ? ' walk' : '') + (t.m >= 35 ? ' long' : '') + '">' +
     '<span class="pil">🏠 숙소(통로)에서 ' + (t.walk ? '🚶 도보' : '🚗 그랩/볼트') + ' 약 <b>' + t.m + '분</b></span>' + faresHTML(t) +
-    (dupHome ? '' : transitLinkHTML(HOME_STAY, e)) + '</div>';
+    (dupHome ? '' : transitRowHTML(HOME_STAY, e)) + '</div>';
 }
 function annotateTravel(list) {
   /* 🅾 옵션 카드는 시각·이동 시간 흐름에서 빠진다 — 정식 일정끼리만 이어 계산한다 */
@@ -1589,11 +1639,20 @@ function moveSelect(o, e, tday) {
 }
 
 function infoHref(o){ return '../bangkok/?place=' + encodeURIComponent(pk(o)); }
+/* 🗺️ 일정 카드의 장소명 — 누르면 그 장소의 구글 지도(o.map)가 새 탭으로 열린다.
+   지도 링크가 없는 카드(고정 항목·숙소 복귀 등)는 일반 글자 그대로 둔다. */
 function nmHTML(o){
   const t = (o.star === 1 ? '⭐ ' : '') + esc(o.name);
-  if (!o.info) return '<div class="nm">' + t + '</div>';
-  return '<a class="nm" href="' + infoHref(o) + '" aria-label="' + esc(o.name) + ' 정보카드"><span class="nt">' + t +
-    '</span></a>';
+  if (!o.map) return '<div class="nm">' + t + '</div>';
+  return '<a class="nm" href="' + esc(o.map) + '" target="_blank" rel="noopener" data-nmap="1" aria-label="' +
+    esc(o.name) + ' 구글 지도에서 열기"><span class="nt">' + t + '</span></a>';
+}
+/* 📖 전체 보기 줄의 장소명 — 같은 규칙(o.map 새 탭). 줄의 나머지를 누르면 상세가 열린다 */
+function ovNameHTML(e) {
+  const o = e.o;
+  if (!o.map) return esc(o.name);
+  return '<a class="ovn" href="' + esc(o.map) + '" target="_blank" rel="noopener" data-omap="1" aria-label="' +
+    esc(o.name) + ' 구글 지도에서 열기"><span class="nt">' + esc(o.name) + '</span></a>';
 }
 
 /* 🏷️ 일정 역할 — 카드 앞 배지와 복사 텍스트에 같은 라벨을 쓴다 */
@@ -2346,7 +2405,7 @@ function overviewHTML() {
         ' data-ovinfo="' + ((!e.fix && o.info) ? '1' : '') + '">' +
         '<div class="t' + (isLate(eMin(e)) ? ' late' : '') + '">' +
         (isLate(eMin(e)) ? '<span class="tl">익일</span>' + esc(fmtClock(eMin(e))) : esc(eTime(e))) + '</div>' +
-        '<div class="n"><span class="ovt">' + tag + esc(o.name) + '</span></div>' +
+        '<div class="n"><span class="ovt">' + tag + ovNameHTML(e) + '</span></div>' +
         badges +
         '<div class="c">' + (e.fix ? '' : (costOf(o) ? thb(costAt(o)) + krOf(costAt(o)) : '무료')) + '</div>' +
         right + '</div>';
@@ -2968,6 +3027,7 @@ document.addEventListener('click', e => {
   if (e.target.closest && e.target.closest('.ova')) { e.preventDefault(); return; }
   const ovr = e.target.closest ? e.target.closest('.ovr[data-ovkey]') : null;
   if (ovr) {
+    if (e.target.closest('a.ovn')) return;   /* 장소명은 구글 지도 새 탭으로 — 줄 상세 열기를 가로채지 않는다 */
     e.preventDefault();
     const d0 = DAYBY[Number(ovr.dataset.ovday)];
     openDetail(findEntry(ovr.dataset.ovday, ovr.dataset.ovkey), d0);
