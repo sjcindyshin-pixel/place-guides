@@ -178,14 +178,20 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .trw .gcm3 .gch{font-weight:700;color:#8a919e}
 .trw .gcx{display:inline-block;padding:0 5px;border-radius:5px;background:#fef2f2;border:1px solid #fecaca;
  color:#dc2626;font-size:calc(11px*var(--fs));font-weight:900;line-height:1.5;white-space:nowrap}
-.trw .gcrw{flex:none;align-self:center;display:inline-flex;align-items:center;min-height:34px;margin-right:5px;padding:0 8px;
- border-radius:8px;background:#eaf7ef;border:1px solid #bfe3cb;color:#0b6a4c;font-size:calc(11.5px*var(--fs));font-weight:800;
- letter-spacing:-.2px;line-height:1.15;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent}
+/* 오른쪽 동작 칸 — `경유 경로 ↗` 아래에 `+ 선택` 버튼을 세로로 나란히 */
+.trw .gcra{flex:none;align-self:center;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;margin-right:5px;padding:4px 0}
+.trw .gcrw,.trw .gcrs{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 8px;
+ border-radius:8px;font:inherit;font-size:calc(11.5px*var(--fs));font-weight:800;letter-spacing:-.2px;line-height:1.15;
+ white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.trw .gcrw{background:#eaf7ef;border:1px solid #bfe3cb;color:#0b6a4c}
 .trw .gcrw:active{background:#d8eee0}
-/* 아주 큰 글씨(130~145%)에서는 '경유 경로' 버튼이 본문 아래 오른쪽으로 내려가 이름과 시간이 넓게 펼쳐진다 */
+.trw .gcrs{background:#f1eeff;border:1px solid #cfc4f7;color:#4f3ca8;cursor:pointer}
+.trw .gcrs:active{background:#e4dcfb}
+.trw .gcrs[aria-disabled=true]{opacity:.6}
+/* 아주 큰 글씨(130~145%)에서는 오른쪽 동작 칸이 본문 아래 오른쪽으로 내려가 두 버튼은 그대로 위아래로 붙어 있다 */
 html[data-fs=big] .trw .gcrr{flex-wrap:wrap}
 html[data-fs=big] .trw .gcrm{flex:1 1 100%}
-html[data-fs=big] .trw .gcrw{margin:0 5px 5px auto;align-self:flex-end}
+html[data-fs=big] .trw .gcra{margin:0 5px 5px auto;align-self:flex-end;padding:0}
 .bd{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .ent.fix .bd{background:#e9ecf1;border-color:#dfe3ea}
 .ent.off .bd{opacity:.55}
@@ -240,6 +246,9 @@ html[data-fs=big] .r1 .nm{font-size:calc(16px*var(--fs))}
 .opt.on .ob .krw,.optbox.on .krw{color:#b07c8c}
 .mt{font-size:calc(14px*var(--fs));color:var(--sub);margin-top:2px;line-height:1.5;overflow-wrap:anywhere;word-break:keep-all}
 .warn{font-size:calc(13px*var(--fs));color:#b45309;margin-top:3px;font-weight:800;line-height:1.4}
+.warn.fixwarn{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:3px 9px;border-radius:999px;background:#fff1f0;border:1px solid #f7c5bd;color:#b42318;font-size:calc(12.5px*var(--fs));font-weight:900;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.corrmenu{font-size:calc(13px*var(--fs));color:#5b6472;margin-top:3px;line-height:1.4;overflow-wrap:anywhere;word-break:keep-all}
+.mvtag.corr{color:#4f3ca8}
 .warn.closed{color:#dc2626;background:#fef2f2;border:1px solid #fecaca;padding:3px 7px;border-radius:6px;display:inline-block}
 .acts{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;align-items:center}
 .acts a,.acts button{font:inherit;font-size:calc(13.5px*var(--fs));font-weight:800;border-radius:8px;padding:4px 8px;
@@ -819,6 +828,7 @@ const DATA = {"title":"방콕 6박 7일","from_":"2026-12-26","to":"2027-01-01",
 const LS = 'bangkok_plan_v1';
 const LSC = LS + '.customAdded';   /* 🧭 전체 162곳에서 일정에 넣은 카드 */
 const LSM = 'bangkok_plan_memos_v1'; /* 📝 일정 카드 개인 메모 (항목 id 기준) */
+const LSA = 'bangkok_plan_added_v1'; /* ➕ 🧭 가는 길에서 `+ 선택`한 일정 항목 */
 const KRW = 39;                                   /* 2026-12-03 1 THB = 38.97원 → 39원 */
 
 /* 방콕 저장 가이드 162곳 카탈로그 */
@@ -901,7 +911,7 @@ function selToggle(sel, k) {
 
 /* ---------- state ---------- */
 let state = { off: DEFAULT_OFF.slice(), pax: 1, tab: '1', moves: {}, adds: [], orders: {}, open: {}, variants: {}, trOn: 1,
-              custom: [], catOpen: {}, catT: [], catQ: '', panT: [], panR: [], catR: [], optR: {},
+              custom: [], corrAdds: [], catOpen: {}, catT: [], catQ: '', panT: [], panR: [], catR: [], optR: {},
               roleOv: {}, timeOv: {}, alts: {}, memos: {} };
 try {
   const raw = JSON.parse(localStorage.getItem(LS) || '{}');
@@ -977,6 +987,21 @@ try {
     });
   }
 } catch (e) {}
+/* 🧭 가는 길 `+ 선택` 항목 — bangkok_plan_added_v1 에 따로 저장 */
+try {
+  const ra = JSON.parse(localStorage.getItem(LSA) || '[]');
+  const arr = Array.isArray(ra) ? ra : (ra && Array.isArray(ra.adds) ? ra.adds : []);
+  arr.forEach(a => {
+    if (!a || !DAYBY[Number(a.day)] || typeof a.key !== 'string' || !a.key) return;
+    const dn = Number(a.day);
+    const pid = (a.pid && byId[a.pid]) ? a.pid : null;
+    const catK = (a.catK && catByKey[a.catK]) ? a.catK : null;
+    if (!pid && !catK) return;
+    if (state.corrAdds.some(x => x.day === dn && x.key === a.key || x.id === ('ca:' + dn + ':' + a.key))) return;
+    state.corrAdds.push({ id: 'ca:' + dn + ':' + a.key, day: dn, key: a.key, pid: pid, catK: catK,
+      afterKey: typeof a.afterKey === 'string' ? a.afterKey : '', dur: Number(a.dur) || 0, name: a.name || '' });
+  });
+} catch (e) {}
 /* 📝 카드 개인 메모 — 선택 상태와 따로 보관해 '선택 초기화'로 지워지지 않게 한다 */
 try {
   const rm = JSON.parse(localStorage.getItem(LSM) || '{}');
@@ -1004,6 +1029,12 @@ try {
 function saveCustom() {
   try {
     localStorage.setItem(LSC, JSON.stringify(state.custom.map(a => ({ k: a.k, day: a.day }))));
+  } catch (e) {}
+}
+function saveCorr() {
+  try {
+    localStorage.setItem(LSA, JSON.stringify((state.corrAdds || []).map(a => ({ day: a.day, key: a.key, pid: a.pid, catK: a.catK,
+      afterKey: a.afterKey || '', dur: a.dur || 0, name: a.name || '' }))));
   } catch (e) {}
 }
 function save() {
@@ -1084,6 +1115,12 @@ function dayItems(d) {
     if (seen[pk(it)]) return;
     seen[pk(it)] = 1; out.push({ o: it, kind: 'custom', from: 0, cid: a.cid });
   });
+  (state.corrAdds || []).forEach(a => {
+    if (a.day !== d.n) return;
+    const it = corrItem(a); if (!it) return;
+    if (seen[pk(it)]) return;
+    seen[pk(it)] = 1; out.push({ o: it, kind: 'corr', from: 0, cid: a.id, corrId: a.id });
+  });
   return out;
 }
 
@@ -1128,6 +1165,18 @@ function closedOf(i, d) {
 
 /* ---------- mutations ---------- */
 function removePlacement(x) {
+  if (x.kind === 'corr') {
+    const crId = x.corrId || x.o && x.o.id;
+    const a = (state.corrAdds || []).find(v => v.id === crId);
+    if (a) {
+      state.corrAdds = state.corrAdds.filter(v => v !== a);
+      dropOv('i', a.id, '', '');
+      if (!state.corrAdds.some(v => v.day === a.day)) delete state.orders[a.day];
+      else if (state.orders[a.day]) state.orders[a.day] = state.orders[a.day].filter(k => k !== a.id);
+      saveCorr();
+    }
+    return;
+  }
   if (x.kind === 'copied') {
     state.adds = state.adds.filter(a => a.id !== x.addId);
   } else if (x.kind === 'moved') {
@@ -1145,10 +1194,12 @@ function toggleInDay(id, day) {
   const name = pk(i);
   const its = dayItems(d).filter(x => pk(x.o) === name);
   const selfOn = its.some(x => (x.kind === 'native' && x.o.id === id) || (x.kind === 'moved' && x.o.id === id));
-  if (its.length && selfOn) {
+  const corrOn = its.some(x => x.kind === 'corr');
+  if ((its.length && selfOn) || (corrOn && !selfOn)) {
     its.forEach(removePlacement);
   } else {
     if (its.length) its.forEach(removePlacement);
+    dropCorrByName(d.n, name);
     if (state.moves[id] != null) delete state.moves[id];
     const k = state.off.indexOf(id); if (k >= 0) state.off.splice(k, 1);
   }
@@ -1535,7 +1586,7 @@ function crCands(a, b, d, activeKeys) {
   });
   return { la: la, lb: lb, dAB: dAB, list: list, groups: groups };
 }
-function crRowHTML(c, a, b, seg) {
+function crRowHTML(c, a, b, seg, d) {
   const r = c.r;
   const dir = 'https://www.google.com/maps/dir/?api=1&origin=' + seg.la[0] + ',' + seg.la[1] +
     '&destination=' + seg.lb[0] + ',' + seg.lb[1] + '&waypoints=' + r.ll[0] + ',' + r.ll[1] +
@@ -1559,9 +1610,12 @@ function crRowHTML(c, a, b, seg) {
     (hr ? '<span class="gch">🕒 ' + esc(hr) + '</span>' : '') +
     (c.closed ? '<span class="gcx">오늘 휴무</span>' : '') +
     '</span></a>';
+  h += '<div class="gcra">';
   h += '<a class="gcrw" href="' + esc(dir) + '" target="_blank" rel="noopener" data-gcrway="1" aria-label="' +
     esc(a.o.name + ' → ' + r.name + ' → ' + b.o.name + ' 경유 경로 구글 지도에서 열기') + '">경유 경로 ↗</a>';
-  h += '</div>';
+  h += '<button type="button" class="gcrs" data-crsel="1" data-crday="' + esc(d.n) + '" data-cra="' + esc(a.k) + '" data-crb="' +
+    esc(b.k) + '" data-crkey="' + esc(r.key) + '" aria-label="' + esc(r.name + ' ' + d.n + '일차 일정에 선택 추가') + '">+ 선택</button>';
+  h += '</div></div>';
   return h;
 }
 function corridorHTML(a, b, d, idx, activeKeys) {
@@ -1581,7 +1635,7 @@ function corridorHTML(a, b, d, idx, activeKeys) {
     c.groups.map(function (g) {
       return '<div class="gcrgrp" data-gcrgrp="' + esc(g.k) + '"><div class="gcrg"><span class="gcgl">' + esc(g.l) + '</span> ' +
         '<span class="gcrgn">' + g.items.length + '</span></div><div class="gcrgl">' +
-        g.items.map(function (x) { return crRowHTML(x, a, b, c); }).join('') + '</div></div>';
+        g.items.map(function (x) { return crRowHTML(x, a, b, c, d); }).join('') + '</div></div>';
     }).join('') + '</div></div></div>';
   return h;
 }
@@ -1678,11 +1732,11 @@ function entries(d) {
     if (f.when && !f.when.some(id => dayHasId(d, id))) return;
     out.push({ fix: true, t: f.t, o: f, k: 'f' + fi });
   });
-  dayItems(d).forEach(x => out.push({
+  dayItems(d).forEach(x => { if (x.kind === 'corr') return; out.push({
     fix: false,
     /* 새로 가져온 카드(복사·전체 장소 추가)는 그 날 맨 뒤에 붙인다 — 이후 순서는 끌어서 바꾼다 */
     t: (x.kind === 'copied' || x.kind === 'custom') ? '99:99' : x.o.t,
-    o: x.o, k: x.o.id, kind: x.kind, from: x.from, addId: x.addId, cid: x.cid }));
+    o: x.o, k: x.o.id, kind: x.kind, from: x.from, addId: x.addId, cid: x.cid, corrId: x.corrId }); });
   out.sort((a, b) => (a.t === b.t ? (a.fix === b.fix ? 0 : a.fix ? -1 : 1) : (a.t < b.t ? -1 : 1)));
   out.forEach(e => { e.alt = e.fix ? false : isAlt(e.k); });   /* 🅾 옵션(대안) 카드 표시 */
   let list = applyOrder(d, out);
@@ -1690,6 +1744,16 @@ function entries(d) {
   const fl = dayFloor(d);
   const early = list.some(e => !e.fix && !e.alt && toMin(e.o.t) != null && toMin(e.o.t) < fl);
   if (dayNeedsRecalc(d) || early || list.some(e => ovRaw(e, d))) list = scheduleList(d, list);
+  /* 🧭 가는 길 `+ 선택` 항목 — 위에서 잡은 원래 일정을 기준선으로 삼아 A→P→B 사이에 끼워 넣는다 */
+  const corrs = dayItems(d).filter(x => x.kind === 'corr').map(x => ({
+    fix: false, t: '99:99', o: x.o, k: x.o.id, kind: 'corr', from: 0, cid: x.cid, corrId: x.corrId, alt: false }));
+  if (corrs.length) {
+    const ord = state.orders[d.n];
+    let full;
+    if (Array.isArray(ord) && ord.length > 1) full = applyOrder(d, list.concat(corrs));
+    else full = corrPlaceList(d, list, corrs);
+    list = corrScheduleList(d, full);
+  }
   return annotateTravel(list);
 }
 
@@ -1890,6 +1954,7 @@ function moveSelect(o, e, tday) {
   });
   if (e.kind === 'moved' || e.kind === 'copied') op += '<option value="home">↩️ ' + e.from + '일차로 되돌리기</option>';
   const attr = e.kind === 'copied' ? (' data-addid="' + esc(e.addId) + '"')
+    : e.kind === 'corr' ? (' data-corrid="' + esc(e.corrId || e.cid) + '"')
     : e.kind === 'custom' ? (' data-cid="' + esc(e.cid) + '"')
     : (' data-move="' + esc(o.id) + '"');
   return '<select class="mvsel" aria-label="다른 날로 이동"' + attr + '>' + op + '</select>';
@@ -2045,24 +2110,33 @@ function entryHTML(e, d, mv) {
   const cb = closedOf(o, d);
   const st = e.kind === 'moved' ? ('↪️ ' + e.from + '일차에서 이동') :
              e.kind === 'copied' ? ('➕ ' + e.from + '일차에서 가져옴') :
-             e.kind === 'custom' ? '🧭 방콕 전체 장소에서 추가' : '';
+             e.kind === 'custom' ? '🧭 방콕 전체 장소에서 추가' :
+             e.kind === 'corr' ? '🧭 가는 길에서 선택' : '';
   const rm = e.kind === 'copied'
     ? '<button type="button" class="delbtn" data-unadd="' + esc(e.addId) + '" aria-label="' + esc(o.name) + ' ' + d.n + '일차에서 삭제">🗑 삭제</button>'
     : e.kind === 'custom'
     ? '<button type="button" class="delbtn" data-cunadd="' + esc(e.cid) + '" aria-label="' + esc(o.name) + ' ' + d.n + '일차에서 삭제">🗑 삭제</button>'
+    : e.kind === 'corr'
+    ? '<button type="button" class="delbtn" data-corrunadd="' + esc(e.corrId || e.cid || o.id) + '" aria-label="' + esc(o.name) + ' ' + d.n + '일차에서 빼기">✕ 빼기</button>'
     : '<button type="button" class="delbtn" data-toggle="' + esc(o.id) + '" data-tday="' + d.n + '" aria-label="' + esc(o.name) + ' ' + d.n + '일차에서 삭제">🗑 삭제</button>';
+  const costTxt = costOf(o) ? thb(costAt(o)) + krBlk(costAt(o))
+    : (e.kind === 'corr' && /가격\s*미확인/.test(String(o.basis || '')) ? '가격 미확인' : '무료');
+  const corrWarnHTML = (e.corrWarns && e.corrWarns.length)
+    ? '<div class="warn fixwarn">⚠️ ' + esc(e.corrWarns.map(w => w.label).join(' · ')) + '</div>' : '';
   return '<div class="ent' + (e.alt ? ' alt' : '') + '" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-kind="' + esc(e.kind) + '"' +
     ' data-eid="' + esc(o.id) + '"' + (e.kind === 'copied' ? ' data-addid="' + esc(e.addId) + '"' : '') +
-    (e.kind === 'custom' ? ' data-cid="' + esc(e.cid) + '"' : '') + (e.alt ? ' data-altcard="1"' : '') + '>' +
+    ((e.kind === 'custom' || e.kind === 'corr') ? ' data-cid="' + esc(e.cid || e.corrId) + '"' : '') + (e.alt ? ' data-altcard="1"' : '') + '>' +
     tmHTML(e, d) + '<div class="bd">' +
     '<div class="r1">' + (e.alt ? '<span class="altb">옵션</span>' : '') + roleChip(o, eTime(e), d.n, true) + nmHTML(o) +
-    '<div class="cost">' + (costOf(o) ? thb(costAt(o)) + krBlk(costAt(o)) : '무료') + '</div></div>' +
+    '<div class="cost">' + costTxt + '</div></div>' +
     ((areaOf(o) || meta) ? '<div class="arl">' + (areaOf(o) ? areaPill(o) : '') +
       (meta ? '<span class="mt">' + esc(meta) + '</span>' : '') + '</div>' : '') +
+    (e.kind === 'corr' && o.menu ? '<div class="corrmenu">' + esc(o.menu) + '</div>' : '') +
     vchipsHTML(o) +
-    (st ? '<div class="mvtag">' + esc(st) + '</div>' : '') +
+    (st ? '<div class="mvtag' + (e.kind === 'corr' ? ' corr' : '') + '">' + esc(st) + '</div>' : '') +
     (cb ? '<div class="warn closed">⚠️ ' + esc(cb) + '</div>' : '') +
     (o.warn ? '<div class="warn">⚠️ ' + esc(o.warn) + '</div>' : '') +
+    corrWarnHTML +
     (o.book ? '<a class="bookln" href="' + esc(o.book) + '" target="_blank" rel="noopener">' + esc(o.bookL || '🔗 예약') + '</a>' : '') +
     memoHTML(e, d) +
     '<div class="acts">' +
@@ -2479,9 +2553,344 @@ function moveCustom(cid, day) {
   toast(day + '일차로 이동' + (cb ? ' · ⚠️ ' + cb : ''));
 }
 
+/* ---------- ➕ 🧭 가는 길 `+ 선택` — 동선 위 후보를 A와 B 사이에 바로 넣는다 ----------
+   · 기존 일정/옵션·전체 장소 카탈로그 어느 쪽이든 하나의 corrAdds 레코드로 관리
+   · 저장: bangkok_plan_added_v1 · 시간: A 마무리 + 이동(A→P) → P 체류 → B, 이후 미확정 일정만 앞으로 밀기
+   · 확정 예약(fixedTime·예약 확정)은 제 시각을 지키고, 부족하면 P 카드에 경고 배지를 단다 */
+function corrDurFor(catk) {
+  const k = String(catk || '');
+  if (k === 'cafe') return 30;
+  if (k === 'shop') return 45;
+  if (k === 'bar') return 45;
+  if (k === 'spa') return 75;
+  if (k === 'thai' || k === 'west') return 60;
+  return 45;
+}
+/* 1인 예상 THB — 범위는 중간값, 단일가는 그 값, 무료·가격 미확인은 0 (문서 주석 참고) */
+function corrParsePriceCost(raw) {
+  const s = String(raw || '');
+  if (!s.trim()) return 0;
+  if (/가격\s*미확인/.test(s)) return 0;
+  const num = x => Number(String(x).replace(/,/g, '')) || 0;
+  let m = s.match(/1인\s*(?:약\s*)?฿\s*([\d,]+)(?:\s*[~–—-]\s*฿?\s*([\d,]+))?/);
+  if (m) { const a = num(m[1]), b = m[2] ? num(m[2]) : a; return Math.round((a + b) / 2); }
+  m = s.match(/💵\s*([\d,]+)\s*[~–—-]\s*([\d,]+)\s*฿/);
+  if (m) return Math.round((num(m[1]) + num(m[2])) / 2);
+  m = s.match(/฿\s*([\d,]+)\s*[~–—-]\s*฿?\s*([\d,]+)/);
+  if (m) return Math.round((num(m[1]) + num(m[2])) / 2);
+  const nums = []; let r;
+  const reA = /฿\s*(\d[\d,]*)/g; while ((r = reA.exec(s))) nums.push(num(r[1]));
+  const reB = /(\d[\d,]*)\s*฿/g; while ((r = reB.exec(s))) nums.push(num(r[1]));
+  if (/무료/.test(s) && !nums.some(n => n > 0)) return 0;
+  if (nums.length) return nums[0];
+  return 0;
+}
+function corrCostFor(plan, c) {
+  if (plan) {
+    if (/가격\s*미확인/.test(String(plan.basis || ''))) return 0;
+    return Number(plan.cost) || 0;
+  }
+  if (c) return corrParsePriceCost(c.price || '');
+  return 0;
+}
+function corrSource(a) {
+  return {
+    plan: (a && a.pid && byId[a.pid]) ? byId[a.pid] : null,
+    c: (a && a.catK && catByKey[a.catK]) ? catByKey[a.catK] : null,
+    pick: (a && a.key && typeof PICK_BY !== 'undefined' && PICK_BY[a.key]) ? PICK_BY[a.key] : null
+  };
+}
+function corrItem(a) {
+  const src = corrSource(a), plan = src.plan, c = src.c, pick = src.pick;
+  if (!plan && !c) return null;
+  let base;
+  if (plan) {
+    base = {};
+    Object.keys(plan).forEach(k => { base[k] = plan[k]; });
+    base.tag = plan.tag || (c && c.tl) || '';
+    base.catk = plan.catk || (c && c.t) || (pick && pick.t) || '';
+    base.cat = plan.cat || (c && c.ct) || '';
+    base.cost = corrCostFor(plan, c);
+    base.basis = plan.basis || (c && c.price) || '';
+    base.price = plan.basis || (c && c.price) || '';
+    base.feat = plan.why || (c && c.feat) || '';
+    base.ll = plan.ll || (c && c.ll) || (pick && pick.ll) || null;
+    base.map = plan.map || (c && c.map) || (pick && pick.map) || '';
+    base.tz = plan.tz || (c && c.tz) || '';
+    base.rg = plan.rg || (c && c.rg) || 'etc';
+    base.ab = plan.ab || plan.area || (c && c.a) || (pick && pick.area) || '';
+    base.area = plan.area || base.ab;
+    base.hours = plan.hours || (c && c.hours) || '';
+    base.emoji = plan.emoji || CR_EMO[base.catk] || '📍';
+    base.closed = (plan.closed || (c && c.closed) || []).slice();
+    base.closedNote = plan.closedNote || (c && c.cn) || '';
+    base.rate = plan.rate || (c && c.rate) || '';
+    base.book = plan.book || (c && c.book) || '';
+    base.bookL = plan.bookL || (c && c.bookL) || '';
+    base.info = plan.info != null ? plan.info : 1;
+  } else {
+    base = catItem(c);
+    base.catk = c.t;
+    base.tag = c.tl || '';
+    base.cat = c.ct || '';
+    base.cost = corrCostFor(null, c);
+    base.basis = '1인 추정 ฿' + base.cost + (c.price ? ' · ' + c.price : '');
+    base.price = c.price || '';
+    base.feat = c.feat || '';
+    base.emoji = CR_EMO[c.t] || '📍';
+    base.ll = c.ll || (pick && pick.ll) || null;
+    base.map = c.map || (pick && pick.map) || '';
+    base.rate = c.rate || '';
+    base.info = 1;
+    base.why = '';
+  }
+  base.menu = (pick && pick.menu) || base.menu || '';
+  base.id = a.id;
+  base.corr = 1;
+  base.star = 0;
+  base.t = '99:99';
+  base.dur = (Number(a.dur) > 0) ? Number(a.dur) : corrDurFor(base.catk);
+  delete base.fixedTime;
+  if (a.cost != null && isFinite(Number(a.cost))) base.cost = Number(a.cost);
+  if (!base.map) base.map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(String(base.name || '') + ' Bangkok');
+  return base;
+}
+function dropCorrByName(day, name) {
+  const nm = pk({ name: name });
+  const before = (state.corrAdds || []).length;
+  state.corrAdds = (state.corrAdds || []).filter(a => {
+    if (a.day !== Number(day)) return true;
+    const it = corrItem(a);
+    return !it || pk(it) !== nm;
+  });
+  if (state.corrAdds.length !== before) {
+    if (!state.corrAdds.some(a => a.day === Number(day))) delete state.orders[Number(day)];
+    saveCorr();
+  }
+}
+function corrSelect(dn, key, aKey, bKey) {
+  const d = DAYBY[Number(dn)]; if (!d) return;
+  const r = (typeof PICK_BY !== 'undefined') ? PICK_BY[key] : null;
+  if (!r) { toast('장소를 찾지 못했어요'); return; }
+  /* 이미 이 날 정식 일정으로 들어가 있으면 중복 추가 금지 (옵션 꺼짐·다른 날·카탈로그만은 허용) */
+  const already = dayItems(d).some(x => x.kind !== 'corr' && pk(x.o) === pk({ name: r.name }));
+  if (already) { toast(d.n + '일차에 이미 ' + r.name); render(); return; }
+  let plan = null, best = -1;
+  DAYS.forEach(dd => dd.items.forEach(i => {
+    if (pkn(i.name) !== key) return;
+    let sc = 0;
+    if (i.homeDay === d.n) sc += 10;
+    if (state.moves[i.id] != null || isOn(i.id)) sc += 5;
+    if (state.alts[i.id]) sc += 1;
+    if (sc > best) { best = sc; plan = i; }
+  }));
+  const c = CAT.filter(x => pkn(x.n) === key)[0] || null;
+  if (!plan && !c) { toast('장소 정보를 찾지 못했어요'); return; }
+  const existed = (state.corrAdds || []).find(a => a.day === d.n && a.key === key);
+  let add;
+  if (existed) {
+    existed.afterKey = aKey || '';
+    state.corrAdds = state.corrAdds.filter(x => x !== existed);
+    state.corrAdds.push(existed);
+    add = existed;
+  } else {
+    const catk = plan ? plan.catk : (c ? c.t : r.t);
+    add = { id: 'ca:' + d.n + ':' + key, day: d.n, key: key, pid: plan ? plan.id : null, catK: c ? c.k : null,
+            afterKey: aKey || '', dur: corrDurFor(catk), name: r.name };
+    state.corrAdds.push(add);
+  }
+  /* 이미 손으로 바꾼 순서(state.orders)가 있으면 거기에도 A 바로 뒤로 끼워 넣는다 */
+  if (Array.isArray(state.orders[d.n]) && state.orders[d.n].length > 1 && aKey) {
+    const arr = state.orders[d.n].filter(k => k !== add.id);
+    const at = arr.indexOf(aKey);
+    if (at >= 0) arr.splice(at + 1, 0, add.id); else arr.push(add.id);
+    state.orders[d.n] = arr;
+  }
+  saveCorr(); save(); render();
+  const es = entries(d);
+  const pe = es.find(e => e.kind === 'corr' && e.corrId === add.id);
+  const w = pe && pe.corrWarns && pe.corrWarns.length ? ' · ⚠️ ' + pe.corrWarns.map(x => x.label).join(' · ') : '';
+  const tn = (() => { const mm = String(r.name || '').match(/\(([^)]+)\)/); if (mm && /[가-힣]/.test(mm[1]) && mm[1].length <= 16) return mm[1].trim(); return String(r.name || '').split(' (')[0].trim().slice(0, 18); })();
+  toast(tn + ' 일정에 추가 · 시간 업데이트됨' + w);
+}
+function corrRemove(id) {
+  const a = (state.corrAdds || []).find(x => x.id === id);
+  if (!a) return;
+  const snap = snapState();
+  state.corrAdds = state.corrAdds.filter(x => x.id !== id);
+  dropOv('i', id, '', '');
+  if (!state.corrAdds.some(x => x.day === a.day)) delete state.orders[a.day];
+  else if (state.orders[a.day]) state.orders[a.day] = state.orders[a.day].filter(k => k !== id);
+  saveCorr(); save(); render();
+  toastUndo('+선택 취소 · 시간 원복', () => restoreState(snap));
+}
+function moveCorr(id, day) {
+  const a = (state.corrAdds || []).find(x => x.id === id);
+  const td = DAYBY[Number(day)]; if (!a || !td) return false;
+  if (a.day === td.n) { render(); return false; }
+  const it = corrItem(a);
+  if (!it) return false;
+  if (dayNameIn(td, it.name)) { toast(td.n + '일차에 이미 ' + it.name); return false; }
+  clearDayPins(td);
+  const oldDay = a.day;
+  dropOv('i', id, '', '');
+  if (state.orders[oldDay]) {
+    state.orders[oldDay] = state.orders[oldDay].filter(k => k !== id);
+    if (state.orders[oldDay].length < 2) delete state.orders[oldDay];
+  }
+  a.day = td.n;
+  a.id = 'ca:' + td.n + ':' + a.key;
+  a.afterKey = '';
+  if (!state.corrAdds.some(x => x.day === oldDay)) delete state.orders[oldDay];
+  saveCorr(); save();
+  const cb = closedOf(it, td);
+  toast(td.n + '일차로 이동' + (cb ? ' · ⚠️ ' + cb : ''));
+  return true;
+}
+/* 🧭 가는 길 항목을 베이스 일정 목록의 A 바로 뒤에 끼워 넣는다 */
+function corrPlaceList(d, baseList, corrs) {
+  const out = baseList.slice();
+  const counts = {};
+  corrs.forEach(ce => {
+    const a = (state.corrAdds || []).find(x => x.id === ce.corrId);
+    const after = a && a.afterKey;
+    let idx = -1;
+    if (after) {
+      for (let i = 0; i < out.length; i++) if (out[i].k === after) { idx = i; break; }
+    }
+    if (idx >= 0) {
+      const n = counts[after] || 0;
+      out.splice(idx + 1 + n, 0, ce);
+      counts[after] = n + 1;
+    } else {
+      out.push(ce);
+    }
+  });
+  return out;
+}
+/* 확정 예약 시각 — fixedTime 또는 '예약 확정/예약 슬롯' 문구에서 찾은 시각 */
+function confMin(o) {
+  if (!o) return null;
+  const fm = fixedMin(o);
+  if (fm != null) return fm;
+  const txt = [o.hours, o.basis, o.why, o.name].filter(Boolean).join(' ');
+  let m = txt.match(/예약\s*슬롯\s*(\d{1,2}:\d{2})/);
+  if (m) return toMin(m[1]);
+  if (/예약\s*확정|✅\s*예약|확정\s*예약|예약\s*완료/.test(txt)) {
+    m = (String(o.hours || '') + ' ' + String(o.basis || '')).match(/(?:^|[^\d])(\d{1,2}:\d{2})(?![\d])/);
+    if (m) return toMin(m[1]);
+  }
+  if (/출국|귀국|탑승|도착/.test(String(o.name || '')) && toMin(o.t) != null) return toMin(o.t);
+  return null;
+}
+function corrStay(e) {
+  const o = e && e.o;
+  if (!o) return 60;
+  if (o.dur) return o.dur;
+  return corrDurFor(o.catk);
+}
+/* A의 마무리/출발 시각 — 고정 일정은 note의 '외출·환전 N분·도착 전후'를 읽고, 나머지는 시작 + 체류 */
+function corrDepartAt(e, st) {
+  const o = (e && e.o) || {};
+  if (e && e.fix) {
+    const t = toMin(o.t);
+    if (t == null) return st == null ? 0 : st;
+    const note = String(o.note || '');
+    let m = note.match(/(\d{1,2}:\d{2})\s*외출/) || note.match(/외출\s*(\d{1,2}:\d{2})/);
+    if (m) { const x = toMin(m[1]); if (x != null && x >= t) return x; }
+    m = note.match(/입국.*?(\d+)\s*~\s*(\d+)\s*분/);
+    if (m) return t + Number(m[2]);
+    m = note.match(/→[^·]*?(\d{1,2}:\d{2})\s*(?:전후|경)/);
+    if (m) { const x = toMin(m[1]); if (x != null && x >= t) return x; }
+    m = note.match(/(\d{1,2}:\d{2})\s*[~–-]\s*(\d{1,2}:\d{2})/);
+    if (m) { const x = toMin(m[2]); if (x != null && x >= t) return x; }
+    return t;
+  }
+  const fm = confMin(o);
+  if (fm != null) return fm + corrStay(e);
+  return (st == null ? 0 : st) + corrStay(e);
+}
+function addCorrWarn(e, mins, st, bo, isBooking) {
+  const time = fmtDisp(st);
+  const label = '다음 ' + (isBooking ? '예약' : '일정') + ' ' + time + '까지 ' + mins + '분 부족';
+  if (!e.corrWarns) e.corrWarns = [];
+  if (!e.corrWarns.some(w => w.label === label)) e.corrWarns.push({ mins: mins, time: time, label: label, name: bo && bo.name });
+}
+/* 🕒 가는 길 삽입용 시간 재계산 — 베이스 일정 시각을 기준으로 P 앞뒤만 다시 풀고,
+   P 뒤의 미확정 일정은 원래 시각보다 늦어질 때만 밀며, 확정 예약은 시각을 지키고 경고를 남긴다. */
+function corrScheduleList(d, list) {
+  const floor = dayFloor(d);
+  const ceil5 = m => Math.ceil(m / 5) * 5;
+  let prev = null, cur = null, shifted = false, lastCorr = null;
+  list.forEach(e => {
+    if (e.alt) {
+      const pin = toMin(ovRaw(e, d));
+      const base = toMin(e.o.t);
+      const at = pin != null ? pin : (base != null && base < 6000 ? base : (cur == null ? floor : cur));
+      e.rt = fmtDisp(at); e.rm = at;
+      return;
+    }
+    const isCorr = e.kind === 'corr';
+    const fm = confMin(e.o);
+    const isFix = e.fix || fm != null;
+    const pin = toMin(ovRaw(e, d));
+    let base = null;
+    if (!isCorr) {
+      if (isFix) base = e.fix ? (pin != null ? pin : toMin(e.o.t)) : fm;
+      else {
+        base = (e.rm != null) ? e.rm : toMin(e.o.t);
+        if (base != null && base >= 6000) base = null;
+        if (pin != null) base = pin;
+      }
+    }
+    if (!shifted && !isCorr) {
+      const st = base == null ? floor : base;
+      e.rt = fmtDisp(st); e.rm = st;
+      prev = e;
+      return;
+    }
+    if (isCorr) {
+      let start;
+      if (pin != null) start = pin;
+      else if (!prev) start = floor;
+      else start = ceil5(corrDepartAt(prev, prev.rm) + travelExtra(prev, e));
+      if (start < floor) start = floor;
+      e.rt = fmtDisp(start); e.rm = start;
+      shifted = true; lastCorr = e;
+      cur = start + corrStay(e);
+      prev = e;
+      return;
+    }
+    if (isFix) {
+      const st = base;
+      const cand = ceil5(cur + travelExtra(prev, e));
+      if (cand > st && lastCorr) addCorrWarn(lastCorr, cand - st, st, e.o, (!e.fix || fm != null));
+      e.rt = fmtDisp(st); e.rm = st;
+      if (cand <= st) { shifted = false; cur = null; }   /* 확정 시각 안에 도착하면 밀림이 여기서 흡수된다 */
+      else cur = corrDepartAt(e, st);
+      prev = e;
+      return;
+    }
+    const cand = ceil5(cur + travelExtra(prev, e));
+    /* 원래 시각이 아직 넉넉하면 기준 시각을 지키고, 밀림도 여기서 멈춘다 */
+    if (base != null && cand <= base) {
+      e.rt = fmtDisp(base); e.rm = base;
+      shifted = false; cur = null;
+      prev = e;
+      return;
+    }
+    let st = base == null ? cand : Math.max(base, cand);
+    if (st < floor) st = floor;
+    e.rt = fmtDisp(st); e.rm = st;
+    cur = st + corrStay(e);
+    prev = e;
+  });
+  return list;
+}
+
 /* ---------- 🗑 전체 보기에서 바로 이동·삭제 (+ 실행취소) ----------
    일자별 탭의 규칙(중복 방지·휴무 경고·시간 자동 배치)을 그대로 따른다. */
-const SNAP_KEYS = ['off', 'pax', 'trOn', 'moves', 'adds', 'custom', 'orders', 'open', 'variants',
+const SNAP_KEYS = ['off', 'pax', 'trOn', 'moves', 'adds', 'custom', 'corrAdds', 'orders', 'open', 'variants',
   'catOpen', 'catT', 'catQ', 'panT', 'panR', 'catR', 'optR', 'roleOv', 'timeOv', 'tab', 'alts'];
 function snapState() {
   const o = {};
@@ -2491,7 +2900,7 @@ function snapState() {
 function restoreState(s) {
   if (!s) return;
   SNAP_KEYS.forEach(k => { if (k in s) state[k] = s[k]; });
-  save(); saveCustom(); renderKeepScroll();
+  save(); saveCustom(); saveCorr(); renderKeepScroll();
 }
 
 const ovPopEl = document.getElementById('ovPop');
@@ -2650,7 +3059,7 @@ function overviewHTML() {
     h += list.map(e => {
       const o = e.o;
       const tag = e.fix ? (o.icon ? o.icon + ' ' : '') : (e.alt ? '○ ' : (e.kind === 'moved' ? '↪ ' : e.kind === 'copied' ? '➕ '
-        : e.kind === 'custom' ? '🧭 ' : (o.star === 1 ? '⭐ ' : '❤︎ ')));
+        : e.kind === 'custom' ? '🧭 ' : e.kind === 'corr' ? '➕ ' : (o.star === 1 ? '⭐ ' : '❤︎ ')));
       /* 🏷️ 역할·지역 배지는 이름 아래 두번째 줄로 — 이름이 잘려도 어디 동네인지 보이게 */
       const ovRole = e.fix ? '' : roleChip(o, eTime(e), d.n);
       const ovArea = e.fix ? '' : areaPill(o);
@@ -2664,7 +3073,7 @@ function overviewHTML() {
       return '<div class="ovr' + (e.fix ? ' fx' : '') + (e.alt ? ' alt' : '') + '" data-ovkey="' + esc(e.k) + '" data-ovday="' + d.n +
         '" data-ovkind="' + esc(e.kind || '') + '" data-oveid="' + esc(e.kind ? o.id : '') + '"' +
         (e.kind === 'copied' ? ' data-ovaddid="' + esc(e.addId) + '"' : '') +
-        (e.kind === 'custom' ? ' data-ovcid="' + esc(e.cid) + '"' : '') +
+        ((e.kind === 'custom' || e.kind === 'corr') ? ' data-ovcid="' + esc(e.cid || e.corrId) + '"' : '') +
         ' data-ovinfo="' + ((!e.fix && o.info) ? '1' : '') + '">' +
         '<div class="t' + (isLate(eMin(e)) ? ' late' : '') + '">' +
         (isLate(eMin(e)) ? '<span class="tl">익일</span>' + esc(fmtClock(eMin(e))) : esc(eTime(e))) + '</div>' +
@@ -3391,6 +3800,9 @@ function dgUp() {
 function dropToDay(x, day) {
   const td = DAYBY[day];
   if (!td) return false;
+  if (x.kind === 'corr') {
+    return moveCorr(x.cid || x.eid, day);
+  }
   if (x.kind === 'custom') {
     const a = state.custom.filter(v => v.cid === x.cid)[0];
     if (!a) return false;
@@ -3741,6 +4153,16 @@ document.addEventListener('click', e => {
   /* 🧭 가는 길 N곳 배너 펼치기·접기 */
   const gct = e.target.closest ? e.target.closest('[data-gcrtoggle]') : null;
   if (gct) { e.preventDefault(); crToggle(gct); return; }
+  /* ➕ 가는 길 후보 `+ 선택` — 구글 지도로 가지 않고 그 자리에서 일정에 넣는다 */
+  const crs = e.target.closest ? e.target.closest('[data-crsel]') : null;
+  if (crs) {
+    e.preventDefault(); e.stopPropagation();
+    corrSelect(crs.dataset.crday, crs.dataset.crkey, crs.dataset.cra, crs.dataset.crb);
+    return;
+  }
+  /* ✕ 빼기 — 가는 길에서 넣은 항목을 빼고 시간을 원래대로 되돌린다 */
+  const cru = e.target.closest ? e.target.closest('[data-corrunadd]') : null;
+  if (cru) { e.preventDefault(); e.stopPropagation(); corrRemove(cru.dataset.corrunadd); return; }
   const pkor = e.target.closest ? e.target.closest('[data-pkorigin]') : null;
   if (pkor) { e.preventDefault(); PICKST.q = ''; pickSetOrigin(pkor.getAttribute('data-pkorigin')); return; }
   const pkcat = e.target.closest ? e.target.closest('[data-pkcat]') : null;
@@ -3953,12 +4375,15 @@ document.addEventListener('change', e => {
       if (v === 'home') moveAdd(a.id, byId[a.src].homeDay);
       else if (v) moveAdd(a.id, Number(v));
     }
+  } else if (s.dataset.corrid) {
+    if (v) { if (moveCorr(s.dataset.corrid, Number(v))) render(); else render(); }
+  } else if (s.dataset.cid) {
+    if (v) moveCustom(s.dataset.cid, Number(v));
+    else render();
   } else if (s.dataset.move) {
     const id = s.dataset.move;
     if (v === 'home') moveTo(id, byId[id].homeDay);
     else if (v) moveTo(id, Number(v));
-  } else if (s.dataset.cid) {
-    if (v) moveCustom(s.dataset.cid, Number(v));
   }
 });
 
@@ -4092,9 +4517,10 @@ document.addEventListener('input', e => {
 document.getElementById('resetBtn').addEventListener('click', () => {
   if (!confirm('1순위만 남기고 선택을 처음 상태로 되돌릴까요?')) return;
   state.off = DEFAULT_OFF.slice(); state.pax = 1; state.moves = {}; state.adds = []; state.orders = {}; state.open = {}; state.variants = {}; state.trOn = 1;
-  state.custom = []; state.catOpen = {}; state.catT = []; state.catQ = ''; state.panT = [];
+  state.custom = []; state.corrAdds = []; state.catOpen = {}; state.catT = []; state.catQ = ''; state.panT = [];
   state.panR = []; state.catR = []; state.optR = {}; state.roleOv = {}; state.timeOv = {}; state.alts = {};
   try { localStorage.removeItem(LSC); } catch (e) {}
+  try { localStorage.removeItem(LSA); } catch (e) {}
   save(); render(); toast('초기화됨');
 });
 
