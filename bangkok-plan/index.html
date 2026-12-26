@@ -140,6 +140,47 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .trw .trgrab:active{background:#d8eee0}
 .trw .trgrab .grbm{display:inline-block;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .trw .trgrab .grbo{flex:none;color:#008833;font-weight:900}
+/* 🧭 가는 길 N곳 — 일정 A→B 사이 '동선 위' 저장 장소 추천 (접힘 기본 · 눌러서 펼침) */
+.trw .gcr{margin:4px 0 0;min-width:0}
+.trw .gcrp{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-height:32px;padding:3px 11px;
+ border-radius:999px;background:#f1eeff;border:1px solid #dcd4fb;color:#4f3ca8;font:inherit;
+ font-size:calc(12.5px*var(--fs));font-weight:800;letter-spacing:-.2px;line-height:1.2;white-space:nowrap;
+ cursor:pointer;-webkit-tap-highlight-color:transparent}
+.trw .gcrp:active{background:#e7e1fc}
+.trw .gcrp .gcrc{font-size:10px;opacity:.65;line-height:1}
+.trw .gcr.open .gcrp{background:#e8e2fc;border-color:#cfc4f7}
+.trw .gcrb{margin:5px 0 0;background:#fff;border:1px solid #e2dcf6;border-radius:12px;padding:7px 7px 6px}
+.trw .gcrb[hidden]{display:none}
+.trw .gcrh{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 6px;padding:0 2px 5px;
+ font-size:calc(11.5px*var(--fs));font-weight:800;color:#6b5aa8;line-height:1.35}
+.trw .gcrh i{font-style:normal;font-weight:700;color:#98a0ad}
+.trw .gcrl{display:flex;flex-direction:column;gap:5px}
+.trw .gcrr{display:flex;align-items:stretch;gap:4px;border:1px solid #ece9f7;border-radius:10px;background:#fbfaff}
+.trw .gcrm{flex:1;min-width:0;display:block;padding:6px 0 6px 9px;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+.trw .gcrm:active{background:#f1edfd}
+.trw .gcm1{display:flex;align-items:baseline;gap:4px;min-width:0}
+.trw .gce{flex:none;font-size:calc(13px*var(--fs));line-height:1.2}
+.trw .gcn{flex:0 1 auto;min-width:0;font-size:calc(14px*var(--fs));font-weight:800;color:var(--ink);letter-spacing:-.25px;line-height:1.3;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;word-break:keep-all}
+.trw .gcv{flex:none;font-size:calc(11.5px*var(--fs));font-weight:900;color:#e0456a;line-height:1.2}
+.trw .gcs{flex:none;margin-left:auto;padding-left:4px;font-size:calc(11.5px*var(--fs));font-weight:800;color:#8a919e;white-space:nowrap;font-variant-numeric:tabular-nums}
+.trw .gcm2{display:block;margin-top:1px;font-size:calc(12px*var(--fs));font-weight:700;color:#4b5563;line-height:1.4;
+ overflow-wrap:anywhere;word-break:keep-all}
+.trw .gcm2 .gcpr{font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
+.trw .gcm3{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 6px;margin-top:2px;
+ font-size:calc(11.5px*var(--fs));font-weight:800;color:#3f4d63;line-height:1.4}
+.trw .gcm3 b{color:#0f6a5f;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.trw .gcm3 .gch{font-weight:700;color:#8a919e}
+.trw .gcx{display:inline-block;padding:0 5px;border-radius:5px;background:#fef2f2;border:1px solid #fecaca;
+ color:#dc2626;font-size:calc(11px*var(--fs));font-weight:900;line-height:1.5;white-space:nowrap}
+.trw .gcrw{flex:none;align-self:center;display:inline-flex;align-items:center;min-height:34px;margin-right:5px;padding:0 8px;
+ border-radius:8px;background:#eaf7ef;border:1px solid #bfe3cb;color:#0b6a4c;font-size:calc(11.5px*var(--fs));font-weight:800;
+ letter-spacing:-.2px;line-height:1.15;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.trw .gcrw:active{background:#d8eee0}
+/* 아주 큰 글씨(130~145%)에서는 '경유 경로' 버튼이 본문 아래 오른쪽으로 내려가 이름과 시간이 넓게 펼쳐진다 */
+html[data-fs=big] .trw .gcrr{flex-wrap:wrap}
+html[data-fs=big] .trw .gcrm{flex:1 1 100%}
+html[data-fs=big] .trw .gcrw{margin:0 5px 5px auto;align-self:flex-end}
 .bd{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .ent.fix .bd{background:#e9ecf1;border-color:#dfe3ea}
 .ent.off .bd{opacity:.55}
@@ -1379,13 +1420,131 @@ function transitRowHTML(a, b) {
   const tr = transitLinkHTML(a, b), gr = grabLinkHTML(a, b);
   return (tr || gr) ? '<div class="trl">' + tr + gr + '</div>' : '';
 }
-function travelHTML(a, b) {
+function travelHTML(a, b, d, idx, activeKeys) {
   const t = travelInfo(a, b);
-  if (!t) return '';
+  const cr = corridorHTML(a, b, d, idx, activeKeys);   /* 🧭 가는 길 N곳 — 조건 맞는 구간에만 */
+  if (!t) return cr ? '<div class="trw">' + cr + '</div>' : '';
   t.za = tzOf(a.o); t.zb = tzOf(b.o);
   return '<div class="trw' + (t.walk ? ' walk' : '') + (t.m >= 35 ? ' long' : '') + '">' +
     '<span class="pil">' + (t.walk ? '🚶 도보' : '🚗 그랩/볼트') + ' 약 <b>' + t.m + '분</b></span>' + faresHTML(t) +
-    transitRowHTML(a, b) + '</div>';
+    transitRowHTML(a, b) + cr + '</div>';
+}
+/* ---------- 🧭 가는 길 N곳 — 일정 A→B 사이 '동선 위' 저장 장소 추천 (기본 접힘) ----------
+   · 후보 = 골라보기와 같은 186곳(PICK) 중 영구 폐업·그날 이미 잡힌 곳·A/B 자신 제외
+   · 직선거리(하버사인) 기준 우회 거리 detour = dAP + dPB - dAB 가 충분히 작은 곳만
+   · 직행 → 경유 시간은 직선 기준 추정 (짧은 구간 도보 75m/분, 먼 구간 기존 이동시간 + 우회분)
+   · 열림/닫힘은 세션 메모리(CR_OPEN)에만 둔다 — 새로고침하면 다시 접힌 상태 */
+const CR_OPEN = new Set();
+const CR_EMO = { cafe: '☕', spa: '💆', thai: '🍲', west: '🍝', bar: '🍸', shop: '🛍️' };
+const CR_MAX = 6;
+function crKey(d, a, b) {
+  const ak = (a.o && (a.o.id || a.k)) || pkn(a.o && a.o.name);
+  const bk = (b.o && (b.o.id || b.k)) || pkn(b.o && b.o.name);
+  return d.n + '|' + ak + '->' + bk;
+}
+function crShortName(n) {
+  const s0 = String(n || '').split(' (')[0].trim();
+  return s0.length > 18 ? s0.slice(0, 17) + '…' : s0;
+}
+function crKm(km) { return (Math.max(0.1, Math.round(km * 10) / 10)).toFixed(1) + 'km'; }
+function crHoursTxt(h) {
+  const segs = String(h || '').split(/\s*·\s*/).filter(Boolean);
+  let s = '';
+  for (let i = 0; i < segs.length; i++) { if (/\d{1,2}:\d{2}/.test(segs[i])) { s = segs[i]; break; } }
+  s = s.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s*★.*$/, '').trim();
+  return s.length > 22 ? s.slice(0, 21) + '…' : s;
+}
+function crCands(a, b, d, activeKeys) {
+  const la = llOf(a && a.o), lb = llOf(b && b.o);
+  if (!la || !lb) return null;
+  const dAB = pkHav(la, lb);
+  if (dAB < 0.35 || dAB > 25) return null;                 /* 같은 자리(0.35km 미만)·아주 먼 구간(25km 초과) 제외 */
+  const lim = Math.min(0.8, Math.max(0.25, dAB * 0.35));    /* 구간 길이에 맞춘 최대 우회 거리 */
+  const t = travelInfo(a, b);
+  const baseMins = (t && t.m) ? t.m : Math.max(5, Math.ceil((4 + dAB * 1.35 / 22 * 60) / 5) * 5);
+  const out = [];
+  PICK.forEach(function (r) {
+    if (!r.ll || !r.map) return;
+    if ((r.thb || '') === '폐업' || /영구\s*폐업/.test(r.menu || '')) return;
+    if (activeKeys && activeKeys.has(r.key)) return;
+    if (pkn(a.o.name) === r.key || pkn(b.o.name) === r.key) return;
+    const dAP = pkHav(la, r.ll), dPB = pkHav(r.ll, lb);
+    if (dAP < 0.08 || dPB < 0.08) return;                  /* A·B 바로 위(같은 좌표 뭉치)는 제외 */
+    const detour = dAP + dPB - dAB;
+    if (detour > lim) return;
+    const closed = (r.closed || []).indexOf(d.dow) >= 0;
+    const walk = (dAP + dPB) <= 1.5;                        /* 짧은 구간은 도보, 먼 구간은 차량 추정 */
+    const direct = walk ? Math.max(1, Math.round(dAB / 0.075)) : baseMins;
+    const extra = walk ? Math.max(1, Math.round(detour / 0.075)) : Math.max(1, Math.round(detour * 1.35 * 60 / 18));
+    out.push({ r: r, detour: detour, closed: closed, walk: walk, direct: direct, extra: extra, via: direct + extra,
+      score: detour - (r.star === 2 ? 0.03 : r.star === 1 ? 0.015 : 0), rate: parseFloat(r.rate) || 0 });
+  });
+  out.sort(function (x, y) {
+    if (x.closed !== y.closed) return x.closed ? 1 : -1;    /* 그날 쉬는 곳은 뒤로 */
+    if (Math.abs(x.score - y.score) > 0.0005) return x.score - y.score;
+    if (y.rate !== x.rate) return y.rate - x.rate;
+    return x.r.name < y.r.name ? -1 : 1;
+  });
+  return { la: la, lb: lb, dAB: dAB, list: out.slice(0, CR_MAX) };
+}
+function crRowHTML(c, a, b, seg) {
+  const r = c.r;
+  const dir = 'https://www.google.com/maps/dir/?api=1&origin=' + seg.la[0] + ',' + seg.la[1] +
+    '&destination=' + seg.lb[0] + ',' + seg.lb[1] + '&waypoints=' + r.ll[0] + ',' + r.ll[1] +
+    '&travelmode=' + (c.walk ? 'walking' : 'driving');
+  const hr = crHoursTxt(r.hours);
+  const badge = r.star === 2 ? '<span class="gcv" title="2순위 저장">❤️</span>'
+    : (r.star === 1 ? '<span class="gcv" title="1순위">⭐</span>' : '');
+  let h = '<div class="gcrr">';
+  h += '<a class="gcrm" href="' + esc(r.map) + '" target="_blank" rel="noopener" data-gcrmap="1" aria-label="' +
+    esc(r.name + ' 구글 지도에서 열기') + '">';
+  h += '<span class="gcm1"><span class="gce" aria-hidden="true">' + (CR_EMO[r.t] || '📍') + '</span>' +
+    '<span class="gcn">' + esc(r.name) + '</span>' + badge +
+    (r.rate ? '<span class="gcs">★' + esc(r.rate) + '</span>' : '') + '</span>';
+  if (r.menu || r.thb) {
+    h += '<span class="gcm2">' + (r.menu ? esc(r.menu) : '') + (r.menu && r.thb ? ' · ' : '') +
+      (r.thb ? '<span class="gcpr">' + esc(r.thb) + (r.krw ? ' <span class="krw">(' + esc(r.krw) + ')</span>' : '') + '</span>' : '') + '</span>';
+  }
+  h += '<span class="gcm3">' +
+    '<span class="gcrt">' + (c.walk ? '🚶 도보' : '🚗 차량') + ' 직행 약 ' + c.direct + '분 → 경유 약 ' + c.via +
+      '분 <b>+' + c.extra + '분 · +' + crKm(c.detour) + '</b></span>' +
+    (hr ? '<span class="gch">🕒 ' + esc(hr) + '</span>' : '') +
+    (c.closed ? '<span class="gcx">오늘 휴무</span>' : '') +
+    '</span></a>';
+  h += '<a class="gcrw" href="' + esc(dir) + '" target="_blank" rel="noopener" data-gcrway="1" aria-label="' +
+    esc(a.o.name + ' → ' + r.name + ' → ' + b.o.name + ' 경유 경로 구글 지도에서 열기') + '">경유 경로 ↗</a>';
+  h += '</div>';
+  return h;
+}
+function corridorHTML(a, b, d, idx, activeKeys) {
+  if (!a || !b || !d) return '';
+  const c = crCands(a, b, d, activeKeys);
+  if (!c || !c.list.length) return '';
+  const key = crKey(d, a, b);
+  const open = CR_OPEN.has(key);
+  const bid = 'gcrb-' + d.n + '-' + idx;
+  let h = '<div class="gcr' + (open ? ' open' : '') + '" data-gcr="' + esc(key) + '" data-noswipe>';
+  h += '<button type="button" class="gcrp" data-gcrtoggle="' + esc(key) + '" aria-expanded="' + (open ? 'true' : 'false') +
+    '" aria-controls="' + esc(bid) + '"><span aria-hidden="true">🧭</span> 가는 길 ' + c.list.length +
+    '곳 <span class="gcrc" aria-hidden="true">' + (open ? '▴' : '▾') + '</span></button>';
+  h += '<div class="gcrb" id="' + esc(bid) + '"' + (open ? '' : ' hidden') + '>' +
+    '<div class="gcrh"><span>🧭 ' + esc(crShortName(a.o.name)) + ' → ' + esc(crShortName(b.o.name)) + ' 가는 길</span>' +
+    '<i>직선 기준 추정 · 체류 시간 별도</i></div>' +
+    '<div class="gcrl">' + c.list.map(function (x) { return crRowHTML(x, a, b, c); }).join('') + '</div></div></div>';
+  return h;
+}
+function crToggle(btn) {
+  const wrap = btn.closest('.gcr');
+  if (!wrap) return;
+  const box = wrap.querySelector('.gcrb');
+  const open = !wrap.classList.contains('open');
+  wrap.classList.toggle('open', open);
+  if (box) box.hidden = !open;
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const car = btn.querySelector('.gcrc');
+  if (car) car.textContent = open ? '▴' : '▾';
+  const k = btn.getAttribute('data-gcrtoggle');
+  if (k) { if (open) CR_OPEN.add(k); else CR_OPEN.delete(k); }
 }
 /* 🏠 숙소(통로) → 그날 첫 장소 — 권역 간 이동시간(TRAVEL) 계산을 그대로 쓴다 */
 const HOME_STAY = { o: { tz: 'thonglor', name: '숙소(통로)', ll: [13.7157644, 100.5763371], map: 'https://maps.google.com/?cid=10664214486062269908&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA' } };
@@ -2400,10 +2559,11 @@ function dayHTML(d) {
   const mvFirst = mvIdx.length ? mvIdx[0] : -1, mvLast = mvIdx.length ? mvIdx[mvIdx.length - 1] : -1;
   /* 🅾 옵션 카드는 시각·이동 시간 계산에서 빠진다 — 카드 사이 이동 표시도 정식 일정끼리만 잇는다 */
   let prevOff = null;
+  const crActive = new Set(list.filter(e => !e.alt).map(e => pkn(e.o.name)));
   h += list.map((e, i) => {
     let pre = '';
     if (!e.alt) {
-      pre = prevOff ? travelHTML(prevOff, e) : '';
+      pre = prevOff ? travelHTML(prevOff, e, d, i, crActive) : '';
       if (!homeShown && !e.fix) { pre += homeTravelHTML(e, prevOff); homeShown = true; }
       prevOff = e;
     }
@@ -3525,6 +3685,9 @@ document.addEventListener('click', e => {
     if (v !== PICKST.view) { PICKST.view = v; savePick(); render(); pkScrollTop(); }
     return;
   }
+  /* 🧭 가는 길 N곳 배너 펼치기·접기 */
+  const gct = e.target.closest ? e.target.closest('[data-gcrtoggle]') : null;
+  if (gct) { e.preventDefault(); crToggle(gct); return; }
   const pkor = e.target.closest ? e.target.closest('[data-pkorigin]') : null;
   if (pkor) { e.preventDefault(); PICKST.q = ''; pickSetOrigin(pkor.getAttribute('data-pkorigin')); return; }
   const pkcat = e.target.closest ? e.target.closest('[data-pkcat]') : null;
