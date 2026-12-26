@@ -1,0 +1,17 @@
+{
+  "name": "태국어 초고속 통역",
+  "short_name": "태국어 통역",
+  "description": "한국어↔태국어 초고속 통역 — 말하기 한 번으로 번역하고 크게 보여주기",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F7F9",
+  "theme_color": "#047857",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
