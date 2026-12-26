@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f4f5f7">
 <meta name="format-detection" content="telephone=no">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261226c">
-<link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=20261226c">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261226d">
+<link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=20261226d">
 <style>
 :root{--fs:1;--bg:#f4f5f7;--card:#fff;--ink:#14161a;--sub:#6b7280;--line:#e5e7ec;--gold:#f59e0b;--rose:#e0456a;--teal:#0f766e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -130,9 +130,10 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .trw .trg .trgo{flex:none;padding-left:6px;border-left:1px solid #b6d6ef;color:#1c6b40;font-weight:900}
 .trw.walk .trg{background:#eaf6ee;border-color:#c9e6d2;color:#25633a}
 .trw.walk .trg .trgo{border-left-color:#b5dcc2}
-/* 🚗 그랩 원클릭 호출 — BTS 링크와 나란히(좁으면 줄바꿈), 그랩 시그니처 초록 */
+/* 🚗 그랩 원클릭 호출 — BTS 링크는 윗줄 전체, 그 아래 🚗 그랩 · ⚡ 볼트가 반씩 한 줄로 나란히 */
 .trw .trl{display:flex;flex-wrap:wrap;align-items:center;gap:5px 4px;margin:4px 0 0}
-.trw .trl .trg{margin:0}
+.trw .trl .trg{flex:1 1 100%;min-width:0;margin:0}
+.trw .trl .trgrab,.trw .trl .trbolt{flex:1 1 0;min-width:0;justify-content:center;padding:0 6px}
 .trw .trgrab{display:inline-flex;align-items:center;gap:4px;height:34px;max-width:100%;box-sizing:border-box;
  padding:0 9px;border-radius:10px;background:#eaf7ef;border:1px solid #bfe3cb;
  color:#008833;font-size:calc(12.5px*var(--fs));font-weight:800;letter-spacing:-.2px;line-height:1.15;
@@ -179,7 +180,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .trw .gcrgrp[data-gcrgrp=spot] .gcrg{background:#eef2ff;border-left-color:#4f46e5;color:#1e1b4b}
 .trw .gcrgrp[data-gcrgrp=spa] .gcrg{background:#f5f3ff;border-left-color:#7c3aed;color:#2e1065}
 .trw .gcrgl{display:flex;flex-direction:column;gap:5px}
-.trw .gcrr{display:flex;align-items:stretch;gap:4px;border:1px solid #ece9f7;border-radius:10px;background:#fbfaff}
+.trw .gcrr{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px;border:1px solid #ece9f7;border-radius:10px;background:#fbfaff}
 .trw .gcrm{flex:1;min-width:0;display:block;padding:6px 0 6px 9px;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
 .trw .gcrm:active{background:#f1edfd}
 .trw .gcm1{display:flex;align-items:baseline;gap:4px;min-width:0}
@@ -197,7 +198,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .trw .gcm3 .gch{font-weight:700;color:#8a919e}
 .trw .gcx{display:inline-block;padding:0 5px;border-radius:5px;background:#fef2f2;border:1px solid #fecaca;
  color:#dc2626;font-size:calc(11px*var(--fs));font-weight:900;line-height:1.5;white-space:nowrap}
-/* 오른쪽 동작 칸 — `경유 경로 ↗` · `+ 선택` · `🚗 그랩` · `⚡ 볼트`를 세로로 나란히 */
+/* 오른쪽 동작 칸 — `경유 경로 ↗` · `+ 선택`을 세로로 나란히, 그 아래 `🚗 그랩` · `⚡ 볼트`는 카드 아래 한 줄 */
 .trw .gcra{flex:none;align-self:center;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;margin-right:5px;padding:4px 0}
 .trw .gcrw,.trw .gcrs,.trw .gcrgrab,.trw .gcrbolt{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:34px;padding:0 8px;
  border-radius:8px;font:inherit;font-size:calc(11.5px*var(--fs));font-weight:800;letter-spacing:-.2px;line-height:1.15;
@@ -215,10 +216,12 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .trw .gcrbolt{background:#e6faf4;border:1px solid #9fe3d5;color:#0f766e}
 .trw .gcrbolt:active{background:#d2f3ea}
 .trw .gcrbolt .grbo{flex:none;color:#0f766e;font-weight:900}
-/* 아주 큰 글씨(130~145%)에서는 오른쪽 동작 칸이 본문 아래 오른쪽으로 내려가 두 버튼은 그대로 위아래로 붙어 있다 */
-html[data-fs=big] .trw .gcrr{flex-wrap:wrap}
+/* 🚗 그랩 · ⚡ 볼트 — 카드 맨 아래 한 줄에 반씩 나란히(줄바꿈 없음) */
+.trw .gcrgb{flex:1 1 100%;display:flex;flex-wrap:nowrap;gap:4px;padding:0 5px 6px 9px;box-sizing:border-box}
+.trw .gcrgb .gcrgrab,.trw .gcrgb .gcrbolt{flex:1 1 0;min-width:0}
+/* 아주 큰 글씨(130~145%)에서는 오른쪽 동작 칸(경유 경로·+ 선택)이 본문 아래 오른쪽으로 내려가고, 그랩·볼트 줄은 맨 아래 전체 너비 */
 html[data-fs=big] .trw .gcrm{flex:1 1 100%}
-html[data-fs=big] .trw .gcra{margin:0 5px 5px auto;align-self:flex-end;padding:0}
+html[data-fs=big] .trw .gcra{margin:0 5px 4px auto;align-self:flex-end;padding:0}
 .bd{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .ent.fix .bd{background:#e9ecf1;border-color:#dfe3ea}
 .ent.off .bd{opacity:.55}
@@ -1710,6 +1713,7 @@ function crRowHTML(c, a, b, seg, d) {
     esc(a.o.name + ' → ' + r.name + ' → ' + b.o.name + ' 경유 경로 구글 지도에서 열기') + '">경유 경로 ↗</a>';
   h += '<button type="button" class="gcrs" data-crsel="1" data-crday="' + esc(d.n) + '" data-cra="' + esc(a.k) + '" data-crb="' +
     esc(b.k) + '" data-crkey="' + esc(r.key) + '" aria-label="' + esc(r.name + ' ' + d.n + '일차 일정에 선택 추가') + '">+ 선택</button>';
+  h += '</div><div class="gcrgb">';
   h += '<a class="gcrgrab" href="' + esc(grabURL(a, { o: r })) + '" target="_blank" rel="noopener" data-gcrgrab="1" data-to="' +
     esc(r.name) + '" aria-label="' + esc('그랩 호출 화면 열기: ' + ((a.o && a.o.name) || '') + ' → ' + r.name) + '">' +
     '<span aria-hidden="true">🚗</span> 그랩<span class="grbo" aria-hidden="true">↗</span></a>';
