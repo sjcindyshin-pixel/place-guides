@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f4f5f7">
 <meta name="format-detection" content="telephone=no">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261226d">
-<link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=20261226d">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261226e">
+<link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=20261226e">
 <style>
 :root{--fs:1;--bg:#f4f5f7;--card:#fff;--ink:#14161a;--sub:#6b7280;--line:#e5e7ec;--gold:#f59e0b;--rose:#e0456a;--teal:#0f766e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1520,11 +1520,14 @@ function transitLinkHTML(a, b) {
     '<span class="trgm"><span aria-hidden="true">🚇</span> BTS·대중교통</span>' +
     '<span class="trgo">구글 지도 ↗</span></a>';
 }
-/* 🚗 그랩(Grab) 원클릭 호출 딥링크 — 지금 화면의 앞 일정 → 뒤 일정 좌표(ll)와 주소로 매번 새로 만든다.
-   공식 규칙(https://developer.grab.com/docs/partner-farefeed/):
-   grab://open?dropOffAddress={주소}&dropOffLatitude={위도}&dropOffLongitude={경도}&pickUpAddress={주소}&pickUpLatitude={위도}&pickUpLongitude={경도}&screenType=BOOKING
-   를 af_dp 로 한 번 더 인코딩해 https://grab.onelink.me/2695613898?af_dp=... 를 연다.
-   앱이 깔려 있으면 출발·도착지가 미리 찍힌 호출 화면이 열리고, 없으면 스토어/웹으로 안내한다. */
+/* 🚗 그랩(Grab) 원클릭 호출 딥링크 — 도착지만 지정하고 출발지는 그랩 앱이 지금 위치(GPS)로 잡는다.
+   공식 예시(https://developer.grab.com/docs/partner-farefeed/ directDeepLink):
+   grab://open?dropOffLatitude={위도}&dropOffLongitude={경도}&screenType=BOOKING
+   (예시처럼 dropOffAddress·pickUpAddress·pickUpLatitude·pickUpLongitude 는 넣지 않는다 —
+   예전에 한글·콜론이 섞인 주소와 일정의 앞 장소 좌표를 pickUp 으로 박아 넣었더니
+   그랩이 출발·도착을 뒤집어(Modern-Day Culture → Times Square) 호출 화면을 띄웠다.)
+   af_dp 로 한 번 더 인코딩해 https://grab.onelink.me/2695613898?af_dp=... 를 연다.
+   앱이 깔려 있으면 지금 위치 → 도착지가 미리 찍힌 호출 화면이 열리고, 없으면 스토어/웹으로 안내한다. */
 function grabPlace(o) {
   const nm = (o && o.name) || '';
   if (tzOf(o) === 'airport') return 'Suvarnabhumi Airport';   /* 공항은 그랩 주소로 짧은 영문 */
@@ -1532,11 +1535,13 @@ function grabPlace(o) {
   return nm;
 }
 function grabURL(a, b) {
-  const la = llOf(a && a.o), lb = llOf(b && b.o);
-  let inner = 'grab://open?dropOffAddress=' + encodeURIComponent(grabPlace(b && b.o));
-  if (lb && lb.length === 2) inner += '&dropOffLatitude=' + lb[0] + '&dropOffLongitude=' + lb[1];
-  inner += '&pickUpAddress=' + encodeURIComponent(grabPlace(a && a.o));
-  if (la && la.length === 2) inner += '&pickUpLatitude=' + la[0] + '&pickUpLongitude=' + la[1];
+  const lb = llOf(b && b.o);
+  let inner = 'grab://open?';
+  if (lb && lb.length === 2) {
+    inner += 'dropOffLatitude=' + lb[0] + '&dropOffLongitude=' + lb[1];
+  } else {
+    inner += 'dropOffAddress=' + encodeURIComponent(grabPlace(b && b.o));
+  }
   inner += '&screenType=BOOKING';
   return 'https://grab.onelink.me/2695613898?af_dp=' + encodeURIComponent(inner);
 }
@@ -1546,7 +1551,7 @@ function grabLinkHTML(a, b) {
   const nmA = (a && a.o && a.o.name) || '', nmB = (b && b.o && b.o.name) || '';
   return '<a class="trgrab" href="' + esc(grabURL(a, b)) + '" target="_blank" rel="noopener" data-grab="1" data-from="' +
     esc(nmA) + '" data-to="' + esc(nmB) + '" aria-label="' +
-    esc('그랩 호출 화면 열기: ' + nmA + ' → ' + nmB) + '">' +
+    esc('그랩 호출 화면 열기: 현재 위치 → ' + nmB) + '">' +
     '<span class="grbm"><span aria-hidden="true">🚗</span> 그랩 호출</span>' +
     '<span class="grbo">↗</span></a>';
 }
@@ -1565,7 +1570,7 @@ function boltLinkHTML(a, b) {
   if (!lb) return '';
   const nmB = (b && b.o && b.o.name) || '';
   return '<a class="trbolt" href="' + esc(boltURL(lb, grabPlace(b && b.o))) + '" target="_blank" rel="noopener" data-bolt="1" data-to="' +
-    esc(nmB) + '" aria-label="' + esc('볼트 호출 화면 열기: ' + nmB) + '">' +
+    esc(nmB) + '" aria-label="' + esc('볼트 호출 화면 열기: 현재 위치 → ' + nmB) + '">' +
     '<span class="blbm"><span aria-hidden="true">⚡</span> 볼트</span>' +
     '<span class="grbo">↗</span></a>';
 }
@@ -1715,10 +1720,10 @@ function crRowHTML(c, a, b, seg, d) {
     esc(b.k) + '" data-crkey="' + esc(r.key) + '" aria-label="' + esc(r.name + ' ' + d.n + '일차 일정에 선택 추가') + '">+ 선택</button>';
   h += '</div><div class="gcrgb">';
   h += '<a class="gcrgrab" href="' + esc(grabURL(a, { o: r })) + '" target="_blank" rel="noopener" data-gcrgrab="1" data-to="' +
-    esc(r.name) + '" aria-label="' + esc('그랩 호출 화면 열기: ' + ((a.o && a.o.name) || '') + ' → ' + r.name) + '">' +
+    esc(r.name) + '" aria-label="' + esc('그랩 호출 화면 열기: 현재 위치 → ' + r.name) + '">' +
     '<span aria-hidden="true">🚗</span> 그랩<span class="grbo" aria-hidden="true">↗</span></a>';
   h += '<a class="gcrbolt" href="' + esc(boltURL(r.ll, r.name)) + '" target="_blank" rel="noopener" data-gcrbolt="1" data-to="' +
-    esc(r.name) + '" aria-label="' + esc('볼트 호출 화면 열기: ' + r.name) + '">' +
+    esc(r.name) + '" aria-label="' + esc('볼트 호출 화면 열기: 현재 위치 → ' + r.name) + '">' +
     '<span aria-hidden="true">⚡</span> 볼트<span class="grbo" aria-hidden="true">↗</span></a>';
   h += '</div></div>';
   return h;
