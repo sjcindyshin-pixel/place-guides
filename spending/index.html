@@ -112,15 +112,21 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
 .col:last-child .bv{left:auto;right:0;transform:none}
 .col.is-today .bv{color:var(--blue-d)}
 .bv.neg,.col.is-today .bv.neg{color:var(--green)}
-.guide{position:absolute;left:0;right:0;border-top:1.5px dashed #c9d2de;z-index:2;pointer-events:none}
-.guide span{position:absolute;right:0;top:-16px;font-size:9.5px;font-weight:800;color:#97a1ad;background:#fff;
-  padding:0 4px;border-radius:4px}
+.guide{position:absolute;left:0;right:0;border-top:1.5px dashed #c9d2de;pointer-events:none}
 .dows{display:flex;gap:6px;margin-top:7px}
 .dows div{flex:1;text-align:center;font-size:11px;font-weight:700;color:var(--sub2)}
 .dows div.on{color:var(--blue);font-weight:800}
 .dows div.sun{color:#e57373}
 .dows div.on.sun{color:var(--red)}
-.legend{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11px;color:#9aa3af;font-weight:600}
+.legend{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:11px;color:#9aa3af;font-weight:600}
+.legend>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend .gl{display:inline-flex;align-items:center;gap:5px;flex:none;white-space:nowrap;color:#7c8794;font-weight:800}
+.legend .gl i{display:inline-block;width:13px;border-top:1.5px dashed #c9d2de}
+/* 🇹🇭 방콕 여행 예산 카드 */
+.bkkbadge{font-size:10.5px;font-weight:800;color:#0b6b3a;background:#e3f6ec;padding:2.5px 6px;border-radius:6px;
+  margin-left:5px;vertical-align:1.5px;letter-spacing:0;white-space:nowrap}
+.bkksub{font-size:11.5px;color:var(--sub2);font-weight:700;margin-top:2px}
+.bkknote{font-size:11px;color:#7c8794;font-weight:600;margin-top:5px;line-height:1.45;word-break:keep-all}
 
 /* list */
 .ghead{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 2px;font-size:12px;color:var(--sub2);font-weight:700}
@@ -537,8 +543,14 @@ body.lb-open .topbar,body.lb-open .main,body.lb-open .fabrow,body.lb-open .tabba
    일일 지출 트래킹 — 지출 기록은 이 기기의 localStorage에, 스크린샷 사진은 IndexedDB에만 저장됩니다.
    ============================================================ */
 
-var VERSION = '1.5.3';
+var VERSION = '1.6.0';
 var KEY = 'spending.tracker.v1';
+/* 🇹🇭 방콕 여행 예산 (2026-12-26 ~ 2027-01-01) — 도빙이 합산 1,000,000원, 숙소 693,161원 제외.
+   트래커의 12/26~1/1 변동 지출 + 방콕 정산 수첩의 공동 지출(100% · 버블 인 더 포레스트 29,470원 포함)을 합산한다. */
+var BKK_START = '2026-12-26', BKK_END = '2027-01-01';
+var BKK_SPLIT_API = 'https://script.google.com/macros/s/AKfycbyIzXfCNbRnjVywgKqVNMEAFD7sGO5wjH-H3Jqku1XjGAhU2hQqAA0WqC-gMsn6T6Oa/exec';
+var BKK_BUBBLE_ID = 'sms-j85rThfq53fnTRYL2y';   // 트래커 시트의 버블 인 더 포레스트(2인) 29,470원
+var BKK_BUBBLE_FALLBACK = 29470;                  // 정산 수첩을 못 불러올 때 버블(2인 전체)만 먼저 포함
 /* 고정지출(구독·고정) — 주간 변동비 예산에서 빼고 따로 보여 줍니다.
    월정기주차·통신비·정기구독처럼 매달 나가는 건은 예전에 교통/기타로 저장돼 있어도 여기로 모읍니다. */
 var FIXED_CAT = '구독·고정';
@@ -561,13 +573,14 @@ var METHODS = [
   {k:'체크/현금', s:'체크·현금', e:'💵'},
   {k:'이체', s:'이체', e:'🏦'}
 ];
-var DEFAULTS = { weeklyBudget: 220000, deliveryLimit: 2 };
+var DEFAULTS = { weeklyBudget: 220000, deliveryLimit: 2, bkkBudget: 1000000 };
 var SYNC_DEFAULTS = { url: '', auto: false, lastSync: '' };
+var SPLIT_DEFAULTS = { ok: false, at: '', items: [] };
 var WD = ['일','월','화','수','목','금','토'];
 var INSTALLMENT = '신용(할부⚠️)';
 var BIG_SPEND = 50000;
 
-var state = { settings: Object.assign({}, DEFAULTS), txns: [], sync: Object.assign({}, SYNC_DEFAULTS) };
+var state = { settings: Object.assign({}, DEFAULTS), txns: [], sync: Object.assign({}, SYNC_DEFAULTS), split: Object.assign({}, SPLIT_DEFAULTS) };
 var view = 'week';
 var weekOffset = 0;        // 0 = 이번 주, -1 = 지난 주 ...
 var monthOffset = 0;       // 0 = 이번 달
@@ -653,7 +666,7 @@ function normalizeTxn(t){
   };
 }
 function load(){
-  var out = { settings: Object.assign({}, DEFAULTS), txns: [], sync: Object.assign({}, SYNC_DEFAULTS) };
+  var out = { settings: Object.assign({}, DEFAULTS), txns: [], sync: Object.assign({}, SYNC_DEFAULTS), split: Object.assign({}, SPLIT_DEFAULTS) };
   try{
     var raw = localStorage.getItem(KEY);
     if (!raw) return out;
@@ -661,11 +674,19 @@ function load(){
     if (p && p.settings){
       out.settings.weeklyBudget = clampInt(p.settings.weeklyBudget, 1000, 100000000, DEFAULTS.weeklyBudget);
       out.settings.deliveryLimit = clampInt(p.settings.deliveryLimit, 0, 31, DEFAULTS.deliveryLimit);
+      out.settings.bkkBudget = clampInt(p.settings.bkkBudget, 1000, 100000000, DEFAULTS.bkkBudget);
     }
     if (p && p.sync && typeof p.sync === 'object'){
       out.sync.url = typeof p.sync.url === 'string' ? p.sync.url.slice(0, 300) : '';
       out.sync.auto = !!p.sync.auto;
       out.sync.lastSync = typeof p.sync.lastSync === 'string' ? p.sync.lastSync : '';
+    }
+    if (p && p.split && Array.isArray(p.split.items)){
+      out.split = {
+        ok: !!p.split.ok,
+        at: typeof p.split.at === 'string' ? p.split.at : '',
+        items: p.split.items.slice(0, 300)
+      };
     }
     if (p && Array.isArray(p.txns)){
       var seen = {};
@@ -679,7 +700,7 @@ function load(){
 }
 function persist(){
   try{
-    localStorage.setItem(KEY, JSON.stringify({version:2, settings:state.settings, txns:state.txns, sync:state.sync, savedAt:new Date().toISOString()}));
+    localStorage.setItem(KEY, JSON.stringify({version:2, settings:state.settings, txns:state.txns, sync:state.sync, split:state.split, savedAt:new Date().toISOString()}));
     return true;
   }catch(e){
     toast('저장 공간이 부족해 기록하지 못했어요');
@@ -1133,6 +1154,77 @@ function monthStats(y, m){
   };
 }
 
+/* ---------- 🇹🇭 방콕 여행 예산 (도빙이 합산 1,000,000원) ---------- */
+function bkkWindowOverlap(ws, we){
+  return ymd(ws) <= BKK_END && ymd(we) >= BKK_START;
+}
+function bkkStats(){
+  var today = todayD(), tstr = ymd(today);
+  var inWin = state.txns.filter(function(t){ return t.date >= BKK_START && t.date <= BKK_END && !isFixedSpend(t); });
+  var trackerSum = sum(inWin);
+  var keys = {};
+  inWin.forEach(function(t){ keys[t.date + '|' + Math.round(t.amount)] = 1; });
+  var sp = state.split || SPLIT_DEFAULTS;
+  var items = Array.isArray(sp.items) ? sp.items : [];
+  var splitSum = 0, splitToday = 0, splitN = 0, bubbleIn = 0, splitDup = 0;
+  if (sp.ok){
+    items.forEach(function(it){
+      if (!it) return;
+      if (String(it.split || '') === 'settle') return;
+      var ty = String(it.title || '');
+      if (/정산\s*송금|\[정산/.test(ty)) return;
+      var krw = Math.round(Number(it.krw) || 0);
+      if (krw <= 0) return;
+      var d = it.ts ? ymd(new Date(Number(it.ts))) : '';
+      if (d && keys[d + '|' + krw]){ splitDup += 1; return; }   // 트래커에 이미 있는 같은 날·같은 금액은 두 번 세지 않음
+      splitSum += krw; splitN += 1;
+      if (d === tstr) splitToday += krw;
+      if (/버블|포레스트/.test(ty)) bubbleIn += krw;
+    });
+  }
+  if (!sp.ok || !bubbleIn){
+    // 정산 수첩을 아직 못 불러왔거나 버블 행이 없으면: 버블 인 더 포레스트(2인 전체)를 한 번만 더한다
+    var b = BKK_BUBBLE_FALLBACK;
+    for (var i = 0; i < state.txns.length; i++){
+      if (state.txns[i].id === BKK_BUBBLE_ID){ b = Math.abs(state.txns[i].amount); break; }
+    }
+    splitSum += b; bubbleIn = b; splitN += 1;
+  }
+  var spent = trackerSum + splitSum;
+  var budget = state.settings.bkkBudget;
+  var remain = budget - spent;
+  var start = parseYmd(BKK_START), end = parseYmd(BKK_END);
+  var daysTotal = diffDays(start, end) + 1;
+  var daysLeft = 0;
+  if (today <= end) daysLeft = Math.max(1, diffDays(today < start ? start : today, end) + 1);
+  var dailyGuide = daysLeft > 0 ? remain / daysLeft : 0;
+  return {
+    list: inWin, trackerSum: trackerSum, splitSum: splitSum, splitToday: splitToday,
+    splitN: splitN, bubbleIn: bubbleIn, splitDup: splitDup, splitOK: !!sp.ok, splitAt: sp.at || '',
+    spent: spent, budget: budget, remain: remain, daysLeft: daysLeft, daysTotal: daysTotal, dailyGuide: dailyGuide
+  };
+}
+var bkkSplitBusy = false;
+function fetchBkkSplit(cb){
+  if (bkkSplitBusy || typeof fetch !== 'function') return;
+  bkkSplitBusy = true;
+  fetch(BKK_SPLIT_API + '?action=list', {cache:'no-store'})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (!j || !Array.isArray(j.items)) throw new Error('shape');
+      state.split = { ok:true, at:new Date().toISOString(), items:j.items.slice(0, 300) };
+      bkkSplitBusy = false;
+      persist();
+      if (cb) cb(true);
+      if (view === 'week') render();   // 설정 화면에서 입력 중이면 가만히 둔다
+    })
+    .catch(function(){
+      bkkSplitBusy = false;
+      if (cb) cb(false);
+      if (view === 'week') render();
+    });
+}
+
 /* ---------- toast / undo ---------- */
 function snapUndo(label){
   undoSnap = JSON.stringify({settings:state.settings, txns:state.txns});
@@ -1214,12 +1306,15 @@ function pillHTML(name, value, unit, tone){
 function weekHTML(){
   var ws = weekOf(weekOffset);
   var st = weekStats(ws);
-  var budget = state.settings.weeklyBudget;
-  var remain = budget - st.spent;
+  var bkkMode = bkkWindowOverlap(ws, st.end);   // 12/26~1/1 이 걸린 주는 🇹🇭 방콕 여행 예산이 이번 주 한도
+  var bkk = bkkMode ? bkkStats() : null;
+  var budget = bkkMode ? bkk.budget : state.settings.weeklyBudget;
+  var spent = bkkMode ? bkk.spent : st.spent;
+  var remain = budget - spent;
   var isCur = weekOffset === 0;
-  var pct = budget > 0 ? (st.spent / budget) * 100 : 0;
-  var daysLeft = isCur ? Math.max(1, 7 - diffDays(ws, todayD())) : 7;
-  var dailyGuide = isCur ? (remain / daysLeft) : (budget / 7);
+  var pct = budget > 0 ? (spent / budget) * 100 : 0;
+  var daysLeft = bkkMode ? bkk.daysLeft : (isCur ? Math.max(1, 7 - diffDays(ws, todayD())) : 7);
+  var dailyGuide = bkkMode ? bkk.dailyGuide : (isCur ? (remain / daysLeft) : (budget / 7));
 
   var navLabel = (ws.getMonth()+1) + '월 ' + ws.getDate() + '일 – ' +
                  (st.end.getMonth()+1) + '월 ' + st.end.getDate() + '일';
@@ -1231,7 +1326,11 @@ function weekHTML(){
   var todayTotal = sum(todayList);
 
   var dl = state.settings.deliveryLimit;
-  var dlTone = st.delivery > dl ? 'bad' : (st.delivery >= dl ? 'warn' : 'ok');
+  var pillSrc = bkkMode ? bkk.list : st.list;
+  var pillDelivery = pillSrc.filter(function(t){ return t.category === '배달'; }).length;
+  var pillInstall = pillSrc.filter(function(t){ return t.method === INSTALLMENT; }).length;
+  var pillBig = pillSrc.filter(function(t){ return t.amount >= BIG_SPEND; }).length;
+  var dlTone = pillDelivery > dl ? 'bad' : (pillDelivery >= dl ? 'warn' : 'ok');
   var dlNote = dl > 0 ? ('/ ' + dl + '회') : '/ 0회';
 
   // chart
@@ -1243,12 +1342,13 @@ function weekHTML(){
     days.push({d:d, amt:amt});
     if (amt > maxDay) maxDay = amt;
   }
-  var maxScale = Math.max(maxDay, dailyGuide, budget/7, 1) * 1.12;
-  var guidePos = Math.min(98, (dailyGuide / maxScale) * 100);
+  var maxScale = Math.max(maxDay, Math.max(0, dailyGuide), budget/7, 1) * 1.12;
+  var guidePos = Math.max(3, Math.min(97, (dailyGuide / maxScale) * 100));
   var bars = days.map(function(x, idx){
     var h = maxScale > 0 ? (x.amt / maxScale) * 100 : 0;
     var isToday = x.d.getTime() === today.getTime();
-    var over = dailyGuide > 0 && x.amt > dailyGuide;
+    var dayStr = ymd(x.d);
+    var over = dailyGuide > 0 && x.amt > dailyGuide && (!bkkMode || (dayStr >= BKK_START && dayStr <= BKK_END));
     var lbl = '';
     if (x.amt > 0) lbl = '<span class="bv num">' + (x.amt >= 1000000 ? Math.round(x.amt/10000) + '만' : money(x.amt)) + '</span>';
     else if (x.amt < 0) lbl = '<span class="bv num neg">' + (x.amt <= -1000000 ? money(Math.round(x.amt/10000)) + '만' : money(x.amt)) + '</span>';
@@ -1263,6 +1363,44 @@ function weekHTML(){
 
   var list = st.list.slice().sort(function(a,b){ return a.date === b.date ? String(b.createdAt).localeCompare(String(a.createdAt)) : (a.date < b.date ? 1 : -1); });
 
+  var summaryCard;
+  if (bkkMode){
+    var bkkNote1 = bkk.splitOK
+      ? ('트래커 ' + money(bkk.trackerSum) + ' + 정산 수첩 공동 ' + money(bkk.splitSum) + '원 (버블 ' + money(bkk.bubbleIn) + ' 포함)')
+      : ('트래커 ' + money(bkk.trackerSum) + ' + 버블 ' + money(bkk.bubbleIn) + '원(2인 전체) · 정산 수첩 미연결');
+    var bkkNote2 = '도빙이 공동 지출 포함' + (bkk.daysLeft > 0 ? ' · 오늘 포함 ' + bkk.daysLeft + '일' : '') + ' · 현금은 밤 10시 결산에 합산';
+    summaryCard =
+      '<section class="card">' +
+        '<div class="rowline"><span class="muted">🇹🇭 방콕 여행 예산 <span class="bkkbadge">도빙이 합산</span></span>' +
+          '<span class="muted">한도 <b style="color:#191f28">' + won(bkk.budget) + '</b></span></div>' +
+        '<div class="bkksub">12/26~1/1 · 숙소 693,161원 제외</div>' +
+        '<div class="big num' + (bkk.spent < 0 ? ' neg' : '') + '">' + money(bkk.spent) + '<span class="u">원</span></div>' +
+        '<div class="pbar"><i class="' + (pct > 100 ? 'bad' : (pct >= 80 ? 'warn' : '')) + '" style="width:' + Math.min(100, Math.max(0, pct)).toFixed(1) + '%"></i></div>' +
+        '<div class="metarow">' +
+          '<span>' + (bkk.remain >= 0 ? '남은 예산' : '예산 초과') + ' <b>' + won(Math.abs(bkk.remain)) + '</b></span>' +
+          '<span class="r">하루 권장 <b>' + won(Math.max(0, Math.round(bkk.dailyGuide))) + '</b></span>' +
+        '</div>' +
+        '<div class="bkknote">' + bkkNote1 + '</div>' +
+        '<div class="bkknote">' + bkkNote2 + '</div>' +
+      '</section>';
+  } else {
+    summaryCard = '<section class="card">' +
+      '<div class="rowline"><span class="muted">' + weekWord + ' 사용액</span>' +
+        '<span class="muted">주간 목표 <b style="color:#191f28">' + won(budget) + '</b></span></div>' +
+      '<div class="big num' + (st.spent < 0 ? ' neg' : '') + '">' + money(st.spent) + '<span class="u">원</span></div>' +
+      '<div class="pbar"><i class="' + (pct > 100 ? 'bad' : (pct >= 80 ? 'warn' : '')) + '" style="width:' + Math.min(100, Math.max(0, pct)).toFixed(1) + '%"></i></div>' +
+      (st.fixedSum > 0
+        ? '<div class="metarow"><span>고정지출 <b>' + won(st.fixedSum) + '</b>은 빼고 계산</span></div>'
+        : '') +
+      '<div class="metarow">' +
+        (weekOffset < 0
+          ? '<span>예산의 <b>' + Math.round(pct) + '%</b> 사용</span>'
+          : '<span>' + (remain >= 0 ? '남은 예산' : '예산 초과') + ' <b>' + won(Math.abs(remain)) + '</b></span>') +
+        '<span class="r">' + (isCur ? '오늘 하루 권장' : '하루 평균') + ' <b>' + won(Math.max(0, Math.round(dailyGuide))) + '</b></span>' +
+      '</div>' +
+    '</section>';
+  }
+
   return '' +
   '<div class="wknav">' +
     '<button class="nv" data-action="weekPrev" aria-label="이전 주">‹</button>' +
@@ -1272,26 +1410,12 @@ function weekHTML(){
     '<button class="nv" data-action="weekNext" aria-label="다음 주">›</button>' +
   '</div>' +
 
-  '<section class="card">' +
-    '<div class="rowline"><span class="muted">' + weekWord + ' 사용액</span>' +
-      '<span class="muted">주간 목표 <b style="color:#191f28">' + won(budget) + '</b></span></div>' +
-    '<div class="big num' + (st.spent < 0 ? ' neg' : '') + '">' + money(st.spent) + '<span class="u">원</span></div>' +
-    '<div class="pbar"><i class="' + (pct > 100 ? 'bad' : (pct >= 80 ? 'warn' : '')) + '" style="width:' + Math.min(100, Math.max(0, pct)).toFixed(1) + '%"></i></div>' +
-    (st.fixedSum > 0
-      ? '<div class="metarow"><span>고정지출 <b>' + won(st.fixedSum) + '</b>은 빼고 계산</span></div>'
-      : '') +
-    '<div class="metarow">' +
-      (weekOffset < 0
-        ? '<span>예산의 <b>' + Math.round(pct) + '%</b> 사용</span>'
-        : '<span>' + (remain >= 0 ? '남은 예산' : '예산 초과') + ' <b>' + won(Math.abs(remain)) + '</b></span>') +
-      '<span class="r">' + (isCur ? '오늘 하루 권장' : '하루 평균') + ' <b>' + won(Math.max(0, Math.round(dailyGuide))) + '</b></span>' +
-    '</div>' +
-  '</section>' +
+  summaryCard +
 
   '<div class="pills">' +
-    pillHTML('배달', String(st.delivery), dlNote, dlTone) +
-    pillHTML('할부', String(st.install), '건', st.install > 0 ? 'bad' : 'ok') +
-    pillHTML('5만 원+', String(st.big), '건', st.big > 0 ? 'warn' : 'ok') +
+    pillHTML('배달', String(pillDelivery), dlNote, dlTone) +
+    pillHTML('할부', String(pillInstall), '건', pillInstall > 0 ? 'bad' : 'ok') +
+    pillHTML('5만 원+', String(pillBig), '건', pillBig > 0 ? 'warn' : 'ok') +
   '</div>' +
 
   (isCur ? '<section class="card tight">' +
@@ -1301,16 +1425,17 @@ function weekHTML(){
     '<div class="metarow" style="margin-top:8px">' +
       '<span>오늘 더 쓸 수 있는 금액 <b>' + won(Math.max(0, Math.round(dailyGuide))) + '</b></span><span class="r">남은 ' + daysLeft + '일 기준</span>' +
     '</div>' +
+    (bkkMode && bkk.splitToday ? '<div class="bkknote">정산 수첩 공동 오늘 +' + money(bkk.splitToday) + '원 → 합산 ' + money(todayTotal + bkk.splitToday) + '원</div>' : '') +
   '</section>' : '') +
 
   (st.list.length ? '<section class="card">' +
     '<div class="cardtitle">요일별 지출</div>' +
     '<div class="plot">' +
-      '<div class="guide" style="bottom:' + guidePos.toFixed(1) + '%"><span class="num">가이드 ' + money(Math.round(dailyGuide)) + '</span></div>' +
+      (dailyGuide > 0 ? '<div class="guide" style="bottom:' + guidePos.toFixed(1) + '%"></div>' : '') +
       '<div class="cols">' + bars + '</div>' +
     '</div>' +
     '<div class="dows">' + dows + '</div>' +
-    '<div class="legend"><span>요일을 누르면 그날 지출을 기록해요</span><span class="num">하루 가이드 ' + money(Math.round(dailyGuide)) + '원</span></div>' +
+    '<div class="legend"><span>요일을 누르면 그날 지출을 기록해요</span><span class="gl num"><i></i>하루 가이드 ' + money(Math.round(dailyGuide)) + '원</span></div>' +
   '</section>' : '') +
 
   '<div class="ghead"><b>' + weekWord + ' 기록</b><span class="sum num">' + st.list.length + '건 · ' + won(sum(st.list)) + '</span></div>' +
@@ -1454,6 +1579,8 @@ function settingsHTML(){
     '<div class="cardtitle">예산</div>' +
     '<div class="srow"><div><div class="sl">주간 변동비 예산</div><div class="sd">하루 약 ' + won(Math.round(s.weeklyBudget/7)) + '</div></div>' +
       '<div class="inlineinp"><input id="setBudget" type="number" inputmode="numeric" min="1000" step="1000" value="' + s.weeklyBudget + '"><span>원</span></div></div>' +
+    '<div class="srow"><div><div class="sl">방콕 여행 합산 한도 (기본 1,000,000원)</div><div class="sd">12/26~1/1 · 도빙이 합산 · 숙소 제외 · 버블 29,470원 포함</div></div>' +
+      '<div class="inlineinp"><input id="setBkkBudget" type="number" inputmode="numeric" min="1000" step="1000" value="' + s.bkkBudget + '"><span>원</span></div></div>' +
     '<div class="srow"><div><div class="sl">주간 배달 허용 횟수</div><div class="sd">이 횟수를 넘으면 대시보드가 경고해요</div></div>' +
       '<div class="inlineinp"><input id="setDelivery" class="narrow" type="number" inputmode="numeric" min="0" max="31" step="1" value="' + s.deliveryLimit + '"><span>회</span></div></div>' +
     '<button class="btn blue full" data-action="saveSettings">저장</button>' +
@@ -1839,9 +1966,11 @@ function onImportFile(e){
       if (data && data.settings){
         var b = clampInt(data.settings.weeklyBudget, 1000, 100000000, state.settings.weeklyBudget);
         var dl = clampInt(data.settings.deliveryLimit, 0, 31, state.settings.deliveryLimit);
-        if (confirm('백업의 예산 설정도 함께 적용할까요?\n주간 예산 ' + won(b) + ' · 배달 ' + dl + '회')) {
+        var k = clampInt(data.settings.bkkBudget, 1000, 100000000, state.settings.bkkBudget);
+        if (confirm('백업의 예산 설정도 함께 적용할까요?\n주간 예산 ' + won(b) + ' · 배달 ' + dl + '회 · 방콕 ' + won(k))) {
           state.settings.weeklyBudget = b;
           state.settings.deliveryLimit = dl;
+          state.settings.bkkBudget = k;
         }
       }
       persist();
@@ -3106,6 +3235,7 @@ function syncNow(opts){
       if (res2.added.length) undoSnap = snap;
       persist();
       fin();
+      if (ymd(todayD()) <= BKK_END) fetchBkkSplit();   // 방콕 정산 수첩의 공동 지출도 같이 새로 받는다
       render();
       if (res2.added.length){
         toast('✅ ' + res2.added.length + '건 (' + won(sum(res2.added)) + ') 메일에서 추가했어요', { ms:6000 });
@@ -3122,13 +3252,16 @@ function syncNow(opts){
 
 /* ---------- settings actions ---------- */
 function saveSettings(){
-  var bEl = $('#setBudget'), dEl = $('#setDelivery');
+  var bEl = $('#setBudget'), dEl = $('#setDelivery'), kEl = $('#setBkkBudget');
   var b = clampInt(bEl ? bEl.value : '', 1000, 100000000, NaN);
   var dl = clampInt(dEl ? dEl.value : '', 0, 31, NaN);
+  var k = kEl ? clampInt(kEl.value, 1000, 100000000, NaN) : state.settings.bkkBudget;
   if (!isFinite(b) || b < 1000){ toast('주간 예산을 1,000원 이상으로 넣어 주세요'); if (bEl) bEl.focus(); return; }
   if (!isFinite(dl)){ toast('배달 허용 횟수를 0~31 사이로 넣어 주세요'); if (dEl) dEl.focus(); return; }
+  if (!isFinite(k) || k < 1000){ toast('방콕 여행 한도를 1,000원 이상으로 넣어 주세요'); if (kEl) kEl.focus(); return; }
   state.settings.weeklyBudget = b;
   state.settings.deliveryLimit = dl;
+  state.settings.bkkBudget = k;
   persist();
   render();
   toast('설정을 저장했어요', {undo:false, ms:2200});
@@ -3155,6 +3288,7 @@ function clearAll(){
   var snap = JSON.stringify({settings:state.settings, txns:state.txns});
   state.txns = [];
   state.settings = Object.assign({}, DEFAULTS);
+  state.split = { ok:false, at:'', items:[] };
   undoSnap = snap;
   persist();
   render();
@@ -3302,6 +3436,8 @@ function boot(){
 
   // 앱이 이미 열려 있는 상태에서 가져오기 링크를 누르면 hash만 바뀌므로 다시 확인한다
   window.addEventListener('hashchange', function(){ applyUrlImport(); });
+
+  if (ymd(todayD()) <= BKK_END) fetchBkkSplit();   // 🇹🇭 방콕 여행 기간: 정산 수첩 공동 지출을 불러와 합산
 
   if (state.sync.url && state.sync.auto){
     setTimeout(function(){ syncNow({ silent:true }); }, 800);
