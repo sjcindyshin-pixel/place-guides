@@ -130,7 +130,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .trw .trg .trgo{flex:none;padding-left:6px;border-left:1px solid #b6d6ef;color:#1c6b40;font-weight:900}
 .trw.walk .trg{background:#eaf6ee;border-color:#c9e6d2;color:#25633a}
 .trw.walk .trg .trgo{border-left-color:#b5dcc2}
-/* 🚗 그랩 원클릭 호출 — BTS 링크는 윗줄 전체, 그 아래 🚗 그랩 · ⚡ 볼트가 반씩 한 줄로 나란히 */
+/* 🚗 그랩 원클릭 호출 — BTS 링크는 윗줄 전체, 그 아래 ⚡ 볼트(왼쪽) · 🚗 그랩(오른쪽)이 반씩 한 줄로 나란히 */
 .trw .trl{display:flex;flex-wrap:wrap;align-items:center;gap:5px 4px;margin:4px 0 0}
 .trw .trl .trg{flex:1 1 100%;min-width:0;margin:0}
 .trw .trl .trgrab,.trw .trl .trbolt{flex:1 1 0;min-width:0;justify-content:center;padding:0 6px}
@@ -141,7 +141,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .trw .trgrab:active{background:#d8eee0}
 .trw .trgrab .grbm{display:inline-block;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .trw .trgrab .grbo{flex:none;color:#008833;font-weight:900}
-/* ⚡ 볼트 원터치 호출 — 그랩 옆에 나란히, 그랩 초록과 구별되는 청록 */
+/* ⚡ 볼트 원터치 호출 — 그랩 왼쪽에 나란히, 그랩 초록과 구별되는 청록 */
 .trw .trbolt{display:inline-flex;align-items:center;gap:4px;height:34px;max-width:100%;box-sizing:border-box;
  padding:0 9px;border-radius:10px;background:#e6faf4;border:1px solid #9fe3d5;
  color:#0f766e;font-size:calc(12.5px*var(--fs));font-weight:800;letter-spacing:-.2px;line-height:1.15;
@@ -198,7 +198,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .trw .gcm3 .gch{font-weight:700;color:#8a919e}
 .trw .gcx{display:inline-block;padding:0 5px;border-radius:5px;background:#fef2f2;border:1px solid #fecaca;
  color:#dc2626;font-size:calc(11px*var(--fs));font-weight:900;line-height:1.5;white-space:nowrap}
-/* 오른쪽 동작 칸 — `경유 경로 ↗` · `+ 선택`을 세로로 나란히, 그 아래 `🚗 그랩` · `⚡ 볼트`는 카드 아래 한 줄 */
+/* 오른쪽 동작 칸 — `경유 경로 ↗` · `+ 선택`을 세로로 나란히, 그 아래 `⚡ 볼트` · `🚗 그랩`은 카드 아래 한 줄 */
 .trw .gcra{flex:none;align-self:center;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;margin-right:5px;padding:4px 0}
 .trw .gcrw,.trw .gcrs,.trw .gcrgrab,.trw .gcrbolt{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:34px;padding:0 8px;
  border-radius:8px;font:inherit;font-size:calc(11.5px*var(--fs));font-weight:800;letter-spacing:-.2px;line-height:1.15;
@@ -212,14 +212,14 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .trw .gcrgrab{background:#eaf7ef;border:1px solid #bfe3cb;color:#008833}
 .trw .gcrgrab:active{background:#d8eee0}
 .trw .gcrgrab .grbo{flex:none;color:#008833;font-weight:900}
-/* ⚡ 가는 길 후보 볼트 호출 — `🚗 그랩` 바로 아래, 그랩 초록과 구별되는 청록 */
+/* ⚡ 가는 길 후보 볼트 호출 — 카드 아래 한 줄 왼쪽(`🚗 그랩` 왼쪽), 그랩 초록과 구별되는 청록 */
 .trw .gcrbolt{background:#e6faf4;border:1px solid #9fe3d5;color:#0f766e}
 .trw .gcrbolt:active{background:#d2f3ea}
 .trw .gcrbolt .grbo{flex:none;color:#0f766e;font-weight:900}
-/* 🚗 그랩 · ⚡ 볼트 — 카드 맨 아래 한 줄에 반씩 나란히(줄바꿈 없음) */
+/* ⚡ 볼트 · 🚗 그랩 — 카드 맨 아래 한 줄에 볼트 왼쪽·그랩 오른쪽으로 반씩 나란히(줄바꿈 없음) */
 .trw .gcrgb{flex:1 1 100%;display:flex;flex-wrap:nowrap;gap:4px;padding:0 5px 6px 9px;box-sizing:border-box}
 .trw .gcrgb .gcrgrab,.trw .gcrgb .gcrbolt{flex:1 1 0;min-width:0}
-/* 아주 큰 글씨(130~145%)에서는 오른쪽 동작 칸(경유 경로·+ 선택)이 본문 아래 오른쪽으로 내려가고, 그랩·볼트 줄은 맨 아래 전체 너비 */
+/* 아주 큰 글씨(130~145%)에서는 오른쪽 동작 칸(경유 경로·+ 선택)이 본문 아래 오른쪽으로 내려가고, 볼트·그랩 줄은 맨 아래 전체 너비 */
 html[data-fs=big] .trw .gcrm{flex:1 1 100%}
 html[data-fs=big] .trw .gcra{margin:0 5px 4px auto;align-self:flex-end;padding:0}
 .bd{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
@@ -1574,10 +1574,10 @@ function boltLinkHTML(a, b) {
     '<span class="blbm"><span aria-hidden="true">⚡</span> 볼트</span>' +
     '<span class="grbo">↗</span></a>';
 }
-/* 이동 배너 링크 줄 — 🚇 BTS·대중교통 | 구글 지도 ↗ · 🚗 그랩 호출 ↗ · ⚡ 볼트 ↗ 을 나란히(좁으면 줄바꿈) */
+/* 이동 배너 링크 줄 — 🚇 BTS·대중교통 | 구글 지도 ↗ · ⚡ 볼트 ↗ · 🚗 그랩 호출 ↗ 순서(볼트 왼쪽·그랩 오른쪽)로 나란히(좁으면 줄바꿈) */
 function transitRowHTML(a, b) {
   const tr = transitLinkHTML(a, b), gr = grabLinkHTML(a, b), bt = boltLinkHTML(a, b);
-  return (tr || gr || bt) ? '<div class="trl">' + tr + gr + bt + '</div>' : '';
+  return (tr || gr || bt) ? '<div class="trl">' + tr + bt + gr + '</div>' : '';
 }
 function travelHTML(a, b, d, idx, activeKeys) {
   const t = travelInfo(a, b);
@@ -1719,12 +1719,12 @@ function crRowHTML(c, a, b, seg, d) {
   h += '<button type="button" class="gcrs" data-crsel="1" data-crday="' + esc(d.n) + '" data-cra="' + esc(a.k) + '" data-crb="' +
     esc(b.k) + '" data-crkey="' + esc(r.key) + '" aria-label="' + esc(r.name + ' ' + d.n + '일차 일정에 선택 추가') + '">+ 선택</button>';
   h += '</div><div class="gcrgb">';
-  h += '<a class="gcrgrab" href="' + esc(grabURL(a, { o: r })) + '" target="_blank" rel="noopener" data-gcrgrab="1" data-to="' +
-    esc(r.name) + '" aria-label="' + esc('그랩 호출 화면 열기: 현재 위치 → ' + r.name) + '">' +
-    '<span aria-hidden="true">🚗</span> 그랩<span class="grbo" aria-hidden="true">↗</span></a>';
   h += '<a class="gcrbolt" href="' + esc(boltURL(r.ll, r.name)) + '" target="_blank" rel="noopener" data-gcrbolt="1" data-to="' +
     esc(r.name) + '" aria-label="' + esc('볼트 호출 화면 열기: 현재 위치 → ' + r.name) + '">' +
     '<span aria-hidden="true">⚡</span> 볼트<span class="grbo" aria-hidden="true">↗</span></a>';
+  h += '<a class="gcrgrab" href="' + esc(grabURL(a, { o: r })) + '" target="_blank" rel="noopener" data-gcrgrab="1" data-to="' +
+    esc(r.name) + '" aria-label="' + esc('그랩 호출 화면 열기: 현재 위치 → ' + r.name) + '">' +
+    '<span aria-hidden="true">🚗</span> 그랩<span class="grbo" aria-hidden="true">↗</span></a>';
   h += '</div></div>';
   return h;
 }
