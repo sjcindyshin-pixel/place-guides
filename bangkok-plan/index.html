@@ -154,7 +154,12 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .trw .gcrh{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 6px;padding:0 2px 5px;
  font-size:calc(11.5px*var(--fs));font-weight:800;color:#6b5aa8;line-height:1.35}
 .trw .gcrh i{font-style:normal;font-weight:700;color:#98a0ad}
-.trw .gcrl{display:flex;flex-direction:column;gap:5px}
+/* 카테고리 묶음 — 식당 · 카페 · 슈퍼·쇼핑 · 바·명소 · 마사지(맨 끝) */
+.trw .gcrgrp + .gcrgrp{margin-top:7px;padding-top:6px;border-top:1px dashed #e6e1f4}
+.trw .gcrg{display:flex;align-items:baseline;gap:5px;padding:0 2px 4px;font-size:calc(11px*var(--fs));font-weight:800;
+ color:#8a919e;letter-spacing:-.1px;line-height:1.25}
+.trw .gcrg .gcrgn{font-weight:800;color:#a6adba;font-variant-numeric:tabular-nums}
+.trw .gcrgl{display:flex;flex-direction:column;gap:5px}
 .trw .gcrr{display:flex;align-items:stretch;gap:4px;border:1px solid #ece9f7;border-radius:10px;background:#fbfaff}
 .trw .gcrm{flex:1;min-width:0;display:block;padding:6px 0 6px 9px;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
 .trw .gcrm:active{background:#f1edfd}
@@ -702,8 +707,8 @@ try{var _fsN=parseFloat(localStorage.getItem('bangkok_plan_font'));if(_fsN>=0.8&
     </div>
   </div>
   <div class="vtabs" id="vTabs">
-    <button type="button" data-pkview="pick">🧭 골라보기</button>
     <button type="button" data-pkview="plan">📅 일정</button>
+    <button type="button" data-pkview="pick">🧭 골라보기</button>
   </div>
   <div class="top2">
     <div class="num"><span class="lbl">현지+교통</span><b id="tTHB">฿0</b><span id="tKRW">≈₩0</span></div>
@@ -1436,7 +1441,33 @@ function travelHTML(a, b, d, idx, activeKeys) {
    · 열림/닫힘은 세션 메모리(CR_OPEN)에만 둔다 — 새로고침하면 다시 접힌 상태 */
 const CR_OPEN = new Set();
 const CR_EMO = { cafe: '☕', spa: '💆', thai: '🍲', west: '🍝', bar: '🍸', shop: '🛍️' };
-const CR_MAX = 6;
+/* 펼친 패널 안 카테고리 묶음 — 이 순서로만 보여 주고 비어 있는 묶음은 그리지 않는다 (💆 마사지는 언제나 맨 끝) */
+const CR_GROUPS = [
+  { k: 'food', l: '🍽️ 식당' },
+  { k: 'cafe', l: '☕ 카페' },
+  { k: 'shop', l: '🛒 슈퍼·쇼핑' },
+  { k: 'spot', l: '🍸 바·명소' },
+  { k: 'spa', l: '💆 마사지' }
+];
+const CR_PER = 3;    /* 카테고리마다 최대 3곳 */
+const CR_MAX = 12;   /* 펼친 패널 전체 최대 12곳 */
+/* catk='shop'으로 저장돼 있지만 실제 쇼핑이 아니라 명소·전망·거점인 곳 — 🍸 바·명소로 보낸다 */
+const CR_SPOT_SHOP = ['btsthonglorstation', 'bangkhunnon', 'ari', 'btsvisionarypark', '쏨뎃프라삔끌라오다리', '아이콘시암불꽃놀이(연말)'];
+function crGroup(r) {
+  if (r.t === 'spa') return 'spa';
+  if (r.t === 'cafe') return 'cafe';
+  if (r.t === 'bar') return 'spot';
+  if (r.t === 'shop') return CR_SPOT_SHOP.indexOf(r.key) >= 0 ? 'spot' : 'shop';
+  return 'food';                                  /* thai · west = 식당 */
+}
+/* 묶음 안 정렬: 그날 쉬는 곳 뒤로 → 우회 거리 짧은 순 → 같은 거리면 ❤️ 2순위·⭐ 1순위 → 평점 → 이름 */
+function crCmp(x, y) {
+  if (x.closed !== y.closed) return x.closed ? 1 : -1;
+  if (Math.abs(x.detour - y.detour) > 0.001) return x.detour - y.detour;
+  if ((y.r.star || 0) !== (x.r.star || 0)) return (y.r.star || 0) - (x.r.star || 0);
+  if (y.rate !== x.rate) return y.rate - x.rate;
+  return x.r.name < y.r.name ? -1 : 1;
+}
 function crKey(d, a, b) {
   const ak = (a.o && (a.o.id || a.k)) || pkn(a.o && a.o.name);
   const bk = (b.o && (b.o.id || b.k)) || pkn(b.o && b.o.name);
@@ -1477,15 +1508,32 @@ function crCands(a, b, d, activeKeys) {
     const direct = walk ? Math.max(1, Math.round(dAB / 0.075)) : baseMins;
     const extra = walk ? Math.max(1, Math.round(detour / 0.075)) : Math.max(1, Math.round(detour * 1.35 * 60 / 18));
     out.push({ r: r, detour: detour, closed: closed, walk: walk, direct: direct, extra: extra, via: direct + extra,
-      score: detour - (r.star === 2 ? 0.03 : r.star === 1 ? 0.015 : 0), rate: parseFloat(r.rate) || 0 });
+      rate: parseFloat(r.rate) || 0 });
   });
-  out.sort(function (x, y) {
-    if (x.closed !== y.closed) return x.closed ? 1 : -1;    /* 그날 쉬는 곳은 뒤로 */
-    if (Math.abs(x.score - y.score) > 0.0005) return x.score - y.score;
-    if (y.rate !== x.rate) return y.rate - x.rate;
-    return x.r.name < y.r.name ? -1 : 1;
+  out.sort(crCmp);
+  /* 카테고리별 상위 3곳씩 추린 뒤, 전체 12곳을 넘으면 묶음마다 1곳씩 돌아가며 고른다
+     — 식당이 길을 다 차지해 카페·마사지가 사라지는 일이 없게 하고, 마사지 묶음은 늘 맨 끝에 남긴다 */
+  const gmap = {};
+  CR_GROUPS.forEach(function (g) { gmap[g.k] = []; });
+  out.forEach(function (x) {
+    const k = crGroup(x.r);
+    if (gmap[k] && gmap[k].length < CR_PER) gmap[k].push(x);
   });
-  return { la: la, lb: lb, dAB: dAB, list: out.slice(0, CR_MAX) };
+  const picked = {};
+  let total = 0;
+  for (let i = 0; i < CR_PER; i++) {
+    CR_GROUPS.forEach(function (g) {
+      const x = gmap[g.k][i];
+      if (x && total < CR_MAX) { picked[g.k + '|' + i] = 1; total++; }
+    });
+  }
+  const groups = [], list = [];
+  CR_GROUPS.forEach(function (g) {
+    const items = [];
+    for (let i = 0; i < gmap[g.k].length; i++) if (picked[g.k + '|' + i]) items.push(gmap[g.k][i]);
+    if (items.length) { groups.push({ k: g.k, l: g.l, items: items }); items.forEach(function (x) { list.push(x); }); }
+  });
+  return { la: la, lb: lb, dAB: dAB, list: list, groups: groups };
 }
 function crRowHTML(c, a, b, seg) {
   const r = c.r;
@@ -1530,7 +1578,11 @@ function corridorHTML(a, b, d, idx, activeKeys) {
   h += '<div class="gcrb" id="' + esc(bid) + '"' + (open ? '' : ' hidden') + '>' +
     '<div class="gcrh"><span>🧭 ' + esc(crShortName(a.o.name)) + ' → ' + esc(crShortName(b.o.name)) + ' 가는 길</span>' +
     '<i>직선 기준 추정 · 체류 시간 별도</i></div>' +
-    '<div class="gcrl">' + c.list.map(function (x) { return crRowHTML(x, a, b, c); }).join('') + '</div></div></div>';
+    c.groups.map(function (g) {
+      return '<div class="gcrgrp" data-gcrgrp="' + esc(g.k) + '"><div class="gcrg"><span class="gcgl">' + esc(g.l) + '</span> ' +
+        '<span class="gcrgn">' + g.items.length + '</span></div><div class="gcrgl">' +
+        g.items.map(function (x) { return crRowHTML(x, a, b, c); }).join('') + '</div></div>';
+    }).join('') + '</div></div></div>';
   return h;
 }
 function crToggle(btn) {
@@ -2661,7 +2713,8 @@ const PK_SUBS = [
 ];
 const PK_SCOPES = [ { k: 's2', n: '❤️ 2순위' }, { k: 'itn', n: '⭐+❤️ 일정' }, { k: 'all', n: '전체 저장' } ];
 
-let PICKST = { view: 'pick', origin: 'stay', cat: 'all', sub: 'all', scope: 's2', q: '', geo: null };
+/* 첫 탭이 📅 일정이므로 저장된 선택이 없으면 일정부터 연다 (bangkok_plan_tab_v1에 저장된 선택은 그대로 따른다) */
+let PICKST = { view: 'plan', origin: 'stay', cat: 'all', sub: 'all', scope: 's2', q: '', geo: null };
 try {
   const sp = JSON.parse(localStorage.getItem(LSPK) || '{}');
   if (sp && typeof sp === 'object' && !Array.isArray(sp)) {
