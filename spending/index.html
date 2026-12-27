@@ -16,8 +16,12 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&display=swap">
 <style>
+/* 숫자 전용 DM Sans — Pretendard 한글과 눈높이를 1:1로 맞추기 위해 글리프만 91%로 축소(size-adjust).
+   숫자·숫자기호에만 적용하고 한글·영문 브랜드명·원/฿/₩ 기호는 Pretendard가 그대로 맡는다. */
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:500 800;font-display:swap;
+  src:url(https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2) format('woff2');
+  size-adjust:91%;unicode-range:U+0025,U+002B-002F,U+0030-0039,U+003A,U+2212}
 :root{
   --bg:#f2f4f6;--card:#fff;--ink:#191f28;--sub:#6b7684;--sub2:#8b95a1;
   --line:#e8ebee;--blue:#3182f6;--blue-d:#1b64da;--blue-w:#e8f3ff;
@@ -40,7 +44,7 @@ button,input,textarea,select{font-family:inherit;font-variant-numeric:tabular-nu
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 /* 금액·합계·카운트·날짜 숫자는 DM Sans (한글·영문 브랜드명은 Pretendard 유지) */
 .num,.ta,.bval,.sp-amt,.bkkbig,.big,#amt,.bkkbreak b,.metarow b,.ghead .sum,.ghead b,.wklabel,.sp-toggle .tgr,.sp-sub .cnt,.sp-bal .r,.sp-bal b,.sp-basis .num{font-family:'DM Sans','Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
-.muted{color:var(--sub);font-size:13px;font-weight:600}
+.muted{color:var(--sub);font-size:13.5px;font-weight:600}
 .hide{display:none!important}
 
 /* top bar */
@@ -76,8 +80,8 @@ button,input,textarea,select{font-family:inherit;font-variant-numeric:tabular-nu
 .card.tight{padding:16px 18px}
 .rowline{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .cardtitle{font-size:14px;font-weight:800;color:var(--ink);margin:0 0 12px}
-.big{font-size:33px;font-weight:800;letter-spacing:-1.2px;line-height:1.18;margin:5px 0 0}
-.big .u{font-size:19px;font-weight:700;margin-left:3px;letter-spacing:-.4px}
+.big{font-size:31px;font-weight:800;letter-spacing:-1.2px;line-height:1.18;margin:5px 0 0}
+.big .u{font-size:20px;font-weight:700;margin-left:3px;letter-spacing:-.4px}
 .big.neg,.big.neg .u{color:var(--green)}
 .pbar{height:9px;border-radius:99px;background:#eef1f4;margin:14px 0 10px;overflow:hidden}
 .pbar>i{display:block;height:100%;border-radius:99px;background:var(--blue);transition:width .35s ease}
@@ -132,33 +136,33 @@ button,input,textarea,select{font-family:inherit;font-variant-numeric:tabular-nu
 .legend .gl{display:inline-flex;align-items:center;gap:5px;flex:none;white-space:nowrap;color:#7c8794;font-weight:800}
 .legend .gl i{display:inline-block;width:13px;border-top:1.5px dashed #c9d2de}
 /* 🇹🇭 방콕 예산 카드 — 핵심 숫자 3개 + 정산 토글만 깔끔하게 */
-.bkktitle{font-size:14px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
+.bkktitle{font-size:15.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
 .bkkflag{font-weight:400;letter-spacing:0;margin-right:3px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .bkkmain{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:4px}
-.bkkmain .bl{font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:-.2px;white-space:nowrap}
-.bkkbig{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.15;white-space:nowrap}
-.bkkbig .u{font-size:17px;font-weight:700;margin-left:2px;letter-spacing:-.3px}
+.bkkmain .bl{font-size:18px;font-weight:800;color:#4e5968;letter-spacing:-.3px;white-space:nowrap}
+.bkkbig{font-size:28px;font-weight:800;letter-spacing:-.9px;line-height:1.15;white-space:nowrap}
+.bkkbig .u{font-size:19px;font-weight:700;margin-left:2px;letter-spacing:-.3px}
 .bkkbig.neg,.bkkbig.neg .u{color:var(--green)}
-.bkklimit{font-size:11.5px;font-weight:700;color:var(--sub2);white-space:nowrap}
+.bkklimit{font-size:12.5px;font-weight:700;color:var(--sub2);white-space:nowrap}
 .bkkbadge{font-size:10.5px;font-weight:800;color:#0b6b3a;background:#e3f6ec;padding:2.5px 6px;border-radius:6px;
   margin-left:5px;vertical-align:1.5px;letter-spacing:0;white-space:nowrap}
 .bkksub{font-size:11.5px;color:var(--sub2);font-weight:700;margin-top:2px}
 .bkknote{font-size:11px;color:#7c8794;font-weight:600;margin-top:5px;line-height:1.45;word-break:keep-all}
-.sp-basis{margin-top:8px;padding:9px 11px;border-radius:12px;background:#f8f9fb;font-size:11px;color:#7c8794;font-weight:600;line-height:1.6;word-break:keep-all}
+.sp-basis{margin-top:8px;padding:9px 11px;border-radius:12px;background:#f8f9fb;font-size:11.5px;color:#7c8794;font-weight:600;line-height:1.6;word-break:keep-all}
 .sp-basis b{color:var(--sub);font-weight:800}
 .sp-basis .num{font-weight:700}
 /* 🇹🇭 방콕 3대 핵심 숫자 — 오늘 내 지출 · 오늘 남은 한도 · 방콕 잔여 */
 .bkklbl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:10px}
-.bkklbl .t{font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:-.2px}
+.bkklbl .t{font-size:14px;font-weight:800;color:var(--sub);letter-spacing:-.2px}
 .bkklbl .t b{color:var(--ink);font-weight:800}
-.bkkbreak{font-size:11.5px;color:var(--sub);font-weight:700;margin-top:3px;letter-spacing:-.2px}
+.bkkbreak{font-size:13px;color:var(--sub);font-weight:700;margin-top:3px;letter-spacing:-.2px}
 .bkkbreak b{color:var(--ink);font-weight:800}
-.bkk-mlbl{font-size:12.5px;font-weight:800;color:var(--sub);margin-top:8px;letter-spacing:-.2px}
+.bkk-mlbl{font-size:14px;font-weight:800;color:var(--sub);margin-top:8px;letter-spacing:-.2px}
 .bkkduo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .bkkbox{border-radius:14px;padding:10px 11px 11px;background:#f5f7f9;min-width:0}
-.bkkbox .bl{font-size:11px;font-weight:800;color:var(--sub);letter-spacing:-.3px;white-space:nowrap}
-.bkkbox .bval{font-size:24px;font-weight:800;letter-spacing:-.9px;line-height:1.22;margin-top:3px;white-space:nowrap}
-.bkkbox .bval small{font-size:13px;font-weight:700;margin-left:1px;letter-spacing:-.2px}
+.bkkbox .bl{font-size:14px;font-weight:800;color:var(--sub);letter-spacing:-.3px;white-space:nowrap}
+.bkkbox .bval{font-size:22px;font-weight:800;letter-spacing:-.8px;line-height:1.22;margin-top:3px;white-space:nowrap}
+.bkkbox .bval small{font-size:14.5px;font-weight:700;margin-left:1px;letter-spacing:-.2px}
 .bkkbox .bs{font-size:10px;font-weight:700;color:var(--sub2);margin-top:4px;line-height:1.38;word-break:keep-all}
 .nw{white-space:nowrap}
 .bkkbox.todayleft{background:var(--blue-w)}
@@ -174,75 +178,79 @@ button,input,textarea,select{font-family:inherit;font-variant-numeric:tabular-nu
 .tlm,.metarow b.tlm{color:var(--blue-d)}
 .tlm.neg,.metarow b.tlm.neg{color:var(--red)}
 @media (max-width:360px){
-  .bkkbox .bval{font-size:21.5px}
-  .bkkbox .bl{font-size:10.5px}
+  .bkkbox .bval{font-size:20px}
+  .bkkbox .bl{font-size:13px}
+  .bkkmain .bl{font-size:16px}
+  .bkkbig{font-size:26px}
 }
 /* 🇹🇭 공동 정산 내역 — 오늘 카드 안 목록 · 방콕 예산 카드 펼침 */
 .sp-payer.jh{color:#b45309;background:#fef3c7}
 .sp-payer.sis{color:#0f766e;background:#ccfbf1}
 .sp-sec{margin-top:12px;padding-top:11px;border-top:1px solid #eef1f4}
-.sp-st{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;margin-bottom:1px}
-.sp-st .soft{font-weight:700;color:var(--sub);font-size:11.5px;margin-left:3px}
-.sp-st .cnt{font-size:11px;font-weight:700;color:var(--sub2);white-space:nowrap}
+.sp-st{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.2px;margin-bottom:1px}
+.sp-st .soft{font-weight:700;color:var(--sub);font-size:12px;margin-left:3px}
+.sp-st .cnt{font-size:12px;font-weight:700;color:var(--sub2);white-space:nowrap}
 .sp-row{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid #f2f4f6}
 .sp-row:last-child{border-bottom:0}
 .sp-row .te{width:36px;height:36px;border-radius:12px;background:#eaf6f4;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
 .sp-main{flex:1;min-width:0;overflow:hidden}
-.sp-l1{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:700;line-height:1.36;letter-spacing:-.25px;word-break:keep-all;overflow-wrap:anywhere}
+.sp-l1{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;font-weight:700;line-height:1.36;letter-spacing:-.25px;word-break:keep-all}
 .sp-title{font-weight:700}
-.sp-meta{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:12px;font-weight:600;color:var(--sub2);line-height:1.35;min-width:0}
+.sp-meta{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:12.5px;font-weight:600;color:var(--sub2);line-height:1.35;min-width:0}
 .sp-meta .tag{flex:none}
 .sp-tot{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sp-amt{flex:none;text-align:right;font-size:14.5px;font-weight:800;letter-spacing:-.4px;line-height:1.25;white-space:nowrap}
-.sp-amt small{display:block;font-size:9.5px;font-weight:700;color:var(--sub2);letter-spacing:0;margin-bottom:1px}
-.sp-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px;padding:10px 2px 3px;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
-.sp-sub .soft{font-weight:700;color:var(--sub);margin-left:3px}
-.sp-sub .cnt{font-size:11.5px;font-weight:700;color:var(--sub2);white-space:nowrap}
-.sp-sum{margin-top:9px;padding:9px 11px;border-radius:12px;background:#f5f7f9;font-size:12px;font-weight:700;color:var(--sub);line-height:1.55;word-break:keep-all}
+.sp-amt{flex:none;text-align:right;font-size:15px;font-weight:800;letter-spacing:-.4px;line-height:1.25;white-space:nowrap}
+.sp-amt small{display:block;font-size:11px;font-weight:700;color:var(--sub2);letter-spacing:0;margin-bottom:1px}
+.sp-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px;padding:10px 2px 3px;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+.sp-sub .soft{font-weight:700;color:var(--sub);margin-left:3px;font-size:12px}
+.sp-sub .cnt{font-size:12.5px;font-weight:700;color:var(--sub2);white-space:nowrap}
+.sp-sum{margin-top:9px;padding:9px 11px;border-radius:12px;background:#f5f7f9;font-size:13px;font-weight:700;color:var(--sub);line-height:1.55;word-break:keep-all}
 .sp-sum b{color:var(--ink);font-weight:800;white-space:nowrap}
 .sp-sum b.tot{color:var(--blue-d)}
-.sp-toggle{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;width:100%;margin-top:12px;padding:10px 11px;border-radius:12px;background:#f5f7f9;text-align:left;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;line-height:1.4}
+.sp-toggle{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;width:100%;margin-top:12px;padding:10px 11px;border-radius:12px;background:#f5f7f9;text-align:left;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;line-height:1.4}
 .sp-toggle:active{background:#eef1f4}
 .sp-toggle .tgl{white-space:nowrap}
-.sp-toggle .tgr{font-weight:800;color:#0f6b62;font-size:12px;word-break:keep-all;line-height:1.4}
+.sp-toggle .tgr{font-weight:800;color:#0f6b62;font-size:13px;word-break:keep-all;line-height:1.4}
 .sp-toggle .chev{display:inline-block;font-size:11px;color:var(--sub2);transition:transform .15s ease}
 .sp-toggle.open .chev{transform:rotate(180deg)}
 .sp-panel{margin-top:8px}
-.sp-date{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px;padding:0 2px;font-size:11.5px;font-weight:800;color:var(--sub);letter-spacing:-.1px}
+.sp-date{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px;padding:0 2px;font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:-.1px}
 .sp-date:first-child{margin-top:2px}
 .sp-date .dsum{font-weight:700;color:var(--sub2)}
 .sp-panel .sp-row{padding:8px 2px}
 .sp-bal{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;margin-top:8px;padding:10px 11px;border-radius:12px;background:#e7f4f2}
-.sp-bal .l{font-size:11px;font-weight:700;color:#3f6c66;line-height:1.5}
+.sp-bal .l{font-size:12px;font-weight:700;color:#3f6c66;line-height:1.5}
 .sp-bal .l b{color:#0f5d57;font-weight:800}
-.sp-bal .r{font-size:13px;font-weight:800;color:#0f5d57;letter-spacing:-.3px;white-space:nowrap;line-height:1.4}
-.sp-bal .r small{display:block;font-size:9.5px;font-weight:700;color:#4d8079;letter-spacing:0;margin-bottom:1px;white-space:nowrap}
+.sp-bal .r{font-size:14px;font-weight:800;color:#0f5d57;letter-spacing:-.3px;white-space:nowrap;line-height:1.4}
+.sp-bal .r small{display:block;font-size:10.5px;font-weight:700;color:#4d8079;letter-spacing:0;margin-bottom:1px;white-space:nowrap}
 .sp-link{display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;margin-top:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--blue-d);font-size:12.5px;font-weight:800;text-decoration:none;letter-spacing:-.2px;text-align:center;line-height:1.35}
 .sp-link:active{background:#f5f7f9}
 
 /* list */
-.ghead{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 2px;font-size:12px;color:var(--sub2);font-weight:700}
+.ghead{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 2px;font-size:12.5px;color:var(--sub2);font-weight:700}
 .ghead.gtight{margin:8px 4px 2px}
-.ghead b{color:var(--ink);font-size:13px;font-weight:800}
+.ghead b{color:var(--ink);font-size:14px;font-weight:800}
 .ghead .sum{font-weight:800;color:var(--sub)}
 .ghead .sum.neg{color:var(--green)}
-.txn{display:flex;align-items:center;gap:9px;width:100%;padding:11px 0;border-bottom:1px solid #f2f4f6;text-align:left}
+.txn{display:flex;align-items:center;gap:7px;width:100%;padding:11px 0;border-bottom:1px solid #f2f4f6;text-align:left}
 .txn:last-child{border-bottom:0}
 .txn:active{background:#fafbfc}
-.te{width:36px;height:36px;border-radius:12px;background:#f4f6f8;display:flex;align-items:center;justify-content:center;
-  font-size:18px;flex:none}
+.te{width:32px;height:32px;border-radius:11px;background:#f4f6f8;display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex:none}
 .tm{flex:1;min-width:0;overflow:hidden}
 /* 윗줄 — [카테고리] 말머리(작고 차분하게) + 항목명이 주인공. 390px에서 자연스럽게 2줄까지 */
-.t1{font-size:14px;font-weight:700;line-height:1.36;letter-spacing:-.25px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
-.cpre{font-size:11px;font-weight:800;color:#6b7684;letter-spacing:-.2px;white-space:nowrap;margin-right:4px}
-.tag{font-size:10px;font-weight:800;color:var(--sub);background:#f2f4f6;border-radius:6px;padding:2px 5px;letter-spacing:-.2px}
+/* 윗줄 — [카테고리] + 샵 이름만 1줄 (길면 말줄임) */
+.t1{font-size:15px;font-weight:700;line-height:1.36;letter-spacing:-.4px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:keep-all}
+.cpre{font-size:10.5px;font-weight:800;color:#6b7684;letter-spacing:-.2px;white-space:nowrap;margin-right:3px}
+.tag{font-size:10.5px;font-weight:800;color:var(--sub);background:#f2f4f6;border-radius:6px;padding:2px 5px;letter-spacing:-.2px}
 .tag.inst{color:#c2410c;background:#fff1e6}
 /* 아랫줄 — 결제수단 칩 + 부가정보 1줄 */
-.t2{display:flex;align-items:center;gap:5px;max-width:100%;min-width:0;font-size:12px;color:var(--sub2);margin-top:3px;font-weight:600;line-height:1.35}
+.t2{display:flex;align-items:center;gap:5px;max-width:100%;min-width:0;font-size:12.5px;color:var(--sub2);margin-top:3px;font-weight:600;line-height:1.35}
 .t2 .tag{flex:none}
-.t2 .td{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t2 .td{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.t2 .tt{flex:none;font-size:11.5px;font-weight:700;color:var(--sub2);letter-spacing:0;font-family:'DM Sans','Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums}
 .ta{font-size:15px;font-weight:800;letter-spacing:-.4px;white-space:nowrap}
-.ta .w1{font-size:11.5px;font-weight:700;color:var(--sub);margin-left:1px}
+.ta .w1{font-size:12.5px;font-weight:700;color:var(--sub);margin-left:1px}
 .ta.neg{color:var(--green)}
 .ta.neg .w1{color:var(--green)}
 
@@ -509,7 +517,7 @@ body.cap-open .fabrow>*{pointer-events:none}
   font-weight:700;line-height:1.4}
 
 /* list screenshot badge */
-.txnwrap{display:flex;align-items:center;gap:4px;border-bottom:1px solid #f2f4f6}
+.txnwrap{display:flex;align-items:center;gap:2px;border-bottom:1px solid #f2f4f6}
 .txnwrap:last-child{border-bottom:0}
 .listcard{padding-left:14px;padding-right:14px}
 .listcard .ghead{margin-left:2px;margin-right:2px}
@@ -525,8 +533,8 @@ body.cap-open .fabrow>*{pointer-events:none}
   display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;margin-right:2px}
 .shotb:active{background:#dbe9ff;transform:scale(.94)}
 /* 목록에서 바로 삭제 */
-.delb{flex:none;width:36px;height:36px;border-radius:11px;background:#f4f6f8;color:#b6bec8;
-  display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;margin-right:2px;
+.delb{flex:none;width:30px;height:32px;border-radius:10px;background:#f4f6f8;color:#b6bec8;
+  display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;margin-right:0;
   transition:background .12s,color .12s}
 .delb:active{background:#ffe9ec;color:var(--red);transform:scale(.94)}
 
@@ -644,7 +652,7 @@ body.lb-open .topbar,body.lb-open .main,body.lb-open .fabrow,body.lb-open .tabba
    일일 지출 트래킹 — 지출 기록은 이 기기의 localStorage에, 스크린샷 사진은 IndexedDB에만 저장됩니다.
    ============================================================ */
 
-var VERSION = '1.6.4';
+var VERSION = '1.6.5';
 var KEY = 'spending.tracker.v1';
 /* 🇹🇭 방콕 여행 예산 (2026-12-26 ~ 2027-01-01) — 도빙이 합산 1,000,000원, 숙소 693,161원 제외.
    트래커의 12/26~1/1 변동 지출 + 방콕 정산 수첩의 공동 지출(100% · 버블 인 더 포레스트 29,470원 포함)을 합산한다. */
@@ -1297,6 +1305,33 @@ function splitTotalText(it, krw){
   if (cur === 'USD' && isFinite(amt)) return '$' + (Math.round(amt * 100) / 100) + ' · ' + won(krw);
   return won(krw);
 }
+/* 공동 정산 항목 — 표시 전용 샵 이름(지점·메뉴·수량·예약설명 제거)과 확인된 시각. 원본 items는 변형하지 않는다. */
+function splitShopName(s){
+  var t = String(s || '지출').replace(/\s+/g, ' ').trim();
+  if (/^Healthy\s*Massage/i.test(t)) return 'Healthy Massage';
+  if (/^Sam\s*Zap/i.test(t)) return 'Sam Zap';
+  if (/^버블\s*인\s*더\s*포레스트/.test(t)) return '버블 인 더 포레스트';
+  return t.replace(/\s*\(.*$/, '').trim();
+}
+function splitTotalShort(it, krw){
+  var cur = String(it.currency || '').toUpperCase();
+  var amt = Number(it.amount);
+  if (cur === 'THB' && isFinite(amt)) return '฿' + money(amt);
+  if (cur === 'USD' && isFinite(amt)) return '$' + (Math.round(amt * 100) / 100);
+  return won(krw);
+}
+/* 12/27 정산 수첩 공동 지출의 확인된 이용 시각 (Grab 도착 · 영수증 캡처) */
+var _SPLIT_TIME = [
+  [/^Krua/i, '10:42'],
+  [/^Healthy\s*Massage/i, '12:24'],
+  [/카페\s*아마존|Caf[ée]\s*Amazon/i, '15:40'],
+  [/^Sam\s*Zap/i, '17:39']
+];
+function splitTimeOf(it){
+  var ty = String(it && it.title || '');
+  for (var i = 0; i < _SPLIT_TIME.length; i++){ if (_SPLIT_TIME[i][0].test(ty)) return _SPLIT_TIME[i][1]; }
+  return '';                      // 확인되지 않은 시각은 지어내지 않는다
+}
 function bkkBalanceText(d){
   if (d > 0) return '도빙이 → 지현 ' + won(d);
   if (d < 0) return '지현 → 도빙이 ' + won(Math.abs(d));
@@ -1311,9 +1346,10 @@ function splitRowHTML(rec){
   return '<div class="sp-row">' +
     '<span class="te">' + (isHalf ? '🤝' : '🧾') + '</span>' +
     '<div class="sp-main">' +
-      '<div class="sp-l1"><span class="cpre">[' + cpre + ']</span><span class="sp-title">' + esc(rec.title) + '</span></div>' +
-      '<div class="sp-meta"><span class="tag sp-payer ' + (mine ? 'jh' : 'sis') + '">' + rec.payerLabel + '</span> ' +
-        '<span class="sp-tot num">' + esc(rec.totalText) + '</span></div>' +
+      '<div class="sp-l1"><span class="cpre">[' + cpre + ']</span><span class="sp-title">' + esc(rec.shop) + '</span></div>' +
+      '<div class="sp-meta">' + (rec.time ? '<span class="tt">' + esc(rec.time) + '</span>' : '') +
+        '<span class="tag sp-payer ' + (mine ? 'jh' : 'sis') + '">' + rec.payerLabel + '</span>' +
+        '<span class="sp-tot num">' + esc(rec.totalShort) + '</span></div>' +
     '</div>' +
     '<div class="sp-amt num"><small>' + shareLabel + '</small>' + shareVal + '</div>' +
   '</div>';
@@ -1339,6 +1375,8 @@ function bkkStats(){
     var rawDay = String(it.day == null ? '' : it.day).trim();
     var rec = {
       title: String(it.title || '지출'),
+      shop: splitShopName(it.title),
+      time: /^사전$/.test(rawDay) ? '' : splitTimeOf(it),
       payer: it.payer === 'jihyun' ? 'jihyun' : 'sis',
       payerLabel: splitPayerLabel(it.payer),
       split: stype === 'half' ? 'half' : 'mine',
@@ -1346,7 +1384,8 @@ function bkkStats(){
       date: d || '',
       pre: /^사전$/.test(rawDay),
       ts: Number(it.ts) || 0,
-      totalText: splitTotalText(it, krw)
+      totalText: splitTotalText(it, krw),
+      totalShort: splitTotalShort(it, krw)
     };
     sharedAll.push(rec);
     splitMineSum += share;
@@ -1391,14 +1430,23 @@ function bkkStats(){
     splitSum += b; bubbleIn = b; splitN += 1;
     pushShared({title:'버블 인 더 포레스트 예약 (2인)', payer:'jihyun', currency:'KRW', amount:b, split:'half', day:'사전'}, b, '', Math.round(b / 2));
   }
-  // 날짜별 묶음: 사전 → 날짜 오름차순, 같은 날은 입력 순(ts)
-  sharedAll.sort(function(a, b){
+  // 날짜별 묶음: 사전 → 날짜 오름차순, 같은 날은 실제 이용 시각 오름차순(미확인은 ts 순으로 뒤에)
+  function splitCmp(a, b){
     var ka = a.pre ? '0000' : (a.date || '9999');
     var kb = b.pre ? '0000' : (b.date || '9999');
     if (ka !== kb) return ka < kb ? -1 : 1;
+    if (!a.pre){
+      var ma = _hhmmMin(a.time), mb = _hhmmMin(b.time);
+      if (ma != null || mb != null){
+        if (ma == null) return 1;
+        if (mb == null) return -1;
+        if (ma !== mb) return ma - mb;
+      }
+    }
     return (a.ts || 0) - (b.ts || 0);
-  });
-  sharedToday.sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
+  }
+  sharedAll.sort(splitCmp);
+  sharedToday.sort(splitCmp);
   var sharedGroups = [], gmap = {};
   sharedAll.forEach(function(r){
     var key = r.pre ? 'pre' : (r.date || 'etc');
@@ -1667,7 +1715,7 @@ function weekHTML(){
     return '<div class="' + (isToday ? 'on ' : '') + (x.d.getDay() === 0 && !isToday ? 'sun' : '') + '">' + WD[x.d.getDay()] + '</div>';
   }).join('');
 
-  var list = st.list.slice().sort(function(a,b){ return a.date === b.date ? String(b.createdAt).localeCompare(String(a.createdAt)) : (a.date < b.date ? 1 : -1); });
+  var list = st.list.slice().sort(cmpTxnList);
 
   var summaryCard;
   if (bkkMode){
@@ -1762,65 +1810,125 @@ function weekHTML(){
 }
 
 /* ---------- 목록 제목 표시 헬퍼 (표시 전용 — 원본 memo·localStorage·시트 데이터는 절대 변형하지 않음) ----------
-   윗줄: [카테고리] 항목명 · 아랫줄: 결제수단 칩 + 부가정보(장소·바트 금액 등) */
+   윗줄: [카테고리] 샵 이름만 1줄 · 아랫줄: (확인된 시각) + 결제수단 칩 + ฿금액 */
 var _CARD_PREFIX_RE = /^(삼성\d{4}(?:해외승인)?|신한카드|NH카드|KB국민카드|국민카드|국민|현대카드|현대|롯데카드|롯데|우리카드|우리|하나카드|하나)\s+/;
-var _META_PAREN_RE = /(·|,|฿|\$|원|현금|개인|공동|카드|결제|할인|취소|승인|중복|확인|팁|신한|삼성|이니시스|정산|포함|예정|무료|할부|일시불)/;
-function _splitMeta(inner){
-  return String(inner).split(/\s+·\s+|,\s+/).map(function(p){ return p.trim(); }).filter(Boolean);
+
+/* 실제 결제·이용 시각이 확인된 항목.
+   12/27: 지현 님 확정 매핑 · 12/26: Grab 영수증 메일 도착 시각 + 현장 사진·예약 시각(검증된 것만). */
+var _TXN_TIME = {
+  'grab_A-A8IG8P3WWCDOAV':'10:42', 'grab_A-A8JAUUOWW2DQAV':'15:30', 'grab_A-A8KD6L7WWA9CAV':'21:35',
+  'grab_A-A8KXA2FG37UFAV':'19:27', 'manual_2026-12-27_bkk-blackcanyon':'18:53', 'manual_2026-12-27_bkk-manjai':'23:08',
+  'manual_2026-12-27_bkk-massage-tip':'12:30', 'manual_2026-12-27_bkk-villamarket':'15:13',
+  'grab_A-A8FLRKUWWPX8AV':'18:10', 'grab_A-A8FPT2GG35K5AV':'18:49', 'grab_A-A8FUNWAWWQXQAV':'19:52',
+  'grab_A-A8GBN6IGXAFAAV':'22:17', 'grab_A-A8GHLW7WWBIFAV':'23:13',
+  'manual_2026-12-26_bkk-tjprinting':'17:30', 'manual_2026-12-26_bkk-darkstrand':'18:10',
+  'manual_2026-12-26_bkk-myspa':'20:00', 'manual_2026-12-26_bkk-clubsalva':'22:17'
+};
+/* 표시할 시각은 확인되지 않았지만 검증된 맥락(출국 전 인천공항 면세점 · 착륙 13:49~체크인 16:50 · 마사지 20:00 직후)으로
+   하루 흐름 안 순서만 잡는 정렬 전용 슬롯 — 화면에는 시각을 표시하지 않는다. */
+var _TXN_SORT_ONLY = {
+  'sms-r_yhbSDDCpelJ48z5n':'00:10',
+  'manual_2026-12-26_bkk-airport-taxi':'14:00',
+  'manual_2026-12-26_bkk-myspa-tip':'20:30'
+};
+function _hhmmMin(s){ var m = /^(\d{1,2}):(\d{2})$/.exec(String(s || '')); return m ? (+m[1]) * 60 + (+m[2]) : null; }
+function _memoTime(s){
+  var m = /(?:^|[\s·(,])([01]?\d|2[0-3]):([0-5]\d)(?=$|[\s·),])/.exec(String(s || ''));
+  return m ? (('0' + m[1]).slice(-2) + ':' + m[2]) : '';
 }
-function _isMetaParen(inner){ return String(inner).trim() !== '주' && _META_PAREN_RE.test(inner); }
-function _isNoisePart(p){
-  var s = String(p).trim();
-  if (!s) return true;
-  if (/฿\s*=\s*\d+\s*원/.test(s)) return true;                                  // 환율 원문 (1฿=39원)
-  if (/^(신한|삼성|현대|롯데|우리|하나|KB|NH)\s*\*?\d/.test(s)) return true;       // 카드 승인 꼬리
-  if (/\*\d{3,}/.test(s)) return true;
-  if (/^A-[A-Z0-9]+$/.test(s)) return true;                                      // Grab 주문번호
-  if (/^[A-Z0-9][A-Z0-9.,*\-]{5,}$/.test(s)) return true;                        // 가맹점 코드·승인번호 (VILLAMARKETJPCO.,L · MX5Y8VYFFV …)
-  if (/^\d{6,}$/.test(s)) return true;                                           // 승인 번호
-  if (/^[A-Z0-9*.\-]+$/.test(s)) return true;                                    // 잘린 승인 꼬리 조각 (NT · A- · A-A8KD)
-  if (/^.$/.test(s)) return true;                                                 // 잘린 한 글자 조각 (신)
-  if (/^(신한|삼성|현대|롯데|우리|하나|KB|NH)\s*\*/.test(s)) return true;             // 신한 * …
-  if (/^\d{1,2}\/\d{1,2}\s*(개인|공동|결제)?$/.test(s)) return true;              // 12/27 개인 · 12/20 결제
-  if (/^(개인|공동|카드|삼성카드|KG이니시스|NTT\*.*)$/.test(s)) return true;
-  if (/중복 확인|결제 후/.test(s)) return true;
-  return false;
+function isBkkDateStr(d){ return d >= BKK_START && d <= BKK_END; }
+function txnTimeOf(t){
+  if (!t) return '';
+  var id = String(t.id || '');
+  if (_TXN_TIME[id]) return _TXN_TIME[id];
+  if (isBkkDateStr(t.date)) return _memoTime(t.memo);   // 메모에 HH:MM 이 명시된 경우만
+  return '';
 }
-function _normMetaAmt(p){ return String(p).replace(/([฿$])([\d,]+)\.00\b/, '$1$2'); }     // ฿800.00 → ฿800
-function _cleanTitle(s){
-  var t = String(s || '').trim();
-  t = t.replace(/\s*\/\s*(?:https?|www\.)[^\s]*…?\s*$/, '');                  // '… / https…' 꼬리 제거
+function txnSortMinutes(t){
+  var tm = txnTimeOf(t);
+  if (tm) return _hhmmMin(tm);
+  var id = String(t && t.id || '');
+  if (_TXN_SORT_ONLY[id]) return _hhmmMin(_TXN_SORT_ONLY[id]);
+  return null;
+}
+/* 목록 정렬: 날짜 최신순 → 방콕 기간(12/26~1/1)은 실제 시각 오름차순(오전→밤), 그 외 날은 기존 등록순(createdAt 역순) */
+function cmpTxnList(a, b){
+  if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+  if (isBkkDateStr(a.date) || isBkkDateStr(b.date)){
+    var ka = txnSortMinutes(a), kb = txnSortMinutes(b);
+    if (ka != null || kb != null){
+      if (ka == null) return 1;
+      if (kb == null) return -1;
+      if (ka !== kb) return ka - kb;
+      var ga = String(a.id || '').indexOf('grab_') === 0, gb = String(b.id || '').indexOf('grab_') === 0;
+      if (ga !== gb) return ga ? -1 : 1;      // 같은 시각이면 Grab(이동)을 도착지 결제보다 먼저
+    }
+  }
+  return String(b.createdAt).localeCompare(String(a.createdAt));
+}
+function _extractBaht(s){
+  var txt = String(s || '').replace(/\d+(?:\.\d+)?\s*฿\s*=\s*[\d,.]+\s*원/g, ' ');   // '1฿=39원' 환율 원문 제거
+  var vals = [], m;
+  var re1 = /฿\s*(\d[\d,]*(?:\.\d+)?)/g;       // ฿1,200.00
+  while ((m = re1.exec(txt))) vals.push(m[1]);
+  if (!vals.length){
+    var re2 = /(\d[\d,]*(?:\.\d+)?)\s*฿/g;     // 100฿ · 500฿+팁 100฿
+    while ((m = re2.exec(txt))) vals.push(m[1]);
+  }
+  if (!vals.length) return '';
+  var total = 0;
+  vals.forEach(function(v){ total += Number(String(v).replace(/,/g, '')) || 0; });
+  if (!total) return '';
+  if (Math.abs(total - Math.round(total)) < 0.005) return '฿' + money(Math.round(total));
+  return '฿' + total.toFixed(2);
+}
+function _shopName(s){
+  var t = String(s || '').replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  if (/^Grab\b/i.test(t)) return 'Grab';
+  if (/^D'ARK\b/i.test(t)) return "D'ARK";
+  if (/^MY SPA\b/i.test(t)) return 'MY SPA';
+  if (/^인천공항\s*면세점\s+MAC\b/i.test(t)) return 'MAC 아이브로우';
+  if (/^수완나품\s*→\s*숙소\s*택시/.test(t)) return '수완나품→숙소 택시';
+  if (/^방콕\s*마사지\s*팁/.test(t)) return '방콕 마사지 팁';
+  if (/^쿠팡(?:\s|$)/.test(t)) return '쿠팡';
+  if (/^당근\s*판매/.test(t)) return '당근 판매';
+  if (/^인천국제공항공사/.test(t)) return '인천공항';
+  if (/^네이버페이/.test(t)) return '네이버페이';
+  if (/^서울올림픽기념/.test(t)) return '서울올림픽공원';
+  if (/^LG\s*U\+/.test(t)) return 'LG U+';
+  if (/^차이\s*딤섬/.test(t)) return '차이 딤섬';
+  if (/^강남신세계백화점/.test(t)) return '강남신세계백화점';
+  if (/^(?:\(주\)\s*)?현대백화점|^THE HYUNDAI/i.test(t)) return '현대백화점';
+  if (/^주식회사\s+/.test(t)) t = t.replace(/^주식회사\s+/, '');
+  if (/^크리에이티브퀴진/.test(t)) return '크리에이티브퀴진';
+  if (/^Apple\s+Wavve/i.test(t)) return 'Apple Wavve';
+  if (/^카카오\s*\//.test(t)) return '카카오';
+  if (/^케이케이데이\s*\/\s*KKday/i.test(t)) return 'KKday';
+  if (/^스타벅스\s*사이렌오더/.test(t)) return '스타벅스';
+  if (/^민병철유폰/.test(t)) return '민병철유폰';
+  if (/^복리후생환불/.test(t)) return '복리후생환불';
+  var am = /^Apple\s*\/\s*([^\s(]+)/.exec(t);
+  if (am) return ('Apple ' + am[1]).replace(/[:：]$/, '');                 // Apple / iCloud → Apple iCloud
+  t = t.replace(/^\(\s*주\s*\)\s*/, '');                                  // (주)법인 접두 제거
+  t = t.replace(/^주식회사\s+/, '');
+  t = t.replace(/\s*\(.*$/, '').trim();                                    // 괄호 부가설명(지점·메뉴·금액·승인정보) 제거
   if (t.indexOf('/') !== -1){
     var sp = t.split('/');
     var left = sp[0].trim(), right = sp.slice(1).join('/').trim();
-    if (right && (/(하세요|합니다|습니다)\.?$/.test(left) || /\.$/.test(left))) t = right;   // '…확인하세요. / 팔라고 충전' → '팔라고 충전'
-    else t = (left + ' · ' + right).replace(/^ · | · $/g, '');
+    if (right && (/(하세요|합니다|습니다)\.?$/.test(left) || /\.$/.test(left))) t = right.replace(/\s*\(.*$/, '').trim();   // '…확인하세요. / 팔라고 충전' → '팔라고 충전'
+    else t = left;                                                         // '샵 / 상품설명' → 샵만
   }
   return t.replace(/\s+/g, ' ').trim();
 }
 function txnDisplay(t){
   var raw = String(t && t.memo != null ? t.memo : '').trim();
   if (!raw) return { title:'', detail:'' };                                         // 메모 없음 → [카테고리]만
-  if (raw === '문자 결제') return { title:'문자 결제', detail:'' };                  // [교통] 문자 결제
+  if (raw === '문자 결제') return { title:'문자 결제', detail:'' };
   var s = raw.replace(_CARD_PREFIX_RE, '').trim();
-  var g = /^Grab\s+(.+?)\s*\(([^()]*)\)?\s*$/.exec(s);                             // Grab Standard Bike (출발→도착 · ฿37 · 신한 *8213 · A-… · 60자에서 잘려 닫는 괄호가 없을 수 있음
-  if (g){
-    var kind = g[1].trim();
-    var route = '', rest = [];
-    _splitMeta(g[2]).forEach(function(p){
-      var clean = _normMetaAmt(p);
-      if (!route && p.indexOf('→') !== -1) route = clean;
-      else if (!_isNoisePart(p)) rest.push(clean);
-    });
-    if (!route && rest.length) route = rest.shift();
-    return { title: (route ? ('Grab · ' + route) : 'Grab'), detail: [kind].concat(rest).join(' · ') };
-  }
-  var m = /^(.*?)\s*\(([^()]*)\)?\s*$/.exec(s);                                   // 끝 괄호(또는 60자에서 잘린 열린 괄호)가 부가정보일 때만 분리
-  if (m && _isMetaParen(m[2])){
-    var kept = _splitMeta(m[2]).filter(function(p){ return !_isNoisePart(p); }).map(_normMetaAmt);
-    return { title: _cleanTitle(m[1]), detail: kept.join(' · ') };
-  }
-  return { title: _cleanTitle(s), detail: '' };
+  var detail = _extractBaht(s);
+  if (/^Grab\b/i.test(s)) return { title:'Grab', detail: detail };
+  return { title: _shopName(s), detail: detail };
 }
 
 function listHTML(list, sharedToday){
@@ -1858,6 +1966,7 @@ function txnHTML(t){
   var methodShort = m ? m.s : (t.method || '');
   var inst = t.method === INSTALLMENT;
   var disp = txnDisplay(t);
+  var ttime = txnTimeOf(t);
   var hasShot = !!ssIndex[t.id];
   var badge = hasShot
     ? '<button class="shotb" data-action="shotOpen" data-id="' + esc(t.id) + '" aria-label="스크린샷 보기">📷</button>'
@@ -1867,8 +1976,9 @@ function txnHTML(t){
     '<button class="txn" data-action="editEntry" data-id="' + esc(t.id) + '">' +
       '<span class="te">' + cat.e + '</span>' +
       '<span class="tm"><span class="t1"><span class="cpre">[' + esc(cat.k) + ']</span>' + esc(disp.title).replace(/→/g, '→\u200b') + '</span>' +
-        '<span class="t2"><span class="tag' + (inst ? ' inst' : '') + '">' + esc(methodShort) + '</span>' +
-          (disp.detail ? '<span class="td">' + esc(disp.detail) + '</span>' : '') + '</span></span>' +
+        '<span class="t2">' + (ttime ? '<span class="tt">' + esc(ttime) + '</span>' : '') +
+          '<span class="tag' + (inst ? ' inst' : '') + '">' + esc(methodShort) + '</span>' +
+          (disp.detail ? '<span class="td num">' + esc(disp.detail) + '</span>' : '') + '</span></span>' +
       '<span class="ta num' + (t.amount < 0 ? ' neg' : '') + '">' + money(t.amount) + '<span class="w1">원</span></span>' +
     '</button>' + badge + delb +
   '</div>';
