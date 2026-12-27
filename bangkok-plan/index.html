@@ -131,15 +131,15 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .trw .trg .trgo{flex:none;padding-left:6px;border-left:1px solid #7dd3fc;color:#0369a1;font-weight:900}
 .trw.walk .trg{background:#d1fae5;border-color:#6ee7b7;color:#064e3b}
 .trw.walk .trg .trgo{border-left-color:#6ee7b7;color:#047857}
-/* 🚗 그랩 단독 버튼 — 어두운 바 위에서 잘 보이게 그랩 그린(#00B14F) + 흰 글씨 */
+/* 🚗 그랩 단독 버튼 — 피치 코랄과 어우러지는 뮤티드 세이지 그린(#4A7C6A) + 흰 글씨 (대비 ~4.8:1) */
 .trw .trl{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;margin:5px 0 0}
 .trw .trgrab{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;flex:1 1 auto;min-width:0;max-width:100%;box-sizing:border-box;
- padding:0 10px;border-radius:8px;background:#00b14f;border:1px solid #00b14f;
- color:#fff;font-size:calc(12.5px*var(--fs));font-weight:900;letter-spacing:-.2px;line-height:1.15;
+ padding:0 10px;border-radius:12px;background:#4a7c6a;border:1px solid #4a7c6a;
+ color:#fff;font-size:calc(12.5px*var(--fs));font-weight:700;letter-spacing:-.2px;line-height:1.15;
  text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-.trw .trgrab:active{background:#009943}
+.trw .trgrab:active{background:#3c6657;border-color:#3c6657}
 .trw .trgrab .grbm{display:inline-block;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.trw .trgrab .grbo{flex:none;color:#fff;font-weight:900}
+.trw .trgrab .grbo{flex:none;color:#fff;font-weight:700}
 /* 🧭 가는 길 N곳 — 일정 A→B 사이 '동선 위' 저장 장소 추천 (접힘 기본 · 눌러서 펼침) */
 .trw .gcr{margin:5px 0 0;min-width:0}
 .trw .gcrp{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-height:32px;padding:3px 11px;
@@ -197,10 +197,10 @@ body{margin:0;background:var(--bg);color:var(--ink);
  white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
 .trw .gcrw{background:#eaf7ef;border:1px solid #bfe3cb;color:#0b6a4c}
 .trw .gcrw:active{background:#d8eee0}
-/* 🚗 가는 길 후보 그랩 호출 — 기존 `.trgrab`과 같은 그랩 초록 */
-.trw .gcrgrab{background:#00b14f;border:1px solid #00b14f;color:#fff}
-.trw .gcrgrab:active{background:#009943}
-.trw .gcrgrab .grbo{flex:none;color:#fff;font-weight:900}
+/* 🚗 가는 길 후보 그랩 호출 — `.trgrab`과 같은 뮤티드 세이지 그린(#4A7C6A) */
+.trw .gcrgrab{background:#4a7c6a;border:1px solid #4a7c6a;color:#fff;font-weight:700;border-radius:12px}
+.trw .gcrgrab:active{background:#3c6657;border-color:#3c6657}
+.trw .gcrgrab .grbo{flex:none;color:#fff;font-weight:700}
 /* 🚗 그랩 — 카드 맨 아래 한 줄 전체 버튼 */
 .trw .gcrgb{flex:1 1 100%;display:flex;flex-wrap:nowrap;gap:4px;padding:0 5px 6px 9px;box-sizing:border-box}
 .trw .gcrgb .gcrgrab{flex:1 1 0;min-width:0}
@@ -321,8 +321,8 @@ html[data-fs=big] .r1 .nm{font-size:calc(16px*var(--fs))}
  padding:6px 5px;border-radius:12px;box-sizing:border-box;text-decoration:none;font:inherit;
  font-size:calc(14.5px*var(--fs));font-weight:800;letter-spacing:-.2px;line-height:1.2;white-space:nowrap;cursor:pointer}
 .sheet.gosheet .gob .gar{flex:none;font-weight:900;opacity:.9}
-.sheet.gosheet .gob.grab{background:#eaf7ef;border:1px solid #bfe3cb;color:#008833}
-.sheet.gosheet .gob.grab:active{background:#d8eee0}
+.sheet.gosheet .gob.grab{background:#4a7c6a;border:1px solid #4a7c6a;color:#fff;font-weight:700}
+.sheet.gosheet .gob.grab:active{background:#3c6657;border-color:#3c6657}
 .sheet.gosheet .gob.gm{background:#e8f4fc;border:1px solid #c6e0f5;color:#145b91}
 .sheet.gosheet .gob.gm:active{background:#d9ebfa}
 .sheet.gosheet .gob.danger{background:#fff1f0;border:1px solid #f7cfca;color:#b42318}
@@ -756,6 +756,7 @@ body[data-pv=pick] .top2,body[data-pv=pick] .tabs,body[data-pv=pick] #pax,body[d
 #pkSum{word-break:keep-all}
 .pkc{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px 9px;margin-bottom:7px;-webkit-tap-highlight-color:rgba(37,99,235,.08)}
 .pkc:active{background:#f1f6ff}
+.pkcl{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .pkc1{display:flex;align-items:baseline;gap:6px;min-width:0}
 .pkcn{flex:1;min-width:0;font-size:calc(16.5px*var(--fs));font-weight:800;letter-spacing:-.3px;line-height:1.3;overflow-wrap:anywhere;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pks{font-style:normal;font-size:calc(12.5px*var(--fs));margin-right:3px}
@@ -893,15 +894,15 @@ html[data-fs=big] .pk-rgroup{grid-template-columns:30px minmax(0,1fr)}
 .pkc2.pksp{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 4px;font-weight:700;color:#2b303a}
 .pkc2.pksp b{font-weight:900;color:var(--teal);font-variant-numeric:tabular-nums}
 .pkc2.pksp .spsep{color:#9aa2ae;font-weight:700}
-/* 🚗 골라보기 카드 아래 1줄 — 그랩 바로 호출(· 마사지 예약 링크 나란히) */
-.pkubar{display:flex;gap:5px;margin:-3px 0 8px;justify-content:flex-end}
-.pkubar a{flex:0 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:32px;padding:0 14px;border-radius:8px;
- font:inherit;font-size:calc(12px*var(--fs));font-weight:800;letter-spacing:-.2px;line-height:1.15;white-space:nowrap;text-decoration:none;
+/* 🚗 골라보기 카드 안쪽 하단 1줄 — 그랩 바로 호출(· 마사지 예약 링크 나란히) 우측 정렬 */
+.pkubar{display:flex;gap:5px;margin:8px 0 0;justify-content:flex-end;align-items:center}
+.pkubar a{flex:0 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:32px;padding:0 14px;border-radius:12px;
+ font:inherit;font-size:calc(12px*var(--fs));font-weight:700;letter-spacing:-.2px;line-height:1.15;white-space:nowrap;text-decoration:none;
  box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 .pkubar.two a{flex:1 1 0;min-width:0;padding:0 8px}
-.pkubar .pkugrab{background:#00b14f;border:1px solid #00b14f;color:#fff;font-weight:900}
-.pkubar .pkugrab:active{background:#009943}
-.pkubar .pkugrab .grbo{color:#fff;font-weight:900}
+.pkubar .pkugrab{background:#4a7c6a;border:1px solid #4a7c6a;color:#fff;font-weight:700}
+.pkubar .pkugrab:active{background:#3c6657;border-color:#3c6657}
+.pkubar .pkugrab .grbo{color:#fff;font-weight:700}
 .pkubar .pkubook{background:#eaf7ef;border:1px solid #bfe3cb;color:#0b6a4c}
 .pkubar .pkubook:active{background:#d8eee0}
 .pkvnote{margin:0 2px 7px;padding:4px 9px;border-radius:9px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;
@@ -1010,9 +1011,9 @@ body{background:#f8f6f5 linear-gradient(180deg,#fff0ec 0px,#faf7f6 260px,#f8f6f5
 .trw.walk .trg{background:#f1faf5;border-color:#bfe3cf;color:#1f6b4a}
 .trw.walk .trg .trgo{border-left-color:#bfe3cf;color:#1f6b4a}
 .trw .trl{margin:6px 0 0}
-/* 🚗 그랩 호출 — 큼지막한 막대 대신 36px·12px 라운드의 정돈된 그랩 그린 */
-.trw .trgrab{height:36px;flex:0 1 auto;padding:0 15px;border-radius:12px;font-size:calc(13px*var(--fs));background:#00b14f;border:1px solid #00b14f;color:#fff;box-shadow:0 2px 6px rgba(0,177,79,.2)}
-.trw .trgrab:active{background:#009943}
+/* 🚗 그랩 호출 — 36px·12px 라운드 · 뮤티드 세이지 그린(#4A7C6A) 흰 글씨 · 그림자는 거의 없이 */
+.trw .trgrab{height:36px;flex:0 1 auto;padding:0 15px;border-radius:12px;font-size:calc(13px*var(--fs));background:#4a7c6a;border:1px solid #4a7c6a;color:#fff;font-weight:700;box-shadow:0 1px 2px rgba(60,102,87,.16)}
+.trw .trgrab:active{background:#3c6657;border-color:#3c6657}
 .trw .gcrp{background:#fff;border:1px solid #f5d6df;color:#82374e}
 .trw .gcrp:active{background:#fbe4ea}
 .trw .gcr.open .gcrp{background:#f8dce5;border-color:#f0c3d3;color:#6f2741}
@@ -1024,8 +1025,11 @@ body{background:#f8f6f5 linear-gradient(180deg,#fff0ec 0px,#faf7f6 260px,#f8f6f5
 .trw .gcrw{background:#fff0eb;border-color:#f8d5ca;color:#b84733}
 .trw .gcrw:active{background:#ffe6dd}
 .trw .gcrgb{justify-content:flex-end}
-.trw .gcrgb .gcrgrab{flex:0 0 auto;padding:0 14px;height:34px;border-radius:10px}
-.trw .gcrgrab{height:34px;border-radius:10px}
+.trw .gcrgb .gcrgrab{flex:0 0 auto;padding:0 14px;height:34px;border-radius:12px}
+.trw .gcrgrab{height:34px;border-radius:12px}
+@media (hover:hover){
+ .trw .trgrab:hover,.trw .gcrgrab:hover,.pkubar .pkugrab:hover,.sheet.gosheet .gob.grab:hover{background:#3c6657;border-color:#3c6657}
+}
 /* 🧭 골라보기 — 같은 순백 카드 · 피치 코랄 포인트 */
 .pkq{background:#fff;border:1px solid #efe6e3;border-radius:14px}
 .pkchip{background:#fff;border:1px solid #ede4e1;color:#475061}
@@ -1045,9 +1049,10 @@ body{background:#f8f6f5 linear-gradient(180deg,#fff0ec 0px,#faf7f6 260px,#f8f6f5
 .pkdelb,.pkbookb{border-radius:10px}
 .pkbookb{background:#fff0eb;border:1px solid #f8d5ca;color:#b84733}
 .pkbookb:active{background:#ffe6dd}
-.pkubar a{min-height:36px;border-radius:12px;padding:0 15px}
+.pkubar a{min-height:36px;border-radius:12px;padding:0 15px;font-weight:700}
 .pkubar .pkubook{background:#fff0eb;border:1px solid #f8d5ca;color:#b84733}
-.pkubar .pkugrab{border-radius:12px;border-color:#00b14f}
+.pkubar .pkubook:active{background:#ffe6dd}
+.pkubar .pkugrab{border-radius:12px;background:#4a7c6a;border-color:#4a7c6a}
 /* 전체 보기 · 시트 */
 .ovd{background:#fff;border:1px solid #efe6e3;border-radius:18px}
 .ovr .c{color:#b84733}
@@ -2095,8 +2100,7 @@ function grabLinkHTML(a, b) {
   const nmA = (a && a.o && a.o.name) || '', nmB = (b && b.o && b.o.name) || '';
   return '<a class="trgrab" href="' + esc(grabURL(b)) + '" target="_blank" rel="noopener" data-grab="1" data-from="' +
     esc(nmA) + '" data-to="' + esc(nmB) + '"' + grabAria(b && b.o) + '>' +
-    '<span class="grbm"><span aria-hidden="true">🚗</span> 그랩 호출</span>' +
-    '<span class="grbo">↗</span></a>';
+    '<span class="grbm">Grab <span class="grbo" aria-hidden="true">↗</span></span></a>';
 }
 /* 🚗 그랩 호출 버튼 한 줄 — 단독 버튼(그랩 그린) */
 function hailRowHTML(a, b) {
@@ -2245,7 +2249,7 @@ function crRowHTML(c, a, b, seg, d) {
   h += '</div><div class="gcrgb">';
   h += '<a class="gcrgrab" href="' + esc(grabURL({ o: r })) + '" target="_blank" rel="noopener" data-gcrgrab="1" data-to="' +
     esc(r.name) + '"' + grabAria(r) + '>' +
-    '<span aria-hidden="true">🚗</span> 그랩<span class="grbo" aria-hidden="true">↗</span></a>';
+    '<span class="grbm">Grab <span class="grbo" aria-hidden="true">↗</span></span></a>';
   h += '</div></div>';
   return h;
 }
@@ -4048,7 +4052,7 @@ function goSheetHTML() {
     const gUrl = grabURL(e);
     h += '<div class="goacts">' +
       '<div class="gorow" data-gorow="hail">' +
-        '<a class="gob grab" href="' + esc(gUrl) + '" target="_blank" rel="noopener" data-gograb="1"' + grabAria(o) + '><span aria-hidden="true">🚗</span> 그랩 호출<span class="gar" aria-hidden="true">↗</span></a>' +
+        '<a class="gob grab" href="' + esc(gUrl) + '" target="_blank" rel="noopener" data-gograb="1"' + grabAria(o) + '><span class="grbm">Grab <span class="gar" aria-hidden="true">↗</span></span></a>' +
       '</div>' +
       '<div class="gorow" data-gorow="map">' +
         '<a class="gob gm" href="' + esc(gDrive) + '" target="_blank" rel="noopener" data-gomap="drive" aria-label="' +
@@ -5072,7 +5076,7 @@ function pkCardHTML(it) {
   else if (r.star === 2 && PICKST.scope === 'all') mark = '<i class="pks">❤️</i>';
   const isSpa = r.t === 'spa';
   let h = '<div class="pkw2" data-pkk="' + esc(r.key) + '">';
-  h += '<a class="pkc" href="' + esc(r.map) + '" target="_blank" rel="noopener">';
+  h += '<div class="pkc"><a class="pkcl" href="' + esc(r.map) + '" target="_blank" rel="noopener">';
   h += pkGalHTML(r);
   h += '<div class="pkc1"><span class="pkcn">' + mark + esc(r.name) + bsBadge(r) + '</span>' +
     '<span class="pkcd">' + esc(dt.d) + (dt.w ? ' · 도보 약 ' + dt.w + '분' : '') + '</span>' +
@@ -5091,17 +5095,18 @@ function pkCardHTML(it) {
   }
   if (r.bsnote) h += '<div class="pkcnote">' + esc(r.bsnote) + '</div>';
   h += '</a>';
+  /* 카드 안쪽 하단 1줄 — 🚗 Grab 바로 호출(도착지 좌표·주소 + 조건부 pickUp) · 마사지는 [예약 ↗][Grab ↗] 나란히 */
+  let ub = '';
+  if (isSpa && r.book) ub += '<a class="pkubook" href="' + esc(r.book) + '" target="_blank" rel="noopener" data-pkbook="1" aria-label="' + esc(r.name + ' 예약 페이지 열기 · ' + (r.bookL || '예약')) + '" title="' + esc(r.bookL || '예약') + '">예약 ↗</a>';
+  if (r.ll) ub += '<a class="pkugrab" href="' + esc(grabURL({ o: r })) + '" target="_blank" rel="noopener" data-pkgrab="1" data-to="' + esc(r.name) + '"' + grabAria(r) + '><span class="grbm">Grab <span class="grbo" aria-hidden="true">↗</span></span></a>';
+  if (ub) h += '<div class="pkubar' + ((isSpa && r.book) ? ' two' : '') + '">' + ub + '</div>';
+  h += '</div>';
   const ad = pkActiveDays(r);
   h += '<div class="pkca">' +
     '<button type="button" class="pkaddb" data-pkadd="' + esc(r.key) + '" aria-label="' + esc(r.name + ' 일정에 추가') + '">＋ 일정 추가</button>' +
     (ad.length ? '<button type="button" class="pkchk" data-pkadd="' + esc(r.key) + '" aria-label="' + esc(r.name + ' ' + ad.join('·') + '일차 일정 · 눌러서 옮기거나 빼기') + '">✓ ' + esc(ad.join('·')) + '일차</button>' : '') +
     '<button type="button" class="pkdelb" data-pkdel="' + esc(r.key) + '" aria-label="' + esc(r.name + ' 목록에서 삭제') + '">삭제</button>' +
     '</div></div>';
-  /* 카드 아래 1줄 — 🚗 그랩 바로 호출(도착지 좌표·주소 + 조건부 pickUp) · 마사지는 예약 링크가 있으면 나란히 */
-  let ub = '';
-  if (isSpa && r.book) ub += '<a class="pkubook" href="' + esc(r.book) + '" target="_blank" rel="noopener" data-pkbook="1" aria-label="' + esc(r.name + ' 예약 페이지 열기 · ' + (r.bookL || '예약')) + '" title="' + esc(r.bookL || '예약') + '">예약 ↗</a>';
-  if (r.ll) ub += '<a class="pkugrab" href="' + esc(grabURL({ o: r })) + '" target="_blank" rel="noopener" data-pkgrab="1" data-to="' + esc(r.name) + '"' + grabAria(r) + '><span aria-hidden="true">🚗</span> 그랩<span class="grbo" aria-hidden="true">↗</span></a>';
-  if (ub) h += '<div class="pkubar' + ((isSpa && r.book) ? ' two' : '') + '">' + ub + '</div>';
   return h;
 }
 function pkListHTML(list) {
