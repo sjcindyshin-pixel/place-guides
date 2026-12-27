@@ -612,7 +612,7 @@ body.lb-open .topbar,body.lb-open .main,body.lb-open .fabrow,body.lb-open .tabba
    일일 지출 트래킹 — 지출 기록은 이 기기의 localStorage에, 스크린샷 사진은 IndexedDB에만 저장됩니다.
    ============================================================ */
 
-var VERSION = '1.6.2';
+var VERSION = '1.6.3';
 var KEY = 'spending.tracker.v1';
 /* 🇹🇭 방콕 여행 예산 (2026-12-26 ~ 2027-01-01) — 도빙이 합산 1,000,000원, 숙소 693,161원 제외.
    트래커의 12/26~1/1 변동 지출 + 방콕 정산 수첩의 공동 지출(100% · 버블 인 더 포레스트 29,470원 포함)을 합산한다. */
@@ -1550,7 +1550,7 @@ function renderTopbar(){
     t = '분석'; sub = d.getFullYear() + '년 ' + (d.getMonth()+1) + '월';
   } else { t = '설정'; sub = '예산 · 백업'; }
   var syncBtn = state.sync.url
-    ? '<button class="syncmini' + (syncing ? ' busy' : '') + '" data-action="syncNow" aria-label="메일 동기화">🔄 이메일 동기화</button>'
+    ? '<button class="syncmini' + (syncing ? ' busy' : '') + '" data-action="syncNow" aria-label="새로고침">🔄 새로고침</button>'
     : '';
   $('#topbar').innerHTML = '<div class="inner"><div class="topline"><h1>' + esc(t) + '</h1>' +
     '<span class="tsub">' + esc(sub) + '</span>' + syncBtn + '</div></div>';
@@ -1722,7 +1722,7 @@ function weekHTML(){
   '<div class="ghead"><b>' + weekWord + ' 기록</b><span class="sum num">' + st.list.length + '건 · ' + won(sum(st.list)) + '</span></div>' +
   (list.length ? listHTML(list) :
     '<section class="card empty"><div class="ei">🧾</div><div class="et">' + (isCur ? '아직 기록이 없어요' : weekWord + '에는 기록이 없어요') + '</div>' +
-    '<div class="es">금액만 넣으면 바로 기록되는 3초 입력.<br>카드 문자는 <b>📋 문자</b>, 카드 승인 화면은 <b>📷 캡처</b>, 카드 메일은 설정의 <b>이메일 동기화</b>로도 쌓여요.</div></section>') +
+    '<div class="es">금액만 넣으면 바로 기록되는 3초 입력.<br>카드 문자는 <b>📋 문자</b>, 카드 승인 화면은 <b>📷 캡처</b>, 카드 승인 문자·메일은 <b>🔄 새로고침</b>으로도 쌓여요.</div></section>') +
   '<p class="hint">항목을 누르면 금액·카테고리·날짜를 고치거나 삭제할 수 있어요. 🗑을 누르면 바로 지워지고 <b>실행취소</b>로 되살릴 수 있어요. 📷 배지를 누르면 스크린샷을 크게 봐요.</p>';
 }
 
@@ -1881,20 +1881,20 @@ function settingsHTML(){
   '</section>' +
 
   '<section class="card">' +
-    '<div class="cardtitle">🔄 이메일 동기화</div>' +
+    '<div class="cardtitle">🔄 새로고침</div>' +
     '<div class="srow" style="display:block">' +
       '<div class="sl">Google Apps Script 웹 앱 주소</div>' +
-      '<div class="sd" style="margin:3px 0 9px">구글 메일의 카드 승인 내역을 이 앱으로 불러와요. 주소는 <b>이 기기에만</b> 저장되고 공개 저장소에는 올라가지 않아요.</div>' +
+      '<div class="sd" style="margin:3px 0 9px">카드 승인 문자·메일로 쌓인 내역을 이 앱으로 불러와요. 주소는 <b>이 기기에만</b> 저장되고 공개 저장소에는 올라가지 않아요.</div>' +
       '<input class="inp" id="syncUrl" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(state.sync.url) + '">' +
       '<div style="display:flex;gap:7px;margin-top:9px">' +
         '<button class="btn blue" data-action="saveSync" style="flex:1;padding:0 8px">주소 저장</button>' +
-        '<button class="btn" id="syncNowBtn" data-action="syncNow" style="flex:1;padding:0 8px">지금 동기화</button>' +
+        '<button class="btn" id="syncNowBtn" data-action="syncNow" style="flex:1;padding:0 8px">지금 새로고침</button>' +
         '<button class="btn red" data-action="clearSync" style="flex:none;padding:0 12px">해제</button>' +
       '</div>' +
     '</div>' +
-    '<div class="srow"><div><div class="sl">앱 열 때 자동 동기화</div><div class="sd">켜 두면 앱을 열 때마다 새 결제 내역을 확인해요</div></div>' +
+    '<div class="srow"><div><div class="sl">앱 열 때 자동 새로고침</div><div class="sd">켜 두면 앱을 열 때마다 새 결제 내역을 새로 불러와요</div></div>' +
       '<button class="btn ' + (state.sync.auto ? 'blue' : '') + '" data-action="toggleAutoSync" style="min-width:66px">' + (state.sync.auto ? '켜짐' : '꺼짐') + '</button></div>' +
-    '<div class="srow"><div class="sl">마지막 동기화</div><div class="sd" style="margin:0;font-size:13px;font-weight:800;color:#191f28">' + esc(syncLastStr()) + '</div></div>' +
+    '<div class="srow"><div class="sl">마지막 새로고침</div><div class="sd" style="margin:0;font-size:13px;font-weight:800;color:#191f28">' + esc(syncLastStr()) + '</div></div>' +
     '<p class="note" style="margin:12px 0 0">준비: <b>script.google.com</b>에서 안내받은 코드를 붙여넣고 → 배포 → 새 배포 → 웹 앱 → 액세스 “모든 사용자”로 배포한 뒤, 나온 주소를 위에 넣어 주세요.</p>' +
   '</section>' +
 
@@ -2267,7 +2267,7 @@ function onImportFile(e){
 }
 
 /* ============================================================
-   가져오기 · 문자 파서 · 메일 동기화
+   가져오기 · 문자 파서 · 새로고침(시트·문자·메일·정산 불러오기)
    ============================================================ */
 
 /* ---------- 카테고리 / 결제수단 추정 ---------- */
@@ -3421,10 +3421,10 @@ function guessMerchantLine(lines, amountLine){
   return '';
 }
 
-/* ---------- 메일 동기화 ---------- */
+/* ---------- 새로고침 (시트·문자·메일·정산 불러오기) ---------- */
 function syncLastStr(){
   var s = state.sync.lastSync;
-  if (!s) return '아직 동기화 안 함';
+  if (!s) return '아직 새로고침 안 함';
   var d = new Date(s);
   if (isNaN(d.getTime())) return '—';
   return d.getFullYear() + '.' + pad(d.getMonth()+1) + '.' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
@@ -3437,9 +3437,9 @@ function currentSyncUrl(){
 }
 function setSyncBusy(on){
   var b = document.querySelector('.syncmini');
-  if (b) b.classList.toggle('busy', !!on);
+  if (b){ b.classList.toggle('busy', !!on); b.textContent = on ? '🔄 새로고침 중…' : '🔄 새로고침'; }
   var s = document.querySelector('#syncNowBtn');
-  if (s){ s.disabled = !!on; s.textContent = on ? '동기화 중…' : '지금 동기화'; }
+  if (s){ s.disabled = !!on; s.textContent = on ? '새로고침 중…' : '지금 새로고침'; }
 }
 function saveSync(){
   var el = document.querySelector('#syncUrl');
@@ -3447,7 +3447,7 @@ function saveSync(){
   if (!v){
     state.sync.url = '';
     persist(); render();
-    toast('메일 동기화 주소를 비웠어요', { undo:false, ms:2600 });
+    toast('새로고침 주소를 비웠어요', { undo:false, ms:2600 });
     return;
   }
   if (!/^https:\/\/\S+$/i.test(v)){
@@ -3456,27 +3456,27 @@ function saveSync(){
   }
   state.sync.url = v;
   persist(); render();
-  toast('동기화 주소를 저장했어요 · 이 기기에만 저장돼요', { undo:false, ms:3000 });
+  toast('새로고침 주소를 저장했어요 · 이 기기에만 저장돼요', { undo:false, ms:3000 });
 }
 function clearSync(){
   state.sync.url = '';
   state.sync.lastSync = '';
   state.sync.auto = false;
   persist(); render();
-  toast('메일 동기화를 해제했어요', { undo:false, ms:2600 });
+  toast('새로고침을 해제했어요', { undo:false, ms:2600 });
 }
 function toggleAutoSync(){
-  if (!state.sync.url){ toast('먼저 동기화 주소를 저장해 주세요', { undo:false, ms:2800 }); return; }
+  if (!state.sync.url){ toast('먼저 새로고침 주소를 저장해 주세요', { undo:false, ms:2800 }); return; }
   state.sync.auto = !state.sync.auto;
   persist(); render();
-  toast(state.sync.auto ? '앱을 열 때 자동으로 동기화해요' : '자동 동기화를 껐어요', { undo:false, ms:2600 });
+  toast(state.sync.auto ? '앱을 열 때 자동으로 새로고침해요' : '자동 새로고침을 껐어요', { undo:false, ms:2600 });
 }
 function syncNow(opts){
   opts = opts || {};
   if (syncing) return;
   var url = currentSyncUrl();
   if (!url){
-    toast('설정에서 Apps Script 웹 앱 주소를 먼저 넣어 주세요', { undo:false, tone:'warn', ms:4200 });
+    toast('설정에서 새로고침 주소(Apps Script 웹 앱)를 먼저 넣어 주세요', { undo:false, tone:'warn', ms:4200 });
     if (view !== 'settings'){ view = 'settings'; render(); }
     return;
   }
@@ -3487,7 +3487,7 @@ function syncNow(opts){
   if (url !== state.sync.url){ state.sync.url = url; persist(); }
   syncing = true;
   setSyncBusy(true);
-  if (!opts.silent) toast('메일 동기화 중…', { undo:false, ms:12000 });
+  if (!opts.silent) toast('새로고침 중…', { undo:false, ms:12000 });
 
   var target = url + (url.indexOf('?') === -1 ? '?' : '&') + 'action=list&_=' + Date.now();
   var ctl = ('AbortController' in window) ? new AbortController() : null;
@@ -3519,15 +3519,15 @@ function syncNow(opts){
       if (ymd(todayD()) <= BKK_END) fetchBkkSplit();   // 방콕 정산 수첩의 공동 지출도 같이 새로 받는다
       render();
       if (res2.added.length){
-        toast('✅ ' + res2.added.length + '건 (' + won(sum(res2.added)) + ') 메일에서 추가했어요', { ms:6000 });
+        toast('✅ ' + res2.added.length + '건 (' + won(sum(res2.added)) + ') 새로 반영했어요', { ms:6000 });
       } else {
-        toast('새 결제 내역이 없어요 · 메일 기록 ' + list.length + '건 확인', { undo:false, ms:3400 });
+        toast('새 결제 내역이 없어요 · ' + list.length + '건 확인', { undo:false, ms:3400 });
       }
     })
     .catch(function(err){
       fin();
       if (opts.silent){ return; }
-      toast('동기화 실패 — 주소와 배포 설정(액세스: 모든 사용자)을 확인해 주세요', { tone:'warn', undo:false, ms:5600 });
+      toast('새로고침 실패 — 주소와 배포 설정(액세스: 모든 사용자)을 확인해 주세요', { tone:'warn', undo:false, ms:5600 });
     });
 }
 
