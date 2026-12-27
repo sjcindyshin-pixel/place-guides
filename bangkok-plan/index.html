@@ -45,14 +45,14 @@ button,input,select,textarea{font-family:'Pretendard',-apple-system,BlinkMacSyst
 .pax button{border:0;background:transparent;font:inherit;font-size:calc(14px*var(--fs));font-weight:800;color:#6b7280;
  padding:4px 9px;border-radius:999px;line-height:1.2}
 .pax button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,20,25,.12)}
-.top2{display:flex;align-items:center;gap:7px;padding:0 12px 6px;min-width:0}
-.top2 .num{display:flex;align-items:baseline;gap:5px;min-width:0}
-.top2 .num b{font-size:calc(21px*var(--fs));font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
-.top2 .num span{font-size:calc(14.5px*var(--fs));font-weight:700;color:var(--sub);white-space:nowrap}
-.top2 .lbl{font-size:calc(13.5px*var(--fs));font-weight:800;color:#8a919e;letter-spacing:-.1px}
-.copy{margin-left:auto;flex:0 0 auto;border:0;background:var(--ink);color:#fff;font:inherit;font-size:calc(14px*var(--fs));
- font-weight:800;padding:7px 9px;border-radius:10px;letter-spacing:-.2px}
-.copy:active{opacity:.8}
+/* 🧮 상단 합계 — `확정`(이미 발생한 실제/정산) / `예상`(남은 일정 추정) 두 줄로 분리 (상단 복사 버튼 제거) */
+.top2{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:0 12px 6px;min-width:0}
+.top2 .tot{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;line-height:1.15}
+.top2 .tbdg{flex:0 0 auto;display:inline-block;font-size:calc(11.5px*var(--fs));font-weight:900;letter-spacing:-.2px;line-height:1.2;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.top2 .tot.conf .tbdg{background:#b84733;color:#fff}
+.top2 .tot.est .tbdg{background:#fbe8dd;border:1px solid #f3c9b3;color:#8f432c}
+.top2 .tot b{font-size:calc(20px*var(--fs));font-weight:800;letter-spacing:-.45px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.top2 .tot span:not(.tbdg){font-size:calc(14px*var(--fs));font-weight:700;color:var(--sub);white-space:nowrap}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:4px;padding:1px 12px 10px}
 .tabs button{min-width:0;border:1px solid var(--line);background:#fff;color:#4b5563;font:inherit;
  font-size:calc(14px*var(--fs));font-weight:800;letter-spacing:-.5px;padding:5px 2px 6px;border-radius:17px;line-height:1.2;
@@ -82,6 +82,11 @@ button,input,select,textarea{font-family:'Pretendard',-apple-system,BlinkMacSyst
 .dh .sum{margin-left:auto;text-align:right;flex:0 0 auto}
 .dh .sum b{display:block;font-size:calc(16.5px*var(--fs));font-weight:800;font-variant-numeric:tabular-nums}
 .dh .sum i{display:block;font-size:calc(13.5px*var(--fs));color:var(--sub);font-weight:700;font-style:normal}
+/* 🏷️ 일차 합계가 확정·예상 중 어느 쪽인지 — 과거 `확정` / 오늘 `확정 · 예상` / 미래 `예상` */
+.dh .sum .dbdg{display:inline-block;margin-bottom:2px;font-size:calc(11px*var(--fs));font-weight:900;letter-spacing:-.2px;line-height:1.25;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.dbdg.conf{background:#b84733;color:#fff}
+.dbdg.mix{background:#fbe8dd;border:1px solid #f2c3ab;color:#8f432c}
+.dbdg.est{background:#fff;border:1px solid #f2c3ab;color:#9a4b33}
 .sl{display:flex;align-items:center;flex-wrap:nowrap;gap:5px;margin:16px 2px 7px;font-size:calc(15px*var(--fs));font-weight:800;color:#3b4250;letter-spacing:-.2px}
 .sl .cnt{margin-left:0;flex:0 1 auto;min-width:0;font-size:calc(13.5px*var(--fs));font-weight:700;color:var(--sub);
  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
@@ -120,8 +125,8 @@ button,input,select,textarea{font-family:'Pretendard',-apple-system,BlinkMacSyst
  background:#1e293b;border:1px solid #0f172a;border-radius:10px;color:#f8fafc;box-shadow:0 2px 6px rgba(15,23,42,.14)}
 /* 왼쪽 세로 점선 연결선 — 시간 칸과 카드 사이를 이어 이동 줄임을 돕는다 */
 .trw::before{content:'';position:absolute;left:calc(-5px*var(--fs));top:0;bottom:-11px;width:0;border-left:2px dotted #94a3b8}
-.trw .pil{display:inline-block;font-size:calc(12.5px*var(--fs));font-weight:800;color:#e2e8f0;
- background:rgba(255,255,255,.12);border:0;border-radius:999px;padding:2px 9px;letter-spacing:-.2px}
+.trw .pil{display:inline-block;font-size:calc(14px*var(--fs));font-weight:700;color:#e2e8f0;
+ background:rgba(255,255,255,.12);border:0;border-radius:999px;padding:3px 10px;letter-spacing:-.2px}
 .trw .pil b{font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
 .trw.walk .pil{background:#065f46;color:#d1fae5}
 .trw.walk .pil b{color:#d1fae5}
@@ -144,15 +149,15 @@ button,input,select,textarea{font-family:'Pretendard',-apple-system,BlinkMacSyst
 .trw .trg .trgo{flex:none;padding-left:6px;border-left:1px solid #7dd3fc;color:#0369a1;font-weight:900}
 .trw.walk .trg{background:#d1fae5;border-color:#6ee7b7;color:#064e3b}
 .trw.walk .trg .trgo{border-left-color:#6ee7b7;color:#047857}
-/* 🚗 그랩 단독 버튼 — 피치 코랄과 어우러지는 뮤티드 세이지 그린(#4A7C6A) + 흰 글씨 (대비 ~4.8:1) */
+/* 🚗 그랩 단독 버튼 — 피치 코랄과 어우러지는 살구색(#F6C3A4) + 코코아 브라운 글씨(#4A2515) (대비 8.5:1) */
 .trw .trl{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;margin:5px 0 0}
 .trw .trgrab{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;flex:1 1 auto;min-width:0;max-width:100%;box-sizing:border-box;
- padding:0 10px;border-radius:12px;background:#4a7c6a;border:1px solid #4a7c6a;
- color:#fff;font-size:calc(12.5px*var(--fs));font-weight:700;letter-spacing:-.2px;line-height:1.15;
+ padding:0 10px;border-radius:12px;background:#f6c3a4;border:1px solid #f2b48f;
+ color:#4a2515;font-size:calc(12.5px*var(--fs));font-weight:700;letter-spacing:-.2px;line-height:1.15;
  text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-.trw .trgrab:active{background:#3c6657;border-color:#3c6657}
+.trw .trgrab:active{background:#f2b48f;border-color:#f2b48f}
 .trw .trgrab .grbm{display:inline-block;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.trw .trgrab .grbo{flex:none;color:#fff;font-weight:700}
+.trw .trgrab .grbo{flex:none;color:#4a2515;font-weight:700}
 /* 🧭 가는 길 N곳 — 일정 A→B 사이 '동선 위' 저장 장소 추천 (접힘 기본 · 눌러서 펼침) */
 .trw .gcr{margin:5px 0 0;min-width:0}
 .trw .gcrp{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-height:32px;padding:3px 11px;
@@ -210,10 +215,10 @@ button,input,select,textarea{font-family:'Pretendard',-apple-system,BlinkMacSyst
  white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
 .trw .gcrw{background:#eaf7ef;border:1px solid #bfe3cb;color:#0b6a4c}
 .trw .gcrw:active{background:#d8eee0}
-/* 🚗 가는 길 후보 그랩 호출 — `.trgrab`과 같은 뮤티드 세이지 그린(#4A7C6A) */
-.trw .gcrgrab{background:#4a7c6a;border:1px solid #4a7c6a;color:#fff;font-weight:700;border-radius:12px}
-.trw .gcrgrab:active{background:#3c6657;border-color:#3c6657}
-.trw .gcrgrab .grbo{flex:none;color:#fff;font-weight:700}
+/* 🚗 가는 길 후보 그랩 호출 — `.trgrab`과 같은 살구색(#F6C3A4) + 코코아 글씨(#4A2515) */
+.trw .gcrgrab{background:#f6c3a4;border:1px solid #f2b48f;color:#4a2515;font-weight:700;border-radius:12px}
+.trw .gcrgrab:active{background:#f2b48f;border-color:#f2b48f}
+.trw .gcrgrab .grbo{flex:none;color:#4a2515;font-weight:700}
 /* 🚗 그랩 — 카드 맨 아래 한 줄 전체 버튼 */
 .trw .gcrgb{flex:1 1 100%;display:flex;flex-wrap:nowrap;gap:4px;padding:0 5px 6px 9px;box-sizing:border-box}
 .trw .gcrgb .gcrgrab{flex:1 1 0;min-width:0}
@@ -289,6 +294,9 @@ html[data-fs=big] .r1 .nm{font-size:calc(16px*var(--fs))}
 .acts .altbtn{flex:0 0 auto;white-space:nowrap;padding:4px 7px}
 .acts .altbtn:active{background:#eceef3}
 .acts .altbtn.on{color:#5b6472;background:#eef0f3;border-color:#cfd5df;box-shadow:inset 0 0 0 1px rgba(120,131,148,.12)}
+/* 🕰️ 지난 일정 — `다른 날`·`옵션` 없이 삭제 버튼만 오른쪽 정렬 */
+.acts.past{display:flex;justify-content:flex-end}
+.acts.past>.delbtn{margin-left:auto}
 /* ---------- 📍 내 위치 → 찍은 카드 바로 가기 ---------- */
 .sl .slt{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;white-space:nowrap}
 .gpschip{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:3px 10px;
@@ -334,8 +342,8 @@ html[data-fs=big] .r1 .nm{font-size:calc(16px*var(--fs))}
  padding:6px 5px;border-radius:12px;box-sizing:border-box;text-decoration:none;font:inherit;
  font-size:calc(14.5px*var(--fs));font-weight:800;letter-spacing:-.2px;line-height:1.2;white-space:nowrap;cursor:pointer}
 .sheet.gosheet .gob .gar{flex:none;font-weight:900;opacity:.9}
-.sheet.gosheet .gob.grab{background:#4a7c6a;border:1px solid #4a7c6a;color:#fff;font-weight:700}
-.sheet.gosheet .gob.grab:active{background:#3c6657;border-color:#3c6657}
+.sheet.gosheet .gob.grab{background:#f6c3a4;border:1px solid #f2b48f;color:#4a2515;font-weight:700}
+.sheet.gosheet .gob.grab:active{background:#f2b48f;border-color:#f2b48f}
 .sheet.gosheet .gob.gm{background:#e8f4fc;border:1px solid #c6e0f5;color:#145b91}
 .sheet.gosheet .gob.gm:active{background:#d9ebfa}
 .sheet.gosheet .gob.danger{background:#fff1f0;border:1px solid #f7cfca;color:#b42318}
@@ -378,6 +386,8 @@ html[data-fs=big] .r1 .nm{font-size:calc(16px*var(--fs))}
  .acts>select.mvsel{grid-column:1 / -1;grid-row:1;width:100%;max-width:none;padding:4px 5px}
  .acts>.altbtn{grid-column:1;grid-row:2;justify-self:start}
  .acts>.delbtn{grid-column:2;grid-row:2;justify-self:end}
+ .acts.past{display:flex}
+ .acts.past>.delbtn{grid-column:auto;grid-row:auto;justify-self:end}
 }
 /* 🅾 옵션(대안) 카드 — 정식 일정(흰 배경·실선·선명한 색)과 한눈에 구분되는 차분한 연회색 점선 카드 */
 .ent.alt .bd{background:#f4f5f7;border:1.5px dashed #cfd5df}
@@ -732,12 +742,10 @@ footer button{border:0;background:none;color:#8a919e;font:inherit;font-size:calc
 .back{font-size:calc(14.5px*min(var(--fs),1.25))}
 .ttl{font-size:calc(18px*min(var(--fs),1.25))}
 .pax button{font-size:calc(14px*min(var(--fs),1.25))}
-.top2 .num b{font-size:calc(21px*min(var(--fs),1.25))}
-.top2 .num span{font-size:calc(14.5px*min(var(--fs),1.25))}
-.top2 .lbl{font-size:calc(13.5px*min(var(--fs),1.25))}
-.copy{font-size:calc(14px*min(var(--fs),1.25))}
-.top1,.top2{flex-wrap:wrap}
-.top2 .num{flex:1 1 auto;flex-wrap:wrap}
+.top2 .tot b{font-size:calc(20px*min(var(--fs),1.25))}
+.top2 .tot span:not(.tbdg){font-size:calc(14px*min(var(--fs),1.25))}
+.top2 .tbdg{font-size:calc(11.5px*min(var(--fs),1.25))}
+.top1{flex-wrap:wrap}
 
 /* ---------- 🧭 골라보기 (거리순 간단 픽커) ---------- */
 .vtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:3px 12px 7px;padding:3px;background:#e7e9ee;border-radius:14px}
@@ -925,9 +933,9 @@ html[data-fs=big] .pk-rgroup{grid-template-columns:30px minmax(0,1fr)}
 .pkubar a{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px;padding:0 11px;border-radius:12px;
  font:inherit;font-size:calc(12.5px*var(--fs));font-weight:700;letter-spacing:-.2px;line-height:1.15;white-space:nowrap;text-decoration:none;
  box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-.pkubar .pkugrab{background:#4a7c6a;border:1px solid #4a7c6a;color:#fff;font-weight:700}
-.pkubar .pkugrab:active{background:#3c6657;border-color:#3c6657}
-.pkubar .pkugrab .grbo{color:#fff;font-weight:700}
+.pkubar .pkugrab{background:#f6c3a4;border:1px solid #f2b48f;color:#4a2515;font-weight:700}
+.pkubar .pkugrab:active{background:#f2b48f;border-color:#f2b48f}
+.pkubar .pkugrab .grbo{color:#4a2515;font-weight:700}
 .pkubar .pkubook{background:#eaf7ef;border:1px solid #bfe3cb;color:#0b6a4c}
 .pkubar .pkubook:active{background:#d8eee0}
 /* 🕒 영업시간 배너 — 밋밋한 회색 글씨 대신 연한 베이지 배너(1px 선 · 8px 라운드) */
@@ -963,8 +971,6 @@ body{background:#f8f6f5 linear-gradient(180deg,#fff0ec 0px,#faf7f6 260px,#f8f6f5
 .vtabs{background:#f6ebe7;border-radius:16px}
 .vtabs button{color:#7c6a66}
 .vtabs button.on{background:#e86f5a;color:#fff;box-shadow:0 2px 7px rgba(232,111,90,.3)}
-.copy{background:#e86f5a;color:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(232,111,90,.26)}
-.copy:active{opacity:.9}
 .tabs button{background:#fff;border:1px solid #ede4e1;color:#475061}
 .tabs button .dd,.tabs button .dr{color:#98a0ad}
 .tabs button.on{background:#e86f5a;border-color:#e86f5a;color:#fff;box-shadow:0 3px 10px rgba(232,111,90,.28)}
@@ -1043,9 +1049,9 @@ body{background:#f8f6f5 linear-gradient(180deg,#fff0ec 0px,#faf7f6 260px,#f8f6f5
 .trw.walk .trg{background:#f1faf5;border-color:#bfe3cf;color:#1f6b4a}
 .trw.walk .trg .trgo{border-left-color:#bfe3cf;color:#1f6b4a}
 .trw .trl{margin:6px 0 0}
-/* 🚗 그랩 호출 — 36px·12px 라운드 · 뮤티드 세이지 그린(#4A7C6A) 흰 글씨 · 그림자는 거의 없이 */
-.trw .trgrab{height:36px;flex:0 1 auto;padding:0 15px;border-radius:12px;font-size:calc(13px*var(--fs));background:#4a7c6a;border:1px solid #4a7c6a;color:#fff;font-weight:700;box-shadow:0 1px 2px rgba(60,102,87,.16)}
-.trw .trgrab:active{background:#3c6657;border-color:#3c6657}
+/* 🚗 그랩 호출 — 36px·12px 라운드 · 살구색(#F6C3A4) + 코코아 글씨(#4A2515) · 그림자는 거의 없이 */
+.trw .trgrab{height:36px;flex:0 1 auto;padding:0 15px;border-radius:12px;font-size:calc(13px*var(--fs));background:#f6c3a4;border:1px solid #f2b48f;color:#4a2515;font-weight:700;box-shadow:0 1px 2px rgba(180,110,70,.16)}
+.trw .trgrab:active{background:#f2b48f;border-color:#f2b48f}
 .trw .gcrp{background:#fff;border:1px solid #f5d6df;color:#82374e}
 .trw .gcrp:active{background:#fbe4ea}
 .trw .gcr.open .gcrp{background:#f8dce5;border-color:#f0c3d3;color:#6f2741}
@@ -1060,7 +1066,7 @@ body{background:#f8f6f5 linear-gradient(180deg,#fff0ec 0px,#faf7f6 260px,#f8f6f5
 .trw .gcrgb .gcrgrab{flex:0 0 auto;padding:0 14px;height:34px;border-radius:12px}
 .trw .gcrgrab{height:34px;border-radius:12px}
 @media (hover:hover){
- .trw .trgrab:hover,.trw .gcrgrab:hover,.pkubar .pkugrab:hover,.sheet.gosheet .gob.grab:hover{background:#3c6657;border-color:#3c6657}
+ .trw .trgrab:hover,.trw .gcrgrab:hover,.pkubar .pkugrab:hover,.sheet.gosheet .gob.grab:hover{background:#f2b48f;border-color:#f2b48f}
 }
 /* 🧭 골라보기 — 같은 순백 카드 · 피치 코랄 포인트 */
 .pkq{background:#fff;border:1px solid #efe6e3;border-radius:14px}
@@ -1084,7 +1090,7 @@ body{background:#f8f6f5 linear-gradient(180deg,#fff0ec 0px,#faf7f6 260px,#f8f6f5
 .pkubar a{min-height:34px;border-radius:12px;padding:0 11px;font-weight:700}
 .pkubar .pkubook{background:#fff0eb;border:1px solid #f8d5ca;color:#b84733}
 .pkubar .pkubook:active{background:#ffe6dd}
-.pkubar .pkugrab{border-radius:12px;background:#4a7c6a;border-color:#4a7c6a}
+.pkubar .pkugrab{border-radius:12px;background:#f6c3a4;border-color:#f2b48f;color:#4a2515}
 /* 전체 보기 · 시트 */
 .ovd{background:#fff;border:1px solid #efe6e3;border-radius:18px}
 .ovr .c{color:#b84733}
@@ -1103,11 +1109,10 @@ footer{color:#98a0ad}
    ✨ 2026-12-27 v2 — Pretendard 본문 + DM Sans 숫자 · 일정 탭 정리
    ==================================================================== */
 /* 🔢 숫자 전용 — DM Sans (금액·시간·별점·거리·합계). 한글·฿·₩ 는 Pretendard 로 자연 폴백 */
-.top2 .num b,.top2 .num span,.dh .sum b,.dh .sum i,.ent .tm,.ent .tm .tv,.ent .tm .tl,.r1 .cost,.krb,.krw,
+.top2 .tot b,.top2 .tot span:not(.tbdg),.dh .sum b,.dh .sum i,.ent .tm,.ent .tm .tv,.ent .tm .tl,.r1 .cost,.krb,.krw,
 .ovr .t,.ovr .t .tl,.ovr .c,.grand b,.grand span,.grand i,.tabs button .dd,.godist,.pkgc,.pksum,
 .trc .am,.trc .sub,.pkrate,.pkdist,.pkcp,.pkhrs,.sha b,.sha .shk,.sha i,.ssol b,.trh .am,.trf b,
-.gcm3 b,.gcpr,.gcs,.gch{font-family:'DM Sans','Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums}
-.top2 .lbl{color:#5d6675}
+.gcm3 b,.gcpr,.gcs,.gch,.trw .pil b{font-family:'DM Sans','Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums}
 /* 🚗 이동 배너 — 정보 1줄(pill) + 버튼 1줄([대중교통 ↗] [Grab ↗]) 로 담백하게 */
 .trw{padding:8px 10px 9px 12px}
 .trw .trtop{display:block}
@@ -1156,8 +1161,8 @@ try{var _fsN=parseFloat(localStorage.getItem('bangkok_plan_font'));if(_fsN>=0.8&
     <button type="button" data-pkview="pick">🧭 골라보기</button>
   </div>
   <div class="top2">
-    <div class="num"><span class="lbl">합계</span><b id="tTHB">฿0</b><span id="tKRW">(₩0)</span></div>
-    <button class="copy" id="copyBtn" type="button">📋 확정 일정 복사</button>
+    <div class="tot conf" id="totConf" title="지난 일정·다녀온 항목의 실제/정산 금액 (개인 제외)"><span class="tbdg">확정</span><b id="tConf">฿0</b><span id="tConfK">(₩0)</span></div>
+    <div class="tot est" id="totEst" title="남은 일정 추정치 + 남은 날 교통비 (개인 제외)"><span class="tbdg">예상</span><b id="tEst">฿0</b><span id="tEstK">(₩0)</span></div>
   </div>
   <div class="tabs" id="tabs"></div>
   <div id="pickBar"></div>
@@ -1175,17 +1180,6 @@ try{var _fsN=parseFloat(localStorage.getItem('bangkok_plan_font'));if(_fsN>=0.8&
 <div class="rolepop" id="rolePop" hidden></div>
 <div class="ovpop" id="ovPop" hidden></div>
 <div class="fspop" id="fsPop" hidden role="dialog" aria-label="글자 크기"></div>
-
-<div class="sheet" id="sheet">
-  <div class="in">
-    <h3>확정 일정 텍스트</h3>
-    <textarea id="sheetText" readonly></textarea>
-    <div class="row">
-      <button type="button" id="sheetPick">전체 선택</button>
-      <button type="button" class="pri" id="sheetClose">닫기</button>
-    </div>
-  </div>
-</div>
 
 <!-- 🕒 카드의 시간을 눌렀을 때 — 시각 직접 고르기 / 🔄 자동 시간 -->
 <div class="sheet tsheet" id="timeSheet" data-noswipe>
@@ -1294,6 +1288,27 @@ const pk = i => String(i && i.name != null ? i.name : '').replace(/\s+/g, ' ').t
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 /* 탭의 지역 줄 — 좁은 버튼 폭에 맞게 가운데점 좌우 공백을 없앤다(`프롬퐁·통로·에까마이`) */
 const rgTxt = s => String(s == null ? '' : s).replace(/\s*·\s*/g, '·').trim();
+/* 🚫 화면 표시용 '무료' 문구 정리 — 데이터는 그대로 두고, 입장료 0·무료 취소·짐 보관 무료 같은 문구에서 '무료'만 뺀다 */
+function noFreeText(s) {
+  return String(s == null ? '' : s)
+    .replace(/\s*입장\s*무료/g, '')
+    .replace(/\s*무료\s*관람/g, '')
+    .replace(/\s*무료\s*입장/g, '')
+    .replace(/\s*무료\s*(취소|셔틀|왕복|시간|주차)/g, ' $1')
+    .replace(/\s*(주차|짐\s*보관)\s*무료/g, ' $1')
+    .replace(/\s*무료/g, '')
+    .replace(/\s*·\s*·\s*/g, ' · ')
+    .replace(/^\s*[·,]\s*|\s*[·,]\s*$/g, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+}
+/* 가격 칸용 — '무료'뿐인 가격(금액 없음)은 완전히 빈칸, 금액이 같이 있으면 '무료'만 빼고 금액은 남긴다 */
+function cleanFreePrice(s) {
+  const raw = String(s == null ? '' : s);
+  if (!/무료/.test(raw)) return raw;
+  if (!/[฿₩]\s*\d/.test(raw)) return '';
+  return noFreeText(raw);
+}
 
 const DEFAULT_OFF = [];
 DAYS.forEach(d => d.items.forEach(i => { if (i.star !== 1) DEFAULT_OFF.push(i.id); }));
@@ -1955,6 +1970,65 @@ function dayTotal(d) { return daySum(d) + (trOn() ? trDay(d) : 0); }
 function grandTotal() { return grandSum() + (trOn() ? trSum() : 0); }
 const TR_BASIS = '공항·시내 그랩 기준 · 1인=1인 부담, 2인=차량 1대';
 
+/* ---------- 🧮 확정 / 예상 합계 + 방콕 오늘 일차 ----------
+   · todayDay(): Asia/Bangkok(UTC+7) 기준 오늘 일차 (DATA.from_ = 1일차). 여행 전이면 0, 여행 뒤면 8 이상.
+   · 확정: 지난 일차(d.n < todayDay) 또는 visited(다녀옴) 항목의 금액 + 지난 일차의 교통비(trDay).
+     금액은 카드에 기록된 금액을 그대로 쓴다 — 1·2일차 실제 결제와 정산 수첩 공동 소비가 같은 값이다.
+     * 정산 수첩의 12/27 공동 4건(내 몫 ฿1,134 / 2인 총액 ฿2,268)은 카드 금액(Krua 345 + Healthy 600 +
+       Amazon 70 + Sam Zap 119 = 1,134)과 이미 같은 금액이라 splitHTML 금액을 따로 더하지 않는다(이중 합산 금지).
+     * 개인 단독(solo)은 기존 '공동 소비분만 반영' 원칙대로 sumCost()가 0으로 뺀다(지출 앱·정산 수첩에만 표시).
+   · 예상: 남은 일정(오늘 포함, !visited) 추정 금액 + 남은 날(d.n >= todayDay) 교통비 추정치.
+   · 두 합계는 항목·교통비를 겹치지도 빠뜨리지도 않게 한쪽에만 담는다 → confirmedTotal() + estimatedTotal() === grandTotal(). */
+function bkkNowYMDMin() {
+  const now = new Date();
+  const b = new Date(now.getTime() + (now.getTimezoneOffset() + 420) * 60000);
+  return { y: b.getFullYear(), m: b.getMonth() + 1, d: b.getDate(), min: b.getHours() * 60 + b.getMinutes() };
+}
+const TRIP_START_UTC = (function () {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(DATA.from_ || ''));
+  return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null;
+})();
+function todayDay() {
+  if (TRIP_START_UTC == null) return 1;
+  const t = bkkNowYMDMin();
+  return Math.round((Date.UTC(t.y, t.m - 1, t.d) - TRIP_START_UTC) / 86400000) + 1;
+}
+function isConfirmedEntry(e, d) {
+  if (!e || !d) return false;
+  return d.n < todayDay() || !!(e.o && e.o.visited === true);
+}
+/* 🕰️ 지난 일정 — 지난 일차이거나 다녀온 항목, 또는 오늘에서 이미 지난 시각의 항목 (지난 카드의 다른 날·옵션 버튼 숨김) */
+function isPastEntry(e, d) {
+  if (!e || !d) return false;
+  const td = todayDay();
+  if (d.n < td) return true;
+  if (e.o && e.o.visited === true) return true;
+  if (d.n === td) { const m = eMin(e); if (m != null && m < bkkNowYMDMin().min) return true; }
+  return false;
+}
+function dayConfEst(d) {
+  let conf = 0, est = 0;
+  dayItems(d).forEach(x => {
+    if (isAlt(x.o.id)) return;
+    if (isConfirmedEntry({ o: x.o }, d)) conf += sumCost(x.o); else est += sumCost(x.o);
+  });
+  return [conf, est];
+}
+function confirmedTotal() {
+  const td = todayDay();
+  return DAYS.reduce((a, d) => a + dayConfEst(d)[0] + ((d.n < td && trOn()) ? trDay(d) : 0), 0);
+}
+function estimatedTotal() {
+  const td = todayDay();
+  return DAYS.reduce((a, d) => a + dayConfEst(d)[1] + ((d.n >= td && trOn()) ? trDay(d) : 0), 0);
+}
+function dayBadgeHTML(d) {
+  const td = todayDay();
+  if (d.n < td) return '<span class="dbdg conf">확정</span>';
+  if (d.n === td) return '<span class="dbdg mix">확정 · 예상</span>';
+  return '<span class="dbdg est">예상</span>';
+}
+
 /* ---------- timeline ---------- */
 function dayHasId(d, id) { return dayItems(d).some(x => x.o.id === id); }
 
@@ -2034,18 +2108,42 @@ function fareAt(m) {
   return { m: m, t: mix(a.t, b.t), g: mix(a.g, b.g), b: mix(a.b, b.b), bg: mix(a.bg, b.bg) };
 }
 const rng = r => '฿' + r[0] + '~' + r[1];
-/* 🚗 그랩 기준 예상 요금 — 공항은 FARE_AIR.g, 시내는 이동 시간(분)에 맞춘 fareAt(m).g. 바이크 요금은 화면에 쓰지 않는다 */
+/* 🚗 그랩 기준 예상 요금 — 공항은 FARE_AIR.g, 시내는 이동 시간(분)에 맞춘 fareAt(m).g */
 function grabFareRng(t) {
   if (!t) return '';
   if (t.za === 'airport' || t.zb === 'airport') return rng(FARE_AIR.g);
   return rng(fareAt(t.m).g);
 }
-/* 이동 배지 한 줄 — `🚗 그랩 약 20분 · ฿110~140` (도보는 `🚶 도보 약 5분`). ฿ 금액은 원화 병기에서 뺀다(data-nokrw)
-   숙소 출발·귀가처럼 앞말(pre)이 있으면 `🏠 숙소 출발 · 🚗 약 15분 · ฿90~115` 로 담백하게 */
-function pilHTML(t, pre) {
+/* 🛵 오토바이(Grab Bike) 예상 요금 범위 — FARES의 bg 구간을 이동 시간(분)에 맞춰 보간 */
+function bikeFareRng(m) { return rng(fareAt(m).bg); }
+/* 🛵 실제 Grab Bike 영수증으로 확인된 구간 — '일차|도착 카드 id' (숙소 출발 'home>', 숙소 귀가 'ret>')
+   지출 트래커·Gmail Grab E-Receipt 기준: 픽업→도착 시각(분)과 Total Paid(฿)를 그대로 쓴다 */
+const BIKE_REAL = {
+  '1|d1-dark':         { f: 27, m: 6 },    /* 12/26 18:04→18:10 D'ARK(로봇카페) · Saver Bike · 1.95km 6분 */
+  '1|d1-bigc-ekkamai': { f: 30, m: 4 },    /* 12/26 18:45→18:49 빅씨 에까마이 · Saver Bike · 1.52km 4분 */
+  '1|d1-myspa':        { f: 36, m: 14 },   /* 12/26 19:38→19:52 MY SPA 타임스스퀘어 · Saver Bike */
+  '1|d1-modern':       { f: 44, m: 15 },   /* 12/26 22:02→22:17 Modern-Day Culture Bar · Standard Bike */
+  '1|ret>d1-modern':   { f: 28, m: 6 },    /* 12/26 23:07→23:13 CJ ELAND 숙소 · Saver Bike */
+  '2|home>d2-krua':    { f: 35, m: 10 },   /* 12/27 10:32→10:42 Krua Khun Puk · Saver Bike */
+  '2|d2-amazon-s23':   { f: 78, m: 9 },    /* 12/27 15:21→15:30 GMM 그래미 빌딩(분안경) · Standard Bike */
+  '2|d2-home':         { f: 38, m: 13 },   /* 12/27 19:27→19:40 CJ ELAND 숙소 · Saver Bike · 4.8km 13분 */
+  '2|d2-manjai':       { f: 37, m: 10 }    /* 12/27 21:35→21:45 MANJAI SPA · Standard Bike · 3.37km 10분 */
+};
+function bikeRealFor(d, e, kind) {
+  if (!d || !e || !e.o) return null;
+  const id = e.o.id || '';
+  if (!id) return null;
+  const k = d.n + '|' + (kind === 'ret' ? 'ret>' : kind === 'home' ? 'home>' : '') + id;
+  return BIKE_REAL[k] || null;
+}
+/* 이동 배지 한 줄 — `10분 거리 (오토바이 · ฿38)` (실제 영수증이 있으면 그 값, 없으면 이동 시간 기반 바이크 통상 요금 범위)
+   도보 구간은 `도보 5분 거리 (오토바이 · ฿35~46)` 처럼 도보 시간을 앞에 붙인다. ฿ 금액은 원화 병기에서 뺀다(data-nokrw) */
+function pilHTML(t, real) {
   if (!t) return '';
-  return '<span class="pil" data-nokrw>' + (pre || '') + (t.walk ? '🚶 도보 약 ' : (pre ? '🚗 약 ' : '🚗 그랩 약 ')) +
-    '<b>' + t.m + '분</b>' + (t.walk ? '' : ' · ' + grabFareRng(t)) + '</span>';
+  const m = real ? real.m : t.m;
+  const fare = real ? ('฿' + real.f) : bikeFareRng(t.m);
+  return '<span class="pil" data-nokrw' + (real ? ' data-real="1"' : '') + '>' +
+    (t.walk && !real ? '도보 ' : '') + '<b>' + m + '분</b> 거리 (오토바이 · ' + fare + ')</span>';
 }
 /* 🚇 대중교통(BTS) 구글 지도 길찾기 링크 — 지금 화면의 앞 일정 → 뒤 일정 좌표(ll)로 매번 새로 만든다.
    순서 변경(▲▼·드래그)·2순위 켜기/끄기·다른 날로 이동·삭제 뒤 다시 그릴 때마다 이 값도 함께 바뀐다. */
@@ -2213,10 +2311,10 @@ function travelActsHTML(a, b) {
 }
 function travelHTML(a, b, d, idx, activeKeys) {
   const t = travelInfo(a, b);
-  const cr = corridorHTML(a, b, d, idx, activeKeys);   /* 🧭 근처 들를 곳 N곳 — 조건 맞는 구간에만 */
+  const cr = corridorHTML(a, b, d, idx, activeKeys);   /* 🧭 추천 동선 N곳 — 조건 맞는 구간에만 */
   if (!t) return cr ? '<div class="trw">' + cr + '</div>' : '';
   return '<div class="trw' + (t.walk ? ' walk' : '') + (t.m >= 35 ? ' long' : '') + '">' +
-    '<div class="trtop">' + pilHTML(t) + '</div>' +
+    '<div class="trtop">' + pilHTML(t, bikeRealFor(d, b, '')) + '</div>' +
     travelActsHTML(a, b) + cr + '</div>';
 }
 /* ---------- 🧭 가는 길 N곳 — 일정 A→B 사이 '동선 위' 저장 장소 추천 (기본 접힘) ----------
@@ -2337,14 +2435,15 @@ function crRowHTML(c, a, b, seg, d) {
   h += '<span class="gcm1"><span class="gce" aria-hidden="true">' + (CR_EMO[r.t] || '📍') + '</span>' +
     '<span class="gcn">' + esc(r.name) + '</span>' + pkKindPill(r) + pkSeatBadge(r) + badge + bsBadge(r) +
     (r.rate ? '<span class="gcs">★' + esc(r.rate) + '</span>' : '') + '</span>';
-  if (r.menu || r.thb) {
-    h += '<span class="gcm2">' + (r.menu ? esc(r.menu) : '') + (r.menu && r.thb ? ' · ' : '') +
-      (r.thb ? '<span class="gcpr">' + esc(r.thb) + (r.krw ? ' <span class="krw">(' + esc(r.krw) + ')</span>' : '') + '</span>' : '') + '</span>';
+  const rmenu = noFreeText(r.menu || ''), rthb = cleanFreePrice(r.thb || '');
+  if (rmenu || rthb) {
+    h += '<span class="gcm2">' + (rmenu ? esc(rmenu) : '') + (rmenu && rthb ? ' · ' : '') +
+      (rthb ? '<span class="gcpr">' + esc(rthb) + (r.krw ? ' <span class="krw">(' + esc(r.krw) + ')</span>' : '') + '</span>' : '') + '</span>';
   }
   h += '<span class="gcm3">' +
     '<span class="gcrt">' + (c.walk ? '🚶 도보' : '🚗 차량') + ' 직행 약 ' + c.direct + '분 → 경유 약 ' + c.via +
       '분 <b>+' + c.extra + '분 · +' + crKm(c.detour) + '</b></span>' +
-    (hr ? '<span class="gch">🕒 ' + esc(hr) + '</span>' : '') +
+    (hr ? '<span class="gch">🕒 ' + esc(noFreeText(hr)) + '</span>' : '') +
     (c.closed ? '<span class="gcx">오늘 휴무</span>' : '') +
     '</span></a>';
   h += '<div class="gcra">';
@@ -2366,10 +2465,10 @@ function corridorHTML(a, b, d, idx, activeKeys) {
   const bid = 'gcrb-' + d.n + '-' + idx;
   let h = '<div class="gcr' + (open ? ' open' : '') + '" data-gcr="' + esc(key) + '" data-noswipe>';
   h += '<button type="button" class="gcrp" data-gcrtoggle="' + esc(key) + '" aria-expanded="' + (open ? 'true' : 'false') +
-    '" aria-controls="' + esc(bid) + '"><span aria-hidden="true">🧭</span> 근처 들를 곳 ' + c.list.length +
+    '" aria-controls="' + esc(bid) + '"><span aria-hidden="true">🧭</span> 추천 동선 ' + c.list.length +
     '곳 <span class="gcrc" aria-hidden="true">' + (open ? '▴' : '▾') + '</span></button>';
   h += '<div class="gcrb" id="' + esc(bid) + '"' + (open ? '' : ' hidden') + '>' +
-    '<div class="gcrh"><span>🧭 ' + esc(crShortName(a.o.name)) + ' → ' + esc(crShortName(b.o.name)) + ' 근처</span>' +
+    '<div class="gcrh"><span>🧭 ' + esc(crShortName(a.o.name)) + ' → ' + esc(crShortName(b.o.name)) + ' 추천 동선</span>' +
     '<i>직선 기준 추정 · 체류 시간 별도</i></div>' +
     c.groups.map(function (g) {
       return '<div class="gcrgrp" data-gcrgrp="' + esc(g.k) + '"><div class="gcrg"><span class="gcgl">' + esc(g.l) + '</span> ' +
@@ -2393,7 +2492,7 @@ function crToggle(btn) {
 }
 /* 🏠 숙소(통로) → 그날 첫 장소 — 권역 간 이동시간(TRAVEL) 계산을 그대로 쓴다 */
 const HOME_STAY = { o: { tz: 'thonglor', name: '숙소(통로)', ll: [13.7157644, 100.5763371], map: 'https://maps.google.com/?cid=10664214486062269908&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA' } };
-function homeTravelHTML(e, prev) {
+function homeTravelHTML(e, prev, d) {
   if (!e || e.fix) return '';
   const t = travelInfo(HOME_STAY, e);
   if (!t) return '';
@@ -2402,7 +2501,7 @@ function homeTravelHTML(e, prev) {
   const dupHome = !!(prev && travelInfo(prev, e) && kmBetween(llOf(prev.o), llOf(HOME_STAY.o)) < 0.03);
   if (dupHome) return '';    /* 바로 앞 카드가 숙소(체크인 등)면 위 이동 바가 이미 숙소 출발을 나타내므로 중복 줄을 달지 않는다 */
   return '<div class="trw home' + (t.walk ? ' walk' : '') + (t.m >= 35 ? ' long' : '') + '">' +
-    '<div class="trtop">' + pilHTML(t, '🏠 숙소 출발 · ') + '</div>' +
+    '<div class="trtop">' + pilHTML(t, bikeRealFor(d, e, 'home')) + '</div>' +
     travelActsHTML(HOME_STAY, e) + '</div>';
 }
 function annotateTravel(list) {
@@ -2422,7 +2521,7 @@ function annotateTravel(list) {
    · 1줄: 구글 지도 길찾기(목적지만 · driving) · 2줄: 🚗 그랩 — 도착지 좌표·주소 + 조건부 pickUp(신선한 GPS 250m 내 매장, 없으면 그랩 live GPS).
    · 공개 웹 페이지이므로 개인 정보(객실·출입 안내 등)는 넣지 않는다 — 호텔 이름 'CJ ELAND' 까지만. */
 const HOME_RETURN = { o: { tz: 'thonglor', name: 'CJ ELAND', ll: [13.7157644, 100.5763371] } };
-function homeReturnHTML(e) {
+function homeReturnHTML(e, d) {
   if (!e || !e.o) return '';
   const o = e.o;
   if (tzOf(o) === 'airport') return '';                                             /* 공항(7일차 수완나품 출발)이 마지막 — 귀가 줄 없음 */
@@ -2436,7 +2535,7 @@ function homeReturnHTML(e) {
   const to = 'CJ ELAND (통로)';
   const gmap = 'https://www.google.com/maps/dir/?api=1&destination=' + ll[0] + ',' + ll[1] + '&travelmode=driving';
   return '<div class="trw home hret" data-hret="1">' +
-    '<div class="trtop">' + (t ? pilHTML(t, '🏠 숙소 귀가 · ') : '<span class="pil">🏠 숙소 귀가</span>') + '</div>' +
+    '<div class="trtop">' + (t ? pilHTML(t, bikeRealFor(d, e, 'ret')) : '<span class="pil" data-nokrw>숙소 귀가</span>') + '</div>' +
     '<div class="trl two">' +
       '<a class="trg" href="' + esc(gmap) + '" target="_blank" rel="noopener" data-hretmap="1" data-from="' + esc(nm) +
         '" data-to="' + esc(to) + '" aria-label="' + esc('숙소(CJ ELAND)까지 구글 지도 길찾기: ' + nm + ' → ' + to) + '">' +
@@ -2851,15 +2950,12 @@ function altBtnHTML(e) {
 
 /* ✅ 다녀옴 배지 — 2026-12-27 화면에서 제거(데이터 visited 는 그대로 둔다) */
 function visitedBadge(e) { return ''; }
-/* 📝 방문 메모 — 길고 잔 글씨 대신 꼭 필요한 한 가지만 짧게: `도빙이 결제` · `팁 각 ฿100` */
+/* 📝 방문 메모 — 꼭 필요한 한 가지만 짧게: `팁 각 ฿100` (결제자 인라인 표시는 넣지 않는다) */
 function visitNoteShort(o) {
   const n = String((o && o.visited && o.note) || '').trim();
   if (!n) return '';
-  const parts = [];
-  if (/도빙이 결제/.test(n)) parts.push('도빙이 결제');
   const tip = n.match(/팁\s*(?:각\s*)?฿[\d,]+/);
-  if (tip) parts.push(tip[0].replace(/\s+/g, ' '));
-  return parts.join(' · ');
+  return tip ? tip[0].replace(/\s+/g, ' ') : '';
 }
 
 function entryHTML(e, d, mv) {
@@ -2874,11 +2970,11 @@ function entryHTML(e, d, mv) {
           esc(o.name) + ' 구글 지도에서 열기"><span class="nt">' + fnm + '</span></a>'
         : '<div class="nm">' + fnm + '</div>') + '</div>' +
       ((areaOf(o) || fgd) ? '<div class="arl">' + areaPill(o) + fgd + '</div>' : '') +
-      (o.note ? '<div class="mt">' + esc(o.note) + '</div>' : '') +
+      (o.note ? '<div class="mt">' + esc(noFreeText(o.note)) + '</div>' : '') +
       '</div></div>';
   }
   const hcard = cardHours(o);
-  const meta = hcard ? (hcard.indexOf('✅') === 0 ? hcard : '🕒 ' + hcard) : '';
+  const meta = hcard ? ((hcard.indexOf('✅') === 0 ? '' : '🕒 ') + noFreeText(hcard)) : '';
   const cb = closedOf(o, d);
   const st = e.kind === 'moved' ? ('↪️ ' + e.from + '일차에서 이동') :
              e.kind === 'copied' ? ('➕ ' + e.from + '일차에서 가져옴') :
@@ -2892,7 +2988,8 @@ function entryHTML(e, d, mv) {
     ? '<button type="button" class="delbtn" data-corrunadd="' + esc(e.corrId || e.cid || o.id) + '" aria-label="' + esc(o.name) + ' ' + d.n + '일차에서 빼기">✕ 빼기</button>'
     : '<button type="button" class="delbtn" data-toggle="' + esc(o.id) + '" data-tday="' + d.n + '" aria-label="' + esc(o.name) + ' ' + d.n + '일차에서 삭제">🗑 삭제</button>';
   const costTxt = costOf(o) ? thb(costAt(o)) + krBlk(costAt(o))
-    : (e.kind === 'corr' && /가격\s*미확인/.test(String(o.basis || '')) ? '가격 미확인' : '무료');
+    : (e.kind === 'corr' && /가격\s*미확인/.test(String(o.basis || '')) ? '가격 미확인' : '');
+  const past = isPastEntry(e, d);
   const corrWarnHTML = (e.corrWarns && e.corrWarns.length)
     ? '<div class="warn fixwarn">⚠️ ' + esc(e.corrWarns.map(w => w.label).join(' · ')) + '</div>' : '';
   const gd = goDistHTML(o);
@@ -2905,17 +3002,17 @@ function entryHTML(e, d, mv) {
     '<div class="cost">' + costTxt + '</div></div>' +
     ((areaOf(o) || meta || gd) ? '<div class="arl">' + (areaOf(o) ? areaPill(o) : '') + gd +
       (meta ? '<span class="mt">' + esc(meta) + '</span>' : '') + '</div>' : '') +
-    (e.kind === 'corr' && o.menu ? '<div class="corrmenu">' + esc(o.menu) + '</div>' : '') +
+    (e.kind === 'corr' && o.menu ? '<div class="corrmenu">' + esc(noFreeText(o.menu)) + '</div>' : '') +
     vchipsHTML(o) +
     (st ? '<div class="mvtag' + (e.kind === 'corr' ? ' corr' : '') + '">' + esc(st) + '</div>' : '') +
     (cb ? '<div class="warn closed">⚠️ ' + esc(cb) + '</div>' : '') +
-    (o.warn ? '<div class="warn">⚠️ ' + esc(o.warn) + '</div>' : '') +
+    (o.warn ? '<div class="warn">⚠️ ' + esc(noFreeText(o.warn)) + '</div>' : '') +
     corrWarnHTML +
-    (o.bsnote ? '<div class="warn">' + esc(o.bsnote) + '</div>' : '') +
+    (o.bsnote ? '<div class="warn">' + esc(noFreeText(o.bsnote)) + '</div>' : '') +
     (o.book ? '<a class="bookln" href="' + esc(o.book) + '" target="_blank" rel="noopener">' + esc(o.bookL || '🔗 예약') + '</a>' : '') +
     (visitNoteShort(o) ? '<div class="vnote">' + esc(visitNoteShort(o)) + '</div>' : '') +
-    '<div class="acts">' +
-    moveSelect(o, e, d.n) + altBtnHTML(e) + rm + '</div>' +
+    '<div class="acts' + (past ? ' past' : '') + '">' +
+    (past ? '' : (moveSelect(o, e, d.n) + altBtnHTML(e))) + rm + '</div>' +
     '</div>' +
     '<div class="mvc">' + mvBtnHTML(e, d, mv, 'up') +
     '<div class="drh" role="button" aria-label="끌어서 순서 바꾸기" title="끌어서 순서 바꾸기"><span>⋮⋮</span></div>' +
@@ -3723,14 +3820,20 @@ function openOvPop(btn, row) {
   ovPopEl.dataset.oveid = row.dataset.oveid || '';
   ovPopEl.dataset.ovaddid = row.dataset.ovaddid || '';
   ovPopEl.dataset.ovcid = row.dataset.ovcid || '';
-  let h = '<div class="oph">' + esc(o.name) + ' · ' + day + '일차</div><div class="opd">';
-  DAYS.forEach(t => {
-    const cb = (o.closed || []).indexOf(t.dow) >= 0;
-    h += '<button type="button" class="opchip' + (t.n === day ? ' on' : '') + '" data-ovmv="' + t.n + '"' +
-      (t.n === day ? ' aria-current="true"' : '') + ' aria-label="' + t.n + '일차로 이동' +
-      (cb ? ' (' + esc(o.closedNote || '휴무') + ')' : '') + '">' + t.n + '일차' + (cb ? ' <span class="w">⚠️</span>' : '') + '</button>';
-  });
-  h += '</div><div class="opa"><button type="button" class="del" data-ovdel="' + day + '" aria-label="' +
+  /* 🕰️ 지난 일정은 다른 날로 옮기기 칩을 숨기고 삭제만 (오늘 남은 일정은 그대로) */
+  const pastOv = isPastEntry(e, DAYBY[day]);
+  let h = '<div class="oph">' + esc(o.name) + ' · ' + day + '일차</div>';
+  if (!pastOv) {
+    h += '<div class="opd">';
+    DAYS.forEach(t => {
+      const cb = (o.closed || []).indexOf(t.dow) >= 0;
+      h += '<button type="button" class="opchip' + (t.n === day ? ' on' : '') + '" data-ovmv="' + t.n + '"' +
+        (t.n === day ? ' aria-current="true"' : '') + ' aria-label="' + t.n + '일차로 이동' +
+        (cb ? ' (' + esc(o.closedNote || '휴무') + ')' : '') + '">' + t.n + '일차' + (cb ? ' <span class="w">⚠️</span>' : '') + '</button>';
+    });
+    h += '</div>';
+  }
+  h += '<div class="opa"><button type="button" class="del" data-ovdel="' + day + '" aria-label="' +
     esc(o.name) + ' ' + day + '일차에서 삭제">🗑 이 날에서 삭제</button></div>';
   ovPopEl.innerHTML = h;
   ovPopEl.hidden = false;
@@ -3777,7 +3880,8 @@ function optRchipsHTML(d, opts) {
   return h + '</div>';
 }
 
-/* 🚕 일차 요약 카드 — 교통비 / 공동 / 개인 3줄만. 합계 숫자는 바로 위 일차 헤더에 한 번만 크게 보여 준다 */
+/* 🚕 일차 요약 카드 — 교통비 / 공동 2줄만(개인 결제 줄은 지현 님 요청으로 삭제 — 데이터·합계 계산은 그대로).
+   합계 숫자는 바로 위 일차 헤더에 한 번만 크게 보여 준다 */
 function transportHTML(d) {
   const on = trOn();
   const amt = trDay(d);
@@ -3788,17 +3892,11 @@ function transportHTML(d) {
       '<button type="button" class="trt' + (on ? ' on' : '') + '" data-trtoggle="1" aria-pressed="' +
       (on ? 'true' : 'false') + '">' + (on ? '포함' : '제외') + '</button></div>' +
     splitHTML(d) +
-    soloSumHTML(d) +
     '</div>';
   return h;
 }
-/* 🧍 개인 결제 합계 — '공동 소비분만 반영' 원칙으로 이 날 합계·상단 합계에는 넣지 않고, 얼마를 따로 썼는지만 보여 준다 */
+/* 🧍 개인 결제 합계 — 화면 줄은 없앴지만 '공동 지출 없음' 문구·계산에는 그대로 쓴다 */
 function daySoloSum(d) { return dayItems(d).filter(x => !isAlt(x.o.id)).reduce((a, x) => a + ((x.o && x.o.solo) ? costAt(x.o) : 0), 0); }
-function soloSumHTML(d) {
-  const s = daySoloSum(d);
-  if (!s) return '';
-  return '<div class="ssol trx" data-nokrw><span class="lb">개인</span><span class="am">' + thb(s) + '</span>' + krOf(s) + '</div>';
-}
 
 /* 📍 일차 제목 지역 — 실제 일정(확정 star 1 + 공항 도착 같은 고정 일정)의 지역만 시간 순서대로 중복 없이.
    지나간 미방문(star 2)이나 예전 제목의 안 간 곳이 남지 않는다. 확정 장소가 없으면 DATA 제목 그대로 */
@@ -3818,9 +3916,9 @@ function dayHTML(d) {
   const s = dayTotal(d);            /* 이 날 합계(교통비 포함) — 화면에서 크게 보여 주는 유일한 합계 숫자 */
   const emptyTxt = daySoloSum(d) ? '공동 지출 없음' : '추가 지출 없음';
   let h = '<div class="dh"><div class="dhl"><h2>' + esc(dayTitle(d)) + '</h2></div>' +
-    '<div class="sum">' + (s ? '<b data-nokrw>' + thbAll(s) + '</b><i>(₩' + Math.round(s * KRW).toLocaleString('en-US') + ')</i>' : '<b>–</b><i>' + emptyTxt + '</i>') + '</div></div>';
+    '<div class="sum">' + dayBadgeHTML(d) + (s ? '<b data-nokrw>' + thbAll(s) + '</b><i>(₩' + Math.round(s * KRW).toLocaleString('en-US') + ')</i>' : '<b>–</b><i>' + emptyTxt + '</i>') + '</div></div>';
   h += transportHTML(d);
-  h += '<div class="sl"><span class="slt">오늘 일정</span>' + goChipHTML() + '</div>';
+  h += '<div class="sl"><span class="slt">오늘 일정</span></div>';
   /* 🏠 확정 일정의 첫 장소 앞에 숙소(통로)에서 오는 이동 시간을 붙인다 (1일차는 체크인 카드 다음 첫 장소 앞) */
   let homeShown = false;
   /* ▲▼는 고정 일정(항공·숙소)을 건너뛰고 일반 카드끼리 자리를 바꾼다 — 맨 위·아래는 비활성 */
@@ -3833,7 +3931,7 @@ function dayHTML(d) {
     let pre = '';
     if (!e.alt) {
       pre = prevOff ? travelHTML(prevOff, e, d, i, crActive) : '';
-      if (!homeShown && !e.fix) { pre += homeTravelHTML(e, prevOff); homeShown = true; }
+      if (!homeShown && !e.fix) { pre += homeTravelHTML(e, prevOff, d); homeShown = true; }
       prevOff = e;
     }
     return pre + entryHTML(e, d, { up: i !== mvFirst, dn: i !== mvLast });
@@ -3842,7 +3940,7 @@ function dayHTML(d) {
   /* 🏠 그날 마지막 정식 일정 뒤 숙소 귀가 이동 줄 (7일차 공항 출발·숙소 카드가 마지막이면 안 띄운다) */
   const actList = list.filter(e => !e.alt);
   const lastAct = actList.filter(e => !e.fix).slice(-1)[0] || actList.slice(-1)[0];   /* 마지막 '장소' 카드에서 숙소 귀가(고정 일정이 마지막이어도 무시) */
-  if (lastAct) h += homeReturnHTML(lastAct);
+  if (lastAct) h += homeReturnHTML(lastAct, d);
   /* ➕ Day 아래에는 한 칸 CTA만 — 2순위 선택지는 🧭 골라보기 탭에서 고른다 */
   h += '<div class="pickcta"><button type="button" class="pickctab" data-pkview="pick"><span aria-hidden="true">＋</span> 골라보기에서 장소 추가</button></div>';
   return h;
@@ -3878,7 +3976,7 @@ function overviewHTML() {
         (isLate(eMin(e)) ? '<span class="tl">익일</span>' + esc(fmtClock(eMin(e))) : esc(eTime(e))) + '</div>' +
         '<div class="n"><span class="ovt">' + tag + ovNameHTML(e) + '</span></div>' +
         badges +
-        '<div class="c">' + (e.fix ? '' : (costOf(o) ? thb(costAt(o)) + krOf(costAt(o)) : '무료')) + '</div>' +
+        '<div class="c">' + (e.fix ? '' : (costOf(o) ? thb(costAt(o)) + krOf(costAt(o)) : '')) + '</div>' +
         right + '</div>';
     }).join('');
     if (trOn() && trDay(d)) {
@@ -3889,8 +3987,8 @@ function overviewHTML() {
   });
   const g = grandTotal();
   h += '<div class="grand"><b data-nokrw>' + thb(g) + '</b><span>' + krwRaw(g) + '</span><i>' +
-    (state.pax === 2 ? '2인' : '1인') + ' 기준 · 식음·마사지 ' + thb(grandSum()) + '<br>' +
-    '🚕 교통 ' + thb(trOn() ? trSum() : 0) + (trOn() ? '' : ' (제외)') + '</i></div>';
+    (state.pax === 2 ? '2인' : '1인') + ' 기준 · 확정 ' + thb(confirmedTotal()) + ' + 예상 ' + thb(estimatedTotal()) + '<br>' +
+    '식음·마사지 ' + thb(grandSum()) + ' · 🚕 교통 ' + thb(trOn() ? trSum() : 0) + (trOn() ? '' : ' (제외)') + '</i></div>';
   return h;
 }
 
@@ -4158,7 +4256,7 @@ function goChipHTML() {
   let cls = 'gpschip', txt;
   if (GO.busy) { cls += ' busy'; txt = '📍 확인 중…'; }
   else if (origin && origin.kind === 'zone') { cls += ' zone'; txt = '📍 ' + origin.n + ' 기준'; }
-  else if (origin && origin.kind === 'gps') { cls += ' on'; txt = '📍 내 위치됨' + (GO.at ? ' · ' + bkkHM(GO.at) : ''); }
+  else if (origin && origin.kind === 'gps') { cls += ' on'; txt = '📍 내 위치' + (GO.at ? ' · ' + bkkHM(GO.at) : ''); }
   else txt = '📍 내 위치 찍기';
   if (pk) cls += ' haspk';
   const now = !origin ? '설정 안 됨' : (origin.kind === 'gps' ? '내 위치' + (GO.at ? ' ' + bkkHM(GO.at) + ' 측정' : '') : origin.n + ' 기준');
@@ -4847,7 +4945,7 @@ function pkVbalTxt() {
     const nm = (PK_CATS.filter(function (c) { return c.k === cat; })[0] || {}).s || '';
     return '가성비 ON · ' + nm + ' ฿' + Math.round(PK_VBAL.med[ck]).toLocaleString('en-US') + ' 이하';
   }
-  return '가성비 ON · 카테고리별 중앙값 이하 (무료·가격 미확인 제외)';
+  return '가성비 ON · 카테고리별 중앙값 이하 (가격 미확인 제외)';
 }
 /* ---------- 🗺 지역 묶음(왼쪽 세로 칼럼) ---------- */
 function pkRegionOf(r) {
@@ -5190,7 +5288,7 @@ function pkMenuTag(r) {
 }
 function pkMenuHTML(r) {
   const tag = pkMenuTag(r);
-  const txt = String(r.menu || '').replace(/\s*·\s*/g, ' · ').replace(/\s*—\s*/g, ' — ');
+  const txt = noFreeText(r.menu || '').replace(/\s*·\s*/g, ' · ').replace(/\s*—\s*/g, ' — ');
   return tag ? '<div class="pkc2 pkmn"><span class="pkmt">' + tag + '</span><span class="pkmx">' + esc(txt) + '</span></div>'
              : '<div class="pkc2">' + esc(txt) + '</div>';
 }
@@ -5240,7 +5338,7 @@ function pkSpaLineHTML(r) {
   const parts = [];
   [a, b].forEach(function (x) { if (x) parts.push(esc(x.k + ' ' + x.d + '분') + ' <b>฿' + x.p.toLocaleString('en-US') + '</b>'); });
   if (parts.length) return parts.join('<span class="spsep"> · </span>');
-  const fb = String(r.thb || '').replace(/아로마\s*(?:핫)?오일/g, '아로마').replace(/\s*\d+단계/g, '').replace(/\s*1인\s*/g, ' ').replace(/\s*추정\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  const fb = noFreeText(cleanFreePrice(r.thb || '')).replace(/아로마\s*(?:핫)?오일/g, '아로마').replace(/\s*\d+단계/g, '').replace(/\s*1인\s*/g, ' ').replace(/\s*추정\s*/g, ' ').replace(/\s+/g, ' ').trim();
   return fb ? esc(fb) : '';
 }
 function pkSpaHoursTxt(r) {
@@ -5289,10 +5387,11 @@ function pkCardHTML(it) {
     const sl = pkSpaLineHTML(r);
     if (sl) h += '<div class="pkc2 pksp">' + sl + '</div>';
   } else {
+    const thbTxt = cleanFreePrice(r.thb || '');
     if (r.menu) h += pkMenuHTML(r);
-    if (r.thb || r.seat) {
+    if (thbTxt || r.seat) {
       h += '<div class="pkc3">' + pkSeatBadge(r);
-      if (r.thb) h += '<span class="pkcp">' + esc(r.thb) + (r.krw ? ' <span class="krw">(' + esc(r.krw) + ')</span>' : '') + '</span>';
+      if (thbTxt) h += '<span class="pkcp">' + esc(thbTxt) + (r.krw ? ' <span class="krw">(' + esc(r.krw) + ')</span>' : '') + '</span>';
       h += '</div>';
     }
   }
@@ -5578,9 +5677,12 @@ function render() {
   Array.prototype.forEach.call(tabs.querySelectorAll('button'), b => {
     b.classList.toggle('on', b.dataset.tab === state.tab);
   });
-  const tb = document.getElementById('tTHB'), tk = document.getElementById('tKRW');
-  tb.textContent = thb(grandTotal());
-  tk.textContent = krwRaw(grandTotal());
+  /* 🧮 상단 합계 — 확정(이미 발생) / 예상(남은 일정) 분리 표시 */
+  const cT = document.getElementById('tConf'), cK = document.getElementById('tConfK');
+  const eT = document.getElementById('tEst'), eK = document.getElementById('tEstK');
+  const cfT = confirmedTotal(), esT = estimatedTotal();
+  if (cT) { cT.textContent = thb(cfT); cK.textContent = krwRaw(cfT); }
+  if (eT) { eT.textContent = thb(esT); eK.textContent = krwRaw(esT); }
   Array.prototype.forEach.call(document.querySelectorAll('#pax button'), b => {
     b.classList.toggle('on', Number(b.dataset.pax) === state.pax);
   });
@@ -6097,14 +6199,19 @@ function openDetail(e, d) {
   let b = '<div class="isn">' + esc((o.icon ? o.icon + ' ' : '') + (o.name || '')) + '</div>';
   b += '<div class="isline">🕒 <b>' + esc(eTime(e)) + '</b> · ' + d.n + '일차 · ' + esc(d.date) + '</div>';
   if (areaOf(o) || tz) b += '<div class="isline">📍 ' + esc(areaOf(o) || tz) + (areaOf(o) && tz ? ' · ' + esc(tz) + ' 권역' : '') + '</div>';
-  if (e.tr) b += '<div class="isline">' + (e.tr.walk ? '🚶 도보' : '🚗 그랩') + ' 약 <b>' + e.tr.m + '분</b>' + (e.tr.walk ? '' : ' · ' + grabFareRng(e.tr)) + ' (이전 일정에서)</div>';
+  if (e.tr) {
+    const breal = bikeRealFor(d, e, '') || bikeRealFor(d, e, 'home');
+    const bm = breal ? breal.m : e.tr.m;
+    const bf = breal ? ('฿' + breal.f) : bikeFareRng(e.tr.m);
+    b += '<div class="isline" data-nokrw>' + (e.tr.walk && !breal ? '🚶 도보 ' : '🛵 ') + '<b>' + bm + '분</b> 거리 (오토바이 · ' + bf + ') (이전 일정에서)</div>';
+  }
   if (e.fix) {
-    if (o.note) b += '<div class="isnote">' + esc(o.note) + '</div>';
+    if (o.note) b += '<div class="isnote">' + esc(noFreeText(o.note)) + '</div>';
     if (o.map) b += '<div class="isline" style="margin-top:8px"><a class="isback" href="' + esc(o.map) + '" target="_blank" rel="noopener">📍 지도에서 보기</a></div>';
   } else {
     const meta = [o.tag, o.cat, o.hours ? '🕒 ' + o.hours : ''].filter(Boolean).join(' · ');
-    if (meta) b += '<div class="isline" style="margin-top:6px">' + esc(meta) + '</div>';
-    if (o.warn) b += '<div class="isline" style="color:#b45309;font-weight:800">⚠️ ' + esc(o.warn) + '</div>';
+    if (meta) b += '<div class="isline" style="margin-top:6px">' + esc(noFreeText(meta)) + '</div>';
+    if (o.warn) b += '<div class="isline" style="color:#b45309;font-weight:800">⚠️ ' + esc(noFreeText(o.warn)) + '</div>';
     if (o.book) b += '<div class="isline" style="margin-top:8px"><a class="isback" href="' + esc(o.book) + '" target="_blank" rel="noopener">' + esc(o.bookL || '🔗 예약') + '</a></div>';
     if (costOf(o)) b += '<div class="isline">1인 약 <b>' + thb(costOf(o)) + '</b>' + krOf(costOf(o)) + '</div>';
     if (o.map) b += '<div class="isline" style="margin-top:8px"><a class="isback" href="' + esc(o.map) + '" target="_blank" rel="noopener">📍 지도에서 보기</a></div>';
@@ -6547,76 +6654,6 @@ toastActEl.addEventListener('click', ev => {
   toastHide();
   if (fn) fn();
 });
-
-/* ---------- copy ---------- */
-function planText() {
-  const pax = state.pax === 2 ? '2인' : '1인';
-  let L = ['🗓️ 방콕 6박 7일 확정 일정 (' + pax + ' 기준)',
-           '2026-12-26(토) ~ 2027-01-01(금)',
-           '총 ' + thb(grandTotal()) + ' ' + krwRaw(grandTotal()) + ' · 항공·숙소 제외',
-           '  = 식음·마사지·바 ' + thb(grandSum()) +
-             ' + 🚕 교통 ' + thb(trOn() ? trSum() : 0) + (trOn() ? '' : ' (제외)'),
-           '  교통 기준 · ' + TR_BASIS];
-  L.push('');
-  DAYS.forEach(d => {
-    L.push('── ' + d.n + '일차 · ' + d.date + ' ' + dayTitle(d) + ' ──');
-    const ls = entries(d);
-    const alts = ls.filter(e => e.alt);
-    ls.filter(e => !e.alt).forEach((e, i) => {
-      const o = e.o;
-      const mv = (i && e.tr) ? '  · ' + (e.tr.walk ? '🚶 도보' : '🚗') + ' ' + e.tr.m + '분' : '';
-      if (e.fix) L.push(eTime(e) + '  ' + o.name + (o.note ? ' (' + o.note + ')' : '') + mv);
-      else {
-        const c = courseOf(o);
-        const r = roleOf(o, eTime(e), d.n);
-        L.push(eTime(e) + '  ' + (r ? '[' + r.l + '] ' : '') + o.name + (c ? ' (' + c.n + ' ' + thb(c.c * paxMul(o)) + ')'
-          : ' · ' + (costOf(o) ? thb(costAt(o)) : '무료')) + mv);
-      }
-      const mm = memoOf(memoKey(e, d));
-      if (mm) L.push('    📝 ' + mm.replace(/\n/g, '\n       '));
-    });
-    /* 🅾 옵션 카드는 합계·시간에서 빠진 것으로 따로 모아 보여 준다 */
-    if (alts.length) {
-      L.push('  ○ 옵션 (합계·교통 제외)');
-      alts.forEach(e => {
-        const c = courseOf(e.o);
-        L.push('    ' + eTime(e) + '  ' + e.o.name +
-          (c ? ' (' + c.n + ' ' + thb(c.c * paxMul(e.o)) + ')' : ' · ' + (costOf(e.o) ? thb(costAt(e.o)) : '무료')));
-        const mm = memoOf(memoKey(e, d));
-        if (mm) L.push('      📝 ' + mm.replace(/\n/g, '\n         '));
-      });
-    }
-    if (trOn() && trDay(d)) L.push('  🚕 교통 ' + thb(trDay(d)) + ' ' + krwRaw(trDay(d)));
-    L.push('  소계 ' + thb(dayTotal(d)) + ' ' + krwRaw(dayTotal(d)) +
-      (trOn() ? ' · 일정 ' + thb(daySum(d)) + ' + 교통 ' + thb(trDay(d)) : ''));
-    L.push('');
-  });
-  L.push('합계 ' + thb(grandTotal()) + ' ' + krwRaw(grandTotal()) + ' · 1฿≈39원');
-  return L.join('\n');
-}
-const sheetEl = document.getElementById('sheet');
-const sheetText = document.getElementById('sheetText');
-document.getElementById('copyBtn').addEventListener('click', () => {
-  const txt = planText();
-  const done = () => toast('복사됨');
-  const manual = () => { sheetText.value = txt; sheetEl.classList.add('on'); sheetText.focus(); sheetText.select(); };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(done).catch(manual);
-  } else {
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = txt; ta.setAttribute('readonly', '');
-      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
-      const ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-      ok ? done() : manual();
-    } catch (err) { manual(); }
-  }
-});
-document.getElementById('sheetPick').addEventListener('click', () => { sheetText.focus(); sheetText.select(); });
-document.getElementById('sheetClose').addEventListener('click', () => sheetEl.classList.remove('on'));
-sheetEl.addEventListener('click', e => { if (e.target === sheetEl) sheetEl.classList.remove('on'); });
 
 /* ← 일정표로 돌아왔을 때: 보던 일차·전체 장소 필터·검색어·스크롤 위치 복원 */
 const SPOT = readSpot();
