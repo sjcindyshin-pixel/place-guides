@@ -127,6 +127,36 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
   margin-left:5px;vertical-align:1.5px;letter-spacing:0;white-space:nowrap}
 .bkksub{font-size:11.5px;color:var(--sub2);font-weight:700;margin-top:2px}
 .bkknote{font-size:11px;color:#7c8794;font-weight:600;margin-top:5px;line-height:1.45;word-break:keep-all}
+/* 🇹🇭 방콕 3대 핵심 숫자 — 오늘 내 지출 · 오늘 더 쓸 수 있는 금액 · 방콕 잔여 예산 */
+.bkklbl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:13px}
+.bkklbl .t{font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:-.2px}
+.bkklbl .t b{color:var(--ink);font-weight:800}
+.bkkbreak{font-size:11.5px;color:var(--sub);font-weight:700;margin-top:3px;letter-spacing:-.2px}
+.bkkbreak b{color:var(--ink);font-weight:800}
+.bkk-mlbl{font-size:12.5px;font-weight:800;color:var(--sub);margin-top:8px;letter-spacing:-.2px}
+.bkkduo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.bkkbox{border-radius:14px;padding:10px 11px 11px;background:#f5f7f9;min-width:0}
+.bkkbox .bl{font-size:11px;font-weight:800;color:var(--sub);letter-spacing:-.3px;white-space:nowrap}
+.bkkbox .bval{font-size:24px;font-weight:800;letter-spacing:-.9px;line-height:1.22;margin-top:3px;white-space:nowrap}
+.bkkbox .bval small{font-size:13px;font-weight:700;margin-left:1px;letter-spacing:-.2px}
+.bkkbox .bs{font-size:10px;font-weight:700;color:var(--sub2);margin-top:4px;line-height:1.38;word-break:keep-all}
+.nw{white-space:nowrap}
+.bkkbox.todayleft{background:var(--blue-w)}
+.bkkbox.todayleft .bl{color:#3d6fbf}
+.bkkbox.todayleft .bval{color:var(--blue-d)}
+.bkkbox.todayleft .bs{color:#5c7fb3}
+.bkkbox.todayleft.neg{background:var(--red-w)}
+.bkkbox.todayleft.neg .bl,.bkkbox.todayleft.neg .bs{color:#b44853}
+.bkkbox.todayleft.neg .bval{color:var(--red)}
+.bkkbox.remain .bval{color:var(--ink)}
+.bkkbox.remain.neg .bval{color:var(--red)}
+.bkkbox .pbar{height:6px;margin:7px 0 0}
+.tlm,.metarow b.tlm{color:var(--blue-d)}
+.tlm.neg,.metarow b.tlm.neg{color:var(--red)}
+@media (max-width:360px){
+  .bkkbox .bval{font-size:21.5px}
+  .bkkbox .bl{font-size:10.5px}
+}
 
 /* list */
 .ghead{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 2px;font-size:12px;color:var(--sub2);font-weight:700}
@@ -543,7 +573,7 @@ body.lb-open .topbar,body.lb-open .main,body.lb-open .fabrow,body.lb-open .tabba
    일일 지출 트래킹 — 지출 기록은 이 기기의 localStorage에, 스크린샷 사진은 IndexedDB에만 저장됩니다.
    ============================================================ */
 
-var VERSION = '1.6.0';
+var VERSION = '1.6.1';
 var KEY = 'spending.tracker.v1';
 /* 🇹🇭 방콕 여행 예산 (2026-12-26 ~ 2027-01-01) — 도빙이 합산 1,000,000원, 숙소 693,161원 제외.
    트래커의 12/26~1/1 변동 지출 + 방콕 정산 수첩의 공동 지출(100% · 버블 인 더 포레스트 29,470원 포함)을 합산한다. */
@@ -1158,15 +1188,46 @@ function monthStats(y, m){
 function bkkWindowOverlap(ws, we){
   return ymd(ws) <= BKK_END && ymd(we) >= BKK_START;
 }
+var SPLIT_MONTHS = {jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12};
+/* 정산 수첩 항목의 날짜를 기기 시간대와 상관없이 YYYY-MM-DD 로.
+   day: 'Sun Dec 27 2026 09:00:00 GMT+0900 (...)' · '2026-12-27' · '12/27' · '사전', ts: epoch(ms) */
+function splitItemDate(it){
+  if (!it) return '';
+  var day = String(it.day == null ? '' : it.day).trim();
+  var mn = /^[A-Za-z]{3}\s+([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})/.exec(day);
+  if (mn){
+    var mm = SPLIT_MONTHS[mn[1].toLowerCase()];
+    if (mm) return mn[3] + '-' + pad(mm) + '-' + pad(+mn[2]);
+  }
+  var iso = /(\d{4})-(\d{2})-(\d{2})/.exec(day);
+  if (iso) return iso[1] + '-' + iso[2] + '-' + iso[3];
+  var md = /^(\d{1,2})\/(\d{1,2})$/.exec(day);
+  if (md){
+    var m3 = +md[1], d3 = +md[2];
+    var y3 = m3 === 1 ? 2027 : 2026;   // 여행 기간은 2026-12-26 ~ 2027-01-01
+    return y3 + '-' + pad(m3) + '-' + pad(d3);
+  }
+  var ts = Number(it.ts);
+  if (isFinite(ts) && ts > 0){
+    var dd = new Date(ts);
+    if (!isNaN(dd.getTime())) return ymd(dd);
+  }
+  return '';
+}
 function bkkStats(){
   var today = todayD(), tstr = ymd(today);
   var inWin = state.txns.filter(function(t){ return t.date >= BKK_START && t.date <= BKK_END && !isFixedSpend(t); });
   var trackerSum = sum(inWin);
+  var trackerToday = 0;
   var keys = {};
-  inWin.forEach(function(t){ keys[t.date + '|' + Math.round(t.amount)] = 1; });
+  inWin.forEach(function(t){
+    keys[t.date + '|' + Math.round(t.amount)] = 1;
+    if (t.date === tstr) trackerToday += t.amount;
+  });
   var sp = state.split || SPLIT_DEFAULTS;
   var items = Array.isArray(sp.items) ? sp.items : [];
   var splitSum = 0, splitToday = 0, splitN = 0, bubbleIn = 0, splitDup = 0;
+  var halfToday = 0, mineOwnToday = 0, mineShareToday = 0;   // 오늘 내 몫 = 같이 쓴 돈 1/2 + 지현 내 것
   if (sp.ok){
     items.forEach(function(it){
       if (!it) return;
@@ -1175,10 +1236,15 @@ function bkkStats(){
       if (/정산\s*송금|\[정산/.test(ty)) return;
       var krw = Math.round(Number(it.krw) || 0);
       if (krw <= 0) return;
-      var d = it.ts ? ymd(new Date(Number(it.ts))) : '';
+      var d = splitItemDate(it);
       if (d && keys[d + '|' + krw]){ splitDup += 1; return; }   // 트래커에 이미 있는 같은 날·같은 금액은 두 번 세지 않음
       splitSum += krw; splitN += 1;
-      if (d === tstr) splitToday += krw;
+      if (d === tstr){
+        splitToday += krw;
+        var stype = String(it.split || '');
+        if (stype === 'half'){ halfToday += krw; mineShareToday += Math.round(krw / 2); }
+        else if (stype === 'mine' && String(it.payer || '') === 'jihyun'){ mineOwnToday += krw; mineShareToday += krw; }
+      }
       if (/버블|포레스트/.test(ty)) bubbleIn += krw;
     });
   }
@@ -1197,12 +1263,44 @@ function bkkStats(){
   var daysTotal = diffDays(start, end) + 1;
   var daysLeft = 0;
   if (today <= end) daysLeft = Math.max(1, diffDays(today < start ? start : today, end) + 1);
-  var dailyGuide = daysLeft > 0 ? remain / daysLeft : 0;
+
+  /* 3대 핵심 숫자 (방콕 여행 기간 12/26~1/1, 2인 합산 기준)
+     ① 오늘 내 지출 = 개인 트래커 오늘 + 정산 수첩 오늘 내 몫(half 는 1/2, mine·지현 은 100%)
+     ② 오늘 더 쓸 수 있는 금액 = 오늘 시작 예산 / 오늘 포함 남은 일수 − 오늘 2인 합산 지출
+     ③ 방콕 잔여 예산 = 한도 − 누적 지출 */
+  var todayMine = trackerToday + mineShareToday;
+  var todayCombined = trackerToday + splitToday;
+  var daysFromToday = today <= end ? daysLeft : 0;
+  var spentBeforeToday = spent - todayCombined;
+  var todayStartBudget = daysFromToday > 0 ? Math.max(0, budget - spentBeforeToday) : 0;
+  var dailyAllowance = daysFromToday > 0 ? Math.round(todayStartBudget / daysFromToday) : 0;
+  var todayLeft = dailyAllowance - todayCombined;
+  var tomorrowDaily = daysFromToday > 1 ? Math.max(0, Math.round(Math.max(0, budget - spent) / (daysFromToday - 1))) : 0;
+  var dailyGuide = dailyAllowance;   // 차트 '하루 가이드' 도 오늘 하루 한도(2인 기준)로 통일
   return {
     list: inWin, trackerSum: trackerSum, splitSum: splitSum, splitToday: splitToday,
     splitN: splitN, bubbleIn: bubbleIn, splitDup: splitDup, splitOK: !!sp.ok, splitAt: sp.at || '',
-    spent: spent, budget: budget, remain: remain, daysLeft: daysLeft, daysTotal: daysTotal, dailyGuide: dailyGuide
+    spent: spent, budget: budget, remain: remain, daysLeft: daysLeft, daysTotal: daysTotal, dailyGuide: dailyGuide,
+    trackerToday: trackerToday, halfToday: halfToday, mineOwnToday: mineOwnToday, mineShareToday: mineShareToday,
+    todayMine: todayMine, todayCombined: todayCombined, daysFromToday: daysFromToday,
+    spentBeforeToday: spentBeforeToday, todayStartBudget: todayStartBudget,
+    dailyAllowance: dailyAllowance, todayLeft: todayLeft, tomorrowDaily: tomorrowDaily
   };
+}
+/* 아래 '오늘' 카드 — 🇹🇭 방콕 여행 기간에는 위 카드와 같은 '오늘 내 지출'·'오늘 더 쓸 수 있는 금액'을 보여 준다 */
+function bkkTodayHTML(bkk, today, todayCount){
+  var dateStr = (today.getMonth()+1) + '월 ' + today.getDate() + '일';
+  var leftNeg = bkk.todayLeft < 0;
+  return '<section class="card tight">' +
+    '<div class="rowline"><span class="muted">오늘 · ' + dateStr + '</span>' +
+      '<span class="muted">개인 ' + todayCount + '건</span></div>' +
+    '<div class="bkk-mlbl">오늘 내 지출</div>' +
+    '<div class="big num' + (bkk.todayMine < 0 ? ' neg' : '') + '">' + money(bkk.todayMine) + '<span class="u">원</span></div>' +
+    '<div class="bkkbreak">개인 트래커 <b>' + won(bkk.trackerToday) + '</b> + 정산 내 몫 <b>' + won(bkk.mineShareToday) + '</b> (2인 합산 <b>' + won(bkk.todayCombined) + '</b>)</div>' +
+    '<div class="metarow" style="margin-top:8px">' +
+      '<span>오늘 더 쓸 수 있는 금액 <b class="tlm' + (leftNeg ? ' neg' : '') + '">' + won(bkk.todayLeft) + '</b></span><span class="r">2인 기준</span>' +
+    '</div>' +
+  '</section>';
 }
 var bkkSplitBusy = false;
 function fetchBkkSplit(cb){
@@ -1306,7 +1404,7 @@ function pillHTML(name, value, unit, tone){
 function weekHTML(){
   var ws = weekOf(weekOffset);
   var st = weekStats(ws);
-  var bkkMode = bkkWindowOverlap(ws, st.end);   // 12/26~1/1 이 걸린 주는 🇹🇭 방콕 여행 예산이 이번 주 한도
+  var bkkMode = bkkWindowOverlap(ws, st.end) && todayStr() <= BKK_END;   // 12/26~1/1 이 걸린 주는 🇹🇭 방콕 여행 예산 · 여행이 끝난 1/2 부터는 주간 변동비 모드
   var bkk = bkkMode ? bkkStats() : null;
   var budget = bkkMode ? bkk.budget : state.settings.weeklyBudget;
   var spent = bkkMode ? bkk.spent : st.spent;
@@ -1366,19 +1464,39 @@ function weekHTML(){
   var summaryCard;
   if (bkkMode){
     var bkkNote1 = bkk.splitOK
-      ? ('트래커 ' + money(bkk.trackerSum) + ' + 정산 수첩 공동 ' + money(bkk.splitSum) + '원 (버블 ' + money(bkk.bubbleIn) + ' 포함)')
+      ? ('트래커 ' + money(bkk.trackerSum) + ' + 정산 수첩 공동 ' + money(bkk.splitSum) + '원 <span class="nw">(버블 ' + money(bkk.bubbleIn) + ' 포함)</span>')
       : ('트래커 ' + money(bkk.trackerSum) + ' + 버블 ' + money(bkk.bubbleIn) + '원(2인 전체) · 정산 수첩 미연결');
-    var bkkNote2 = '도빙이 공동 지출 포함' + (bkk.daysLeft > 0 ? ' · 오늘 포함 ' + bkk.daysLeft + '일' : '') + ' · 현금은 밤 10시 결산에 합산';
+    var hasTomorrow = bkk.daysFromToday > 1;
+    var bkkNote2 = '<span class="nw">' + (hasTomorrow
+        ? ('오늘 포함 ' + bkk.daysFromToday + '일')
+        : '여행 마지막 날') + '</span>' + (hasTomorrow
+        ? ' · <span class="nw">내일부터 ' + won(bkk.tomorrowDaily) + '/일</span>'
+        : '') + ' · <span class="nw">현금은 밤 10시 결산에 합산</span>';
+    var leftNeg = bkk.todayLeft < 0;
+    var remainNeg = bkk.remain < 0;
+    var todayDate = (today.getMonth()+1) + '월 ' + today.getDate() + '일';
     summaryCard =
       '<section class="card">' +
         '<div class="rowline"><span class="muted">🇹🇭 방콕 여행 예산 <span class="bkkbadge">도빙이 합산</span></span>' +
           '<span class="muted">한도 <b style="color:#191f28">' + won(bkk.budget) + '</b></span></div>' +
         '<div class="bkksub">12/26~1/1 · 숙소 693,161원 제외</div>' +
-        '<div class="big num' + (bkk.spent < 0 ? ' neg' : '') + '">' + money(bkk.spent) + '<span class="u">원</span></div>' +
-        '<div class="pbar"><i class="' + (pct > 100 ? 'bad' : (pct >= 80 ? 'warn' : '')) + '" style="width:' + Math.min(100, Math.max(0, pct)).toFixed(1) + '%"></i></div>' +
-        '<div class="metarow">' +
-          '<span>' + (bkk.remain >= 0 ? '남은 예산' : '예산 초과') + ' <b>' + won(Math.abs(bkk.remain)) + '</b></span>' +
-          '<span class="r">하루 권장 <b>' + won(Math.max(0, Math.round(bkk.dailyGuide))) + '</b></span>' +
+        '<div class="bkklbl"><span class="t">오늘 내 지출 · <b>' + todayDate + '</b></span></div>' +
+        '<div class="big num' + (bkk.todayMine < 0 ? ' neg' : '') + '">' + money(bkk.todayMine) + '<span class="u">원</span></div>' +
+        '<div class="bkkbreak">' + (bkk.splitOK
+          ? ('개인 <b>' + money(bkk.trackerToday) + '</b> + 정산 내 몫 <b>' + money(bkk.mineShareToday) + '</b>')
+          : ('개인 <b>' + money(bkk.trackerToday) + '</b> · 정산 수첩 불러오는 중')) + '</div>' +
+        '<div class="bkkduo">' +
+          '<div class="bkkbox todayleft' + (leftNeg ? ' neg' : '') + '">' +
+            '<div class="bl">오늘 더 쓸 수 있는 금액</div>' +
+            '<div class="bval num">' + money(bkk.todayLeft) + '<small>원</small></div>' +
+            '<div class="bs"><span class="nw">2인 한도 ' + money(bkk.dailyAllowance) + '원</span> <span class="nw">− 사용 ' + money(bkk.todayCombined) + '원</span></div>' +
+          '</div>' +
+          '<div class="bkkbox remain' + (remainNeg ? ' neg' : '') + '">' +
+            '<div class="bl">방콕 잔여 예산</div>' +
+            '<div class="bval num">' + money(bkk.remain) + '<small>원</small></div>' +
+            '<div class="pbar"><i class="' + (pct > 100 ? 'bad' : (pct >= 80 ? 'warn' : '')) + '" style="width:' + Math.min(100, Math.max(0, pct)).toFixed(1) + '%"></i></div>' +
+            '<div class="bs"><span class="nw">누적 ' + money(bkk.spent) + ' / ' + money(bkk.budget) + '원</span> <span class="nw">(숙소 제외)</span></div>' +
+          '</div>' +
         '</div>' +
         '<div class="bkknote">' + bkkNote1 + '</div>' +
         '<div class="bkknote">' + bkkNote2 + '</div>' +
@@ -1418,15 +1536,14 @@ function weekHTML(){
     pillHTML('5만 원+', String(pillBig), '건', pillBig > 0 ? 'warn' : 'ok') +
   '</div>' +
 
-  (isCur ? '<section class="card tight">' +
+  (isCur ? (bkkMode ? bkkTodayHTML(bkk, today, todayList.length) : '<section class="card tight">' +
     '<div class="rowline"><span class="muted">오늘 · ' + (today.getMonth()+1) + '월 ' + today.getDate() + '일</span>' +
       '<span class="muted">' + todayList.length + '건</span></div>' +
     '<div class="big num' + (todayTotal < 0 ? ' neg' : '') + '">' + money(todayTotal) + '<span class="u">원</span></div>' +
     '<div class="metarow" style="margin-top:8px">' +
       '<span>오늘 더 쓸 수 있는 금액 <b>' + won(Math.max(0, Math.round(dailyGuide))) + '</b></span><span class="r">남은 ' + daysLeft + '일 기준</span>' +
     '</div>' +
-    (bkkMode && bkk.splitToday ? '<div class="bkknote">정산 수첩 공동 오늘 +' + money(bkk.splitToday) + '원 → 합산 ' + money(todayTotal + bkk.splitToday) + '원</div>' : '') +
-  '</section>' : '') +
+  '</section>') : '') +
 
   (st.list.length ? '<section class="card">' +
     '<div class="cardtitle">요일별 지출</div>' +
