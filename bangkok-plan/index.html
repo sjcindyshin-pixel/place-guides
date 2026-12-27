@@ -285,6 +285,9 @@ html[data-fs=big] .r1 .nm{font-size:calc(16px*var(--fs))}
 .gpschip.on{background:#eaf7ef;border-color:#bfe3cb;color:#0b6a4c}
 .gpschip.zone{background:#e8f4fc;border-color:#c6e0f5;color:#145b91}
 .gpschip.busy{background:#fff7e8;border-color:#f5dfb4;color:#8a5300}
+/* 🚗 그랩 출발지 자동 매칭 — GPS가 10분 이내로 신선하고 250m 안에 매장이 있을 때만 칩 아래 1줄 콤팩트 표시 */
+.gpschip.haspk{flex-direction:column;align-items:flex-end;justify-content:center;gap:0;line-height:1.12;padding-top:2px;padding-bottom:2px}
+.gpschip .gpfr{font-size:calc(10.5px*var(--fs));font-weight:800;letter-spacing:-.1px;opacity:.84;white-space:nowrap;line-height:1.15}
 .godist{display:inline-block;font-size:calc(11.5px*var(--fs));font-weight:800;letter-spacing:-.2px;line-height:1.25;
  padding:1px 6px;border-radius:999px;background:#eaf7ef;border:1px solid #bfe3cb;color:#0b6a4c;white-space:nowrap;font-variant-numeric:tabular-nums}
 .acts .gobtn{color:#0b6a4c;background:#eaf7ef;border-color:#bfe3cb;white-space:nowrap}
@@ -844,6 +847,8 @@ html[data-fs=big] .pkca{flex-direction:row;margin:0 0 4px auto;padding:0}
 .pkchip.loc.all.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .pkchip.loc.stale{background:#b45309;border-color:#b45309;color:#fff}
 .pkchip.loc.busy{background:#fff7e8;border-color:#f5dfb4;color:#8a5300}
+.pkchip.loc.haspk{flex-direction:column;align-items:flex-start;justify-content:center;height:auto;min-height:34px;padding:4px 11px;gap:0;line-height:1.12}
+.pkchip.loc.haspk .pkfr{font-size:calc(10.5px*min(var(--fs),1.15));font-weight:800;letter-spacing:-.1px;opacity:.86;white-space:nowrap;line-height:1.15}
 .pkchip.cat{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 10px;border-radius:12px;border:1.5px solid #d3dbe6;background:#fff;
  color:#334155;font-weight:700;font-size:calc(13px*min(var(--fs),1.16));letter-spacing:-.3px;box-shadow:0 1px 2px rgba(15,23,42,.06)}
 .pkchip.cat svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1699,24 +1704,126 @@ function transitLinkHTML(a, b) {
     '<span class="trgm"><span aria-hidden="true">🚇</span> 대중교통</span>' +
     '<span class="trgo" aria-hidden="true">↗</span></a>';
 }
-/* 🚗 그랩(Grab) 원클릭 호출 딥링크 — 도착지만 지정하고 출발지는 그랩 앱이 지금 위치(GPS)로 잡는다.
-   공식 예시(https://developer.grab.com/docs/partner-farefeed/ directDeepLink):
-   grab://open?dropOffLatitude={위도}&dropOffLongitude={경도}&screenType=BOOKING
-   (예시처럼 도착지 이름·주소나 출발지 좌표 파라미터는 넣지 않는다 —
-   예전에 한글·콜론이 섞인 주소와 일정의 앞 장소 좌표를 출발지로 박아 넣었더니
-   그랩이 출발·도착을 뒤집어(Modern-Day Culture → Times Square) 호출 화면을 띄웠다.)
+/* 🚗 그랩(Grab) 원클릭 호출 딥링크 — 도착지 이름·좌표 + 조건부 출발지 자동 채움.
+   공식 파라미터(https://developer.grab.com/docs/partner-farefeed/ directDeepLink):
+   grab://open?dropOffLatitude=..&dropOffLongitude=..&dropOffAddress=..&pickUpLatitude=..&pickUpLongitude=..&pickUpAddress=..&screenType=BOOKING
+   · 도착지 주소(dropOffAddress)는 grabLabel()로 정제한 영문·태국어 이름 — 한글 괄호 설명을 빼고, 순수 한글 이름은 영문 별칭이 없으면 생략.
+   · 출발지(pickUp*)는 PICKST.geo(GPS)가 있고 GO.at 기준 10분 이내로 신선할 때만, 내 위치 250m 안의 가장 가까운 매장/랜드마크로 자동 채운다.
+     위치가 오래됐거나 250m 안에 매장이 없으면 pickUp*를 아예 빼서 그랩 앱의 실시간 GPS로 안전 폴백한다.
+     GO.zone(수동 권역)이나 일정의 앞 카드 좌표는 절대 출발지로 쓰지 않는다.
    af_dp 로 한 번 더 인코딩해 https://grab.onelink.me/2695613898?af_dp=... 를 연다.
-   앱이 깔려 있으면 지금 위치 → 도착지가 미리 찍힌 호출 화면이 열리고, 없으면 스토어/웹으로 안내한다. */
-function grabPlace(o) {
-  const nm = (o && o.name) || '';
-  if (tzOf(o) === 'airport') return 'Suvarnabhumi Airport';   /* 공항은 그랩 주소로 짧은 영문 */
-  if (/숙소|체크인|체크아웃/.test(nm)) return 'CJ ELAND, Sukhumvit 36';   /* 숙소(통로) */
-  return nm;
+   앱이 깔려 있으면 출발지 → 도착지가 미리 찍힌 호출 화면이 열리고, 없으면 스토어/웹으로 안내한다. */
+const GRAB_PICK_FRESH_MS = 10 * 60 * 1000;   /* GPS 신선도 — 10분 이내만 출발지 자동 채움 */
+const GRAB_PICK_RADIUS_M = 250;              /* 내 위치에서 이 거리 안의 매장만 출발지로 */
+function grabHasLatin(s) { return /[A-Za-z\u00C0-\u024F]/.test(String(s == null ? '' : s)); }
+function grabHasHangul(s) { return /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]/.test(String(s == null ? '' : s)); }
+function grabHasThai(s) { return /[\u0E00-\u0E7F]/.test(String(s == null ? '' : s)); }
+function grabCleanLabel(s) {
+  let x = String(s == null ? '' : s).replace(/[\u200B-\u200D\uFEFF]/g, ' ').replace(/\u00A0/g, ' ');
+  x = x.replace(/\s+/g, ' ').trim();
+  /* 한글이 섞인 낱말은 통째로 빼서 영문·태국어 이름만 남긴다 (예: 'MK Restaurant 터미널21' → 'MK Restaurant') */
+  x = x.split(' ').filter(function (w) { return !grabHasHangul(w); }).join(' ');
+  x = x.replace(/\s+/g, ' ').replace(/^[\s\-–—·,;:]+|[\s\-–—·,;:]+$/g, '').trim();
+  return x;
 }
-function grabURL(a, b) {
-  const lb = llOf(b && b.o);
+/* 장소명 → 그랩 주소 라벨.
+   · 한글 괄호 설명은 제거: 'Black Canyon Coffee (아속)' → 'Black Canyon Coffee', 'Café Amazon experience (아리 플래그십)' → 'Café Amazon experience'
+   · 순수 한글 이름은 괄호 안 영문(한글 없는 것) → en → aka의 영문 낱말을 쓰고, 없으면 ''(주소 생략 · 좌표만 전달) */
+function grabLabel(p) {
+  const isObj = !!p && typeof p === 'object';
+  let nm = isObj ? String(p.name || p.n || '') : String(p == null ? '' : p);
+  nm = nm.replace(/[\u200B-\u200D\uFEFF]/g, ' ').replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!nm) return '';
+  if (isObj && tzOf(p) === 'airport') return 'Suvarnabhumi Airport';      /* 공항은 짧은 영문 */
+  if (/숙소|체크인|체크아웃|^CJ\s*ELAND/i.test(nm)) return 'CJ ELAND, Sukhumvit 36';   /* 숙소(통로) */
+  if (/미확인/.test(nm)) return '';
+  let s = nm.replace(/（/g, '(').replace(/）/g, ')').replace(/［/g, '[').replace(/］/g, ']');
+  const groups = [];
+  s = s.replace(/\(([^()]*)\)/g, function (_, g) { groups.push(g.trim()); return ' '; })
+       .replace(/\[([^\[\]]*)\]/g, function (_, g) { groups.push(g.trim()); return ' '; });
+  const main = s.replace(/\s+/g, ' ').trim();
+  const okLabel = function (x) { return /[A-Za-z\u00C0-\u024F]{2,}/.test(x) || grabHasThai(x); };
+  if (grabHasLatin(main) || grabHasThai(main)) {
+    const out = grabCleanLabel(main);
+    if (okLabel(out)) return out;   /* B1 같은 층 코드만 남으면 별칭 단계로 (태국어 이름은 그대로 유지) */
+  }
+  let alt = '';
+  for (let i = 0; i < groups.length && !alt; i++) if (grabHasLatin(groups[i]) && !grabHasHangul(groups[i])) alt = groups[i];
+  if (!alt && isObj && p.en && grabHasLatin(p.en) && !grabHasHangul(p.en)) alt = String(p.en);
+  if (!alt && isObj && p.aka) {
+    const w = String(p.aka).replace(/[()]/g, ' ').split(/\s+/).filter(function (t) { return grabHasLatin(t) && !grabHasHangul(t); });
+    if (w.length >= 2 || (w.length === 1 && w[0].replace(/[^A-Za-z\u00C0-\u024F]/g, '').length >= 4)) alt = w.join(' ');
+  }
+  if (!alt) return '';
+  const out2 = grabCleanLabel(alt);
+  return okLabel(out2) ? out2 : '';
+}
+/* 출발지 후보 — DATA.days·DATA.catalog·PICK 중 좌표가 있고 이름이 유효한("미확인" 제외) 매장·랜드마크 */
+let GRAB_PICK_CANDS = null;
+function grabPickCands() {
+  if (GRAB_PICK_CANDS) return GRAB_PICK_CANDS;
+  const seen = {}, out = [];
+  function add(nm, ll, extra) {
+    if (!ll || ll.length !== 2) return;
+    const la = Number(ll[0]), lo = Number(ll[1]);
+    if (!isFinite(la) || !isFinite(lo)) return;
+    const name = String(nm == null ? '' : nm).trim();
+    if (!name || /미확인/.test(name) || /^숙소로 복귀/.test(name)) return;    /* 일정 동작 문구는 매장/랜드마크가 아니다 */
+    const key = pkn(name) + '|' + la + ',' + lo;
+    if (seen[key]) return;
+    seen[key] = 1;
+    out.push({ name: name, ll: [la, lo], en: (extra && extra.en) || '', aka: (extra && extra.aka) || '', tz: (extra && extra.tz) || '' });
+  }
+  (DATA.days || []).forEach(function (d) { (d.items || []).forEach(function (it) { if (it && it.catk) add(it.name, it.ll, it); }); });
+  (DATA.catalog || []).forEach(function (c) { if (c) add(c.n, c.ll, c); });
+  (typeof PICK !== 'undefined' ? PICK : []).forEach(function (r) { if (r) add(r.name, r.ll, r); });
+  GRAB_PICK_CANDS = out;
+  return out;
+}
+/* 지금 그랩 출발지로 쓸 수 있는 GPS 매칭 — PICKST.geo가 있고 GO.at이 10분 이내이며 250m 안에 후보가 있을 때만.
+   250m 밖이거나 위치가 없거나 오래됐으면 null → pickUp* 미첨부(그랩 자체 live GPS 폴백). */
+function grabPickup() {
+  const g = PICKST.geo;
+  if (!g || g.length !== 2 || !isFinite(g[0]) || !isFinite(g[1])) return null;
+  if (!(GO.at > 0) || (Date.now() - GO.at) > GRAB_PICK_FRESH_MS) return null;
+  const cands = grabPickCands();
+  let best = null, bd = Infinity;
+  for (let i = 0; i < cands.length; i++) {
+    const d = pkHav(g, cands[i].ll) * 1000;
+    if (d < bd) { bd = d; best = cands[i]; }
+  }
+  if (!best || bd > GRAB_PICK_RADIUS_M) return null;
+  return { ll: best.ll, raw: best.name, label: grabLabel(best), m: Math.round(bd) };
+}
+function grabPickShort(pk) {
+  const s = String((pk && (pk.label || pk.raw)) || '').trim();
+  if (!s) return '';
+  const w = s.split(/\s+/);
+  return w.length > 2 ? w.slice(0, 2).join(' ') : s;
+}
+function grabPickTitle() {
+  const pk = grabPickup();
+  return pk ? ('출발: ' + (pk.label || pk.raw) + ' → ') : '출발: 현재 위치 → ';
+}
+function grabEdge(o) { return grabPickTitle() + '도착: ' + ((o && o.name) || ''); }
+function grabAria(o) {
+  const edge = grabEdge(o);
+  return ' title="' + esc(edge) + '" aria-label="' + esc('그랩 호출 화면 열기 · ' + edge) + '"';
+}
+function grabURL(dest) {
+  const o = dest && dest.o ? dest.o : dest;
+  const lb = llOf(o);
   const parts = [];
-  if (lb && lb.length === 2) parts.push('dropOffLatitude=' + lb[0], 'dropOffLongitude=' + lb[1]);
+  if (lb && lb.length === 2) {
+    parts.push('dropOffLatitude=' + lb[0], 'dropOffLongitude=' + lb[1]);
+    const dl = grabLabel(o);
+    if (dl) parts.push('dropOffAddress=' + encodeURIComponent(dl));
+  }
+  const pk = grabPickup();
+  if (pk) {
+    parts.push('pickUpLatitude=' + pk.ll[0], 'pickUpLongitude=' + pk.ll[1]);
+    if (pk.label) parts.push('pickUpAddress=' + encodeURIComponent(pk.label));
+  }
   parts.push('screenType=BOOKING');
   const inner = 'grab://open?' + parts.join('&');
   return 'https://grab.onelink.me/2695613898?af_dp=' + encodeURIComponent(inner);
@@ -1725,9 +1832,8 @@ function grabLinkHTML(a, b) {
   const la = llOf(a && a.o), lb = llOf(b && b.o);
   if (la && lb && kmBetween(la, lb) < 0.03) return '';        /* 대중교통 링크와 같은 조건 — 같은 자리(0m)에는 달지 않는다 */
   const nmA = (a && a.o && a.o.name) || '', nmB = (b && b.o && b.o.name) || '';
-  return '<a class="trgrab" href="' + esc(grabURL(a, b)) + '" target="_blank" rel="noopener" data-grab="1" data-from="' +
-    esc(nmA) + '" data-to="' + esc(nmB) + '" aria-label="' +
-    esc('그랩 호출 화면 열기: 현재 위치 → ' + nmB) + '">' +
+  return '<a class="trgrab" href="' + esc(grabURL(b)) + '" target="_blank" rel="noopener" data-grab="1" data-from="' +
+    esc(nmA) + '" data-to="' + esc(nmB) + '"' + grabAria(b && b.o) + '>' +
     '<span class="grbm"><span aria-hidden="true">🚗</span> 그랩 호출</span>' +
     '<span class="grbo">↗</span></a>';
 }
@@ -1876,8 +1982,8 @@ function crRowHTML(c, a, b, seg, d) {
   h += '<a class="gcrw" href="' + esc(dir) + '" target="_blank" rel="noopener" data-gcrway="1" aria-label="' +
     esc(a.o.name + ' → ' + r.name + ' → ' + b.o.name + ' 경유 경로 구글 지도에서 열기') + '">경유 경로 ↗</a>';
   h += '</div><div class="gcrgb">';
-  h += '<a class="gcrgrab" href="' + esc(grabURL(a, { o: r })) + '" target="_blank" rel="noopener" data-gcrgrab="1" data-to="' +
-    esc(r.name) + '" aria-label="' + esc('그랩 호출 화면 열기: 현재 위치 → ' + r.name) + '">' +
+  h += '<a class="gcrgrab" href="' + esc(grabURL({ o: r })) + '" target="_blank" rel="noopener" data-gcrgrab="1" data-to="' +
+    esc(r.name) + '"' + grabAria(r) + '>' +
     '<span aria-hidden="true">🚗</span> 그랩<span class="grbo" aria-hidden="true">↗</span></a>';
   h += '</div></div>';
   return h;
@@ -1944,7 +2050,7 @@ function annotateTravel(list) {
 /* ⬅️🏠 숙소 귀가 이동 줄 — 그날 마지막 정식 일정 뒤에 '숙소(CJ ELAND 통로)로 돌아가는' 줄을 단다.
    · 1~6일차에만 보인다: 마지막 일정이 공항(7일차 수완나품 출발)·숙소·체크인/체크아웃이면 달지 않는다. 재정렬·켬/끔 뒤에도 그날 현재 마지막 카드 기준으로 다시 그린다.
    · 예산·항목 수와는 무관한 표시 전용(이동 시간·요금은 참고용, 예상 교통비 합계에 넣지 않는다).
-   · 1줄: 구글 지도 길찾기(목적지만 · driving) · 2줄: 🚗 그랩 — 도착지 좌표만(GPS 현재 위치 출발), 주소·pickUp 없음.
+   · 1줄: 구글 지도 길찾기(목적지만 · driving) · 2줄: 🚗 그랩 — 도착지 좌표·주소 + 조건부 pickUp(신선한 GPS 250m 내 매장, 없으면 그랩 live GPS).
    · 공개 웹 페이지이므로 개인 정보(객실·출입 안내 등)는 넣지 않는다 — 호텔 이름 'CJ ELAND' 까지만. */
 const HOME_RETURN = { o: { tz: 'thonglor', name: 'CJ ELAND', ll: [13.7157644, 100.5763371] } };
 function homeReturnHTML(e) {
@@ -3493,7 +3599,8 @@ function savePick() {
    · 일정 탭의 📍 칩과 카드마다 `🚗 가기` — 타임라인 앞 카드와 상관없이 '지금 내 위치(또는 고른 권역)'에서
      그 카드의 좌표로 바로 출발한다.
    · 좌표는 골라보기 `📍 내 위치`(PICKST.geo)와 같은 값을 쓴다. 수동 권역은 이 기능 전용 키(bangkok_plan_go_v1)에 저장.
-   · 그랩은 늘 휴대폰 실제 GPS 출발(도착지 좌표만) — 수동 권역일 때는 구글 지도 출발지만 권역 좌표.
+   · 그랩 출발지는 휴대폰 GPS(PICKST.geo)가 10분 이내로 신선할 때만 250m 안 매장으로 자동 채움 — 오래됐거나 없으면 그랩 live GPS에 맡긴다.
+   · 수동 권역(GO.zone)은 그랩 출발지로 절대 쓰지 않고 구글 지도 출발지에만 쓴다.
    ==================================================================== */
 const LSGO = 'bangkok_plan_go_v1';
 let GO = { geo: null, at: 0, zone: '', denied: false, busy: false };
@@ -3592,14 +3699,19 @@ function goDistHTML(o) {
 }
 function goChipHTML() {
   const origin = goOrigin();
+  const pk = GO.busy ? null : grabPickup();
   let cls = 'gpschip', txt;
   if (GO.busy) { cls += ' busy'; txt = '📍 확인 중…'; }
   else if (origin && origin.kind === 'zone') { cls += ' zone'; txt = '📍 ' + origin.n + ' 기준'; }
   else if (origin && origin.kind === 'gps') { cls += ' on'; txt = '📍 내 위치됨' + (GO.at ? ' · ' + bkkHM(GO.at) : ''); }
   else txt = '📍 내 위치 찍기';
+  if (pk) cls += ' haspk';
   const now = !origin ? '설정 안 됨' : (origin.kind === 'gps' ? '내 위치' + (GO.at ? ' ' + bkkHM(GO.at) + ' 측정' : '') : origin.n + ' 기준');
-  return '<button type="button" class="' + cls + '" data-gpschip="1" data-noswipe="1" aria-haspopup="dialog" aria-label="' +
-    esc('출발 위치 설정 · 지금: ' + now) + '">' + esc(txt) + '</button>';
+  const pktip = pk ? (' · 그랩 출발: ' + (pk.label || pk.raw) + ' (' + pk.m + 'm)') : '';
+  const inner = pk ? '<span class="gpm">' + esc(txt) + '</span><span class="gpfr">' + esc('출발: ' + grabPickShort(pk)) + '</span>' : esc(txt);
+  return '<button type="button" class="' + cls + '" data-gpschip="1" data-noswipe="1" aria-haspopup="dialog" title="' +
+    esc('출발 위치 설정 · 지금: ' + now + pktip) + '" aria-label="' +
+    esc('출발 위치 설정 · 지금: ' + now + pktip) + '">' + inner + '</button>';
 }
 function refreshGoChip() {
   Array.prototype.forEach.call(document.querySelectorAll('#view .gpschip'), function (el) {
@@ -3608,8 +3720,9 @@ function refreshGoChip() {
     const nu = tmp.firstChild;
     if (!nu) return;
     el.className = nu.className;
-    el.textContent = nu.textContent;
+    el.innerHTML = nu.innerHTML;
     el.setAttribute('aria-label', nu.getAttribute('aria-label'));
+    el.setAttribute('title', nu.getAttribute('title') || '');
   });
 }
 const goSheetEl = document.getElementById('goSheet');
@@ -3660,11 +3773,10 @@ function goSheetHTML() {
     const gmDst = '&destination=' + lb[0] + ',' + lb[1];
     const gDrive = gmBase + gmOrg + gmDst + '&travelmode=driving';
     const gTransit = gmBase + gmOrg + gmDst + '&travelmode=transit';
-    const gUrl = grabURL(null, e);
+    const gUrl = grabURL(e);
     h += '<div class="goacts">' +
       '<div class="gorow" data-gorow="hail">' +
-        '<a class="gob grab" href="' + esc(gUrl) + '" target="_blank" rel="noopener" data-gograb="1" aria-label="' +
-          esc('그랩 호출 화면 열기: 현재 위치 → ' + o.name) + '"><span aria-hidden="true">🚗</span> 그랩 호출<span class="gar" aria-hidden="true">↗</span></a>' +
+        '<a class="gob grab" href="' + esc(gUrl) + '" target="_blank" rel="noopener" data-gograb="1"' + grabAria(o) + '><span aria-hidden="true">🚗</span> 그랩 호출<span class="gar" aria-hidden="true">↗</span></a>' +
       '</div>' +
       '<div class="gorow" data-gorow="map">' +
         '<a class="gob gm" href="' + esc(gDrive) + '" target="_blank" rel="noopener" data-gomap="drive" aria-label="' +
@@ -4539,8 +4651,13 @@ function pickOriginChipsHTML() {
         if (pkGeoStale()) cls += ' stale';
         txt = o.n + ' · ' + (GO.at ? bkkHM(GO.at) : '시각 미상');
       }
-      h += '<button type="button" class="' + cls + '" data-pkorigin="me" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' +
-        esc(txt + (on ? ' · 누르면 내 위치 기준 끄기' : ' · 누르면 새 GPS로 내 위치 기준 거리')) + '">' + esc(txt) + '</button>';
+      const pk = PICK_GPS_BUSY ? null : grabPickup();
+      if (pk) cls += ' haspk';
+      const pktip = pk ? (' · 그랩 출발: ' + (pk.label || pk.raw) + ' (' + pk.m + 'm)') : '';
+      const inner = pk ? '<span>' + esc(txt) + '</span><span class="pkfr">' + esc('출발: ' + grabPickShort(pk)) + '</span>' : esc(txt);
+      h += '<button type="button" class="' + cls + '" data-pkorigin="me" aria-pressed="' + (on ? 'true' : 'false') + '" title="' +
+        esc(pk ? ('그랩 ' + grabPickTitle().replace(/ → $/, '') + ' (내 위치에서 ' + pk.m + 'm)') : txt) + '" aria-label="' +
+        esc(txt + (on ? ' · 누르면 내 위치 기준 끄기' : ' · 누르면 새 GPS로 내 위치 기준 거리') + pktip) + '">' + inner + '</button>';
       if (on) {
         h += PICK_GPS_BUSY
           ? '<button type="button" class="pkchip rfr" data-pkgeorefresh="1" disabled aria-label="내 위치 확인 중">…</button>'
@@ -4708,10 +4825,10 @@ function pkCardHTML(it) {
     (ad.length ? '<button type="button" class="pkchk" data-pkadd="' + esc(r.key) + '" aria-label="' + esc(r.name + ' ' + ad.join('·') + '일차 일정 · 눌러서 옮기거나 빼기') + '">✓ ' + esc(ad.join('·')) + '일차</button>' : '') +
     '<button type="button" class="pkdelb" data-pkdel="' + esc(r.key) + '" aria-label="' + esc(r.name + ' 목록에서 삭제') + '">삭제</button>' +
     '</div></div>';
-  /* 카드 아래 1줄 — 🚗 그랩 바로 호출(도착지 좌표만) · 마사지는 예약 링크가 있으면 나란히 */
+  /* 카드 아래 1줄 — 🚗 그랩 바로 호출(도착지 좌표·주소 + 조건부 pickUp) · 마사지는 예약 링크가 있으면 나란히 */
   let ub = '';
   if (isSpa && r.book) ub += '<a class="pkubook" href="' + esc(r.book) + '" target="_blank" rel="noopener" data-pkbook="1" aria-label="' + esc(r.name + ' 예약 페이지 열기 · ' + (r.bookL || '예약')) + '" title="' + esc(r.bookL || '예약') + '">예약 ↗</a>';
-  if (r.ll) ub += '<a class="pkugrab" href="' + esc(grabURL(null, { o: r })) + '" target="_blank" rel="noopener" data-pkgrab="1" data-to="' + esc(r.name) + '" aria-label="' + esc('그랩 호출 화면 열기: 현재 위치 → ' + r.name) + '"><span aria-hidden="true">🚗</span> 그랩<span class="grbo" aria-hidden="true">↗</span></a>';
+  if (r.ll) ub += '<a class="pkugrab" href="' + esc(grabURL({ o: r })) + '" target="_blank" rel="noopener" data-pkgrab="1" data-to="' + esc(r.name) + '"' + grabAria(r) + '><span aria-hidden="true">🚗</span> 그랩<span class="grbo" aria-hidden="true">↗</span></a>';
   if (ub) h += '<div class="pkubar' + ((isSpa && r.book) ? ' two' : '') + '">' + ub + '</div>';
   return h;
 }
