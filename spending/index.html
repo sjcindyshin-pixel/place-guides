@@ -157,6 +157,45 @@ input{font:inherit;letter-spacing:inherit;color:inherit}
   .bkkbox .bval{font-size:21.5px}
   .bkkbox .bl{font-size:10.5px}
 }
+/* 🇹🇭 공동 정산 내역 — 오늘 카드 안 목록 · 방콕 예산 카드 펼침 */
+.sp-badge{font-size:10px;font-weight:800;color:#0f6b62;background:#dff4f0;border-radius:6px;padding:2px 5px;letter-spacing:-.2px;white-space:nowrap;flex:none;line-height:1.35}
+.sp-badge.own{color:#8a4b08;background:#fef3c7}
+.sp-payer{font-size:10px;font-weight:800;border-radius:999px;padding:1.5px 6px;line-height:1.35;white-space:nowrap}
+.sp-payer.jh{color:#b45309;background:#fef3c7}
+.sp-payer.sis{color:#0f766e;background:#ccfbf1}
+.sp-sec{margin-top:12px;padding-top:11px;border-top:1px solid #eef1f4}
+.sp-st{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;margin-bottom:1px}
+.sp-st .soft{font-weight:700;color:var(--sub);font-size:11.5px;margin-left:3px}
+.sp-st .cnt{font-size:11px;font-weight:700;color:var(--sub2);white-space:nowrap}
+.sp-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f2f4f6}
+.sp-row:last-child{border-bottom:0}
+.sp-main{flex:1;min-width:0}
+.sp-l1{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.sp-title{font-size:13.5px;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.sp-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--sub2);line-height:1.35}
+.sp-amt{flex:none;text-align:right;font-size:14.5px;font-weight:800;letter-spacing:-.4px;line-height:1.25;white-space:nowrap;padding-top:1px}
+.sp-amt small{display:block;font-size:9.5px;font-weight:700;color:var(--sub2);letter-spacing:0;margin-bottom:1px}
+.sp-sum{margin-top:9px;padding:9px 11px;border-radius:12px;background:#f5f7f9;font-size:12px;font-weight:700;color:var(--sub);line-height:1.55;word-break:keep-all}
+.sp-sum b{color:var(--ink);font-weight:800;white-space:nowrap}
+.sp-sum b.tot{color:var(--blue-d)}
+.sp-toggle{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;width:100%;margin-top:12px;padding:10px 11px;border-radius:12px;background:#f5f7f9;text-align:left;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;line-height:1.4}
+.sp-toggle:active{background:#eef1f4}
+.sp-toggle .tgl{white-space:nowrap}
+.sp-toggle .tgr{font-weight:800;color:#0f6b62;font-size:12px;word-break:keep-all;line-height:1.4}
+.sp-toggle .chev{display:inline-block;font-size:11px;color:var(--sub2);transition:transform .15s ease}
+.sp-toggle.open .chev{transform:rotate(180deg)}
+.sp-panel{margin-top:8px}
+.sp-date{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px;padding:0 2px;font-size:11.5px;font-weight:800;color:var(--sub);letter-spacing:-.1px}
+.sp-date:first-child{margin-top:2px}
+.sp-date .dsum{font-weight:700;color:var(--sub2)}
+.sp-panel .sp-row{padding:8px 2px}
+.sp-bal{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;margin-top:8px;padding:10px 11px;border-radius:12px;background:#e7f4f2}
+.sp-bal .l{font-size:11px;font-weight:700;color:#3f6c66;line-height:1.5}
+.sp-bal .l b{color:#0f5d57;font-weight:800}
+.sp-bal .r{font-size:13px;font-weight:800;color:#0f5d57;letter-spacing:-.3px;white-space:nowrap;line-height:1.4}
+.sp-bal .r small{display:block;font-size:9.5px;font-weight:700;color:#4d8079;letter-spacing:0;margin-bottom:1px;white-space:nowrap}
+.sp-link{display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;margin-top:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--blue-d);font-size:12.5px;font-weight:800;text-decoration:none;letter-spacing:-.2px;text-align:center;line-height:1.35}
+.sp-link:active{background:#f5f7f9}
 
 /* list */
 .ghead{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 2px;font-size:12px;color:var(--sub2);font-weight:700}
@@ -573,7 +612,7 @@ body.lb-open .topbar,body.lb-open .main,body.lb-open .fabrow,body.lb-open .tabba
    일일 지출 트래킹 — 지출 기록은 이 기기의 localStorage에, 스크린샷 사진은 IndexedDB에만 저장됩니다.
    ============================================================ */
 
-var VERSION = '1.6.1';
+var VERSION = '1.6.2';
 var KEY = 'spending.tracker.v1';
 /* 🇹🇭 방콕 여행 예산 (2026-12-26 ~ 2027-01-01) — 도빙이 합산 1,000,000원, 숙소 693,161원 제외.
    트래커의 12/26~1/1 변동 지출 + 방콕 정산 수첩의 공동 지출(100% · 버블 인 더 포레스트 29,470원 포함)을 합산한다. */
@@ -1214,6 +1253,39 @@ function splitItemDate(it){
   }
   return '';
 }
+function splitPayerLabel(p){ return p === 'jihyun' ? '지현' : '도빙이'; }
+function splitDayShort(d){
+  var p = parseYmd(d);
+  return p ? ((p.getMonth()+1) + '/' + p.getDate()) : '';
+}
+function splitTotalText(it, krw){
+  var cur = String(it.currency || '').toUpperCase();
+  var amt = Number(it.amount);
+  if (cur === 'THB' && isFinite(amt)) return '฿' + money(amt) + ' · ' + won(krw);
+  if (cur === 'USD' && isFinite(amt)) return '$' + (Math.round(amt * 100) / 100) + ' · ' + won(krw);
+  return won(krw);
+}
+function bkkBalanceText(d){
+  if (d > 0) return '도빙이 → 지현 ' + won(d);
+  if (d < 0) return '지현 → 도빙이 ' + won(Math.abs(d));
+  return '0원';
+}
+function splitRowHTML(rec){
+  var isHalf = rec.split === 'half';
+  var mine = rec.payer === 'jihyun';
+  var badge = isHalf ? '공동 1/2' : (mine ? '내 것' : '도빙이 몫');
+  var shareLabel = (isHalf || mine) ? '내 몫' : '도빙이 몫';
+  var shareVal = rec.share > 0 ? won(rec.share) : '—';
+  return '<div class="sp-row">' +
+    '<div class="sp-main">' +
+      '<div class="sp-l1"><span class="sp-badge' + (isHalf ? '' : ' own') + '">' + badge + '</span>' +
+        '<span class="sp-title">' + esc(rec.title) + '</span></div>' +
+      '<div class="sp-meta"><span class="sp-payer ' + (mine ? 'jh' : 'sis') + '">' + rec.payerLabel + '</span> ' +
+        '<span class="num">' + esc(rec.totalText) + '</span></div>' +
+    '</div>' +
+    '<div class="sp-amt num"><small>' + shareLabel + '</small> ' + shareVal + '</div>' +
+  '</div>';
+}
 function bkkStats(){
   var today = todayD(), tstr = ymd(today);
   var inWin = state.txns.filter(function(t){ return t.date >= BKK_START && t.date <= BKK_END && !isFixedSpend(t); });
@@ -1228,22 +1300,52 @@ function bkkStats(){
   var items = Array.isArray(sp.items) ? sp.items : [];
   var splitSum = 0, splitToday = 0, splitN = 0, bubbleIn = 0, splitDup = 0;
   var halfToday = 0, mineOwnToday = 0, mineShareToday = 0;   // 오늘 내 몫 = 같이 쓴 돈 1/2 + 지현 내 것
+  var sharedAll = [], sharedToday = [], splitMineSum = 0;   // 화면 표시용 정산 항목 (계산에 넣은 것과 같은 집합)
+  var splitPaidJ = 0, splitPaidS = 0, splitSettleAdj = 0;   // 정산 잔액 = 정산 수첩과 같은 공식
+  function pushShared(it, krw, d, share){
+    var stype = String(it.split || '');
+    var rawDay = String(it.day == null ? '' : it.day).trim();
+    var rec = {
+      title: String(it.title || '지출'),
+      payer: it.payer === 'jihyun' ? 'jihyun' : 'sis',
+      payerLabel: splitPayerLabel(it.payer),
+      split: stype === 'half' ? 'half' : 'mine',
+      krw: krw, share: share,
+      date: d || '',
+      pre: /^사전$/.test(rawDay),
+      ts: Number(it.ts) || 0,
+      totalText: splitTotalText(it, krw)
+    };
+    sharedAll.push(rec);
+    splitMineSum += share;
+    return rec;
+  }
   if (sp.ok){
     items.forEach(function(it){
       if (!it) return;
-      if (String(it.split || '') === 'settle') return;
+      var stype = String(it.split || '');
       var ty = String(it.title || '');
-      if (/정산\s*송금|\[정산/.test(ty)) return;
       var krw = Math.round(Number(it.krw) || 0);
+      if (stype === 'settle' || /정산\s*송금|\[정산/.test(ty)){
+        if (krw > 0){ if (it.payer === 'sis') splitSettleAdj -= krw; else splitSettleAdj += krw; }
+        return;
+      }
       if (krw <= 0) return;
+      if (stype !== 'mine'){   // 정산 잔액에는 공동(1/2) 항목만 — 정산 수첩 summarize()와 동일
+        if (it.payer === 'jihyun') splitPaidJ += krw; else splitPaidS += krw;
+      }
       var d = splitItemDate(it);
       if (d && keys[d + '|' + krw]){ splitDup += 1; return; }   // 트래커에 이미 있는 같은 날·같은 금액은 두 번 세지 않음
+      var share = 0;
+      if (stype === 'half') share = Math.round(krw / 2);
+      else if (it.payer === 'jihyun') share = krw;
+      var rec = pushShared(it, krw, d, share);
       splitSum += krw; splitN += 1;
       if (d === tstr){
         splitToday += krw;
-        var stype = String(it.split || '');
         if (stype === 'half'){ halfToday += krw; mineShareToday += Math.round(krw / 2); }
         else if (stype === 'mine' && String(it.payer || '') === 'jihyun'){ mineOwnToday += krw; mineShareToday += krw; }
+        if (share > 0) sharedToday.push(rec);
       }
       if (/버블|포레스트/.test(ty)) bubbleIn += krw;
     });
@@ -1255,7 +1357,29 @@ function bkkStats(){
       if (state.txns[i].id === BKK_BUBBLE_ID){ b = Math.abs(state.txns[i].amount); break; }
     }
     splitSum += b; bubbleIn = b; splitN += 1;
+    pushShared({title:'버블 인 더 포레스트 예약 (2인)', payer:'jihyun', currency:'KRW', amount:b, split:'half', day:'사전'}, b, '', Math.round(b / 2));
   }
+  // 날짜별 묶음: 사전 → 날짜 오름차순, 같은 날은 입력 순(ts)
+  sharedAll.sort(function(a, b){
+    var ka = a.pre ? '0000' : (a.date || '9999');
+    var kb = b.pre ? '0000' : (b.date || '9999');
+    if (ka !== kb) return ka < kb ? -1 : 1;
+    return (a.ts || 0) - (b.ts || 0);
+  });
+  sharedToday.sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
+  var sharedGroups = [], gmap = {};
+  sharedAll.forEach(function(r){
+    var key = r.pre ? 'pre' : (r.date || 'etc');
+    if (!gmap[key]){
+      gmap[key] = { key:key, label: r.pre ? '사전' : (splitDayShort(r.date) || '기타'), total:0, items:[] };
+      sharedGroups.push(gmap[key]);
+    }
+    gmap[key].items.push(r);
+    gmap[key].total += r.krw;
+  });
+  var balanceDiff = Math.round((splitPaidJ - splitPaidS) / 2) + splitSettleAdj;
+  var balanceText = bkkBalanceText(balanceDiff);
+
   var spent = trackerSum + splitSum;
   var budget = state.settings.bkkBudget;
   var remain = budget - spent;
@@ -1284,25 +1408,64 @@ function bkkStats(){
     trackerToday: trackerToday, halfToday: halfToday, mineOwnToday: mineOwnToday, mineShareToday: mineShareToday,
     todayMine: todayMine, todayCombined: todayCombined, daysFromToday: daysFromToday,
     spentBeforeToday: spentBeforeToday, todayStartBudget: todayStartBudget,
-    dailyAllowance: dailyAllowance, todayLeft: todayLeft, tomorrowDaily: tomorrowDaily
+    dailyAllowance: dailyAllowance, todayLeft: todayLeft, tomorrowDaily: tomorrowDaily,
+    sharedAll: sharedAll, sharedToday: sharedToday, sharedGroups: sharedGroups, splitMineSum: splitMineSum,
+    balanceDiff: balanceDiff, balanceText: balanceText
   };
 }
-/* 아래 '오늘' 카드 — 🇹🇭 방콕 여행 기간에는 위 카드와 같은 '오늘 내 지출'·'오늘 더 쓸 수 있는 금액'을 보여 준다 */
+/* 아래 '오늘' 카드 — 🇹🇭 방콕 여행 기간에는 위 카드와 같은 '오늘 내 지출'·'오늘 더 쓸 수 있는 금액'을 보여 주고,
+   오늘 정산 수첩에 올라온 공동 지출은 항목별 내 몫(1/2)과 함께 이 카드 안에 나열한다. */
 function bkkTodayHTML(bkk, today, todayCount){
   var dateStr = (today.getMonth()+1) + '월 ' + today.getDate() + '일';
   var leftNeg = bkk.todayLeft < 0;
+  var st = bkk.sharedToday || [];
+  var cntLabel = st.length ? ('개인 ' + todayCount + '건 · 공동 ' + st.length + '건') : ('개인 ' + todayCount + '건');
+  var sharedHTML = '';
+  if (st.length){
+    sharedHTML = '<div class="sp-sec">' +
+      '<div class="sp-st"><span>공동 정산<span class="soft">(내 몫 1/2)</span></span><span class="cnt">' + st.length + '건</span></div>' +
+      st.map(splitRowHTML).join('') +
+      '<div class="sp-sum num">개인 <b>' + won(bkk.trackerToday) + '</b> + 공동 내 몫 <b>' + won(bkk.mineShareToday) + '</b> = 오늘 내 지출 <b class="tot">' + won(bkk.todayMine) + '</b></div>' +
+    '</div>';
+  }
   return '<section class="card tight">' +
-    '<div class="rowline"><span class="muted">오늘 · ' + dateStr + '</span>' +
-      '<span class="muted">개인 ' + todayCount + '건</span></div>' +
+    '<div class="rowline"><span class="muted">오늘 · ' + dateStr + '</span> ' +
+      '<span class="muted">' + cntLabel + '</span></div>' +
     '<div class="bkk-mlbl">오늘 내 지출</div>' +
     '<div class="big num' + (bkk.todayMine < 0 ? ' neg' : '') + '">' + money(bkk.todayMine) + '<span class="u">원</span></div>' +
     '<div class="bkkbreak">개인 트래커 <b>' + won(bkk.trackerToday) + '</b> + 정산 내 몫 <b>' + won(bkk.mineShareToday) + '</b> (2인 합산 <b>' + won(bkk.todayCombined) + '</b>)</div>' +
     '<div class="metarow" style="margin-top:8px">' +
       '<span>오늘 더 쓸 수 있는 금액 <b class="tlm' + (leftNeg ? ' neg' : '') + '">' + won(bkk.todayLeft) + '</b></span><span class="r">2인 기준</span>' +
     '</div>' +
+    sharedHTML +
   '</section>';
 }
+/* 🇹🇭 방콕 여행 예산 카드 안 — 전체 공동 정산 내역 펼침 + 정산 수첩 열기 */
+function bkkSplitPanelHTML(bkk){
+  if (!bkk.splitOK || !bkk.sharedAll || !bkk.sharedAll.length) return '';
+  var open = splitOpen;
+  var head = '<button class="sp-toggle' + (open ? ' open' : '') + '" data-action="toggleSplit" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+    '<span class="tgl">' + (open ? '정산 내역 접기' : '정산 내역 보기') + '</span> ' +
+    '<span class="tgr">(' + bkk.sharedAll.length + '건 · ' + esc(bkk.balanceText) + ') <span class="chev">▾</span></span>' +
+  '</button>';
+  if (!open) return head;
+  var groups = (bkk.sharedGroups || []).map(function(g){
+    return '<div class="sp-date"><span>' + esc(g.label) + '</span> <span class="dsum num">' + won(g.total) + '</span></div>' +
+      g.items.map(splitRowHTML).join('');
+  }).join('');
+  return head +
+    '<div class="sp-panel">' +
+      groups +
+      '<div class="sp-bal">' +
+        '<div class="l">공동 <b class="num">' + bkk.sharedAll.length + '건 · ' + won(bkk.splitSum) + '</b> <br> 내 몫 합계 <b class="num">' + won(bkk.splitMineSum) + '</b></div> ' +
+        '<div class="r"><small>전체 정산 잔액</small> ' + esc(bkk.balanceText) + '</div>' +
+      '</div>' +
+      '<a class="sp-link" href="https://sjcindyshin-pixel.github.io/place-guides/bangkok-split/" target="_blank" rel="noopener">방콕 정산 수첩 열기 ↗</a>' +
+    '</div>';
+}
+
 var bkkSplitBusy = false;
+var splitOpen = false;   // 🇹🇭 방콕 예산 카드 안 '정산 내역 보기' 펼침 상태
 function fetchBkkSplit(cb){
   if (bkkSplitBusy || typeof fetch !== 'function') return;
   bkkSplitBusy = true;
@@ -1500,6 +1663,7 @@ function weekHTML(){
         '</div>' +
         '<div class="bkknote">' + bkkNote1 + '</div>' +
         '<div class="bkknote">' + bkkNote2 + '</div>' +
+        bkkSplitPanelHTML(bkk) +
       '</section>';
   } else {
     summaryCard = '<section class="card">' +
@@ -3433,6 +3597,7 @@ function onClick(e){
   }
   if (a === 'weekPrev'){ weekOffset -= 1; render(); window.scrollTo({top:0}); return; }
   if (a === 'weekNext'){ weekOffset += 1; render(); window.scrollTo({top:0}); return; }
+  if (a === 'toggleSplit'){ splitOpen = !splitOpen; render(); return; }
   if (a === 'thisWeek'){ weekOffset = 0; render(); window.scrollTo({top:0}); return; }
   if (a === 'monthPrev'){ monthOffset -= 1; render(); window.scrollTo({top:0}); return; }
   if (a === 'monthNext'){ monthOffset += 1; render(); window.scrollTo({top:0}); return; }
@@ -3520,6 +3685,7 @@ function boot(){
   state.settings = s.settings;
   state.txns = s.txns;
   state.sync = Object.assign({}, SYNC_DEFAULTS, s.sync || {});
+  state.split = Object.assign({}, SPLIT_DEFAULTS, s.split || {});   // 오프라인·첫 화면에서도 지난 정산 내역을 바로 보여 준다
 
   document.addEventListener('click', onClick);
   document.addEventListener('input', onInput);
