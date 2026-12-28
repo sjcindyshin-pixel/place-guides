@@ -845,7 +845,7 @@ html[data-fs=big] .pkca{flex-direction:row;margin:0 0 4px auto;padding:0}
 .pkvb.on{background:#059669;border-color:#059669;color:#fff;box-shadow:0 2px 6px rgba(5,150,105,.28)}
 
 /* ---------- 🧭 골라보기 — 왼쪽 지역 칼럼 배너 + 지역별 묶음 ---------- */
-.pk-rgroup{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:6px;align-items:stretch;margin:0 0 10px}
+.pk-rgroup{display:block;margin:0 0 10px}
 .pk-rlabel{position:relative;border-radius:10px;background:var(--rc,#64748b);min-height:44px;box-shadow:0 1px 3px rgba(15,23,42,.12)}
 .pk-rlv{position:sticky;top:var(--pktop,96px);display:flex;justify-content:center;padding:10px 0 8px;
  writing-mode:vertical-rl;text-orientation:upright;color:#fff;font-size:calc(13px*min(var(--fs),1.12));font-weight:800;
@@ -865,7 +865,7 @@ html[data-fs=big] .pkca{flex-direction:row;margin:0 0 4px auto;padding:0}
  border:1.5px dashed #cbd5e1;background:#f8fafc;color:#475569;border-radius:12px;font:inherit;font-size:calc(13px*var(--fs));font-weight:800;cursor:pointer}
 .pkunhide:active{background:#eef2f6}
 html[data-fs=big] .pkca{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;margin:0 0 4px}
-html[data-fs=big] .pk-rgroup{grid-template-columns:30px minmax(0,1fr)}
+html[data-fs=big] .pk-rgroup{display:block}
 .pkc2.pksp{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 4px;font-weight:700;color:#2b303a}
 .pkc2.pksp b{font-weight:900;color:var(--teal);font-variant-numeric:tabular-nums}
 .pkc2.pksp .spsep{color:#9aa2ae;font-weight:700}
@@ -1479,6 +1479,31 @@ html[data-fs=big] .pkubar .pkdelb{padding:0 8px}
 .pkubar > .optacts{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 5px;flex:1 1 auto;min-width:0;max-width:100%;margin:0;padding:0;border:0}
 .optacts .altbtn{flex:0 0 auto;display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:12px;border:1px solid #f8d5ca;background:#fff0eb;color:#b84733;font:inherit;font-size:calc(12.5px*min(var(--fs),1.2));font-weight:800;line-height:1.15;white-space:nowrap;cursor:pointer}
 .optacts .delbtn{flex:0 0 auto;display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border-radius:12px;border:1px solid #f8d5ca;background:#fff0eb;color:#b84733;font:inherit;font-size:calc(12.5px*min(var(--fs),1.2));font-weight:800;line-height:1.15;white-space:nowrap;cursor:pointer}
+/* ================================================================
+   2026-12-28 v8.1 — 넓은 곳 칩 · 다른 지점 N곳 ▾ · 골라넣기 중 상단 탭 비활성 · 내 일정 카드 사이 슬림 + 골라넣기 · 지역 세로 바 제거
+   ================================================================ */
+/* ➕ 내 일정 카드 사이 1줄 슬림 골라넣기 — 높이 30px 고정, 145% 에서도 1줄 */
+.pkaddline{display:flex;align-items:center;justify-content:center;gap:3px;width:calc(100% - 58px*var(--fs));height:30px;min-height:30px;max-height:34px;margin:0 0 10px calc(58px*var(--fs));padding:0 8px;border-radius:10px;border:1px dashed #f3c9b3;background:#fff6f2;color:#b84733;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:calc(12.5px*min(var(--fs),1.14));font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.pkaddline .pkaddline-plus{font-size:calc(14px*min(var(--fs),1.14));font-weight:900;line-height:1;color:#e86f5a}
+.pkaddline:active{background:#ffe6dd;border-color:#e8a98f}
+@media (hover:hover){.pkaddline:hover{background:#fff0e9;border-color:#e6b29a}}
+/* 🌿 다른 지점 N곳 ▾ — 카드 안쪽 작은 토글 배너 + 펼친 지점 1줄 미니 리스트 */
+.pkbranchwrap{margin:7px 0 0;min-width:0}
+.pkbranch{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-height:24px;padding:2px 9px;border-radius:999px;border:1px solid #f3e1da;background:#fbf4f1;color:#8a5a4a;font:inherit;font-size:calc(11.5px*min(var(--fs),1.16));font-weight:800;letter-spacing:-.2px;line-height:1.2;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.pkbranch:active{background:#f7e6df}
+.pkbranch .pkbr-ar{font-style:normal;font-size:10px;line-height:1;color:#c98b7a}
+.pkbranchlist{margin:5px 0 0;padding:0 0 1px;border-top:1px dashed #f1e1da}
+.pkbr-row{display:flex;align-items:center;gap:6px;padding:7px 0 6px;border-top:1px dashed #f5e8e2;min-width:0}
+.pkbr-row:first-child{border-top:0}
+.pkbr-info{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;line-height:1.35}
+.pkbr-nm{font-size:calc(12.5px*min(var(--fs),1.16));font-weight:800;letter-spacing:-.2px;color:#2b303a;overflow-wrap:anywhere;min-width:0}
+.pkbr-meta{font-size:calc(11px*min(var(--fs),1.16));font-weight:700;color:#8a7c78;white-space:nowrap;font-family:'DM Sans','Pretendard',sans-serif}
+.pkbr-acts{flex:0 0 auto;display:flex;align-items:center;gap:4px}
+.pkbr-sel,.pkbr-grab{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:0 8px;border-radius:8px;font:inherit;font-size:calc(11.5px*min(var(--fs),1.15));font-weight:800;letter-spacing:-.2px;line-height:1.15;white-space:nowrap;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none}
+.pkbr-sel{background:#f1eeff;border:1px solid #cfc4f7;color:#4f3ca8}
+.pkbr-sel:active{background:#e4dcfb}
+.pkbr-grab{background:#f6c3a4;border:1px solid #f2b48f;color:#4a2515;font-weight:700}
+.pkbr-grab:active{background:#f2b48f}
 </style>
 <script>
 /* 🔠 글자 크기 — 첫 화면을 그리기 전에 저장된 배율을 먼저 적용해 깜빡임을 막는다 */
@@ -1926,7 +1951,8 @@ try {
     if (!pid && !catK && !(typeof a.name === 'string' && a.name)) return;   /* 골라넣기(PICK) 전용 키는 PICK_BY 로 나중에 해석 */
     if (state.corrAdds.some(x => x.day === dn && x.key === a.key || x.id === ('ca:' + dn + ':' + a.key))) return;
     const ca15 = { id: 'ca:' + dn + ':' + a.key, day: dn, key: a.key, pid: pid, catK: catK,
-      afterKey: typeof a.afterKey === 'string' ? a.afterKey : '', dur: Number(a.dur) || 0, name: a.name || '' };
+      afterKey: typeof a.afterKey === 'string' ? a.afterKey : '',
+      beforeKey: typeof a.beforeKey === 'string' ? a.beforeKey : '', dur: Number(a.dur) || 0, name: a.name || '' };
     if (isMJ15(a)) ca15.cost = 800;   /* v15: d2-manjai 실제 결제 ฿800 */
     state.corrAdds.push(ca15);
   });
@@ -1963,7 +1989,7 @@ function saveCustom() {
 function saveCorr() {
   try {
     localStorage.setItem(LSA, JSON.stringify((state.corrAdds || []).map(a => ({ day: a.day, key: a.key, pid: a.pid, catK: a.catK,
-      afterKey: a.afterKey || '', dur: a.dur || 0, name: a.name || '',
+      afterKey: a.afterKey || '', beforeKey: a.beforeKey || '', dur: a.dur || 0, name: a.name || '',
       manual: a.manual ? 1 : 0, cost: a.manual ? (Number(a.cost) || 0) : undefined, zone: a.manual ? (a.zone || '직접 추가') : undefined, visited: a.manual ? false : undefined }))));
   } catch (e) {}
 }
@@ -3903,25 +3929,28 @@ function corrSelect(dn, key, aKey, bKey) {
     if (sc > best) { best = sc; plan = i; }
   }));
   const c = CAT.filter(x => pkn(x.n) === key)[0] || null;
-  if (!plan && !c) { toast('장소 정보를 찾지 못했어요'); return; }
+  /* 골라넣기(PICK)에만 있는 곳도 r 로 이어서 추가한다 */
   const existed = (state.corrAdds || []).find(a => a.day === d.n && a.key === key);
   let add;
   if (existed) {
     existed.afterKey = aKey || '';
+    existed.beforeKey = bKey || '';
     state.corrAdds = state.corrAdds.filter(x => x !== existed);
     state.corrAdds.push(existed);
     add = existed;
   } else {
     const catk = plan ? plan.catk : (c ? c.t : r.t);
     add = { id: 'ca:' + d.n + ':' + key, day: d.n, key: key, pid: plan ? plan.id : null, catK: c ? c.k : null,
-            afterKey: aKey || '', dur: corrDurFor(catk), name: r.name };
+            afterKey: aKey || '', beforeKey: bKey || '', dur: corrDurFor(catk), name: r.name };
     state.corrAdds.push(add);
   }
-  /* 이미 손으로 바꾼 순서(state.orders)가 있으면 거기에도 A 바로 뒤로 끼워 넣는다 */
-  if (Array.isArray(state.orders[d.n]) && state.orders[d.n].length > 1 && aKey) {
+  /* 이미 손으로 바꾼 순서(state.orders)가 있으면 거기에도 끼워 넣는다 — B 앞(before) 우선, 없으면 A 바로 뒤 */
+  if (Array.isArray(state.orders[d.n]) && state.orders[d.n].length > 1 && (aKey || bKey)) {
     const arr = state.orders[d.n].filter(k => k !== add.id);
-    const at = arr.indexOf(aKey);
-    if (at >= 0) arr.splice(at + 1, 0, add.id); else arr.push(add.id);
+    let at = bKey ? arr.indexOf(bKey) : -1;
+    if (at >= 0) arr.splice(at, 0, add.id);
+    else if (aKey && (at = arr.indexOf(aKey)) >= 0) arr.splice(at + 1, 0, add.id);
+    else arr.push(add.id);
     state.orders[d.n] = arr;
   }
   saveCorr(); save(); render();
@@ -3975,11 +4004,17 @@ function corrPlaceList(d, baseList, corrs) {
   corrs.forEach(ce => {
     const a = (state.corrAdds || []).find(x => x.id === ce.corrId);
     const after = a && a.afterKey;
-    let idx = -1;
+    const before = a && a.beforeKey;
+    let idx = -1, bi = -1;
     if (after) {
       for (let i = 0; i < out.length; i++) if (out[i].k === after) { idx = i; break; }
     }
-    if (idx >= 0) {
+    if (before) {
+      for (let i = 0; i < out.length; i++) if (out[i].k === before) { bi = i; break; }
+    }
+    if (bi >= 0) {                                    /* B 앞(beforeKey) 우선 — 슬롯 밖으로 밀리지 않게 */
+      out.splice(bi, 0, ce);
+    } else if (idx >= 0) {
       const n = counts[after] || 0;
       out.splice(idx + 1 + n, 0, ce);
       counts[after] = n + 1;
@@ -4282,7 +4317,6 @@ function dayHTML(d) {
   const optList = list.filter(e => e.alt);
   let h = '<div class="dh"><div class="dhl"><h2><button type="button" class="dht" data-daytitle="' + d.n + '" aria-label="' + d.n + ' 일차 제목 수정" title="탭해서 제목 바꾸기"><span class="dhtt">' + esc(dayTitle(d)) + '</span><span class="dhte" aria-hidden="true">✎</span></button></h2></div></div>';
   h += dayCostCardHTML(d);
-  h += '<div class="pkbigw">' + pickCTABigHTML() + '</div>';
   h += '<div class="sl"><span class="slt">오늘 일정</span></div>';
   /* 🏠 확정 일정의 첫 장소 앞에 숙소(통로)에서 오는 이동 시간을 붙인다 (1일차는 체크인 카드 다음 첫 장소 앞) */
   let homeShown = false;
@@ -4292,6 +4326,10 @@ function dayHTML(d) {
   /* 🅾 옵션 카드는 맨 아래 `옵션 N곳 ▾` 토글 아래로 따로 묶는다 — 정식 일정끼리만 시각·이동 시간을 잇는다 */
   let prevOff = null;
   let ordN = 0;
+  /* ➕ 정식 일정 카드(고정 일정·옵션 제외) 사이마다 1줄 슬림 + 골라넣기 — 첫 카드 위·마지막 카드 아래 */
+  const formal = list.filter(e => !e.fix && !e.alt);
+  const lastFormalK = formal.length ? formal[formal.length - 1].k : '';
+  let slotN = 0, slotPrev = '';
   h += list.map((e, i) => {
     if (e.alt) return '';
     let pre = prevOff ? travelHTML(prevOff, e, d, i) : '';
@@ -4299,9 +4337,16 @@ function dayHTML(d) {
     prevOff = e;
     /* 🔢 순번 번호 — 그날의 활성(정식) 장소 카드에만 1, 2, 3… (고정 일정·옵션 카드는 번호 없음) */
     const ord = (!e.fix && !e.alt) ? (++ordN) : 0;
-    return pre + entryHTML(e, d, { up: i !== mvFirst, dn: i !== mvLast }, ord);
+    let slotPre = '', slotPost = '';
+    if (!e.fix) {
+      slotPre = pkSlotHTML(d, slotN, slotPrev, e.k);
+      slotPrev = e.k; slotN++;
+      if (e.k === lastFormalK) slotPost = pkSlotHTML(d, slotN, slotPrev, '');
+    }
+    return pre + slotPre + entryHTML(e, d, { up: i !== mvFirst, dn: i !== mvLast }, ord) + slotPost;
   }).join('');
   if (!actList.length) h += '<div class="note">일정이 비어 있어요 — 아래 버튼으로 장소를 추가해 보세요</div>';
+  if (!formal.length) h += pkSlotHTML(d, 0, '', '');
   /* 🏠 그날 마지막 정식 일정 뒤 숙소 귀가 이동 줄 (7일차 공항 출발·숙소 카드가 마지막이면 안 띄운다) */
   const lastAct = actList.filter(e => !e.fix).slice(-1)[0] || actList.slice(-1)[0];
   if (lastAct) h += homeReturnHTML(lastAct, d);
@@ -4314,8 +4359,6 @@ function dayHTML(d) {
       '<div class="optbody" id="optbody-' + d.n + '"' + (open ? '' : ' hidden') + '>' +
       optList.map((e, oi) => optCardHTML(e, d, { up: oi > 0, dn: oi < optList.length - 1 })).join('') + '</div></div>';
   }
-  /* ➕ Day 아래 큰 골라넣기 배너 */
-  h += '<div class="pickcta">' + pickCTABigHTML() + '</div>';
   return h;
 }
 
@@ -4495,7 +4538,7 @@ const PK_SCOPES = [ { k: 'day', n: '🧭 이 날 동선' }, { k: 's2', n: '❤�
 const PK_ZONE_KEYS = PK_ORIGINS.filter(function (o) { return !o.me; }).map(function (o) { return o.k; });
 
 /* 첫 탭이 📅 일정이므로 저장된 선택이 없으면 일정부터 연다 (bangkok_plan_tab_v1에 저장된 선택은 그대로 따른다) */
-let PICKST = { view: 'plan', step: 'entry', zone: 'all', zones: [], cat: 'all', sub: 'all', mcat: 'all', vibe: 'all', scope: 'all', q: '', geo: null, vbal: false, useMe: false, origins: [], sort: 'near' };
+let PICKST = { view: 'plan', step: 'entry', zone: 'all', zones: [], cat: 'all', sub: 'all', mcat: 'all', vibe: 'all', scope: 'all', q: '', geo: null, vbal: false, useMe: false, origins: [], sort: 'near', slot: null };
 try {
   const sp = JSON.parse(localStorage.getItem(LSPK) || '{}');
   if (sp && typeof sp === 'object' && !Array.isArray(sp)) {
@@ -5851,6 +5894,7 @@ const PK_VIBE_CHIPS = [
   { k: 'river', n: '리버뷰' },
   { k: 'view', n: '통창·뷰' },
   { k: 'nature', n: '자연·정원' },
+  { k: 'wide', n: '넓은 곳' },
   { k: 'vbal', n: '가성비' }
 ];
 const PK_JP_CN_RE = /라멘|츠케멘|스시|초밥|사시미|돈부리|규동|우동|소바|오마카세|이자카야|돈카츠|텐동|중식|중국|짜장|짬뽕|딤섬|훠궈|마라|샤오롱바오|Ramen|Sushi|Yakiniku|Japanese|Chinese/i;
@@ -5865,7 +5909,27 @@ function pkMcatOk(r) { return PICKST.cat !== 'food' || !PICKST.mcat || PICKST.mc
 function pkVibeOk(r, v) {
   if (!v || v === 'all') return true;
   if (v === 'vbal') return pkValueOk(r);
+  if (v === 'wide') return pkWideOk(r);
   return recVibeOk(r, v);
+}
+/* 🪑 넓은 곳 — 실제 메타데이터에 근거가 있는 곳만 (좌석 여유·넓은 매장·대형·복층·플래그십·정원/유리온실·야외석 등)
+   · 아마존은 좌석 표시(seat)가 정확 — 픽업·협소(grab) 제외, 앉기 좋음(sit)은 근거 그대로
+   · '대형몰' '호텔 3층' 같은 위치·건물 이름은 넓은 매장 근거로 보지 않는다(작은 점포 오탐 방지) */
+const PK_WIDE_RE = /좌석\s*여유|좌석(?:이|도)?\s*많|자리(?:가|도)?\s*(?:많|넉넉)|넓(?:은|고|게|다|어)|대형(?!\s*몰)|복층|플래그십|스페이셔스|spacious|유리\s*온실|온실|정원|야외\s*(?:석|좌석|테라스|공간|정원|마당|몰|쇼핑)|테라스|(?:^|[^0-9])2\s*[~·\-]\s*3층|(?:^|[^0-9])[23]층\s*(?:규모|전체|좌석|매장|카페|단독)/i;
+const PK_WIDE_SMALL_RE = /작고|작은|좁(?:은|아|고)|소규모|좌석\s*(?:이\s*)?적|테이블\s*\d+\s*[~-]?\s*\d*개뿐|키오스크/;
+function pkWideOk(r) {
+  if (!r) return false;
+  const t = r.t;
+  if (t !== 'thai' && t !== 'west' && t !== 'cafe' && t !== 'amazon' && t !== 'spa' && t !== 'shop') return false;
+  const txt = [r.name, r.feat, r.why, r.menu, r.praw, r.aka].filter(Boolean).join(' ');
+  if (t === 'amazon') {
+    if (r.seat === 'grab') return false;
+    if (r.seat === 'sit') return true;
+    return PK_WIDE_RE.test(txt) && !PK_WIDE_SMALL_RE.test(txt);
+  }
+  if (!PK_WIDE_RE.test(txt)) return false;
+  if (PK_WIDE_SMALL_RE.test(txt) && !/좌석\s*여유|대형|플래그십|복층|정원|온실/.test(txt)) return false;
+  return true;
 }
 /* 지역·검색어·종류만 거른 기준 목록 (메뉴·분위기 필터 전) */
 function pkScopeItems() {
@@ -6257,6 +6321,71 @@ function pkCardMetaHTML(r, km) {
   }
   return meta;
 }
+/* 🌿 같은 브랜드 다른 지점 — PICK 안에 확실히 같은 브랜드가 2곳 이상인 것만 (오탐 금지 · 아마존 빅씨 지점은 Big C 아님) */
+const PK_BRANDS = [
+  { k: 'amazon', re: /caf[eé]\s*amazon|카페\s*아마존/i, types: ['amazon'] },
+  { k: 'roots', re: /^roots\s+at\b/i, types: ['cafe'] },
+  { k: 'karun', re: /karun\s+thai\s+tea/i, types: ['cafe'] },
+  { k: 'mk', re: /\bmk\s+restaurant\b/i, types: ['thai'] },
+  { k: 'blackcanyon', re: /black\s*canyon/i, types: ['thai', 'cafe'] },
+  { k: 'bigc', re: /big\s*c\b|빅씨/i, types: ['shop'] },
+  { k: 'somtum', re: /반\s*쏨땀|반쏨땀|baan\s*somtum/i, types: ['thai'] },
+  { k: 'piccolo', re: /piccolo\s*vicolo/i, types: ['cafe'] },
+  { k: 'healthland', re: /health\s*land/i, types: ['spa'] },
+  { k: 'siamserene', re: /시암\s*세린|siam\s*serene/i, types: ['spa'] }
+];
+const PKBR_OPEN = {};
+function pkBrandOf(r) {
+  if (!r) return null;
+  const n = String(r.name || '');
+  for (let i = 0; i < PK_BRANDS.length; i++) {
+    const b = PK_BRANDS[i];
+    if (b.types.indexOf(r.t) >= 0 && b.re.test(n)) return b;
+  }
+  return null;
+}
+function pkBranchesOf(r) {
+  const b = pkBrandOf(r); if (!b) return null;
+  const others = PICK.filter(function (x) {
+    return x.key !== r.key && !PK_HIDDEN.has(x.key) && b.types.indexOf(x.t) >= 0 && b.re.test(String(x.name || ''));
+  });
+  return others.length ? { b: b, others: others } : null;
+}
+/* 펼침 — 현재 위치(유효 GPS, 없으면 숙소) 가까운 순 · 지점명 · 📍 지역 · 거리 · 시간 · [선택] [Grab 호출] */
+function pkBranchRowsHTML(r) {
+  const info = pkBranchesOf(r); if (!info) return '';
+  const org = recOrigin();
+  const rows = info.others.map(function (x) {
+    return { x: x, km: (x.ll && org && org.ll) ? pkHav(org.ll, x.ll) : null };
+  }).sort(function (a, b) {
+    const ka = a.km == null ? 1e9 : a.km, kb = b.km == null ? 1e9 : b.km;
+    return (ka - kb) || (a.x.name < b.x.name ? -1 : (a.x.name > b.x.name ? 1 : 0));
+  });
+  return rows.map(function (it) {
+    const x = it.x, km = it.km;
+    let meta = '📍 ' + esc(pkAreaName(x));
+    if (km != null && isFinite(km)) {
+      const dt = pkDistTxt(km);
+      meta += ' · ' + esc(dt.d) + ' · ' + esc((km < 1) ? ('도보 ' + dt.w + '분') : ('🛵 ' + bikeMinByKm(km) + '분'));
+    }
+    return '<div class="pkbr-row">' +
+      '<div class="pkbr-info"><span class="pkbr-nm">' + esc(pickDisplayName(x.name)) + '</span>' +
+      '<span class="pkbr-meta" data-nokrw>' + meta + '</span></div>' +
+      '<div class="pkbr-acts">' +
+      '<button type="button" class="pkbr-sel" data-pkadd="' + esc(x.key) + '" aria-label="' + esc(pickDisplayName(x.name) + ' 선택') + '">선택</button>' +
+      (x.ll ? '<a class="pkbr-grab" href="' + esc(grabURL({ o: x })) + '" target="_blank" rel="noopener" data-pkgrab="1" data-to="' + esc(x.name) + '"' + grabAria(x) + '>Grab 호출</a>' : '') +
+      '</div></div>';
+  }).join('');
+}
+function pkBranchHTML(r) {
+  const info = pkBranchesOf(r); if (!info) return '';
+  const open = !!PKBR_OPEN[r.key];
+  const nm = pickDisplayName(r.name);
+  return '<div class="pkbranchwrap' + (open ? ' open' : '') + '">' +
+    '<button type="button" class="pkbranch" data-pkbranch="' + esc(r.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + esc(nm + ' 다른 지점 ' + info.others.length + '곳 ' + (open ? '접기' : '펼치기')) + '">다른 지점 ' + info.others.length + '곳 <i class="pkbr-ar" aria-hidden="true">' + (open ? '▴' : '▾') + '</i></button>' +
+    '<div class="pkbranchlist"' + (open ? '' : ' hidden') + '>' + (open ? pkBranchRowsHTML(r) : '') + '</div>' +
+  '</div>';
+}
 function pkCardHTML(it) {
   const r = it.r, km = it.km;
   const kd = pkKindLabel(r);
@@ -6272,6 +6401,7 @@ function pkCardHTML(it) {
   h += pkCardLocHTML(r, km);
   h += pkCardMidHTML(r);
   h += '</a>';
+  h += pkBranchHTML(r);
   /* 하단 1줄 — 왼쪽 ★ | 오른쪽 [선택(또는 ✓ N일차)] [삭제] [예약 ↗] [Grab 호출] (카드 안쪽 · 길게 누르면 일정 추가) */
   const ad = pkActiveDays(r);
   h += '<div class="pkubar"><div class="pkmeta">' + pkCardRateHTML(r) + '</div><div class="pkacts">' +
@@ -6344,8 +6474,7 @@ function pkListHTML(list) {
   if (!list.length) h += (pkn(PICKST.q) ? pkEmptySearchHTML() : '<div class="pkempty">조건에 맞는 곳이 없어요</div>');
   else if (PICKST.zone === 'all' && !pkn(PICKST.q) && PICKST.sort === 'near') {
     h += pkGrouped(list).map(function (grp) {
-      return '<section class="pk-rgroup" data-pkrg="' + esc(grp.g.k) + '" data-pkrgl="' + esc(grp.g.l) + '">' +
-        '<div class="pk-rlabel" style="--rc:' + esc(grp.g.c) + '"><span class="pk-rlv">' + esc(grp.g.l) + '</span></div>' +
+      return '<section class="pk-rgroup" data-pkrg="' + esc(grp.g.k) + '" data-pkrgl="' + esc(grp.g.l) + '" aria-label="' + esc(grp.g.l) + '">' +
         '<div class="pk-ritems">' + grp.items.map(pkCardHTML).join('') + '</div></section>';
     }).join('');
   } else {
@@ -6388,6 +6517,40 @@ function pkJumpDay(day) {
 }
 function pkAddedToast(day, moved) {
   toastBtn(day + '일차' + (moved ? '로 옮겼어요' : ' 일정에 추가됐어요'), '내 일정 보기', function () { pkJumpDay(day); }, 3800);
+}
+/* ➕ 내 일정 카드 사이 슬림 골라넣기 — 그 일차의 바로 이 자리(인덱스)에 끼워 넣는다 */
+function pkSlotHTML(d, idx, afterKey, beforeKey) {
+  return '<button type="button" class="pkaddline" data-pkview="pick" data-slotday="' + d.n + '" data-slotslot="' + idx +
+    '" data-slotafter="' + esc(afterKey || '') + '" data-slotbefore="' + esc(beforeKey || '') +
+    '" aria-label="' + d.n + '일차 ' + (idx + 1) + '번 자리에 골라넣기"><span class="pkaddline-plus" aria-hidden="true">+</span> 골라넣기</button>';
+}
+/* 슬롯으로 들어온 골라넣기 — [+ 선택] 하면 일차 시트 없이 그 슬롯 자리(인덱스)에 바로 삽입 */
+function pkAddSlot(key) {
+  const sl = PICKST.slot; if (!sl) return;
+  const d = DAYBY[Number(sl.day)], r = PICK_BY[key]; if (!d || !r) return;
+  const pls = pkPlacements(r);
+  if (pls.some(function (p) { return p.day === d.n; })) { toast(d.n + '일차에 이미 ' + r.name); return; }
+  /* 다른 날에 있던 곳이면 그 자리에서 빼고 이 슬롯 자리로 옮긴다 */
+  pls.forEach(function (p) {
+    const x = p.x, oldD = p.day;
+    if (x.kind === 'corr') {
+      const cid = x.corrId || x.o.id;
+      state.corrAdds = (state.corrAdds || []).filter(function (a) { return a.id !== cid; });
+      delete state.alts[cid];
+      if (state.orders[oldD]) state.orders[oldD] = state.orders[oldD].filter(function (k) { return k !== cid; });
+    } else if (x.kind === 'copied') {
+      state.adds = state.adds.filter(function (a) { return a.id !== x.addId; });
+    } else if (x.kind === 'custom') {
+      state.custom = state.custom.filter(function (a) { return a.cid !== x.cid; });
+      saveCustom();
+    } else {
+      delete state.alts[x.o.id];
+      if (state.moves[x.o.id] != null) delete state.moves[x.o.id];
+      if (state.off.indexOf(x.o.id) < 0) state.off.push(x.o.id);
+      if (state.orders[oldD]) state.orders[oldD] = state.orders[oldD].filter(function (k) { return k !== x.o.id; });
+    }
+  });
+  corrSelect(String(d.n), key, sl.after || '', sl.before || '');
 }
 function pkAddToDay(key, day) {
   const r = PICK_BY[key]; const d = DAYBY[Number(day)]; if (!r || !d) return;
@@ -6946,7 +7109,12 @@ function pkGoEntry() {
 }
 /* ⬅ 헤더(내 일정 | 추천 일정 탭 윗줄) 뒤로가기 — 화면마다 한 단계씩 */
 function topBackAct(act) {
-  if (act === 'plan') { PICKST.view = 'plan'; savePick(); render(); pkScrollTop(); return; }
+  if (act === 'plan') { PICKST.slot = null; PICKST.view = 'plan'; savePick(); render(); pkScrollTop(); return; }
+  if (act === 'slotback') {                      /* ➕ 슬롯 골라넣기 → ← 돌아가기: 그 일차 내 일정으로 복귀 */
+    const sl = PICKST.slot; PICKST.slot = null; PICKST.view = 'plan';
+    if (sl && DAYBY[Number(sl.day)]) state.tab = String(sl.day);
+    savePick(); save(); render(); pkScrollTop(); return;
+  }
   if (act === 'pickback') {
     const st = PICKST.step;
     if (st === 'list') {
@@ -6966,9 +7134,11 @@ function topBackAct(act) {
 /* 🔙 헤더 뒤로가기 상태 — 화면(추천/골라넣기 하위 화면)에만 표시, 내 일정에서는 숨김 */
 function topNavInfo() {
   if (PICKST.view === 'pick') {
+    const baseCtx = PICKST.step === 'entry' ? '골라넣기' : (PICKST.step === 'zone' ? '지역 선택' : (PICKST.step === 'cat' ? '종류 선택' : pkCatMeta(PICKST.cat || 'all').l));
+    /* ➕ 슬롯 골라넣기면 어느 단계에서든 ← 돌아가기 한 번으로 그 일차로 */
+    if (PICKST.slot) return { label: '← 돌아가기', act: 'slotback', ctx: (DAYBY[Number(PICKST.slot.day)] ? PICKST.slot.day + '일차 · ' : '') + baseCtx };
     if (PICKST.step === 'entry') return { label: '← 내 일정으로', act: 'plan', ctx: '골라넣기' };
-    const ctx = PICKST.step === 'zone' ? '지역 선택' : (PICKST.step === 'cat' ? '종류 선택' : pkCatMeta(PICKST.cat || 'all').l);
-    return { label: '← 돌아가기', act: 'pickback', ctx: ctx };
+    return { label: '← 돌아가기', act: 'pickback', ctx: baseCtx };
   }
   if (PICKST.view === 'rec' && RECST.step !== 'mood') {
     const mm = recMoodMeta(RECST.mood) || { n: '' };
@@ -7594,7 +7764,9 @@ function render() {
   renderTopNav();
   const vt = document.getElementById('vTabs');
   if (vt) Array.prototype.forEach.call(vt.querySelectorAll('button'), b => {
-    const on = b.getAttribute('data-pkview') === (PICKST.view === 'rec' ? 'rec' : 'plan');
+    /* 🧭 골라넣기 중에는 내 일정·추천 일정 둘 다 중립(비활성) — 각 탭은 그 화면에서만 켜진다 */
+    const cur = PICKST.view === 'rec' ? 'rec' : (PICKST.view === 'pick' ? '' : 'plan');
+    const on = b.getAttribute('data-pkview') === cur;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
   const view = document.getElementById('view');
@@ -8205,13 +8377,18 @@ document.addEventListener('click', e => {
   if (pkv) {
     const v = pkv.getAttribute('data-pkview');
     if (v === 'pick') {
+      const sd = pkv.getAttribute('data-slotday');
+      /* ➕ 내 일정 카드 사이 슬림 배너로 들어온 경우 — 일차·자리(앞뒤 카드 키)를 기억한다 */
+      PICKST.slot = sd ? { day: Number(sd), after: pkv.getAttribute('data-slotafter') || '', before: pkv.getAttribute('data-slotbefore') || '' } : null;
       PICKST.view = 'pick';
       PICKST.step = 'entry'; PICKST.zone = 'all'; PICKST.zones = []; PICKST.useMe = false; PICKST.cat = 'all'; PICKST.sub = 'all'; PICKST.mcat = 'all'; PICKST.vibe = 'all'; PICKST.q = '';
       savePick(); render(); pkScrollTop();
-    } else if (v !== PICKST.view) {
+    } else if (v !== PICKST.view || PICKST.slot) {
+      const wasSlot = PICKST.slot; PICKST.slot = null;
+      if (v === 'plan' && wasSlot && DAYBY[Number(wasSlot.day)]) state.tab = String(wasSlot.day);
       PICKST.view = v;
       if (v === 'rec') { RECST.step = 'mood'; RECST.mood = ''; RECST.kind = ''; RECST.open = ''; }   /* 추천 탭에 들어오면 늘 Step 1(분위기)부터 */
-      savePick(); render(); pkScrollTop();
+      savePick(); save(); render(); pkScrollTop();
     }
     return;
   }
@@ -8361,8 +8538,34 @@ document.addEventListener('click', e => {
   /* 📅 골라보기 카드 `＋ 일정에 추가` → 7일차 고르기 시트 (카드 본문 <a> 는 그대로 구글 지도) */
   const pkqa = e.target.closest ? e.target.closest('[data-pkqadd]') : null;
   if (pkqa) { e.preventDefault(); e.stopPropagation(); closeOvPop(); openPkSheetManual(PICKST.q); return; }
+  /* 🌿 다른 지점 N곳 ▾ — 펼치기/접기 (펼칠 때만 지점 목록을 그린다) */
+  const pkbr = e.target.closest ? e.target.closest('[data-pkbranch]') : null;
+  if (pkbr) {
+    e.preventDefault(); e.stopPropagation(); closeOvPop();
+    const kb = pkbr.getAttribute('data-pkbranch');
+    const wrap = pkbr.closest('.pkbranchwrap');
+    const list = wrap ? wrap.querySelector('.pkbranchlist') : null;
+    const open = !PKBR_OPEN[kb];
+    if (open) PKBR_OPEN[kb] = 1; else delete PKBR_OPEN[kb];
+    if (list && open && !list.innerHTML) list.innerHTML = pkBranchRowsHTML(PICK_BY[kb]);
+    if (list) list.hidden = !open;
+    if (wrap) wrap.classList.toggle('open', open);
+    pkbr.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const ar = pkbr.querySelector('.pkbr-ar'); if (ar) ar.textContent = open ? '▴' : '▾';
+    return;
+  }
   const pka = e.target.closest ? e.target.closest('[data-pkadd]') : null;
-  if (pka) { e.preventDefault(); e.stopPropagation(); closeOvPop(); openPkSheet(pka.getAttribute('data-pkadd')); return; }
+  if (pka) {
+    e.preventDefault(); e.stopPropagation(); closeOvPop();
+    const keyA = pka.getAttribute('data-pkadd');
+    /* ➕ 슬롯 골라넣기 중 — 일차 시트 없이 그 일차의 그 자리에 바로 삽입 (이미 그 날 있으면 시트로) */
+    if (PICKST.view === 'pick' && PICKST.slot) {
+      const rA = PICK_BY[keyA], dA = DAYBY[Number(PICKST.slot.day)];
+      if (rA && dA && pkActiveDays(rA).indexOf(dA.n) >= 0) { openPkSheet(keyA); return; }
+      pkAddSlot(keyA); return;
+    }
+    openPkSheet(keyA); return;
+  }
   const pkdl = e.target.closest ? e.target.closest('[data-pkdel]') : null;
   if (pkdl) { e.preventDefault(); e.stopPropagation(); pkHidePlace(pkdl.getAttribute('data-pkdel')); return; }
   const pkrst = e.target.closest ? e.target.closest('[data-pkrestore]') : null;
