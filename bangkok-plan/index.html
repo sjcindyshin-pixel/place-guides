@@ -1787,6 +1787,12 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
    2026-12-28 v8.9.1 — 후보 1·2·3… 거리·시간 = 묶음 바로 앞 직전 일정 기준 (모든 후보 같은 출발점)
    · title·aria-label: 직전 일정(<이름>) 기준 · 작은 회색 라벨 .goprev(직전 일정 기준) · 알약 개수·크기 그대로
    ================================================================ */
+/* ================================================================
+   2026-12-28 v8.9.2 — 후보 1·2·3… 카드 거리 탭(구글 지도) = 표시 기준과 같은 직전 일정 출발
+   · usePrev(직전 일정 기준) 카드만 mapUrl 에 &origin=dayMapOriginQ(prevGroup) 추가 (이름 없음·깨짐 → ll.join(','))
+   · 단독 카드·앞 일정 없는 첫 후보 묶음은 v8.5 그대로 origin 생략(내 위치 → 목적지)
+   · 그랩 호출·거리 계산·후보 접기·효율 동선 등 기존 기능 무수정
+   ================================================================ */
 
 </style>
 <script>
@@ -5690,8 +5696,20 @@ function goDistHTML(o, prevFormal, forcePrev, prevGroup) {
   const fromQ = dayMapOriginQ(fromRef);
   const toQ = gmapQOf(o);
   /* v8.5 — origin 생략(내 위치 → 목적지). 예전엔 이전 일정(Roots at Saladaeng 등)을 origin 으로 넘겨
-     탭하면 내 위치가 아니라 이전 일정 출발로 열렸다. fromQ 는 제목·aria 표시에만 쓴다. */
-  const mapUrl = toQ ? ('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(toQ) + '&travelmode=driving') : '';
+     탭하면 내 위치가 아니라 이전 일정 출발로 열렸다. fromQ 는 제목·aria 표시에만 쓴다.
+     🧭 v8.9.2 — 예외: 후보 1·2·3… 카드(usePrev)는 거리·시간을 잰 직전 일정 좌표와 같은 출발지를 구글 지도 origin 으로 넘긴다.
+     · 출발지 값 = dayMapOriginQ(prevGroup) (gmapQOf 와 같은 정제 규칙 — 괄호 한글 설명 제거·Bangkok 보탬)
+     · 이름이 없거나 깨진 경우(미확인 등)에만 좌표 ll.join(',') 폴백
+     · 일반 단독 카드(내 위치 기준 표시)와 앞 일정 없는 첫 후보 묶음(locOrigin 폴백)은 v8.5 그대로 origin 생략 → 내 위치 → 목적지 */
+  let prevOriginQ = '';
+  if (usePrev) {
+    const pnm = String((prevGroup.o && prevGroup.o.name) || '').trim();
+    const pq = gmapQOf(prevGroup.o);
+    if (pnm && !/미확인/.test(pnm) && pq && /[A-Za-z0-9\u00C0-\u024F\u0E00-\u0E7F\uAC00-\uD7A3]/.test(pnm)) prevOriginQ = dayMapOriginQ(prevGroup) || pq;
+    if (!prevOriginQ) prevOriginQ = llOf(prevGroup.o).join(',');
+  }
+  const mapUrl = toQ ? ('https://www.google.com/maps/dir/?api=1' + (prevOriginQ ? '&origin=' + encodeURIComponent(prevOriginQ) : '') +
+    '&destination=' + encodeURIComponent(toQ) + '&travelmode=driving') : '';
   const fromNm = fromO ? String(fromO.name || '') : '';
   const prevTxt = usePrev ? ('직전 일정(' + fromNm + ') 기준') : '';
   const kmPill = mapUrl
