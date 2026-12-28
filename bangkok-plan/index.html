@@ -1645,6 +1645,29 @@ body[data-pv=pick][data-pstep=entry] .top{display:none}
 body[data-pv=rec][data-rsub="1"] .top1,body[data-pv=rec][data-rsub="1"] #vTabs{display:none}
 body[data-pv=pick] .topnav,body[data-pv=rec][data-rsub="1"] .topnav{padding-top:10px;padding-bottom:8px}
 body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
+
+/* ================================================================
+   🧭 효율 동선 (v8.6) — 권역 칩 · 요약 1줄 · 일차 선택/적용 · 역할 라벨 카드
+   ================================================================ */
+.eff-zone-row{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;margin:0 -12px;padding:2px 12px 6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}
+.eff-zone-row::-webkit-scrollbar{display:none}
+.eff-zone-row .pkbchip{flex:0 0 auto;height:34px;padding:0 12px;font-size:calc(13.5px*min(var(--fs),1.14))}
+.eff-zone-row .pkbchip.on{background:#e86f5a;border-color:#e86f5a;color:#fff;font-weight:800;box-shadow:0 2px 6px rgba(232,111,90,.28)}
+.eff-sum{display:flex;align-items:center;gap:5px;margin:1px 2px 0;min-width:0;flex-wrap:nowrap}
+.eff-sum .eff-st{flex:1 1 auto;min-width:0;font-size:calc(13.5px*min(var(--fs),1.14));font-weight:800;letter-spacing:-.25px;line-height:1.3;color:#2b303a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eff-sum .eff-st b{font-family:'DM Sans','Pretendard',sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+.eff-sh{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 10px;border-radius:999px;border:1px solid #f3c9b3;background:#fff;color:#b84733;font:inherit;font-size:calc(12px*min(var(--fs),1.13));font-weight:800;letter-spacing:-.2px;line-height:1.1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.eff-sh:active{background:#fdf0ec}
+.eff-apply{display:flex;align-items:center;gap:6px;margin:7px 0 10px;min-width:0}
+.eff-dayselw{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center}
+.eff-daysel{appearance:none;-webkit-appearance:none;width:100%;min-width:0;height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#2b303a;font:inherit;font-size:calc(14px*min(var(--fs),1.16));font-weight:800;letter-spacing:-.2px;padding:0 28px 0 10px;line-height:1.2;text-overflow:ellipsis;cursor:pointer}
+.eff-ar{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:12px;color:#6b7280;font-weight:800;line-height:1}
+.eff-applyb{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 14px;border:1px solid #e86f5a;border-radius:12px;background:#e86f5a;color:#fff;font:inherit;font-size:calc(14px*min(var(--fs),1.16));font-weight:800;letter-spacing:-.25px;line-height:1.1;white-space:nowrap;box-shadow:0 4px 12px -6px rgba(232,111,90,.6);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.eff-applyb:active{background:#d95f4b}
+.effrole{display:flex;align-items:center;gap:5px;margin:1px 0 3px;min-width:0}
+.effrlb{display:inline-flex;align-items:center;font-size:calc(11.5px*min(var(--fs),1.15));font-weight:900;letter-spacing:-.1px;line-height:1.35;padding:1px 8px;border-radius:999px;background:#fdeee4;border:1px solid #f2c2a4;color:#a2451f;white-space:nowrap}
+.effalt{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 9px;border-radius:12px;border:1px solid #f8d5ca;background:#fff0eb;color:#b84733;font:inherit;font-size:calc(12.5px*min(var(--fs),1.2));font-weight:800;letter-spacing:-.2px;line-height:1.15;white-space:nowrap;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.effalt:active{background:#ffe6dd}
 </style>
 <script>
 /* 🔠 글자 크기 — 첫 화면을 그리기 전에 저장된 배율을 먼저 적용해 깜빡임을 막는다 */
@@ -1662,7 +1685,7 @@ try{var _fsN=parseFloat(localStorage.getItem('bangkok_plan_font'));if(_fsN>=0.8&
   <div class="topnav" id="topNav" hidden><button type="button" class="pkback" id="topBack">← 돌아가기</button><span class="topnav-c" id="topNavCtx"></span></div>
   <div class="vtabs" id="vTabs">
     <button type="button" id="tabPlan" data-pkview="plan">내 일정</button>
-    <button type="button" id="tabRec" data-pkview="rec">추천 일정</button>
+    <button type="button" id="tabRec" data-pkview="rec">효율 동선</button>
   </div>
   <div class="top2">
     <div class="tot conf" id="totConf" title="지난 일정·다녀온 항목의 실제 발생 비용"><span class="tbdg">기 사용비용</span><b id="tConf">฿0</b><span id="tConfK">(₩0)</span></div>
@@ -1798,6 +1821,11 @@ try{var _fsN=parseFloat(localStorage.getItem('bangkok_plan_font'));if(_fsN>=0.8&
 <!-- 📍 출발 위치 고르기 (일정 탭의 📍 내 위치 칩) -->
 <div class="sheet gosheet" id="goOriginSheet" data-noswipe>
   <div class="in" id="goOriginIn"></div>
+</div>
+
+<!-- 🧭 효율 동선 `[N일차에 적용]` 확인 바텀시트 (v8.6 · 새로 채우기 / 기존 아래에 추가 / 취소) -->
+<div class="sheet dfill effsheet" id="effSheet" data-noswipe>
+  <div class="in" id="effIn"></div>
 </div>
 
 <script>
@@ -7958,10 +7986,6 @@ function topNavInfo() {
     if (PICKST.step === 'entry') return { label: '← 내 일정으로', act: 'plan', ctx: '골라넣기' };
     return { label: '← 돌아가기', act: 'pickback', ctx: baseCtx };
   }
-  if (PICKST.view === 'rec' && RECST.step !== 'mood') {
-    const mm = recMoodMeta(RECST.mood) || { n: '' };
-    return { label: '← 돌아가기', act: 'recback', ctx: RECST.step === 'kind' ? (mm.n ? mm.n + ' · 종류' : '') : mm.n };
-  }
   return null;
 }
 function renderTopNav() {
@@ -8474,13 +8498,557 @@ function recStopHTML(s, k) {
   h += '</div></div>';
   return h;
 }
-function recHTML() {
-  if (RECST.step === 'kind' && RECST.mood && recMoodMeta(RECST.mood)) return recStepKindHTML();
-  if (RECST.step === 'list' && RECST.mood === 'morning') return recMorningHTML();
-  if (RECST.step === 'list' && RECST.mood === 'rec') return recPickMergedHTML();
-  if (RECST.step === 'list' && RECST.mood && RECST.kind && recMoodMeta(RECST.mood)) return recStepListHTML();
-  return recStepMoodHTML();
+function recHTML() { return effHTML(); }   /* 🧭 v8.6 — 추천 일정 테마 동그라미 화면 → 효율 동선 탭 */
+/* ====================================================================
+   🧭 효율 동선 (v8.6 · 2026-12-28) — 지현 님 '저장 장소'만으로 권역별 하루 최적 코스 자동 계산
+   · 데이터: PICK 중 isNewRec(피클 추천 신규 12곳) 제외 · 숨김/삭제(PK_HIDDEN) 제외 ·
+     CLOSED_PERMANENTLY/CLOSED_TEMPORARILY·좌표/지도 없는 곳 제외 · 같은 CID·지도·이름 중복 제외
+   · 선택한 일차 요일(dow) 휴무·폐업·'방문 전 확인' 장소는 기본 코스에서 자동 제외
+   · 여행 리듬: 아침 카페(오전 오픈) → 점심 → 카페·구경·쇼핑(오후) → 마사지 → 저녁 → 바(야간)
+     (권역에 없는 역할은 건너뛰고 5~6곳)
+   · 점수 = 평점·1·2순위 보너스 − 이전 정거장/권역 중심 거리(haversine) − 다른 날 중복 패널티
+   · 순서: nearest-neighbor 그리디 → 2-opt(역할 시간 창·영업시간을 지키는 범위에서 구간 뒤집기)
+   · ↻ 다른 조합: 같은 권역·요일 후보로 만든 '중복 없는 조합 덱'을 차례로
+   · 다른 곳: 그 역할의 다음 후보로 교체 · + 추가: 이 장소만 선택 일차에 추가
+   · [N일차에 적용] → 확인 바텀시트(새로 채우기 / 기존 아래에 추가 / 취소) → planSyncPush(true,{quiet:true})
+   ==================================================================== */
+const EFF_GPS_KEY = '__gps__';
+const EFF_ZONES = [
+  { k: 'thonglor_ekamai', n: '통로·에까마이', zs: ['stay', 'ekamai'] },
+  { k: 'phromphong_asok', n: '프롬폰·아속', zs: ['phromphong', 'asok'] },
+  { k: 'siam_lumphini', n: '시암·룸피니·실롬', zs: ['siam', 'lumphini'] },
+  { k: 'old', n: '올드타운·송왓', zs: ['old'] },
+  { k: 'iconsiam', n: '아이콘시암·리버사이드', zs: ['iconsiam'] },
+  { k: 'ari', n: '아리·짜뚜짝', zs: ['ari'] }
+];
+const EFF_SLOTS = [
+  { k: 'morning',   label: '아침',   types: ['cafe', 'amazon'], at: 9 * 60 + 30,   hi: 11 * 60 + 30 },
+  { k: 'lunch',     label: '점심',   types: ['thai', 'west'],   at: 12 * 60,        hi: 13 * 60 + 30 },
+  { k: 'afternoon', label: '오후',   types: ['cafe', 'amazon', 'shop', 'sight'], at: 14 * 60 + 30, hi: 18 * 60 },
+  { k: 'spa',       label: '마사지', types: ['spa'],            at: 16 * 60 + 30,   hi: 19 * 60 + 30 },
+  { k: 'dinner',    label: '저녁',   types: ['thai', 'west'],   at: 18 * 60 + 30,   hi: 21 * 60 },
+  { k: 'night',     label: '밤',     types: ['bar'],            at: 20 * 60 + 30,   hi: 23 * 60 }
+];
+const EFF_TYPES = ['thai', 'west', 'cafe', 'amazon', 'spa', 'bar', 'shop', 'sight'];
+let EFFST = { zone: '', day: 0, decks: {}, courses: {}, round: 0, sheet: null };
+
+function effRoleOk(r, sl, dow) {
+  if (!r || EFF_TYPES.indexOf(r.t) < 0) return false;
+  if (sl.types.indexOf(r.t) < 0) return false;
+  if (dayFillClosedOn(r, dow)) return false;            /* 숨김·폐업·좌표없음·요일 휴무·휴무 표기 */
+  if (!dayFillOpenAt(r, dow, sl.at)) return false;      /* 역할 시각에 영업 중 */
+  return true;
 }
+function effExcluded(r) {
+  if (!r || !r.ll || !r.map) return true;
+  if (r.isNewRec) return true;                          /* 📌 피클 추천 신규 12곳 제외 */
+  if (PK_HIDDEN.has(r.key)) return true;
+  if (r.bs === 'CLOSED_PERMANENTLY' || r.bs === 'CLOSED_TEMPORARILY') return true;
+  if (EFF_TYPES.indexOf(r.t) < 0) return true;
+  const txt = [r.name, r.menu, r.feat, r.why, r.praw].join(' ');
+  if (/지역\s*핀|교통\s*거점|숙소\s*(?:거점|복귀)|복귀해|불꽃놀이/.test(txt)) return true;   /* 자리표시·연말 불꽃놀이 이벤트 제외 */
+  if (/휴무\s*표기|방문\s*전\s*확인|폐업/.test(String(r.hours || '') + ' ' + String(r.bsnote || ''))) return true;
+  return false;
+}
+function effPool() {
+  const out = [], seen = {};
+  PICK.forEach(function (r) {
+    if (effExcluded(r)) return;
+    const cid = String(r.cid || '').trim();
+    if (cid) { if (seen['c:' + cid]) return; seen['c:' + cid] = 1; }
+    const mm = String(r.map || '').match(/[?&]cid=(\d+)/);
+    if (mm) { if (seen['m:' + mm[1]]) return; seen['m:' + mm[1]] = 1; }
+    if (seen['n:' + r.key]) return; seen['n:' + r.key] = 1;
+    out.push(r);
+  });
+  return out;
+}
+function effRoleCount(pool, dow) {
+  let n = 0;
+  EFF_SLOTS.forEach(function (sl) {
+    for (let i = 0; i < pool.length; i++) if (effRoleOk(pool[i], sl, dow)) { n++; break; }
+  });
+  return n;
+}
+function effZones(dow) {
+  const base = effPool(), out = [];
+  EFF_ZONES.forEach(function (z) {
+    const pool = base.filter(function (r) { return z.zs.indexOf(r.zone) >= 0; });
+    if (effRoleCount(pool, dow) >= 5) out.push({ k: z.k, n: z.n });
+  });
+  return out;
+}
+function effGpsLL() {
+  const g = PICKST.geo;
+  if (!Array.isArray(g) || g.length !== 2 || !isFinite(g[0]) || !isFinite(g[1])) return null;
+  if (g[0] < 13.3 || g[0] > 14.2 || g[1] < 100.2 || g[1] > 100.9) return null;   /* 방콕 밖 GPS(한국 등)는 내 위치 코스에서 제외 */
+  return [Number(g[0]), Number(g[1])];
+}
+function effCtx(zk, dayN) {
+  const d = DAYBY[Number(dayN)];
+  if (!d) return null;
+  const dow = Number(d.dow), base = effPool();
+  let pool = null, origin = null, name = '', isGps = false;
+  if (zk === EFF_GPS_KEY) {
+    const g = effGpsLL(); if (!g) return null;
+    isGps = true; origin = g; name = '지금 내 위치 출발';
+    const radii = [2.2, 3.0, 4.0, 5.5, 8.0];
+    for (let i = 0; i < radii.length; i++) {
+      const cand = base.filter(function (r) { return pkHav(g, r.ll) <= radii[i]; });
+      pool = cand;
+      if (effRoleCount(cand, dow) >= 5) break;
+    }
+    if (!pool || effRoleCount(pool, dow) < 4) return null;
+    if (pool.length > 80) {
+      const near80 = pool.map(function (r) { return { r: r, km: pkHav(g, r.ll) }; })
+        .sort(function (a, b) { return a.km - b.km; })
+        .slice(0, 80).map(function (x) { return x.r; });
+      if (effRoleCount(near80, dow) >= 5) pool = near80;
+    }
+  } else {
+    const z = EFF_ZONES.filter(function (x) { return x.k === zk; })[0];
+    if (!z) return null;
+    pool = base.filter(function (r) { return z.zs.indexOf(r.zone) >= 0; });
+    name = z.n;
+    let la = 0, ln = 0;
+    pool.forEach(function (r) { la += r.ll[0]; ln += r.ll[1]; });
+    origin = pool.length ? [la / pool.length, ln / pool.length] : REC_STAY.slice();
+  }
+  if (!pool.length) return null;
+  const other = {};
+  DAYS.forEach(function (dd) {
+    if (dd.n === Number(dayN)) return;
+    dayItems(dd).forEach(function (x) { if (x.o) other[pkn(x.o.name)] = 1; });
+  });
+  return { key: zk, name: name, dayN: Number(dayN), dow: dow, origin: origin, pool: pool, otherDays: other, isGps: isGps };
+}
+function effDurOf(r) { return corrDurFor(r && r.t); }
+function effLegMinNum(km) { return km < 1 ? pkDistTxt(km).w : bikeMinByKm(km); }
+function effLegMinTxt(km) { return km < 1 ? ('도보 ' + pkDistTxt(km).w + '분') : ('🛵 ' + bikeMinByKm(km) + '분'); }
+/* 코스 시뮬레이션 — 역할 시각(at)보다 일찍 출발하지 않고, 이동(haversine→도보/오토바이 분)을 더해
+   각 정거장 도착 시각·거리·이동분을 계산. strict 면 역할 마감(hi)·영업시간(dayFillOpenAt)을 검사한다. */
+function effSim(stops, origin, dow, strict) {
+  let t = 9 * 60, prev = origin, km = 0, mins = 0, ok = true;
+  const seq = [];
+  stops.forEach(function (st) {
+    const r = st.r, sl = st.sl;
+    const leg = pkHav(prev, r.ll);
+    const legMin = effLegMinNum(leg);
+    km += leg; mins += legMin;
+    t += legMin;
+    if (t < sl.at) t = sl.at;
+    if (strict !== false) {
+      if (t > sl.hi) ok = false;
+      if (!dayFillOpenAt(r, dow, t)) ok = false;
+    }
+    seq.push({ r: r, sl: sl, legKm: leg, legMin: legMin, at: t });
+    t += effDurOf(r);
+    prev = r.ll;
+  });
+  return { ok: ok, km: km, mins: mins, seq: seq };
+}
+/* 2-opt — 구간 [i..j]을 뒤집는 모든 경우를 재보고, 아침(첫)·밤(마지막) 자리를 지키면서
+   시간 창·영업시간을 만족하고 총 이동거리가 줄어드는 뒤집기만 받아들인다 */
+function effTwoOpt(stops, origin, dow) {
+  let cur = stops.map(function (st) { return { r: st.r, sl: st.sl }; });
+  let best = effSim(cur, origin, dow);
+  let improved = true, guard = 0;
+  while (improved && guard++ < 12) {
+    improved = false;
+    for (let i = 0; i < cur.length - 1; i++) {
+      for (let j = i + 1; j < cur.length; j++) {
+        if (i === 0 && cur[0].sl.k === 'morning') continue;                        /* 아침은 첫 자리 고정 */
+        if (j === cur.length - 1 && cur[cur.length - 1].sl.k === 'night') continue; /* 밤은 끝 자리 고정 */
+        const cand = cur.slice(0, i).concat(cur.slice(i, j + 1).reverse(), cur.slice(j + 1));
+        const sim = effSim(cand, origin, dow);
+        if (!sim.ok) continue;
+        if (sim.km < best.km - 1e-9) { cur = cand; best = sim; improved = true; }
+      }
+    }
+  }
+  return cur;
+}
+function effScore(r, sl, prevLL, origin, otherDays, prevType) {
+  const rate = parseFloat(r.rate) || 3.8;
+  let s = rate * 1.6;
+  if (r.star === 1) s += 1.0; else if (r.star === 2) s += 0.25;
+  s -= pkHav(prevLL, r.ll) * (sl.k === 'morning' ? 0.55 : 0.9);
+  s -= pkHav(origin, r.ll) * 0.35;
+  if (otherDays && otherDays[r.key]) s -= 2.2;               /* 다른 날 이미 일정에 있는 곳은 살짝 피한다 */
+  if (sl.k === 'morning' && r.t === 'amazon') s -= 0.9;
+  if (sl.k === 'afternoon' && (r.t === 'shop' || r.t === 'sight')) s += 0.25;
+  if (sl.k === 'dinner' && prevType && r.t === prevType) s -= 0.35;
+  if (!r.rate) s -= 0.8;
+  return s;
+}
+function effRng(seedStr) {
+  let h = 2166136261;
+  const s = String(seedStr || '');
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return function () {
+    h += 0x6D2B79F5;
+    let t = h;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function effCloneCourse(c) {
+  return { key: c.key, name: c.name, dayN: c.dayN, dow: c.dow, origin: c.origin.slice(), isGps: c.isGps,
+    stops: c.stops.map(function (s) { return { r: s.r, sl: s.sl, legKm: s.legKm, legMin: s.legMin, at: s.at }; }),
+    km: c.km, mins: c.mins, sig: c.sig };
+}
+function effCompose(ctx, rng, mode) {
+  const dow = ctx.dow, used = {};
+  let prevLL = ctx.origin, prevType = '';
+  const picked = [];
+  for (let s = 0; s < EFF_SLOTS.length; s++) {
+    const sl = EFF_SLOTS[s];
+    const cands = ctx.pool.filter(function (r) { return !used[r.key] && effRoleOk(r, sl, dow); });
+    if (!cands.length) continue;
+    let pick = null;
+    if (mode === 'best') {
+      let bs = -1e9;
+      cands.forEach(function (r) {
+        const sc = effScore(r, sl, prevLL, ctx.origin, ctx.otherDays, prevType);
+        if (sc > bs + 1e-12 || (Math.abs(sc - bs) <= 1e-12 && pick && r.name < pick.name)) { bs = sc; pick = r; }
+      });
+    } else {
+      const ranked = cands.map(function (r) {
+        return { r: r, sc: effScore(r, sl, prevLL, ctx.origin, ctx.otherDays, prevType) + (rng() - 0.5) * 2.4 };
+      }).sort(function (a, b) { return (b.sc - a.sc) || (a.r.name < b.r.name ? -1 : 1); });
+      const K = Math.min(ranked.length, 4), ws = [0.5, 0.25, 0.15, 0.10];
+      let sum = 0; for (let q = 0; q < K; q++) sum += ws[q];
+      let rv = rng() * sum, qi = 0;
+      for (; qi < K - 1; qi++) { rv -= ws[qi]; if (rv <= 0) break; }
+      pick = ranked[qi].r;
+    }
+    if (!pick) continue;
+    used[pick.key] = 1;
+    picked.push({ r: pick, sl: sl });
+    prevLL = pick.ll; prevType = pick.t;
+  }
+  if (picked.length < 4) return null;
+  const seq = effTwoOpt(picked, ctx.origin, dow);
+  let sim = effSim(seq, ctx.origin, dow);
+  if (!sim.ok) sim = effSim(seq, ctx.origin, dow, false);   /* 안전 폴백: 시간 창 검사 없이 시각만 */
+  return { key: ctx.key, name: ctx.name, dayN: ctx.dayN, dow: dow, origin: ctx.origin.slice(), isGps: ctx.isGps,
+    stops: sim.seq, km: sim.km, mins: sim.mins, sig: sim.seq.map(function (s) { return s.r.key; }).join('>') };
+}
+function effKey() { return EFFST.zone + '|' + EFFST.day; }
+function effMakeDeck(ctx, avoidSig) {
+  const list = [], sigs = {};
+  const best = effCompose(ctx, null, 'best');
+  if (best) { list.push(best); sigs[best.sig] = 1; }
+  for (let i = 1; i < 8; i++) {
+    let made = null;
+    for (let t = 0; t < 14 && !made; t++) {
+      const rng = effRng(ctx.key + '|' + ctx.dayN + '|' + EFFST.round + '|' + i + '|' + t);
+      const c = effCompose(ctx, rng, 'vary');
+      if (c && !sigs[c.sig] && c.sig !== avoidSig) made = c;
+    }
+    if (made) { list.push(made); sigs[made.sig] = 1; }
+  }
+  return list;
+}
+function effDeckObj(key) {
+  if (!EFFST.decks[key]) {
+    const ctx = effCtx(EFFST.zone, EFFST.day);
+    const list = ctx ? effMakeDeck(ctx, '') : [];
+    EFFST.decks[key] = { list: list, i: 0 };
+    if (list.length) EFFST.courses[key] = effCloneCourse(list[0]);
+  }
+  return EFFST.decks[key];
+}
+function effCurrent() {
+  const key = effKey();
+  const deck = effDeckObj(key);
+  if (!EFFST.courses[key] && deck.list.length) EFFST.courses[key] = effCloneCourse(deck.list[deck.i] || deck.list[0]);
+  return EFFST.courses[key] || null;
+}
+function effDayNow() {
+  let dn = Number(EFFST.day);
+  if (!DAYBY[dn]) {
+    const td = todayDay();
+    dn = (td >= 1 && td <= 7) ? td : DAYS[0].n;
+    EFFST.day = dn;
+  }
+  return dn;
+}
+function effEnter() {
+  const td = todayDay();
+  const stn = Number(state.tab);
+  let dn = (state.tab !== 'all' && DAYBY[stn] && td >= 1 && td <= 7 && stn >= td) ? stn : ((td >= 1 && td <= 7) ? td : DAYS[0].n);
+  EFFST.day = dn; state.tab = String(dn);
+  EFFST.decks = {}; EFFST.courses = {};   /* 탭에 들어올 때마다 최신 저장 장소·일정으로 새로 계산 */
+}
+function effChooseZone(zones, dayN) {
+  const gpsOk = !!effGpsLL();
+  let zk = EFFST.zone;
+  if (zk === EFF_GPS_KEY && !gpsOk) zk = '';
+  if (zk && zk !== EFF_GPS_KEY && !zones.some(function (z) { return z.k === zk; })) zk = '';
+  if (!zk) {
+    if (gpsOk && effCtx(EFF_GPS_KEY, dayN)) zk = EFF_GPS_KEY;
+    else zk = zones.length ? zones[0].k : '';
+  }
+  return zk;
+}
+/* 📍 위치 알약 — [📍 지역] [거리 km(구글 지도 길찾기 · origin 없음 = 내 위치→목적지)] [🛵/도보 분(Grab)] */
+function effLocHTML(r, legKm, idx) {
+  const a = pkAreaName(r);
+  const dt = pkDistTxt(legKm);
+  const tm = effLegMinTxt(legKm);
+  const toQ = gmapQOf(r);
+  const mapUrl = toQ ? ('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(toQ) + '&travelmode=driving') : '';
+  const lt = idx === 0 ? '출발지에서 직선 ' : '이전 정거장에서 직선 ';
+  let h = '<div class="ploc">';   /* 내 일정 카드와 같은 알약 크기(.rb·.godist 공통) */
+  if (a) h += '<span class="rb">📍 ' + esc(a) + '</span>';
+  if (mapUrl) h += '<a class="godist gkm" href="' + esc(mapUrl) + '" target="_blank" rel="noopener" data-effmap="1" aria-label="' + esc(r.name + ' 구글 지도 길찾기 · ' + tm) + '" title="' + esc('구글 지도 길찾기 · ' + lt + dt.d) + '">' + esc(dt.d) + '</a>';
+  else h += '<span class="godist gkm" data-nokrw>' + esc(dt.d) + '</span>';
+  h += '<a class="godist godur" href="' + esc(grabURL({ o: r })) + '" target="_blank" rel="noopener" data-pkgrab="1" data-to="' + esc(r.name) + '"' + grabAria(r) + '>' + esc(tm) + '</a>';
+  h += '</div>';
+  return h;
+}
+function effStopHTML(c, i) {
+  const s = c.stops[i], r = s.r, kd = pkKindLabel(r);
+  let h = '<div class="pkw2 effcard" data-effslot="' + i + '" data-effkey="' + esc(r.key) + '">';
+  h += '<div class="pkc"><a class="pkcl" href="' + esc(r.map) + '" target="_blank" rel="noopener">';
+  const gal = pkGalHTML(r);
+  if (gal) h += gal;
+  else if (kd) h += '<div class="pkkin"><span class="pkkind k-' + esc(r.t) + '" aria-hidden="true">' + esc(kd) + '</span></div>';
+  h += '<div class="effrole"><span class="effrlb">' + esc(s.sl.label) + '</span></div>';
+  h += '<div class="pkc1"><span class="pkcn">' + esc(pickDisplayName(r.name)) + bsBadge(r) + '</span></div>';
+  h += '</a>';   /* 알약 안에 <a>가 겹치지 않게 — 사진·역할·장소명만 지도 링크 */
+  h += effLocHTML(r, s.legKm, i);
+  h += pkCardMidHTML(r);
+  h += '<div class="pkubar"><div class="pkmeta">' + pkCardRateHTML(r) + '</div><div class="pkacts">' +
+    '<button type="button" class="pkaddb effadd" data-effaddone="' + i + '" aria-label="' + esc(pickDisplayName(r.name) + ' ' + EFFST.day + '일차에 추가') + '">+ 추가</button>' +
+    '<button type="button" class="effalt" data-effswap="' + i + '" aria-label="' + esc(pickDisplayName(r.name) + ' 다른 곳으로 바꾸기') + '">다른 곳</button>' +
+    '<a class="pkugrab" href="' + esc(grabURL({ o: r })) + '" target="_blank" rel="noopener" data-pkgrab="1" data-to="' + esc(r.name) + '"' + grabAria(r) + '><span class="grbm">Grab 호출</span></a>' +
+    '</div></div>';
+  h += '</div></div>';
+  return h;
+}
+/* 선택한 권역 칩이 가로 스크롤 밖이면 가운데로 — 칩 클릭 후 다시 그려도 고른 칩이 보이게 */
+function effZoneScroll() {
+  try {
+    const row = document.getElementById('effZones');
+    const on = row ? row.querySelector('.effz.on') : null;
+    if (!row || !on) return;
+    const l = on.offsetLeft, w = on.offsetWidth, rw = row.clientWidth;
+    if (l < row.scrollLeft || l + w > row.scrollLeft + rw) row.scrollLeft = Math.max(0, l - (rw - w) / 2);
+  } catch (e) {}
+}
+function effHTML() {
+  const dayN = effDayNow();
+  const d = DAYBY[dayN];
+  const dow = Number(d && d.dow);
+  const zones = effZones(dow);
+  const gpsOk = !!effGpsLL();
+  EFFST.zone = effChooseZone(zones, dayN);
+  const cur = EFFST.zone ? effCurrent() : null;
+  let h = '<div id="viewEff">';
+  /* 권역 칩 — GPS가 있으면 📍 지금 내 위치 출발 먼저, 이어서 유효 권역만 */
+  h += '<div class="eff-zone-row" id="effZones" data-noswipe>';
+  if (gpsOk) h += '<button type="button" class="pkbchip effz' + (EFFST.zone === EFF_GPS_KEY ? ' on' : '') + '" data-effzone="' + EFF_GPS_KEY + '" aria-pressed="' + (EFFST.zone === EFF_GPS_KEY ? 'true' : 'false') + '">📍 지금 내 위치 출발</button>';
+  zones.forEach(function (z) {
+    const on = EFFST.zone === z.k;
+    h += '<button type="button" class="pkbchip effz' + (on ? ' on' : '') + '" data-effzone="' + esc(z.k) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(z.n) + '</button>';
+  });
+  h += '</div>';
+  if (!cur) {
+    h += '<div class="pkempty">표시할 수 있는 저장 장소가 없어요</div></div>';
+    return h;
+  }
+  const kmTxt = (Math.round(cur.km * 10) / 10).toFixed(1);
+  h += '<div class="eff-sum"><span class="eff-st">총 <b>' + cur.stops.length + '</b>곳 · 이동 <b>' + kmTxt + 'km</b> · 약 <b>' + cur.mins + '</b>분</span>' +
+    '<button type="button" class="eff-sh" data-effshuffle="1" aria-label="같은 권역의 다른 조합 보기">↻ 다른 조합</button></div>';
+  h += '<div class="eff-apply"><label class="eff-dayselw"><select id="effDaySel" class="eff-daysel" aria-label="적용할 일차">' +
+    DAYS.map(function (dd) {
+      const td = todayDay();
+      return '<option value="' + dd.n + '"' + (dd.n === dayN ? ' selected' : '') + '>' + dd.n + '일차' + (dd.n === td ? '(오늘)' : '(' + DOW[dd.dow] + ')') + '</option>';
+    }).join('') + '</select><span class="eff-ar" aria-hidden="true">▾</span></label>' +
+    '<button type="button" class="eff-applyb" data-effapply="1">' + dayN + '일차에 적용</button></div>';
+  h += '<div class="pk-rlist" id="effList">' + cur.stops.map(function (s, i) { return effStopHTML(cur, i); }).join('') + '</div>';
+  h += '</div>';
+  return h;
+}
+/* ↻ 다른 조합 — 덱 안 조합은 중복 0, 한 바퀴 돌면 새 덱(직전 조합은 제외) */
+function effShuffle() {
+  const key = effKey();
+  const deck = effDeckObj(key);
+  if (!deck.list.length) return;
+  if (deck.list.length < 2) { toast('이 권역은 다른 조합이 없어요'); return; }
+  if (deck.i + 1 < deck.list.length) {
+    deck.i++;
+  } else {
+    const cur = EFFST.courses[key];
+    const ctx = effCtx(EFFST.zone, EFFST.day);
+    EFFST.round++;
+    const nd = ctx ? effMakeDeck(ctx, cur ? cur.sig : '') : [];
+    if (nd.length > 1) {
+      if (cur && nd[0].sig === cur.sig) nd.push(nd.shift());
+      deck.list = nd; deck.i = 0;
+    } else deck.i = 0;
+  }
+  const c = deck.list[deck.i] || deck.list[0];
+  if (c) EFFST.courses[key] = effCloneCourse(c);
+  render();
+  pkScrollTop();
+}
+/* 다른 곳 — 그 역할(아침·점심·…)의 후보 목록에서 현재 다음 후보로 교체 (같은 역할·요일 영업·isNewRec 0) */
+function effSwap(idx) {
+  const cur = effCurrent(); if (!cur) return;
+  const ctx = effCtx(EFFST.zone, EFFST.day); if (!ctx) return;
+  const st = cur.stops[idx]; if (!st) return;
+  const used = {};
+  cur.stops.forEach(function (x, i) { if (i !== idx) used[x.r.key] = 1; });
+  const all = ctx.pool.filter(function (r) { return !used[r.key] && effRoleOk(r, st.sl, ctx.dow); });
+  if (all.length < 2) { toast('이 역할의 다른 곳이 없어요'); return; }
+  const prevLL = idx === 0 ? ctx.origin : cur.stops[idx - 1].r.ll;
+  const nextLL = (idx + 1 < cur.stops.length) ? cur.stops[idx + 1].r.ll : null;
+  all.sort(function (a, b) {
+    const sa = effScore(a, st.sl, prevLL, ctx.origin, ctx.otherDays, '') - (nextLL ? pkHav(a.ll, nextLL) * 0.5 : 0);
+    const sb = effScore(b, st.sl, prevLL, ctx.origin, ctx.otherDays, '') - (nextLL ? pkHav(b.ll, nextLL) * 0.5 : 0);
+    return (sb - sa) || (a.name < b.name ? -1 : 1);
+  });
+  const at = all.findIndex(function (r) { return r.key === st.r.key; });
+  const nxt = all[(at + 1) % all.length];
+  if (!nxt || nxt.key === st.r.key) return;
+  const picked = cur.stops.map(function (x, i) { return { r: i === idx ? nxt : x.r, sl: x.sl }; });
+  const seq = effTwoOpt(picked, ctx.origin, ctx.dow);
+  let sim = effSim(seq, ctx.origin, ctx.dow);
+  if (!sim.ok) sim = effSim(seq, ctx.origin, ctx.dow, false);
+  cur.stops = sim.seq; cur.km = sim.km; cur.mins = sim.mins;
+  cur.sig = sim.seq.map(function (s) { return s.r.key; }).join('>');
+  renderKeepScroll();
+  toast('다른 곳으로 바꿨어요 · ' + pickDisplayName(nxt.name));
+}
+/* 이 장소 하나만 선택 일차에 추가 (다른 날에 있으면 그 날에서 옮긴다 — pkUnplace 후 corrAdd) */
+function effPlaceStop(dn, key) {
+  const d = DAYBY[Number(dn)], r = PICK_BY[key];
+  if (!d || !r) return 0;
+  const nm = pk({ name: r.name });
+  if (dayItems(d).some(function (x) { return pk(x.o) === nm && !isAlt(x.o.id); })) return 0;
+  pkPlacements(r).forEach(function (p) { pkUnplace(p.x, p.day); });
+  let plan = null, best = -1;
+  DAYS.forEach(function (dd) { dd.items.forEach(function (i) {
+    if (pkn(i.name) !== key) return;
+    let sc = 0;
+    if (i.homeDay === d.n) sc += 10;
+    if (state.moves[i.id] != null || isOn(i.id)) sc += 5;
+    if (state.alts[i.id]) sc += 1;
+    if (sc > best) { best = sc; plan = i; }
+  }); });
+  const c = CAT.filter(function (x) { return pkn(x.n) === key; })[0] || catByKey[key] || null;
+  const existed = (state.corrAdds || []).find(function (a) { return a.day === d.n && a.key === key; });
+  if (existed) { existed.afterKey = ''; existed.beforeKey = ''; return 1; }
+  state.corrAdds.push({ id: 'ca:' + d.n + ':' + key, day: d.n, key: key, pid: plan ? plan.id : null,
+    catK: c ? c.k : null, afterKey: '', beforeKey: '',
+    dur: corrDurFor(plan ? plan.catk : (c ? c.t : r.t)), name: r.name });
+  return 1;
+}
+function effAddOne(idx) {
+  const cur = effCurrent(); const d = DAYBY[Number(EFFST.day)];
+  const st = cur && cur.stops[idx]; if (!cur || !d || !st) return;
+  const snap = snapState();
+  const n = effPlaceStop(d.n, st.r.key);
+  if (!n) { toast(d.n + '일차에 이미 ' + pickDisplayName(st.r.name)); return; }
+  saveCorr(); save();
+  clearTimeout(PLAN_SYNC.timer);
+  planSyncPush(true, { quiet: true });
+  renderKeepScroll();
+  toastBtn(d.n + '일차에 추가 · ' + pickDisplayName(st.r.name), '되돌리기', function () { restoreState(snap); }, 4400);
+}
+const effSheetEl = document.getElementById('effSheet');
+const effInEl = document.getElementById('effIn');
+function closeEffSheet() { if (effSheetEl) effSheetEl.classList.remove('on'); EFFST.sheet = null; }
+function effOpenSheet() {
+  const cur = effCurrent(); const d = DAYBY[Number(EFFST.day)];
+  if (!cur || !d || !effSheetEl) return;
+  EFFST.sheet = { course: effCloneCourse(cur), dayN: d.n };
+  const kept = dayFillKept(d);
+  const kmTxt = (Math.round(cur.km * 10) / 10).toFixed(1);
+  let h = '<h3>' + esc(cur.name) + ' 효율 동선 (' + cur.stops.length + '곳)</h3>';
+  h += '<div class="dfsub">' + d.n + '일차 ' + esc(d.date || '') + ' · ' + esc(DOW[cur.dow] || '') + '요일 영업 기준 · 총 ' + cur.stops.length + '곳 · ' + kmTxt + 'km · 약 ' + cur.mins + '분 · 저장 전</div>';
+  h += '<div class="dflist">' + cur.stops.map(function (s) {
+    return '<div class="dfrow"><span class="dftime">' + esc(fmtMin(s.at)) + '</span><span class="dfnm">' + esc(pickDisplayName(s.r.name)) + '</span><span class="dfkd">' + esc(s.sl.label) + '</span></div>';
+  }).join('') + '</div>';
+  h += '<div class="dfwarn">⚠️ 고정·예약 일정은 그대로 둬요' + (kept.length ? ' · ' + esc(kept.map(function (x) { return x.name; }).join(', ')) : '') + '</div>';
+  h += '<div class="dfacts">' +
+    '<button type="button" class="pri" data-effact="replace">이 날 새로 채우기</button>' +
+    '<button type="button" data-effact="append">기존 아래에 추가</button>' +
+    '<button type="button" class="ghost" data-effact="cancel">취소</button>' +
+    '</div>';
+  effInEl.innerHTML = h;
+  effSheetEl.classList.add('on');
+}
+function effApply(act) {
+  if (act === 'cancel') { closeEffSheet(); return; }
+  const sh = EFFST.sheet; if (!sh) return;
+  const c = sh.course, d = DAYBY[Number(sh.dayN)]; if (!d) { closeEffSheet(); return; }
+  const dn = d.n;
+  const snap = snapState();
+  let n = 0, kept = 0;
+  if (act === 'replace') {
+    dayItems(d).forEach(function (x) {
+      if (dayFillReservedEntry({ fix: false, o: x.o, kind: x.kind })) { kept++; return; }
+      if (x.kind === 'corr') dropOv('i', x.corrId || x.o.id, '', '');
+      else if (x.kind === 'copied') dropOv('', '', x.addId, '');
+      else if (x.kind === 'custom') dropOv('', '', '', x.cid);
+      else dropOv('i', x.o.id, '', '');
+      if (x.kind === 'custom') { state.custom = state.custom.filter(function (a) { return a.cid !== x.cid; }); saveCustom(); }
+      else removePlacement(x);
+    });
+    delete state.orders[dn];
+  }
+  c.stops.forEach(function (s) { n += effPlaceStop(dn, s.r.key); });
+  closeEffSheet();
+  PICKST.view = 'plan'; state.tab = String(dn);
+  saveCorr(); save(); savePick();
+  clearTimeout(PLAN_SYNC.timer);
+  render();
+  try { window.scrollTo(0, 0); } catch (e) {}
+  planSyncPush(true, { quiet: true });   /* 적용 직후 바로 동기화(조용히) */
+  if (!n) { toast(dn + '일차에 이미 다 있어요'); return; }
+  if (act === 'replace') {
+    toastBtn(n + '곳으로 ' + dn + '일차를 새로 채웠어요' + (kept ? ' · 고정·예약 ' + kept + '곳 보존' : ''), '되돌리기', function () { restoreState(snap); }, 5200);
+  } else {
+    const skipped = c.stops.length - n;
+    toastBtn(n + '곳을 ' + dn + '일차에 추가했어요' + (skipped ? ' · ' + skipped + '곳은 이미 일정에 있어요' : ''), '되돌리기', function () { restoreState(snap); }, 5200);
+  }
+}
+if (effSheetEl) {
+  effSheetEl.addEventListener('click', function (ev) {
+    if (ev.target === effSheetEl) { closeEffSheet(); return; }
+    const b = ev.target.closest ? ev.target.closest('[data-effact]') : null;
+    if (!b) return;
+    ev.preventDefault(); ev.stopPropagation();
+    effApply(b.getAttribute('data-effact'));
+  });
+}
+document.addEventListener('click', function (e) {
+  const t = e.target && e.target.closest ? e.target : null;
+  if (!t) return;
+  const ez = t.closest('[data-effzone]');
+  if (ez) { e.preventDefault(); e.stopPropagation(); EFFST.zone = ez.getAttribute('data-effzone') || ''; render(); pkScrollTop(); return; }
+  const esh = t.closest('[data-effshuffle]');
+  if (esh) { e.preventDefault(); e.stopPropagation(); effShuffle(); return; }
+  const esw = t.closest('[data-effswap]');
+  if (esw) { e.preventDefault(); e.stopPropagation(); effSwap(Number(esw.getAttribute('data-effswap'))); return; }
+  const ead = t.closest('[data-effaddone]');
+  if (ead) { e.preventDefault(); e.stopPropagation(); effAddOne(Number(ead.getAttribute('data-effaddone'))); return; }
+  const eap = t.closest('[data-effapply]');
+  if (eap) { e.preventDefault(); e.stopPropagation(); effOpenSheet(); return; }
+});
+document.addEventListener('change', function (e) {
+  if (!e.target || e.target.id !== 'effDaySel') return;
+  const dn0 = Number(e.target.value);
+  if (!DAYBY[dn0]) return;
+  EFFST.day = dn0; state.tab = String(dn0);
+  save(); render(); pkScrollTop();
+});
+
 /* 📅 추천 코스 `+ 내 일정에 넣기` — 일차 고르기 시트 */
 const rcSheetEl = document.getElementById('rcSheet');
 const rcWhoEl = document.getElementById('rcWho');
@@ -9068,6 +9636,10 @@ function render() {
       '<button type="button" class="all" data-tab="all"><span class="dn">전체 보기</span></button>';
     tabs.dataset.built = '1';
   }
+  if (PICKST.view === 'rec' && !DAYBY[Number(EFFST.day)]) {   /* 🧭 효율 동선 진입 — 기본 오늘 일차 */
+    const td0 = todayDay(); EFFST.day = (td0 >= 1 && td0 <= 7) ? td0 : DAYS[0].n;
+    state.tab = String(EFFST.day);
+  }
   Array.prototype.forEach.call(tabs.querySelectorAll('button'), b => {
     b.classList.toggle('on', b.dataset.tab === state.tab);
   });
@@ -9079,7 +9651,7 @@ function render() {
   if (eT) { eT.textContent = thb(gtT); eK.textContent = krwRaw(gtT); }
   document.body.dataset.pv = PICKST.view;
   document.body.dataset.pstep = PICKST.view === 'pick' ? String(PICKST.step || 'entry') : '';
-  document.body.dataset.rsub = (PICKST.view === 'rec' && RECST.step !== 'mood' && !!recMoodMeta(RECST.mood)) ? '1' : '';
+  document.body.dataset.rsub = '';   /* 🧭 v8.6 효율 동선 — 탭 진입 화면 하나(하위 화면 없음 · 제목줄·탭 유지) */
   renderTopNav();
   const vt = document.getElementById('vTabs');
   if (vt) Array.prototype.forEach.call(vt.querySelectorAll('button'), b => {
@@ -9100,6 +9672,7 @@ function render() {
   if (PICKST.view === 'rec') {
     if (pbar && pbar.innerHTML) pbar.innerHTML = '';
     view.innerHTML = recHTML();
+    effZoneScroll();                          /* 🧭 고른 권역 칩이 가로 스크롤 밖이면 가운데로 */
     closeOvPop();
     syncPkTop();
     return;
@@ -9706,7 +10279,7 @@ document.addEventListener('click', e => {
       const wasSlot = PICKST.slot; PICKST.slot = null;
       if (v === 'plan' && wasSlot && DAYBY[Number(wasSlot.day)]) state.tab = String(wasSlot.day);
       PICKST.view = v;
-      if (v === 'rec') { RECST.step = 'mood'; RECST.mood = ''; RECST.kind = ''; RECST.open = ''; }   /* 추천 탭에 들어오면 늘 Step 1(분위기)부터 */
+      if (v === 'rec') { RECST.step = 'mood'; RECST.mood = ''; RECST.kind = ''; RECST.open = ''; effEnter(); }   /* 🧭 v8.6 효율 동선 — 기본 오늘 일차 */
       savePick(); save(); render(); pkScrollTop();
     }
     return;
@@ -10170,7 +10743,13 @@ document.addEventListener('click', e => {
   }
   const tab = e.target.closest('[data-tab]');
   if (tab) {
-    state.tab = tab.dataset.tab; save(); render();
+    state.tab = tab.dataset.tab;
+    if (PICKST.view === 'rec') {              /* 🧭 효율 동선 — 일차 탭 = 적용할 일차·영업요일 (전체 보기는 무시) */
+      const dn0 = Number(state.tab);
+      if (DAYBY[dn0]) EFFST.day = dn0;
+      else state.tab = String(EFFST.day || todayDay());
+    }
+    save(); render();
     if (state.tab !== 'all') window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
