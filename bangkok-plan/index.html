@@ -1399,6 +1399,86 @@ html[data-fs=big] .pkubar > .pkmeta .pkrate{font-size:calc(14px*min(var(--fs),1.
 html[data-fs=big] .pkubar > .pkmeta .pkdist{font-size:calc(12.5px*min(var(--fs),1.25))}
 html[data-fs=big] .pkubar a{padding:0 9px;font-size:calc(12.5px*min(var(--fs),1.25))}
 html[data-fs=big] .pkubar .pkdelb{padding:0 8px}
+
+/* ================================================================
+   2026-12-28 v8 — 헤더 뒤로가기(탭 윗줄) · 추천 Step1 2열 동그라미 배너 · 피클 추천 통합 · 골라넣기 UX
+   ================================================================ */
+/* ⬅ 헤더 뒤로가기 — `내 일정 | 추천 일정` 탭 윗줄 (탭 아래 공간 차지 없음) */
+.topnav{display:flex;align-items:center;gap:8px;padding:0 12px 4px;min-width:0}
+.topnav[hidden]{display:none}
+.topnav .pkback{flex:0 0 auto;height:36px;min-height:36px;padding:0 12px;font-size:calc(13px*min(var(--fs),1.16));box-shadow:none}
+.topnav-c{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(13px*min(var(--fs),1.16));font-weight:800;color:#8a5a4a;letter-spacing:-.2px}
+/* ✨ 추천 Step1 — 2열 동그라미 배너 7개 (4행 피클 추천은 2열 span 가운데 큰 원) */
+.rcm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;justify-items:center;padding:4px 0 4px}
+.rcb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:146px;height:146px;max-width:100%;min-width:0;min-height:0;padding:14px 10px;border-radius:50%;border:1.5px solid #f5d8cc;background:linear-gradient(160deg,#fff 55%,#fdf4f0 100%);box-shadow:0 3px 12px rgba(232,111,90,.10);font:inherit;color:#14161a;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;overflow:hidden}
+.rcb:active{background:#fdeee8;border-color:#e86f5a}
+.rcb:focus-visible{outline:2px solid #e86f5a;outline-offset:2px}
+.rcb-ic{font-size:calc(20px*min(var(--fs),1.15));line-height:1;flex:none}
+.rcb-t{font-size:calc(15.5px*min(var(--fs),1.16));font-weight:800;letter-spacing:-.35px;line-height:1.2;word-break:keep-all;overflow-wrap:normal;max-width:100%;color:#14161a}
+.rcb-n{flex:none;font-family:'DM Sans','Pretendard',sans-serif;font-size:calc(11.5px*min(var(--fs),1.14));font-weight:700;color:#8a5a4a;line-height:1.1;font-variant-numeric:tabular-nums}
+.rcb.rcb-rec{grid-column:1/-1;width:166px;height:166px;border-width:2px;border-color:#f2bfae;background:linear-gradient(160deg,#fff4ee 30%,#fde7dc 100%);box-shadow:0 6px 18px -6px rgba(232,111,90,.45)}
+.rcb.rcb-rec .rcb-t{font-size:calc(18px*min(var(--fs),1.16));color:#b84733}
+.rcb.rcb-rec .rcb-n{color:#b84733}
+/* ✨ 피클 추천 통합 화면 — 코스 추천 섹션 + 신규 12곳 카드 */
+.rc-sec{display:flex;flex-direction:column;gap:10px;min-width:0}
+.rc-sec + .rc-sec{margin-top:6px}
+/* ➕ 골라넣기 첫 화면 — 종류 2열 배너 + 별도 `📍 지역별 보기` 배너 */
+.pke .pkqrow{margin-bottom:10px}
+.pke-grid .pkek.wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:64px}
+.pke-grid .pkek.wide .pkcb-c{margin-top:0;margin-left:auto}
+.pkzoneb{display:flex;align-items:center;gap:9px;width:100%;min-height:58px;margin:8px 0 0;padding:10px 14px;border-radius:18px;border:1.5px solid #f6d3c6;background:linear-gradient(135deg,#fff0eb 0%,#fff 74%);box-shadow:0 1px 3px rgba(31,36,48,.04);font:inherit;color:#14161a;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.pkzoneb:active{background:#fbe6df}
+.pkzoneb .pkzb-ic{flex:none;font-size:calc(19px*min(var(--fs),1.25));line-height:1}
+.pkzoneb .pkzb-n{flex:1 1 auto;min-width:0;font-size:calc(17px*min(var(--fs),1.22));font-weight:800;letter-spacing:-.3px;line-height:1.25}
+.pkzoneb .pkzb-ar{flex:none;font-size:18px;color:#c98b7a;font-weight:800;line-height:1}
+/* 🍽 골라넣기 목록 — 메뉴 드롭다운(▾) + 분위기·특징 칩 분리 */
+.pkfilters{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pkfrow{display:flex;align-items:center;gap:7px;min-width:0;margin:0 0 2px}
+.pkmwrap{position:relative;display:inline-flex;align-items:center;max-width:100%;min-width:0}
+.pkmsel{-webkit-appearance:none;appearance:none;display:block;height:38px;max-width:100%;padding:0 30px 0 13px;border-radius:999px;border:1.5px solid #f3c9b3;background:#fff7f3;color:#b84430;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:calc(14px*min(var(--fs),1.16));font-weight:800;letter-spacing:-.2px;line-height:1.2;box-sizing:border-box;text-overflow:ellipsis;cursor:pointer}
+.pkmsel:focus{outline:2px solid #e86f5a;outline-offset:1px}
+.pkmar{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:#b84430;font-size:12px;line-height:1}
+.pkfilters .pkbar{margin:0 -12px 0;padding:0 12px 4px}
+.pkl .pksum{padding:2px 2px 6px}
+
+/* ================================================================
+   2026-12-28 v8b — 내 일정 카드 미니멀화 (#52278): `다른 날` select 제거 · 옆칸(▲⋮⋮▼) 컬럼 제거 → 카드 100% 풀폭
+   · 순서 이동은 카드 안쪽 맨 밑줄 ▲ ▼ 조용한 검은 세모 (32×32 탭 영역) — 정식 `[옵션] ▲▼ [삭제]` / 옵션 `[정식으로] ▲▼ [삭제]`
+   ================================================================ */
+.acts{display:flex;flex-wrap:nowrap;align-items:center;gap:5px}
+.acts .altbtn{flex:0 0 auto}
+.acts .mvp,.optacts .mvp{display:inline-flex;align-items:center;gap:2px;flex:none;margin-left:auto}
+.mvp .mvb,.optacts .mvb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border:0;border-radius:9px;background:transparent;color:#3A3533;font:inherit;font-size:calc(12px*min(var(--fs),1.16));font-weight:700;line-height:1;letter-spacing:0;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:none}
+.mvp .mvb:active,.optacts .mvb:active{background:#f4f0ef}
+.mvp .mvb[disabled],.optacts .mvb[disabled]{color:#c9c3c1;background:transparent;opacity:1;cursor:default}
+.acts .delbtn{flex:0 0 auto;margin-left:0}
+.acts.past{display:flex;justify-content:flex-end}
+.acts.past>.delbtn{margin-left:0}
+.optacts{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin-top:9px;padding-top:9px;border-top:1px solid #f5ece8;min-width:0}
+.optacts .altbtn{flex:0 0 auto}
+.optacts .delbtn{flex:0 0 auto;margin-left:0}
+@media (max-width:430px){
+ .acts{display:flex;gap:5px;align-items:center}
+ .acts>.altbtn{flex:0 0 auto;justify-self:auto}
+ .acts>.delbtn{flex:0 0 auto;justify-self:auto}
+ .acts.past{display:flex}
+}
+
+/* ================================================================
+   2026-12-28 v8c — 카드 문법 통일 (#52328): 제목 아래 [📍 지역][거리][시간] 알약 배너(내 일정과 동일)
+   · 하단 ★ | [선택][삭제][Grab 호출] / 옵션 카드 ★ | [정식으로] ▲ ▼ [삭제] [Grab 호출]
+   ================================================================ */
+.pkarea.ploc{gap:4px 5px;margin-top:6px}
+.pkarea.ploc .rb{font-size:calc(12.5px*min(var(--fs),1.16));padding:1px 7px}
+.pkarea.ploc .godist{font-size:calc(11.5px*min(var(--fs),1.16));padding:1px 7px;line-height:1.35}
+.pkubar{display:flex;flex-wrap:wrap;align-items:center;gap:5px 4px;margin:9px 0 0;min-width:0}
+.pkubar > .pkmeta{flex:0 1 auto;min-width:0;margin-right:auto;white-space:nowrap}
+.pkubar > .pkacts{flex:0 0 auto;display:flex;flex-wrap:nowrap;align-items:center;gap:3px;margin-left:auto}
+.pkubar .pkaddb{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 10px;border-radius:12px;border:1px solid #e86f5a;background:#e86f5a;color:#fff;font:inherit;font-size:calc(12.5px*min(var(--fs),1.2));font-weight:800;letter-spacing:-.2px;line-height:1.15;white-space:nowrap;box-sizing:border-box;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.pkubar .pkaddb:active{background:#d95f4b;border-color:#d95f4b}
+.pkubar > .optacts{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 5px;flex:1 1 auto;min-width:0;max-width:100%;margin:0;padding:0;border:0}
+.optacts .altbtn{flex:0 0 auto;display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:12px;border:1px solid #f8d5ca;background:#fff0eb;color:#b84733;font:inherit;font-size:calc(12.5px*min(var(--fs),1.2));font-weight:800;line-height:1.15;white-space:nowrap;cursor:pointer}
+.optacts .delbtn{flex:0 0 auto;display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border-radius:12px;border:1px solid #f8d5ca;background:#fff0eb;color:#b84733;font:inherit;font-size:calc(12.5px*min(var(--fs),1.2));font-weight:800;line-height:1.15;white-space:nowrap;cursor:pointer}
 </style>
 <script>
 /* 🔠 글자 크기 — 첫 화면을 그리기 전에 저장된 배율을 먼저 적용해 깜빡임을 막는다 */
@@ -1415,6 +1495,7 @@ try{var _fsN=parseFloat(localStorage.getItem('bangkok_plan_font'));if(_fsN>=0.8&
       <button type="button" data-pax="2">2인</button>
     </div>
   </div>
+  <div class="topnav" id="topNav" hidden><button type="button" class="pkback" id="topBack">← 돌아가기</button><span class="topnav-c" id="topNavCtx"></span></div>
   <div class="vtabs" id="vTabs">
     <button type="button" id="tabPlan" data-pkview="plan">내 일정</button>
     <button type="button" id="tabRec" data-pkview="rec">추천 일정</button>
@@ -2979,6 +3060,24 @@ function stepEntry(day, key, dir) {
   toast('순서 변경 · 시각 재계산');
 }
 
+/* ▲ ▼ — 옵션 카드끼리 옵션 목록 안에서 한 칸 위·아래로 자리를 바꾼다 */
+function stepAltEntry(day, key, dir) {
+  const d = DAYBY[Number(day)];
+  if (!d) return;
+  const list = entries(d);
+  const ai = [];
+  list.forEach((e, i) => { if (e.alt && !e.fix) ai.push(i); });
+  const pos = ai.findIndex(i => list[i].k === key);
+  if (pos < 0) return;
+  const np = pos + dir;
+  if (np < 0 || np >= ai.length) return;
+  const keys = list.map(e => e.k);
+  const i = ai[pos], j = ai[np];
+  keys[i] = list[j].k; keys[j] = list[i].k;
+  state.orders[d.n] = keys;
+  save(); render();
+  toast('옵션 순서 변경 · 시각 재계산');
+}
 function moveSelect(o, e, tday) {
   let op = '<option value="">다른 날</option>';
   DAYS.forEach(d => {
@@ -3120,14 +3219,18 @@ function tmHTML(e, d) {
 }
 /* ▲ ▼ — 같은 날 안에서 한 칸 위·아래로 순서 바꾸기 (모바일에서 길게 끌지 않아도 된다)
    카드 오른쪽 드래그 란(.mvc)에서 ⋮⋮ 위·아래에 놓인다 — 한 번에 한 버튼씩 그린다. */
-function mvBtnHTML(e, d, mv, dir) {
+function mvBtnHTML(e, d, mv, dir, isAlt) {
   const isUp = dir !== 'down';
   const on = !mv || (isUp ? mv.up : mv.dn);
   const nm = esc(pk(e.o) || e.o.name || '일정');
   return '<button type="button" class="mvb" data-mv' + (isUp ? 'up' : 'down') + '="' + esc(e.k) + '"' +
-    ' data-mvday="' + d.n + '"' + (on ? '' : ' disabled') +
+    ' data-mvday="' + d.n + '"' + (isAlt ? ' data-mvalt="1"' : '') + (on ? '' : ' disabled') +
     ' aria-label="' + nm + ' ' + (isUp ? '위로' : '아래로') + ' 한 칸 이동" title="' + (isUp ? '위로' : '아래로') + ' 한 칸">' +
     (isUp ? '▲' : '▼') + '</button>';
+}
+/* ▲ ▼ 두 버튼을 카드 안 맨 밑줄 한 묶음으로 (조용한 검은 세모 · 탭 영역 32×32) */
+function mvPairHTML(e, d, mv, isAlt) {
+  return '<span class="mvp" data-noswipe="1">' + mvBtnHTML(e, d, mv, 'up', isAlt) + mvBtnHTML(e, d, mv, 'down', isAlt) + '</span>';
 }
 
 /* 🅾 옵션 토글 버튼 — 정식 일정이면 `옵션`, 옵션이면 `정식으로` */
@@ -3222,11 +3325,8 @@ function entryHTML(e, d, mv, ord) {
     (o.book ? '<a class="bookln" href="' + esc(o.book) + '" target="_blank" rel="noopener">' + esc(o.bookL || '🔗 예약') + '</a>' : '') +
     (visNote ? '<div class="vnote">' + esc(visNote) + '</div>' : '') +
     '<div class="acts' + (past ? ' past' : '') + '">' +
-    (past ? '' : (moveSelect(o, e, d.n) + altBtnHTML(e))) + rm + '</div>' +
+    (past ? '' : altBtnHTML(e)) + mvPairHTML(e, d, mv, false) + rm + '</div>' +
     '</div>' +
-    '<div class="mvc">' + mvBtnHTML(e, d, mv, 'up') +
-    '<div class="drh" role="button" aria-label="끌어서 순서 바꾸기" title="끌어서 순서 바꾸기"><span>⋮⋮</span></div>' +
-    mvBtnHTML(e, d, mv, 'down') + '</div>' +
     '</div>';
 }
 
@@ -4212,7 +4312,7 @@ function dayHTML(d) {
       '<button type="button" class="optbanner" data-opttoggle="' + d.n + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="optbody-' + d.n + '">' +
       '<span class="obt">옵션 ' + optList.length + '곳 <i class="obc" aria-hidden="true">' + (open ? '▴' : '▾') + '</i></span></button>' +
       '<div class="optbody" id="optbody-' + d.n + '"' + (open ? '' : ' hidden') + '>' +
-      optList.map(e => optCardHTML(e, d)).join('') + '</div></div>';
+      optList.map((e, oi) => optCardHTML(e, d, { up: oi > 0, dn: oi < optList.length - 1 })).join('') + '</div></div>';
   }
   /* ➕ Day 아래 큰 골라넣기 배너 */
   h += '<div class="pickcta">' + pickCTABigHTML() + '</div>';
@@ -4395,16 +4495,18 @@ const PK_SCOPES = [ { k: 'day', n: '🧭 이 날 동선' }, { k: 's2', n: '❤�
 const PK_ZONE_KEYS = PK_ORIGINS.filter(function (o) { return !o.me; }).map(function (o) { return o.k; });
 
 /* 첫 탭이 📅 일정이므로 저장된 선택이 없으면 일정부터 연다 (bangkok_plan_tab_v1에 저장된 선택은 그대로 따른다) */
-let PICKST = { view: 'plan', step: 'zone', zone: 'all', zones: [], cat: 'all', sub: 'all', scope: 'all', q: '', geo: null, vbal: false, useMe: false, origins: [], sort: 'near' };
+let PICKST = { view: 'plan', step: 'entry', zone: 'all', zones: [], cat: 'all', sub: 'all', mcat: 'all', vibe: 'all', scope: 'all', q: '', geo: null, vbal: false, useMe: false, origins: [], sort: 'near' };
 try {
   const sp = JSON.parse(localStorage.getItem(LSPK) || '{}');
   if (sp && typeof sp === 'object' && !Array.isArray(sp)) {
     if (sp.view === 'plan' || sp.view === 'rec') PICKST.view = sp.view;
     PICKST.scope = 'all';   /* 범위(이 날 동선·2순위·␦ ) 관련 변수는 화면에서 제거 — 항상 전체 저장 기준 */
     PICKST.vbal = sp.vbal === true;
-    if (sp.sort === 'rate' || sp.sort === 'menu') PICKST.sort = sp.sort;
+    PICKST.sort = 'near';      /* ✨ 정렬 선택 UI 없음 — 항상 조용히 가까운 순 자동 정렬 */
     if (Array.isArray(sp.geo) && sp.geo.length === 2 && isFinite(sp.geo[0]) && isFinite(sp.geo[1])) PICKST.geo = [Number(sp.geo[0]), Number(sp.geo[1])];
     /* 🧭 지역 복수 선택 저장 복원 — 예전 단일 zone 값도 zones 배열로 옮겨 받는다 */
+    if (sp.mcat && typeof sp.mcat === 'string') PICKST.mcat = sp.mcat;
+    if (sp.vibe && typeof sp.vibe === 'string') PICKST.vibe = sp.vibe;
     if (Array.isArray(sp.zones) && sp.zones.length) {
       PICKST.zones = sp.zones.filter(function (x) { return typeof x === 'string' && x; }).map(function (x) { return x === 'lumphini' ? 'siam' : x; });
       PICKST.zone = PICKST.zones.length ? 'zones' : 'all';
@@ -4417,7 +4519,7 @@ try {
 PICKST.useMe = PICKST.zone === 'me';
 function savePick() {
   try {
-    localStorage.setItem(LSPK, JSON.stringify({ view: PICKST.view === 'rec' ? 'rec' : 'plan', zone: PICKST.zone, zones: PICKST.zones || [], cat: PICKST.cat, sub: PICKST.sub, scope: 'all', geo: PICKST.geo, vbal: PICKST.vbal, sort: PICKST.sort }));
+    localStorage.setItem(LSPK, JSON.stringify({ view: PICKST.view === 'rec' ? 'rec' : 'plan', zone: PICKST.zone, zones: PICKST.zones || [], cat: PICKST.cat, sub: PICKST.sub, mcat: PICKST.mcat, vibe: PICKST.vibe, scope: 'all', geo: PICKST.geo, vbal: PICKST.vbal, sort: PICKST.sort }));
   } catch (e) {}
 }
 
@@ -5083,8 +5185,115 @@ const PK_PHOTO = {
   /* 2026-12-28 추가 — Yum Jeed Jad (통로 · 대표 음식 먼저 → 매장 외관) */
   'yumjeedjad': 'yumjeedjad_1.jpg yumjeedjad_2.jpg',
   /* 2026-12-28 추가 — DAY by Kay's Sukhumvit 49 (통로 · 통창뷰 도시 숲속느낌 유리온실 카페 · IMG_2620) */
-  'daybykay\'ssukhumvit49': 'daybykays_2.jpg daybykays_3.jpg daybykays_1.jpg'
+  'daybykay\'ssukhumvit49': 'daybykays_2.jpg daybykays_3.jpg daybykays_1.jpg',
+  /* 2026-12-28 v8 — 빈 사진 76곳 226장 연결 (missing-photos-manifest.json · Tichuca 포함 · 제외 4곳 미변경) */
+  'healthlandspa&massageekkamai(헬스랜드에까마이)': 'healthland_ekkamai_1.jpg healthland_ekkamai_2.jpg healthland_ekkamai_3.jpg',
+  'relaxingtimemassageandspaasok': 'relaxing_time_asok_1.jpg relaxing_time_asok_2.jpg relaxing_time_asok_3.jpg',
+  'edentheultimatespa&massage(수쿰윗11)': 'eden_spa_sukhumvit11_1.jpg eden_spa_sukhumvit11_2.jpg eden_spa_sukhumvit11_3.jpg',
+  'healthlandspa&massageasoke(헬스랜드아속)': 'healthland_asoke_1.jpg healthland_asoke_2.jpg healthland_asoke_3.jpg',
+  'myspa(아속)': 'myspa_asok_1.jpg myspa_asok_2.jpg myspa_asok_3.jpg',
+  '빅씨에까마이(bigcsupercenterekkamai)': 'bigc_ekkamai_1.jpg bigc_ekkamai_2.jpg bigc_ekkamai_3.jpg',
+  'theshakespeareenglishpub': 'shakespeare_ekkamai_1.jpg shakespeare_ekkamai_2.jpg shakespeare_ekkamai_3.jpg',
+  'tichucarooftopbar(티추까)': 'tichuca_1.jpg tichuca_2.jpg tichuca_3.jpg',
+  'sohocommunityekkamai': 'soho_ekkamai_1.jpg soho_ekkamai_2.jpg soho_ekkamai_3.jpg',
+  'thayekkamai': 'thay_ekkamai_1.jpg thay_ekkamai_2.jpg thay_ekkamai_3.jpg',
+  'ruaymitr(루어이미트)': 'ruay_mitr_1.jpg ruay_mitr_2.jpg ruay_mitr_3.jpg',
+  'laemcharoenseafoodekkamai': 'laemcharoen_ekkamai_1.jpg laemcharoen_ekkamai_2.jpg laemcharoen_ekkamai_3.jpg',
+  '후지야마55(fujiyama55ekkamai)': 'fujiyama55_1.jpg fujiyama55_2.jpg fujiyama55_3.jpg',
+  'tumpalaekkamai': 'tumpala_ekkamai_1.jpg tumpala_ekkamai_2.jpg tumpala_ekkamai_3.jpg',
+  '이산네이션키친(esaannationkitchen)': 'esaan_nation_1.jpg esaan_nation_2.jpg esaan_nation_3.jpg',
+  '짜뚜짝주말시장(chatuchakweekendmarket)': 'chatuchak_weekend_1.jpg chatuchak_weekend_2.jpg chatuchak_weekend_3.jpg',
+  '카페아마존통로17(thonglor17)': 'amz_thonglor17_1.jpg',
+  '카페아마존피프티피프스통로4층': 'amz_fiftyfifth_thonglor_1.jpg amz_fiftyfifth_thonglor_2.jpg amz_fiftyfifth_thonglor_3.jpg',
+  '카페아마존쑨톤코사128(클롱떠이)': 'amz_sunthonkosa128_1.jpg amz_sunthonkosa128_2.jpg amz_sunthonkosa128_3.jpg',
+  '카페아마존게이트웨이에까마이g층': 'amz_gateway_ekamai_1.jpg amz_gateway_ekamai_2.jpg amz_gateway_ekamai_3.jpg',
+  '카페아마존@에까마이(수쿰빗63)': 'amz_ekkamai_soi63_1.jpg amz_ekkamai_soi63_2.jpg amz_ekkamai_soi63_3.jpg',
+  '카페아마존수쿰빗63소이107': 'amz_sukhumvit63_soi107_1.jpg amz_sukhumvit63_soi107_2.jpg amz_sukhumvit63_soi107_3.jpg',
+  '카페아마존라마44638(프라카농)': 'amz_rama4_4638_1.jpg amz_rama4_4638_2.jpg amz_rama4_4638_3.jpg',
+  '카페아마존센추리온넛': 'amz_century_onnut_1.jpg amz_century_onnut_2.jpg amz_century_onnut_3.jpg',
+  '카페아마존빅씨엑스트라온넛3층': 'amz_bigc_extra_onnut_1.jpg amz_bigc_extra_onnut_2.jpg amz_bigc_extra_onnut_3.jpg',
+  '카페아마존온넛44': 'amz_onnut44_1.jpg amz_onnut44_2.jpg amz_onnut44_3.jpg',
+  '카페아마존온넛32': 'amz_onnut32_1.jpg amz_onnut32_2.jpg amz_onnut32_3.jpg',
+  '카페아마존수쿰빗39소이15': 'amz_sukhumvit39_15_1.jpg amz_sukhumvit39_15_2.jpg amz_sukhumvit39_15_3.jpg',
+  '카페아마존수쿰빗22': 'amz_sukhumvit22_1.jpg amz_sukhumvit22_2.jpg amz_sukhumvit22_3.jpg',
+  '카페아마존터미널21아속b1': 'amz_terminal21_asok_1.jpg amz_terminal21_asok_2.jpg amz_terminal21_asok_3.jpg',
+  '카페아마존인터체인지21b1': 'amz_interchange21_1.jpg amz_interchange21_2.jpg amz_interchange21_3.jpg',
+  '카페아마존원퍼시픽플레이스g': 'amz_one_pacific_place_1.jpg amz_one_pacific_place_2.jpg amz_one_pacific_place_3.jpg',
+  '카페아마존수쿰빗16': 'amz_sukhumvit16_1.jpg amz_sukhumvit16_2.jpg amz_sukhumvit16_3.jpg',
+  '카페아마존시암스퀘어원2층': 'amz_siam_square_one_1.jpg amz_siam_square_one_2.jpg amz_siam_square_one_3.jpg',
+  '카페아마존출랄롱콘64(방콕대)': 'amz_chula64_1.jpg amz_chula64_2.jpg amz_chula64_3.jpg',
+  '카페아마존센트럴월드오피스g': 'amz_centralworld_office_1.jpg amz_centralworld_office_2.jpg amz_centralworld_office_3.jpg',
+  '카페아마존mbk7층': 'amz_mbk7_1.jpg amz_mbk7_2.jpg amz_mbk7_3.jpg',
+  '카페아마존치들롬': 'amz_chidlom_1.jpg amz_chidlom_2.jpg amz_chidlom_3.jpg',
+  '카페아마존플래티넘패션몰': 'amz_platinum_fashionmall_1.jpg amz_platinum_fashionmall_2.jpg amz_platinum_fashionmall_3.jpg',
+  '카페아마존랑남110/8(라차테위)': 'amz_rangnam_1.jpg amz_rangnam_2.jpg amz_rangnam_3.jpg',
+  '카페아마존라마4968(실롬)': 'amz_rama4_968_1.jpg amz_rama4_968_2.jpg amz_rama4_968_3.jpg',
+  '카페아마존q하우스룸피니': 'amz_qhouse_lumpini_1.jpg amz_qhouse_lumpini_2.jpg amz_qhouse_lumpini_3.jpg',
+  '카페아마존씨피타워b1(실롬313)': 'amz_cptower_silom313_1.jpg amz_cptower_silom313_2.jpg amz_cptower_silom313_3.jpg',
+  '카페아마존원방콕b1(라마4)': 'amz_onebangkok_b1_1.jpg amz_onebangkok_b1_2.jpg amz_onebangkok_b1_3.jpg',
+  '카페아마존삼얀미트타운(24시간)': 'amz_samyan_mitrtown_1.jpg amz_samyan_mitrtown_2.jpg amz_samyan_mitrtown_3.jpg',
+  '카페아마존라마4869(삼얀)': 'amz_rama4_869_1.jpg amz_rama4_869_2.jpg amz_rama4_869_3.jpg',
+  '카페아마존사톤11': 'amz_sathon11_1.jpg amz_sathon11_2.jpg amz_sathon11_3.jpg',
+  '카페아마존아이콘시암5층': 'amz_iconsiam5_1.jpg amz_iconsiam5_2.jpg amz_iconsiam5_3.jpg',
+  '카페아마존탈랏노이(쩨른끄룽1014)': 'amz_talatnoi_1.jpg amz_talatnoi_2.jpg amz_talatnoi_3.jpg',
+  '카페아마존시위앙1381(방락)': 'amz_siwang1381_1.jpg amz_siwang1381_2.jpg amz_siwang1381_3.jpg',
+  '카페아마존쩨른나콘814': 'amz_charoen_nakhon814_1.jpg amz_charoen_nakhon814_2.jpg amz_charoen_nakhon814_3.jpg',
+  '카페아마존쩨른끄룽69(뜨록짠)': 'amz_charoenkrung69_1.jpg amz_charoenkrung69_2.jpg amz_charoenkrung69_3.jpg',
+  '카페아마존올드시암플라자': 'amz_old_siam_plaza_1.jpg amz_old_siam_plaza_2.jpg amz_old_siam_plaza_3.jpg',
+  '카페아마존마한놉(24시간)': 'amz_mahannop_1.jpg amz_mahannop_2.jpg amz_mahannop_3.jpg',
+  '카페아마존타프라찬(왕궁앞)': 'amz_tha_prachan_1.jpg amz_tha_prachan_2.jpg amz_tha_prachan_3.jpg',
+  '카페아마존왕랑소이1': 'amz_wanglang_soi1_1.jpg amz_wanglang_soi1_2.jpg amz_wanglang_soi1_3.jpg',
+  '카페아마존랏차웡280(차이나타운)': 'amz_ratchawong280_1.jpg amz_ratchawong280_2.jpg amz_ratchawong280_3.jpg',
+  '카페아마존포찬스(카오산)': 'amz_forchance_khaosan_1.jpg amz_forchance_khaosan_2.jpg amz_forchance_khaosan_3.jpg',
+  '카페아마존파혼요틴8': 'amz_phahonyothin8_1.jpg amz_phahonyothin8_2.jpg amz_phahonyothin8_3.jpg',
+  '카페아마존더시즌몰(파혼요틴219)': 'amz_season_mall_1.jpg amz_season_mall_2.jpg amz_season_mall_3.jpg',
+  '카페아마존파혼요틴7소이90': 'amz_phahonyothin7_90_1.jpg amz_phahonyothin7_90_2.jpg amz_phahonyothin7_90_3.jpg',
+  '카페아마존오떠껄시장': 'amz_ortorkor_1.jpg amz_ortorkor_2.jpg amz_ortorkor_3.jpg',
+  '카페아마존짜뚜짝(깜팽펫4)': 'amz_chatuchak_kamphaeng4_1.jpg amz_chatuchak_kamphaeng4_2.jpg amz_chatuchak_kamphaeng4_3.jpg',
+  '카페아마존위파와디555(짜뚜짝)': 'amz_vibhavadi555_1.jpg amz_vibhavadi555_2.jpg amz_vibhavadi555_3.jpg',
+  '카페아마존람인트라21(방켄)': 'amz_ramintra21_1.jpg amz_ramintra21_2.jpg amz_ramintra21_3.jpg',
+  'bigcsupercenterrama4(빅씨라마4)': 'bigc_rama4_1.jpg bigc_rama4_2.jpg bigc_rama4_3.jpg',
+  'gatewayekamai(게이트웨이에까마이)': 'gateway_ekamai_1.jpg gateway_ekamai_2.jpg gateway_ekamai_3.jpg',
+  'schnitzel\'s': 'schnitzels_1.jpg schnitzels_2.jpg schnitzels_3.jpg',
+  'd\'arkthestrand(디아크통로)': 'dark_the_strand_1.jpg dark_the_strand_2.jpg dark_the_strand_3.jpg',
+  'caféamazon#3통로역앞(soithonglo)': 'amz_thonglor_station_1.jpg amz_thonglor_station_2.jpg amz_thonglor_station_3.jpg',
+  'caféamazon#1빅씨라마4점': 'amz_bigc_rama4_1.jpg amz_bigc_rama4_2.jpg amz_bigc_rama4_3.jpg',
+  'caféamazon#2라마43366번지': 'amz_rama4_3366_1.jpg amz_rama4_3366_2.jpg amz_rama4_3366_3.jpg',
+  'bigc라차담리(본점)': 'bigc_ratchadamri_1.jpg bigc_ratchadamri_2.jpg bigc_ratchadamri_3.jpg',
+  'blackcanyoncoffee(아속)': 'black_canyon_asoke_1.jpg black_canyon_asoke_2.jpg black_canyon_asoke_3.jpg',
+  '애프터더레인(나콘빠톰)': 'after_the_rain_1.jpg after_the_rain_2.jpg after_the_rain_3.jpg',
+  '버블인더포레스트': 'bubble_in_the_forest_1.jpg bubble_in_the_forest_2.jpg bubble_in_the_forest_3.jpg',
+  /* 2026-12-28 v8 — 신규 피클 추천 12곳 36장 (pkrec_* · 저장 목록과 중복 0건) */
+  '크루아치앙마이(kruajiangmai)': 'pkrec_kruajiangmai_1.jpg pkrec_kruajiangmai_2.jpg pkrec_kruajiangmai_3.jpg',
+  '사네무카타(sanehmookrata)': 'pkrec_sanehmookrata_1.jpg pkrec_sanehmookrata_2.jpg pkrec_sanehmookrata_3.jpg',
+  '에까마이무카타(ekamaimookata)': 'pkrec_ekamaimookata_1.jpg pkrec_ekamaimookata_2.jpg pkrec_ekamaimookata_3.jpg',
+  '규마야키니쿠(gyuma)': 'pkrec_gyuma_1.jpg pkrec_gyuma_2.jpg pkrec_gyuma_3.jpg',
+  '롱로스(rongros)': 'pkrec_rongros_1.jpg pkrec_rongros_2.jpg pkrec_rongros_3.jpg',
+  '로컬보이즈커피송왓(localboys)': 'pkrec_localboys_1.jpg pkrec_localboys_2.jpg pkrec_localboys_3.jpg',
+  '페더스톤(featherstone)': 'pkrec_featherstone_1.jpg pkrec_featherstone_2.jpg pkrec_featherstone_3.jpg',
+  '쿨링타워루프탑바(coolingtower)': 'pkrec_coolingtower_1.jpg pkrec_coolingtower_2.jpg pkrec_coolingtower_3.jpg',
+  '파인드더락커룸(findthelockerroom)': 'pkrec_findthelockerroom_1.jpg pkrec_findthelockerroom_2.jpg pkrec_findthelockerroom_3.jpg',
+  '유노모리온천&스파(yunomori)': 'pkrec_yunomori_1.jpg pkrec_yunomori_2.jpg pkrec_yunomori_3.jpg',
+  '포타이프리미엄마사지통로(pothai)': 'pkrec_pothai_1.jpg pkrec_pothai_2.jpg pkrec_pothai_3.jpg',
+  '드레스트스파(derestspa)': 'pkrec_derest_1.jpg pkrec_derest_2.jpg pkrec_derest_3.jpg',
 };
+
+/* ✨ 신규 피클 추천 12곳 (2026-12-28 · new-pickle-recs.json · 저장 목록과 중복 0건) — `피클 추천` 배너에는 isNewRec=true 인 이 12곳만 나온다
+   · name=ko_or_display(key는 pkn(name)) · band=pg(표시 가격대) · detail=원문 thb(카드 본문에는 쓰지 않음) · mood=명시 분위기 태그 */
+const PK_NEW_RECS = [
+  {"slug": "kruajiangmai", "key": "크루아치앙마이(kruajiangmai)", "name": "크루아 치앙마이 (Krua Jiang Mai)", "en": "Krua Jiang Mai", "t": "thai", "area": "통로", "ll": [13.7301922, 100.58118929999999], "cid": "938349627086354809", "map": "https://maps.google.com/?cid=938349627086354809", "rate": "4.7", "hours": "매일 10:00~01:00", "menu": "북부 카오소이 · 사이우아(치앙마이 소시지) · 칸놈찐남응이아우 · 행레이 카레", "pg": "฿200~450", "band": "฿200~450", "detail": "카오소이 ฿169~269 · 칸놈찐남응이아우 ฿189 · 뿌옹(게살딥) ฿179", "mood": []},
+  {"slug": "sanehmookrata", "key": "사네무카타(sanehmookrata)", "name": "사네 무카타 (Saneh Mookrata)", "en": "Saneh Mookrata เสน่ห์ หมูกระทะ", "t": "thai", "area": "아속", "ll": [13.728829399999999, 100.5650685], "cid": "10865397038427276769", "map": "https://maps.google.com/?cid=10865397038427276769", "rate": "4.8", "hours": "매일 16:00~24:00", "menu": "무카타 세트(돼지·새우) · 돼지목살 · 수제 김치 · 망고 소스", "pg": "฿400~600", "band": "฿400~600", "detail": "무카타 세트 S ฿450 / M ฿550 / L ฿650 · 꼬무양 ฿150", "mood": ["buffet"]},
+  {"slug": "ekamaimookata", "key": "에까마이무카타(ekamaimookata)", "name": "에까마이 무카타 (Ekamai Mookata)", "en": "Ekamai Mookata", "t": "thai", "area": "에까마이", "ll": [13.7357654, 100.5892865], "cid": "12749506454490782984", "map": "https://maps.google.com/?cid=12749506454490782984", "rate": "4.6", "hours": "매일 16:00~24:00", "menu": "숯불 무카타 세트(돼지·해산물) · 와규 갈비 · 태국식 매운 샐러드", "pg": "฿400~600", "band": "฿400~600", "detail": "무카타 세트 ฿395~ · 와규 카루비 ฿535 · 1인 약 ฿400~600", "mood": ["buffet", "nature"]},
+  {"slug": "gyuma", "key": "규마야키니쿠(gyuma)", "name": "규마 야키니쿠 (Gyuma)", "en": "Gyuma Japanese BBQ Thong Lo", "t": "west", "area": "통로", "ll": [13.7248968, 100.57932699999999], "cid": "4608529808315330257", "map": "https://maps.google.com/?cid=4608529808315330257", "rate": "4.6", "hours": "매일 11:30~23:00", "menu": "야키니쿠 뷔페(마블소·염장 우설·호주 립아이) · 강새우 · 연어 · 홋카이도 커스터드", "pg": "฿555", "band": "฿555", "detail": "뷔페 ฿555 (120분·음료 별도) · 아사히 생맥주 무제한 ฿269", "mood": ["buffet"]},
+  {"slug": "rongros", "key": "롱로스(rongros)", "name": "롱로스 (RONGROS)", "en": "RONGROS", "t": "thai", "area": "올드타운", "ll": [13.7442546, 100.49170869999999], "cid": "2272362899657774987", "map": "https://maps.google.com/?cid=2272362899657774987", "rate": "4.7", "hours": "매일 11:00~15:00, 17:00~22:00", "menu": "립아이 그린커리+로티 · 유리국수 샐러드 · 새우 볶음밥 · 게살 요리", "pg": "฿400~800", "band": "฿400~800", "detail": "그린커리 ฿260~380(2020년 보도) · 왓아룬 뷰 테라스/루프탑 예약 권장", "mood": ["river"]},
+  {"slug": "localboys", "key": "로컬보이즈커피송왓(localboys)", "name": "로컬 보이즈 커피 송왓 (Local Boys)", "en": "LOCAL BOYS COFFEE CO. SONG WAT", "t": "cafe", "area": "송왓", "ll": [13.7392718, 100.5060305], "cid": "209610650117941545", "map": "https://maps.google.com/?cid=209610650117941545", "rate": "4.7", "hours": "매일 08:30~19:00", "menu": "캔 커피(피넛버터·코코넛 더티) · 에스프레소 · 말차·타이티", "pg": "฿130~190", "band": "฿130~190", "detail": "블랙 ฿150 · 피넛버터 ฿170 · 코코넛 더티 ฿190", "mood": []},
+  {"slug": "featherstone", "key": "페더스톤(featherstone)", "name": "페더스톤 (Featherstone)", "en": "Featherstone", "t": "cafe", "area": "에까마이", "ll": [13.7297797, 100.59303059999999], "cid": "3489603691648719619", "map": "https://maps.google.com/?cid=3489603691648719619", "rate": "4.6", "hours": "매일 11:30~22:00", "menu": "브런치·파스타·피자·스테이크 · 시그니처 스파클링·커피", "pg": "฿275~650", "band": "฿275~650", "detail": "파스타 ฿275~480 · 피자 ฿390~580 · 커피 ฿90~160", "mood": []},
+  {"slug": "coolingtower", "key": "쿨링타워루프탑바(coolingtower)", "name": "쿨링 타워 루프탑 바 (Cooling Tower)", "en": "Cooling Tower, Rooftop Bar", "t": "bar", "area": "아속", "ll": [13.734612, 100.56453470000001], "cid": "16098623010267313001", "map": "https://maps.google.com/?cid=16098623010267313001", "rate": "4.6", "hours": "매일 17:00~24:00", "menu": "칵테일 · 타파스·피자 · 드래프트 맥주·와인", "pg": "฿420~490(칵테일)", "band": "฿420~490(칵테일)", "detail": "시그니처 칵테일 ฿420~490 · 해피아워 17~19시 1+1", "mood": ["sky"]},
+  {"slug": "findthelockerroom", "key": "파인드더락커룸(findthelockerroom)", "name": "파인드 더 락커룸 (Find the Locker Room)", "en": "#FINDTHELOCKERROOM", "t": "bar", "area": "통로", "ll": [13.7333165, 100.58251290000001], "cid": "5662130738522121065", "map": "https://maps.google.com/?cid=5662130738522121065", "rate": "4.6", "hours": "매일 18:00~01:45", "menu": "컨셉 칵테일(시대별 테마 메뉴) · 스피크이지 바", "pg": "฿460~550", "band": "฿460~550", "detail": "칵테일 ฿460~550", "mood": []},
+  {"slug": "yunomori", "key": "유노모리온천&스파(yunomori)", "name": "유노모리 온천&스파 (Yunomori)", "en": "Yunomori Onsen & Spa Sukhumvit Soi 26", "t": "spa", "area": "프롬퐁", "ll": [13.719641699999999, 100.5667472], "cid": "12825711729905875967", "map": "https://maps.google.com/?cid=12825711729905875967", "rate": "4.6", "hours": "매일 10:00~24:00", "menu": "천연 온천탕(온센) · 타이 마사지 · 아로마 마사지", "pg": "฿650~", "band": "฿650↑", "detail": "온천 1일 ฿650 · 타이 마사지 60분 ฿650 · 90분 ฿850", "mood": []},
+  {"slug": "pothai", "key": "포타이프리미엄마사지통로(pothai)", "name": "포타이 프리미엄 마사지 통로 (Po Thai)", "en": "Po Thai Premium Massage Thonglor Branch", "t": "spa", "area": "통로", "ll": [13.7242918, 100.5795866], "cid": "8682995887923093241", "map": "https://maps.google.com/?cid=8682995887923093241", "rate": "4.9", "hours": "매일 10:00~24:00", "menu": "타이 전통 마사지 · 풋 마사지 · 허브볼", "pg": "฿480~1,100", "band": "฿480~1,100", "detail": "풋 1시간 ฿480 · 90분 ฿780 · 120분 ฿1,100", "mood": []},
+  {"slug": "derest", "key": "드레스트스파(derestspa)", "name": "드 레스트 스파 (De Rest Spa)", "en": "De Rest Spa", "t": "spa", "area": "치들롬", "ll": [13.744030899999998, 100.54196089999999], "cid": "12418782557807337781", "map": "https://maps.google.com/?cid=12418782557807337781", "rate": "4.8", "hours": "매일 11:00~23:30", "menu": "타이 마사지 · 헤드투토 · 아로마 오일 · 열풀 컴프레스", "pg": "฿650~1,200", "band": "฿650~1,200", "detail": "타이 마사지 60분 ฿650(정가 ฿890) · 90분 ฿870 · 헤드투토 90분 ฿980", "mood": []},
+];
 
 /* ---------- 장소 목록 (카탈로그 + 일정 항목을 이름·지도로 합쳐 중복 제거) ---------- */
 const PICK = (function () {
@@ -5137,6 +5346,18 @@ const PICK = (function () {
       if (r.days.indexOf(d.n) < 0) r.days.push(d.n);
       if (i.t) r.ts.push(i.t);
     });
+  });
+  /* ✨ 신규 피클 추천 12곳 — isNewRec=true 로 표시해 `피클 추천` 배너 전용으로 쓴다 */
+  PK_NEW_RECS.forEach(function (c) {
+    const key = c.key || pkn(c.name);
+    if (byKey[key]) return;
+    const r = { key: key, name: c.name, t: c.t, star: 0, rate: pkRate(c.rate), area: c.area || '', ll: c.ll || null,
+      map: c.map || '', book: '', bookL: '', hours: c.hours || '', closed: [], cn: '', feat: '', why: '',
+      praw: '', pg: c.pg || '', menu: c.menu || '', thb: c.band || c.pg || '', priceDetail: c.detail || '',
+      krw: '', free: false, nIts: 0, hasPer: 0, aka: c.en || '', bs: '', bsnote: '', seat: '', days: [], ts: [],
+      cid: c.cid || '', mood: (c.mood || []).slice(), isNewRec: true };
+    byKey[key] = r; order.push(r);
+    if (r.map) mapIdx[r.map] = r;
   });
   order.forEach(function (r) {
     if (!r.thb && r.pg) r.thb = String(r.pg).replace(/^💵\s*/, '').trim();
@@ -5287,8 +5508,8 @@ function pkGrouped(list) {
   const gs = order.map(function (k) { return gm[k]; });
   const rv = function (r) { return parseFloat(r.rate) || 0; };
   gs.forEach(function (grp) {
-    if (useGps) grp.items.sort(function (a, b) { return (a.km - b.km) || ((b.r.star || 0) - (a.r.star || 0)) || (rv(b.r) - rv(a.r)) || (a.r.name < b.r.name ? -1 : 1); });
-    else grp.items.sort(function (a, b) { return ((b.r.star || 0) - (a.r.star || 0)) || (rv(b.r) - rv(a.r)) || (a.km - b.km) || (a.r.name < b.r.name ? -1 : 1); });
+    /* 조용히 기본 가까운 순 — 거리 → 별점 → 평점 → 이름 */
+    grp.items.sort(function (a, b) { return (a.km - b.km) || ((b.r.star || 0) - (a.r.star || 0)) || (rv(b.r) - rv(a.r)) || (a.r.name < b.r.name ? -1 : 1); });
     grp.minKm = grp.items.reduce(function (m, x) { return Math.min(m, x.km); }, 9999);
   });
   const base = PK_RGROUPS.map(function (g) { return g.k; });
@@ -5497,10 +5718,9 @@ const PK_SUB_META = {
 const PK_STEP_CATS = [
   { k: 'food', l: '식당', c: '#c2410c' },
   { k: 'cafe', l: '카페', c: '#a16207' },
-  { k: 'spa', l: '마사지', c: '#7c3aed' },
   { k: 'bar', l: '바', c: '#4338ca' },
-  { k: 'shop', l: '쇼핑', c: '#059669' },
-  { k: 'amazon', l: '아마존', c: '#d97706' }
+  { k: 'spa', l: '마사지', c: '#7c3aed' },
+  { k: 'shop', l: '쇼핑', c: '#059669' }
 ];
 /* ---------- 🧭 골라넣기 필터·정렬 배너 (2026-12-28 · 극도로 미니멀 1줄 가로 스크롤) ---------- */
 /* 정렬 3종 — 기본 `가까운 순` (GPS 유효 시 내 위치, 없으면 숙소 기준) */
@@ -5526,6 +5746,7 @@ function pkZoneMatch(r, z) {
 function pkCatMatch(r, k) {
   if (!k || k === 'all') return true;
   if (k === 'food') return r.t === 'thai' || r.t === 'west';
+  if (k === 'cafe') return r.t === 'cafe' || r.t === 'amazon';   /* 카페 종류에 아마존 지점도 함께 */
   return r.t === k;
 }
 /* 🧭 지역 복수 선택 — PICKST.zones 배열이 기준 (zone='me'=전체 장소·내 위치 가까운 순, 'all'=전체 지역) */
@@ -5615,7 +5836,39 @@ function pkSubMeta(k) {
   return PK_SUB_META[k] ? { k: k, n: PK_SUB_META[k].n } : null;
 }
 /* ---------- 거르기 · 정렬 ---------- */
-function pkFiltered() {
+/* 🍽 식당 메뉴 선택 드롭다운 (국수·덮밥 등은 태국식으로 통합 · 0곳 항목은 숨김) */
+const PK_MENU_CATS = [
+  { k: 'all', n: '전체 메뉴' },
+  { k: 'thai', n: '태국식' },
+  { k: 'west', n: '양식·브런치' },
+  { k: 'buffet', n: '뷔페·무카타' },
+  { k: 'jpcn', n: '일식·중식' }
+];
+/* 🏷 분위기·특징 칩 (오직 분위기·특징만 — 메뉴 이름은 절대 섞지 않는다) */
+const PK_VIBE_CHIPS = [
+  { k: 'all', n: '전체' },
+  { k: 'high', n: '고층뷰' },
+  { k: 'river', n: '리버뷰' },
+  { k: 'view', n: '통창·뷰' },
+  { k: 'nature', n: '자연·정원' },
+  { k: 'vbal', n: '가성비' }
+];
+const PK_JP_CN_RE = /라멘|츠케멘|스시|초밥|사시미|돈부리|규동|우동|소바|오마카세|이자카야|돈카츠|텐동|중식|중국|짜장|짬뽕|딤섬|훠궈|마라|샤오롱바오|Ramen|Sushi|Yakiniku|Japanese|Chinese/i;
+function pkMenuCatOf(r) {
+  if (!r || (r.t !== 'thai' && r.t !== 'west')) return '';
+  if (recBuffetOk(r)) return 'buffet';
+  if (PK_JP_CN_RE.test(String(r.name || '') + ' ' + String(r.menu || ''))) return 'jpcn';
+  return r.t === 'thai' ? 'thai' : 'west';
+}
+function pkMenuCatMeta(k) { return PK_MENU_CATS.filter(function (x) { return x.k === k; })[0] || PK_MENU_CATS[0]; }
+function pkMcatOk(r) { return PICKST.cat !== 'food' || !PICKST.mcat || PICKST.mcat === 'all' || pkMenuCatOf(r) === PICKST.mcat; }
+function pkVibeOk(r, v) {
+  if (!v || v === 'all') return true;
+  if (v === 'vbal') return pkValueOk(r);
+  return recVibeOk(r, v);
+}
+/* 지역·검색어·종류만 거른 기준 목록 (메뉴·분위기 필터 전) */
+function pkScopeItems() {
   const q = pkn(PICKST.q);
   const useGps = !!(PICKST.useMe && PICKST.geo);
   const amzCat = PICKST.cat === 'amazon';      /* 🦜 아마존 카테고리는 scope(매장 선택 범위)를 무시하고 모든 아마존 지점을 보여 준다 */
@@ -5648,13 +5901,23 @@ function pkFiltered() {
       if (PICKST.sub !== 'all' && (r.seat || 'unk') !== PICKST.sub) return;
     } else if (PICKST.cat === 'food') {
       if (r.t !== 'thai' && r.t !== 'west') return;
-      if (PICKST.sub !== 'all' && r.sub.indexOf(PICKST.sub) < 0) return;
+    } else if (PICKST.cat === 'cafe') {
+      if (r.t !== 'cafe' && r.t !== 'amazon') return;
     } else if (PICKST.cat !== 'all' && r.t !== PICKST.cat) return;
     if (!r.ll) return;
-    if (PICKST.vbal && !pkValueOk(r)) return;    /* 🏷 가성비 — 카테고리별 중앙값 이하만 */
     const km = dm ? (useGps ? pkHav(PICKST.geo, r.ll) : dm.kmd) : pkMinKm(anchors, r.ll);
     out.push({ r: r, km: km, dm: dm });
   });
+  return out;
+}
+function pkFiltered() {
+  const q = pkn(PICKST.q);
+  const useGps = !!(PICKST.useMe && PICKST.geo);
+  const amzCat = PICKST.cat === 'amazon';
+  const dayN = (PICKST.scope === 'day' && !amzCat) ? pkDayScopeN() : 0;
+  const dayInfo = dayN ? pkDayRoute(dayN) : null;
+  /* 🍽 식당 메뉴 드롭다운 · 🏷 분위기 칩 필터 (조용히 적용) */
+  const out = pkScopeItems().filter(function (it) { return pkMcatOk(it.r) && pkVibeOk(it.r, PICKST.vibe); });
   if (dayInfo) {
     const dow = Number(dayInfo.d.dow);
     out.sort(function (a, b) {
@@ -5929,6 +6192,24 @@ function pkAreaPillHTML(r) {
   const a = pkAreaName(r);
   return a ? '<div class="pkarea"><span class="rb">📍 ' + esc(a) + '</span></div>' : '';
 }
+/* ⭐ 카드 하단 왼쪽 — 별점만 */
+function pkCardRateHTML(r) {
+  return (r && r.rate) ? '<span class="pkrate">★' + esc(r.rate) + '</span>' : '';
+}
+/* 📍 제목 바로 아래 알약 배너 — 내 일정(ploc)과 같은 문법: [📍 통로] [2.2km] [🛵 7분] (1km 미만 [도보 N분]) */
+function pkCardLocHTML(r, km) {
+  const a = pkAreaName(r);
+  let h = '<div class="pkarea ploc">';
+  if (a) h += '<span class="rb">📍 ' + esc(a) + '</span>';
+  if (km != null && isFinite(km)) {
+    const dt = pkDistTxt(km);
+    const tm = (km < 1) ? ('도보 ' + dt.w + '분') : ('🛵 ' + bikeMinByKm(km) + '분');
+    h += '<span class="godist" data-nokrw title="현재 기준 위치에서 직선거리 ' + esc(dt.d) + '">' + esc(dt.d) + '</span>' +
+      '<span class="godist godur" data-nokrw title="' + esc(tm) + '">' + esc(tm) + '</span>';
+  }
+  h += '</div>';
+  return h;
+}
 /* 🍽 카드 본문(이름 아래) — 마사지 코스 줄 / [주메뉴] / [가격대] / 좌석 / 영업시간 바 / 폐업 안내 (골라넣기·옵션 카드 공용) */
 function pkCardMidHTML(r) {
   const isSpa = r.t === 'spa';
@@ -5988,13 +6269,14 @@ function pkCardHTML(it) {
   if (!gal && kd) h += '<div class="pkkin"><span class="pkkind k-' + esc(r.t) + '" aria-hidden="true">' + esc(kd) + '</span></div>';
   /* 이름 줄 — 카드 폭 100%, 별점·거리·↗ 없이 이름만 */
   h += '<div class="pkc1"><span class="pkcn">' + esc(pickDisplayName(r.name)) + bsBadge(r) + '</span></div>';
-  h += pkAreaPillHTML(r);
+  h += pkCardLocHTML(r, km);
   h += pkCardMidHTML(r);
   h += '</a>';
-  /* 하단 1줄 — 왼쪽 ★·거리·분 | 오른쪽 [✓ N일차] [삭제] [예약 ↗] [Grab 호출] (카드 바깥 버튼 줄 없음 · 100% 풀폭 · 길게 누르면 일정 추가) */
+  /* 하단 1줄 — 왼쪽 ★ | 오른쪽 [선택(또는 ✓ N일차)] [삭제] [예약 ↗] [Grab 호출] (카드 안쪽 · 길게 누르면 일정 추가) */
   const ad = pkActiveDays(r);
-  h += '<div class="pkubar"><div class="pkmeta">' + pkCardMetaHTML(r, km) + '</div><div class="pkacts">' +
-    (ad.length ? '<button type="button" class="pkchk" data-pkadd="' + esc(r.key) + '" aria-label="' + esc(r.name + ' ' + ad.join('·') + '일차 일정 · 눌러서 옮기거나 빼기') + '">✓ ' + esc(ad.join('·')) + '일차</button>' : '') +
+  h += '<div class="pkubar"><div class="pkmeta">' + pkCardRateHTML(r) + '</div><div class="pkacts">' +
+    (ad.length ? '<button type="button" class="pkchk" data-pkadd="' + esc(r.key) + '" aria-label="' + esc(r.name + ' ' + ad.join('·') + '일차 일정 · 눌러서 옮기거나 빼기') + '">✓ ' + esc(ad.join('·')) + '일차</button>'
+               : '<button type="button" class="pkaddb" data-pkadd="' + esc(r.key) + '" aria-label="' + esc(pickDisplayName(r.name) + ' 일정에 추가 · 날짜 고르기') + '">+ 선택</button>') +
     '<button type="button" class="pkdelb" data-pkdel="' + esc(r.key) + '" aria-label="' + esc(r.name + ' 목록에서 삭제') + '">삭제</button>' +
     pkCardActsHTML(r) +
     '</div></div>';
@@ -6010,7 +6292,7 @@ function optFallbackRec(o) {
     feat: o.why || '', why: o.why || '', praw: o.basis || '', pg: '', menu: o.menu || s.menu, thb: s.thb, krw: s.krw, free: s.free,
     nIts: s.nIts, hasPer: s.hasPer, bs: o.bs || '', bsnote: o.bsnote || '', seat: o.seat || '', photos: [] };
 }
-function optCardHTML(e, d) {
+function optCardHTML(e, d, mv) {
   const o = e.o;
   const r = pickRecOf(o) || optFallbackRec(o);
   const org = recOrigin();
@@ -6037,12 +6319,12 @@ function optCardHTML(e, d) {
   h += (mp ? '<a class="pkcl" href="' + esc(mp) + '" target="_blank" rel="noopener" data-nmap="1" aria-label="' + esc(o.name) + ' 구글 지도에서 열기">'
            : '<div class="pkcl">');
   h += '<div class="pkc1"><span class="pkcn">' + esc(pickDisplayName(o.name)) + bsBadge(r) + '</span></div>';
-  h += pkAreaPillHTML(r);
+  h += pkCardLocHTML(r, km);
   h += pkCardMidHTML(r);
   h += (mp ? '</a>' : '</div>');
-  h += '<div class="pkubar"><div class="pkmeta">' + pkCardMetaHTML(r, km) + '</div><div class="pkacts">' + pkCardActsHTML(r) + '</div></div>';
-  /* 카드 안쪽 하단 1줄 — 정식으로 · 다른 날 ▾ · 삭제 (풀폭 유지, 카드 밖으로 절대 나가지 않는다) */
-  h += '<div class="optacts" data-noswipe="1">' + altBtnHTML(e) + moveSelect(o, e, d.n) + rm + '</div>';
+  /* 카드 안쪽 하단 1줄 — 왼쪽 ★ | 오른쪽 [정식으로] ▲ ▼ [삭제] [예약 ↗] [Grab 호출] (내 일정 카드와 같은 문법) */
+  h += '<div class="pkubar optubar"><div class="pkmeta">' + pkCardRateHTML(r) + '</div><div class="pkacts optacts" data-noswipe="1">' +
+    altBtnHTML(e) + mvPairHTML(e, d, mv, true) + rm + pkCardActsHTML(r) + '</div></div>';
   h += '</div>';
   h += '</div>';
   return h;
@@ -6259,9 +6541,10 @@ document.addEventListener('keydown', function (e) {
 function pkSummaryTxt(n, searched) {
   let what = '';
   if (searched) what = '‘' + String(PICKST.q).trim() + '’ 검색';
-  else if (PICKST.cat === 'food' && PICKST.sub !== 'all') what = '식당 · ' + ((PK_SUBS.filter(function (s) { return s.k === PICKST.sub; })[0] || {}).n || '');
+  else if (PICKST.cat === 'food' && PICKST.mcat && PICKST.mcat !== 'all') what = '식당 · ' + pkMenuCatMeta(PICKST.mcat).n;
   else if (PICKST.cat === 'amazon' && PICKST.sub !== 'all') what = '아마존 · ' + ((PK_AMZ_SEATS.filter(function (s) { return s.k === PICKST.sub; })[0] || {}).n || '');
   else if (PICKST.cat !== 'all') what = pkCatMeta(PICKST.cat).l;
+  if (!searched && PICKST.vibe && PICKST.vibe !== 'all') what += (what ? ' · ' : '') + ((PK_VIBE_CHIPS.filter(function (c) { return c.k === PICKST.vibe; })[0] || {}).n || '');
   const zm = pkZoneMetaAll();
   return (what ? what + ' ' : '') + n + '곳 · ' + zm.l;
 }
@@ -6302,6 +6585,24 @@ function pkMapPillsHTML() {
   });
   return h;
 }
+/* ➕ 골라넣기 첫 화면 — 종류 선택 먼저(식당·카페·바·마사지·쇼핑 2열 배너) + 별도 `📍 지역별 보기` 배너 */
+function pkStepEntryHTML() {
+  let h = '<div class="pkw pkz pke">';
+  h += '<div class="pkstep-h"><div class="pkstep-t">무엇을 찾으세요?</div></div>';
+  h += pkSearchBoxHTML('');
+  h += '<div class="pkcg pke-grid">';
+  PK_STEP_CATS.forEach(function (c) {
+    const n = PICK.filter(function (r) { return !PK_HIDDEN.has(r.key) && r.ll && pkCatMatch(r, c.k); }).length;
+    h += '<button type="button" class="pkcb pkek' + (c.k === 'shop' ? ' wide' : '') + '" data-pkgo="' + esc(c.k) + '" style="--zc:' + esc(c.c) + '" aria-label="' + esc(c.l + ' · ' + n + '곳') + '">' +
+      '<span class="pkcb-i" aria-hidden="true">' + (PK_CAT_SVG[c.k] || '') + '</span>' +
+      '<span class="pkcb-n">' + esc(c.l) + '</span><span class="pkcb-c">' + n + '곳</span></button>';
+  });
+  h += '</div>';
+  h += '<button type="button" class="pkzoneb" data-pkflow="zone" aria-label="지역별 보기 · 방콕 미니 지도에서 지역 고르기">' +
+    '<span class="pkzb-ic" aria-hidden="true">📍</span><span class="pkzb-n">지역별 보기</span><span class="pkzb-ar" aria-hidden="true">›</span></button>';
+  h += '</div>';
+  return h;
+}
 function pkStepZoneHTML() {
   const zs = pkZonesNow();
   const selN = pkSelCount(zs);
@@ -6309,7 +6610,6 @@ function pkStepZoneHTML() {
   const outN = pkZoneCount('out');
   const outOn = zs.indexOf('out') >= 0;
   let h = '<div class="pkw pkz' + (zs.length ? ' hascta' : '') + '">';
-  h += '<div class="pkstep-top pkbackrow"><button type="button" class="pkback" data-pkview="plan">← 내 일정으로</button></div>';
   h += pkSearchBoxHTML('');
   /* 📍 전체 장소 — 탭하면 조용히 GPS를 새로 잡아 가까운 순으로 전체 256곳 */
   h += '<button type="button" class="pkme" data-pkzone="me"><span class="pkme-ic" aria-hidden="true">📍</span><span class="pkme-n">전체 장소</span><span class="pkme-c">' + allN + '곳</span></button>';
@@ -6331,8 +6631,7 @@ function pkStepCatHTML() {
   const zs = pkZonesNow();
   const zm = pkZoneMetaAll();
   let h = '<div class="pkw pkz">';
-  h += '<div class="pkstep-top"><button type="button" class="pkback" data-pkstep="zone">← 지역 다시 선택</button>' +
-    '<button type="button" class="pkzsel2" data-pkstep="zone" aria-label="지역 다시 선택 · ' + esc(zm.l) + '"><span class="pkzb-d" style="--zc:' + esc(zm.c) + '" aria-hidden="true"></span>' + esc(zm.l) + '<span class="pksel-a" aria-hidden="true">▾</span></button></div>';
+  h += '<div class="pkstep-top"><button type="button" class="pkzsel2" data-pkstep="zone" aria-label="지역 다시 선택 · ' + esc(zm.l) + '"><span class="pkzb-d" style="--zc:' + esc(zm.c) + '" aria-hidden="true"></span>' + esc(zm.l) + '<span class="pksel-a" aria-hidden="true">▾</span></button></div>';
   h += '<div class="pkstep-h"><div class="pkstep-t">무엇을 찾으세요?</div></div>';
   h += '<div class="pkcg">';
   PK_STEP_CATS.forEach(function (c) {
@@ -6352,8 +6651,6 @@ function pkStepSubHTML() {
   const avail = pkSubAvail(PICKST.cat);
   const total = pkSelCatCount(zs, PICKST.cat);
   let h = '<div class="pkw pkz">';
-  h += '<div class="pkstep-top"><button type="button" class="pkback" data-pkstep="cat">← 종류 다시 선택</button>' +
-    '<button type="button" class="pkback2" data-pkstep="zone">지역 변경</button></div>';
   h += '<div class="pkstep-h"><div class="pkstep-t">어떤 ' + esc(cm.l) + '을 찾으세요?</div>' +
     '<div class="pkstep-sub"><button type="button" class="pkzlink" data-pkstep="zone" aria-label="지역 다시 선택 · ' + esc(zm.l) + '"><span class="pkzb-d" style="--zc:' + esc(zm.c) + '" aria-hidden="true"></span>' + esc(zm.l) + '<span class="pksel-a" aria-hidden="true">▾</span></button></div></div>';
   h += '<div class="pkcg">';
@@ -6389,6 +6686,26 @@ function pkKindPillHas(p, base) {
   });
 }
 /* 🏷 골라넣기 배너 — 정렬 3종 + 가성비 + `|` + 세부 종류 칩 (이모지 없이 텍스트만, 선택은 피치 코랄 1색) */
+/* 🍽🔽 골라넣기 필터 바 — 왼쪽: 식당 메뉴 드롭다운(전체 메뉴 ▾) / 아래: 분위기·특징 칩 한 줄 가로 스크롤 */
+function pkFilterBarHTML() {
+  const scope = pkScopeItems();
+  const menuBase = scope.filter(function (it) { return pkMcatOk(it.r); });
+  let h = '';
+  if (PICKST.cat === 'food') {
+    const opts = PK_MENU_CATS.filter(function (m) { return m.k === 'all' || m.k === PICKST.mcat || scope.some(function (it) { return pkMenuCatOf(it.r) === m.k; }); });
+    h += '<div class="pkfrow"><label class="pkmwrap"><select id="pkMenuSel" class="pkmsel" aria-label="메뉴 선택">' +
+      opts.map(function (m) { return '<option value="' + esc(m.k) + '"' + (PICKST.mcat === m.k ? ' selected' : '') + '>' + esc(m.n) + '</option>'; }).join('') +
+      '</select><span class="pkmar" aria-hidden="true">▾</span></label></div>';
+  }
+  const chips = PK_VIBE_CHIPS.filter(function (c) { return c.k === 'all' || c.k === PICKST.vibe || menuBase.some(function (it) { return pkVibeOk(it.r, c.k); }); });
+  h += '<div class="pkbar pkvbar" id="pkVibe" data-noswipe>';
+  chips.forEach(function (c) {
+    const on = (PICKST.vibe || 'all') === c.k;
+    h += '<button type="button" class="pkbchip' + (on ? ' on' : '') + '" data-pkvibe="' + esc(c.k) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(c.n) + '</button>';
+  });
+  h += '</div>';
+  return h;
+}
 function pkBarChipsHTML() {
   const base = pkBarBase();
   let h = '';
@@ -6410,33 +6727,22 @@ function pkBarChipsHTML() {
 }
 function pkStepListHTML() {
   const list = pkFiltered();
-  const zs = pkZonesNow();
-  const zm = pkZoneMetaAll(), cm = pkCatMeta(PICKST.cat), sm = pkSubMeta(PICKST.sub);
+  const zm = pkZoneMetaAll(), cm = pkCatMeta(PICKST.cat);
   let h = '<div class="pkw pkl">';
   h += '<div class="pklbar">' +
-    '<button type="button" class="pkback" data-pkstep="zone">← 지역 다시 선택</button>' +
-    '<button type="button" class="pksel" data-pkstep="zone" style="--zc:' + esc(zm.c) + '" aria-label="지역 다시 선택 · ' + esc(zm.l) + '"><span class="pkzb-d" aria-hidden="true"></span>' + esc(zm.l) + '<span class="pksel-a" aria-hidden="true">▾</span></button>' +
-    '<button type="button" class="pksel" data-pkstep="cat" aria-label="종류 다시 고르기 · ' + esc(cm.l) + '">' + esc(cm.l) + '<span class="pksel-a" aria-hidden="true">▾</span></button>' +
-    (sm ? '<button type="button" class="pksel" data-pkstep="sub" aria-label="세부 종류 다시 고르기 · ' + esc(sm.n) + '">' + esc(sm.n) + '<span class="pksel-a" aria-hidden="true">▾</span></button>' : '') +
+    '<button type="button" class="pksel" data-pkstep="zone" style="--zc:' + esc(zm.c) + '" aria-label="지역 다시 선택 · ' + esc(zm.l) + '">📍 ' + esc(zm.l) + '<span class="pksel-a" aria-hidden="true">▾</span></button>' +
+    '<button type="button" class="pksel" data-pkentry="1" aria-label="종류 다시 고르기 · ' + esc(cm.l) + '">' + esc(cm.l) + '<span class="pksel-a" aria-hidden="true">▾</span></button>' +
     '</div>';
   h += pkSearchBoxHTML(PICKST.q);
-  h += '<div class="pkbar" id="pkBar" data-noswipe>' + pkBarChipsHTML() + '</div>';
-  if (PICKST.cat === 'amazon') {       /* 🦜 아마존 좌석 칩은 목록에서 바로 — 식당 세부 종류는 Step3 배너에서 고른다 */
-    h += '<div class="pkrow" id="pkSub" data-noswipe>';
-    PK_AMZ_SEATS.forEach(function (s) {
-      const on = PICKST.sub === s.k;
-      h += '<button type="button" class="pkchip sub' + (on ? ' on' : '') + '" data-pksub="' + esc(s.k) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(s.n) + '</button>';
-    });
-    h += '</div>';
-  }
-  h += '<div class="pksum"><span id="pkSum">' + esc(pkSummaryTxt(list.length, !!pkn(PICKST.q))) + '</span><span class="pksum2' + (pkSortStale() ? ' stale' : '') + '" id="pkSort">' + esc(pkSortTxt()) + '</span></div>';
-  h += '<div class="pkvnote" id="pkvNote"' + (PICKST.vbal ? '' : ' hidden') + '>' + esc('🏷 ' + pkVbalTxt()) + '</div>';
+  h += '<div class="pkfilters" id="pkFilters">' + pkFilterBarHTML() + '</div>';
+  h += '<div class="pksum"><span id="pkSum">' + esc(pkSummaryTxt(list.length, !!pkn(PICKST.q))) + '</span></div>';
   h += '<div id="pkList">' + pkListHTML(list) + '</div></div>';
   return h;
 }
 function pickHTML() {
   let inner;
-  if (PICKST.step === 'sub') inner = pkStepSubHTML();
+  if (PICKST.step === 'entry') inner = pkStepEntryHTML();
+  else if (PICKST.step === 'sub') inner = pkStepSubHTML();
   else if (PICKST.step === 'cat') inner = pkStepCatHTML();
   else if (PICKST.step === 'list') inner = pkStepListHTML();
   else inner = pkStepZoneHTML();
@@ -6446,14 +6752,10 @@ function pickListRefresh() {
   const list = pkFiltered();
   const el = document.getElementById('pkList');
   if (el) el.innerHTML = pkListHTML(list);
-  const pb = document.getElementById('pkBar');
-  if (pb) pb.innerHTML = pkBarChipsHTML();
+  const fb = document.getElementById('pkFilters');
+  if (fb) fb.innerHTML = pkFilterBarHTML();
   const sm = document.getElementById('pkSum');
   if (sm) sm.textContent = pkSummaryTxt(list.length, !!pkn(PICKST.q));
-  const so = document.getElementById('pkSort');
-  if (so) { so.textContent = pkSortTxt(); so.classList.toggle('stale', pkSortStale()); }
-  const vn = document.getElementById('pkvNote');
-  if (vn) { vn.textContent = '🏷 ' + pkVbalTxt(); vn.hidden = !PICKST.vbal; }
 }
 function pkScrollTop() { try { window.scrollTo(0, 0); } catch (e) {} }
 /* 📷 골라보기 카드 사진 갤러리 — 옆으로 넘기면 `1 / 4` 숫자와 점 표시를 맞춘다 */
@@ -6544,12 +6846,17 @@ document.addEventListener('error', function (e) {
   if (!rest) { if (g.parentNode) g.parentNode.removeChild(g); return; }
   pkGalUpd(g);
 }, true);
+document.addEventListener('change', e => {
+  if (!e.target || e.target.id !== 'pkMenuSel') return;
+  PICKST.mcat = e.target.value || 'all'; PICKST.vibe = 'all'; PICKST.q = '';
+  savePick(); render(); pkScrollTop();
+});
 document.addEventListener('input', e => {
   if (!e.target || e.target.id !== 'pkQ') return;
   PICKST.q = e.target.value;
   if (PICKST.q.trim() && PICKST.step !== 'list') {
     /* 🔍 첫 화면·종류 화면에서 검색어를 치면 바로 전체 검색 결과로 점프 (GPS가 있으면 가까운 순) */
-    PICKST.zone = 'all'; PICKST.zones = []; PICKST.useMe = false; PICKST.cat = 'all'; PICKST.sub = 'all'; PICKST.step = 'list';
+    PICKST.zone = 'all'; PICKST.zones = []; PICKST.useMe = false; PICKST.cat = 'all'; PICKST.sub = 'all'; PICKST.mcat = 'all'; PICKST.vibe = 'all'; PICKST.step = 'list';
     savePick(); render();
     const qi = document.getElementById('pkQ');
     if (qi) { qi.focus(); try { qi.setSelectionRange(qi.value.length, qi.value.length); } catch (er) {} }
@@ -6574,7 +6881,7 @@ function pickGeoRequest(opt) {
     PICKST.useMe = (PICKST.zone === 'me');
     savePick();
     if (PICKST.view === 'pick') render();
-    if (!auto) toast('📍 가까운 순으로 정렬');
+    if (!auto) toast('📍 내 위치 반영');
   }, function (err) {
     PICK_GPS_BUSY = false;
     const had = !!(PICKST.geo && PICKST.geo.length === 2);
@@ -6600,7 +6907,7 @@ function pkAutoGeo() {
 function pkPickZone(z) {
   if (z === 'me') { PICKST.zone = 'me'; PICKST.zones = []; PICKST.useMe = true; }
   else { PICKST.zone = 'all'; PICKST.zones = []; PICKST.useMe = false; }
-  PICKST.cat = 'all'; PICKST.sub = 'all'; PICKST.q = '';
+  PICKST.cat = 'all'; PICKST.sub = 'all'; PICKST.mcat = 'all'; PICKST.vibe = 'all'; PICKST.q = '';
   PICKST.step = 'cat';
   savePick(); render(); pkScrollTop();
   if (PICKST.zone === 'me') pickGeoRequest();   /* 전체 장소 — 탭할 때마다 조용히 최신 GPS(maximumAge:0) → 가까운 순 */
@@ -6620,16 +6927,64 @@ function pkZoneNext() {
   const zs = pkZonesNow();
   if (!zs.length) return;
   PICKST.zone = 'zones'; PICKST.zones = zs; PICKST.useMe = false;
-  PICKST.cat = 'all'; PICKST.sub = 'all'; PICKST.q = '';
+  PICKST.cat = 'all'; PICKST.sub = 'all'; PICKST.mcat = 'all'; PICKST.vibe = 'all'; PICKST.q = '';
   PICKST.step = 'cat';
   savePick(); render(); pkScrollTop();
 }
 function pkPickCat(k) {
   if (k !== 'all' && !PK_STEP_CATS.some(function (x) { return x.k === k; })) return;
-  PICKST.cat = k; PICKST.sub = 'all'; PICKST.q = '';
-  PICKST.step = (k !== 'all' && pkSubAvail(k).length >= 2) ? 'sub' : 'list';   /* 세부 종류가 2개 이상일 때만 Step3 */
+  PICKST.cat = k; PICKST.sub = 'all'; PICKST.mcat = 'all'; PICKST.vibe = 'all'; PICKST.q = '';
+  PICKST.step = 'list';          /* 종류 선택 → 중간 단계 없이 1탭 직행 (메뉴는 드롭다운, 분위기는 칩) */
   savePick(); render(); pkScrollTop();
   if (PICKST.zone === 'me') pkAutoGeo();
+}
+/* ➕ 골라넣기 첫 화면(종류 선택 허브)으로 */
+function pkGoEntry() {
+  PICKST.step = 'entry'; PICKST.q = ''; PICKST.cat = 'all'; PICKST.sub = 'all'; PICKST.mcat = 'all'; PICKST.vibe = 'all';
+  PICKST.zone = 'all'; PICKST.zones = []; PICKST.useMe = false;
+  savePick(); render(); pkScrollTop();
+}
+/* ⬅ 헤더(내 일정 | 추천 일정 탭 윗줄) 뒤로가기 — 화면마다 한 단계씩 */
+function topBackAct(act) {
+  if (act === 'plan') { PICKST.view = 'plan'; savePick(); render(); pkScrollTop(); return; }
+  if (act === 'pickback') {
+    const st = PICKST.step;
+    if (st === 'list') {
+      if (pkZonesNow().length) PICKST.step = 'cat';
+      else { PICKST.step = 'entry'; PICKST.cat = 'all'; PICKST.mcat = 'all'; PICKST.vibe = 'all'; }
+    } else if (st === 'sub' || st === 'cat') PICKST.step = 'zone';
+    else PICKST.step = 'entry';
+    PICKST.q = '';
+    savePick(); render(); pkScrollTop(); return;
+  }
+  if (act === 'recback') {
+    if (RECST.step === 'list' && ['high', 'river', 'view', 'nature'].indexOf(RECST.mood) >= 0) { RECST.step = 'kind'; RECST.kind = ''; }
+    else { RECST.step = 'mood'; RECST.mood = ''; RECST.kind = ''; RECST.open = ''; }
+    render(); pkScrollTop(); return;
+  }
+}
+/* 🔙 헤더 뒤로가기 상태 — 화면(추천/골라넣기 하위 화면)에만 표시, 내 일정에서는 숨김 */
+function topNavInfo() {
+  if (PICKST.view === 'pick') {
+    if (PICKST.step === 'entry') return { label: '← 내 일정으로', act: 'plan', ctx: '골라넣기' };
+    const ctx = PICKST.step === 'zone' ? '지역 선택' : (PICKST.step === 'cat' ? '종류 선택' : pkCatMeta(PICKST.cat || 'all').l);
+    return { label: '← 돌아가기', act: 'pickback', ctx: ctx };
+  }
+  if (PICKST.view === 'rec' && RECST.step !== 'mood') {
+    const mm = recMoodMeta(RECST.mood) || { n: '' };
+    return { label: '← 돌아가기', act: 'recback', ctx: RECST.step === 'kind' ? (mm.n ? mm.n + ' · 종류' : '') : mm.n };
+  }
+  return null;
+}
+function renderTopNav() {
+  const nb = document.getElementById('topNav'), bt = document.getElementById('topBack'), cx = document.getElementById('topNavCtx');
+  if (!nb || !bt) return;
+  const inf = topNavInfo();
+  if (!inf) { nb.hidden = true; bt.removeAttribute('data-topback'); if (cx) cx.textContent = ''; return; }
+  nb.hidden = false;
+  bt.textContent = inf.label;
+  bt.setAttribute('data-topback', inf.act);
+  if (cx) cx.textContent = inf.ctx || '';
 }
 function pkGoStep(step) {
   if (step === 'sub' && (!PICKST.cat || PICKST.cat === 'all' || pkSubAvail(PICKST.cat).length < 2)) step = 'cat';
@@ -6670,15 +7025,15 @@ let RECST = { open: '', built: [], step: 'mood', mood: '', kind: '', mornDeck: [
    · 분위기 매칭은 지어내지 않고 기존 메타데이터(name·aka·why·feat·menu·praw·pg)에 실제 근거가 있는 곳만 고른다
    · 결과는 지역 구분 없이 현재 유효 GPS(없으면 숙소 13.7158, 100.5763)에서 가까운 거리 오름차순 */
 const REC_MOODS = [
-  { k: 'high',   n: '고층뷰',   s: '루프탑 · 스카이 · 시티뷰 · 층 전망' },
-  { k: 'river',  n: '리버뷰',   s: '강뷰 · 리버사이드 · 차오프라야' },
-  { k: 'view',   n: '통창·뷰',   s: '통창 · 통유리 · 창가 뷰' },
-  { k: 'nature', n: '자연·정원', s: '정원 · 숲 · 물가 · 야외 테라스' },
-  { k: 'buffet', n: '뷔페 · 무카타', s: 'MK 수끼 · 무카타 · BBQ 뷔페' },
-  { k: 'morning', n: '아침 카페', s: '가깝고 아침 오픈 · 랜덤 추천' },
-  { k: 'rec',    n: '피클 추천', s: '평점 4.6↑ · 미방문 · 사진 있는 곳' },
-  { k: 'course', n: '코스 추천', s: '지금 시간에 맞는 자동 코스' }
+  { k: 'morning', n: '아침 카페', s: '아침 오픈 · 랜덤 추천', ic: '☕' },
+  { k: 'high',   n: '고층뷰',   s: '루프탑 · 스카이 · 시티뷰 · 층 전망', ic: '🌇' },
+  { k: 'river',  n: '리버뷰',   s: '강뷰 · 리버사이드 · 차오프라야', ic: '🌊' },
+  { k: 'view',   n: '통창·뷰',   s: '통창 · 통유리 · 창가 뷰', ic: '🪟' },
+  { k: 'nature', n: '자연·정원', s: '정원 · 숲 · 물가 · 야외 테라스', ic: '🌿' },
+  { k: 'buffet', n: '뷔페 · 무카타', s: 'MK 수끼 · 무카타 · BBQ 뷔페', ic: '🍖' },
+  { k: 'rec',    n: '피클 추천', s: '코스 추천 + 신규 추천 12곳', ic: '✨' }
 ];
+const REC_MOOD_ICON = { morning: '☕', high: '🌇', river: '🌊', view: '🪟', nature: '🌿', buffet: '🍖', rec: '✨' };
 const REC_KINDS = [
   { k: 'food', n: '식당', icon: 'food' },
   { k: 'cafe', n: '카페', icon: 'cafe' },
@@ -6702,7 +7057,8 @@ const PK_RIVER_ONLY = /Hobs\s*ICONSIAM|더\s*데크\s*바이\s*아룬|반\s*왕�
 /* 🥩 뷔페 · 무카타 — 실제 수끼·무카타·무한리필 BBQ 전문점만(닭구이·일반 태국식 오탐 금지) */
 function recBuffetOk(r) {
   if (!r) return false;
-  return /MK\s*Restaurant|MK\s*수끼|Moo\s*Kata|Mu\s*Kratha|무까타|무카타|Best\s*Beef|베스트비|Rimnam/i.test(String(r.name || ''));
+  if (Array.isArray(r.mood) && r.mood.indexOf('buffet') >= 0) return true;      /* 신규: 무카타·야키니쿠 뷔페 3곳 */
+  return /MK\s*Restaurant|MK\s*수끼|Moo\s*Kata|Mu\s*Kratha|무까타|무카타|Mookrata|Mookata|BBQ|Yakiniku|Best\s*Beef|베스트비|Rimnam/i.test(String(r.name || ''));
 }
 const PK_NATURE_STRONG = /정원|숲|자연|가든|garden|forest|포레스트|공원|연못|폭포|마당|뜰|나무|수목|수영장|애견|동물|정글/i;
 const REC_TYPES = ['thai', 'west', 'cafe', 'amazon', 'bar', 'spa', 'shop'];
@@ -6718,14 +7074,15 @@ function recVibeOk(r, mood) {
   /* 지역 핀·교통 거점 같은 자리표시 항목은 추천에서 뺀다 (예: Ari, Bang Khun Non) */
   if (/지역\s*핀|교통\s*거점/.test(String(r.menu || '') + ' ' + String(r.feat || '') + ' ' + String(r.praw || '') + ' ' + String(r.why || ''))) return false;
   if (mood === 'buffet') return recBuffetOk(r);
-  if (mood === 'rec') return pkRecOk(r);
+  if (mood === 'rec') return !!r.isNewRec && pkRecOk(r);   /* ✨ 피클 추천 = 신규 12곳만 (기존 저장 목록 38곳 제외) */
   const s = recVibeText(r) + ' ' + (r.area || '');
-  if (mood === 'high') return PK_VIBE_RE.high.test(s);
-  if (mood === 'river') return PK_VIBE_RE.river.test(s);
-  if (mood === 'view') return !PK_RIVER_ONLY.test(String(r.name || '')) && PK_VIBE_RE.view.test(s);   /* 강뷰 3곳은 리버뷰에만 */
+  const md = Array.isArray(r.mood) ? r.mood : [];
+  if (mood === 'high') return md.indexOf('sky') >= 0 || PK_VIBE_RE.high.test(s);
+  if (mood === 'river') return md.indexOf('river') >= 0 || PK_VIBE_RE.river.test(s);
+  if (mood === 'view') return !PK_RIVER_ONLY.test(String(r.name || '')) && (md.indexOf('view') >= 0 || PK_VIBE_RE.view.test(s));   /* 강뷰 3곳은 리버뷰에만 */
   if (mood === 'nature') {
-    if (!PK_VIBE_RE.nature.test(s)) return false;
-    if (r.t === 'shop' && !PK_NATURE_STRONG.test(s)) return false;   /* 쇼핑·스팟은 공원·정원 등 자연 시설 근거가 있을 때만 */
+    if (md.indexOf('nature') < 0 && !PK_VIBE_RE.nature.test(s)) return false;
+    if (r.t === 'shop' && md.indexOf('nature') < 0 && !PK_NATURE_STRONG.test(s)) return false;   /* 쇼핑·스팟은 공원·정원 등 자연 시설 근거가 있을 때만 */
     return true;
   }
   return false;
@@ -6745,21 +7102,19 @@ function recMoodMeta(k) { return REC_MOODS.filter(function (m) { return m.k === 
 function recKindMeta(k) { return REC_KINDS.filter(function (m) { return m.k === k; })[0] || null; }
 function recOriginLabel() { return recOrigin().me ? '📍 내 위치 기준' : '🏠 숙소 기준'; }
 
-/* Step 1 — 어떤 느낌으로 갈까요? (큰 라운드 배너, 0건인 배너는 숨김) */
+/* Step 1 — 어떤 느낌으로 갈까요? (2열 동그라미 배너 7개 · 4행 가운데 큰 원=피클 추천 · 0건인 배너는 숨김) */
 function recStepMoodHTML() {
-  const built = recCourses();
-  RECST.built = built;
+  RECST.built = recCourses();
   let h = '<div id="viewRec">';
-  h += '<div class="rc-top"><h2 class="rc-h">어떤 느낌으로 갈까요?</h2><span class="rc-org">' + recOriginLabel() + '</span></div>';
+  h += '<div class="rc-top"><h2 class="rc-h">어떤 느낌으로 갈까요?</h2></div>';
   h += '<div class="rcm">';
   REC_MOODS.forEach(function (m) {
-    const isCourse = m.k === 'course';
-    const n = isCourse ? built.length : (m.k === 'morning' ? recMorningPool().length : recMoodPool(m.k).length);
+    const n = m.k === 'morning' ? recMorningPool().length : (m.k === 'rec' ? recNewRecList().length : recMoodPool(m.k).length);
     if (!n) return;
-    const unit = isCourse ? '개' : '곳';
-    h += '<button type="button" class="rcb" data-recmood="' + m.k + '" aria-label="' + esc(m.n + ' · ' + n + unit) + '">' +
-      '<span class="rcb-l"><span class="rcb-t">' + esc(m.n) + '</span><span class="rcb-s">' + esc(m.s) + '</span></span>' +
-      '<span class="rcb-r"><b>' + n + '</b>' + unit + '<i aria-hidden="true">›</i></span></button>';
+    h += '<button type="button" class="rcb' + (m.k === 'rec' ? ' rcb-rec' : '') + '" data-recmood="' + m.k + '" aria-label="' + esc(m.n + ' · ' + n + '곳') + '">' +
+      '<span class="rcb-ic" aria-hidden="true">' + (REC_MOOD_ICON[m.k] || '') + '</span>' +
+      '<span class="rcb-t">' + esc(m.n) + '</span>' +
+      '<span class="rcb-n">' + n + '곳</span></button>';
   });
   h += '</div></div>';
   return h;
@@ -6770,7 +7125,6 @@ function recStepKindHTML() {
   const pool = recMoodPool(mood);
   const mm = recMoodMeta(mood) || { n: '' };
   let h = '<div id="viewRec">';
-  h += '<div class="rc-top rc-backrow"><button type="button" class="pkback" data-recback="mood">← 분위기 다시 선택</button></div>';
   h += '<div class="rc-step-h"><h2 class="rc-h2">어떤 종류로 볼까요?</h2><span class="rc-org">' + esc(mm.n) + '</span></div>';
   h += '<div class="pkcg">';
   REC_KINDS.forEach(function (kd) {
@@ -6797,9 +7151,8 @@ function recStepListHTML() {
   const mm = recMoodMeta(mood) || { n: '' };
   const km2 = recKindMeta(kind) || { n: '전체' };
   let h = '<div id="viewRec">';
-  h += '<div class="rc-top rc-backrow"><button type="button" class="pkback" data-recback="' + (direct ? 'mood' : 'kind') + '">← ' + (direct ? '분위기 다시 선택' : '종류 다시 선택') + '</button></div>';
-  h += '<div class="rc-sumline"><span class="rc-sum-m">' + esc(mm.n) + '</span>' + (direct ? '' : '<span class="rc-sum-d" aria-hidden="true">·</span><span>' + esc(km2.n) + '</span>') + '<span class="rc-sum-d" aria-hidden="true">·</span><span>가까운 순</span></div>';
-  h += '<div class="rc-count">' + list.length + '곳 · ' + (org.me ? '내 위치' : '숙소') + '에서 가까운 순</div>';
+  h += '<div class="rc-step-h"><h2 class="rc-h2">' + esc(mm.n) + '</h2>' + (direct ? '' : '<span class="rc-org">' + esc(km2.n) + '</span>') + '</div>';
+  h += '<div class="rc-count">' + list.length + '곳</div>';
   h += '<div class="pk-rlist" id="recList">' + (list.length ? list.map(pkCardHTML).join('') : '<div class="pkempty">조건에 맞는 곳이 없어요</div>') + '</div>';
   h += '</div>';
   return h;
@@ -6848,8 +7201,7 @@ function recMorningDeck(reset) {
 function recMorningHTML() {
   const pool = recMorningPool();
   if (!pool.length) {
-    return '<div id="viewRec"><div class="rc-top rc-backrow"><button type="button" class="pkback" data-recback="mood">← 분위기 다시 선택</button></div>' +
-      '<div class="rc-empty">지금 조건에 맞는 아침 카페가 없어요</div></div>';
+    return '<div id="viewRec"><div class="rc-empty">지금 조건에 맞는 아침 카페가 없어요</div></div>';
   }
   let deck = RECST.mornDeck.filter(function (x) { return pool.some(function (y) { return y.r.key === x.r.key; }); });
   if (!deck.length) { RECST.mornDeck = recMorningShuffle(pool); RECST.mornI = 0; deck = RECST.mornDeck; }
@@ -6858,11 +7210,10 @@ function recMorningHTML() {
   const cur = deck[RECST.mornI] || pool[0];
   const org = recOrigin();
   let h = '<div id="viewRec">';
-  h += '<div class="rc-top rc-backrow"><button type="button" class="pkback" data-recback="mood">← 분위기 다시 선택</button></div>';
-  h += '<div class="rc-step-h"><h2 class="rc-h2">아침 카페</h2><span class="rc-org">' + recOriginLabel() + '</span></div>';
-  h += '<div class="rc-sumline"><span class="rc-sum-m">가까운 곳</span><span class="rc-sum-d" aria-hidden="true">·</span><span>아침 오픈</span><span class="rc-sum-d" aria-hidden="true">·</span><span>랜덤 추천</span></div>';
+  h += '<div class="rc-step-h"><h2 class="rc-h2">아침 카페</h2></div>';
+  h += '<div class="rc-sumline"><span class="rc-sum-m">아침 오픈</span><span class="rc-sum-d" aria-hidden="true">·</span><span>랜덤 추천</span></div>';
   h += '<button type="button" class="rc-draw top" data-recmoredraw="1" aria-label="다른 아침 카페 랜덤으로 뽑기">🎲 다른 카페 뽑기</button>';
-  h += '<div class="rc-morn-count">' + (RECST.mornI + 1) + ' / ' + deck.length + '곳 · ' + (org.me ? '내 위치' : '숙소') + '에서 가까운 곳</div>';
+  h += '<div class="rc-morn-count">' + (RECST.mornI + 1) + ' / ' + deck.length + '곳</div>';
   h += '<div class="pk-rlist" id="recList">' + pkCardHTML({ r: cur.r, km: cur.km }) + '</div>';
   h += '<div class="optsec' + (RECST.mornOpen ? ' open' : '') + '" data-mornlist="1">' +
     '<button type="button" class="optbanner" data-recmornlist="1" aria-expanded="' + (RECST.mornOpen ? 'true' : 'false') + '" aria-controls="mornAll">' +
@@ -6935,19 +7286,9 @@ function recR3Make(prevSig) {
   };
   return build(true) || build(false);
 }
-/* 코스 추천 — 기존 시간대별 자동 4코스 (하위 화면) */
-function recCourseHTML() {
-  /* 🎲 3시간 랜덤 코스 — 시간대와 상관없이 항상 맨 위에 */
-  if (!RECST.r3) RECST.r3 = recR3Make('');
-  const rest = recCourses().filter(function (c) { return c.id !== 'now3h'; });
-  const built = (RECST.r3 ? [RECST.r3] : []).concat(rest);
-  RECST.built = built;
-  const org = recOrigin();
-  let h = '<div id="viewRec">';
-  h += '<div class="rc-top rc-backrow"><button type="button" class="pkback" data-recback="mood">← 분위기 다시 선택</button>' +
-       '<span class="rc-org">' + (org.me ? '📍 내 위치 기준' : '🏠 숙소 기준') + '</span></div>';
-  h += '<div class="rc-step-h"><h2 class="rc-h2">코스 추천</h2></div>';
-  if (!built.length) h += '<div class="rc-empty">지금은 추천할 곳이 없어요</div>';
+/* 코스 추천 — 시간대별 자동 코스 카드 (피클 추천 화면 위쪽 '코스 추천' 섹션 · 맨 위 3시간 랜덤 코스) */
+function recCourseCardsHTML(built) {
+  let h = '';
   built.forEach(function (c) {
     const open = RECST.open === c.id;
     h += '<section class="rc' + (open ? ' open' : '') + '" data-rcc="' + esc(c.id) + '">';
@@ -6964,7 +7305,47 @@ function recCourseHTML() {
     h += '<button type="button" class="rc-add" data-recadd="' + esc(c.id) + '"><span aria-hidden="true">+</span> 내 일정에 넣기</button>';
     h += '</div></section>';
   });
+  return h;
+}
+function recCourseHTML() {
+  /* 🎲 3시간 랜덤 코스 — 시간대와 상관없이 항상 맨 위에 */
+  if (!RECST.r3) RECST.r3 = recR3Make('');
+  const rest = recCourses().filter(function (c) { return c.id !== 'now3h'; });
+  const built = (RECST.r3 ? [RECST.r3] : []).concat(rest);
+  RECST.built = built;
+  let h = '<div id="viewRec">';
+  h += '<div class="rc-step-h"><h2 class="rc-h2">코스 추천</h2></div>';
+  if (!built.length) h += '<div class="rc-empty">지금은 추천할 곳이 없어요</div>';
+  h += recCourseCardsHTML(built);
   h += '</div>';
+  return h;
+}
+/* ✨ 신규 피클 추천 12곳 — 가까운 거리순(조용히) · 르두깐(골라넣기) 카드 형식 + 📍 지역 + 롱프레스 추가 + 카드 안 삭제 */
+function recNewRecList() {
+  const org = recOrigin();
+  return PICK.filter(function (r) { return r.isNewRec === true && !PK_HIDDEN.has(r.key) && pkRecOk(r); })
+    .map(function (r) { return { r: r, km: pkHav(org.ll, r.ll) }; })
+    .sort(function (a, b) {
+      return (a.km - b.km) || ((parseFloat(b.r.rate) || 0) - (parseFloat(a.r.rate) || 0)) || (a.r.name < b.r.name ? -1 : 1);
+    });
+}
+/* ✨ 피클 추천 (통합) — 위: 코스 추천 섹션(지금 출발 3시간 코스 + 🎲 다른 3시간 코스 뽑기) / 아래: 신규 피클 추천 12곳 카드 */
+function recPickMergedHTML() {
+  if (!RECST.r3) RECST.r3 = recR3Make('');
+  const rest = recCourses().filter(function (c) { return c.id !== 'now3h'; });
+  const built = (RECST.r3 ? [RECST.r3] : []).concat(rest);
+  RECST.built = built;
+  const list = recNewRecList();
+  let h = '<div id="viewRec" class="rc-merged">';
+  h += '<section class="rc-sec" id="rcCourseSec">';
+  h += '<div class="rc-step-h"><h2 class="rc-h2">코스 추천</h2></div>';
+  if (!built.length) h += '<div class="rc-empty">지금은 추천할 곳이 없어요</div>';
+  h += recCourseCardsHTML(built);
+  h += '</section>';
+  h += '<section class="rc-sec" id="rcPickSec">';
+  h += '<div class="rc-step-h"><h2 class="rc-h2">피클 추천</h2><span class="rc-org">' + list.length + '곳</span></div>';
+  h += '<div class="pk-rlist" id="recList">' + (list.length ? list.map(pkCardHTML).join('') : '<div class="rc-empty">조건에 맞는 곳이 없어요</div>') + '</div>';
+  h += '</section></div>';
   return h;
 }
 
@@ -7101,10 +7482,10 @@ function recStopHTML(s, k) {
   return h;
 }
 function recHTML() {
-  if (RECST.step === 'kind' && RECST.mood && RECST.mood !== 'course' && recMoodMeta(RECST.mood)) return recStepKindHTML();
-  if (RECST.step === 'list' && RECST.mood === 'morning') return recStepListHTML();
-  if (RECST.step === 'list' && RECST.mood && RECST.mood !== 'course' && RECST.kind && recMoodMeta(RECST.mood)) return recStepListHTML();
-  if (RECST.step === 'course') return recCourseHTML();
+  if (RECST.step === 'kind' && RECST.mood && recMoodMeta(RECST.mood)) return recStepKindHTML();
+  if (RECST.step === 'list' && RECST.mood === 'morning') return recMorningHTML();
+  if (RECST.step === 'list' && RECST.mood === 'rec') return recPickMergedHTML();
+  if (RECST.step === 'list' && RECST.mood && RECST.kind && recMoodMeta(RECST.mood)) return recStepListHTML();
   return recStepMoodHTML();
 }
 /* 📅 추천 코스 `+ 내 일정에 넣기` — 일차 고르기 시트 */
@@ -7210,6 +7591,7 @@ function render() {
     b.classList.toggle('on', Number(b.dataset.pax) === state.pax);
   });
   document.body.dataset.pv = PICKST.view;
+  renderTopNav();
   const vt = document.getElementById('vTabs');
   if (vt) Array.prototype.forEach.call(vt.querySelectorAll('button'), b => {
     const on = b.getAttribute('data-pkview') === (PICKST.view === 'rec' ? 'rec' : 'plan');
@@ -7816,12 +8198,15 @@ document.addEventListener('click', e => {
   const gooclose = e.target.closest ? e.target.closest('[data-gooclose]') : null;
   if (gooclose) { e.preventDefault(); e.stopPropagation(); closeGoOriginSheet(); return; }
   /* 🧭 골라보기 — 보기 전환 · 기준 위치 · 카테고리 · 종류 · 표시 범위 */
+  /* ⬅ 헤더(탭 윗줄) 뒤로가기 */
+  const tbk = e.target.closest ? e.target.closest('[data-topback]') : null;
+  if (tbk) { e.preventDefault(); e.stopPropagation(); topBackAct(tbk.getAttribute('data-topback')); return; }
   const pkv = e.target.closest ? e.target.closest('[data-pkview]') : null;
   if (pkv) {
     const v = pkv.getAttribute('data-pkview');
     if (v === 'pick') {
       PICKST.view = 'pick';
-      PICKST.step = 'zone'; PICKST.zone = 'all'; PICKST.zones = []; PICKST.useMe = false; PICKST.cat = 'all'; PICKST.sub = 'all'; PICKST.q = '';
+      PICKST.step = 'entry'; PICKST.zone = 'all'; PICKST.zones = []; PICKST.useMe = false; PICKST.cat = 'all'; PICKST.sub = 'all'; PICKST.mcat = 'all'; PICKST.vibe = 'all'; PICKST.q = '';
       savePick(); render(); pkScrollTop();
     } else if (v !== PICKST.view) {
       PICKST.view = v;
@@ -7835,11 +8220,11 @@ document.addEventListener('click', e => {
   if (rcmood) {
     e.preventDefault(); e.stopPropagation();
     const mk = rcmood.getAttribute('data-recmood');
-    if (mk === 'course') { RECST.step = 'course'; RECST.open = 'r3'; if (!RECST.r3) RECST.r3 = recR3Make(''); render(); pkScrollTop(); return; }
     if (!recMoodMeta(mk)) return;
     RECST.mood = mk; RECST.kind = '';
     if (mk === 'morning') { RECST.step = 'list'; RECST.kind = 'all'; RECST.mornOpen = false; RECST.mornDeck = []; RECST.mornI = 0; }
-    else if (mk === 'buffet') { RECST.step = 'list'; RECST.kind = 'all'; }      /* 뷔페·무카타는 종류 선택 없이 바로 거리순 */
+    else if (mk === 'buffet') { RECST.step = 'list'; RECST.kind = 'all'; }      /* 뷔페·무카타는 종류 선택 없이 바로 결과 */
+    else if (mk === 'rec') { RECST.step = 'list'; RECST.kind = 'all'; RECST.open = 'r3'; if (!RECST.r3) RECST.r3 = recR3Make(''); }   /* 피클 추천 = 코스 추천 + 신규 12곳 통합 화면 */
     else RECST.step = 'kind';
     render(); pkScrollTop(); return;
   }
@@ -7953,6 +8338,16 @@ document.addEventListener('click', e => {
   }
   const pksStep = e.target.closest ? e.target.closest('[data-pkstep]') : null;
   if (pksStep) { e.preventDefault(); e.stopPropagation(); pkGoStep(pksStep.getAttribute('data-pkstep')); return; }
+  /* ➕ 골라넣기 첫 화면 — 종류 배너 클릭(1탭 직행) · 📍 지역별 보기 배너 · 종류 다시 고르기 */
+  const pkgo = e.target.closest ? e.target.closest('[data-pkgo]') : null;
+  if (pkgo) { e.preventDefault(); e.stopPropagation(); PICKST.zone = 'all'; PICKST.zones = []; PICKST.useMe = false; pkPickCat(pkgo.getAttribute('data-pkgo')); return; }
+  const pkflow = e.target.closest ? e.target.closest('[data-pkflow]') : null;
+  if (pkflow) { e.preventDefault(); e.stopPropagation(); PICKST.step = pkflow.getAttribute('data-pkflow') === 'zone' ? 'zone' : 'entry'; PICKST.q = ''; savePick(); render(); pkScrollTop(); return; }
+  const pkent = e.target.closest ? e.target.closest('[data-pkentry]') : null;
+  if (pkent) { e.preventDefault(); e.stopPropagation(); pkGoEntry(); return; }
+  /* 🏷 분위기·특징 칩 */
+  const pkvb2 = e.target.closest ? e.target.closest('[data-pkvibe]') : null;
+  if (pkvb2) { e.preventDefault(); e.stopPropagation(); PICKST.vibe = pkvb2.getAttribute('data-pkvibe') || 'all'; savePick(); render(); pkScrollTop(); return; }
   /* 🗑 삭제 시트 — 다른 날로 이동 / 일정에서 삭제 / 취소 */
   const dlmv = e.target.closest ? e.target.closest('[data-delmv]') : null;
   if (dlmv) { e.preventDefault(); e.stopPropagation(); delSheetMove(Number(dlmv.getAttribute('data-delmv'))); return; }
@@ -8041,7 +8436,8 @@ document.addEventListener('click', e => {
   if (mvbtn) {
     e.preventDefault(); e.stopPropagation();
     if (mvbtn.disabled) return;
-    stepEntry(mvbtn.dataset.mvday, mvbtn.dataset.mvup || mvbtn.dataset.mvdown, mvbtn.dataset.mvup ? -1 : 1);
+    if (mvbtn.dataset.mvalt) stepAltEntry(mvbtn.dataset.mvday, mvbtn.dataset.mvup || mvbtn.dataset.mvdown, mvbtn.dataset.mvup ? -1 : 1);
+    else stepEntry(mvbtn.dataset.mvday, mvbtn.dataset.mvup || mvbtn.dataset.mvdown, mvbtn.dataset.mvup ? -1 : 1);
     return;
   }
   /* 🕒 카드의 시간을 누르면 그 자리에서 시각 바꾸기 */
