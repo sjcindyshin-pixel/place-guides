@@ -1726,6 +1726,36 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 .gsin::placeholder{color:#b3a7a2;font-weight:600}
 .gsgps{display:flex;align-items:center;gap:5px;margin:9px 1px 0;font-size:calc(12px*min(var(--fs),1.1));font-weight:700;color:#8a919e;line-height:1.35;font-variant-numeric:tabular-nums}
 .gsnote{margin:8px 2px 0;padding:8px 10px;border-radius:11px;background:#fff7f3;border:1px solid #f3d9cc;color:#8a4b17;font-size:calc(12.5px*min(var(--fs),1.12));font-weight:700;line-height:1.4;word-break:keep-all}
+/* ================================================================
+   2026-12-28 v8.8 — Google Places API (New) 실시간 검색 · 지금 내 위치 주변 후보
+   ================================================================ */
+.pkgb{margin:8px 0 4px;min-width:0}
+.pkghead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;margin:4px 2px 8px;font-size:calc(13px*min(var(--fs),1.16));font-weight:800;color:#8a5a4a;line-height:1.3}
+.pkghead b{color:#b84733;font-family:'DM Sans','Pretendard',sans-serif;font-weight:800}
+.pkgmsg{margin:6px 2px 8px;padding:10px 12px;border-radius:13px;background:#fff7f3;border:1px solid #f3d9cc;color:#8a4b17;font-size:calc(13px*min(var(--fs),1.15));font-weight:700;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.pkgmsg.err{background:#fff4f2;border-color:#f3c7bd;color:#9a3412}
+.pkgsearchb{display:flex;align-items:center;gap:6px;width:100%;min-height:48px;margin:4px 0 8px;padding:8px 12px;border-radius:14px;border:1.5px dashed #f3c9b3;background:#fff7f3;color:#b84733;font:inherit;font-size:calc(14px*min(var(--fs),1.16));font-weight:800;letter-spacing:-.25px;line-height:1.25;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.pkgsearchb:active{background:#ffe6dd}
+.pkgsearchb .pkqadd-plus{flex:none;font-size:calc(16px*min(var(--fs),1.16));font-weight:900;color:#e86f5a;line-height:1}
+.pkgsearchb .pkqadd-t{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+.gpcard .pkubar{margin-top:7px}
+.gpcard .pkaddrow{margin-top:8px}
+.gpcard .pkaddslot .pkaddb{max-width:100%;white-space:nowrap}
+.gpthumb{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:72px;margin:0 0 8px;border-radius:11px;border:1px dashed #dcc9c2;background:#faf6f5;color:#8a6a5f;font:inherit;font-size:calc(12.5px*var(--fs));font-weight:800;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gpthumb:active{background:#f3ebe8}
+.gpbadge{display:inline-flex;align-items:center;margin-left:5px;padding:1px 7px;border-radius:999px;font-size:calc(11px*min(var(--fs),1.12));font-weight:800;line-height:1.4;vertical-align:middle;white-space:nowrap}
+.gpbadge.on{background:#eaf7ef;color:#0b6a4c;border:1px solid #bfe3cb}
+.gpbadge.off{background:#f5f6f8;color:#6b7280;border:1px solid #e2e5ea}
+.gpaddr{margin-top:3px;font-size:calc(12px*var(--fs));font-weight:600;color:#7a818e;line-height:1.35;overflow-wrap:anywhere}
+.gpcard .pkhrs{margin-top:6px}
+/* 📍 지금 내 위치 — 주변 Google 후보 카드 */
+.gncard{margin:0 0 8px;padding:10px 11px;border-radius:15px;background:#fff;border:1px solid #efe6e3;box-shadow:0 2px 10px -4px rgba(31,36,48,.10);min-width:0}
+.gncard .gnc1{display:flex;flex-wrap:wrap;align-items:center;gap:3px 0;min-width:0}
+.gncard .gnnm{font-size:calc(15px*min(var(--fs),1.18));font-weight:800;letter-spacing:-.3px;line-height:1.3;overflow-wrap:anywhere;word-break:keep-all;min-width:0}
+.gncard .gnrow{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin-top:5px;font-size:calc(12.5px*min(var(--fs),1.14));font-weight:700;color:#5f6672;line-height:1.35}
+.gncard .gnbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;margin:9px 0 0;border:1px solid #f8d5ca;border-radius:11px;background:#fff0eb;color:#b84733;font:inherit;font-size:calc(13px*min(var(--fs),1.18));font-weight:800;letter-spacing:-.2px;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gncard .gnbtn:active{background:#ffe6dd}
+
 </style>
 <script>
 /* 🔠 글자 크기 — 첫 화면을 그리기 전에 저장된 배율을 먼저 적용해 깜빡임을 막는다 */
@@ -1874,7 +1904,7 @@ try{var _fsN=parseFloat(localStorage.getItem('bangkok_plan_font'));if(_fsN>=0.8&
   <div class="in" id="gmIn"></div>
 </div>
 
-<!-- 📍 지금 내 위치 일정에 넣기 — 근처 저장 장소 정식 카드 미리보기 / 새 곳 직접 입력 (v8.7) -->
+<!-- 📍 지금 내 위치 일정에 넣기 — 근처 저장 장소 미리보기 / Google 주변 후보 1탭 / 직접 입력 (v8.8) -->
 <div class="sheet geosheet" id="geoSheet" data-noswipe>
   <div class="in" id="geoIn"></div>
 </div>
@@ -2199,7 +2229,12 @@ try {
         ll: (Array.isArray(a.ll) && a.ll.length === 2 && isFinite(Number(a.ll[0])) && isFinite(Number(a.ll[1]))) ? [Number(a.ll[0]), Number(a.ll[1])] : null,
         catk: (typeof a.catk === 'string' && ['thai', 'west', 'cafe', 'amazon', 'spa', 'bar', 'shop', 'sight'].indexOf(a.catk) >= 0) ? a.catk : '',
         tag: (typeof a.tag === 'string' && ['thai', 'west', 'cafe', 'amazon', 'spa', 'bar', 'shop', 'sight'].indexOf(a.tag) >= 0) ? a.tag : '',
-        hours: (typeof a.hours === 'string' ? a.hours : ''), area: (typeof a.area === 'string' ? a.area : '') });
+        hours: (typeof a.hours === 'string' ? a.hours : ''), area: (typeof a.area === 'string' ? a.area : ''),
+        rating: (isFinite(Number(a.rating)) && Number(a.rating) > 0 && Number(a.rating) <= 5) ? (Math.round(Number(a.rating) * 10) / 10) : undefined,
+        reviews: (isFinite(Number(a.reviews)) && Number(a.reviews) > 0) ? Math.round(Number(a.reviews)) : undefined,
+        photo: (typeof a.photo === 'string' && /^https?:\/\//i.test(a.photo)) ? a.photo : undefined,
+        photo_name: (typeof a.photo_name === 'string' && /^places\/[A-Za-z0-9_-]+\/photos\/[A-Za-z0-9_-]+$/.test(a.photo_name)) ? a.photo_name : undefined,
+        place_id: (typeof a.place_id === 'string' && /^[A-Za-z0-9_-]{1,120}$/.test(a.place_id)) ? a.place_id : undefined });
       return;
     }
     const pid = (a.pid && byId[a.pid]) ? a.pid : null;
@@ -2248,7 +2283,10 @@ function saveCorr() {
       afterKey: a.afterKey || '', beforeKey: a.beforeKey || '', dur: a.dur || 0, name: a.name || '',
       manual: a.manual ? 1 : 0, cost: a.manual ? (Number(a.cost) || 0) : undefined, zone: a.manual ? (a.zone || '직접 추가') : undefined, visited: a.manual ? false : undefined,
       map: (a.manual && a.map) ? a.map : undefined, ll: (a.manual && Array.isArray(a.ll)) ? a.ll : undefined, catk: (a.manual && a.catk) ? a.catk : undefined, tag: (a.manual && a.tag) ? a.tag : undefined,
-      hours: (a.manual && a.hours) ? a.hours : undefined, area: (a.manual && a.area) ? a.area : undefined }))));
+      hours: (a.manual && a.hours) ? a.hours : undefined, area: (a.manual && a.area) ? a.area : undefined,
+      rating: (a.manual && a.rating != null && a.rating !== '') ? Number(a.rating) : undefined, reviews: (a.manual && a.reviews) ? Number(a.reviews) : undefined,
+      photo: (a.manual && a.photo) ? a.photo : undefined, photo_name: (a.manual && a.photo_name) ? a.photo_name : undefined,
+      place_id: (a.manual && a.place_id) ? a.place_id : undefined }))));
   } catch (e) {}
 }
 function save() {
@@ -2602,7 +2640,12 @@ function planSyncSnap() {
     custom: (state.custom || []).map(function (a) { return { k: a.k, day: a.day }; }),
     corrAdds: (state.corrAdds || []).map(function (a) { const o = { day: a.day, key: a.key, pid: a.pid || null, catK: a.catK || null,
       afterKey: a.afterKey || '', beforeKey: a.beforeKey || '', dur: a.dur || 0, name: a.name || '', manual: a.manual ? 1 : 0 };
-      if (a.manual) { o.map = a.map || ''; o.ll = Array.isArray(a.ll) ? a.ll : null; o.catk = a.catk || ''; o.hours = a.hours || ''; o.area = a.area || ''; } return o; })
+      if (a.manual) { o.map = a.map || ''; o.ll = Array.isArray(a.ll) ? a.ll : null; o.catk = a.catk || ''; o.hours = a.hours || ''; o.area = a.area || '';
+        if (a.rating != null && a.rating !== '') o.rating = Number(a.rating);
+        if (a.reviews) o.reviews = Number(a.reviews);
+        if (a.photo) o.photo = a.photo;
+        if (a.place_id) o.place_id = a.place_id;
+        if (a.tag) o.tag = a.tag; } return o; })
   };
 }
 function planSyncApply(s) {
@@ -2673,7 +2716,11 @@ function planSyncApply(s) {
           map: (typeof a.map === 'string' && /^https?:\/\//i.test(a.map)) ? a.map : '', ll: ml,
           catk: (typeof a.catk === 'string' && okk.indexOf(a.catk) >= 0) ? a.catk : '',
           tag: (typeof a.tag === 'string' && okk.indexOf(a.tag) >= 0) ? a.tag : '',
-          hours: (typeof a.hours === 'string' ? a.hours : ''), area: (typeof a.area === 'string' ? a.area : '') });
+          hours: (typeof a.hours === 'string' ? a.hours : ''), area: (typeof a.area === 'string' ? a.area : ''),
+          rating: (isFinite(Number(a.rating)) && Number(a.rating) > 0 && Number(a.rating) <= 5) ? (Math.round(Number(a.rating) * 10) / 10) : undefined,
+          reviews: (isFinite(Number(a.reviews)) && Number(a.reviews) > 0) ? Math.round(Number(a.reviews)) : undefined,
+          photo: (typeof a.photo === 'string' && /^https:\/\//i.test(a.photo)) ? a.photo : undefined,
+          place_id: (typeof a.place_id === 'string' && /^[A-Za-z0-9_-]{1,120}$/.test(a.place_id)) ? a.place_id : undefined });
         return;
       }
       const pid = (a.pid && byId[a.pid]) ? a.pid : null;
@@ -3806,7 +3853,8 @@ function ratePillHTML(o) {
   if (!m) return '';
   const n = parseFloat(m[1]);
   if (!isFinite(n) || n <= 0) return '';
-  return '<span class="rl rl-rate" aria-label="구글 평점 ' + n.toFixed(1) + '">★ ' + n.toFixed(1) + '</span>';
+  const rv = Number(o && o.reviews);
+  return '<span class="rl rl-rate" aria-label="구글 평점 ' + n.toFixed(1) + '">★ ' + n.toFixed(1) + (rv > 0 ? ' (' + rv.toLocaleString('en-US') + ')' : '') + '</span>';
 }
 function roleChip(o, at, dn, tap) {
   const r = roleOf(o, at, dn);
@@ -4486,10 +4534,15 @@ function corrItem(a) {
     /* ✍️ 직접 추가 (검색 0건 · 구글 지도 링크) — 이름 · 지도 URL · 좌표 · 종류를 그대로 쓴다 */
     const mk0 = String((a && a.catk) || '');
     const ar0 = String((a && a.area) || '').trim() || '직접 추가';
+    const gRt = (a && a.rating != null && a.rating !== '') ? Number(a.rating) : 0;
     base = { id: a.id, name: a.name || '', cost: Number(a.cost) || 0, dur: Number(a.dur) || corrDurFor(mk0 || 'shop'),
       basis: '', tag: String((a && a.tag) || ''), cat: '', catk: mk0, area: ar0, ab: ar0, zone: '직접 추가', hours: String((a && a.hours) || ''),
       map: (a && typeof a.map === 'string' && a.map) ? a.map : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(String(a.name || '') + ' Bangkok'),
-      ll: (a && Array.isArray(a.ll) && a.ll.length === 2) ? a.ll : null, rate: '', book: '', bookL: '', emoji: CR_EMO[mk0] || '📍', closed: [], closedNote: '',
+      ll: (a && Array.isArray(a.ll) && a.ll.length === 2) ? a.ll : null,
+      rate: (gRt > 0) ? String(gRt) : String((a && a.rate) || ''), reviews: Number((a && a.reviews) || 0) || 0,
+      photo: (a && typeof a.photo === 'string' && /^https?:\/\//i.test(a.photo)) ? a.photo : '',
+      place_id: String((a && a.place_id) || ''),
+      book: '', bookL: '', emoji: CR_EMO[mk0] || '📍', closed: [], closedNote: '',
       info: 1, visited: false, why: '', warn: '' };
   }
   base.menu = (pick && pick.menu) || base.menu || '';
@@ -6154,6 +6207,14 @@ function pickRecOf(o) {
   if (!o) return null;
   let r = PICK_BY[pkn(o.name)];
   if (!r && o.map) { for (let i = 0; i < PICK.length; i++) if (PICK[i].map && PICK[i].map === o.map) { r = PICK[i]; break; } }
+  const gph = (o.photo && /^https?:\/\//i.test(String(o.photo))) ? String(o.photo) : '';
+  if (r && ((r.photos && r.photos.length) || !gph)) return r;
+  /* v8.8 — 구글 실시간 검색으로 넣은 카드: 저장 사진이 없으면 구글 사진(HTTPS URL)을 그대로 캐러셀에 쓴다 */
+  if (gph) {
+    return { key: r ? r.key : pkn(o.name), name: o.name || (r && r.name) || '', t: (o.catk || (r && r.t) || ''), rate: String(o.rating != null && o.rating !== '' ? o.rating : ((r && r.rate) || o.rate || '')),
+      photos: [gph], area: o.area || o.ab || (r && r.area) || '', hours: o.hours || (r && r.hours) || '', map: o.map || (r && r.map) || '', ll: o.ll || (r && r.ll) || null,
+      book: (r && r.book) || '', bookL: (r && r.bookL) || '' };
+  }
   return r || null;
 }
 
@@ -6841,7 +6902,7 @@ function pkGalHTML(r, roleOpt) {
   if (!n) return '';
   let h = '<div class="pkg" data-n="' + n + '" data-i="0"><div class="pkgt">';
   ps.forEach(function (f, i) {
-    h += '<img src="../bangkok/photos/' + encodeURIComponent(f) + '" alt="' + esc(r.name + ' 사진 ' + (i + 1)) +
+    h += '<img src="' + esc(pkPhotoSrc(f)) + '" alt="' + esc(r.name + ' 사진 ' + (i + 1)) +
       '" loading="lazy" decoding="async">';
   });
   h += '</div>';
@@ -7280,12 +7341,234 @@ function pkQAddRowHTML(q) {
   return '<button type="button" class="pkqadd" data-pkqadd="1" aria-label="' + esc(qq + ' 바로 ' + lab + '에 넣기') + '">' +
     '<span class="pkqadd-plus" aria-hidden="true">＋</span><span class="pkqadd-t">"' + esc(qq) + '" 바로 ' + esc(lab) + '에 넣기</span></button>';
 }
+/* ---------- 🔍 Google Places API (New) 실시간 검색 (v8.8) ----------
+   · 외부 호출은 전부 Apps Script 프록시(SPLIT_API)로만: action=places_search / places_nearby / places_photo
+   · 검색 결과는 1번만 사진 자동 로드, 2~5번은 [+ 넣기] 또는 썸네일 탭 때만 places_photo 호출(일일 30회 절약)
+   · 할당량 초과·실패 시 조용히 안내하고 기존 1탭 직접 추가(pkQAddRowHTML) 폴백 */
+const GPSR = { q: '', status: 'idle', places: [], msg: '', near: false, reqId: 0 };
+const PHOTO_URL_CACHE = {};
+const GPSR_PHOTO_ERR = {};
+function pkGoogleQ() { return String(PICKST.q || '').replace(/\s+/g, ' ').trim(); }
+function pkGoogleLL() {
+  if (PICKST.geo && PICKST.geo.length === 2) return PICKST.geo;
+  if (GO.geo && GO.geo.length === 2) return GO.geo;
+  return null;
+}
+function pkPhotoSrc(f) { return /^https?:\/\//i.test(String(f || '')) ? String(f) : ('../bangkok/photos/' + encodeURIComponent(f)); }
+function pkPhotoFetch(name) {
+  if (!name) return Promise.resolve('');
+  if (PHOTO_URL_CACHE[name]) return Promise.resolve(PHOTO_URL_CACHE[name]);
+  if (GPSR_PHOTO_ERR[name]) return Promise.resolve('');
+  return fetch(SPLIT_API + '?action=places_photo&name=' + encodeURIComponent(name), { cache: 'no-store', redirect: 'follow' })
+    .then(function (r) { return r.text(); })
+    .then(function (t) {
+      var d = null; try { d = JSON.parse(String(t || '').trim()); } catch (e) {}
+      if (d && d.ok === true && d.photo_url && /^https:\/\//i.test(d.photo_url)) { PHOTO_URL_CACHE[name] = d.photo_url; return d.photo_url; }
+      GPSR_PHOTO_ERR[name] = 1; return '';
+    })
+    .catch(function () { return ''; });
+}
+function pkGoogleSearch(q) {
+  var qq = String(q == null ? pkGoogleQ() : q).replace(/\s+/g, ' ').trim();
+  if (qq.length < 2) return false;
+  var rid = ++GPSR.reqId;
+  GPSR.q = qq; GPSR.status = 'loading'; GPSR.places = []; GPSR.msg = '';
+  var ll = pkGoogleLL(); GPSR.near = !!ll;
+  pkGoogleRefresh();
+  var url = SPLIT_API + '?action=places_search&q=' + encodeURIComponent(qq) +
+    (ll ? ('&lat=' + Number(ll[0]).toFixed(5) + '&lng=' + Number(ll[1]).toFixed(5)) : '');
+  fetch(url, { cache: 'no-store', redirect: 'follow' })
+    .then(function (r) { return r.text(); })
+    .then(function (t) {
+      if (rid !== GPSR.reqId) return;
+      var d = null; try { d = JSON.parse(String(t || '').trim()); } catch (e) {}
+      if (d && d.ok === true && Array.isArray(d.places)) {
+        GPSR.status = 'done'; GPSR.places = d.places; GPSR.near = !!d.near;
+        pkGoogleRefresh();
+        var p0 = GPSR.places[0];                       /* 맨 위 1번 결과만 사진 자동 로드 */
+        if (p0 && p0.photo_name) pkGooglePhoto(p0);
+      } else if (d && d.error === 'quota_exceeded') {
+        GPSR.status = 'quota'; GPSR.msg = '오늘 실시간 검색 한도(30회)를 다 썼어요 — 직접 바로 추가할까요?';
+        pkGoogleRefresh();
+      } else {
+        GPSR.status = 'err'; GPSR.msg = '실시간 검색에 연결하지 못했어요 — 직접 바로 추가할까요?';
+        pkGoogleRefresh();
+      }
+    })
+    .catch(function () {
+      if (rid !== GPSR.reqId) return;
+      GPSR.status = 'err'; GPSR.msg = '실시간 검색에 연결하지 못했어요 — 직접 바로 추가할까요?';
+      pkGoogleRefresh();
+    });
+  return true;
+}
+function pkGooglePhoto(pl) {
+  if (!pl || !pl.photo_name || pl._photo || pl._pl) return;
+  pl._pl = 1;
+  pkPhotoFetch(pl.photo_name).then(function (u) {
+    pl._pl = 0;
+    if (u) { pl._photo = u; pkGoogleRefresh(); }
+  });
+}
+function pkGoogleRefresh() {
+  var w = document.getElementById('pkGoogleWrap');
+  if (!w || !w.parentNode) return;
+  var q = pkGoogleQ();
+  if (q.length < 2) { if (w.parentNode) w.parentNode.removeChild(w); return; }
+  var tmp = document.createElement('div');
+  tmp.innerHTML = pkGoogleBlockHTML(q);
+  if (tmp.firstChild) w.parentNode.replaceChild(tmp.firstChild, w);
+}
+function pkGoogleArea(pl) {
+  return (pl && Array.isArray(pl.ll) && pl.ll.length === 2) ? pkNearestAreaName(pl.ll) : '';
+}
+/* Google primaryType/types → 앱 6종(cafe·bar·spa·shop·sight·thai) 자동 매핑 */
+function pkCatkFromGoogle(pl) {
+  var prim = String((pl && pl.primaryType) || '').toLowerCase();
+  var arr = [prim];
+  if (pl && Array.isArray(pl.types)) pl.types.forEach(function (t) { arr.push(String(t || '').toLowerCase()); });
+  var has = function (re) { return arr.some(function (t) { return t && re.test(t); }); };
+  if (/thai|khao_soi|som_tum/.test(prim)) return 'thai';
+  if (has(/^(cafe|coffee_shop|bakery|dessert_shop|ice_cream_shop|tea_house|bubble_tea_shop|donut_shop|bagel_shop)$/)) return 'cafe';
+  if (has(/^(bar|night_club|wine_bar|cocktail_bar|pub|brewery|hookah_bar|live_music_venue|sports_bar|beer_garden)$/)) return 'bar';
+  if (has(/spa|massage|wellness_center|hot_spring|sauna|beauty_salon|nail_salon|hair_salon/)) return 'spa';
+  if (has(/lodging|hotel|resort|hostel/)) return 'sight';
+  if (has(/tourist_attraction|museum|art_gallery|park|national_park|zoo|aquarium|viewpoint|landmark|historical_landmark|place_of_worship|buddhist_temple|observation_deck|amusement_park|water_park|visitor_center/)) return 'sight';
+  if (has(/store|shopping_mall|supermarket|convenience_store|market|department_store|clothing_store|gift_shop|book_store|jewelry_store|boutique|plaza/)) return 'shop';
+  if (has(/restaurant|food|meal|noodle|bistro|diner|fast_food|bar_and_grill|steak_house|pizza|hamburger|sandwich|breakfast|brunch|seafood/)) return 'thai';
+  return gmGuessKind((pl && pl.name) || '') || 'thai';
+}
+function pkGoogleCardHTML(pl, i) {
+  var day = pkQuickDay();
+  var lab = day + '일차' + (day === todayDay() ? '(오늘)' : '');
+  var ck = pkCatkFromGoogle(pl);
+  var kd = (typeof PK_KIND !== 'undefined' && PK_KIND[ck]) ? PK_KIND[ck] : '';
+  var km = (typeof pl.dist_m === 'number' && isFinite(pl.dist_m)) ? Math.max(0, pl.dist_m / 1000) : null;
+  var area = pkGoogleArea(pl);
+  var nm = String(pl.name || '');
+  var map = (pl.map && /^https?:\/\//i.test(pl.map)) ? pl.map : ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(nm + ' Bangkok'));
+  var grabO = { name: nm, ll: (Array.isArray(pl.ll) && pl.ll.length === 2) ? pl.ll : null };
+  var h = '<div class="pkw2 gpcard" data-gpidx="' + i + '"><div class="pkc">';
+  if (pl._photo) {
+    h += '<div class="pkg" data-n="1"><div class="pkgt"><img src="' + esc(pl._photo) + '" alt="' + esc(nm + ' 사진') + '" loading="lazy" decoding="async"></div>' +
+      (kd ? '<span class="pkkind k-' + esc(ck) + '" aria-hidden="true">' + esc(kd) + '</span>' : '') + '</div>';
+  } else if (pl.photo_name) {
+    h += '<button type="button" class="gpthumb" data-gphoto="' + i + '" aria-label="' + esc(nm + ' 사진 불러오기') + '">📷 사진 보기</button>';
+  }
+  h += '<a class="pkcl" href="' + esc(map) + '" target="_blank" rel="noopener" aria-label="' + esc(nm + ' 구글 지도에서 열기') + '">';
+  h += '<div class="pkc1"><span class="pkcn">' + esc(pickDisplayName(nm)) +
+    (pl.open_now === true ? '<span class="gpbadge on">영업 중</span>' : (pl.open_now === false ? '<span class="gpbadge off">영업 종료</span>' : '')) +
+    '</span></div>';
+  h += '<div class="pkarea ploc">';
+  if (area) h += '<span class="rb">📍 ' + esc(area) + '</span>';
+  if (km != null) {
+    var dt = pkDistTxt(km);
+    var tm = (km < 1) ? ('도보 ' + dt.w + '분') : ('🛵 ' + bikeMinByKm(km) + '분');
+    h += '<span class="godist" data-nokrw>' + esc(dt.d) + '</span><span class="godist godur" data-nokrw>' + esc(tm) + '</span>';
+    if (km >= 1) h += '<span class="gofare" data-nokrw>Grab ' + esc(bikeFareRng(bikeMinByKm(km))) + '</span>';
+  }
+  h += '</div>';
+  var ad = String(pl.short_addr || pl.addr || '').trim();
+  if (ad) h += '<div class="gpaddr">' + esc(ad) + '</div>';
+  var ht = String(pl.hours || '').trim();
+  if (ht || pl.open_now === false) {
+    var shown = ht || '오늘 휴무';
+    var closedCls = (pl.open_now === false || ht === '오늘 휴무') ? ' closed' : '';
+    h += '<div class="pkhrs' + closedCls + '" data-nokrw><span class="ph_ic" aria-hidden="true">🕒</span><span class="ph_t">' + esc(shown) + '</span></div>';
+  }
+  h += '</a>';
+  h += '<div class="pkubar"><div class="pkmeta">' +
+    (pl.rating ? '<span class="pkrate">★ ' + Number(pl.rating).toFixed(1) + (pl.reviews ? ' (' + Number(pl.reviews).toLocaleString('en-US') + ')' : '') + '</span>' : '') +
+    '</div><div class="pkacts"><a class="pkugrab" href="' + esc(grabURL({ o: grabO })) + '" target="_blank" rel="noopener" data-pkgrab="1" data-to="' + esc(nm) + '"><span class="grbm">Grab 호출</span></a></div></div>';
+  h += '<div class="pkaddrow"><div class="pkaddslot"><button type="button" class="pkaddb" data-gadd="' + i + '" aria-label="' + esc(nm + ' ' + lab + '에 넣기') + '">＋ ' + esc(lab) + '에 넣기</button></div></div>';
+  h += '</div></div>';
+  return h;
+}
+function pkGoogleBlockHTML(q) {
+  var qq = String(q || '').replace(/\s+/g, ' ').trim();
+  if (qq.length < 2) return '';
+  var inner = '';
+  if (GPSR.q === qq && GPSR.status !== 'idle') {
+    if (GPSR.status === 'loading') {
+      inner = '<div class="pkgmsg">🔍 구글에서 "' + esc(qq) + '" 찾는 중…</div>';
+    } else if (GPSR.status === 'done') {
+      var list = GPSR.places || [];
+      if (!list.length) {
+        inner = '<div class="pkgmsg">구글에서 "' + esc(qq) + '" 결과를 찾지 못했어요</div>';
+      } else {
+        inner = '<div class="pkghead">🔍 구글 실시간 결과 <b>' + list.length + '</b>곳' + (GPSR.near ? ' · 내 위치 가까운 순' : '') + '</div>';
+        inner += list.map(function (pl, i) { return pkGoogleCardHTML(pl, i); }).join('');
+      }
+    } else {
+      inner = '<div class="pkgmsg err">' + esc(GPSR.msg || '실시간 검색을 못 했어요') + '</div>' +
+        '<button type="button" class="pkgsearchb" data-pkgsearch="1" aria-label="구글에서 다시 검색"><span class="pkqadd-plus" aria-hidden="true">🔍</span><span class="pkqadd-t">구글에서 "' + esc(qq) + '" 다시 검색</span></button>';
+    }
+  } else {
+    inner = '<button type="button" class="pkgsearchb" data-pkgsearch="1" aria-label="' + esc('구글에서 ' + qq + ' 실시간 검색') + '"><span class="pkqadd-plus" aria-hidden="true">🔍</span><span class="pkqadd-t">구글에서 "' + esc(qq) + '" 실시간 검색</span></button>';
+  }
+  return '<div class="pkgb" id="pkGoogleWrap">' + inner + '</div>';
+}
+/* 구글 결과 1곳 → 정식 일정 카드(corrAdds · manual) 1탭 추가 */
+function pkGoogleAddToDay(pl, opt) {
+  if (!pl) return false;
+  var o = opt || {};
+  var d = DAYBY[Number(o.day || pkQuickDay())];
+  if (!d) return false;
+  var nm = String(pl.name || '').replace(/\s+/g, ' ').trim();
+  if (!nm) return false;
+  if (dayItems(d).some(function (x) { return pk(x.o) === nm; })) { toast(d.n + '일차에 이미 ' + nm); return false; }
+  var snap = snapState();
+  var catk = pkCatkFromGoogle(pl);
+  var ll = (Array.isArray(pl.ll) && pl.ll.length === 2 && isFinite(Number(pl.ll[0])) && isFinite(Number(pl.ll[1]))) ? [Number(pl.ll[0]), Number(pl.ll[1])] : null;
+  var map = (pl.map && /^https?:\/\//i.test(pl.map)) ? pl.map : ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(nm + ' Bangkok'));
+  var pid = String(pl.id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
+  var key = 'g:' + (pid || pkn(nm));
+  var id = 'ca:' + d.n + ':' + key;
+  state.corrAdds = (state.corrAdds || []).filter(function (x) { return x.id !== id; });
+  var rating = (typeof pl.rating === 'number' && isFinite(pl.rating) && pl.rating > 0) ? (Math.round(pl.rating * 10) / 10) : null;
+  var rec = { id: id, day: d.n, key: key, pid: null, catK: null, manual: 1, afterKey: '', dur: corrDurFor(catk),
+    name: nm, cost: 0, zone: '구글 검색', visited: false, map: map, ll: ll, catk: catk, tag: catk,
+    hours: String(pl.hours || '').trim(), area: (ll ? pkNearestAreaName(ll) : '') || '',
+    rating: rating, reviews: Number(pl.reviews) || 0,
+    photo: (pl._photo && /^https?:\/\//i.test(pl._photo)) ? pl._photo : '',
+    photo_name: String(pl.photo_name || ''), place_id: String(pl.id || '') };
+  state.corrAdds.push(rec);
+  saveCorr(); save();
+  PICKST.view = 'plan'; PICKST.slot = null; PICKST.step = 'entry'; PICKST.q = '';
+  GPSR.q = ''; GPSR.status = 'idle'; GPSR.places = [];
+  state.tab = String(d.n);
+  savePick(); render();
+  planSyncPush(true, { quiet: true, tryAnyway: true });
+  try { window.scrollTo(0, 0); } catch (e) {}
+  toastActs(d.n + '일차에 "' + nm + '" 추가됨', [
+    { label: '구글 지도 열기', fn: function () { try { window.open(map, '_blank', 'noopener'); } catch (e) {} } },
+    { label: '실행취소', fn: function () { restoreState(snap); PICKST.view = 'plan'; state.tab = String(d.n); PICKST.step = 'entry'; PICKST.q = ''; savePick(); render(); toast('추가 취소됨'); } }
+  ], 6000);
+  /* 사진이 아직 없으면(2~5번 결과 · 썸네일을 안 누른 경우) 넣는 순간 places_photo 1회 호출해 정식 카드 사진으로 저장 */
+  if (!rec.photo && rec.photo_name) {
+    pkPhotoFetch(rec.photo_name).then(function (u) {
+      if (!u) return;
+      var cur = (state.corrAdds || []).filter(function (x) { return x.id === id; })[0];
+      if (!cur) return;
+      cur.photo = u;
+      saveCorr(); try { planSyncTouch(); } catch (e) {}
+      try { renderKeepScroll(); } catch (e2) {}
+    });
+  }
+  return true;
+}
+function pkGoogleAdd(i) {
+  var pl = (GPSR.places || [])[Number(i)];
+  if (!pl) return false;
+  return pkGoogleAddToDay(pl, { day: pkQuickDay() });
+}
 function pkListHTML(list) {
   let h = '';
   const q = String(PICKST.q || '').replace(/\s+/g, ' ').trim();
   if (!list.length) h += '<div class="pkempty">' + (q ? ('저장된 ' + PICK.length + '곳에 없어요') : '조건에 맞는 곳이 없어요') + '</div>';
   /* 🔧 v8.4 거리순 버그 수정 — pkFiltered()의 순수 직선거리 오름차순을 그대로 렌더링한다. */
   else h += list.slice().map(pkCardHTML).join('');
+  if (q.length >= 2) h += pkGoogleBlockHTML(q);
   if (q) h += pkQAddRowHTML(q);
   if (PK_HIDDEN.size) h += '<button type="button" class="pkunhide" data-pkrestore="1">숨긴 곳 ' + PK_HIDDEN.size + '곳 다시 보기</button>';
   return h;
@@ -7353,12 +7636,28 @@ function pkQEnter() {
     try { window.scrollTo(0, 0); } catch (e) {}
     return;
   }
+  /* 저장 280곳에 정확(이름 완전 일치) 1건이 있으면 그곳을 바로 추가 */
+  const exq = pkn(q);
+  const exact = list.filter(function (x) { return pkn(x.r.name) === exq || pkn(pickDisplayName(x.r.name)) === exq; });
+  if (exact.length === 1) {
+    const r = exact[0].r, dn = pkQuickDay();
+    if (PICKST.slot) pkAddSlot(r.key); else pkAddToDay(r.key, dn);
+    PICKST.view = 'plan'; PICKST.step = 'entry'; PICKST.q = ''; PICKST.slot = null; state.tab = String(dn); savePick(); render();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    return;
+  }
+  /* v8.8 — 정확·1건 일치가 없으면 자동으로 Google Places 실시간 검색 */
+  if (q.length >= 2) {
+    pkGoogleSearch(q);
+    const el2 = document.getElementById('pkList'); if (el2) { try { el2.scrollIntoView({ block: 'start' }); } catch (e) {} }
+    return;
+  }
   if (list.length === 0) { pkQAddInstant(q); return; }
   const el = document.getElementById('pkList'); if (el) { try { el.scrollIntoView({ block: 'start' }); } catch (e) {} }
 }
 
 /* ---------- 📍 지금 내 위치 일정에 넣기 (v8.7 · 1탭) ---------- */
-const GEOADD = { busy: false, ll: null, near: null, km: 0, day: 0, mode: 'near', name: '', kind: 'thai', hours: '' };
+const GEOADD = { busy: false, ll: null, near: null, km: 0, day: 0, mode: 'near', name: '', kind: 'thai', hours: '', nearby: null, nstatus: 'idle', nmsg: '', nreq: 0 };
 function pkNearPlaceFrom(ll, maxKm) {
   let best = null, bd = 1e9;
   PICK.forEach(function (r) {
@@ -7380,9 +7679,11 @@ function pkGeoAddStart() {
     GEOADD.ll = ll;
     const nf = pkNearPlaceFrom(ll, 0.25);
     GEOADD.near = nf.r; GEOADD.km = nf.km; GEOADD.day = pkQuickDay();
-    GEOADD.mode = nf.r ? 'near' : 'manual';
+    GEOADD.nearby = null; GEOADD.nstatus = 'idle'; GEOADD.nmsg = '';
+    GEOADD.mode = nf.r ? 'near' : 'nearby';
     GEOADD.name = ''; GEOADD.kind = 'thai'; GEOADD.hours = '';
     pkGeoSheetOpen();
+    if (!nf.r) pkGeoNearbyFetch(ll);      /* 250m 내 저장 장소 없음 → Google 주변 후보(버튼을 눌렀을 때만 호출) */
   }, function (err) {
     GEOADD.busy = false; const b1 = document.querySelector('[data-pkgeo]'); if (b1) b1.classList.remove('busy');
     toast(err && err.code === 1 ? '위치 권한이 없어요 · 위치를 허용해 주세요' : '위치를 못 찾았어요 · 다시 눌러 주세요');
@@ -7406,6 +7707,64 @@ function pkGeoCardHTML(r, km) {
   h += '</div></div>';
   return h;
 }
+function pkGeoNearbyFetch(ll) {
+  if (!ll || ll.length !== 2) return;
+  const rid = ++GEOADD.nreq;
+  GEOADD.nstatus = 'loading'; GEOADD.nearby = null; GEOADD.nmsg = '';
+  GEOADD.mode = 'nearby';
+  pkGeoSheetRender();
+  fetch(SPLIT_API + '?action=places_nearby&lat=' + Number(ll[0]).toFixed(5) + '&lng=' + Number(ll[1]).toFixed(5), { cache: 'no-store', redirect: 'follow' })
+    .then(function (r) { return r.text(); })
+    .then(function (t) {
+      if (rid !== GEOADD.nreq) return;
+      let d = null; try { d = JSON.parse(String(t || '').trim()); } catch (e) {}
+      if (d && d.ok === true && Array.isArray(d.places) && d.places.length) {
+        GEOADD.nstatus = 'done'; GEOADD.nearby = d.places; pkGeoSheetRender();
+      } else if (d && d.ok === true && Array.isArray(d.places)) {
+        GEOADD.nstatus = 'empty'; GEOADD.mode = 'manual';
+        GEOADD.nmsg = '현재 위치 250m 안에 구글에 등록된 가게가 없어요 · 이름을 적어 바로 넣으세요';
+        pkGeoSheetRender();
+      } else {
+        GEOADD.nstatus = 'err'; GEOADD.mode = 'manual';
+        GEOADD.nmsg = (d && d.error === 'quota_exceeded')
+          ? '오늘 실시간 검색 한도(30회)를 다 썼어요 · 이름을 적어 바로 넣으세요'
+          : '주변 가게를 불러오지 못했어요 · 이름을 적어 바로 넣으세요';
+        pkGeoSheetRender();
+      }
+    })
+    .catch(function () {
+      if (rid !== GEOADD.nreq) return;
+      GEOADD.nstatus = 'err'; GEOADD.mode = 'manual';
+      GEOADD.nmsg = '주변 가게를 불러오지 못했어요 · 이름을 적어 바로 넣으세요';
+      pkGeoSheetRender();
+    });
+}
+function pkGeoNearCardHTML(pl, i) {
+  const day = GEOADD.day || pkQuickDay();
+  const lab = pkGeoDayLabel(day);
+  const nm = String(pl.name || '');
+  const km = (typeof pl.dist_m === 'number' && isFinite(pl.dist_m)) ? Math.max(0, pl.dist_m / 1000) : null;
+  let h = '<div class="gncard" data-gnidx="' + i + '">';
+  h += '<div class="gnc1"><span class="gnnm">' + esc(nm) + '</span>' +
+    (pl.open_now === true ? '<span class="gpbadge on">영업 중</span>' : (pl.open_now === false ? '<span class="gpbadge off">영업 종료</span>' : '')) + '</div>';
+  const bits = [];
+  if (pl.rating) bits.push('<span class="pkrate">★ ' + Number(pl.rating).toFixed(1) + (pl.reviews ? ' (' + Number(pl.reviews).toLocaleString('en-US') + ')' : '') + '</span>');
+  if (pl.hours) bits.push('<span>🕒 ' + esc(pl.hours) + '</span>');
+  if (km != null) { const dt = pkDistTxt(km); bits.push('<span>' + esc(dt.d) + ' · ' + esc(km < 1 ? ('도보 ' + dt.w + '분') : ('🛵 ' + bikeMinByKm(km) + '분')) + '</span>'); }
+  if (bits.length) h += '<div class="gnrow">' + bits.join('') + '</div>';
+  const ad = String(pl.short_addr || pl.addr || '').trim();
+  if (ad) h += '<div class="gpaddr">' + esc(ad) + '</div>';
+  h += '<button type="button" class="gnbtn" data-geoaddplace="' + i + '" aria-label="' + esc(nm + ' ' + lab + '에 넣기') + '">＋ ' + esc(lab) + '에 넣기</button>';
+  h += '</div>';
+  return h;
+}
+function pkGeoAddPlace(idx) {
+  const pl = (GEOADD.nearby || [])[Number(idx)];
+  if (!pl) return;
+  const day = Number(GEOADD.day || pkQuickDay());
+  pkGeoSheetClose();
+  pkGoogleAddToDay(pl, { day: day });
+}
 function pkGeoSheetHTML() {
   let h = '<div class="gsh"><h3>📍 지금 내 위치 일정에 넣기</h3><button type="button" class="gsx" data-geoclose="1" aria-label="닫기">✕</button></div>';
   if (GEOADD.mode === 'near' && GEOADD.near) {
@@ -7418,8 +7777,20 @@ function pkGeoSheetHTML() {
     h += '<button type="button" class="gsalt" data-geomode="manual">다른 이름 직접 입력</button>';
     return h;
   }
-  h += '<div class="gssub" data-nokrw>현재 위치에서 <b>250m</b> 안에 저장된 장소가 없어요 · 이름을 적어 바로 넣으세요</div>';
-  h += '<div class="gsnote">📍 구글 Places 조회 없이 GPS 좌표만 붙여요 · 상호명은 직접 적어 주세요</div>';
+  if (GEOADD.mode === 'nearby') {
+    h += '<div class="gssub" data-nokrw>현재 위치 <b>250m</b> 안 · 가까운 순</div>';
+    if (GEOADD.nstatus === 'loading' || !GEOADD.nearby) {
+      h += '<div class="pkgmsg">📍 주변 가게 찾는 중…</div>';
+      h += '<button type="button" class="gsalt" data-geomode="manual">직접 입력으로 넣기</button>';
+      return h;
+    }
+    h += GEOADD.nearby.map(function (pl, i) { return pkGeoNearCardHTML(pl, i); }).join('');
+    h += '<button type="button" class="gsalt" data-geomode="manual">목록에 없어요 · 직접 입력</button>';
+    return h;
+  }
+  if (GEOADD.nmsg) h += '<div class="gsnote">' + esc(GEOADD.nmsg) + '</div>';
+  h += '<div class="gssub" data-nokrw>' + (GEOADD.nmsg ? '현재 위치 <b>250m</b> 안 · 이름을 적어 바로 넣기' : '현재 위치에서 <b>250m</b> 안에 저장된 장소가 없어요 · 이름을 적어 바로 넣으세요') + '</div>';
+  h += '<div class="gsnote">📍 GPS 좌표만 붙여요 · 상호명은 직접 적어 주세요</div>';
   h += '<label class="gslab" for="geoName">장소명</label>';
   h += '<input id="geoName" class="gsin" type="text" autocomplete="off" placeholder="장소명" aria-label="장소명" value="' + esc(GEOADD.name) + '">';
   h += '<div class="gslab">종류</div><div class="gmchips" id="geoKinds" role="group" aria-label="종류">';
@@ -7433,6 +7804,7 @@ function pkGeoSheetHTML() {
   if (GEOADD.ll) h += '<div class="gsgps" data-nokrw>📍 현재 위치 좌표 부착 · ' + GEOADD.ll[0].toFixed(4) + ', ' + GEOADD.ll[1].toFixed(4) + '</div>';
   h += '<button type="button" class="gsadd" data-geoaddmanual="1">' + esc(pkGeoDayLabel(GEOADD.day) + '에 넣기') + '</button>';
   if (GEOADD.near) h += '<button type="button" class="gsalt" data-geomode="near">근처 저장 장소로 돌아가기</button>';
+  else if (GEOADD.nearby && GEOADD.nearby.length) h += '<button type="button" class="gsalt" data-geomode="nearby">주변 가게 목록으로 돌아가기</button>';
   return h;
 }
 function pkGeoSheetRender() { const inn = document.getElementById('geoIn'); if (inn) inn.innerHTML = pkGeoSheetHTML(); }
@@ -7461,7 +7833,9 @@ function pkGeoAddManual() {
     const c = ev.target.closest ? ev.target.closest('[data-geoclose]') : null;
     if (c) { ev.preventDefault(); pkGeoSheetClose(); return; }
     const md = ev.target.closest ? ev.target.closest('[data-geomode]') : null;
-    if (md) { ev.preventDefault(); GEOADD.mode = md.getAttribute('data-geomode') === 'manual' ? 'manual' : 'near'; pkGeoSheetRender(); return; }
+    if (md) { ev.preventDefault(); const m0 = md.getAttribute('data-geomode'); GEOADD.mode = (m0 === 'manual') ? 'manual' : (m0 === 'nearby' ? 'nearby' : 'near'); pkGeoSheetRender(); return; }
+    const ap = ev.target.closest ? ev.target.closest('[data-geoaddplace]') : null;
+    if (ap) { ev.preventDefault(); pkGeoAddPlace(Number(ap.getAttribute('data-geoaddplace'))); return; }
     const kd = ev.target.closest ? ev.target.closest('[data-geokind]') : null;
     if (kd) { ev.preventDefault(); GEOADD.kind = kd.getAttribute('data-geokind') || 'thai'; pkGeoSheetRender(); return; }
     const dd = ev.target.closest ? ev.target.closest('[data-geoday]') : null;
@@ -8187,7 +8561,7 @@ document.addEventListener('input', e => {
     pickListRefresh();
   }
 });
-/* ⌨️ 검색창 Enter — 1건이면 바로 추가 · 0건이면 정식 카드로 바로 추가 · URL 이면 gmOpen (v8.7) */
+/* ⌨️ 검색창 Enter — 1건·정확 일치면 바로 추가 · 없으면 구글 실시간 검색(자동) · URL 이면 gmOpen (v8.8) */
 document.addEventListener('keydown', e => {
   if (!e.target || e.target.id !== 'pkQ' || e.key !== 'Enter') return;
   e.preventDefault();
@@ -10782,6 +11156,13 @@ document.addEventListener('click', e => {
   /* 🔍 검색 결과 맨 아래 `＋ "검색어" 바로 3일차(오늘)에 넣기` — 1탭 정식 카드 추가 (v8.7) */
   const pkqa = e.target.closest ? e.target.closest('[data-pkqadd]') : null;
   if (pkqa) { e.preventDefault(); e.stopPropagation(); closeOvPop(); pkQAddInstant(PICKST.q); return; }
+  /* 🔍 v8.8 Google 실시간 검색 버튼 · 썸네일 사진 로드 · 결과 [+ N일차에 넣기] */
+  const pkgb = e.target.closest ? e.target.closest('[data-pkgsearch]') : null;
+  if (pkgb) { e.preventDefault(); e.stopPropagation(); closeOvPop(); pkGoogleSearch(); return; }
+  const gph = e.target.closest ? e.target.closest('[data-gphoto]') : null;
+  if (gph) { e.preventDefault(); e.stopPropagation(); const gi = Number(gph.getAttribute('data-gphoto')); const gpl = (GPSR.places || [])[gi]; if (gpl) pkGooglePhoto(gpl); return; }
+  const gadd = e.target.closest ? e.target.closest('[data-gadd]') : null;
+  if (gadd) { e.preventDefault(); e.stopPropagation(); closeOvPop(); pkGoogleAdd(Number(gadd.getAttribute('data-gadd'))); return; }
   /* 🌿 내 일정 정식 카드 [다른 지점 ▾] — 펼치기/접기 · [선택]은 이 카드 바로 아래에 추가 */
   const dbrt = e.target.closest ? e.target.closest('[data-daybranch]') : null;
   if (dbrt) {

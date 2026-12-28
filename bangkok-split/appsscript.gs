@@ -1,5 +1,5 @@
 /**
- * 방콕 정산 동기화  v1.3.0
+ * 방콕 정산 동기화  v1.4.0
  * 방콕 6박 7일(12/26~1/1) 지현·동생 2인 정산용 독립 시트 + 웹 앱 API
  * 시트: 방콕 정산 데이터  (탭: 정산내역, 설정, 일정상태)
  * v1.1.0: split 'settle'(정산 송금) 저장 지원 — 앱은 하위 호환을 위해 split 'mine' + 제목 '[정산송금]' 접두어로도 보낸다.
@@ -9,13 +9,17 @@
  * v1.3.0: 구글 지도 짧은 링크 풀기 — `resolve_map`
  *   · GET  action=resolve_map&url=<maps.app.goo.gl | goo.gl/maps | google.com/maps ...>
  *        → { ok:true, final_url, hops, status }  (구글 지도 도메인만 · 최대 4홉 리다이렉트 추적 · SSRF 방지)
+ * v1.4.0: Google Places API (New) 실시간 검색 프록시 (일일 30회 상한 · 6시간 캐시 · 키는 스크립트 속성 PLACES_API_KEY)
+ *   · GET  action=places_search&q=<2~80자>&lat=<위도>&lng=<경도> → { ok:true, places:[{id,name,addr,ll,rating,reviews,open_now,hours,map,primaryType,types,photo_name,dist_m}] }
+ *   · GET  action=places_nearby&lat=<위도>&lng=<경도> → 반경 250m · 가까운 순 최대 5곳 (동일 형식)
+ *   · GET  action=places_photo&name=places/<id>/photos/<id> → { ok:true, photo_url }  (name 화이트리스트 · SSRF 방지)
  */
 var SHEET_ID = '1ALhO-ImiopqpizDNyfgBQJYMEXwVOBnlLDrBJWqqK9E';
 var TAB_ITEMS = '정산내역';
 var TAB_CONFIG = '설정';
 var TAB_PLAN = '일정상태';
 var HEADER = ['id', 'ts', 'day', 'payer', 'title', 'currency', 'amount', 'krw', 'split', 'source', 'raw'];
-var VERSION = '1.3.0';
+var VERSION = '1.4.0';
 var PLAN_SCHEMA = 1;
 var PLAN_FIELDS = ['off', 'moves', 'adds', 'orders', 'alts', 'timeOverrides', 'dayTitles', 'variants', 'custom', 'corrAdds'];
 var TZ = 'Asia/Seoul';
@@ -122,6 +126,12 @@ function doPost(e) {
 }
 
 function handle_(e, isGet) {
+  /* v1.4.0 — Places 프록시는 시트를 열지 않고, 스크립트 잠금 없이 처리한다(외부 API 대기 중 다른 동기화를 막지 않게) */
+  var pEarly = readParams_(e);
+  var actEarly = String(pEarly.action || '').trim();
+  if (actEarly === 'places_search') return out_(placesSearch_(pEarly));
+  if (actEarly === 'places_nearby') return out_(placesNearby_(pEarly));
+  if (actEarly === 'places_photo') return out_(placesPhoto_(pEarly));
   var lock = LockService.getScriptLock();
   try {
     lock.waitLock(20000);
@@ -508,6 +518,249 @@ function sheet_(ss) {
     sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(TAB_ITEMS);
   }
   return sh;
+}
+
+/* --------------------------------------------------- Google Places API (New) (v1.4.0)
+   · 키: PropertiesService.getScriptProperties().getProperty('PLACES_API_KEY') (코드·시트·로그에 키 값 없음)
+   · 캐시: CacheService 6시간(21600초) — 같은 검색은 외부 API 0회 호출
+   · 일일 30회 상한(Google Cloud Quota)을 아끼기 위해 places_nearby 는 앱에서 버튼을 눌렀을 때만 호출된다 */
+var PLACES_HOST = 'https://places.googleapis.com/v1/';
+var PLACES_FIELDS = 'places.id,places.displayName,places.formattedAddress,places.shortFormattedAddress,places.location,places.rating,places.userRatingCount,places.regularOpeningHours.weekdayDescriptions,places.currentOpeningHours.openNow,places.googleMapsUri,places.primaryType,places.types,places.photos.name,places.businessStatus';
+var PLACES_TTL = 21600;
+var PLACES_CENTER = { lat: 13.7367, lng: 100.5231 };
+var PLACES_BIAS_RADIUS = 15000.0;
+var PLACES_DEFAULT_RADIUS = 25000.0;
+var PLACES_NEARBY_RADIUS = 250.0;
+
+function placesKey_() {
+  try { return String(PropertiesService.getScriptProperties().getProperty('PLACES_API_KEY') || ''); } catch (e) { return ''; }
+}
+function placesHash_(s) {
+  var str = String(s || '');
+  var h1 = 2166136261, h2 = 5381;
+  for (var i = 0; i < str.length; i++) {
+    h1 ^= str.charCodeAt(i); h1 = (h1 * 16777619) % 4294967296;
+    h2 = (h2 * 33 + str.charCodeAt(i)) % 4294967296;
+  }
+  return ('0000000' + h1.toString(16)).slice(-8) + ('0000000' + h2.toString(16)).slice(-8);
+}
+function placesQuery_(v) {
+  return String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+}
+function placesCoords_(p) {
+  if (!p || p.lat === '' || p.lng === '' || p.lat == null || p.lng == null) return null;
+  var lat = Number(p.lat), lng = Number(p.lng);
+  if (!isFinite(lat) || !isFinite(lng)) return null;
+  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+  if (lat === 0 && lng === 0) return null;
+  return { lat: lat, lng: lng };
+}
+function placesHaversine_(a, b) {
+  var R = 6371000;
+  var dLat = (b[0] - a.lat) * Math.PI / 180;
+  var dLng = (b[1] - a.lng) * Math.PI / 180;
+  var la1 = a.lat * Math.PI / 180, la2 = b[0] * Math.PI / 180;
+  var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(la1) * Math.cos(la2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+}
+function placesBkkDow_() {
+  return new Date(Date.now() + 7 * 3600 * 1000).getUTCDay();
+}
+function placesPad2_(n) { return (n < 10 ? '0' : '') + n; }
+/* '월요일: 오전 10:00 – 오후 10:00' / 'Monday: 10 AM – 10 PM' → '10:00–22:00' (오늘 하루만) */
+function placesFmtHours_(desc) {
+  var s = String(desc || '').trim();
+  if (!s) return '';
+  var i = s.indexOf(':');
+  if (i >= 0 && i <= 14) s = s.slice(i + 1).trim();
+  if (/24\s*시간|open\s*24\s*hours|24\s*hours/i.test(s)) return '24시간';
+  if (/휴무|closed/i.test(s)) return '오늘 휴무';
+  var to24 = function (ap, h, m) {
+    var hh = Number(h), mm = Number(m);
+    var pm = /오후|pm/i.test(ap);
+    if (pm && hh < 12) hh += 12;
+    if (!pm && hh === 12) hh = 0;
+    return placesPad2_(hh) + ':' + placesPad2_(mm);
+  };
+  s = s.replace(/(오전|오후|AM|PM)\s*(\d{1,2}):(\d{2})/gi, function (_, ap, h, m) { return to24(ap, h, m); });
+  s = s.replace(/(\d{1,2}):(\d{2})\s*(AM|PM|오전|오후)/gi, function (_, h, m, ap) { return to24(ap, h, m); });
+  var out = [], re = /(\d{1,2}):(\d{2})\s*[–~—\-]\s*(\d{1,2}):(\d{2})/g, r;
+  while ((r = re.exec(s))) out.push(placesPad2_(Number(r[1])) + ':' + r[2] + '–' + placesPad2_(Number(r[3])) + ':' + r[4]);
+  return out.join(' · ');
+}
+/* Places 응답 1곳 → 앱이 쓰는 깔끔한 JSON 1줄 (영구 폐업은 null) */
+function placesClean_(pl, org) {
+  if (!pl || typeof pl !== 'object') return null;
+  if (String(pl.businessStatus || '') === 'CLOSED_PERMANENTLY') return null;
+  var loc = pl.location || {};
+  var ll = (typeof loc.latitude === 'number' && typeof loc.longitude === 'number') ? [loc.latitude, loc.longitude] : null;
+  var rating = (typeof pl.rating === 'number') ? (Math.round(pl.rating * 10) / 10) : null;
+  var reviews = Number(pl.userRatingCount) || 0;
+  var wd = (pl.regularOpeningHours && pl.regularOpeningHours.weekdayDescriptions) || [];
+  var todayDesc = (wd.length === 7) ? String(wd[(placesBkkDow_() + 6) % 7] || '') : '';
+  var openNow = (pl.currentOpeningHours && typeof pl.currentOpeningHours.openNow === 'boolean') ? pl.currentOpeningHours.openNow : null;
+  var photos = pl.photos || [];
+  var photoName = (photos.length && photos[0] && photos[0].name) ? String(photos[0].name) : '';
+  var out = {
+    id: String(pl.id || ''),
+    name: (pl.displayName && pl.displayName.text) ? String(pl.displayName.text) : '',
+    addr: String(pl.formattedAddress || pl.shortFormattedAddress || ''),
+    short_addr: String(pl.shortFormattedAddress || ''),
+    ll: ll,
+    rating: rating,
+    reviews: reviews,
+    open_now: openNow,
+    hours: placesFmtHours_(todayDesc),
+    hours_today: todayDesc,
+    map: String(pl.googleMapsUri || ''),
+    primaryType: String(pl.primaryType || ''),
+    types: (pl.types && pl.types.length) ? pl.types.slice(0, 12) : [],
+    photo_name: photoName
+  };
+  if (org && ll) out.dist_m = Math.round(placesHaversine_(org, ll));
+  return out;
+}
+function placesFetch_(method, body, key) {
+  var res;
+  try {
+    res = UrlFetchApp.fetch(PLACES_HOST + method, {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': PLACES_FIELDS },
+      payload: JSON.stringify(body),
+      muteHttpExceptions: true
+    });
+  } catch (err) {
+    return { ok: false, err: { ok: false, error: 'fetch_failed', version: VERSION } };
+  }
+  var code = Number(res.getResponseCode()) || 0;
+  var txt = res.getContentText();
+  var json = null;
+  try { json = JSON.parse(txt); } catch (e) {}
+  if (code === 200 && json) return { ok: true, json: json };
+  var st = (json && json.error && json.error.status) ? String(json.error.status) : '';
+  var msg = (json && json.error && json.error.message) ? String(json.error.message) : '';
+  if (code === 429 || st === 'RESOURCE_EXHAUSTED' || /quota|exceeded/i.test(msg + ' ' + st)) {
+    return { ok: false, err: { ok: false, error: 'quota_exceeded', version: VERSION } };
+  }
+  return { ok: false, err: { ok: false, error: 'places_failed', status: code, version: VERSION } };
+}
+function placesSearch_(p) {
+  var q = placesQuery_(p && p.q);
+  if (q.length < 2 || q.length > 80) return { ok: false, error: 'bad_query', version: VERSION };
+  var key = placesKey_();
+  if (!key) return { ok: false, error: 'no_key', version: VERSION };
+  var org = placesCoords_(p);
+  var f2 = function (n) { return (Math.round(n * 100) / 100).toFixed(2); };
+  var ck = 'ps_' + placesHash_(q.toLowerCase() + '|' + (org ? f2(org.lat) : '') + '|' + (org ? f2(org.lng) : ''));
+  var cache = CacheService.getScriptCache();
+  var hit = null;
+  try { hit = cache.get(ck); } catch (e) {}
+  if (hit) {
+    try {
+      var hj = JSON.parse(hit);
+      if (hj && hj.ok === true) { hj.cached = true; return hj; }
+    } catch (e2) {}
+  }
+  var center = org || { lat: PLACES_CENTER.lat, lng: PLACES_CENTER.lng };
+  var radius = org ? PLACES_BIAS_RADIUS : PLACES_DEFAULT_RADIUS;
+  var tq = /bangkok|방콕/i.test(q) ? q : (q + ' Bangkok');
+  var body = {
+    textQuery: tq,
+    languageCode: 'ko',
+    regionCode: 'TH',
+    maxResultCount: 5,
+    locationBias: { circle: { center: { latitude: center.lat, longitude: center.lng }, radius: radius } }
+  };
+  var res = placesFetch_('places:searchText', body, key);
+  if (!res.ok) return res.err;
+  var raw = (res.json && res.json.places && res.json.places.length) ? res.json.places : [];
+  var out = [];
+  for (var i = 0; i < raw.length; i++) {
+    var c = placesClean_(raw[i], org);
+    if (c) out.push(c);
+  }
+  if (org) out.sort(function (a, b) { return (a.dist_m == null ? 1e12 : a.dist_m) - (b.dist_m == null ? 1e12 : b.dist_m); });
+  var payload = { ok: true, version: VERSION, q: q, near: !!org, places: out };
+  try { cache.put(ck, JSON.stringify(payload), PLACES_TTL); } catch (e3) {}
+  return payload;
+}
+function placesNearby_(p) {
+  var org = placesCoords_(p);
+  if (!org) return { ok: false, error: 'bad_coords', version: VERSION };
+  var key = placesKey_();
+  if (!key) return { ok: false, error: 'no_key', version: VERSION };
+  var f3 = function (n) { return (Math.round(n * 1000) / 1000).toFixed(3); };
+  var ck = 'pn_' + placesHash_(f3(org.lat) + '|' + f3(org.lng));
+  var cache = CacheService.getScriptCache();
+  var hit = null;
+  try { hit = cache.get(ck); } catch (e) {}
+  if (hit) {
+    try {
+      var hj = JSON.parse(hit);
+      if (hj && hj.ok === true) { hj.cached = true; return hj; }
+    } catch (e2) {}
+  }
+  var body = {
+    maxResultCount: 5,
+    rankPreference: 'DISTANCE',
+    languageCode: 'ko',
+    regionCode: 'TH',
+    locationRestriction: { circle: { center: { latitude: org.lat, longitude: org.lng }, radius: PLACES_NEARBY_RADIUS } }
+  };
+  var res = placesFetch_('places:searchNearby', body, key);
+  if (!res.ok) return res.err;
+  var raw = (res.json && res.json.places && res.json.places.length) ? res.json.places : [];
+  var out = [];
+  for (var i = 0; i < raw.length; i++) {
+    var c = placesClean_(raw[i], org);
+    if (c) out.push(c);
+  }
+  out.sort(function (a, b) { return (a.dist_m == null ? 1e12 : a.dist_m) - (b.dist_m == null ? 1e12 : b.dist_m); });
+  out = out.slice(0, 5);
+  var payload = { ok: true, version: VERSION, near: true, radius_m: PLACES_NEARBY_RADIUS, places: out };
+  try { cache.put(ck, JSON.stringify(payload), PLACES_TTL); } catch (e3) {}
+  return payload;
+}
+function placesPhoto_(p) {
+  var name = String((p && p.name) || '').trim();
+  if (!/^places\/[A-Za-z0-9_-]+\/photos\/[A-Za-z0-9_-]+$/.test(name)) return { ok: false, error: 'bad_name', version: VERSION };
+  var key = placesKey_();
+  if (!key) return { ok: false, error: 'no_key', version: VERSION };
+  var ck = 'pp_' + placesHash_(name);
+  var cache = CacheService.getScriptCache();
+  var hit = null;
+  try { hit = cache.get(ck); } catch (e) {}
+  if (hit) {
+    try {
+      var hj = JSON.parse(hit);
+      if (hj && hj.ok === true) { hj.cached = true; return hj; }
+    } catch (e2) {}
+  }
+  var res;
+  try {
+    res = UrlFetchApp.fetch(PLACES_HOST + name + '/media?maxWidthPx=800&skipHttpRedirect=true', {
+      headers: { 'X-Goog-Api-Key': key },
+      muteHttpExceptions: true
+    });
+  } catch (err) {
+    return { ok: false, error: 'fetch_failed', version: VERSION };
+  }
+  var code = Number(res.getResponseCode()) || 0;
+  var txt = res.getContentText();
+  var json = null;
+  try { json = JSON.parse(txt); } catch (e3) {}
+  if (code === 200 && json && json.photoUri) {
+    var payload = { ok: true, version: VERSION, photo_url: String(json.photoUri) };
+    try { cache.put(ck, JSON.stringify(payload), PLACES_TTL); } catch (e4) {}
+    return payload;
+  }
+  var st = (json && json.error && json.error.status) ? String(json.error.status) : '';
+  var msg = (json && json.error && json.error.message) ? String(json.error.message) : '';
+  if (code === 429 || st === 'RESOURCE_EXHAUSTED' || /quota|exceeded/i.test(msg + ' ' + st)) {
+    return { ok: false, error: 'quota_exceeded', version: VERSION };
+  }
+  return { ok: false, error: 'photo_failed', status: code, version: VERSION };
 }
 
 /* --------------------------------------------------------------- helpers */
