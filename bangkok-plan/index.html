@@ -1929,6 +1929,89 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 .pkvclear{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 10px;border-radius:999px;border:1px solid #eadfd9;background:#fff;color:#6b7280;font:inherit;font-size:calc(12px*min(var(--fs),1.14));font-weight:800;letter-spacing:-.2px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
 .pkvclear:active{background:#faf5f3}
 .pkvmap{padding:0 0 8px}
+
+/* ================================================================
+   2026-12-29 v8.9.9 — 거리순 고정 칩(목록·일정 추천) · 📍 지역명 → 약식 방콕 미니 지도 시트
+                      · 일정에 추가 시트(선택 → 완료) · 카페 제외 칩 · 효율 동선 검색 버튼
+   ================================================================ */
+/* #58116 — 정렬은 늘 거리순: 누를 수 없는 조용한 표시 칩 (▾·토글 없음) */
+.pknearchip{flex:0 0 auto;display:inline-flex;align-items:center;height:32px;padding:0 10px;border-radius:999px;border:1px solid #ead9d2;background:#f3e9e5;color:#8a5a4a;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:calc(12px*min(var(--fs),1.15));font-weight:800;letter-spacing:-.25px;line-height:1;white-space:nowrap;box-sizing:border-box;pointer-events:none;-webkit-user-select:none;user-select:none}
+.pkoprow{gap:5px}
+.pkoprow .pkopenchip,.pkoprow .pkzchip,.pkoprow .pknearchip{padding:0 9px;font-size:calc(12px*min(var(--fs),1.1))}
+.qk-row .pknearchip{height:34px;padding:0 13px;font-size:13.5px;font-size:calc(13.5px*min(var(--fs),1.14))}
+/* #58128 — 📍 지역명 약식 방콕 미니 지도 시트 (크림 카드 · 인라인 SVG) */
+.sheet.amsheet .in{max-height:92vh;padding-top:12px}
+.amh{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+.amhi{flex:1 1 auto;min-width:0}
+.amh h3{margin:0;font-size:calc(18px*min(var(--fs),1.2));font-weight:800;letter-spacing:-.3px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amsub{margin-top:2px;font-size:calc(12.5px*min(var(--fs),1.14));font-weight:700;color:#7b6f74;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.amsub[hidden]{display:none}
+.amx{flex:0 0 auto;width:36px;height:36px;border:1px solid var(--line);background:#f5f6f8;border-radius:999px;color:#3b4250;font:inherit;font-size:18px;font-weight:800;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.amx:active{background:#eceef3}
+.ammap{position:relative;width:100%;aspect-ratio:360/320;border-radius:18px;background:#FAF6F2;border:1px solid #efe6e3;overflow:hidden;box-shadow:0 2px 12px rgba(31,36,48,.05)}
+.amsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.amsvg text{font-family:'Pretendard',sans-serif;font-size:calc(10.5px*min(var(--fs),1.14));font-weight:700;fill:#a29690;letter-spacing:-.2px;paint-order:stroke;stroke:#FAF6F2;stroke-width:3px;stroke-linejoin:round}
+.ampin{position:absolute;transform:translate(-50%,-50%);z-index:3;pointer-events:none}
+.ampin>.dot{display:block;width:14px;height:14px;border-radius:50%;background:#e86f5a;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(232,111,90,.5);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box}
+.ampin>.lb{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 9px;border-radius:999px;background:#e86f5a;color:#fff;font-size:calc(12.5px*min(var(--fs),1.2));font-weight:800;letter-spacing:-.25px;line-height:1;white-space:nowrap;box-shadow:0 4px 12px -4px rgba(232,111,90,.7);box-sizing:border-box}
+.ampin.pos-below>.lb{bottom:auto;top:12px}
+.ampin.pos-right>.lb{left:12px;right:auto;bottom:auto;top:50%;transform:translateY(-50%)}
+.ampin.pos-left>.lb{left:auto;right:12px;bottom:auto;top:50%;transform:translateY(-50%)}
+.ampin.amhome>.dot{width:10px;height:10px;background:#fff;border:2px solid #b98a5e;box-shadow:0 1px 3px rgba(31,36,48,.25)}
+.ampin.amhome>.lb{background:#fff;color:#5b4a45;border:1px solid #e7d8cf;box-shadow:0 2px 6px rgba(31,36,48,.10);font-size:calc(11px*min(var(--fs),1.16));height:22px;padding:0 7px}
+.ampin.amme>.dot{width:9px;height:9px;background:#0f766e;border:2px solid #fff;box-shadow:0 2px 6px rgba(15,118,110,.45)}
+.ampin.amme>.lb{background:transparent;box-shadow:none;border:0;padding:0;height:auto;color:#0f766e;font-size:calc(11px*min(var(--fs),1.12));font-weight:800;text-shadow:0 0 3px #FAF6F2,0 0 3px #FAF6F2,0 0 3px #FAF6F2}
+.ampin.amout>.dot{box-shadow:0 0 0 4px rgba(232,111,90,.22),0 2px 6px rgba(232,111,90,.5)}
+.amdir{display:flex;align-items:center;margin:9px 2px 0;font-size:calc(13px*min(var(--fs),1.18));font-weight:800;color:#4a4045;letter-spacing:-.25px;line-height:1.35;min-height:1.4em;flex-wrap:wrap}
+.amdir.amout{color:#b84733}
+.amrow{display:flex;gap:8px;margin-top:10px}
+.amrow button,.amrow a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:13px;font:inherit;font-size:calc(15px*min(var(--fs),1.2));font-weight:800;letter-spacing:-.2px;text-decoration:none;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.amc{border:1px solid var(--line);background:#f5f6f8;color:#3b4250}
+.amc:active{background:#eceef3}
+.amg{border:1px solid #e86f5a;background:#e86f5a;color:#fff;box-shadow:0 6px 16px -8px rgba(232,111,90,.7)}
+.amg:active{background:#d95f4b}
+.amg[hidden]{display:none}
+/* #58156 — 일정에 추가 시트: 취소 | 완료 (설명·태그 없음) */
+.sheet.psheet .row #pkCancel{flex:0 0 36%;border:1px solid var(--line);background:#f7f8fa;color:#3b4250}
+.sheet.psheet .row #pkDone{flex:1;border:1px solid #e86f5a;background:#e86f5a;color:#fff;box-shadow:0 6px 16px -8px rgba(232,111,90,.7)}
+.sheet.psheet .row #pkDone:active{background:#d95f4b}
+/* #58170 — 카페 전용 제외 칩 (아마존 제외 · 쇼핑몰 제외): 켜지면 짙은 슬레이트로 '제외 중' 표시 */
+.pkbchip.pkcx.on{background:#3b4250;border-color:#3b4250;color:#fff;font-weight:800}
+.pkbchip.pkcx.on:active{background:#2e3440}
+/* #58199 — 효율 동선 맨 위 검색 버튼 (내 일정 .pkaddline 과 같은 모양 · 전체 폭) */
+.pkaddline.effsearch{margin-left:0;width:100%;margin-bottom:10px}
+
+/* #58244 · #58273 · #58297 · #58308 — ▲▼ 두 갈래 순서 바꾸기(카드·전체 보기·시트) · 후보 토글·노란 음영 · 카테고리 pill */
+/* ── 카드 오른쪽 ▲▼ (예전 ≡ 자리) · 28×28 · SVG 세모 ── */
+.pnm .mvp.pnmv{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;margin:-2px -4px 0 2px}
+.mvp.pnmv .mvb,.mvp.ovmv .mvb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:28px;min-height:28px;padding:0;border:1px solid #eadfd9;border-radius:9px;background:#fff;color:#6b7280;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.mvp.pnmv .mvb svg,.mvp.ovmv .mvb svg{display:block;width:13px;height:13px;pointer-events:none}
+.mvp.pnmv .mvb:active,.mvp.ovmv .mvb:active{background:#f7f2ef}
+.mvp.pnmv .mvb[disabled],.mvp.ovmv .mvb[disabled]{color:#cdc5c1;background:#faf8f7;border-color:#f1eae7;opacity:1;cursor:default}
+.ova .mvp.ovmv{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;margin:0 2px 0 0}
+.ova .mvp.ovmv .mvb{width:26px;height:30px;min-width:26px;min-height:30px;border-radius:8px}
+/* ── 옮길 순서 목록: ▲▼ 한 칸 이동 · 후보로 지정/해제 · 행 카테고리 pill ── */
+.jsh-qb.jsh-step{min-height:48px;padding:0;font-size:calc(20px*min(var(--fs),1.25));line-height:1;letter-spacing:0}
+.jsh-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 9px}
+.jsh-cand{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid #f3c9b3;background:#fff5f1;color:#b84733;font:inherit;font-size:calc(12.5px*min(var(--fs),1.15));font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.jsh-cand:active{background:#ffe6dd}
+.jsh-cand.on{background:#e86f5a;border-color:#e86f5a;color:#fff}
+.jsh-cat{flex:none;display:inline-flex;align-items:center;height:21px;padding:0 7px;border-radius:999px;border:1px solid #eadfd9;background:#f7f2ef;color:#6f625d;font-size:calc(10.5px*min(var(--fs),1.14));font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;box-sizing:border-box}
+.jsh-cat.k-cafe,.jsh-cat.k-amazon{background:#fdf4e7;border-color:#e2c391;color:#7c4a03}
+.jsh-cat.k-thai,.jsh-cat.k-west{background:#fff3eb;border-color:#fdba74;color:#9a3412}
+.jsh-cat.k-spa{background:#f6eefc;border-color:#dcc5f5;color:#6b21a8}
+.jsh-cat.k-bar{background:#eef0fc;border-color:#c9cff5;color:#3730a3}
+.jsh-cat.k-shop{background:#eaf6f0;border-color:#b9e2cd;color:#065f46}
+.jsh-cat.k-sight{background:#eaf5f6;border-color:#b8dde2;color:#14636e}
+/* ── 후보 토글 버튼(카드 하단) · 후보 배지 ── */
+.ent .acts .candtog{border:1px solid #f3c9b3;background:#fff5f1;color:#b84733;padding:0 6px}
+.ent .acts .candtog:active{background:#ffe6dd}
+.ent .acts .candtog.on{background:#e86f5a;border-color:#e86f5a;color:#fff}
+.candb{flex:none;display:inline-block;font-size:calc(11px*min(var(--fs),1.14));font-weight:900;letter-spacing:-.2px;line-height:1.35;padding:1px 7px;border-radius:999px;background:#e86f5a;color:#fff;white-space:nowrap}
+/* ── #58308 후보 지정 카드 = 연한 버터 옐로 음영 ── */
+.ent.candmk .bd{background:#fffbeb;border-color:#f0dd9d}
+.ovr.candmk{background:#fffbeb;box-shadow:inset 0 0 0 1px #f0dd9d}
+.jsh-row.candmk:not(.cur){background:#fffbeb;border-color:#f0dd9d}
 </style>
 <script>
 /* 🔠 글자 크기 — 첫 화면을 그리기 전에 저장된 배율을 먼저 적용해 깜빡임을 막는다 */
@@ -2031,15 +2114,34 @@ try{var _fsN=parseFloat(localStorage.getItem('bangkok_plan_font'));if(_fsN>=0.8&
   </div>
 </div>
 
+<!-- 🗺️ 📍 지역명 칩을 눌렀을 때 — 약식 방콕 미니 지도 (외부 API·이미지 0 · 인라인 SVG · v8.9.9 #58128) -->
+<div class="sheet amsheet" id="areaMiniSheet" data-noswipe role="dialog" aria-modal="true" aria-labelledby="amTitle">
+  <div class="in">
+    <div class="amh">
+      <div class="amhi">
+        <h3 id="amTitle">📍</h3>
+        <div class="amsub" id="amSub" hidden></div>
+      </div>
+      <button type="button" class="amx" id="amClose" aria-label="미니 지도 닫기">×</button>
+    </div>
+    <div class="ammap" id="amMap"></div>
+    <div class="amdir" id="amDir"></div>
+    <div class="amrow">
+      <button type="button" class="amc" id="amClose2">닫기</button>
+      <a class="amg" id="amGmap" href="#" target="_blank" rel="noopener">구글 지도 ↗</a>
+    </div>
+  </div>
+</div>
+
 <!-- 📅 🧭 골라보기 카드의 `＋ 일정에 추가` — 7일차 중 날짜 고르기 시트 -->
 <div class="sheet psheet" id="pkSheet" data-noswipe>
   <div class="in">
     <h3>📅 일정에 추가</h3>
     <div class="who" id="pkWho"></div>
     <div class="pkdays" id="pkDays"></div>
-    <div class="pkhint" id="pkHint">날짜를 누르면 그 날 일정에 추가돼요 · 시간·예산은 자동으로 다시 계산돼요</div>
     <div class="row">
       <button type="button" id="pkCancel">취소</button>
+      <button type="button" class="pri" id="pkDone">완료</button>
     </div>
   </div>
 </div>
@@ -2279,7 +2381,7 @@ function selToggle(sel, k) {
 let MIG_LOADED = MIG_VER;   /* 🔁 이 브라우저 저장이 어떤 MIG_VER 로 쓰였는지 — 아래 초기화에서 raw.mig 로 채운다 */
 let state = { off: DEFAULT_OFF.slice(), pax: 2, tab: '1', moves: {}, adds: [], orders: {}, open: {}, variants: {}, trOn: 1,
               custom: [], corrAdds: [], catOpen: {}, catT: [], catQ: '', panT: [], panR: [], catR: [], optR: {},
-              roleOv: {}, timeOv: {}, alts: {}, memos: {}, dayTitles: {}, trOpen: {}, effZones: null };
+              roleOv: {}, timeOv: {}, alts: {}, cands: {}, memos: {}, dayTitles: {}, trOpen: {}, effZones: null };
 try {
   const raw = JSON.parse(localStorage.getItem(LS) || '{}');
   MIG_LOADED = raw.mig || 0;
@@ -2365,6 +2467,14 @@ try {
       if (!raw.alts[k]) return;
       if (typeof k !== 'string' || (!byId[k] && !/^(?:c|ca):/.test(k))) return;   /* c:전체장소 · ca:골라넣기 추가 항목 */
       state.alts[k] = 1;
+    });
+  }
+  /* 🎯 v8.9.9 (#58244) — 후보로 지정한 카드 — 키는 일정 카드 키(entry.k), 값은 1 */
+  if (raw.cands && typeof raw.cands === 'object' && !Array.isArray(raw.cands)) {
+    Object.keys(raw.cands).forEach(k => {
+      if (!raw.cands[k]) return;
+      if (typeof k !== 'string' || (!byId[k] && !/^(?:c|ca):/.test(k))) return;
+      state.cands[k] = 1;
     });
   }
   /* ✏️ 일차별 직접 고친 제목 — 키는 일차 번호 */
@@ -2493,7 +2603,7 @@ function save() {
       moves: state.moves, adds: state.adds.map(a => ({ src: a.src, day: a.day })),
       orders: state.orders, open: state.open, variants: state.variants, catOpen: state.catOpen, catT: state.catT,
       panT: state.panT, panR: state.panR, catR: state.catR, optR: state.optR, roleOverrides: state.roleOv,
-      timeOverrides: state.timeOv, alts: state.alts, dayTitles: state.dayTitles || {}, mig: MIG_VER,
+      timeOverrides: state.timeOv, alts: state.alts, cands: state.cands || {}, dayTitles: state.dayTitles || {}, mig: MIG_VER,
       effZones: Array.isArray(state.effZones) ? state.effZones : null
     }));
   } catch (e) {}
@@ -2502,6 +2612,17 @@ function save() {
 function isOn(id) { return state.off.indexOf(id) < 0; }
 /* 🅾 옵션(대안) 카드인가 — 값이 있으면 정식 일정이 아니라 '그때그때 상황 봐서 고를 수 있는 선택'이다 */
 function isAlt(k) { return !!(k && state.alts[k]); }
+/* 🎯 v8.9.9 (#58244) — 후보 지정 토글: state.cands[entry.k] = 1 (localStorage · plan_set 동기화 · 노란 음영 #58308) */
+function isCand(k) { return !!(k && state.cands && state.cands[k]); }
+function setCand(k) {
+  if (!k) return false;
+  if (!state.cands) state.cands = {};
+  const on = !state.cands[k];
+  if (on) state.cands[k] = 1; else delete state.cands[k];
+  save(); render();
+  toast(on ? '후보로 지정 · 노란 음영' : '후보 해제');
+  return on;
+}
 /* 🅾 펼친 옵션 목록 기억(세션) — 기본은 접힘(collapsed) */
 const OPT_OPEN = {};
 /* 🅾 옵션 토글 — 누를 때마다 정식 일정 ↔ 옵션(대안). 옵션은 보이되 시간·금액 계산에서는 빠진다 */
@@ -2832,6 +2953,7 @@ function planSyncSnap() {
     adds: (state.adds || []).map(function (a) { return { src: a.src, day: a.day }; }),
     orders: JSON.parse(JSON.stringify(state.orders || {})),
     alts: Object.assign({}, state.alts || {}),
+    cands: Object.assign({}, state.cands || {}),
     timeOverrides: Object.assign({}, state.timeOv || {}),
     dayTitles: Object.assign({}, state.dayTitles || {}),
     variants: Object.assign({}, state.variants || {}),
@@ -2848,7 +2970,7 @@ function planSyncSnap() {
 }
 function planSyncApply(s) {
   if (!s || typeof s !== 'object' || Array.isArray(s)) return false;
-  const next = { off: [], moves: {}, adds: [], orders: {}, alts: {}, timeOv: {}, dayTitles: {}, variants: {}, custom: [], corrAdds: [] };
+  const next = { off: [], moves: {}, adds: [], orders: {}, alts: {}, cands: {}, timeOv: {}, dayTitles: {}, variants: {}, custom: [], corrAdds: [] };
   if (Array.isArray(s.off)) next.off = s.off.filter(function (x) { return typeof x === 'string' && byId[x]; });
   if (s.moves && typeof s.moves === 'object' && !Array.isArray(s.moves)) {
     Object.keys(s.moves).forEach(function (k) { const dn = Number(s.moves[k]); if (byId[k] && DAYBY[dn] && dn !== byId[k].homeDay) next.moves[k] = dn; });
@@ -2872,6 +2994,13 @@ function planSyncApply(s) {
       if (!s.alts[k]) return;
       if (typeof k !== 'string' || (!byId[k] && !/^(?:c|ca):/.test(k))) return;
       next.alts[k] = 1;
+    });
+  }
+  if (s.cands && typeof s.cands === 'object' && !Array.isArray(s.cands)) {
+    Object.keys(s.cands).forEach(function (k) {
+      if (!s.cands[k]) return;
+      if (typeof k !== 'string' || (!byId[k] && !/^(?:c|ca):/.test(k))) return;
+      next.cands[k] = 1;
     });
   }
   if (s.timeOverrides && typeof s.timeOverrides === 'object' && !Array.isArray(s.timeOverrides)) {
@@ -2930,6 +3059,7 @@ function planSyncApply(s) {
     });
   }
   state.off = next.off; state.moves = next.moves; state.adds = next.adds; state.orders = next.orders; state.alts = next.alts;
+  state.cands = next.cands;
   state.timeOv = next.timeOv; state.dayTitles = next.dayTitles; state.variants = next.variants; state.custom = next.custom; state.corrAdds = next.corrAdds;
   saveCorr(); saveCustom();
   return true;
@@ -2941,6 +3071,7 @@ function planSyncLocalEdited() {
   if (state.custom && state.custom.length) return true;
   if (state.adds && state.adds.length) return true;
   if (state.alts && Object.keys(state.alts).length) return true;
+  if (state.cands && Object.keys(state.cands).length) return true;
   if (state.timeOv && Object.keys(state.timeOv).length) return true;
   if (state.moves && Object.keys(state.moves).length) return true;
   const a = (state.off || []).slice().sort().join(','), b = DEFAULT_OFF.slice().sort().join(',');
@@ -4367,6 +4498,8 @@ function tmHTML(e, d) {
 }
 /* ▲ ▼ — 같은 날 안에서 한 칸 위·아래로 순서 바꾸기 (모바일에서 길게 끌지 않아도 된다)
    카드 오른쪽 드래그 란(.mvc)에서 ⋮⋮ 위·아래에 놓인다 — 한 번에 한 버튼씩 그린다. */
+const MV_UP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 13H4z" fill="currentColor"/></svg>';
+const MV_DN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l8-13H4z" fill="currentColor"/></svg>';
 function mvBtnHTML(e, d, mv, dir, isAlt) {
   const isUp = dir !== 'down';
   const on = !mv || (isUp ? mv.up : mv.dn);
@@ -4374,11 +4507,11 @@ function mvBtnHTML(e, d, mv, dir, isAlt) {
   return '<button type="button" class="mvb" data-mv' + (isUp ? 'up' : 'down') + '="' + esc(e.k) + '"' +
     ' data-mvday="' + d.n + '"' + (isAlt ? ' data-mvalt="1"' : '') + (on ? '' : ' disabled') +
     ' aria-label="' + nm + ' ' + (isUp ? '위로' : '아래로') + ' 한 칸 이동" title="' + (isUp ? '위로' : '아래로') + ' 한 칸">' +
-    (isUp ? '▲' : '▼') + '</button>';
+    (isUp ? MV_UP_SVG : MV_DN_SVG) + '</button>';
 }
-/* ▲ ▼ 두 버튼을 카드 안 맨 밑줄 한 묶음으로 (조용한 검은 세모 · 탭 영역 32×32) */
-function mvPairHTML(e, d, mv, isAlt) {
-  return '<span class="mvp" data-noswipe="1">' + mvBtnHTML(e, d, mv, 'up', isAlt) + mvBtnHTML(e, d, mv, 'down', isAlt) + '</span>';
+/* v8.9.9 (#58297) — ▲ ▼ 두 버튼 한 묶음 (내 일정 카드 장소명 줄 오른쪽 · 전체 보기 줄 오른쪽 · 예전 ≡ 드래그 핸들 자리) */
+function mvPairHTML(e, d, mv, isAlt, cls) {
+  return '<span class="mvp' + (cls ? ' ' + cls : '') + '" data-noswipe="1">' + mvBtnHTML(e, d, mv, 'up', isAlt) + mvBtnHTML(e, d, mv, 'down', isAlt) + '</span>';
 }
 
 /* 🅾 옵션 토글 버튼 — 정식 일정이면 `옵션`, 옵션이면 `정식으로` */
@@ -4456,7 +4589,8 @@ function entryHTML(e, d, mv, ord, ordOpt, prevGroup) {
       '" aria-label="순서 이동" aria-haspopup="dialog" title="탭해서 순서 바로 옮기기">' + ord + '</button>')
     : (ordOpt ? ('<button type="button" class="ordn opt" data-jump="' + esc(e.k) + '" data-jumpday="' + d.n +
       '" aria-label="순서 이동" aria-haspopup="dialog" title="탭해서 순서 바로 옮기기">후보 ' + ordOpt + '</button>') : '');
-  const metaParts = ordHTML +
+  const candOn0 = isCand(e.k);      /* v8.9.9 (#58244 · #58308) — 후보로 지정된 카드 */
+  const metaParts = ordHTML + (candOn0 ? '<span class="candb">후보</span>' : '') +
     (e.alt ? '<span class="altb">보류</span>' : '') +
     (photoKind ? '' : roleChip(o, eTime(e), d.n, true)) + ratePillHTML(o) +
     (o.solo ? '<span class="solo-tag">개인</span>' : '');
@@ -4469,15 +4603,20 @@ function entryHTML(e, d, mv, ord, ordOpt, prevGroup) {
   const swapOk = !past && !e.fix && !!swapCatOf(o) && !o.visited && !o.book && fixedMin(o) == null && confMin(o) == null;
   const swapBtn = swapOk
     ? '<button type="button" class="swapb" data-swap="' + esc(SWAP_ALIAS[e.k] || e.k) + '" data-swapkey="' + esc(e.k) + '" data-swapday="' + d.n +
-      '" aria-label="' + esc((o.name || '일정') + ' 다른 저장 장소로 바꾸기') + '">↻ 다른 곳</button>'
+      '" aria-label="' + esc((o.name || '일정') + ' 다른 추천으로 바꾸기') + '">↻ 다른 추천</button>'
     : '';
-  const drhBtn = '<button type="button" class="drh" aria-label="끌어서 순서 옮기기" title="끌어서 순서 옮기기">' + DRH_SVG + '</button>';
-  return '<div class="ent' + (e.alt ? ' alt' : '') + (hasBr ? ' hasbr' : '') + (ordOpt ? ' cand' : '') + '" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-kind="' + esc(e.kind) + '"' +
+  /* v8.9.9 (#58244) — 후보 지정 토글 (정식 카드 하단 액션 줄 · 누르면 노란 음영 #58308) */
+  const candBtn = (!past && !e.fix)
+    ? '<button type="button" class="candtog' + (candOn0 ? ' on' : '') + '" data-candtog="' + esc(e.k) + '" data-candtogday="' + d.n + '" aria-pressed="' + (candOn0 ? 'true' : 'false') + '" aria-label="' + esc((o.name || '일정') + (candOn0 ? ' 후보 해제' : ' 후보로 지정')) + '">' + (candOn0 ? '후보 해제' : '후보') + '</button>'
+    : '';
+  /* v8.9.9 (#58297) — ≡ 드래그 핸들 삭제: 장소명 줄 오른쪽에 ▲ ▼ 두 갈래 탭 이동 (28×28) 만 남긴다 */
+  const mvPair = past ? '' : mvPairHTML(e, d, mv, false, 'pnmv');
+  return '<div class="ent' + (e.alt ? ' alt' : '') + (hasBr ? ' hasbr' : '') + (ordOpt ? ' cand' : '') + (candOn0 ? ' candmk' : '') + '" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-kind="' + esc(e.kind) + '"' +
     ' data-eid="' + esc(o.id) + '"' + (e.kind === 'copied' ? ' data-addid="' + esc(e.addId) + '"' : '') +
     ((e.kind === 'custom' || e.kind === 'corr') ? ' data-cid="' + esc(e.cid || e.corrId) + '"' : '') + (e.alt ? ' data-altcard="1"' : '') + '>' +
     tmHTML(e, d) + '<div class="bd">' + visitedBadge(e) +
     (gal ? '<div class="pngal" data-noswipe="1">' + gal + '</div>' : '') +
-    '<div class="pnm"><div class="pnm-t">' + nmHTML(o) + bsBadge(o) + '</div>' + (past ? '' : drhBtn) + '</div>' +
+    '<div class="pnm"><div class="pnm-t">' + nmHTML(o) + bsBadge(o) + '</div>' + mvPair + '</div>' +
     badgeRow + costRow + locRow + hrsRow +
     (e.kind === 'corr' && o.menu ? '<div class="corrmenu">' + esc(noFreeText(o.menu)) + '</div>' : '') +
     vchipsHTML(o) +
@@ -4490,7 +4629,7 @@ function entryHTML(e, d, mv, ord, ordOpt, prevGroup) {
     '<div class="acts' + (past ? ' past' : '') + (ordOpt ? ' cand' : '') + '">' +
     (past ? rm : (hasBr ? dayBranchBtnHTML(e, d) : '') + '<span class="actsR">' +
       (ordOpt ? '<button type="button" class="ordsel" data-candsel="' + esc(e.k) + '" data-candday="' + d.n + '" aria-label="' + esc(o.name + ' 이곳 선택 · 다른 후보 접기') + '">선택</button>' : '') +
-      swapBtn + rm + '</span>') + '</div>' +
+      candBtn + swapBtn + rm + '</span>') + '</div>' +
     (past ? '' : dayBranchListHTML(e, d, ordOpt)) +
     '</div>' +
     '</div>';
@@ -4547,16 +4686,32 @@ function areaOf(o) {
   const a = normArea(raw, o);
   return a || normArea(rgLabel(o && o.rg), o);
 }
+/* v8.9.9 (#58128) — 카드의 📍 지역명 칩: 탭하면 약식 방콕 미니 지도(openAreaMiniMap)가 열린다.
+   칩 모양(.rb)은 그대로 두고 가게 이름·좌표·지도 링크·거리 문구를 data 속성에 실어 보낸다 */
+function areaChipAttrs(area, o, dist) {
+  const a = String(area || '').trim();
+  const nm = String((o && (o.name || o.n)) || '').replace(/\s+/g, ' ').trim();
+  const ll = (o && Array.isArray(o.ll) && o.ll.length === 2 && isFinite(o.ll[0]) && isFinite(o.ll[1])) ? (Number(o.ll[0]).toFixed(5) + ',' + Number(o.ll[1]).toFixed(5)) : '';
+  const mp = String((o && (o.map || o.mapUrl)) || '').trim();
+  const ds = String(dist || '').trim();
+  return ' data-areamap="' + esc(a) + '"' + (nm ? ' data-amname="' + esc(nm) + '"' : '') +
+    (ll ? ' data-amll="' + ll + '"' : '') + (mp ? ' data-ammap="' + esc(mp) + '"' : '') +
+    (ds ? ' data-amdist="' + esc(ds) + '"' : '');
+}
+function areaChipHTML(area, o, dist, cls) {
+  const a = String(area || '').trim();
+  if (!a) return '';
+  return '<span class="rb' + (cls ? ' ' + cls : '') + '" role="button" tabindex="0"' + areaChipAttrs(a, o, dist) + '>📍 ' + esc(a) + '</span>';
+}
 function areaPill(o) {
-  const t = areaOf(o);
-  return t ? '<span class="rb" role="button" tabindex="0" data-areamap="' + esc(t) + '">📍 ' + esc(t) + '</span>' : '';
+  return areaChipHTML(areaOf(o), o);
 }
 /* 📍 지역 배지 — 2순위 행의 메타 줄에 지역명을 작은 배지로 먼저 보여 준다 */
 function regBadge(i) {
   let a = normArea(String((i && (i.ab || i.area)) || '').trim(), i);
   if (a.length > 12) a = a.split('·')[0].split('(')[0].trim();
   const t = a || normArea(rgLabel(i && i.rg), i);
-  return t ? '<span class="rb">📍 ' + esc(t) + '</span>' : '';
+  return areaChipHTML(t, i);
 }
 /* 평상시 영업시간 표시에서는 '휴무' 문구를 제거해 헷갈리지 않게 하고, 해당 요일 휴무일 때만 빨간 경고로 보여 준다 */
 function stripClosedHours(h) {
@@ -5327,7 +5482,7 @@ function corrScheduleList(d, list) {
 /* ---------- 🗑 전체 보기에서 바로 이동·삭제 (+ 실행취소) ----------
    일자별 탭의 규칙(중복 방지·휴무 경고·시간 자동 배치)을 그대로 따른다. */
 const SNAP_KEYS = ['off', 'pax', 'trOn', 'moves', 'adds', 'custom', 'corrAdds', 'orders', 'open', 'variants',
-  'catOpen', 'catT', 'catQ', 'panT', 'panR', 'catR', 'optR', 'roleOv', 'timeOv', 'tab', 'alts'];
+  'catOpen', 'catT', 'catQ', 'panT', 'panR', 'catR', 'optR', 'roleOv', 'timeOv', 'tab', 'alts', 'cands'];
 function snapState() {
   const o = {};
   SNAP_KEYS.forEach(k => { o[k] = JSON.parse(JSON.stringify(state[k] == null ? null : state[k])); });
@@ -5665,22 +5820,26 @@ function overviewHTML() {
   let h = '<div class="pkbigw">' + pickCTABigHTML() + pickGeoBigHTML() + '</div>';
   DAYS.forEach(d => {
     const list = entries(d);
+    const ovFIdx = [], ovAIdx = [];
+    list.forEach((e, i) => { if (!e.fix) (e.alt ? ovAIdx : ovFIdx).push(i); });
     h += '<div class="ovd" data-ovd="' + d.n + '"><div class="ovh"><b>' + d.n + '일차</b><span>' + esc(d.date) + ' · ' + esc(dayTitle(d)) + '</span>' +
       '<div class="v">' + (dayTotal(d) ? thb(dayTotal(d)) + krBlk(dayTotal(d)) : '–') + '</div></div>';
-    h += list.map(e => {
+    h += list.map((e, ovi) => {
       const o = e.o;
       const tag = e.fix ? (o.icon ? o.icon + ' ' : '') : (e.alt ? '○ ' : '');
       /* 🏷️ 역할·지역 배지는 이름 아래 두번째 줄로 — 이름이 잘려도 어디 동네인지 보이게 */
       const ovRole = e.fix ? '' : roleChip(o, eTime(e), d.n);
       const ovArea = e.fix ? '' : areaPill(o);
       const badges = (ovRole || ovArea) ? '<div class="ovb">' + ovRole + ovArea + '</div>' : '';
-      /* 고정(항공·숙소) 줄만 › 화살표, 나머지는 ⋯ 이동·삭제 메뉴 + ⋮⋮ 드래그 핸들 */
+      /* 고정(항공·숙소) 줄만 › 화살표, 나머지는 ▲▼ 한 칸 이동(v8.9.9 #58297 · ≡ 핸들 삭제) + ⋯ 이동·삭제 메뉴 */
+      const ovIdxArr = e.alt ? ovAIdx : ovFIdx, ovP = ovIdxArr.indexOf(ovi);
+      const ovMv = e.fix ? null : { up: ovP > 0, dn: (ovP >= 0 && ovP < ovIdxArr.length - 1) };
       const right = e.fix
         ? '<div class="chev" aria-hidden="true">›</div>'
-        : '<div class="ova"><button type="button" class="ovm" data-ovmore="1" aria-haspopup="true" aria-label="' +
-            esc(o.name) + ' ' + d.n + '일차 이동·삭제">⋯</button>' +
-          '<div class="drh" role="button" aria-label="끌어서 순서·날짜 이동" title="끌어서 순서·날짜 이동">' + DRH_SVG + '</div></div>';
-      return '<div class="ovr' + (e.fix ? ' fx' : '') + (e.alt ? ' alt' : '') + '" data-ovkey="' + esc(e.k) + '" data-ovday="' + d.n +
+        : '<div class="ova">' + mvPairHTML(e, d, ovMv, !!e.alt, 'ovmv') +
+          '<button type="button" class="ovm" data-ovmore="1" aria-haspopup="true" aria-label="' +
+            esc(o.name) + ' ' + d.n + '일차 이동·삭제">⋯</button></div>';
+      return '<div class="ovr' + (e.fix ? ' fx' : '') + (e.alt ? ' alt' : '') + (isCand(e.k) ? ' candmk' : '') + '" data-ovkey="' + esc(e.k) + '" data-ovday="' + d.n +
         '" data-ovkind="' + esc(e.kind || '') + '" data-oveid="' + esc(e.kind ? o.id : '') + '"' +
         (e.kind === 'copied' ? ' data-ovaddid="' + esc(e.addId) + '"' : '') +
         ((e.kind === 'custom' || e.kind === 'corr') ? ' data-ovcid="' + esc(e.cid || e.corrId) + '"' : '') +
@@ -5851,13 +6010,15 @@ const PK_SCOPES = [ { k: 'day', n: '🧭 이 날 동선' }, { k: 's2', n: '❤�
 const PK_ZONE_KEYS = PK_ORIGINS.filter(function (o) { return !o.me; }).map(function (o) { return o.k; });
 
 /* 첫 탭이 📅 일정이므로 저장된 선택이 없으면 일정부터 연다 (bangkok_plan_tab_v1에 저장된 선택은 그대로 따른다) */
-let PICKST = { view: 'plan', step: 'entry', zone: 'all', zones: [], cat: 'all', sub: 'all', mcat: 'all', vibes: [], scope: 'all', q: '', geo: null, vbal: false, openOnly: true, useMe: false, origins: [], sort: 'near', slot: null, day: 0, zoneFrom: '' };
+let PICKST = { view: 'plan', step: 'entry', zone: 'all', zones: [], cat: 'all', sub: 'all', mcat: 'all', vibes: [], scope: 'all', q: '', geo: null, vbal: false, openOnly: true, useMe: false, origins: [], sort: 'near', slot: null, day: 0, zoneFrom: '', from: '', exAmazon: false, exMall: false };
 try {
   const sp = JSON.parse(localStorage.getItem(LSPK) || '{}');
   if (sp && typeof sp === 'object' && !Array.isArray(sp)) {
     if (sp.view === 'plan' || sp.view === 'rec') PICKST.view = sp.view;
     PICKST.scope = 'all';   /* 범위(이 날 동선·2순위·␦ ) 관련 변수는 화면에서 제거 — 항상 전체 저장 기준 */
     PICKST.vbal = sp.vbal === true;
+    PICKST.exAmazon = sp.exAmazon === true;     /* v8.9.9 #58170 — 카페 목록 아마존 제외 */
+    PICKST.exMall = sp.exMall === true;         /* v8.9.9 #58170 — 카페 목록 쇼핑몰 제외 */
     if (sp.openOnly === false) PICKST.openOnly = false;
     PICKST.sort = 'near';      /* ✨ 정렬 선택 UI 없음 — 항상 조용히 가까운 순 자동 정렬 */
     if (Array.isArray(sp.geo) && sp.geo.length === 2 && isFinite(sp.geo[0]) && isFinite(sp.geo[1])) PICKST.geo = [Number(sp.geo[0]), Number(sp.geo[1])];
@@ -5878,7 +6039,7 @@ try {
 PICKST.useMe = PICKST.zone === 'me';
 function savePick() {
   try {
-    localStorage.setItem(LSPK, JSON.stringify({ view: PICKST.view === 'rec' ? 'rec' : 'plan', zone: PICKST.zone, zones: PICKST.zones || [], cat: PICKST.cat, sub: PICKST.sub, mcat: PICKST.mcat, vibes: PICKST.vibes || [], scope: 'all', geo: PICKST.geo, vbal: PICKST.vbal, openOnly: PICKST.openOnly !== false, sort: PICKST.sort }));
+    localStorage.setItem(LSPK, JSON.stringify({ view: PICKST.view === 'rec' ? 'rec' : 'plan', zone: PICKST.zone, zones: PICKST.zones || [], cat: PICKST.cat, sub: PICKST.sub, mcat: PICKST.mcat, vibes: PICKST.vibes || [], scope: 'all', geo: PICKST.geo, vbal: PICKST.vbal, openOnly: PICKST.openOnly !== false, sort: PICKST.sort, exAmazon: PICKST.exAmazon === true, exMall: PICKST.exMall === true }));
   } catch (e) {}
 }
 
@@ -6095,7 +6256,7 @@ function goSheetHTML() {
   const area = areaOf(o);
   const est = ((pin || origin) && lb) ? goEst(o, pin ? { kind: 'pin', ll: pin.ll } : origin) : null;
   let h = '<div class="goh"><div class="gohi"><div class="gon">' + esc(o.name) + '</div>' +
-    (area ? '<div class="goa"><span class="rb">📍 ' + esc(area) + '</span></div>' : '') + '</div>' +
+    (area ? '<div class="goa">' + areaChipHTML(area, o) + '</div>' : '') + '</div>' +
     '<button type="button" class="gox" data-goclose="1" aria-label="닫기">✕</button></div>';
   h += '<div class="gorg"><div class="gorgl">';
   if (pin) {
@@ -7250,6 +7411,38 @@ function pkOpenChipHTML(attr) {
   const at = attr || 'data-pkopenonly="1"';
   return '<button type="button" class="pkbchip pkopenchip' + (on ? ' on' : '') + '" ' + at + ' aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="지금 영업 중인 곳만 보기">지금 영업 중만</button>';
 }
+/* v8.9.9 (#58116) — 정렬은 늘 거리순(PICKST.sort='near') 고정: 누를 수 없는 조용한 표시 칩 (▾·토글 없음) */
+function pkNearChipHTML() {
+  return '<span class="pknearchip" aria-label="정렬: 거리순" data-pknear="1">거리순</span>';
+}
+/* v8.9.9 (#58170) — 카페 목록 전용 제외 토글: 아마존(전 지점) · 쇼핑몰 안 커피숍(검증 14곳) */
+function isAmazonCafe(r) {
+  if (!r) return false;
+  if (r.t === 'amazon') return true;
+  return /아마존|amazon/i.test(String(r.name || '') + ' ' + String(r.aka || ''));
+}
+/* 쇼핑몰·백화점 안 커피숍(2026-12-29 검증) — EmQuartier(3) · Siam Paragon(2) · CentralWorld · Central Ladprao · One Bangkok ·
+   Central Park(라마4) · theCOMMONS(통로·살라댕 2) · Eight Thonglor · Summer Lasalle · Dadfa Lasalle.
+   호텔 로비(JW 메리어트·아시아 호텔·카라롬 호텔)·오피스 빌딩(Bhiraj Tower·111 Praditmanutham·BITEC·SSP Tower)·클리닉(BDMS)은 쇼핑몰이 아니라 넣지 않는다 */
+const MALL_CAFE_KEYS = {};
+[
+  'LukKai Thong Restaurant in EmQuartier', 'Karun Thai Tea The Emquartier', 'Roots at Bhiraj EmQuartier (엠쿼티어)',
+  'Karun Thai Tea Central wOrld', 'Karun Thai Tea Siam Paragon', 'A KEEN HOUSE - Paragon', 'Karun Thai Tea Central Ladprao',
+  'Starbucks Reserve @ One Bangkok', 'RISE COFFEE - Central Park', 'Roots at the COMMONS (통로)', 'Roots at Saladaeng (살라댕)',
+  'The Blooming Gallery', 'Roots at La Salle (라살)', 'Piccolo Vicolo Café at Dadfa Lasalle'
+].forEach(function (nm) { MALL_CAFE_KEYS[pkn(nm)] = 1; });
+const MALL_CAFE_RE = /EmQuartier|Emporium|Siam Paragon|Paragon|Central ?wOrld|CentralWorld|Central Ladprao|Central Chidlom|Central Embassy|Central Park|One Bangkok|the ?COMMONS|Eight Thonglor|Ei8ht Thonglor|Summer Lasalle|Dadfa Lasalle|Terminal 21|ICONSIAM|Gaysorn|Siam Discovery|Siam Center|Siam Square One|MBK|Samyan Mitrtown|Silom Complex|Silom Edge|Park Silom|Donki|K Village|J Avenue|Marche Thonglor/i;
+function isMallCafe(r) {
+  if (!r || r.t === 'amazon') return false;
+  if (MALL_CAFE_KEYS[pkn(r.name || '')] === 1) return true;
+  return MALL_CAFE_RE.test(String(r.name || ''));
+}
+function pkCafeExcluded(r) {
+  if (!r) return false;
+  if (PICKST.exAmazon && isAmazonCafe(r)) return true;
+  if (PICKST.exMall && isMallCafe(r)) return true;
+  return false;
+}
 /* v8.9.7 — 필터 화면·칩 공용 계산: 선택한 지역(OR) + 분위기(OR, v8.9.8 #57942) + 지금 영업 중만(기본 ON) */
 function pkFilterCount(catK, zs, vs) {
   const zsel = (zs == null) ? pkZonesNow() : zs;
@@ -7259,6 +7452,7 @@ function pkFilterCount(catK, zs, vs) {
     if (PK_HIDDEN.has(r.key) || !r.ll) return false;
     if (zsel.length && !pkZoneMatchSelZ(r, zsel)) return false;
     if (!pkCatMatch(r, catK || 'all')) return false;
+    if (catK === 'cafe' && pkCafeExcluded(r)) return false;      /* v8.9.9 #58170 — 카페 목록에서만 적용 */
     if (vsel.length && !pkVibesOk(r, vsel)) return false;
     if (open && !pkIsOpenNow(r)) return false;
     return true;
@@ -7626,7 +7820,7 @@ function pkFiltered() {
   const dayN = (PICKST.scope === 'day' && !amzCat) ? pkDayScopeN() : 0;
   const dayInfo = dayN ? pkDayRoute(dayN) : null;
   /* 🍽 식당 메뉴 드롭다운 · 🏷 분위기 칩 필터 (조용히 적용) */
-  let out = pkScopeItems().filter(function (it) { return pkMcatOk(it.r) && pkVibesOk(it.r); });
+  let out = pkScopeItems().filter(function (it) { return pkMcatOk(it.r) && pkVibesOk(it.r) && !(PICKST.cat === 'cafe' && pkCafeExcluded(it.r)); });
   if (pkOpenOnlyActive()) out = out.filter(function (it) { return pkIsOpenNow(it.r); });   /* v8.9.5 — 지금 영업 중만 (검색어 입력 시 자동 전체) */
   if (dayInfo) {
     const dow = Number(dayInfo.d.dow);
@@ -7980,7 +8174,7 @@ function pkAreaName(r) {
 /* 📍 카드 지역 배너 — 제목 바로 아래 줄 (골라넣기·추천·아침카페·옵션 카드 공용) */
 function pkAreaPillHTML(r) {
   const a = pkAreaName(r);
-  return a ? '<div class="pkarea"><span class="rb">📍 ' + esc(a) + '</span></div>' : '';
+  return a ? '<div class="pkarea">' + areaChipHTML(a, r) + '</div>' : '';
 }
 /* ⭐ 카드 하단 왼쪽 — 구글 평점만 (v8.9.3 — 모든 별표는 구글 평점임을 표시) */
 function pkCardRateHTML(r) {
@@ -7996,10 +8190,10 @@ function pkCardLocHTML(r, km) {
   const an = String(pickDisplayName(r.name) || '').replace(/\s+/g, '');
   const adup = !!a && an.indexOf(String(a).replace(/\s+/g, '')) >= 0;
   let h = '<div class="pkarea ploc">';
-  if (a && !adup) h += '<span class="rb">📍 ' + esc(a) + '</span>';
-  if (km != null && isFinite(km)) {
-    const dt = pkDistTxt(km);
-    const tm = (km < 1) ? ('도보 ' + dt.w + '분') : ('🛵 ' + bikeMinByKm(km) + '분');
+  const dt = (km != null && isFinite(km)) ? pkDistTxt(km) : null;
+  const tm = dt ? ((km < 1) ? ('도보 ' + dt.w + '분') : ('🛵 ' + bikeMinByKm(km) + '분')) : '';
+  if (a && !adup) h += areaChipHTML(a, r, dt ? (dt.d + ' · ' + tm) : '');
+  if (dt) {
     h += '<span class="godist" data-nokrw title="현재 기준 위치에서 직선거리 ' + esc(dt.d) + '">' + esc(dt.d) + '</span>' +
       '<span class="godist godur" data-nokrw title="' + esc(tm) + '">' + esc(tm) + '</span>';
   }
@@ -8386,10 +8580,12 @@ function pkGoogleCardHTML(pl, i) {
     (pl.open_now === true ? '<span class="gpbadge on">영업 중</span>' : (pl.open_now === false ? '<span class="gpbadge off">영업 종료</span>' : '')) +
     '</span></div>';
   h += '<div class="pkarea ploc">';
-  if (area) h += '<span class="rb">📍 ' + esc(area) + '</span>';
   if (km != null) {
     var dt = pkDistTxt(km);
     var tm = (km < 1) ? ('도보 ' + dt.w + '분') : ('🛵 ' + bikeMinByKm(km) + '분');
+  }
+  if (area) h += areaChipHTML(area, { name: nm, ll: (Array.isArray(pl.ll) && pl.ll.length === 2) ? pl.ll : null, map: map }, km != null ? (dt.d + ' · ' + tm) : '');
+  if (km != null) {
     h += '<span class="godist" data-nokrw>' + esc(dt.d) + '</span><span class="godist godur" data-nokrw>' + esc(tm) + '</span>';
     if (km >= 1) h += '<span class="gofare" data-nokrw>Grab ' + esc(bikeFareRng(bikeMinByKm(km))) + '</span>';
   }
@@ -8803,34 +8999,52 @@ function pkGeoAddManual() {
 const pkSheetEl = document.getElementById('pkSheet');
 const pkWhoEl = document.getElementById('pkWho');
 const pkDaysEl = document.getElementById('pkDays');
-const pkHintEl = document.getElementById('pkHint');
 let pkSheetKey = null;
 let pkSheetName = '';
+let pkSheetSel = 0;     /* v8.9.9 (#58156) — 시트에서 지금 고른 일차 (완료를 눌러야 반영) */
+function pkSheetDayHTML(d) {
+  const r = PICK_BY[pkSheetKey];
+  const manual = pkSheetKey === '__manual__';
+  const nm = manual ? pkSheetName : ((r && r.name) || '');
+  const on = !manual && !!r && pkActiveDays(r).indexOf(d.n) >= 0;
+  const sel = d.n === pkSheetSel;
+  return '<button type="button" class="pkdayb' + (on ? ' on' : '') + (sel ? ' def' : '') + '" data-pkday="' + d.n + '" aria-pressed="' + (sel ? 'true' : 'false') + '"' +
+    (sel ? ' aria-current="true"' : '') +
+    ' aria-label="' + esc(nm + ' ' + d.n + '일차' + (sel ? ' 선택됨' : ' 선택')) + '">' +
+    '<span class="pd1">' + d.n + '일차</span><span class="pd2">' + esc(d.date) + '</span>' +
+    '<span class="pd3">' + esc(rgTxt(dayTitle(d) || '')) + '</span>' +
+    '<span class="pd4" aria-hidden="true">' + (on ? '✓' : '') + '</span></button>';
+}
+function pkRenderDays() { pkDaysEl.innerHTML = DAYS.map(pkSheetDayHTML).join(''); }
 function openPkSheet(key, fromDay) {
   const r = PICK_BY[key]; if (!r) return;
   pkSheetKey = key;
-  const ad = pkActiveDays(r);
-  /* v8.9.8 (#58009) — 기본 일자 강조: 슬롯 골라넣기면 그 슬롯 일차(이 자리) · 아니면 fromDay / pkQuickDay() */
+  /* v8.9.9 (#58156) — 기본 선택: 슬롯 골라넣기면 그 슬롯 일차 · 아니면 fromDay / pkQuickDay()
+     누르면 그 일차만 골라지고(닫히지 않음), 아래 `완료` 를 눌러야 반영된다 */
   const sl = (PICKST.view === 'pick' && PICKST.slot) ? PICKST.slot : null;
-  const defDay = sl ? Number(sl.day) : (DAYBY[Number(fromDay)] ? Number(fromDay) : pkQuickDay());
+  pkSheetSel = sl ? Number(sl.day) : (DAYBY[Number(fromDay)] ? Number(fromDay) : pkQuickDay());
   pkWhoEl.innerHTML = '<b>' + esc(r.name) + '</b><span>' + esc(r.area || '') + '</span>';
-  pkDaysEl.innerHTML = DAYS.map(function (d) {
-    const on = ad.indexOf(d.n) >= 0;
-    const isDef = d.n === defDay;
-    const tag = (isDef && (sl || !on)) ? '<span class="pdtag">' + (sl ? '이 자리' : '기본') + '</span>' : '';
-    return '<button type="button" class="pkdayb' + (on ? ' on' : '') + (isDef ? ' def' : '') + '" data-pkday="' + d.n + '" aria-pressed="' + (on ? 'true' : 'false') + '"' +
-      (isDef ? ' aria-current="true"' : '') +
-      ' aria-label="' + esc(r.name + ' ' + d.n + '일차 ' + (on ? '일정에서 빼기' : (isDef && sl ? '이 자리에 넣기' : '일정에 추가'))) + '">' +
-      '<span class="pd1">' + d.n + '일차</span><span class="pd2">' + esc(d.date) + '</span>' +
-      '<span class="pd3">' + esc(rgTxt(dayTitle(d) || '')) + '</span>' + tag +
-      '<span class="pd4" aria-hidden="true">' + (on ? '✓' : '') + '</span></button>';
-  }).join('');
-  pkHintEl.textContent = sl
-    ? (defDay + '일차를 누르면 지금 자리에 넣어요 · 다른 날을 누르면 그 날 끝에 추가돼요')
-    : (ad.length
-      ? '✓ 표시된 날을 다시 누르면 빼요 · 다른 날을 누르면 그 날로 옮겨요'
-      : '날짜를 누르면 그 날 일정에 추가돼요 · 시간·예산은 자동으로 다시 계산돼요');
+  pkRenderDays();
   pkSheetEl.classList.add('on');
+}
+function pkSheetPickDay(dn) {
+  if (!DAYBY[Number(dn)]) return;
+  pkSheetSel = Number(dn);
+  pkRenderDays();
+}
+function pkSheetCommit() {
+  const k0 = pkSheetKey; if (!k0) return;
+  const dn = DAYBY[Number(pkSheetSel)] ? Number(pkSheetSel) : pkQuickDay();
+  if (k0 === '__manual__') { const nm0 = pkSheetName; closePkSheet(); manualAddToDay(nm0, dn); return; }
+  const sl0 = (PICKST.view === 'pick' && PICKST.slot) ? PICKST.slot : null;
+  closePkSheet();
+  if (sl0) {
+    if (Number(sl0.day) === dn) { pkAddSlot(k0); return; }   /* 슬롯 일차 → 정확히 그 자리 */
+    pkSetPickDay(dn);                                        /* 다른 날 → PICKST.slot 해제 · 헤더/버튼 일자 동기화 */
+    pkAddToDay(k0, dn);
+    return;
+  }
+  pkAddToDay(k0, dn);
 }
 function closePkSheet() { pkSheetEl.classList.remove('on'); pkSheetKey = null; }
 function pkJumpDay(day) {
@@ -8911,13 +9125,9 @@ function openPkSheetManual(name) {
   const nm = String(name || '').replace(/\s+/g, ' ').trim();
   if (!nm) return;
   pkSheetKey = '__manual__'; pkSheetName = nm;
+  pkSheetSel = pkQuickDay();
   pkWhoEl.innerHTML = '<b>' + esc(nm) + '</b><span>직접 추가</span>';
-  pkDaysEl.innerHTML = DAYS.map(function (d) {
-    return '<button type="button" class="pkdayb" data-pkday="' + d.n + '" aria-pressed="false" aria-label="' + esc(nm + ' ' + d.n + '일차 일정에 추가') + '">' +
-      '<span class="pd1">' + d.n + '일차</span><span class="pd2">' + esc(d.date) + '</span>' +
-      '<span class="pd3">' + esc(rgTxt(dayTitle(d) || '')) + '</span><span class="pd4" aria-hidden="true"></span></button>';
-  }).join('');
-  pkHintEl.textContent = '날짜를 누르면 그 날 일정에 추가돼요';
+  pkRenderDays();
   pkSheetEl.classList.add('on');
 }
 function pkRemoveFromDay(key, day) {
@@ -8933,6 +9143,7 @@ function pkRemoveFromDay(key, day) {
   toastUndo(d.n + '일차에서 뺐어요 · ' + r.name, function () { restoreState(snap); });
 }
 document.getElementById('pkCancel').addEventListener('click', closePkSheet);
+document.getElementById('pkDone').addEventListener('click', pkSheetCommit);
 pkSheetEl.addEventListener('click', function (ev) { if (ev.target === pkSheetEl) closePkSheet(); });
 /* ---------- 🗑 일정 카드 삭제 시트 — 다른 날로 이동 / 일정에서 삭제 ---------- */
 const delSheetEl = document.getElementById('delSheet');
@@ -9019,6 +9230,15 @@ function jumpFormalIdx(list) {
   list.forEach(function (e, i) { if (!e.fix && !e.alt) idxs.push(i); });
   return idxs;
 }
+/* v8.9.9 (#58273) — 옮길 순번 목록 각 줄의 장소 카테고리 pill (짧은 이름) */
+const JSH_CAT = { thai: '식당', west: '식당', cafe: '카페', amazon: '아마존', spa: '마사지', bar: '바', shop: '쇼핑', sight: '구경', etc: '기타' };
+function jshCatOf(e) {
+  const o = e && e.o; if (!o) return { k: '', n: '' };
+  let k = String(o.catk || '').trim();
+  if (!k) { const r = pickRecOf(o); if (r && r.t) k = String(r.t); }
+  if (!k) k = 'etc';
+  return { k: k, n: JSH_CAT[k] || '' };
+}
 function openJumpSheet(day, key) {
   const d = DAYBY[Number(day)];
   if (!d || !jumpInEl) return;
@@ -9031,7 +9251,10 @@ function openJumpSheet(day, key) {
   const cur = list[idxs[pos]];
   const n = idxs.length;
   const nm = String(cur.o.name || pk(cur.o) || '일정');
+  const candOn = isCand(key);
   let h = '<h3>' + esc(nm) + ' · 몇 번째로 옮길까요?</h3>';
+  /* v8.9.9 (#58244) — 시트 안에서도 후보로 지정/해제 (카드 하단 토글과 같은 state.cands) */
+  h += '<div class="jsh-head"><button type="button" class="jsh-cand' + (candOn ? ' on' : '') + '" data-candtog="' + esc(key) + '" data-candtogday="' + d.n + '" aria-pressed="' + (candOn ? 'true' : 'false') + '" aria-label="' + esc(nm + (candOn ? ' 후보 해제' : ' 후보로 지정')) + '">' + (candOn ? '후보 해제' : '후보로 지정') + '</button></div>';
   const giSel = candGroupInfo(d, key);
   if (giSel) {
     h += '<button type="button" class="jsh-sel" data-jumpsel="' + esc(key) + '" data-candday="' + d.n + '">이 카드로 선택 · 다른 후보 ' + (giSel.members.length - 1) + '곳 접기</button>';
@@ -9047,18 +9270,22 @@ function openJumpSheet(day, key) {
     });
     h += '</div></div>';
   }
-  h += '<div class="jsh-q">' +
-    '<button type="button" class="jsh-qb" data-jumpq="top"' + (pos === 0 ? ' disabled' : '') + '>맨 위 (1번)</button>' +
-    '<button type="button" class="jsh-qb" data-jumpq="bottom"' + (pos === n - 1 ? ' disabled' : '') + '>맨 아래</button>' +
+  /* v8.9.9 (#58244) — 맨 위/맨 아래 버튼 대신 ▲▼ 한 칸씩 바로 이동 (시트는 열린 채로) */
+  h += '<div class="jsh-q" id="jshStep">' +
+    '<button type="button" class="jsh-qb jsh-step" data-jumpstep="-1" aria-label="한 칸 위로 옮기기"' + (pos === 0 ? ' disabled aria-disabled="true"' : '') + '>▲</button>' +
+    '<button type="button" class="jsh-qb jsh-step" data-jumpstep="1" aria-label="한 칸 아래로 옮기기"' + (pos === n - 1 ? ' disabled aria-disabled="true"' : '') + '>▼</button>' +
     '</div>';
   h += '<div class="jsh-list">';
   idxs.forEach(function (li, si) {
     const e = list[li];
     const now = si === pos;
-    h += '<button type="button" class="jsh-row' + (now ? ' cur' : '') + '" data-jumpgo="' + si + '"' +
-      (now ? ' aria-current="true"' : '') + '>' +
+    const ct = jshCatOf(e);
+    const cnm = String(e.o.name || pk(e.o) || '일정');
+    h += '<button type="button" class="jsh-row' + (now ? ' cur' : '') + (isCand(e.k) ? ' candmk' : '') + '" data-jumpgo="' + si + '"' +
+      (now ? ' aria-current="true"' : '') + ' aria-label="' + esc((si + 1) + '번째 ' + cnm + (ct.n ? ' · ' + ct.n : '') + (now ? ' · 현재' : '')) + '">' +
       '<span class="jsh-n">' + (si + 1) + '.</span>' +
-      '<span class="jsh-nm">' + esc(String(e.o.name || pk(e.o) || '일정')) + '</span>' +
+      '<span class="jsh-nm">' + esc(cnm) + '</span>' +
+      (ct.n ? '<span class="jsh-cat k-' + esc(ct.k) + '">' + esc(ct.n) + '</span>' : '') +
       (now ? '<span class="jsh-cur">현재</span>' : '') + '</button>';
   });
   h += '</div>';
@@ -9070,19 +9297,18 @@ function openJumpSheet(day, key) {
     if (c && c.scrollIntoView) c.scrollIntoView({ block: 'nearest' });
   } catch (err) {}
 }
-/* 특정 순번(0부터)으로 바로 이동 — 고정 일정 자리는 그대로 두고 정식 카드 자리끼리 자리를 옮긴다 */
-function jumpEntryGo(slot) {
-  if (!jumpTarget) return;
+/* 특정 순번(0부터)으로 옮기기 — 고정 일정 자리는 그대로 두고 정식 카드 자리끼리 자리를 바꾼다. 바뀐 자리(0부터)를 돌려준다 */
+function jumpMoveTo(slot) {
+  if (!jumpTarget) return -1;
   const d = DAYBY[Number(jumpTarget.day)];
   const key = jumpTarget.key;
-  if (!d) { closeJumpSheet(); return; }
+  if (!d) return -1;
   const list = entries(d);
   const idxs = jumpFormalIdx(list);
   const fromPos = idxs.findIndex(function (i) { return list[i].k === key; });
-  if (fromPos < 0) { closeJumpSheet(); return; }
+  if (fromPos < 0) return -1;
   const t = Math.max(0, Math.min(idxs.length - 1, Number(slot)));
-  closeJumpSheet();
-  if (t === fromPos) return;
+  if (t === fromPos) return fromPos;
   const fkeys = idxs.map(function (i) { return list[i].k; });
   const moved = fkeys.splice(fromPos, 1)[0];
   fkeys.splice(t, 0, moved);
@@ -9091,13 +9317,41 @@ function jumpEntryGo(slot) {
   clearDayPins(d);
   state.orders[d.n] = keys;
   save(); render();
-  toast((t + 1) + '번째로 이동');
+  return t;
+}
+function jumpScrollTo(key) {
   setTimeout(function () {
     try {
       const els = document.querySelectorAll('#view .ent[data-key]');
       for (let i = 0; i < els.length; i++) if (els[i].dataset.key === key) { els[i].scrollIntoView({ block: 'center' }); break; }
     } catch (err) {}
   }, 30);
+}
+function jumpEntryGo(slot) {
+  if (!jumpTarget) return;
+  const key = jumpTarget.key;
+  const t0 = jumpMoveTo(slot);
+  closeJumpSheet();
+  if (t0 < 0) return;
+  toast((t0 + 1) + '번째로 이동');
+  jumpScrollTo(key);
+}
+/* v8.9.9 (#58244) — ▲▼ 한 칸씩 바로 옮기기: 시트를 닫지 않고 순번 목록·`현재`·▲▼ 활성 상태를 바로 갱신 */
+function jumpStep(dir) {
+  if (!jumpTarget) return;
+  const day = jumpTarget.day, key = jumpTarget.key;
+  const d = DAYBY[Number(day)]; if (!d) return;
+  const list = entries(d);
+  const idxs = jumpFormalIdx(list);
+  const fromPos = idxs.findIndex(function (i) { return list[i].k === key; });
+  if (fromPos < 0) return;
+  const t = fromPos + Number(dir);
+  if (t < 0 || t >= idxs.length) return;
+  const nt = jumpMoveTo(t);
+  if (nt < 0) return;
+  openJumpSheet(day, key);
+  toast((nt + 1) + '번째로 이동');
+  jumpScrollTo(key);
 }
 if (jumpSheetEl) jumpSheetEl.addEventListener('click', function (ev) { if (ev.target === jumpSheetEl) closeJumpSheet(); });
 document.addEventListener('keydown', function (e) {
@@ -9213,7 +9467,7 @@ function pkMapPillsHTML() {
    · 검색창 엔터 / 원클릭 행으로 바로 오늘 일정에 정식 카드 추가 · 🔗 버튼·지역별 보기 제거 · ?add= URL 은 gmOpen 호환만 유지 */
 function pkStepEntryHTML() {
   let h = '<div class="pkw pkz pke">';
-  h += '<div class="pke-top"><button type="button" class="pke-back" data-pkview="plan" aria-label="닫고 내 일정으로 돌아가기">←</button><div class="pkstep-t">무엇을 찾으세요?</div></div>';
+  h += '<div class="pke-top"><button type="button" class="pke-back"' + (PICKST.from === 'rec' ? ' data-pkview="rec" data-pkfrom="rec" aria-label="닫고 효율 동선으로 돌아가기"' : ' data-pkview="plan" aria-label="닫고 내 일정으로 돌아가기"') + '>←</button><div class="pkstep-t">무엇을 찾으세요?</div></div>';
   h += pkSearchBoxHTML('', '장소 검색 · 없으면 엔터로 바로 추가');
   h += '<div class="pkoprow" data-noswipe>' + pkOpenChipHTML() + pkZoneFilterChipHTML() + '</div>';
   h += '<button type="button" class="pkqkb" data-pkquick="1" aria-label="일정 추천 · 지금 위치에서 가까운 곳 거리순 목록">' +
@@ -9319,7 +9573,7 @@ function pkQuickHTML() {
   const list = pkQuickList();
   let h = '<div class="pkw pkz pkqk">';
   h += '<div class="qk-bar">' +
-    '<div class="qk-row" id="qkSortRow" data-noswipe><button type="button" class="pkbchip on" data-qksort="near" aria-pressed="true">거리순</button>' + pkOpenChipHTML() + pkZoneFilterChipHTML() + '</div>' +
+    '<div class="qk-row" id="qkSortRow" data-noswipe>' + pkNearChipHTML() + pkOpenChipHTML() + pkZoneFilterChipHTML() + '</div>' +
     '<div class="qk-row" id="qkKindRow" data-noswipe>' +
     QK_KINDS.map(function (x) { const on = x.k === 'all' ? !ks.length : ks.indexOf(x.k) >= 0; return '<button type="button" class="pkbchip' + (on ? ' on' : '') + '" data-qkkind="' + x.k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + x.n + '</button>'; }).join('') +
     '</div></div>';
@@ -9436,13 +9690,20 @@ function pkFilterBarHTML() {
       '</select><span class="pkmar" aria-hidden="true">▾</span></label></div>';
   }
   const vs = pkVibesNow();
+  const isCafeCat = PICKST.cat === 'cafe';
+  const cxOn = isCafeCat && (PICKST.exAmazon || PICKST.exMall);
   const chips = PK_VIBE_CHIPS.filter(function (c) { return c.k === 'all' || vs.indexOf(c.k) >= 0 || menuBase.some(function (it) { return pkVibeOk(it.r, c.k); }); });
-  /* v8.9.3 — `전체` 하나뿐인 외로운 분위기 칩 줄은 그리지 않는다 (실제 칩이 2개 이상일 때만) */
-  if (chips.length <= 1) return h;
+  /* v8.9.3 — `전체` 하나뿐인 외로운 분위기 칩 줄은 그리지 않는다 (실제 칩이 2개 이상일 때만)
+     v8.9.9 (#58170) — 카페 화면에서는 `전체` 바로 뒤에 `아마존 제외` · `쇼핑몰 제외` 토글을 붙인다 */
+  if (chips.length <= 1 && !isCafeCat) return h;
   h += '<div class="pkbar pkvbar" id="pkVibe" data-noswipe>';
   chips.forEach(function (c) {
-    const on = c.k === 'all' ? !vs.length : vs.indexOf(c.k) >= 0;
+    const on = c.k === 'all' ? (!vs.length && !cxOn) : vs.indexOf(c.k) >= 0;
     h += '<button type="button" class="pkbchip' + (on ? ' on' : '') + '" data-pkvibe="' + esc(c.k) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(c.n) + '</button>';
+    if (isCafeCat && c.k === 'all') {
+      h += '<button type="button" class="pkbchip pkcx' + (PICKST.exAmazon ? ' on' : '') + '" data-pkcx="amazon" aria-pressed="' + (PICKST.exAmazon ? 'true' : 'false') + '" aria-label="아마존 제외 · 카페 아마존 지점 숨기기">아마존 제외</button>';
+      h += '<button type="button" class="pkbchip pkcx' + (PICKST.exMall ? ' on' : '') + '" data-pkcx="mall" aria-pressed="' + (PICKST.exMall ? 'true' : 'false') + '" aria-label="쇼핑몰 제외 · 쇼핑몰 안 커피숍 숨기기">쇼핑몰 제외</button>';
+    }
   });
   h += '</div>';
   return h;
@@ -9478,7 +9739,7 @@ function pkStepListHTML() {
   if (selbar) h += '<div class="pklbar">' + selbar + '</div>';
   h += pkSearchBoxHTML(PICKST.q);
   const qqOpen = String(PICKST.q || '').trim();
-  h += '<div class="pkoprow" id="pkOpenRow" data-noswipe>' + pkOpenChipHTML() + pkZoneFilterChipHTML() + (qqOpen ? '<span class="pkopnote">검색어가 있을 땐 전체에서 찾아요</span>' : '') + '</div>';
+  h += '<div class="pkoprow" id="pkOpenRow" data-noswipe>' + pkNearChipHTML() + pkOpenChipHTML() + pkZoneFilterChipHTML() + (qqOpen ? '<span class="pkopnote">검색어가 있을 땐 전체에서 찾아요</span>' : '') + '</div>';
   h += '<div class="pkfilters" id="pkFilters">' + pkFilterBarHTML() + '</div>';
   h += '<div class="pksum"><span id="pkSum">' + esc(pkSummaryTxt(list.length, !!pkn(PICKST.q))) + '</span></div>';
   h += '<div id="pkList">' + pkListHTML(list) + '</div></div>';
@@ -9758,7 +10019,8 @@ function pkGoEntry() {
 }
 /* ⬅ 헤더(내 일정 | 추천 일정 탭 윗줄) 뒤로가기 — 화면마다 한 단계씩 */
 function topBackAct(act) {
-  if (act === 'plan') { PICKST.slot = null; PICKST.view = 'plan'; savePick(); render(); pkScrollTop(); return; }
+  if (act === 'plan') { PICKST.slot = null; PICKST.from = ''; PICKST.view = 'plan'; savePick(); render(); pkScrollTop(); return; }
+  if (act === 'pickrecto') { PICKST.slot = null; PICKST.from = ''; PICKST.view = 'rec'; savePick(); render(); pkScrollTop(); return; }   /* v8.9.9 #58199 — 효율 동선에서 연 검색 되돌아가기 */
   if (act === 'slotback') {                      /* ➕ 슬롯 골라넣기 → ← 돌아가기: 그 일차 내 일정으로 복귀 */
     const sl = PICKST.slot; PICKST.slot = null; PICKST.view = 'plan';
     if (sl && DAYBY[Number(sl.day)]) state.tab = String(sl.day);
@@ -9791,7 +10053,9 @@ function topNavInfo() {
     if (PICKST.step === 'list') return { label: '← 돌아가기', act: PICKST.slot ? 'slotback' : 'pickback', ctx: '', daySel: true };
     /* ➕ 슬롯 골라넣기면 어느 단계에서든 ← 돌아가기 한 번으로 그 일차로 */
     if (PICKST.slot) return { label: '← 돌아가기', act: 'slotback', ctx: (DAYBY[Number(PICKST.slot.day)] ? PICKST.slot.day + '일차 · ' : '') + baseCtx };
-    if (PICKST.step === 'entry') return { label: '← 내 일정으로', act: 'plan', ctx: '장소 검색' };
+    if (PICKST.step === 'entry') return (PICKST.from === 'rec')
+      ? { label: '← 효율 동선으로', act: 'pickrecto', ctx: '장소 검색' }
+      : { label: '← 내 일정으로', act: 'plan', ctx: '장소 검색' };
     return { label: '← 돌아가기', act: 'pickback', ctx: baseCtx };
   }
   return null;
@@ -10316,7 +10580,7 @@ function recStopHTML(s, k) {
   h += '<div class="rc-s1"><span class="rc-num">' + (k + 1) + '</span>' +
     '<a class="rc-nm" href="' + esc(r.map) + '" target="_blank" rel="noopener">' + esc(pickDisplayName(r.name)) + '</a>' +
     (r.rate ? '<span class="rc-rt"' + (/\d/.test(String(r.rate)) ? ' aria-label="구글 평점 ' + esc(String(r.rate).match(/(\d+(?:\.\d+)?)/)[1]) + '"' : '') + '>구글 평점 ★ ' + esc(r.rate) + '</span>' : '') +
-    (arn ? '<span class="rb rc-arb">📍 ' + esc(arn) + '</span>' : '') + '</div>';
+    (arn ? areaChipHTML(arn, r, '', 'rc-arb') : '') + '</div>';
   const hr = cardHours(r);
   if (hr) h += '<div class="rc-s2">🕒 ' + esc(noFreeText(hr)) + '</div>';
   h += '<div class="rc-s3"><span class="rc-leg">소요시간: ' + s.leg + '분 (오토바이 기준)</span>' +
@@ -10399,6 +10663,8 @@ function effSlotsFor(mi) {
   const mk = function (k, extra) {
     const d = EFF_SLOT_DEF[k];
     const o = { k: k, label: d.label, types: d.types, at: now, hi: 27 * 60 };
+    /* v8.9.9 (#58319) — 밤(바) 자리는 언제나 '오늘 밤 20:30 이후' 기준 · 이른 아침 지금부터에서도 바가 빠지지 않는다 */
+    if (k === 'night' && o.at < 20 * 60 + 30) o.at = 20 * 60 + 30;
     if (extra) for (const p in extra) o[p] = extra[p];
     return o;
   };
@@ -10676,7 +10942,9 @@ function effCompose(ctx, rng, mode) {
   const picked = [];
   for (let s = 0; s < slots.length; s++) {
     const sl = slots[s];
-    const cands = ctx.pool.filter(function (r) { return !used[r.key] && effRoleOk(r, sl, dow); });
+    let cands = ctx.pool.filter(function (r) { return !used[r.key] && effRoleOk(r, sl, dow); });
+    /* v8.9.9 (#58319) — 고른 권역에 바가 없으면(올드타운·송왓, 아리·짜뚜짝) 전체 풀에서 오늘 밤 영업하는 바를 하나 붙인다 */
+    if (!cands.length && sl.k === 'night') cands = effPool().filter(function (r) { return !used[r.key] && effRoleOk(r, sl, dow); });
     if (!cands.length) continue;
     let pick = null;
     if (mode === 'best') {
@@ -10737,16 +11005,20 @@ function effNowRepair(picked, ctx, slots) {
     if (bad < 0) break;
     const sl = cur[bad].sl;
     let repl = null, bestSim = null;
-    for (let k = 0; k < ctx.pool.length; k++) {
-      const r = ctx.pool[k];
-      if (used[r.key] || !effRoleOk(r, sl, dow)) continue;
-      const trial = cur.slice(); trial[bad] = { r: r, sl: sl };
-      const ts = effSim(trial, ctx.origin, dow, true);
-      if (!ts.ok) continue;
-      if (!bestSim || ts.mins < bestSim.mins - 1e-9 || (Math.abs(ts.mins - bestSim.mins) <= 1e-9 && (parseFloat(r.rate) || 0) > (parseFloat(repl.rate) || 0))) {
-        repl = r; bestSim = ts;
+    const scan = function (poolArr) {
+      for (let k = 0; k < poolArr.length; k++) {
+        const r = poolArr[k];
+        if (used[r.key] || !effRoleOk(r, sl, dow)) continue;
+        const trial = cur.slice(); trial[bad] = { r: r, sl: sl };
+        const ts = effSim(trial, ctx.origin, dow, true);
+        if (!ts.ok) continue;
+        if (!bestSim || ts.mins < bestSim.mins - 1e-9 || (Math.abs(ts.mins - bestSim.mins) <= 1e-9 && (parseFloat(r.rate) || 0) > (parseFloat(repl.rate) || 0))) {
+          repl = r; bestSim = ts;
+        }
       }
-    }
+    };
+    scan(ctx.pool);
+    if (!repl && sl.k === 'night') scan(effPool());      /* v8.9.9 (#58319) — 권역에 바가 없으면 전체 풀에서 */
     if (repl) { delete used[cur[bad].r.key]; cur[bad] = { r: repl, sl: sl }; used[repl.key] = 1; }
     else { delete used[cur[bad].r.key]; cur.splice(bad, 1); }
   }
@@ -10894,7 +11166,7 @@ function effLocHTML(r, legKm, idx) {
   const mapUrl = toQ ? ('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(toQ) + '&travelmode=driving') : '';
   const lt = idx === 0 ? '출발지에서 직선 ' : '이전 정거장에서 직선 ';
   let h = '<div class="ploc">';   /* 내 일정 카드와 같은 알약 크기(.rb·.godist 공통) */
-  if (a) h += '<span class="rb">📍 ' + esc(a) + '</span>';
+  if (a) h += areaChipHTML(a, r);
   if (mapUrl) h += '<a class="godist gkm" href="' + esc(mapUrl) + '" target="_blank" rel="noopener" data-effmap="1" aria-label="' + esc(r.name + ' 구글 지도 길찾기 · ' + tm) + '" title="' + esc('구글 지도 길찾기 · ' + lt + dt.d) + '">' + esc(dt.d) + '</a>';
   else h += '<span class="godist gkm" data-nokrw>' + esc(dt.d) + '</span>';
   h += '<a class="godist godur" href="' + esc(grabURL({ o: r })) + '" target="_blank" rel="noopener" data-pkgrab="1" data-to="' + esc(r.name) + '"' + grabAria(r) + '>' + esc(tm) + '</a>';
@@ -10915,7 +11187,7 @@ function effStopHTML(c, i) {
   h += pkCardMidHTML(r);
   h += '<div class="pkubar effbar"><div class="pkmeta">' + pkCardRateHTML(r) + '</div><div class="pkacts">' +
     '<button type="button" class="pkaddb effadd" data-effaddone="' + i + '" aria-label="' + esc(pickDisplayName(r.name) + ' ' + EFFST.day + '일차 일정에 추가') + '">+ 일정에 추가</button>' +
-    '<button type="button" class="effalt" data-effswap="' + i + '" aria-label="' + esc(pickDisplayName(r.name) + ' 다른 곳으로 바꾸기') + '">다른 곳</button>' +
+    '<button type="button" class="effalt" data-effswap="' + i + '" aria-label="' + esc(pickDisplayName(r.name) + ' 다른 추천으로 바꾸기') + '">다른 추천</button>' +
     pkSpaRelHTML(r) +
     '<a class="pkugrab" href="' + esc(grabURL({ o: r })) + '" target="_blank" rel="noopener" data-pkgrab="1" data-to="' + esc(r.name) + '"' + grabAria(r) + '><span class="grbm">Grab 호출</span></a>' +
     '<button type="button" class="effrm" data-effrm="' + i + '" aria-label="' + esc(pickDisplayName(r.name) + ' 효율 동선에서 빼기') + '">×</button>' +
@@ -10932,6 +11204,10 @@ function effZoneScroll() {
     const l = on.offsetLeft, w = on.offsetWidth, rw = row.clientWidth;
     if (l < row.scrollLeft || l + w > row.scrollLeft + rw) row.scrollLeft = Math.max(0, l - (rw - w) / 2);
   } catch (e) {}
+}
+/* v8.9.9 (#58199) — 효율 동선 탭 맨 위 `장소 검색: 어디 갈까?` (내 일정 .pkaddline 과 같은 모양) */
+function effSearchHTML() {
+  return '<button type="button" class="pkaddline pktop effsearch" data-pkview="pick" data-pkfrom="rec" aria-label="장소 검색: 어디 갈까? 열기"><span class="pkaddline-ic" aria-hidden="true">' + pkSearchIconSVG(14) + '</span>장소 검색: 어디 갈까?</button>';
 }
 function effHTML() {
   const dayN = effDayNow();
@@ -10968,6 +11244,7 @@ function effHTML() {
   });
   h += '</div>';
   if (!cur) {
+    h += effSearchHTML();
     h += '<div class="pkempty">표시할 수 있는 저장 장소가 없어요</div></div>';
     return h;
   }
@@ -10989,6 +11266,7 @@ function effHTML() {
   if (!cur.stops.length) {
     h += '<div class="eff-sum"><span class="eff-st"><span class="eff-zn">' + esc(znNames) + '</span> · 총 <b>0</b>곳</span>' +
       '<button type="button" class="eff-sh" data-effshuffle="1" aria-label="다른 조합으로 다시 채우기">↻ 다른 조합</button></div>';
+    h += effSearchHTML();
     h += '<div class="pkempty">이 동선의 장소를 모두 뺐어요 — ↻ 다른 조합으로 다시 채워 보세요</div></div>';
     return h;
   }
@@ -11000,6 +11278,7 @@ function effHTML() {
       return '<option value="' + dd.n + '"' + (dd.n === dayN ? ' selected' : '') + '>' + dd.n + '일차' + (dd.n === td ? '(오늘)' : '(' + DOW[dd.dow] + ')') + '</option>';
     }).join('') + '</select><span class="eff-ar" aria-hidden="true">▾</span></label>' +
     '<button type="button" class="eff-applyb" data-effapply="1">' + dayN + '일차에 적용</button></div>';
+  h += effSearchHTML();
   h += '<div class="pk-rlist" id="effList">' + cur.stops.map(function (s, i) { return effStopHTML(cur, i); }).join('') + '</div>';
   h += '</div>';
   return h;
@@ -11050,8 +11329,12 @@ function effSwap(idx) {
     const same = cur.stops.filter(function (x) { return effZoneKeyOf(x.r) === z; }).length;
     if (same <= 1) keepZone = z;
   }
-  const all = ctx.pool.filter(function (r) { return !used[r.key] && effRoleOk(r, st.sl, ctx.dow) && (!keepZone || effZoneKeyOf(r) === keepZone); });
-  if (all.length < 2) { toast('이 역할의 다른 곳이 없어요'); return; }
+  let all = ctx.pool.filter(function (r) { return !used[r.key] && effRoleOk(r, st.sl, ctx.dow) && (!keepZone || effZoneKeyOf(r) === keepZone); });
+  if (all.length < 2 && st.sl.k === 'night') {      /* v8.9.9 (#58319) — 권역에 바가 없으면 전체 풀에서 다른 추천 */
+    const all2 = effPool().filter(function (r) { return !used[r.key] && effRoleOk(r, st.sl, ctx.dow); });
+    if (all2.length > all.length) all = all2;
+  }
+  if (all.length < 2) { toast('이 역할의 다른 추천이 없어요'); return; }
   const prevLL = idx === 0 ? ctx.origin : cur.stops[idx - 1].r.ll;
   const nextLL = (idx + 1 < cur.stops.length) ? cur.stops[idx + 1].r.ll : null;
   all.sort(function (a, b) {
@@ -11076,11 +11359,11 @@ function effSwap(idx) {
     if (!s2.ok) s2 = effSim(seq0, ctx.origin, ctx.dow, false);
     nxt = c; seq = seq0; sim = s2; break;
   }
-  if (!nxt || !sim) { toast(nowModeS ? '지금 영업 중인 다른 곳이 없어요' : '이 역할의 다른 곳이 없어요'); return; }
+  if (!nxt || !sim) { toast(nowModeS ? '지금 영업 중인 다른 추천이 없어요' : '이 역할의 다른 추천이 없어요'); return; }
   cur.stops = sim.seq; cur.km = sim.km; cur.mins = sim.mins;
   cur.sig = sim.seq.map(function (s) { return s.r.key; }).join('>');
   renderKeepScroll();
-  toast('다른 곳으로 바꿨어요 · ' + pickDisplayName(nxt.name));
+  toast('다른 추천으로 바꿨어요 · ' + pickDisplayName(nxt.name));
 }
 /* 🗑 v8.9.3 효율 동선에서 이 장소만 빼기 — 남은 장소끼리 거리·이동 시간·배지 즉시 재계산 + 실행취소 */
 function effRemove(idx) {
@@ -12476,6 +12759,7 @@ document.addEventListener('click', e => {
     const v = pkv.getAttribute('data-pkview');
     if (v === 'pick') {
       const sd = pkv.getAttribute('data-slotday');
+      PICKST.from = pkv.getAttribute('data-pkfrom') || '';    /* v8.9.9 #58199 — 효율 동선에서 열면 돌아갈 곳도 효율 동선 */
       /* ➕ 내 일정 카드 사이 슬림 배너로 들어온 경우 — 일차·자리(앞뒤 카드 키)를 기억한다 */
       PICKST.slot = sd ? { day: Number(sd), after: pkv.getAttribute('data-slotafter') || '', before: pkv.getAttribute('data-slotbefore') || '' } : null;
       /* v8.9.3 — 골라넣기를 연 일자(슬롯 일차 → 현재 일정 탭)를 넣을 일자 기본값으로 기억 */
@@ -12484,6 +12768,9 @@ document.addEventListener('click', e => {
       PICKST.view = 'pick';
       PICKST.step = 'entry'; PICKST.zoneFrom = ''; PICKST.zone = 'all'; PICKST.zones = []; PICKST.useMe = false; PICKST.cat = 'all'; PICKST.sub = 'all'; PICKST.mcat = 'all'; PICKST.vibes = []; PICKST.q = '';
       savePick(); render(); pkScrollTop();
+    } else if (v === 'rec' && pkv.getAttribute('data-pkfrom') === 'rec') {
+      /* v8.9.9 #58199 — 검색을 닫고 효율 동선으로 (effEnter 없이 상태 그대로 유지) */
+      PICKST.slot = null; PICKST.from = ''; PICKST.view = 'rec'; savePick(); render(); pkScrollTop();
     } else if (v !== PICKST.view || PICKST.slot) {
       const wasSlot = PICKST.slot; PICKST.slot = null;
       if (v === 'plan' && wasSlot && DAYBY[Number(wasSlot.day)]) state.tab = String(wasSlot.day);
@@ -12670,6 +12957,17 @@ document.addEventListener('click', e => {
   const gmo0 = e.target.closest ? e.target.closest('[data-gmopen]') : null;
   if (gmo0) { e.preventDefault(); e.stopPropagation(); gmOpen(''); return; }
   /* 🔢 후보 묶음 `선택` · 접기/펼치기 화살표 · 점프 시트 후보 선택 */
+  /* v8.9.9 (#58244) — 후보로 지정/해제 토글 (카드 하단 · 옮길 순서 시트 공용) */
+  const ctg = e.target.closest ? e.target.closest('[data-candtog]') : null;
+  if (ctg) {
+    e.preventDefault(); e.stopPropagation();
+    const k0 = ctg.getAttribute('data-candtog');
+    const d0 = Number(ctg.getAttribute('data-candtogday'));
+    const wasSheet = !!(jumpSheetEl && jumpSheetEl.classList.contains('on'));
+    setCand(k0);
+    if (wasSheet) openJumpSheet(d0, k0);      /* 시트가 열려 있으면 그대로 두고 토글 문구만 바꾼다 */
+    return;
+  }
   const csel = e.target.closest ? e.target.closest('[data-candsel]') : null;
   if (csel) { e.preventDefault(); e.stopPropagation(); candSelect(Number(csel.getAttribute('data-candday')), csel.getAttribute('data-candsel')); return; }
   const jsel = e.target.closest ? e.target.closest('[data-jumpsel]') : null;
@@ -12697,12 +12995,23 @@ document.addEventListener('click', e => {
   if (pkvb2) {
     e.preventDefault(); e.stopPropagation();
     const vk = pkvb2.getAttribute('data-pkvibe') || 'all';
-    if (vk === 'all') PICKST.vibes = [];
+    if (vk === 'all') { PICKST.vibes = []; if (PICKST.cat === 'cafe') { PICKST.exAmazon = false; PICKST.exMall = false; } }
     else if (PK_VIBE_CHIPS.some(function (c) { return c.k === vk; })) {
       const vCur = pkVibesNow(); const vI = vCur.indexOf(vk);
       if (vI >= 0) vCur.splice(vI, 1); else vCur.push(vk);
       PICKST.vibes = vCur;
     }
+    savePick(); render();
+    if (PICKST.step !== 'zone') pkScrollTop();
+    return;
+  }
+  /* v8.9.9 (#58170) — 카페 전용 제외 칩: 아마존 제외 · 쇼핑몰 제외 */
+  const pkcx = e.target.closest ? e.target.closest('[data-pkcx]') : null;
+  if (pkcx) {
+    e.preventDefault(); e.stopPropagation();
+    const ck0 = pkcx.getAttribute('data-pkcx');
+    if (ck0 === 'amazon') PICKST.exAmazon = !PICKST.exAmazon;
+    else if (ck0 === 'mall') PICKST.exMall = !PICKST.exMall;
     savePick(); render();
     if (PICKST.step !== 'zone') pkScrollTop();
     return;
@@ -12808,6 +13117,14 @@ document.addEventListener('click', e => {
     openJumpSheet(jb.getAttribute('data-jumpday'), jb.getAttribute('data-jump'));
     return;
   }
+  /* v8.9.9 (#58244) — 옮길 순서 시트 ▲▼ 한 칸 이동 (시트 열린 채) */
+  const jst = e.target.closest ? e.target.closest('[data-jumpstep]') : null;
+  if (jst) {
+    e.preventDefault(); e.stopPropagation();
+    if (jst.disabled) return;
+    jumpStep(Number(jst.getAttribute('data-jumpstep')));
+    return;
+  }
   const jq = e.target.closest ? e.target.closest('[data-jumpq]') : null;
   if (jq) {
     e.preventDefault(); e.stopPropagation();
@@ -12825,22 +13142,9 @@ document.addEventListener('click', e => {
   if (jx) { e.preventDefault(); e.stopPropagation(); closeJumpSheet(); return; }
   const pkd = e.target.closest ? e.target.closest('[data-pkday]') : null;
   if (pkd && pkSheetKey) {
+    /* v8.9.9 (#58156) — 일차 줄을 누르면 고르기만(닫히지 않음) · 아래 `완료` 가 반영 · `취소` 는 닫기만 */
     e.preventDefault(); e.stopPropagation();
-    const k0 = pkSheetKey, dn0 = Number(pkd.getAttribute('data-pkday'));
-    if (k0 === '__manual__') { const nm0 = pkSheetName; closePkSheet(); manualAddToDay(nm0, dn0); return; }
-    /* v8.9.8 (#58009) — 슬롯 골라넣기 중: 슬롯 일차를 고르면 그 카드의 그 자리에 정확히(pkAddSlot),
-       다른 날을 고르면 슬롯 고정을 풀고 그 날 끝에 추가(pkAddToDay) */
-    const sl0 = (PICKST.view === 'pick' && PICKST.slot) ? PICKST.slot : null;
-    if (sl0) {
-      closePkSheet();
-      if (Number(sl0.day) === dn0) { pkAddSlot(k0); return; }
-      pkSetPickDay(dn0);            /* 다른 날 → PICKST.slot 해제 · 헤더/버튼 일자 동기화 */
-      pkAddToDay(k0, dn0);
-      return;
-    }
-    const on0 = pkActiveDays(PICK_BY[k0]).indexOf(dn0) >= 0;
-    closePkSheet();
-    if (on0) pkRemoveFromDay(k0, dn0); else pkAddToDay(k0, dn0);
+    pkSheetPickDay(pkd.getAttribute('data-pkday'));
     return;
   }
   const pkrfr = e.target.closest ? e.target.closest('[data-pkgeorefresh]') : null;
@@ -12858,11 +13162,11 @@ document.addEventListener('click', e => {
   if (pksub) { PICKST.q = ''; PICKST.sub = pksub.getAttribute('data-pksub'); savePick(); render(); pkScrollTop(); return; }
   const pksc = e.target.closest ? e.target.closest('[data-pkscope]') : null;
   if (pksc) { PICKST.q = ''; PICKST.scope = pksc.getAttribute('data-pkscope'); savePick(); render(); pkScrollTop(); return; }
-  /* 📍 지역 배지(라차테위·사톤 등)를 누르면 방콕 동네 지도 그림 모달 */
+  /* v8.9.9 (#58128) — 카드의 📍 지역명 칩을 누르면 약식 방콕 미니 지도 시트 (그 곳 좌표 핀 · 숙소 기준 방향·거리) */
   const amRb = e.target.closest ? e.target.closest('.rb[data-areamap]') : null;
   if (amRb) {
     e.preventDefault(); e.stopPropagation();
-    openAreaMap(amRb.getAttribute('data-areamap'));
+    amOpenFromChip(amRb);
     return;
   }
   /* 전체 보기 줄의 ⋯ 메뉴 — 날짜 이동·삭제 */
@@ -13104,7 +13408,7 @@ infoSheetEl.addEventListener('click', ev => { if (ev.target === infoSheetEl) inf
 
 /* ---------- 📝 개인 메모 입력 시트 — 화면에서 제거(저장된 값 bangkok_plan_memos_v1 은 그대로 둔다) ---------- */
 function closeMemoSheet() {}
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeGoSheet(); closeGoOriginSheet(); closeGrabPinSheet(); } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeGoSheet(); closeGoOriginSheet(); closeGrabPinSheet(); closeAreaMiniMap(); } });
 
 /* 🗺️ 지역 지도 그림 모달 */
 const areaMapSheetEl = document.getElementById('areaMapSheet');
@@ -13134,6 +13438,188 @@ Array.prototype.forEach.call(document.querySelectorAll('#areaMapTabs [data-amtab
 document.getElementById('areaMapClose').addEventListener('click', () => areaMapSheetEl.classList.remove('on'));
 areaMapSheetEl.addEventListener('click', ev => { if (ev.target === areaMapSheetEl) areaMapSheetEl.classList.remove('on'); });
 
+/* ====================================================================
+   🗺 v8.9.9 (#58128) — 카드의 📍 지역명 칩을 누르면 약식 방콕 미니 지도 시트
+   · 외부 API·이미지 0: 인라인 SVG(차오프라야강 · BTS 스쿰빗/실롬 · 공원) + 실제 위경도→SVG 직선 투영
+   · 대상 핀은 가게의 실제 ll(없으면 동네 대표 좌표 AM_AREA_LL) → 숙소 핀과 점선 연결
+   · 방콕 밖(나콘빠톰·방켄 등)은 가장자리로 클램프하고 `방콕 서쪽 외곽 (~32km)`로 안내
+   ==================================================================== */
+const AM_GEO = { x0: 100.482, x1: 100.612, y0: 13.812, y1: 13.699 };   /* 경도 x0..x1 · 위도 y1..y0(북이 위) */
+const AM_W = 360, AM_H = 320;
+const AM_HOTEL_LL = [13.7157644, 100.5763371];                           /* CJ ELAND · 통로 숙소 */
+/* 칩에 좌표가 없을 때 쓰는 동네 대표 좌표 (PICK·일정 실좌표 평균) */
+const AM_AREA_LL = {
+  '아속': [13.7382, 100.5607], '나나': [13.7400, 100.5566], '통로': [13.7269, 100.5797], '에까마이': [13.7272, 100.5871],
+  '프롬퐁': [13.7315, 100.5691], '룸피니': [13.7353, 100.5435], '시암': [13.7426, 100.5345], '실롬': [13.7269, 100.5347],
+  '사톤': [13.7200, 100.5388], '올드타운': [13.7490, 100.5011], '아리': [13.7834, 100.5434], '라차테위': [13.7527, 100.5367],
+  '아이콘시암': [13.7257, 100.5099], '리버사이드': [13.7194, 100.5124], '송왓': [13.7373, 100.5086], '짜오프라야': [13.7582, 100.4839],
+  '짜뚜짝': [13.8064, 100.5559], '라차다': [13.7941, 100.5784], '온넛': [13.7012, 100.6056], '방켄': [13.8686, 100.6237],
+  '라마4': [13.7180, 100.5696], '수완나품': [13.7035, 100.6942], '나콘빠톰': [13.7983, 100.2919], '클롱떠이': [13.7190, 100.5620],
+  '클롱떠이 · 나란롱': [13.7147, 100.5578], '치들롬': [13.7440, 100.5424], '차이나타운': [13.7390, 100.5045], '카오산': [13.7634, 100.4951],
+  '방이칸': [13.7656, 100.4932]
+};
+const AM_RIVER = [[13.82,100.503],[13.795,100.492],[13.775,100.498],[13.761,100.490],[13.750,100.494],[13.742,100.497],[13.738,100.500],[13.728,100.506],[13.719,100.510],[13.712,100.512],[13.705,100.515],[13.699,100.520]];
+const AM_SK = [[13.7996,100.5535],[13.7938,100.5501],[13.7797,100.5447],[13.7726,100.5422],[13.7651,100.5387],[13.7567,100.5346],[13.7517,100.5316],[13.7455,100.5342],[13.7440,100.5433],[13.7433,100.5484],[13.7404,100.5557],[13.7373,100.5605],[13.7304,100.5694],[13.7244,100.5780],[13.7196,100.5851],[13.7152,100.5917],[13.7054,100.6011],[13.6965,100.6054]];
+const AM_SL = [[13.7462,100.5292],[13.7455,100.5342],[13.7390,100.5390],[13.7287,100.5343],[13.7236,100.5294],[13.7207,100.5242],[13.7192,100.5211],[13.7187,100.5143],[13.7208,100.5095],[13.7211,100.4965],[13.7170,100.4885],[13.7145,100.4855]];
+/* 동네 라벨 — 글자가 겹치지 않게 손으로 놓은 SVG 좌표 (viewBox 360×320) */
+const AM_LAB = [
+  { t: '아리', ll: [13.7797, 100.5447], x: 174, y: 79, a: 'middle' },
+  { t: '올드타운', ll: [13.7490, 100.5011], x: 58, y: 190, a: 'start' },
+  { t: '시암·룸피니', ll: [13.7390, 100.5390], x: 114, y: 213, a: 'middle' },
+  { t: '나나', ll: [13.7404, 100.5557], x: 198, y: 190, a: 'middle' },
+  { t: '아속', ll: [13.7373, 100.5605], x: 246, y: 206, a: 'middle' },
+  { t: '프롬퐁', ll: [13.7304, 100.5694], x: 238, y: 246, a: 'middle' },
+  { t: '통로', ll: [13.7244, 100.5780], x: 266, y: 237, a: 'middle' },
+  { t: '에까마이', ll: [13.7196, 100.5851], x: 306, y: 256, a: 'middle' },
+  { t: '아이콘시암·강변', ll: [13.7257, 100.5099], x: 98, y: 258, a: 'middle' }
+];
+function amXY(ll) {
+  return { x: (ll[1] - AM_GEO.x0) / (AM_GEO.x1 - AM_GEO.x0) * AM_W, y: (AM_GEO.y0 - ll[0]) / (AM_GEO.y0 - AM_GEO.y1) * AM_H };
+}
+function amPath(pts) {
+  const P = pts.map(amXY);
+  let d = 'M' + P[0].x.toFixed(1) + ' ' + P[0].y.toFixed(1);
+  for (let i = 1; i < P.length - 1; i++) {
+    d += ' Q' + P[i].x.toFixed(1) + ' ' + P[i].y.toFixed(1) + ' ' + ((P[i].x + P[i + 1].x) / 2).toFixed(1) + ' ' + ((P[i].y + P[i + 1].y) / 2).toFixed(1);
+  }
+  const L = P[P.length - 1]; d += ' L' + L.x.toFixed(1) + ' ' + L.y.toFixed(1);
+  return d;
+}
+function amBearing(from, to) {
+  const f1 = from[0] * Math.PI / 180, f2 = to[0] * Math.PI / 180, dl = (to[1] - from[1]) * Math.PI / 180;
+  const y = Math.sin(dl) * Math.cos(f2), x = Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+function amDirWord(deg) {
+  return ['북쪽', '북동쪽', '동쪽', '남동쪽', '남쪽', '남서쪽', '서쪽', '북서쪽'][Math.round(deg / 45) % 8];
+}
+function amPctS(p) { return 'left:' + (p.x / AM_W * 100).toFixed(2) + '%;top:' + (p.y / AM_H * 100).toFixed(2) + '%'; }
+function amSVGHTML(lineHTML) {
+  const rv = amPath(AM_RIVER), sk = amPath(AM_SK), sl = amPath(AM_SL);
+  let s = '<svg class="amsvg" viewBox="0 0 ' + AM_W + ' ' + AM_H + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">';
+  s += '<rect x="0" y="0" width="' + AM_W + '" height="' + AM_H + '" fill="#FAF6F2"/>';
+  s += '<ellipse cx="164" cy="229" rx="19" ry="11" fill="#DCEFE0"/><ellipse cx="205" cy="228" rx="13" ry="9" fill="#DCEFE0"/><ellipse cx="194" cy="28" rx="18" ry="8" fill="#DCEFE0"/>';
+  s += '<path d="' + rv + '" fill="none" stroke="#CDE6F4" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>';
+  s += '<path d="' + rv + '" fill="none" stroke="#E6F4FC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>';
+  s += '<path d="' + sk + '" fill="none" stroke="#BFE3D2" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>';
+  s += '<path d="' + sl + '" fill="none" stroke="#BFE3D2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 6"/>';
+  AM_LAB.forEach(function (L) {
+    const p = amXY(L.ll);
+    s += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="2.4" fill="#cbbfb9"/>';
+    s += '<text x="' + L.x + '" y="' + L.y + '" text-anchor="' + L.a + '">' + esc(L.t) + '</text>';
+  });
+  s += (lineHTML || '') + '</svg>';
+  return s;
+}
+function amBox(el) { const r = el.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; }
+function amOvArea(a, b) { const w = Math.min(a.r, b.r) - Math.max(a.l, b.l), h = Math.min(a.b, b.b) - Math.max(a.t, b.t); return (w > 0 && h > 0) ? w * h : 0; }
+/* 핀 라벨 위치(위·아래·왼쪽·오른쪽)를 실제 렌더링 크기로 재어 겹침·지도 밖을 피해 고른다 */
+function amPlacePin(el, prefs, boxes, mapBox) {
+  const lb = el.querySelector('.lb'); let best = prefs[0], bestSc = Infinity;
+  prefs.forEach(function (pos, i) {
+    el.classList.remove('pos-above', 'pos-below', 'pos-left', 'pos-right'); el.classList.add('pos-' + pos);
+    const r = amBox(lb); let sc = i;
+    if (r.l < mapBox.l + 2 || r.r > mapBox.r - 2 || r.t < mapBox.t + 2 || r.b > mapBox.b - 2) sc += 1000000;
+    boxes.forEach(function (o) { sc += amOvArea(r, o) * 10; });
+    if (sc < bestSc) { bestSc = sc; best = pos; }
+  });
+  el.classList.remove('pos-above', 'pos-below', 'pos-left', 'pos-right'); el.classList.add('pos-' + best);
+  return best;
+}
+function amLayoutPins() {
+  const mapEl = document.getElementById('amMap'); if (!mapEl) return;
+  const mapBox = amBox(mapEl);
+  const texts = Array.prototype.map.call(mapEl.querySelectorAll('.amsvg text'), amBox);
+  const tgt = mapEl.querySelector('.ampin[data-ampin="tgt"]');
+  const home = mapEl.querySelector('.ampin[data-ampin="home"]');
+  const me = mapEl.querySelector('.ampin[data-ampin="me"]');
+  if (tgt) {
+    const ty = Number(tgt.getAttribute('data-amy')) / AM_H;
+    amPlacePin(tgt, (ty > 0.55 ? ['below', 'above', 'right', 'left'] : ['above', 'below', 'right', 'left']), texts, mapBox);
+  }
+  if (home) {
+    const avoid = texts.slice();
+    if (tgt) avoid.push(amBox(tgt.querySelector('.lb')));
+    const tx = tgt ? Number(tgt.getAttribute('data-amx')) : 0, hx = Number(home.getAttribute('data-amx') || 999);
+    amPlacePin(home, (tx && tx < hx ? ['right', 'below', 'above', 'left'] : ['left', 'below', 'above', 'right']), avoid, mapBox);
+  }
+  if (me) {
+    const avoid = texts.slice();
+    if (tgt) avoid.push(amBox(tgt.querySelector('.lb')));
+    if (home) avoid.push(amBox(home.querySelector('.lb')));
+    amPlacePin(me, ['below', 'right', 'left', 'above'], avoid, mapBox);
+  }
+}
+function amMeLL() {
+  if (Array.isArray(PICKST.geo) && PICKST.geo.length === 2) return PICKST.geo;
+  if (typeof GO !== 'undefined' && Array.isArray(GO.geo) && GO.geo.length === 2) return GO.geo;
+  return null;
+}
+function amOpenFromChip(el) {
+  if (!el) return;
+  const area = el.getAttribute('data-areamap') || '';
+  const nm = el.getAttribute('data-amname') || '';
+  const parts = String(el.getAttribute('data-amll') || '').split(',');
+  const ll = (parts.length === 2 && isFinite(Number(parts[0])) && isFinite(Number(parts[1]))) ? [Number(parts[0]), Number(parts[1])] : null;
+  openAreaMiniMap(area, nm, ll, el.getAttribute('data-ammap') || '', el.getAttribute('data-amdist') || '');
+}
+function openAreaMiniMap(areaName, placeName, ll, mapUrl, distText) {
+  const el = document.getElementById('areaMiniSheet'); if (!el) return;
+  const area = String(areaName || '').trim() || '방콕';
+  const pname = String(placeName || '').replace(/\s+/g, ' ').trim();
+  const dist = String(distText || '').replace(/\s+/g, ' ').trim();
+  let tLL = (Array.isArray(ll) && ll.length === 2 && isFinite(ll[0]) && isFinite(ll[1])) ? [Number(ll[0]), Number(ll[1])] : null;
+  if (!tLL) { const c = AM_AREA_LL[area]; if (c) tLL = c.slice(); }
+  document.getElementById('amTitle').textContent = '📍 ' + area;
+  const subEl = document.getElementById('amSub');
+  const subTxt = pname + (dist ? (pname ? ' · ' : '') + dist : '');
+  subEl.textContent = subTxt; subEl.hidden = !subTxt;
+  const mapEl = document.getElementById('amMap');
+  const dirEl = document.getElementById('amDir');
+  const gEl = document.getElementById('amGmap');
+  let lineHTML = '', pins = '', dirTxt = '', inMap = true;
+  const hp = amXY(AM_HOTEL_LL);
+  if (tLL) {
+    const raw = amXY(tLL);
+    inMap = raw.x >= 0 && raw.x <= AM_W && raw.y >= 0 && raw.y <= AM_H;
+    const tp = inMap ? raw : { x: Math.max(12, Math.min(AM_W - 12, raw.x)), y: Math.max(12, Math.min(AM_H - 12, raw.y)) };
+    lineHTML = '<line x1="' + hp.x.toFixed(1) + '" y1="' + hp.y.toFixed(1) + '" x2="' + tp.x.toFixed(1) + '" y2="' + tp.y.toFixed(1) + '" stroke="#e86f5a" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" opacity=".8"/>';
+    const km = pkHav(AM_HOTEL_LL, tLL);
+    const dw = amDirWord(amBearing(AM_HOTEL_LL, tLL));
+    if (inMap) {
+      const kd = pkDistTxt(km);
+      const tm = (km < 1) ? ('도보 ' + kd.w + '분') : ('🛵 ' + bikeMinByKm(km) + '분');
+      dirTxt = '🏠 숙소에서 ' + dw + ' 약 ' + kd.d + ' · ' + tm;
+    } else {
+      dirTxt = '방콕 ' + dw + ' 외곽 (~' + Math.max(1, Math.round(km)) + 'km)';
+    }
+    pins += '<span class="ampin amtgt pos-above' + (inMap ? '' : ' amout') + '" data-ampin="tgt" data-amx="' + raw.x.toFixed(1) + '" data-amy="' + raw.y.toFixed(1) + '" data-aminside="' + (inMap ? '1' : '0') + '" style="' + amPctS(tp) + '"><span class="dot"></span><span class="lb">📍 ' + esc(area) + '</span></span>';
+  } else {
+    dirTxt = '위치 정보가 없어요';
+  }
+  pins += '<span class="ampin amhome pos-below" data-ampin="home" data-amx="' + hp.x.toFixed(1) + '" data-amy="' + hp.y.toFixed(1) + '" style="' + amPctS(hp) + '"><span class="dot"></span><span class="lb">🏠 숙소</span></span>';
+  const meLL = amMeLL();
+  if (meLL && pkHav(meLL, AM_HOTEL_LL) > 0.15) {
+    const mp = amXY(meLL);
+    if (mp.x >= 0 && mp.x <= AM_W && mp.y >= 0 && mp.y <= AM_H) {
+      pins += '<span class="ampin amme pos-below" data-ampin="me" data-amx="' + mp.x.toFixed(1) + '" data-amy="' + mp.y.toFixed(1) + '" style="' + amPctS(mp) + '"><span class="dot"></span><span class="lb">● 내 위치</span></span>';
+    }
+  }
+  mapEl.innerHTML = amSVGHTML(lineHTML) + pins;
+  dirEl.textContent = dirTxt;
+  dirEl.classList.toggle('amout', !!tLL && !inMap);
+  let gurl = String(mapUrl || '').trim();
+  if (!gurl && tLL) gurl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(tLL[0].toFixed(5) + ',' + tLL[1].toFixed(5));
+  if (!gurl) gurl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(area + ' Bangkok');
+  gEl.href = gurl; gEl.hidden = false;
+  el.classList.add('on');
+  try { amLayoutPins(); } catch (err) {}
+}
+function closeAreaMiniMap() { const el = document.getElementById('areaMiniSheet'); if (el) el.classList.remove('on'); }
+document.getElementById('amClose').addEventListener('click', closeAreaMiniMap);
+document.getElementById('amClose2').addEventListener('click', closeAreaMiniMap);
+document.getElementById('areaMiniSheet').addEventListener('click', function (ev) { if (ev.target === document.getElementById('areaMiniSheet')) closeAreaMiniMap(); });
+
 /* 🚗 내 위치 → 찍은 카드 시트 · 📍 출발 위치 시트: 바깥을 누르면 닫힌다 */
 goSheetEl.addEventListener('click', ev => { if (ev.target === goSheetEl) closeGoSheet(); });
 goOriginSheetEl.addEventListener('click', ev => { if (ev.target === goOriginSheetEl) closeGoOriginSheet(); });
@@ -13151,7 +13637,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   if (!confirm('1순위만 남기고 선택을 처음 상태로 되돌릴까요?')) return;
   state.off = DEFAULT_OFF.slice(); state.pax = 2; state.moves = {}; state.adds = []; state.orders = {}; state.open = {}; state.variants = {}; state.trOn = 1;
   state.custom = []; state.corrAdds = []; state.catOpen = {}; state.catT = []; state.catQ = ''; state.panT = [];
-  state.panR = []; state.catR = []; state.optR = {}; state.roleOv = {}; state.timeOv = {}; state.alts = {};
+  state.panR = []; state.catR = []; state.optR = {}; state.roleOv = {}; state.timeOv = {}; state.alts = {}; state.cands = {};
   try { localStorage.removeItem(LSC); } catch (e) {}
   try { localStorage.removeItem(LSA); } catch (e) {}
   save(); render(); toast('초기화됨');
