@@ -1,14 +1,20 @@
 /**
- * 방콕 정산 동기화  v1.1.0
+ * 방콕 정산 동기화  v1.2.0
  * 방콕 6박 7일(12/26~1/1) 지현·동생 2인 정산용 독립 시트 + 웹 앱 API
- * 시트: 방콕 정산 데이터  (탭: 정산내역, 설정)
+ * 시트: 방콕 정산 데이터  (탭: 정산내역, 설정, 일정상태)
  * v1.1.0: split 'settle'(정산 송금) 저장 지원 — 앱은 하위 호환을 위해 split 'mine' + 제목 '[정산송금]' 접두어로도 보낸다.
+ * v1.2.0: 지현 ↔ 도빙이 실시간 일정 동기화 — `일정상태` 탭(key/value)에 공유 일정 상태 JSON만 저장
+ *   · GET  action=plan_get → { ok:true, version, updated_at, state }
+ *   · POST action=plan_set → { ok:true, updated_at }  (공유 일정 상태 필드만 통과 · 카드·비번·호실·Wi-Fi·개인 지출 없음)
  */
 var SHEET_ID = '1ALhO-ImiopqpizDNyfgBQJYMEXwVOBnlLDrBJWqqK9E';
 var TAB_ITEMS = '정산내역';
 var TAB_CONFIG = '설정';
+var TAB_PLAN = '일정상태';
 var HEADER = ['id', 'ts', 'day', 'payer', 'title', 'currency', 'amount', 'krw', 'split', 'source', 'raw'];
-var VERSION = '1.1.0';
+var VERSION = '1.2.0';
+var PLAN_SCHEMA = 1;
+var PLAN_FIELDS = ['off', 'moves', 'adds', 'orders', 'alts', 'timeOverrides', 'dayTitles', 'variants', 'custom', 'corrAdds'];
 var TZ = 'Asia/Seoul';
 var TRIP_DAYS = ['12/26', '12/27', '12/28', '12/29', '12/30', '12/31', '1/1'];
 var SEED = {
@@ -53,10 +59,13 @@ function setupSheet() {
   }
   cf.getRange('B2:B3').setNumberFormat('0.##');
 
-  // remove other default tabs (keep only 정산내역, 설정)
+  /* v1.2.0: 일정상태 탭 (key/value — plan_json, updated_at, schema_ver) */
+  ensurePlanTab_(ss);
+
+  // remove other default tabs (keep only 정산내역, 설정, 일정상태)
   ss.getSheets().forEach(function (s) {
     var n = s.getName();
-    if (n !== TAB_ITEMS && n !== TAB_CONFIG && ss.getSheets().length > 2) ss.deleteSheet(s);
+    if (n !== TAB_ITEMS && n !== TAB_CONFIG && n !== TAB_PLAN && ss.getSheets().length > 3) ss.deleteSheet(s);
   });
   try { if (ss.getSheetByName(TAB_ITEMS).getIndex() !== 1) ss.setActiveSheet(ss.getSheetByName(TAB_ITEMS)); ss.moveActiveSheet(1); } catch (e) {}
 
@@ -131,6 +140,8 @@ function handle_(e, isGet) {
     if (action === 'delete') return out_(deleteItem_(ss, p));
     if (action === 'setRate') return out_(setRate_(ss, p));
     if (action === 'sms') return out_(addFromSms_(ss, p));
+    if (action === 'plan_get') return out_(planPayload_(ss));
+    if (action === 'plan_set') return out_(planSet_(ss, p));
     return out_({ ok: false, error: 'unknown_action', action: action });
   } catch (err) {
     return out_({ ok: false, error: String(err && err.message ? err.message : err) });
@@ -247,6 +258,55 @@ function setRate_(ss, p) {
   if (!(r > 0 && r < 1000)) return { ok: false, error: 'bad_rate' };
   setNumSetting_(ss, 'rate', r);
   return { ok: true, rate: r };
+}
+
+/* --------------------------------------------------- 일정 동기화 (v1.2.0) */
+function ensurePlanTab_(ss) {
+  var sh = ss.getSheetByName(TAB_PLAN);
+  if (!sh) sh = ss.insertSheet(TAB_PLAN);
+  if (String(sh.getRange('A1').getValue()) !== 'key' || String(sh.getRange('B1').getValue()) !== 'value') {
+    sh.getRange('A1:B1').setValues([['key', 'value']]).setFontWeight('bold').setBackground('#efeae0');
+  }
+  return sh;
+}
+function sanitizePlan_(st) {
+  var out = {};
+  if (!st || typeof st !== 'object' || Object.prototype.toString.call(st) === '[object Array]') return out;
+  PLAN_FIELDS.forEach(function (k) {
+    if (Object.prototype.hasOwnProperty.call(st, k)) out[k] = st[k];
+  });
+  return out;
+}
+function planPayload_(ss) {
+  var sh = ss.getSheetByName(TAB_PLAN);
+  var state = null, updated = 0, schema = 0;
+  if (sh && sh.getLastRow() >= 1) {
+    var vals = sh.getRange(1, 1, sh.getLastRow(), 2).getValues();
+    for (var i = 0; i < vals.length; i++) {
+      var k = String(vals[i][0] || '').trim();
+      var v = vals[i][1];
+      if (k === 'plan_json') {
+        try {
+          var o = JSON.parse(String(v || ''));
+          if (o && typeof o === 'object' && !(o instanceof Array)) state = sanitizePlan_(o);
+        } catch (e) { state = null; }
+      } else if (k === 'updated_at') updated = Number(v) || 0;
+      else if (k === 'schema_ver') schema = Number(v) || 0;
+    }
+  }
+  return { ok: true, version: VERSION, updated_at: updated, schema_ver: schema || PLAN_SCHEMA, state: state };
+}
+function planSet_(ss, p) {
+  var st = p.state;
+  if (typeof st === 'string') { try { st = JSON.parse(st); } catch (e) { st = null; } }
+  if (!st || typeof st !== 'object' || st instanceof Array) return { ok: false, error: 'bad_state' };
+  var clean = sanitizePlan_(st);
+  var json = JSON.stringify(clean);
+  if (json.length > 200000) return { ok: false, error: 'too_large' };
+  var now = Date.now();
+  var sh = ensurePlanTab_(ss);
+  sh.getRange('A2:B4').setValues([['plan_json', json], ['updated_at', now], ['schema_ver', PLAN_SCHEMA]]);
+  return { ok: true, version: VERSION, updated_at: now, schema_ver: PLAN_SCHEMA };
 }
 
 /* ------------------------------------------------------------------- sms */
