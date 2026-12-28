@@ -248,6 +248,8 @@ html[data-fs=big] .r1 .nm{font-size:calc(16px*var(--fs))}
 a.godist{cursor:pointer;-webkit-tap-highlight-color:transparent}
 a.godist:active{background:#d8eee0;transform:scale(.97)}
 .gofare{display:inline-block;font-size:calc(12.5px*var(--fs));font-weight:800;letter-spacing:-.1px;line-height:1.25;color:#0b6a4c;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* 🧭 v8.9.1 — 후보 1·2… 카드 거리·시간이 묶음 바로 앞 직전 일정 기준임을 조용히 알리는 작은 회색 라벨 */
+.goprev{display:inline-block;font-size:calc(11px*var(--fs));font-weight:700;letter-spacing:-.1px;line-height:1.25;color:#8a919e;white-space:nowrap}
 .acts .gobtn{color:#0b6a4c;background:#eaf7ef;border-color:#bfe3cb;white-space:nowrap}
 .acts .gobtn:active{background:#d8eee0}
 .sheet.gosheet .in{max-height:88vh}
@@ -1781,6 +1783,10 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 /* ↻ 다른 곳 토스트처럼 긴 안내는 동작 버튼 옆에서 최대 2줄까지 — 잘림 없이 이름·동선·거리 모두 보이게 */
 .toast.act{width:max-content}
 .toast.act #toastMsg{white-space:normal;text-overflow:clip;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+/* ================================================================
+   2026-12-28 v8.9.1 — 후보 1·2·3… 거리·시간 = 묶음 바로 앞 직전 일정 기준 (모든 후보 같은 출발점)
+   · title·aria-label: 직전 일정(<이름>) 기준 · 작은 회색 라벨 .goprev(직전 일정 기준) · 알약 개수·크기 그대로
+   ================================================================ */
 
 </style>
 <script>
@@ -4150,7 +4156,7 @@ function visitNoteShort(o) {
   return tip ? tip[0].replace(/\s+/g, ' ') : '';
 }
 
-function entryHTML(e, d, mv, ord, ordOpt) {
+function entryHTML(e, d, mv, ord, ordOpt, prevGroup) {
   const o = e.o;
   if (e.fix) {
     const fnm = (o.icon ? o.icon + ' ' : '') + esc(o.name);
@@ -4195,7 +4201,7 @@ function entryHTML(e, d, mv, ord, ordOpt) {
   const role = roleOf(o, eTime(e), d.n);
   const photoKind = !!(rec && pkKindLabel(rec));
   const gal = rec ? pkGalHTML(rec, photoKind ? { name: pk(o), day: d.n, label: role ? role.l : pkKindLabel(rec), ov: !!roleOvOf(d.n, o) } : null) : '';
-  const gd = goDistHTML(o, e.prevFormal);
+  const gd = goDistHTML(o, e.prevFormal, !!ordOpt, ordOpt ? prevGroup : null);
   const locRow = (areaOf(o) || gd) ? '<div class="ploc">' + areaPill(o) + gd + '</div>' : '';
   const hrsRow = meta ? '<div class="phrs"><span class="phic" aria-hidden="true">🕒</span><span>' + esc(meta) + '</span></div>' : '';
   /* 🏷 메타 배지 줄 — 순번(활성 카드만) · 보류 · 역할(사진 없는 카드만) · 평점 · 개인
@@ -5293,7 +5299,19 @@ function dayHTML(d) {
       if (run.length >= 2) {
         const gid = candGid(d.n, ck, run);
         const folded = CAND_FOLD.has(gid);
-        run.forEach(function (x, q) { NUM.set(x, { cand: q + 1, fold: folded && q > 0, gid: gid }); });
+        /* 🧭 v8.9.1 — 후보 1·2·3… 거리·시간은 모두 묶음 바로 앞의 직전 일정에서 출발한다
+           · 바로 앞이 비고정 카드면 그 카드 (좌표 없으면 goDistHTML 이 locOrigin() 폴백)
+           · 바로 앞이 고정(fix)이면 좌표가 있는 이전 카드 → 없으면 숙소(HOME_STAY)
+           · 앞에 일정이 아예 없으면 null → goDistHTML 이 locOrigin() 폴백 */
+        let pg = null;
+        if (vi > 0) {
+          for (let k = vi - 1; k >= 0; k--) { if (!actList[k].fix) { pg = actList[k]; break; } }
+          if (!pg) {
+            for (let k = vi - 1; k >= 0; k--) { if (llOf(actList[k].o)) { pg = actList[k]; break; } }
+            if (!pg) pg = HOME_STAY;
+          }
+        }
+        run.forEach(function (x, q) { NUM.set(x, { cand: q + 1, fold: folded && q > 0, gid: gid, prevGroup: pg }); });
         FOLD.set(run[0], { gid: gid, n: run.length - 1, folded: folded });
       } else {
         NUM.set(e, { ord: ++ordN });
@@ -5318,7 +5336,7 @@ function dayHTML(d) {
       if (e.k === lastFormalK) slotPost = pkSlotHTML(d, slotN, slotPrev, '');
     }
     const fold = FOLD.get(e);
-    return slotPre + entryHTML(e, d, { up: i !== mvFirst, dn: i !== mvLast }, ord, ordOpt) + (fold ? candFoldHTML(fold) : '') + slotPost;
+    return slotPre + entryHTML(e, d, { up: i !== mvFirst, dn: i !== mvLast }, ord, ordOpt, nfo.prevGroup || null) + (fold ? candFoldHTML(fold) : '') + slotPost;
   }).join('');
   if (!actList.length) h += '<div class="note">일정이 비어 있어요 — 아래 버튼으로 장소를 추가해 보세요</div>';
   if (!formal.length) h += pkSlotHTML(d, 0, '', '');
@@ -5654,8 +5672,11 @@ function dayMapOriginQ(prevFormal) {
   if (pkup) return gmapQText(pkup.label || pkup.raw);
   return gmapQOf(HOME_STAY.o);
 }
-function goDistHTML(o, prevFormal) {
-  const origin = locOrigin();
+function goDistHTML(o, prevFormal, forcePrev, prevGroup) {
+  /* 🧭 v8.9.1 — 후보 1·2·3… 카드(forcePrev)는 묶음 바로 앞의 직전 일정(prevGroup)에서 출발한 거리·시간
+     · 직전 일정 좌표가 없으면 기존 locOrigin() 폴백 · 일반 단독 카드는 늘 locOrigin() 그대로 */
+  const usePrev = !!(forcePrev && prevGroup && prevGroup.o && llOf(prevGroup.o));
+  const origin = usePrev ? { ll: llOf(prevGroup.o), who: '직전 일정 ' + String(prevGroup.o.name || '') } : locOrigin();
   const lb = llOf(o);
   if (!origin || !origin.ll || !lb) return '';
   const km = kmBetween(origin.ll, lb);
@@ -5664,21 +5685,25 @@ function goDistHTML(o, prevFormal) {
   const mmin = walk ? dt.w : bikeMinByKm(km);
   const minTxt = walk ? ('도보 ' + dt.w + '분') : ('🛵 ' + mmin + '분');
   const nm = String((o && o.name) || '');
-  const fromO = prevFormal && prevFormal.o;
-  const fromQ = dayMapOriginQ(prevFormal);
+  const fromRef = forcePrev ? (usePrev ? prevGroup : null) : prevFormal;
+  const fromO = fromRef && fromRef.o;
+  const fromQ = dayMapOriginQ(fromRef);
   const toQ = gmapQOf(o);
   /* v8.5 — origin 생략(내 위치 → 목적지). 예전엔 이전 일정(Roots at Saladaeng 등)을 origin 으로 넘겨
      탭하면 내 위치가 아니라 이전 일정 출발로 열렸다. fromQ 는 제목·aria 표시에만 쓴다. */
   const mapUrl = toQ ? ('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(toQ) + '&travelmode=driving') : '';
   const fromNm = fromO ? String(fromO.name || '') : '';
+  const prevTxt = usePrev ? ('직전 일정(' + fromNm + ') 기준') : '';
   const kmPill = mapUrl
     ? '<a class="godist gkm" href="' + esc(mapUrl) + '" target="_blank" rel="noopener" data-godistmap="1" data-from="' + esc(fromNm) + '" data-to="' + esc(nm) +
-        '" aria-label="' + esc(nm + ' 구글 지도 길찾기' + (fromNm ? ' · ' + fromNm + '에서' : ' · 출발지에서')) +
-        '" title="' + esc('구글 지도 길찾기 · ' + (fromNm ? fromNm + ' → ' : '') + nm) + '">' + esc(dt.d) + '</a>'
-    : '<span class="godist gkm" data-nokrw title="' + esc(origin.who + '에서 직선거리 ' + dt.d) + '">' + esc(dt.d) + '</span>';
+        (usePrev ? '" data-prevbasis="1' : '') +
+        '" aria-label="' + esc(nm + ' 구글 지도 길찾기' + (usePrev ? ' · ' + prevTxt : (fromNm ? ' · ' + fromNm + '에서' : ' · 출발지에서'))) +
+        '" title="' + esc(usePrev ? ('구글 지도 길찾기 · ' + prevTxt + ' → ' + nm) : ('구글 지도 길찾기 · ' + (fromNm ? fromNm + ' → ' : '') + nm)) + '">' + esc(dt.d) + '</a>'
+    : '<span class="godist gkm" data-nokrw' + (usePrev ? ' data-prevbasis="1"' : '') + ' title="' + esc((usePrev ? prevTxt + ' · ' : origin.who) + '에서 직선거리 ' + dt.d) + '">' + esc(dt.d) + '</span>';
   const tmPill = '<a class="godist godur" href="' + esc(grabURL({ o: o })) + '" target="_blank" rel="noopener" data-gograb="1" data-to="' + esc(nm) + '"' + grabAria(o) + '>' + esc(minTxt) + '</a>';
   const fareTxt = walk ? '' : '<span class="gofare" data-nokrw>\u00a0' + esc(bikeFareRng(mmin)) + '</span>';
-  return kmPill + tmPill + fareTxt;
+  const prevLbl = usePrev ? '<span class="goprev" title="' + esc(prevTxt) + '" aria-label="' + esc(prevTxt) + '">직전 일정 기준</span>' : '';
+  return kmPill + tmPill + fareTxt + prevLbl;
 }
 function goChipHTML() {
   const origin = goOrigin();
