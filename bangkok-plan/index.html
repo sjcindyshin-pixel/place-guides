@@ -1778,6 +1778,9 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 .eff-sum{align-items:flex-start}
 .eff-sum .eff-st{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;line-height:1.35}
 .eff-sum .eff-st .eff-zn{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:800;color:#b84733}
+/* ↻ 다른 곳 토스트처럼 긴 안내는 동작 버튼 옆에서 최대 2줄까지 — 잘림 없이 이름·동선·거리 모두 보이게 */
+.toast.act{width:max-content}
+.toast.act #toastMsg{white-space:normal;text-overflow:clip;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 
 </style>
 <script>
