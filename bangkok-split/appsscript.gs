@@ -1,18 +1,21 @@
 /**
- * 방콕 정산 동기화  v1.2.0
+ * 방콕 정산 동기화  v1.3.0
  * 방콕 6박 7일(12/26~1/1) 지현·동생 2인 정산용 독립 시트 + 웹 앱 API
  * 시트: 방콕 정산 데이터  (탭: 정산내역, 설정, 일정상태)
  * v1.1.0: split 'settle'(정산 송금) 저장 지원 — 앱은 하위 호환을 위해 split 'mine' + 제목 '[정산송금]' 접두어로도 보낸다.
  * v1.2.0: 지현 ↔ 도빙이 실시간 일정 동기화 — `일정상태` 탭(key/value)에 공유 일정 상태 JSON만 저장
  *   · GET  action=plan_get → { ok:true, version, updated_at, state }
  *   · POST action=plan_set → { ok:true, updated_at }  (공유 일정 상태 필드만 통과 · 카드·비번·호실·Wi-Fi·개인 지출 없음)
+ * v1.3.0: 구글 지도 짧은 링크 풀기 — `resolve_map`
+ *   · GET  action=resolve_map&url=<maps.app.goo.gl | goo.gl/maps | google.com/maps ...>
+ *        → { ok:true, final_url, hops, status }  (구글 지도 도메인만 · 최대 4홉 리다이렉트 추적 · SSRF 방지)
  */
 var SHEET_ID = '1ALhO-ImiopqpizDNyfgBQJYMEXwVOBnlLDrBJWqqK9E';
 var TAB_ITEMS = '정산내역';
 var TAB_CONFIG = '설정';
 var TAB_PLAN = '일정상태';
 var HEADER = ['id', 'ts', 'day', 'payer', 'title', 'currency', 'amount', 'krw', 'split', 'source', 'raw'];
-var VERSION = '1.2.0';
+var VERSION = '1.3.0';
 var PLAN_SCHEMA = 1;
 var PLAN_FIELDS = ['off', 'moves', 'adds', 'orders', 'alts', 'timeOverrides', 'dayTitles', 'variants', 'custom', 'corrAdds'];
 var TZ = 'Asia/Seoul';
@@ -142,6 +145,7 @@ function handle_(e, isGet) {
     if (action === 'sms') return out_(addFromSms_(ss, p));
     if (action === 'plan_get') return out_(planPayload_(ss));
     if (action === 'plan_set') return out_(planSet_(ss, p));
+    if (action === 'resolve_map') return out_(resolveMapUrl_(p.url));
     return out_({ ok: false, error: 'unknown_action', action: action });
   } catch (err) {
     return out_({ ok: false, error: String(err && err.message ? err.message : err) });
@@ -307,6 +311,64 @@ function planSet_(ss, p) {
   var sh = ensurePlanTab_(ss);
   sh.getRange('A2:B4').setValues([['plan_json', json], ['updated_at', now], ['schema_ver', PLAN_SCHEMA]]);
   return { ok: true, version: VERSION, updated_at: now, schema_ver: PLAN_SCHEMA };
+}
+
+/* --------------------------------------------------- 구글 지도 짧은 링크 풀기 (v1.3.0)
+   · 화이트리스트: maps.app.goo.gl · goo.gl/maps · (www.|maps.)google.com|co.th/maps
+   · UrlFetchApp 은 리다이렉트를 자동으로 따라가므로 followRedirects:false 로 Location 헤더를 직접 최대 4홉 추적
+   · 매 홉 대상 URL 도 화이트리스트 검사 — 다른 도메인으로 우회하면 즉시 중단(SSRF 방지) */
+var MAP_ALLOW_HOST_RE = /^(?:www\.|maps\.)?google\.(?:com|co\.th)$/i;
+function resolveMapAllowed_(u) {
+  if (!u) return false;
+  var m = /^https?:\/\/([^\/?#]+)([^?#]*)/i.exec(String(u));
+  if (!m) return false;
+  var host = String(m[1]).toLowerCase().replace(/:\d+$/, '');
+  var path = String(m[2] || '');
+  if (host === 'maps.app.goo.gl') return true;
+  if (host === 'goo.gl' && /^\/maps(\/|$)/i.test(path)) return true;
+  if (MAP_ALLOW_HOST_RE.test(host) && /^\/maps(\/|$)/i.test(path)) return true;
+  return false;
+}
+function resolveMapAbs_(base, loc) {
+  var x = String(loc || '').trim();
+  if (!x) return '';
+  if (/^https?:\/\//i.test(x)) return x;
+  var mm = /^(https?:\/\/[^\/?#]+)/i.exec(String(base || ''));
+  if (!mm) return '';
+  if (x.indexOf('//') === 0) return (mm[1].split(':')[0] || 'https') + ':' + x;
+  if (x.charAt(0) === '/') return mm[1] + x;
+  return '';
+}
+function resolveMapUrl_(raw) {
+  var u = String(raw == null ? '' : raw).trim();
+  if (!u) return { ok: false, error: 'missing_url' };
+  u = u.replace(/&amp;/g, '&');
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  if (!resolveMapAllowed_(u)) return { ok: false, error: 'bad_url', version: VERSION };
+  var hops = [];
+  var cur = u;
+  for (var i = 0; i < 4; i++) {
+    var res;
+    try {
+      res = UrlFetchApp.fetch(cur, { followRedirects: false, muteHttpExceptions: true });
+    } catch (err) {
+      return { ok: false, error: 'fetch_failed', message: String(err && err.message ? err.message : err), final_url: cur, hops: hops.length, version: VERSION };
+    }
+    var code = Number(res.getResponseCode()) || 0;
+    var hdr = res.getHeaders() || {};
+    var loc = hdr['Location'] || hdr['location'] || hdr['LOCATION'] || '';
+    if (!(code >= 300 && code < 400) || !loc) {
+      return { ok: true, version: VERSION, final_url: cur, hops: hops.length, status: code };
+    }
+    var next = resolveMapAbs_(cur, loc);
+    if (!next || !resolveMapAllowed_(next)) {
+      return { ok: false, error: 'bad_redirect', final_url: cur, hops: hops.length, version: VERSION };
+    }
+    if (next === cur) return { ok: true, version: VERSION, final_url: cur, hops: hops.length, status: code };
+    hops.push(next);
+    cur = next;
+  }
+  return { ok: true, version: VERSION, final_url: cur, hops: hops.length, truncated: true };
 }
 
 /* ------------------------------------------------------------------- sms */
