@@ -1756,6 +1756,29 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 .gncard .gnbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;margin:9px 0 0;border:1px solid #f8d5ca;border-radius:11px;background:#fff0eb;color:#b84733;font:inherit;font-size:calc(13px*min(var(--fs),1.18));font-weight:800;letter-spacing:-.2px;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gncard .gnbtn:active{background:#ffe6dd}
 
+/* ================================================================
+   2026-12-28 v8.9 — 내 일정 카드 하단 액션 줄: ↻ 다른 곳 · ⋮⋮ 드래그 · × 빼기 (전 배율 1줄 · 36×36 터치)
+   ================================================================ */
+.ent .acts{display:flex;flex-wrap:nowrap;align-items:center;gap:3px;min-width:0}
+.ent.hasbr .acts,.ent.cand .acts{flex-wrap:nowrap}
+.ent .acts button,.ent.hasbr .acts button,.ent.cand .acts button{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:36px;min-height:36px;padding:0 6px;font-size:calc(12.5px*min(var(--fs),1.1));font-weight:800;letter-spacing:-.25px;line-height:1.1;white-space:nowrap;border-radius:10px}
+.ent.hasbr .acts .dbrbtn,.ent .acts .dbrbtn{font-size:calc(12px*min(var(--fs),1.06));padding:0 5px;gap:1px}
+.ent .acts .dbrbtn .dbr-ar{font-size:9px;margin-left:1px}
+.ent.hasbr .acts .delbtn,.ent.cand .acts .delbtn,.ent .acts .delbtn{font-size:calc(12.5px*min(var(--fs),1.1));padding:0 6px}
+.ent .acts .ordsel{padding:0 8px}
+.actsR{display:inline-flex;align-items:center;gap:3px;margin-left:auto;flex:0 0 auto;min-width:0}
+.actsR .mvp{margin-left:0}
+.acts .swapb{border:1px solid #f3d9cf;background:#fffaf8;color:#b84733;border-radius:10px;padding:0 6px}
+.acts .swapb:active{background:#ffe6dd;border-color:#e8a98f}
+.ent .acts .drh{flex:0 0 36px;width:36px;min-width:36px;height:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0 0 3px;margin:0;border:1px solid #ede4e1;border-radius:10px;background:#fff;color:#b4b8c2;font:inherit;font-size:calc(15px*min(var(--fs),1.08));font-weight:900;letter-spacing:-2px;line-height:1;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.ent .acts .drh span{pointer-events:none;transform:scaleY(1.25)}
+.ent .acts .drh:active{color:var(--rose);background:#fff5f2}
+.ent.grabbing .acts .drh,.ent.dragging .acts .drh{color:var(--rose);border-color:#f3c9b3;background:#fff0eb}
+/* 🧭 효율 동선 — 권역 멀티셀렉트 요약 줄(권역명 + 총 N곳 · 이동 · 시간, 좁으면 자연스럽게 2줄) */
+.eff-sum{align-items:flex-start}
+.eff-sum .eff-st{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;line-height:1.35}
+.eff-sum .eff-st .eff-zn{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:800;color:#b84733}
+
 </style>
 <script>
 /* 🔠 글자 크기 — 첫 화면을 그리기 전에 저장된 배율을 먼저 적용해 깜빡임을 막는다 */
@@ -2089,7 +2112,7 @@ function selToggle(sel, k) {
 let MIG_LOADED = MIG_VER;   /* 🔁 이 브라우저 저장이 어떤 MIG_VER 로 쓰였는지 — 아래 초기화에서 raw.mig 로 채운다 */
 let state = { off: DEFAULT_OFF.slice(), pax: 2, tab: '1', moves: {}, adds: [], orders: {}, open: {}, variants: {}, trOn: 1,
               custom: [], corrAdds: [], catOpen: {}, catT: [], catQ: '', panT: [], panR: [], catR: [], optR: {},
-              roleOv: {}, timeOv: {}, alts: {}, memos: {}, dayTitles: {}, trOpen: {} };
+              roleOv: {}, timeOv: {}, alts: {}, memos: {}, dayTitles: {}, trOpen: {}, effZones: null };
 try {
   const raw = JSON.parse(localStorage.getItem(LS) || '{}');
   MIG_LOADED = raw.mig || 0;
@@ -2109,6 +2132,8 @@ try {
   state.pax = 2;   /* 🔢 v8.4 — 2인 여행 고정 (예전 저장의 pax:1 도 2인으로) */
   if (raw.trOn === 0) state.trOn = 0;                       /* 🚕 교통비 포함/제외 (기본 포함) */
   if (raw.tab) state.tab = String(raw.tab);
+  /* 🧭 v8.9 효율 동선 권역 멀티셀렉트 — 선택한 권역 키 배열(__gps__ 포함 가능) */
+  if (Array.isArray(raw.effZones)) state.effZones = raw.effZones.filter(function (k) { return typeof k === 'string'; }).slice(0, 12);
   if (raw.moves && typeof raw.moves === 'object' && !Array.isArray(raw.moves)) {
     Object.keys(raw.moves).forEach(k => {
       const dn = Number(raw.moves[k]);
@@ -2296,7 +2321,8 @@ function save() {
       moves: state.moves, adds: state.adds.map(a => ({ src: a.src, day: a.day })),
       orders: state.orders, open: state.open, variants: state.variants, catOpen: state.catOpen, catT: state.catT,
       panT: state.panT, panR: state.panR, catR: state.catR, optR: state.optR, roleOverrides: state.roleOv,
-      timeOverrides: state.timeOv, alts: state.alts, dayTitles: state.dayTitles || {}, mig: MIG_VER
+      timeOverrides: state.timeOv, alts: state.alts, dayTitles: state.dayTitles || {}, mig: MIG_VER,
+      effZones: Array.isArray(state.effZones) ? state.effZones : null
     }));
   } catch (e) {}
   try { planSyncTouch(); } catch (e) {}
@@ -3464,6 +3490,211 @@ function homeReturnHTML(e, d) {
     (t ? pilHTML(t, bikeRealFor(d, e, 'ret')) : '<span class="pil" data-nokrw>숙소 귀가</span>'), acts, ' data-hret="1"');
 }
 
+/* ====================================================================
+   ↻ 다른 곳 (v8.9) — 내 일정 카드에서 '다음 일정을 막 정할 때' 같은 카테고리 저장 장소를
+   동선(직전 + 다음 우회거리) 순으로 한 자리에서 순환 교체한다.
+   · 풀: PICK 저장 장소(!isNewRec · !hidden · 폐업/임시휴업 아님 · 좌표 있음)
+         같은 카테고리(식당=thai/west 통합 · 카페·아마존·마사지·바·쇼핑·구경) · 그 날 요일 영업 · 그 날 이미 일정에 없는 곳
+   · score = dist(직전 일정 → 후보) + (다음 일정 있으면) dist(후보 → 다음 일정)
+   · 같은 자리 교체(corrAdds + orders) · 실행취소 1탭 원복 · 다음 탭은 다음 순위 → … → 원래 카드 → 1순위
+   ==================================================================== */
+const SWAP_ALIAS = {};    /* 새로 끼워 넣은 카드 키 → 처음 슬롯의 기준 카드 키 */
+const SWAPST = {};        /* 기준 키 → { day, keys, dists, aLabel, idx, curKey, origKey, orig, prevKey, nextKey } */
+const SWAP_CAT = { thai: 'restaurant', west: 'restaurant', cafe: 'cafe', amazon: 'amazon', spa: 'spa', bar: 'bar', shop: 'shop', sight: 'sight' };
+function swapCatOfT(t) { return SWAP_CAT[String(t || '')] || ''; }
+function swapCatOf(o) {
+  if (!o) return '';
+  const rec = pickRecOf(o);
+  return swapCatOfT(o.catk || (rec && rec.t) || '');
+}
+/* 같은 카테고리 · 그 날 영업 · 그 날 일정에 없는 저장 장소 */
+function swapCands(d, curO) {
+  const cat = swapCatOf(curO); if (!cat) return [];
+  const onDay = {};
+  dayItems(d).forEach(function (x) {
+    onDay[pk(x.o)] = 1;
+    const rr = pickRecOf(x.o); if (rr) onDay[rr.key] = 1;
+  });
+  const out = [];
+  PICK.forEach(function (r) {
+    if (!r || r.isNewRec || PK_HIDDEN.has(r.key)) return;
+    if (r.bs === 'CLOSED_PERMANENTLY' || r.bs === 'CLOSED_TEMPORARILY') return;
+    if (!r.ll || r.ll.length !== 2) return;
+    if (swapCatOfT(r.t) !== cat) return;
+    if (dayFillClosedOn(r, d.dow)) return;            /* 요일 휴무(closed)·휴무 표기·폐업 확인 제외 */
+    if (onDay[r.key] || onDay[pkn(r.name)]) return;
+    out.push(r);
+  });
+  return out;
+}
+function swapSlot(d, key) {
+  const list = entries(d);
+  const i = list.findIndex(function (e) { return e.k === key; });
+  if (i < 0) return null;
+  const cur = list[i];
+  let p = null, n = null;
+  for (let j = i - 1; j >= 0; j--) if (!list[j].alt) { p = list[j]; break; }
+  for (let j = i + 1; j < list.length; j++) if (!list[j].alt) { n = list[j]; break; }
+  let A = null, aLabel = '숙소서';
+  if (p) { A = llOf(p.o); if (A) aLabel = '직전서'; }
+  if (!A) {
+    if (Array.isArray(GO.geo) && GO.geo.length === 2) { A = GO.geo.slice(); aLabel = '내 위치서'; }
+    else { A = HOME_STAY.o.ll.slice(); aLabel = '숙소서'; }
+  }
+  const B = n ? llOf(n.o) : null;
+  const cands = swapCands(d, cur.o).map(function (r) {
+    const dA = pkHav(A, r.ll);
+    const dB = B ? pkHav(r.ll, B) : 0;
+    return { r: r, dA: dA, score: dA + dB, rate: parseFloat(r.rate) || 0 };
+  });
+  cands.sort(function (a, b) { return (a.score - b.score) || (b.rate - a.rate) || (a.r.name < b.r.name ? -1 : (a.r.name > b.r.name ? 1 : 0)); });
+  return { list: list, i: i, cur: cur, prev: p, next: n, A: A, aLabel: aLabel, cands: cands };
+}
+/* 지금 카드의 배치를 기억 (되돌아올 때 정확히 복원하기 위해) */
+function swapCaptureOrig(e) {
+  const o = e.o, kind = e.kind || 'native';
+  const ovk = (kind === 'copied') ? ('a:' + e.addId) : (kind === 'custom') ? ('c:' + e.cid) : ('i:' + o.id);
+  const cap = { k: e.k, kind: kind, id: o.id, name: o.name, addId: e.addId || '', cid: e.cid || '', corrId: e.corrId || '',
+    offHad: (kind === 'native' || kind === 'moved') ? (state.off.indexOf(o.id) >= 0) : false,
+    moveDay: state.moves[o.id], altOn: !!state.alts[e.k],
+    ovKey: ovk, ov: (state.timeOv[ovk] != null) ? state.timeOv[ovk] : null };
+  if (kind === 'copied') { const a = state.adds.find(function (x) { return x.id === e.addId; }); if (a) cap.add = { id: a.id, src: a.src, day: a.day }; }
+  if (kind === 'custom') { const a = state.custom.find(function (x) { return x.cid === e.cid; }); if (a) cap.custom = { k: a.k, day: a.day, cid: a.cid }; }
+  if (kind === 'corr') { const a = state.corrAdds.find(function (x) { return x.id === (e.corrId || e.cid || o.id); }); if (a) cap.corr = JSON.parse(JSON.stringify(a)); }
+  return cap;
+}
+/* 지금 그 자리의 카드를 이 날에서 뺀다 (state.orders 는 자리 표시용으로 남겨 두었다가 새 카드 키로 바꾼다) */
+function swapRemoveCur(d, key) {
+  const e = entries(d).find(function (x) { return x.k === key; });
+  if (!e) return null;
+  const o = e.o;
+  if (e.kind === 'corr') {
+    const cid = e.corrId || e.cid || o.id;
+    state.corrAdds = (state.corrAdds || []).filter(function (a) { return a.id !== cid; });
+    delete state.alts[cid];
+    delete state.timeOv['i:' + cid];        /* 이 슬롯에 맞춰 고정해 둔 시각은 걷어 낸다 */
+    saveCorr();
+  } else if (e.kind === 'copied') {
+    state.adds = state.adds.filter(function (a) { return a.id !== e.addId; });
+  } else if (e.kind === 'custom') {
+    state.custom = state.custom.filter(function (a) { return a.cid !== e.cid; });
+    saveCustom();
+  } else if (e.kind === 'moved') {
+    delete state.moves[o.id];
+    if (state.off.indexOf(o.id) < 0) state.off.push(o.id);
+  } else {
+    if (state.off.indexOf(o.id) < 0) state.off.push(o.id);
+  }
+  delete state.alts[e.k]; delete state.alts[o.id];
+  return e;
+}
+/* 후보 카드를 같은 자리에 corrAdd 로 끼워 넣고, orders 가 있으면 그 자리 키를 바꿔 끼운다 */
+function swapAddCand(d, r, st) {
+  const key = r.key;
+  const id = 'ca:' + d.n + ':' + key;
+  state.corrAdds = (state.corrAdds || []).filter(function (a) { return a.id !== id; });
+  let plan = null, best = -1;
+  DAYS.forEach(function (dd) { dd.items.forEach(function (i) {
+    if (pkn(i.name) !== key) return;
+    let sc = 0;
+    if (i.homeDay === d.n) sc += 10;
+    if (state.moves[i.id] != null || isOn(i.id)) sc += 5;
+    if (state.alts[i.id]) sc += 1;
+    if (sc > best) { best = sc; plan = i; }
+  }); });
+  const c = CAT.filter(function (x) { return pkn(x.n) === key; })[0] || catByKey[key] || null;
+  const catk = plan ? plan.catk : (c ? c.t : r.t);
+  state.corrAdds.push({ id: id, day: d.n, key: key, pid: plan ? plan.id : null, catK: c ? c.k : null,
+    afterKey: st.prevKey || '', beforeKey: st.nextKey || '', dur: corrDurFor(catk), name: r.name });
+  delete state.alts[id];
+  const ord = state.orders[d.n];
+  if (Array.isArray(ord) && ord.length > 1) {
+    const arr = ord.filter(function (k) { return k !== id; });
+    const at = arr.indexOf(st.curKey);
+    if (at >= 0) arr[at] = id;
+    else {
+      const pAt = st.prevKey ? arr.indexOf(st.prevKey) : -1;
+      const nAt = st.nextKey ? arr.indexOf(st.nextKey) : -1;
+      if (pAt >= 0) arr.splice(pAt + 1, 0, id);
+      else if (nAt >= 0) arr.splice(nAt, 0, id);
+      else arr.push(id);
+    }
+    state.orders[d.n] = arr;
+  }
+  saveCorr();
+  return id;
+}
+/* 순환을 한 바퀴 돌아 원래 카드로 되돌아올 때 — 빼 두었던 원래 배치를 그대로 복원 */
+function swapRestoreOrig(d, st) {
+  const o = st.orig; if (!o) return;
+  const ord = state.orders[d.n];
+  if (Array.isArray(ord) && ord.length > 1 && st.curKey) {
+    const at = ord.indexOf(st.curKey);
+    if (at >= 0) ord[at] = o.k;
+  }
+  if (o.kind === 'copied' && o.add) {
+    if (!state.adds.some(function (a) { return a.id === o.add.id; })) state.adds.push({ id: o.add.id, src: o.add.src, day: o.add.day });
+  } else if (o.kind === 'custom' && o.custom) {
+    if (!state.custom.some(function (a) { return a.cid === o.custom.cid; })) state.custom.push({ k: o.custom.k, day: o.custom.day, cid: o.custom.cid });
+  } else if (o.kind === 'corr' && o.corr) {
+    if (!state.corrAdds.some(function (a) { return a.id === o.corr.id; })) state.corrAdds.push(JSON.parse(JSON.stringify(o.corr)));
+  } else if (o.kind === 'moved') {
+    state.moves[o.id] = o.moveDay;
+    if (!o.offHad) { const i = state.off.indexOf(o.id); if (i >= 0) state.off.splice(i, 1); }
+  } else {
+    if (!o.offHad) { const i = state.off.indexOf(o.id); if (i >= 0) state.off.splice(i, 1); }
+  }
+  if (o.altOn) state.alts[o.k] = 1;
+  if (o.ovKey) { if (o.ov != null) state.timeOv[o.ovKey] = o.ov; else delete state.timeOv[o.ovKey]; }
+  saveCorr(); saveCustom();
+}
+function swapSyncNow() { try { clearTimeout(PLAN_SYNC.timer); planSyncPush(true, { quiet: true }); } catch (e) {} }
+function swapNextSaved(anchorArg, curKeyArg, dayN) {
+  const d = DAYBY[Number(dayN)]; if (!d) return;
+  const curKey = curKeyArg || anchorArg;
+  const anchor = anchorArg || curKey;
+  let st = SWAPST[anchor];
+  if (st && (st.day !== d.n || st.curKey !== curKey || !entries(d).some(function (e) { return e.k === curKey; }))) st = null;
+  if (!st) {
+    const slot = swapSlot(d, curKey);
+    if (!slot || !slot.cur || slot.cur.fix) { toast('바꿀 카드를 찾지 못했어요'); return; }
+    if (slot.cands.length < 2) { toast('같은 종류 다른 저장 장소가 없어요'); return; }
+    st = SWAPST[anchor] = {
+      day: d.n, anchor: anchor,
+      keys: slot.cands.map(function (c) { return c.r.key; }),
+      dists: slot.cands.map(function (c) { return c.dA; }),
+      aLabel: slot.aLabel, idx: -1, curKey: curKey, origKey: curKey,
+      orig: swapCaptureOrig(slot.cur),
+      prevKey: slot.prev ? slot.prev.k : '', nextKey: slot.next ? slot.next.k : '',
+      pin: eTime(slot.cur)                       /* 원래 카드의 시간 슬롯을 그대로 지킨다 */
+    };
+  }
+  const n = st.keys.length;
+  const nextIdx = (st.idx + 1) % (n + 1);        /* 0..n-1 후보 → n = 원래 카드 → 다시 1순위 */
+  const snap = snapState();
+  if (nextIdx < n) {
+    const r = PICK_BY[st.keys[nextIdx]];
+    if (!r) { toast('같은 종류 다른 저장 장소가 없어요'); return; }
+    swapRemoveCur(d, st.curKey);
+    const newId = swapAddCand(d, r, st);
+    if (st.pin && toMin(st.pin) != null) state.timeOv['i:' + newId] = st.pin;
+    SWAP_ALIAS[newId] = anchor;
+    st.curKey = newId; st.idx = nextIdx;
+    save(); swapSyncNow();
+    renderKeepScroll();
+    const dt = pkDistTxt(st.dists[nextIdx]).d;
+    toastBtn('↻ ' + pickDisplayName(r.name) + ' (동선 ' + (nextIdx + 1) + '/' + n + ' · ' + st.aLabel + ' ' + dt + ')',
+      '실행취소', function () { restoreState(snap); swapSyncNow(); }, 6000);
+  } else {
+    swapRemoveCur(d, st.curKey);
+    swapRestoreOrig(d, st);
+    st.curKey = st.origKey; st.idx = n;
+    save(); swapSyncNow();
+    renderKeepScroll();
+    toastBtn('↻ ' + pickDisplayName(st.orig.name || '') + ' (원래대로)', '실행취소', function () { restoreState(snap); swapSyncNow(); }, 6000);
+  }
+}
+
 /* ---------- 🕒 카드에서 직접 고른 시각 (timeOverrides) ---------- */
 function ovKey(e, d) {
   if (e.fix) return 'f:' + d.n + ':' + e.k;
@@ -3978,7 +4209,14 @@ function entryHTML(e, d, mv, ord, ordOpt) {
   const corrWarnHTML = (e.corrWarns && e.corrWarns.length)
     ? '<div class="warn fixwarn">⚠️ ' + esc(e.corrWarns.map(w => w.label).join(' · ')) + '</div>' : '';
   const visNote = visitNoteShort(o);
-  const hasBr = !past && !!dayBranchBtnHTML(e, d);
+  const hasBr = !past && !ordOpt && !!dayBranchBtnHTML(e, d);
+  /* ↻ 다른 곳 — 비고정·미방문·미예약 카드만 (같은 카테고리 저장 장소를 동선 순으로 교체) */
+  const swapOk = !past && !e.fix && !!swapCatOf(o) && !o.visited && !o.book && fixedMin(o) == null && confMin(o) == null;
+  const swapBtn = swapOk
+    ? '<button type="button" class="swapb" data-swap="' + esc(SWAP_ALIAS[e.k] || e.k) + '" data-swapkey="' + esc(e.k) + '" data-swapday="' + d.n +
+      '" aria-label="' + esc((o.name || '일정') + ' 다른 저장 장소로 바꾸기') + '">↻ 다른 곳</button>'
+    : '';
+  const drhBtn = '<button type="button" class="drh" aria-label="끌어서 순서 옮기기" title="끌어서 순서 옮기기"><span>⋮⋮</span></button>';
   return '<div class="ent' + (e.alt ? ' alt' : '') + (hasBr ? ' hasbr' : '') + (ordOpt ? ' cand' : '') + '" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-kind="' + esc(e.kind) + '"' +
     ' data-eid="' + esc(o.id) + '"' + (e.kind === 'copied' ? ' data-addid="' + esc(e.addId) + '"' : '') +
     ((e.kind === 'custom' || e.kind === 'corr') ? ' data-cid="' + esc(e.cid || e.corrId) + '"' : '') + (e.alt ? ' data-altcard="1"' : '') + '>' +
@@ -3995,10 +4233,10 @@ function entryHTML(e, d, mv, ord, ordOpt) {
     (o.book ? '<a class="bookln" href="' + esc(o.book) + '" target="_blank" rel="noopener">' + esc(o.bookL || '🔗 예약') + '</a>' : '') +
     (visNote ? '<div class="vnote">' + esc(visNote) + '</div>' : '') +
     '<div class="acts' + (past ? ' past' : '') + (ordOpt ? ' cand' : '') + '">' +
-    (past ? rm : dayBranchBtnHTML(e, d) + '<span class="actsR">' +
+    (past ? rm : (hasBr ? dayBranchBtnHTML(e, d) : '') + '<span class="actsR">' +
       (ordOpt ? '<button type="button" class="ordsel" data-candsel="' + esc(e.k) + '" data-candday="' + d.n + '" aria-label="' + esc(o.name + ' 이곳 선택 · 다른 후보 접기') + '">선택</button>' : '') +
-      mvPairHTML(e, d, mv, false) + rm + '</span>') + '</div>' +
-    (past ? '' : dayBranchListHTML(e, d)) +
+      swapBtn + drhBtn + rm + '</span>') + '</div>' +
+    (past ? '' : dayBranchListHTML(e, d, ordOpt)) +
     '</div>' +
     '</div>';
 }
@@ -7203,8 +7441,8 @@ function dayBranchBtnHTML(e, d) {
   const nm = pickDisplayName(r.name);
   return '<button type="button" class="dbrbtn" data-daybranch="' + esc(bk) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + esc(nm + ' 다른 지점 ' + info.others.length + '곳 ' + (open ? '접기' : '펼치기')) + '">다른 지점 <i class="dbr-ar" aria-hidden="true">' + (open ? '▴' : '▾') + '</i></button>';
 }
-function dayBranchListHTML(e, d) {
-  if (!e || e.fix || e.alt) return '';
+function dayBranchListHTML(e, d, hide) {
+  if (hide || !e || e.fix || e.alt) return '';
   const r = pickRecOf(e.o); if (!r) return '';
   const info = pkBranchesOf(r); if (!info) return '';
   const bk = 'day:' + d.n + ':' + e.k;
@@ -9226,7 +9464,7 @@ const EFF_SLOTS = [
   { k: 'night',     label: '밤',     types: ['bar'],            at: 20 * 60 + 30,   hi: 23 * 60 }
 ];
 const EFF_TYPES = ['thai', 'west', 'cafe', 'amazon', 'spa', 'bar', 'shop', 'sight'];
-let EFFST = { zone: '', day: 0, decks: {}, courses: {}, round: 0, sheet: null };
+let EFFST = { zones: [], gps: false, loaded: false, day: 0, decks: {}, courses: {}, round: 0, sheet: null };
 
 function effRoleOk(r, sl, dow) {
   if (!r || EFF_TYPES.indexOf(r.t) < 0) return false;
@@ -9280,13 +9518,58 @@ function effGpsLL() {
   if (g[0] < 13.3 || g[0] > 14.2 || g[1] < 100.2 || g[1] > 100.9) return null;   /* 방콕 밖 GPS(한국 등)는 내 위치 코스에서 제외 */
   return [Number(g[0]), Number(g[1])];
 }
-function effCtx(zk, dayN) {
+/* 📍 지금 내 위치 단독(GPS 주변 원형 풀)이 가능한지 — 기존 effCtx 의 반경 탐색과 같은 기준 */
+function effGpsOnlyOk(dayN) {
+  const d = DAYBY[Number(dayN)], g = effGpsLL();
+  if (!d || !g) return false;
+  const base = effPool(), dow = Number(d.dow);
+  const radii = [2.2, 3.0, 4.0, 5.5, 8.0];
+  for (let i = 0; i < radii.length; i++) {
+    const cand = base.filter(function (r) { return pkHav(g, r.ll) <= radii[i]; });
+    if (effRoleCount(cand, dow) >= 4) return true;
+  }
+  return false;
+}
+/* 이 장소가 어느 권역 칩에 속하는지 (EFF_ZONES 키) */
+function effZoneKeyOf(r) {
+  if (!r) return '';
+  for (let i = 0; i < EFF_ZONES.length; i++) if (EFF_ZONES[i].zs.indexOf(r.zone) >= 0) return EFF_ZONES[i].k;
+  return '';
+}
+/* 🧭 v8.9 — 선택(권역 여러 개 토글 + 📍 지금 내 위치 출발 토글)의 풀·출발지·이름
+   · 권역 1개 이상: 선택한 권역 전체의 저장 장소를 합친 풀
+     - 📍 지금 내 위치 출발이 함께 켜져 있으면 GPS가 출발점 · 단독이면 권역 중심
+   · 📍 지금 내 위치 출발 단독(권역 없음): 기존처럼 GPS 주변 최단 코스(반경 2.2~8km) */
+function effCtx(dayN) {
   const d = DAYBY[Number(dayN)];
   if (!d) return null;
   const dow = Number(d.dow), base = effPool();
+  const zks = (EFFST.zones || []).slice();
+  const g = EFFST.gps ? effGpsLL() : null;
   let pool = null, origin = null, name = '', isGps = false;
-  if (zk === EFF_GPS_KEY) {
-    const g = effGpsLL(); if (!g) return null;
+  if (zks.length) {
+    const zset = {}, zs = [];
+    EFF_ZONES.forEach(function (z) {
+      if (zks.indexOf(z.k) < 0) return;
+      zs.push(z); z.zs.forEach(function (k) { zset[k] = 1; });
+    });
+    if (!zs.length) return null;
+    pool = base.filter(function (r) { return zset[r.zone]; });
+    if (!pool.length) return null;
+    name = zs.map(function (z) { return z.n; }).join(' + ');
+    if (g) { isGps = true; origin = g; }
+    else {
+      let la = 0, ln = 0;
+      zs.forEach(function (z) {
+        const zp = base.filter(function (r) { return z.zs.indexOf(r.zone) >= 0; });
+        let xa = 0, xn = 0;
+        zp.forEach(function (r) { xa += r.ll[0]; xn += r.ll[1]; });
+        const c = zp.length ? [xa / zp.length, xn / zp.length] : REC_STAY;
+        la += c[0]; ln += c[1];
+      });
+      origin = [la / zs.length, ln / zs.length];
+    }
+  } else if (g) {
     isGps = true; origin = g; name = '지금 내 위치 출발';
     const radii = [2.2, 3.0, 4.0, 5.5, 8.0];
     for (let i = 0; i < radii.length; i++) {
@@ -9301,22 +9584,13 @@ function effCtx(zk, dayN) {
         .slice(0, 80).map(function (x) { return x.r; });
       if (effRoleCount(near80, dow) >= 5) pool = near80;
     }
-  } else {
-    const z = EFF_ZONES.filter(function (x) { return x.k === zk; })[0];
-    if (!z) return null;
-    pool = base.filter(function (r) { return z.zs.indexOf(r.zone) >= 0; });
-    name = z.n;
-    let la = 0, ln = 0;
-    pool.forEach(function (r) { la += r.ll[0]; ln += r.ll[1]; });
-    origin = pool.length ? [la / pool.length, ln / pool.length] : REC_STAY.slice();
-  }
-  if (!pool.length) return null;
+  } else return null;
   const other = {};
   DAYS.forEach(function (dd) {
     if (dd.n === Number(dayN)) return;
     dayItems(dd).forEach(function (x) { if (x.o) other[pkn(x.o.name)] = 1; });
   });
-  return { key: zk, name: name, dayN: Number(dayN), dow: dow, origin: origin, pool: pool, otherDays: other, isGps: isGps };
+  return { key: effKey(), zones: zks, gps: !!g, name: name, dayN: Number(dayN), dow: dow, origin: origin, pool: pool, otherDays: other, isGps: isGps };
 }
 function effDurOf(r) { return corrDurFor(r && r.t); }
 function effLegMinNum(km) { return km < 1 ? pkDistTxt(km).w : bikeMinByKm(km); }
@@ -9391,8 +9665,45 @@ function effRng(seedStr) {
 }
 function effCloneCourse(c) {
   return { key: c.key, name: c.name, dayN: c.dayN, dow: c.dow, origin: c.origin.slice(), isGps: c.isGps,
+    zones: (c.zones || []).slice(), gps: !!c.gps,
     stops: c.stops.map(function (s) { return { r: s.r, sl: s.sl, legKm: s.legKm, legMin: s.legMin, at: s.at }; }),
     km: c.km, mins: c.mins, sig: c.sig };
+}
+/* 복수 권역 선택 — 각 권역이 최소 floor(정거장/권역 수)곳 이상, 최소 1곳씩은 꼭 들어가게 자리를 나눠 준다 */
+function effBalanceZones(ctx, picked, used) {
+  const zks = ctx.zones.slice(), nZ = zks.length;
+  const minPer = Math.max(1, Math.floor(picked.length / nZ));
+  let guard = 0;
+  while (guard++ < 16) {
+    const cnt = {}; zks.forEach(function (k) { cnt[k] = 0; });
+    picked.forEach(function (p) { const z = effZoneKeyOf(p.r); if (cnt[z] != null) cnt[z]++; });
+    const lack = zks.filter(function (k) { return cnt[k] < minPer; });
+    if (!lack.length) break;
+    const zk = lack[0];
+    let best = null;
+    const trySlots = function (strictDonor) {
+      for (let s = 0; s < picked.length; s++) {
+        const sl = picked[s].sl, fromZ = effZoneKeyOf(picked[s].r);
+        const donorCnt = cnt[fromZ] == null ? 999 : cnt[fromZ];
+        if (strictDonor ? donorCnt <= minPer : donorCnt <= 1) continue;
+        const cands = ctx.pool.filter(function (r) { return !used[r.key] && effZoneKeyOf(r) === zk && effRoleOk(r, sl, ctx.dow); });
+        if (!cands.length) continue;
+        const prevLL = s === 0 ? ctx.origin : picked[s - 1].r.ll;
+        const prevType = s === 0 ? '' : picked[s - 1].r.t;
+        cands.forEach(function (r) {
+          const sc = effScore(r, sl, prevLL, ctx.origin, ctx.otherDays, prevType);
+          if (!best || sc > best.sc + 1e-12 || (Math.abs(sc - best.sc) <= 1e-12 && r.name < best.r.name)) best = { s: s, r: r, sc: sc };
+        });
+      }
+    };
+    trySlots(true);
+    if (!best) trySlots(false);
+    if (!best) break;
+    const old = picked[best.s].r;
+    delete used[old.key];
+    picked[best.s] = { r: best.r, sl: picked[best.s].sl };
+    used[best.r.key] = 1;
+  }
 }
 function effCompose(ctx, rng, mode) {
   const dow = ctx.dow, used = {};
@@ -9425,13 +9736,15 @@ function effCompose(ctx, rng, mode) {
     prevLL = pick.ll; prevType = pick.t;
   }
   if (picked.length < 4) return null;
+  if (ctx.zones && ctx.zones.length > 1) effBalanceZones(ctx, picked, used);   /* 복수 권역 — 각 권역에서 고르게 최소 1곳씩 */
   const seq = effTwoOpt(picked, ctx.origin, dow);
   let sim = effSim(seq, ctx.origin, dow);
   if (!sim.ok) sim = effSim(seq, ctx.origin, dow, false);   /* 안전 폴백: 시간 창 검사 없이 시각만 */
   return { key: ctx.key, name: ctx.name, dayN: ctx.dayN, dow: dow, origin: ctx.origin.slice(), isGps: ctx.isGps,
+    zones: (ctx.zones || []).slice(), gps: !!ctx.gps,
     stops: sim.seq, km: sim.km, mins: sim.mins, sig: sim.seq.map(function (s) { return s.r.key; }).join('>') };
 }
-function effKey() { return EFFST.zone + '|' + EFFST.day; }
+function effKey() { return (EFFST.gps ? 'g:' : '') + (EFFST.zones || []).join(',') + '|' + EFFST.day; }
 function effMakeDeck(ctx, avoidSig) {
   const list = [], sigs = {};
   const best = effCompose(ctx, null, 'best');
@@ -9449,7 +9762,7 @@ function effMakeDeck(ctx, avoidSig) {
 }
 function effDeckObj(key) {
   if (!EFFST.decks[key]) {
-    const ctx = effCtx(EFFST.zone, EFFST.day);
+    const ctx = effCtx(EFFST.day);
     const list = ctx ? effMakeDeck(ctx, '') : [];
     EFFST.decks[key] = { list: list, i: 0 };
     if (list.length) EFFST.courses[key] = effCloneCourse(list[0]);
@@ -9477,19 +9790,58 @@ function effEnter() {
   let dn = (state.tab !== 'all' && DAYBY[stn] && td >= 1 && td <= 7 && stn >= td) ? stn : ((td >= 1 && td <= 7) ? td : DAYS[0].n);
   EFFST.day = dn; state.tab = String(dn);
   EFFST.decks = {}; EFFST.courses = {};   /* 탭에 들어올 때마다 최신 저장 장소·일정으로 새로 계산 */
+  effLoadSel();
 }
-function effChooseZone(zones, dayN) {
-  const gpsOk = !!effGpsLL();
-  let zk = EFFST.zone;
-  if (zk === EFF_GPS_KEY && !gpsOk) zk = '';
-  if (zk && zk !== EFF_GPS_KEY && !zones.some(function (z) { return z.k === zk; })) zk = '';
-  if (!zk) {
-    if (gpsOk && effCtx(EFF_GPS_KEY, dayN)) zk = EFF_GPS_KEY;
-    else zk = zones.length ? zones[0].k : '';
+/* 저장된 권역 선택(state.effZones)을 처음 한 번만 불러온다 */
+function effLoadSel() {
+  if (EFFST.loaded) return;
+  EFFST.loaded = true;
+  const ez = state.effZones;
+  if (Array.isArray(ez)) {
+    EFFST.zones = EFF_ZONES.map(function (z) { return z.k; }).filter(function (k) { return ez.indexOf(k) >= 0; });
+    EFFST.gps = ez.indexOf(EFF_GPS_KEY) >= 0;
   }
-  return zk;
 }
-/* 📍 위치 알약 — [📍 지역] [거리 km(구글 지도 길찾기 · origin 없음 = 내 위치→목적지)] [🛵/도보 분(Grab)] */
+/* 🧭 v8.9 — 권역 칩 토글(멀티셀렉트) · 📍 지금 내 위치 출발 토글
+   · 권역을 모두 끄면(그리고 GPS가 되면) 📍 지금 내 위치 출발로 자동 전환
+   · GPS 칩이 켜진 채 권역을 고르면 GPS가 출발점 · 권역 없이 GPS만 켜면 기존 GPS 주변 최단 코스 */
+function effToggleZone(zk) {
+  const dayN = effDayNow();
+  const d = DAYBY[dayN]; if (!d) return;
+  const dow = Number(d.dow);
+  const valid = effZones(dow).map(function (z) { return z.k; });
+  const gpsAvail = !!effGpsLL();
+  let zones = EFF_ZONES.map(function (z) { return z.k; }).filter(function (k) { return (EFFST.zones || []).indexOf(k) >= 0 && valid.indexOf(k) >= 0; });
+  let gps = !!EFFST.gps && gpsAvail;
+  if (zk === EFF_GPS_KEY) {
+    if (gps) {
+      if (!zones.length) { toast('권역 칩을 하나 이상 함께 골라 주세요'); return; }
+      gps = false;
+    } else {
+      if (!gpsAvail) { toast('지금 위치를 알 수 없어요'); return; }
+      gps = true;
+    }
+  } else {
+    if (valid.indexOf(zk) < 0) return;
+    const i = zones.indexOf(zk);
+    if (i >= 0) {
+      zones.splice(i, 1);
+      if (!zones.length && !gps) {
+        if (gpsAvail && effGpsOnlyOk(dayN)) { gps = true; toast('📍 지금 내 위치 출발로 전환'); }
+        else if (valid.length) { zones = [valid[0]]; toast('권역은 최소 1곳은 골라야 해요'); }
+      }
+    } else {
+      zones = EFF_ZONES.map(function (z) { return z.k; }).filter(function (k) { return k === zk || zones.indexOf(k) >= 0; });
+    }
+  }
+  EFFST.zones = zones; EFFST.gps = gps;
+  state.effZones = (gps ? [EFF_GPS_KEY] : []).concat(zones);
+  save();
+  const k0 = effKey();
+  delete EFFST.decks[k0]; delete EFFST.courses[k0];
+  render(); pkScrollTop();
+}
+/* 📍 위치 알약/* 📍 위치 알약 — [📍 지역] [거리 km(구글 지도 길찾기 · origin 없음 = 내 위치→목적지)] [🛵/도보 분(Grab)] */
 function effLocHTML(r, legKm, idx) {
   const a = pkAreaName(r);
   const dt = pkDistTxt(legKm);
@@ -9540,15 +9892,32 @@ function effHTML() {
   const d = DAYBY[dayN];
   const dow = Number(d && d.dow);
   const zones = effZones(dow);
+  effLoadSel();
   const gpsOk = !!effGpsLL();
-  EFFST.zone = effChooseZone(zones, dayN);
-  const cur = EFFST.zone ? effCurrent() : null;
+  const vkeys = zones.map(function (z) { return z.k; });
+  /* 저장된 선택을 지금 요일·GPS 기준으로 정리 */
+  EFFST.zones = EFF_ZONES.map(function (z) { return z.k; }).filter(function (k) { return (EFFST.zones || []).indexOf(k) >= 0 && vkeys.indexOf(k) >= 0; });
+  if (EFFST.gps && !gpsOk) EFFST.gps = false;
+  if (!EFFST.zones.length && !EFFST.gps) {
+    /* 기본값 — GPS가 되면 📍 지금 내 위치 출발, 아니면 첫 권역 */
+    if (gpsOk && effGpsOnlyOk(dayN)) EFFST.gps = true;
+    else if (vkeys.length) EFFST.zones = [vkeys[0]];
+  }
+  let cur = (EFFST.zones.length || EFFST.gps) ? effCurrent() : null;
+  if (!cur && EFFST.gps && !EFFST.zones.length && vkeys.length) {
+    EFFST.gps = false; EFFST.zones = [vkeys[0]];
+    cur = effCurrent();
+  }
+  if (!cur && !EFFST.zones.length && !EFFST.gps && vkeys.length) {
+    EFFST.zones = [vkeys[0]];
+    cur = effCurrent();
+  }
   let h = '<div id="viewEff">';
-  /* 권역 칩 — GPS가 있으면 📍 지금 내 위치 출발 먼저, 이어서 유효 권역만 */
+  /* 권역 칩 — 여러 개 동시 선택(토글) · GPS 있으면 📍 지금 내 위치 출발 칩 먼저 */
   h += '<div class="eff-zone-row" id="effZones" data-noswipe>';
-  if (gpsOk) h += '<button type="button" class="pkbchip effz' + (EFFST.zone === EFF_GPS_KEY ? ' on' : '') + '" data-effzone="' + EFF_GPS_KEY + '" aria-pressed="' + (EFFST.zone === EFF_GPS_KEY ? 'true' : 'false') + '">📍 지금 내 위치 출발</button>';
+  if (gpsOk) h += '<button type="button" class="pkbchip effz' + (EFFST.gps ? ' on' : '') + '" data-effzone="' + EFF_GPS_KEY + '" aria-pressed="' + (EFFST.gps ? 'true' : 'false') + '">📍 지금 내 위치 출발</button>';
   zones.forEach(function (z) {
-    const on = EFFST.zone === z.k;
+    const on = EFFST.zones.indexOf(z.k) >= 0;
     h += '<button type="button" class="pkbchip effz' + (on ? ' on' : '') + '" data-effzone="' + esc(z.k) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(z.n) + '</button>';
   });
   h += '</div>';
@@ -9557,7 +9926,10 @@ function effHTML() {
     return h;
   }
   const kmTxt = (Math.round(cur.km * 10) / 10).toFixed(1);
-  h += '<div class="eff-sum"><span class="eff-st">총 <b>' + cur.stops.length + '</b>곳 · 이동 <b>' + kmTxt + 'km</b> · 약 <b>' + cur.mins + '</b>분</span>' +
+  const znNames = EFFST.zones.length
+    ? EFF_ZONES.filter(function (z) { return EFFST.zones.indexOf(z.k) >= 0; }).map(function (z) { return z.n; }).join(' + ')
+    : '지금 내 위치 출발';
+  h += '<div class="eff-sum"><span class="eff-st"><span class="eff-zn">' + esc(znNames) + '</span> · 총 <b>' + cur.stops.length + '</b>곳 · 이동 <b>' + kmTxt + 'km</b> · 약 <b>' + cur.mins + '</b>분</span>' +
     '<button type="button" class="eff-sh" data-effshuffle="1" aria-label="같은 권역의 다른 조합 보기">↻ 다른 조합</button></div>';
   h += '<div class="eff-apply"><label class="eff-dayselw"><select id="effDaySel" class="eff-daysel" aria-label="적용할 일차">' +
     DAYS.map(function (dd) {
@@ -9569,7 +9941,7 @@ function effHTML() {
   h += '</div>';
   return h;
 }
-/* ↻ 다른 조합 — 덱 안 조합은 중복 0, 한 바퀴 돌면 새 덱(직전 조합은 제외) */
+/* ↻ 다른 조합 — 덱 안 조합은 중복 0/* ↻ 다른 조합 — 덱 안 조합은 중복 0, 한 바퀴 돌면 새 덱(직전 조합은 제외) */
 function effShuffle() {
   const key = effKey();
   const deck = effDeckObj(key);
@@ -9579,7 +9951,7 @@ function effShuffle() {
     deck.i++;
   } else {
     const cur = EFFST.courses[key];
-    const ctx = effCtx(EFFST.zone, EFFST.day);
+    const ctx = effCtx(EFFST.day);
     EFFST.round++;
     const nd = ctx ? effMakeDeck(ctx, cur ? cur.sig : '') : [];
     if (nd.length > 1) {
@@ -9592,14 +9964,21 @@ function effShuffle() {
   render();
   pkScrollTop();
 }
-/* 다른 곳 — 그 역할(아침·점심·…)의 후보 목록에서 현재 다음 후보로 교체 (같은 역할·요일 영업·isNewRec 0) */
+/* 다른 곳 — 그 역할(아침·점심·…)의 후보 목록에서 현재 다음 후보로 교체 (같은 역할·요일 영업·isNewRec 0)
+   · 여러 권역을 골랐으면 선택한 권역 전체 풀에서 고르되, 그 권역의 마지막 1곳은 같은 권역 안에서만 바꾼다 */
 function effSwap(idx) {
   const cur = effCurrent(); if (!cur) return;
-  const ctx = effCtx(EFFST.zone, EFFST.day); if (!ctx) return;
+  const ctx = effCtx(EFFST.day); if (!ctx) return;
   const st = cur.stops[idx]; if (!st) return;
   const used = {};
   cur.stops.forEach(function (x, i) { if (i !== idx) used[x.r.key] = 1; });
-  const all = ctx.pool.filter(function (r) { return !used[r.key] && effRoleOk(r, st.sl, ctx.dow); });
+  let keepZone = '';
+  if ((cur.zones || []).length > 1) {
+    const z = effZoneKeyOf(st.r);
+    const same = cur.stops.filter(function (x) { return effZoneKeyOf(x.r) === z; }).length;
+    if (same <= 1) keepZone = z;
+  }
+  const all = ctx.pool.filter(function (r) { return !used[r.key] && effRoleOk(r, st.sl, ctx.dow) && (!keepZone || effZoneKeyOf(r) === keepZone); });
   if (all.length < 2) { toast('이 역할의 다른 곳이 없어요'); return; }
   const prevLL = idx === 0 ? ctx.origin : cur.stops[idx - 1].r.ll;
   const nextLL = (idx + 1 < cur.stops.length) ? cur.stops[idx + 1].r.ll : null;
@@ -9620,7 +9999,7 @@ function effSwap(idx) {
   renderKeepScroll();
   toast('다른 곳으로 바꿨어요 · ' + pickDisplayName(nxt.name));
 }
-/* 이 장소 하나만 선택 일차에 추가 (다른 날에 있으면 그 날에서 옮긴다 — pkUnplace 후 corrAdd) */
+/* 이 장소 하나만 선택 일차에 추가/* 이 장소 하나만 선택 일차에 추가 (다른 날에 있으면 그 날에서 옮긴다 — pkUnplace 후 corrAdd) */
 function effPlaceStop(dn, key) {
   const d = DAYBY[Number(dn)], r = PICK_BY[key];
   if (!d || !r) return 0;
@@ -9727,7 +10106,7 @@ document.addEventListener('click', function (e) {
   const t = e.target && e.target.closest ? e.target : null;
   if (!t) return;
   const ez = t.closest('[data-effzone]');
-  if (ez) { e.preventDefault(); e.stopPropagation(); EFFST.zone = ez.getAttribute('data-effzone') || ''; render(); pkScrollTop(); return; }
+  if (ez) { e.preventDefault(); e.stopPropagation(); effToggleZone(ez.getAttribute('data-effzone') || ''); return; }
   const esh = t.closest('[data-effshuffle]');
   if (esh) { e.preventDefault(); e.stopPropagation(); effShuffle(); return; }
   const esw = t.closest('[data-effswap]');
@@ -11296,6 +11675,9 @@ document.addEventListener('click', e => {
   if (ovd) { e.preventDefault(); e.stopPropagation(); ovDel(Number(ovd.dataset.ovdel)); return; }
   const ovm = e.target.closest ? e.target.closest('[data-ovmv]') : null;
   if (ovm) { e.preventDefault(); e.stopPropagation(); ovMove(Number(ovm.dataset.ovmv)); return; }
+  /* ↻ 다른 곳 — 같은 카테고리 저장 장소를 동선 순으로 한 자리에서 순환 교체 (v8.9) */
+  const swb = e.target.closest ? e.target.closest('[data-swap]') : null;
+  if (swb) { e.preventDefault(); e.stopPropagation(); swapNextSaved(swb.getAttribute('data-swap'), swb.getAttribute('data-swapkey') || '', Number(swb.getAttribute('data-swapday'))); return; }
   /* ▲ ▼ — 카드 조작 줄의 한 칸 위·아래 이동 */
   const mvbtn = e.target.closest ? e.target.closest('[data-mvup],[data-mvdown]') : null;
   if (mvbtn) {
