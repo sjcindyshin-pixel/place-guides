@@ -1838,6 +1838,46 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
    · Google 실시간 검색 버튼: 점선 → 실선 흰 버튼 + 4색 G 로고 + `›` / 검색창 안 `×` 옆 Google `G` 버튼
    · 검색 화면 상단 헤더: `← 돌아가기` + 현재 선택 일자만 / 결과 카드·직접 추가 행에 `N일차 ▾` 선택 상자
    ================================================================ */
+/* ================================================================
+   2026-12-28 v8.9.4 — 평점 표기 `구글 평점 ★ X.Y` · Grab 출발 핀 조정(디폴트 자동 유지)
+   · 모든 평점 배지: `구글 평점 ★ X.Y` (리뷰 수 있으면 `(1,234)`) — aria-label 은 `구글 평점 X.Y` 유지
+   · Grab 호출: 짧은 탭 = 기존 자동 1탭 그대로 / 꾹 누르기(0.45초) · `📍 출발 핀 조정` = 무료 OSM 미니맵 시트
+   · 직접 지정 핀은 30분 지나면 자동 만료 · `자동으로`·`자동 복귀` = 즉시 해제
+   ================================================================ */
+/* 📍 goSheet: [Grab 호출] 옆 2차 버튼 [📍 출발 핀 조정] · 직접 지정 핀 상태 배지 + 작은 [자동 복귀] */
+.sheet.gosheet .gob.pin{font-size:calc(14px*min(var(--fs),1.2));background:#fff;border:1px solid #f2b48f;color:#7d2944;font-weight:800}
+.sheet.gosheet .gob.pin:active{background:#fff3ec}
+.sheet.gosheet .gopinst{color:#b84733}
+.sheet.gosheet .gorgact .gopinback{border-color:#f2b48f;background:#fff7f3;color:#9a4b18}
+/* 🚗 이동 배너 펼침 서랍(.trb) 맨 아래 [📍 출발 핀 조정] */
+.trw .trpinrow{display:flex;justify-content:flex-end;margin-top:6px}
+.trw .trpin{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:32px;padding:0 12px;border-radius:10px;
+ background:#fff;border:1px solid #f0c3d3;color:#7d2944;font:inherit;font-size:calc(12px*min(var(--fs),1.12));font-weight:800;
+ letter-spacing:-.2px;line-height:1.15;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.trw .trpin:active{background:#fbe4ea}
+/* 📍 Grab 출발 핀 조정 바텀 시트 — 외부 라이브러리 없이 OSM 타일을 직접 붙이는 경량 슬리피 맵 */
+.sheet.pinsheet .in{max-height:92vh;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.sheet.pinsheet .goh{margin-bottom:6px}
+.sheet.pinsheet .gpin-h{font-size:calc(12.5px*var(--fs));font-weight:700;color:#5b6472;line-height:1.4}
+.sheet.pinsheet .gpin-sum{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:5px;min-width:0}
+.sheet.pinsheet .gpin-dist{flex:1 1 auto;min-width:0;font-size:calc(13px*var(--fs));font-weight:800;color:#14161a;line-height:1.35;overflow-wrap:anywhere;word-break:keep-all}
+.sheet.pinsheet .gpin-me{flex:none;display:inline-flex;align-items:center;gap:3px;min-height:32px;padding:0 11px;border-radius:999px;border:1px solid #bfe3cb;background:#eaf7ef;color:#0b6a4c;font:inherit;font-size:calc(12.5px*min(var(--fs),1.15));font-weight:800;white-space:nowrap;cursor:pointer}
+.sheet.pinsheet .gpin-me:active{background:#d8eee0}
+.gpmap{position:relative;margin-top:8px;height:300px;border-radius:14px;overflow:hidden;background:#e6e9ec;border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.gpmap.drag{cursor:grabbing}
+.gptiles{position:absolute;left:50%;top:50%;width:0;height:0;will-change:transform}
+.gptiles img{position:absolute;display:block;width:256px;height:256px;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none;border:0}
+.gppin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);width:36px;height:46px;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.gpzoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:5px;z-index:2}
+.gpzoom button{width:36px;height:36px;border-radius:10px;border:1px solid #d5dbe4;background:#fff;color:#14161a;font:inherit;font-size:18px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.18);padding:0}
+.gpzoom button:active{background:#eef1f5}
+.gpattr{position:absolute;left:0;right:0;bottom:0;padding:1px 7px;background:rgba(255,255,255,.78);font-size:10px;font-weight:600;color:#4b5563;line-height:1.5;pointer-events:none}
+.gpcoord{margin-top:6px;font-family:'DM Sans','Pretendard',sans-serif;font-variant-numeric:tabular-nums;font-size:calc(12px*var(--fs));font-weight:700;color:#6b7280;text-align:center}
+.sheet.pinsheet .gpinbtns{margin-top:9px}
+.sheet.pinsheet .gob{font-size:calc(14.5px*min(var(--fs),1.2))}
+.sheet.pinsheet .gob.grab{background:#f6c3a4;border:1px solid #f2b48f;color:#4a2515;font-weight:700}
+.sheet.pinsheet .gob.grab:active{background:#f2b48f;border-color:#f2b48f}
+.sheet.pinsheet .gob.ghost{background:#f7f8fa;border:1px solid var(--line);color:#3b4250}
 
 </style>
 <script>
@@ -2002,6 +2042,11 @@ try{var _fsN=parseFloat(localStorage.getItem('bangkok_plan_font'));if(_fsN>=0.8&
   <div class="in" id="goOriginIn"></div>
 </div>
 
+<!-- 📍 Grab 출발 핀 조정 — 무료 OSM 미니맵(외부 라이브러리 0) · 디폴트는 자동(현재 위치) (v8.9.4) -->
+<div class="sheet gosheet pinsheet" id="grabPinSheet" data-noswipe>
+  <div class="in" id="grabPinIn"></div>
+</div>
+
 <!-- 🧭 효율 동선 `[N일차에 적용]` 확인 바텀시트 (v8.6 · 새로 채우기 / 기존 아래에 추가 / 취소) -->
 <div class="sheet dfill effsheet" id="effSheet" data-noswipe>
   <div class="in" id="effIn"></div>
@@ -2096,8 +2141,11 @@ DAYS.forEach(d => d.items.forEach(i => { if (i.star !== 1) DEFAULT_OFF.push(i.id
    basis '실제 결제 ฿800 (개인 · 삼성7056)'. 켤/끌 항목은 없음 — 예전 저장(사용자 추가 항목 bangkok_plan_added_v1)에
    남은 d2-manjai 의 커스텀 금액 cost 700 은 아래 v15 정리에서 800 으로 안전 보정한다
    · v16(2026-12-27): 2일차 23:20 숙소 복귀 (CJ ELAND · 2차)(d2-home-2320) 새 카드 — visited · solo · note 없음.
-   off 목록에 없으니 그대로 켜짐(MIG_ON 으로 한 번 켜 둔다) */
-const MIG_VER = 16;
+   off 목록에 없으니 그대로 켜짐(MIG_ON 으로 한 번 켜 둔다)
+   · v17(2026-12-28): 3일차(12/28 월) 실제 다녀온 곳 — 카르마카멧 센트럴월드점(18:06~20:03) · Health Land Spa & Massage Asoke
+   (헬스랜드 아속 · 20:16)을 `visited: true` + 실제 체류 시각으로 반영(CORR_ACTUAL · 골라넣기 카드에도 적용).
+   카드 note·영수증 번호·이동 경로는 넣지 않는다. 예전 저장에 이 두 카드의 손 시각(timeOv)이 걸려 있으면 지워 DATA 의 실제 시각이 보이게 한다 */
+const MIG_VER = 17;
 const MIG_OFF = [{ v: 1, id: 'd1-healthy' }, { v: 2, id: 'd1-sabai' },
                  { v: 3, id: 'd1-cafe-amazon-bigc-rama4' }, { v: 3, id: 'd1-cafe-amazon-rama4-3366' },
                  { v: 4, id: 'd1-cafe-amazon-thonglo' }, { v: 5, id: 'd1-bigc-ekkamai' },
@@ -2281,6 +2329,11 @@ try {
     delete state.orders[1]; delete state.orders[2];
     delete state.alts['d1-healthy'];
     Object.keys(state.timeOv).forEach(k => { if (/^(?:i:d[12]-|f:[12]:)/.test(k) || k.indexOf('d1-healthy') >= 0) delete state.timeOv[k]; });
+  }
+  /* 🔁 v17(2026-12-28): 3일차 실제 다녀온 곳(카르마카멧 18:06~20:03 · 헬스랜드 아속 20:16)은 DATA(CORR_ACTUAL)로 반영된다.
+     예전 저장에 이 두 카드의 손 시각(timeOv)이 걸려 있으면 지워 DATA 의 실제 시각이 그대로 보이게 한다 */
+  if ((raw.mig || 0) < 17) {
+    Object.keys(state.timeOv).forEach(k => { if (/카르마카멧센트럴월드점|healthlandspa&massageasoke/.test(k)) delete state.timeOv[k]; });
   }
 } catch (e) {}
 /* 🧭 가는 길 `+ 선택` 항목 — bangkok_plan_added_v1 에 따로 저장 */
@@ -3332,6 +3385,25 @@ function transitLinkHTML(a, b) {
    앱이 깔려 있으면 출발지 → 도착지가 미리 찍힌 호출 화면이 열리고, 없으면 스토어/웹으로 안내한다. */
 const GRAB_PICK_FRESH_MS = 10 * 60 * 1000;   /* GPS 신선도 — 10분 이내만 출발지 자동 채움 */
 const GRAB_PICK_RADIUS_M = 250;              /* 내 위치에서 이 거리 안의 매장만 출발지로 */
+/* 📍 v8.9.4 — Grab 출발 핀 직접 조정(디폴트는 기존 자동 유지). 저장 후 30분 지나면 자동 만료 · `자동으로` 누르면 즉시 해제 */
+const GRAB_PIN_TTL_MS = 30 * 60 * 1000;
+const LSGP = 'bkk_grab_pin_v1';
+let GRAB_PIN = null;
+try {
+  const gp = JSON.parse(localStorage.getItem(LSGP) || 'null');
+  if (gp && Array.isArray(gp.ll) && gp.ll.length === 2 && isFinite(gp.ll[0]) && isFinite(gp.ll[1])) {
+    GRAB_PIN = { ll: [Number(gp.ll[0]), Number(gp.ll[1])], at: Number(gp.at) || 0 };
+  }
+} catch (e) {}
+function grabPinRaw() { return (GRAB_PIN && GRAB_PIN.ll) ? GRAB_PIN : null; }
+function grabPinValid() { return !!(GRAB_PIN && GRAB_PIN.ll && GRAB_PIN.at > 0 && (Date.now() - GRAB_PIN.at) < GRAB_PIN_TTL_MS); }
+function grabPin() { return grabPinValid() ? GRAB_PIN : null; }
+function grabPinSave(ll) {
+  if (!Array.isArray(ll) || ll.length !== 2 || !isFinite(ll[0]) || !isFinite(ll[1])) return;
+  GRAB_PIN = { ll: [Number(ll[0]), Number(ll[1])], at: Date.now() };
+  try { localStorage.setItem(LSGP, JSON.stringify(GRAB_PIN)); } catch (e) {}
+}
+function grabPinClear() { GRAB_PIN = null; try { localStorage.removeItem(LSGP); } catch (e) {} }
 function grabHasLatin(s) { return /[A-Za-z\u00C0-\u024F]/.test(String(s == null ? '' : s)); }
 function grabHasHangul(s) { return /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]/.test(String(s == null ? '' : s)); }
 function grabHasThai(s) { return /[\u0E00-\u0E7F]/.test(String(s == null ? '' : s)); }
@@ -3402,6 +3474,11 @@ function grabPickCands() {
 /* 지금 그랩 출발지로 쓸 수 있는 GPS 매칭 — PICKST.geo가 있고 GO.at이 10분 이내이며 250m 안에 후보가 있을 때만.
    250m 밖이거나 위치가 없거나 오래됐으면 null → pickUp* 미첨부(그랩 자체 live GPS 폴백). */
 function grabPickup() {
+  if (grabPinValid()) {
+    /* v8.9.4 — 직접 지정 핀: 좌표만 넘기고 label 은 비워 pickUpAddress 를 생략(앱이 옛 건물명으로 되돌리지 않게) */
+    const p = GRAB_PIN.ll;
+    return { ll: [p[0], p[1]], raw: '직접 지정 핀', label: '', short: '지정 핀', m: 0, manual: true };
+  }
   const g = PICKST.geo;
   if (!g || g.length !== 2 || !isFinite(g[0]) || !isFinite(g[1])) return null;
   if (!(GO.at > 0) || (Date.now() - GO.at) > GRAB_PICK_FRESH_MS) return null;
@@ -3423,6 +3500,7 @@ function grabPickShort(pk) {
 }
 function grabPickTitle() {
   const pk = grabPickup();
+  if (pk && pk.manual) return '직접 지정 핀 → ';
   return pk ? ((pk.label || pk.raw) + ' → ') : '현재 위치 → ';
 }
 function grabEdge(o) { return grabPickTitle() + '도착: ' + ((o && o.name) || ''); }
@@ -3448,6 +3526,28 @@ function grabURL(dest) {
   const inner = 'grab://open?' + parts.join('&');
   return 'https://grab.onelink.me/2695613898?af_dp=' + encodeURIComponent(inner);
 }
+/* 📍 v8.9.4 — 핀 시트 라이브 미리보기용 그랩 딥링크: 저장 전 현재 핀 좌표로 생성하고 pickUpAddress 는 생략한다 */
+function grabURLPinAt(dest, ll) {
+  const parts = [];
+  const lb = dest && dest.ll;
+  if (lb && lb.length === 2) {
+    parts.push('dropOffLatitude=' + lb[0], 'dropOffLongitude=' + lb[1]);
+    const dl = (dest.label != null) ? dest.label : grabLabel(dest.name);
+    if (dl) parts.push('dropOffAddress=' + encodeURIComponent(dl));
+  }
+  parts.push('pickUpLatitude=' + ll[0], 'pickUpLongitude=' + ll[1]);
+  parts.push('screenType=BOOKING');
+  return 'https://grab.onelink.me/2695613898?af_dp=' + encodeURIComponent('grab://open?' + parts.join('&'));
+}
+/* 📍 v8.9.4 — [📍 출발 핀 조정] 버튼 — 도착지 이름·좌표·그랩 주소 라벨을 data-* 로 실어 어느 탭에서든 같은 시트를 연다 */
+function grabPinBtnHTML(o, cls) {
+  const ll = llOf(o);
+  if (!ll) return '';
+  const nm = String((o && o.name) || '');
+  return '<button type="button" class="' + (cls || 'trpin') + '" data-gpinopen="1" data-gpinto="' + esc(nm) +
+    '" data-gpinll="' + ll[0] + ',' + ll[1] + '" data-gpinaddr="' + esc(grabLabel(o)) + '" aria-label="' +
+    esc((nm || '도착지') + ' Grab 출발 핀 조정') + '">📍 출발 핀 조정</button>';
+}
 function grabLinkHTML(a, b) {
   const la = llOf(a && a.o), lb = llOf(b && b.o);
   if (la && lb && kmBetween(la, lb) < 0.03) return '';        /* 대중교통 링크와 같은 조건 — 같은 자리(0m)에는 달지 않는다 */
@@ -3465,7 +3565,9 @@ function hailRowHTML(a, b) {
 function travelActsHTML(a, b) {
   const tr = transitLinkHTML(a, b), gr = grabLinkHTML(a, b);
   if (!tr && !gr) return '';
-  return '<div class="trl' + (tr && gr ? ' two' : '') + '">' + tr + gr + '</div>';
+  const pb = (b && b.o) ? grabPinBtnHTML(b.o, 'trpin') : '';
+  return '<div class="trl' + (tr && gr ? ' two' : '') + '">' + tr + gr + '</div>' +
+    (pb ? '<div class="trpinrow">' + pb + '</div>' : '');
 }
 /* 🚗 이동 배너 접힘/펼침 — 접힘: `N분 거리 (오토바이 · ฿…)` + 살구색 `길찾기 · Grab ▾` 버튼, 펼침: 대중교통·Grab 호출 */
 function trKeyOf(d, kind, id) { return d.n + ':' + kind + ':' + (id || ''); }
@@ -3545,7 +3647,8 @@ function homeReturnHTML(e, d) {
       '<a class="trg" href="' + esc(gmap) + '" target="_blank" rel="noopener" data-hretmap="1" data-from="' + esc(nm) +
         '" data-to="' + esc(to) + '" aria-label="' + esc('숙소(CJ ELAND)까지 구글 지도 길찾기: ' + nm + ' → ' + to) + '">' +
         '<span class="trgm">구글지도</span></a>' +
-      grabLinkHTML(e, HOME_RETURN) + '</div>';
+      grabLinkHTML(e, HOME_RETURN) + '</div>' +
+      '<div class="trpinrow">' + grabPinBtnHTML(HOME_RETURN.o, 'trpin') + '</div>';
   return trWrapHTML(trKeyOf(d, 'r', o.id || pkn(o.name)), 'home hret',
     (t ? pilHTML(t, bikeRealFor(d, e, 'ret')) : '<span class="pil" data-nokrw>숙소 귀가</span>'), acts, ' data-hret="1"');
 }
@@ -4156,7 +4259,7 @@ function ratePillHTML(o) {
   const n = parseFloat(m[1]);
   if (!isFinite(n) || n <= 0) return '';
   const rv = Number(o && o.reviews);
-  return '<span class="rl rl-rate" aria-label="구글 평점 ' + n.toFixed(1) + '">구글 ★ ' + n.toFixed(1) + (rv > 0 ? ' (' + rv.toLocaleString('en-US') + ')' : '') + '</span>';
+  return '<span class="rl rl-rate" aria-label="구글 평점 ' + n.toFixed(1) + '">구글 평점 ★ ' + n.toFixed(1) + (rv > 0 ? ' (' + rv.toLocaleString('en-US') + ')' : '') + '</span>';
 }
 function roleChip(o, at, dn, tap) {
   const r = roleOf(o, at, dn);
@@ -4784,6 +4887,19 @@ function corrCostFor(plan, c) {
   if (c) return corrParsePriceCost(c.price || '');
   return 0;
 }
+/* ✅ v8.9.4 — 3일차(12/28 월) 실제 다녀온 곳과 체류 시각. 골라넣기(corrAdds) 카드라도 DATA에 적은 실제 시각·다녀옴이 그대로 보이게 한다
+   · 카르마카멧 센트럴월드점: 체류 `18:06~20:03` (왼쪽 시각 칸 2줄 `18:06` / `~20:03`)
+   · Health Land Spa & Massage Asoke (헬스랜드 아속): `20:16` (출발 시각 미확인 → 도착 시각만)
+   · 카드 note·영수증 번호·이동 경로는 넣지 않는다 · 2일차 d2-healthland_asok(미방문 예정) 데이터는 그대로 둔다 */
+const CORR_ACTUAL = {
+  '카르마카멧센트럴월드점': { t: '18:06~20:03', visited: true },
+  'healthlandspa&massageasoke(헬스랜드아속)': { t: '20:16', visited: true }
+};
+function corrActualOf(a) {
+  if (!a) return null;
+  const k = String(a.key || '');
+  return CORR_ACTUAL[k] || CORR_ACTUAL[pkn(k)] || null;
+}
 function corrSource(a) {
   return {
     plan: (a && a.pid && byId[a.pid]) ? byId[a.pid] : null,
@@ -4862,6 +4978,9 @@ function corrItem(a) {
   base.corr = 1;
   base.star = 0;
   base.t = '99:99';
+  /* ✅ v8.9.4 — 3일차 실제 다녀온 골라넣기 카드: DATA(CORR_ACTUAL)의 실제 체류 시각·다녀옴을 그대로 싣는다 */
+  const av = corrActualOf(a);
+  if (av) { if (av.t) base.t = av.t; if (av.visited) base.visited = true; }
   base.dur = (Number(a.dur) > 0) ? Number(a.dur) : corrDurFor(base.catk);
   delete base.fixedTime;
   if (a.cost != null && isFinite(Number(a.cost))) base.cost = Number(a.cost);
@@ -5035,6 +5154,9 @@ function corrDepartAt(e, st) {
   }
   const fm = confMin(o);
   if (fm != null) return fm + corrStay(e);
+  /* v8.9.4 — 체류 범위(`18:06~20:03`)는 시작 시각이 그 카드 시각이면 끝 시각을 출발 시각으로 */
+  const rg = pkTimeRange(o.t);
+  if (rg) { const s0 = toMin(rg.s), e0 = toMin(rg.e); if (s0 != null && e0 != null && e0 > s0 && (st == null || st === s0)) return e0; }
   return (st == null ? 0 : st) + corrStay(e);
 }
 function addCorrWarn(e, mins, st, bo, isBooking) {
@@ -5078,7 +5200,10 @@ function corrScheduleList(d, list) {
     }
     if (isCorr) {
       let start;
+      /* v8.9.4 — 실제 다녀온 골라넣기 카드(o.t: '18:06~20:03' · '20:16')는 그 시각에 고정한다 ('99:99' 는 자동) */
+      const act = toMin(e.o && e.o.t != null ? e.o.t : '');
       if (pin != null) start = pin;
+      else if (act != null && act < 6000) start = act;
       else if (!prev) start = floor;
       else start = ceil5(corrDepartAt(prev, prev.rm) + travelExtra(prev, e));
       if (start < floor) start = floor;
@@ -5863,20 +5988,27 @@ function goOriginDesc(origin) {
 function goSheetHTML() {
   const e = goTarget ? findEntry(goTarget.day, goTarget.key) : null;
   if (!e) return '';
-  const o = e.o, lb = llOf(o), origin = goOrigin();
+  const o = e.o, lb = llOf(o), origin = goOrigin(), pin = grabPin();
   const area = areaOf(o);
-  const est = (origin && lb) ? goEst(o, origin) : null;
+  const est = ((pin || origin) && lb) ? goEst(o, pin ? { kind: 'pin', ll: pin.ll } : origin) : null;
   let h = '<div class="goh"><div class="gohi"><div class="gon">' + esc(o.name) + '</div>' +
     (area ? '<div class="goa"><span class="rb">📍 ' + esc(area) + '</span></div>' : '') + '</div>' +
     '<button type="button" class="gox" data-goclose="1" aria-label="닫기">✕</button></div>';
   h += '<div class="gorg"><div class="gorgl">';
-  if (GO.busy && !origin) h += '<span class="goch"><b>위치 확인 중…</b></span>';
+  if (pin) {
+    /* v8.9.4 — 직접 지정 핀 적용 중이면 시트 상단 출발 표시줄에 상태 + 작은 [자동 복귀] */
+    h += '<span class="goch gopinst"><b>📍 직접 지정 핀</b></span>';
+    if (est) h += ' · <span class="goch">약 <b>' + esc(pkDistTxt(est.km).d) + '</b></span> · <span class="goch">🚗 그랩 약 <b>' + est.m +
+      '분</b> · ' + esc(rng(est.fare)) + '</span>';
+  } else if (GO.busy && !origin) h += '<span class="goch"><b>위치 확인 중…</b></span>';
   else if (origin) {
     h += '<span class="goch"><b>' + esc(goOriginDesc(origin)) + '</b></span>';
     if (est) h += ' · <span class="goch">약 <b>' + esc(pkDistTxt(est.km).d) + '</b></span> · <span class="goch">🚗 그랩 약 <b>' + est.m +
       '분</b> · ' + esc(rng(est.fare)) + '</span>';
   } else h += '<span class="goch">현재 위치 자동 사용</span>';
-  h += '</div><div class="gorgact"><button type="button" data-gozones="1" aria-expanded="' + (GO_ZONES_OPEN ? 'true' : 'false') + '">권역 선택 ' +
+  h += '</div><div class="gorgact">';
+  if (pin) h += '<button type="button" class="gopinback" data-gpinauto="1" aria-label="그랩 출발을 자동 위치로 되돌리기">자동 복귀</button>';
+  h += '<button type="button" data-gozones="1" aria-expanded="' + (GO_ZONES_OPEN ? 'true' : 'false') + '">권역 선택 ' +
     (GO_ZONES_OPEN ? '▴' : '▾') + '</button></div>';
   h += '<div class="gozones"' + (GO_ZONES_OPEN ? '' : ' hidden') + '>' + goZoneChipsHTML(origin) + '</div>';
   h += '</div>';
@@ -5890,7 +6022,8 @@ function goSheetHTML() {
     const gUrl = grabURL(e);
     h += '<div class="goacts">' +
       '<div class="gorow" data-gorow="hail">' +
-        '<a class="gob grab" href="' + esc(gUrl) + '" target="_blank" rel="noopener" data-gograb="1"' + grabAria(o) + '><span class="grbm">Grab 호출</span></a>' +
+        '<a class="gob grab" href="' + esc(gUrl) + '" target="_blank" rel="noopener" data-gograb="1" data-to="' + esc(o.name) + '"' + grabAria(o) + '><span class="grbm">Grab 호출</span></a>' +
+        grabPinBtnHTML(o, 'gob pin') +
       '</div>' +
       '<div class="gorow" data-gorow="map">' +
         '<a class="gob gm" href="' + esc(gDrive) + '" target="_blank" rel="noopener" data-gomap="drive" aria-label="' +
@@ -5996,6 +6129,165 @@ function goClear() {
   renderKeepScroll();
   refreshGoSheet();
   toast('위치 해제');
+}
+
+/* ====================================================================
+   📍 v8.9.4 — Grab 출발 핀 조정 바텀 시트 (디폴트는 기존 자동 · 핀은 30분 만료)
+   · 외부 라이브러리 없이 OSM 타일(tile.openstreetmap.org)을 직접 붙이는 경량 슬리피 맵 — CDN 장애·유료 API 0
+   · 중앙 고정 코랄 핀 = 출발지. 터치/마우스 드래그 · +/- 줌(기본 17) · ◎ 내 위치 점프
+   · [자동으로] = 커스텀 핀 즉시 해제 / [이 핀으로 Grab 호출] = 핀 저장 → 그랩 딥링크(좌표만, pickUpAddress 생략)
+   ==================================================================== */
+const grabPinSheetEl = document.getElementById('grabPinSheet');
+const grabPinInEl = document.getElementById('grabPinIn');
+const GP_HOME = [13.7157644, 100.5763371];   /* 방콕 숙소 CJ ELAND — 위치가 전혀 없을 때 마지막 초기 중심 */
+const GPIN = { dest: null, center: GP_HOME.slice(), z: 17, drag: null };
+const GP_ZMIN = 14, GP_ZMAX = 19, GP_TILE = 256;
+function gpWorld(lat, lng, z) {
+  const s = GP_TILE * Math.pow(2, z), la = lat * Math.PI / 180;
+  return { x: (lng + 180) / 360 * s, y: (1 - Math.log(Math.tan(la) + 1 / Math.cos(la)) / Math.PI) / 2 * s };
+}
+function gpLatLng(wx, wy, z) {
+  const s = GP_TILE * Math.pow(2, z);
+  const lng = wx / s * 360 - 180;
+  const n = Math.PI - 2 * Math.PI * wy / s;
+  let lat = 180 / Math.PI * Math.atan((Math.exp(n) - Math.exp(-n)) / 2);
+  lat = Math.max(-85, Math.min(85, lat));
+  return [lat, lng];
+}
+function grabPinInitCenter() {
+  /* ① 저장된 핀(만료 여부 무관 — 시트를 다시 열면 지난 핀 자리에서 이어 조정) → ② 최신 GPS(PICKST.geo) → ③ 자동 매칭 grabPickup() → ④ 숙소 CJ ELAND */
+  const raw = grabPinRaw(); if (raw) return raw.ll.slice();
+  const g = PICKST.geo; if (g && g.length === 2 && isFinite(g[0]) && isFinite(g[1])) return [Number(g[0]), Number(g[1])];
+  const pk = grabPickup(); if (pk && pk.ll) return pk.ll.slice();
+  return GP_HOME.slice();
+}
+function pinDestFromO(o) {
+  const ll = llOf(o); if (!ll) return null;
+  return { name: String((o && o.name) || ''), ll: [ll[0], ll[1]], label: grabLabel(o) };
+}
+function pinDestFromBtn(btn) {
+  const v = String(btn.getAttribute('data-gpinll') || '').split(',');
+  const la = parseFloat(v[0]), lo = parseFloat(v[1]);
+  if (!isFinite(la) || !isFinite(lo)) return null;
+  return { name: btn.getAttribute('data-gpinto') || '', ll: [la, lo], label: btn.getAttribute('data-gpinaddr') || '' };
+}
+function grabPinSheetHTML() {
+  const d = GPIN.dest;
+  let h = '<div class="goh"><div class="gohi"><div class="gon">📍 Grab 출발 핀 조정</div></div>' +
+    '<button type="button" class="gox" data-gpinclose="1" aria-label="닫기">✕</button></div>';
+  h += '<div class="gpin-h">지도를 움직여 탈 곳을 핀에 맞춰 주세요</div>';
+  h += '<div class="gpin-sum"><span class="gpin-dist" id="gpDist"></span>' +
+    '<button type="button" class="gpin-me" data-gpinmyloc="1" aria-label="현재 내 위치로 이동">◎ 내 위치</button></div>';
+  h += '<div class="gpmap" id="gpMap">' +
+    '<div class="gptiles" id="gpTiles"></div>' +
+    '<div class="gppin" aria-hidden="true"><svg width="36" height="46" viewBox="0 0 36 46"><path d="M18 2C9.7 2 3 8.6 3 16.8 3 27.6 18 44 18 44s15-16.4 15-27.2C33 8.6 26.3 2 18 2z" fill="#e86f5a" stroke="#fff" stroke-width="2.6"/><circle cx="18" cy="16.6" r="5.6" fill="#fff"/></svg></div>' +
+    '<div class="gpzoom"><button type="button" data-gpinzoom="1" aria-label="확대">＋</button><button type="button" data-gpinzoom="-1" aria-label="축소">－</button></div>' +
+    '<div class="gpattr">© OpenStreetMap contributors</div></div>';
+  h += '<div class="gpcoord" id="gpCoord"></div>';
+  h += '<div class="gorow gpinbtns">' +
+    '<button type="button" class="gob ghost" data-gpinauto="1">자동으로</button>' +
+    (d ? '<a class="gob grab" id="gpinGrab" data-gpingrab="1" href="' + esc(grabURLPinAt(d, GPIN.center)) + '" target="_blank" rel="noopener"><span class="grbm">이 핀으로 Grab 호출</span></a>'
+       : '<button type="button" class="gob grab" data-gpinsave="1"><span class="grbm">이 핀 저장</span></button>') +
+    '</div>';
+  return h;
+}
+function gpBuildTiles() {
+  const tiles = document.getElementById('gpTiles'); if (!tiles) return;
+  const z = GPIN.z, w = gpWorld(GPIN.center[0], GPIN.center[1], z);
+  const tx = Math.floor(w.x / GP_TILE), ty = Math.floor(w.y / GP_TILE);
+  const fx = w.x - tx * GP_TILE, fy = w.y - ty * GP_TILE;
+  const max = Math.pow(2, z);
+  let h = '';
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+    const y = ty + dy; if (y < 0 || y >= max) continue;
+    const x = ((tx + dx) % max + max) % max;
+    h += '<img src="https://tile.openstreetmap.org/' + z + '/' + x + '/' + y + '.png" alt="" draggable="false" style="left:' + (dx * GP_TILE - fx) + 'px;top:' + (dy * GP_TILE - fy) + 'px">';
+  }
+  tiles.innerHTML = h; tiles.style.transform = '';
+}
+function gpUpdateReadout() {
+  const ll = GPIN.center, d = GPIN.dest;
+  const ce = document.getElementById('gpCoord');
+  if (ce) ce.textContent = ll[0].toFixed(5) + ', ' + ll[1].toFixed(5);
+  const de = document.getElementById('gpDist');
+  if (de) de.textContent = d ? ('목적지: ' + (d.name || '도착지') + ' · ' + pkDistTxt(kmBetween(ll, d.ll)).d) : '목적지 없음 · 핀 위치만 저장해요';
+  const ga = document.getElementById('gpinGrab');
+  if (ga && d) ga.setAttribute('href', grabURLPinAt(d, ll));
+}
+function gpBindMap() {
+  const map = document.getElementById('gpMap'); if (!map) return;
+  const tiles = document.getElementById('gpTiles');
+  map.addEventListener('pointerdown', function (ev) {
+    if (ev.target && ev.target.closest && ev.target.closest('.gpzoom')) return;
+    if (GPIN.drag) return;
+    GPIN.drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, sx: ev.clientX, sy: ev.clientY, moved: false, w: gpWorld(GPIN.center[0], GPIN.center[1], GPIN.z) };
+    try { map.setPointerCapture(ev.pointerId); } catch (e) {}
+    map.classList.add('drag');
+    ev.preventDefault();
+  });
+  map.addEventListener('pointermove', function (ev) {
+    const d = GPIN.drag; if (!d || d.id !== ev.pointerId) return;
+    const dx = ev.clientX - d.x, dy = ev.clientY - d.y;
+    if (Math.abs(ev.clientX - d.sx) > 3 || Math.abs(ev.clientY - d.sy) > 3) d.moved = true;
+    if (tiles) tiles.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    GPIN.center = gpLatLng(d.w.x - dx, d.w.y - dy, GPIN.z);
+    gpUpdateReadout();
+    ev.preventDefault();
+  });
+  function gpEnd(ev) {
+    const d = GPIN.drag; if (!d || d.id !== ev.pointerId) return;
+    GPIN.drag = null; map.classList.remove('drag');
+    if (d.moved) GPIN.center = gpLatLng(d.w.x - (ev.clientX - d.x), d.w.y - (ev.clientY - d.y), GPIN.z);
+    gpBuildTiles(); gpUpdateReadout();
+  }
+  map.addEventListener('pointerup', gpEnd);
+  map.addEventListener('pointercancel', gpEnd);
+  map.addEventListener('wheel', function (ev) { ev.preventDefault(); gpZoomBy(ev.deltaY < 0 ? 1 : -1); }, { passive: false });
+}
+function gpZoomBy(n) {
+  if (!n) return;
+  GPIN.z = Math.max(GP_ZMIN, Math.min(GP_ZMAX, GPIN.z + n));
+  gpBuildTiles();
+}
+function gpSetCenter(ll) {
+  if (!Array.isArray(ll) || ll.length !== 2 || !isFinite(ll[0]) || !isFinite(ll[1])) return;
+  GPIN.center = [Number(ll[0]), Number(ll[1])];
+  gpBuildTiles(); gpUpdateReadout();
+}
+function refreshGrabPinSheet() {
+  if (!grabPinSheetEl || !grabPinSheetEl.classList.contains('on')) return;
+  grabPinInEl.innerHTML = grabPinSheetHTML();
+  gpBindMap(); gpBuildTiles(); gpUpdateReadout();
+}
+function openGrabPinSheet(dest) {
+  if (!grabPinSheetEl) return;
+  GPIN.dest = dest || null;
+  GPIN.center = grabPinInitCenter();
+  GPIN.z = 17;
+  GPIN.drag = null;
+  grabPinSheetEl.classList.add('on');
+  refreshGrabPinSheet();
+}
+function closeGrabPinSheet() {
+  if (grabPinSheetEl) grabPinSheetEl.classList.remove('on');
+  GPIN.drag = null;
+}
+function gpJumpMyLocation() {
+  if (!navigator.geolocation) { toast('이 기기에서 위치를 쓸 수 없어요'); return; }
+  try {
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      const ll = [Number(pos.coords.latitude), Number(pos.coords.longitude)];
+      if (isFinite(ll[0]) && isFinite(ll[1])) { gpSetCenter(ll); toast('📍 내 위치로 옮겼어요'); }
+      else toast('위치를 못 찾았어요');
+    }, function () { toast('위치를 못 찾았어요'); }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
+  } catch (e) { toast('위치를 못 찾았어요'); }
+}
+/* 핀 저장·해제 뒤 화면의 모든 Grab 링크(href·aria)와 goSheet 를 새 핀 기준으로 다시 그린다 */
+function refreshAfterGrabPin() {
+  try { if (PICKST.view === 'plan') renderKeepScroll(); else render(); } catch (e) {}
+  refreshGoSheet();
+  if (goOriginSheetEl && goOriginSheetEl.classList.contains('on')) refreshGoOriginSheet();
+  refreshGoChip();
 }
 
 /* ---------- 이름·가격·메뉴 정리 ---------- */
@@ -7442,7 +7734,7 @@ function pkCardRateHTML(r) {
   if (!(r && r.rate)) return '';
   const rate = String(r.rate);
   const m = rate.match(/(\d+(?:\.\d+)?)/);
-  return '<span class="pkrate"' + (m ? ' aria-label="구글 평점 ' + m[1] + '"' : '') + '>구글 ★ ' + esc(rate) + '</span>';
+  return '<span class="pkrate"' + (m ? ' aria-label="구글 평점 ' + m[1] + '"' : '') + '>구글 평점 ★ ' + esc(rate) + '</span>';
 }
 /* 📍 제목 바로 아래 알약 배너 — 내 일정(ploc)과 같은 문법: [📍 통로] [2.2km] [🛵 7분] (1km 미만 [도보 N분]) */
 function pkCardLocHTML(r, km) {
@@ -7498,7 +7790,7 @@ function pkCardActsHTML(r) {
 /* ★ 별점 · 거리 · 분 (1km 미만 도보 N분 · 그 이상 🛵 N분) */
 function pkCardMetaHTML(r, km) {
   let meta = '';
-  if (r.rate) { const rm0 = String(r.rate).match(/(\d+(?:\.\d+)?)/); meta += '<span class="pkrate"' + (rm0 ? ' aria-label="구글 평점 ' + rm0[1] + '"' : '') + '>구글 ★ ' + esc(r.rate) + '</span>'; }
+  if (r.rate) { const rm0 = String(r.rate).match(/(\d+(?:\.\d+)?)/); meta += '<span class="pkrate"' + (rm0 ? ' aria-label="구글 평점 ' + rm0[1] + '"' : '') + '>구글 평점 ★ ' + esc(r.rate) + '</span>'; }
   if (km != null && isFinite(km)) {
     const dt = pkDistTxt(km);
     const minTxt = (km < 1) ? ('도보 ' + dt.w + '분') : ('🛵 ' + bikeMinByKm(km) + '분');
@@ -7855,7 +8147,7 @@ function pkGoogleCardHTML(pl, i) {
   }
   h += '</a>';
   h += '<div class="pkubar"><div class="pkmeta">' +
-    (pl.rating ? '<span class="pkrate" aria-label="구글 평점 ' + Number(pl.rating).toFixed(1) + '">구글 ★ ' + Number(pl.rating).toFixed(1) + (pl.reviews ? ' (' + Number(pl.reviews).toLocaleString('en-US') + ')' : '') + '</span>' : '') +
+    (pl.rating ? '<span class="pkrate" aria-label="구글 평점 ' + Number(pl.rating).toFixed(1) + '">구글 평점 ★ ' + Number(pl.rating).toFixed(1) + (pl.reviews ? ' (' + Number(pl.reviews).toLocaleString('en-US') + ')' : '') + '</span>' : '') +
     '</div><div class="pkacts"><a class="pkugrab" href="' + esc(grabURL({ o: grabO })) + '" target="_blank" rel="noopener" data-pkgrab="1" data-to="' + esc(nm) + '"><span class="grbm">Grab 호출</span></a></div></div>';
   h += '<div class="pkaddrow"><div class="pkaddslot">' + pkDaySelHTML(day) + '<button type="button" class="pkaddb" data-gadd="' + i + '" data-gnm="' + esc(nm) + '" aria-label="' + esc(nm + ' ' + lab + '에 넣기') + '">＋ ' + esc(lab) + '에 넣기</button></div></div>';
   h += '</div></div>';
@@ -8133,7 +8425,7 @@ function pkGeoNearCardHTML(pl, i) {
   h += '<div class="gnc1"><span class="gnnm">' + esc(nm) + '</span>' +
     (pl.open_now === true ? '<span class="gpbadge on">영업 중</span>' : (pl.open_now === false ? '<span class="gpbadge off">영업 종료</span>' : '')) + '</div>';
   const bits = [];
-  if (pl.rating) bits.push('<span class="pkrate" aria-label="구글 평점 ' + Number(pl.rating).toFixed(1) + '">구글 ★ ' + Number(pl.rating).toFixed(1) + (pl.reviews ? ' (' + Number(pl.reviews).toLocaleString('en-US') + ')' : '') + '</span>');
+  if (pl.rating) bits.push('<span class="pkrate" aria-label="구글 평점 ' + Number(pl.rating).toFixed(1) + '">구글 평점 ★ ' + Number(pl.rating).toFixed(1) + (pl.reviews ? ' (' + Number(pl.reviews).toLocaleString('en-US') + ')' : '') + '</span>');
   if (pl.hours) bits.push('<span>🕒 ' + esc(pl.hours) + '</span>');
   if (km != null) { const dt = pkDistTxt(km); bits.push('<span>' + esc(dt.d) + ' · ' + esc(km < 1 ? ('도보 ' + dt.w + '분') : ('🛵 ' + bikeMinByKm(km) + '분')) + '</span>'); }
   if (bits.length) h += '<div class="gnrow">' + bits.join('') + '</div>';
@@ -8961,7 +9253,7 @@ function pkLpDown(e) {
   const tgt = e.target;
   const card = tgt && tgt.closest ? tgt.closest('.pkw2[data-pklp]') : null;
   if (!card) return;
-  if (tgt.closest('.pkgt, .pkg, .pkacts, .pkca, button, a.pkugrab, a.pkubook, input, select')) return;
+  if (tgt.closest('.pkgt, .pkg, .pkacts, .pkca, button, a.pkugrab, a.pkbr-grab, a.trgrab, a.rc-grab, a.gob, a.pkubook, input, select')) return;
   pkLpEnd();
   const key = card.getAttribute('data-pklp');
   if (!key || !PICK_BY[key]) return;
@@ -8992,6 +9284,59 @@ document.addEventListener('contextmenu', function (e) {
 document.addEventListener('click', function (e) {
   if (PKLP.fired && Date.now() - PKLP.at < 800) { PKLP.fired = false; e.preventDefault(); e.stopPropagation(); return; }
   PKLP.fired = false;
+}, true);
+/* 📍 v8.9.4 — Grab 호출 버튼 꾹 누르기(0.45초) → 출발 핀 조정 시트 (짧은 탭은 지금처럼 즉시 Grab 호출)
+   대상: 이동 배너 .trgrab · 골라보기/옵션 .pkugrab · 다른 지점 .pkbr-grab · 효율 동선 .rc-grab · goSheet .gob.grab · 내 일정 [🛵 N분] 알약 a.godist.godur */
+const GRAB_LP = { timer: 0, el: null, x: 0, y: 0, fired: false, at: 0 };
+const GRAB_LP_SEL = '.trgrab, .pkugrab, .pkbr-grab, .rc-grab, .gob.grab, a.godist.godur';
+function grabLpEnd() { if (GRAB_LP.timer) { clearTimeout(GRAB_LP.timer); GRAB_LP.timer = 0; } GRAB_LP.el = null; }
+function grabDestFromHref(a) {
+  let href = '';
+  try { href = a && a.getAttribute ? (a.getAttribute('href') || '') : ''; } catch (e) {}
+  let inner = '';
+  try { const u = new URL(href, location.href); inner = u.searchParams.get('af_dp') || ''; } catch (e) {}
+  const q = {};
+  const qi = inner.indexOf('?');
+  if (qi >= 0) inner.slice(qi + 1).split('&').forEach(function (kv) {
+    const i = kv.indexOf('='); if (i > 0) q[kv.slice(0, i)] = kv.slice(i + 1);
+  });
+  const la = parseFloat(q.dropOffLatitude), lo = parseFloat(q.dropOffLongitude);
+  if (!isFinite(la) || !isFinite(lo)) return null;
+  let addr = '';
+  try { addr = q.dropOffAddress ? decodeURIComponent(q.dropOffAddress) : ''; } catch (e) { addr = q.dropOffAddress || ''; }
+  const nm = ((a && a.getAttribute && a.getAttribute('data-to')) || '').trim() || addr || '도착지';
+  return { name: nm, ll: [la, lo], label: addr };
+}
+document.addEventListener('pointerdown', function (e) {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  const a = e.target && e.target.closest ? e.target.closest(GRAB_LP_SEL) : null;
+  if (!a) return;
+  grabLpEnd();
+  GRAB_LP.el = a; GRAB_LP.x = e.clientX; GRAB_LP.y = e.clientY; GRAB_LP.fired = false;
+  GRAB_LP.timer = setTimeout(function () {
+    GRAB_LP.timer = 0;
+    const el = GRAB_LP.el; GRAB_LP.el = null;
+    if (!el) return;
+    GRAB_LP.fired = true; GRAB_LP.at = Date.now();
+    try { if (navigator.vibrate) navigator.vibrate(15); } catch (er) {}
+    const d = grabDestFromHref(el);
+    if (d) openGrabPinSheet(d);
+  }, 450);
+}, true);
+document.addEventListener('pointermove', function (e) {
+  if (!GRAB_LP.timer) return;
+  if (Math.abs(e.clientX - GRAB_LP.x) > 10 || Math.abs(e.clientY - GRAB_LP.y) > 10) grabLpEnd();
+}, true);
+document.addEventListener('pointerup', function () { grabLpEnd(); }, true);
+document.addEventListener('pointercancel', function () { grabLpEnd(); }, true);
+window.addEventListener('scroll', function () { grabLpEnd(); }, { passive: true, capture: true });
+/* 꾹 눌러 시트를 연 직후의 클릭은 Grab 링크로 나가지 않게 막는다 (짧은 탭은 그대로 통과) */
+document.addEventListener('click', function (e) {
+  if (GRAB_LP.fired && Date.now() - GRAB_LP.at < 900) {
+    GRAB_LP.fired = false;
+    if (e.target && e.target.closest && e.target.closest(GRAB_LP_SEL)) { e.preventDefault(); e.stopPropagation(); return; }
+  }
+  GRAB_LP.fired = false;
 }, true);
 /* 사진을 못 읽으면 그 장만 빼고, 남는 사진이 없으면 사진 칸을 통째로 뺀다(깨진 이미지·빈 칸 방지) */
 document.addEventListener('error', function (e) {
@@ -9186,7 +9531,7 @@ function silentGeoRefresh(force) {
 }
 document.addEventListener('click', function (e) {
   const g = e.target && e.target.closest ? e.target.closest('[data-grab],[data-pkgrab],[data-rcgrab],[data-gograb]') : null;
-  if (g) silentGeoRefresh(true);
+  if (g && !(typeof GRAB_LP !== 'undefined' && GRAB_LP.fired)) silentGeoRefresh(true);
 }, true);
 
 
@@ -9657,7 +10002,7 @@ function recStopHTML(s, k) {
   const arn = pkAreaName(r);
   h += '<div class="rc-s1"><span class="rc-num">' + (k + 1) + '</span>' +
     '<a class="rc-nm" href="' + esc(r.map) + '" target="_blank" rel="noopener">' + esc(pickDisplayName(r.name)) + '</a>' +
-    (r.rate ? '<span class="rc-rt"' + (/\d/.test(String(r.rate)) ? ' aria-label="구글 평점 ' + esc(String(r.rate).match(/(\d+(?:\.\d+)?)/)[1]) + '"' : '') + '>구글 ★ ' + esc(r.rate) + '</span>' : '') +
+    (r.rate ? '<span class="rc-rt"' + (/\d/.test(String(r.rate)) ? ' aria-label="구글 평점 ' + esc(String(r.rate).match(/(\d+(?:\.\d+)?)/)[1]) + '"' : '') + '>구글 평점 ★ ' + esc(r.rate) + '</span>' : '') +
     (arn ? '<span class="rb rc-arb">📍 ' + esc(arn) + '</span>' : '') + '</div>';
   const hr = cardHours(r);
   if (hr) h += '<div class="rc-s2">🕒 ' + esc(noFreeText(hr)) + '</div>';
@@ -11606,6 +11951,26 @@ document.addEventListener('click', e => {
   if (goclose) { e.preventDefault(); e.stopPropagation(); closeGoSheet(); return; }
   const gooclose = e.target.closest ? e.target.closest('[data-gooclose]') : null;
   if (gooclose) { e.preventDefault(); e.stopPropagation(); closeGoOriginSheet(); return; }
+  /* 📍 v8.9.4 — Grab 출발 핀 조정 시트 버튼들 */
+  const gpinopen = e.target.closest ? e.target.closest('[data-gpinopen]') : null;
+  if (gpinopen) { e.preventDefault(); e.stopPropagation(); openGrabPinSheet(pinDestFromBtn(gpinopen)); return; }
+  const gpinclose = e.target.closest ? e.target.closest('[data-gpinclose]') : null;
+  if (gpinclose) { e.preventDefault(); e.stopPropagation(); closeGrabPinSheet(); return; }
+  const gpinzoom = e.target.closest ? e.target.closest('[data-gpinzoom]') : null;
+  if (gpinzoom) { e.preventDefault(); e.stopPropagation(); gpZoomBy(Number(gpinzoom.getAttribute('data-gpinzoom')) || 0); return; }
+  const gpinme = e.target.closest ? e.target.closest('[data-gpinmyloc]') : null;
+  if (gpinme) { e.preventDefault(); e.stopPropagation(); gpJumpMyLocation(); return; }
+  const gpinauto = e.target.closest ? e.target.closest('[data-gpinauto]') : null;
+  if (gpinauto) { e.preventDefault(); e.stopPropagation(); grabPinClear(); closeGrabPinSheet(); refreshAfterGrabPin(); toast('자동 출발 위치로 되돌렸어요'); return; }
+  const gpinsave = e.target.closest ? e.target.closest('[data-gpinsave]') : null;
+  if (gpinsave) { e.preventDefault(); e.stopPropagation(); grabPinSave(GPIN.center); closeGrabPinSheet(); refreshAfterGrabPin(); toast('📍 출발 핀을 저장했어요'); return; }
+  const gpingrab = e.target.closest ? e.target.closest('[data-gpingrab]') : null;
+  if (gpingrab) {
+    /* 핀 저장 후 링크는 그대로 열리게 둔다 (target=_blank · preventDefault 안 함) */
+    grabPinSave(GPIN.center); closeGrabPinSheet(); closeGoSheet(); refreshAfterGrabPin();
+    toast('📍 직접 지정 핀으로 Grab 호출');
+    return;
+  }
   /* 🧭 골라보기 — 보기 전환 · 기준 위치 · 카테고리 · 종류 · 표시 범위 */
   /* ⬅ 헤더(탭 윗줄) 뒤로가기 */
   const tbk = e.target.closest ? e.target.closest('[data-topback]') : null;
@@ -12199,7 +12564,7 @@ infoSheetEl.addEventListener('click', ev => { if (ev.target === infoSheetEl) inf
 
 /* ---------- 📝 개인 메모 입력 시트 — 화면에서 제거(저장된 값 bangkok_plan_memos_v1 은 그대로 둔다) ---------- */
 function closeMemoSheet() {}
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeGoSheet(); closeGoOriginSheet(); } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeGoSheet(); closeGoOriginSheet(); closeGrabPinSheet(); } });
 
 /* 🗺️ 지역 지도 그림 모달 */
 const areaMapSheetEl = document.getElementById('areaMapSheet');
@@ -12232,6 +12597,7 @@ areaMapSheetEl.addEventListener('click', ev => { if (ev.target === areaMapSheetE
 /* 🚗 내 위치 → 찍은 카드 시트 · 📍 출발 위치 시트: 바깥을 누르면 닫힌다 */
 goSheetEl.addEventListener('click', ev => { if (ev.target === goSheetEl) closeGoSheet(); });
 goOriginSheetEl.addEventListener('click', ev => { if (ev.target === goOriginSheetEl) closeGoOriginSheet(); });
+grabPinSheetEl.addEventListener('click', ev => { if (ev.target === grabPinSheetEl) closeGrabPinSheet(); });
 
 /* 🧭 전체 장소 검색 — 목록만 다시 그려서 입력 포커스를 잃지 않게 */
 document.addEventListener('input', e => {
