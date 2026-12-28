@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#eef2f6">
 <meta name="format-detection" content="telephone=no">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261228creamgold">
-<link rel="icon" type="image/png" sizes="180x180" href="./icon.png?v=20261228creamgold">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261228thickgold">
+<link rel="icon" type="image/png" sizes="180x180" href="./icon.png?v=20261228thickgold">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,6 +118,8 @@ button,input,select,textarea{font-family:'Pretendard',-apple-system,BlinkMacSyst
 .ent .tm.late{color:#b45309}
 .ent .tm .tl{display:block;font-size:calc(9.5px*var(--fs));font-weight:900;color:#b45309;
  letter-spacing:-.1px;line-height:1.05;margin-bottom:1px}
+/* v8.9.3 — 왼쪽 시각 칸 2줄 체류 시각: 첫 줄 `18:06` · 둘째 줄 작은 `~19:30` */
+.ent .tm .tve{display:block;margin-top:1px;font-size:calc(10px*var(--fs));font-weight:800;color:#7b8494;letter-spacing:-.2px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ovr .t.late{color:#b45309}
 .ovr .t .tl{display:block;font-size:calc(9.5px*var(--fs));font-weight:900;color:#b45309;line-height:1.05}
 /* 🚗 카드 사이 이동 바 — 흰 일정 카드와 완전히 다른 차콜(#1E293B) 스트립(카드 아님, 이동/경로 영역) */
@@ -712,6 +714,15 @@ body[data-pv=rec] .top2,body[data-pv=rec] .tabs,body[data-pv=rec] footer{display
 .pkq{display:flex;align-items:center;gap:6px;margin:0 0 6px;padding:0 11px;height:40px;background:#fff;border:1px solid var(--line);border-radius:12px}
 .pkq input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:calc(15.5px*var(--fs));color:var(--ink);padding:0}
 .pkq .ic{font-size:calc(14.5px*var(--fs));opacity:.5}
+/* v8.9.3 — 검색어가 있을 때만 검색창 오른쪽 안: × 지우기 + Google G 실시간 검색 버튼 */
+.pkq input::-webkit-search-cancel-button,.pkq input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.pkq .pkqtr{flex:none;display:inline-flex;align-items:center;gap:5px}
+.pkq .pkqtr:empty{display:none}
+.pkq .pkqclr{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:0;border-radius:999px;background:#f1eeeb;color:#6b7280;font:inherit;font-size:15px;font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.pkq .pkqclr:active{background:#e7e1dd}
+.pkq .pkqg{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid #dadce0;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(60,64,67,.14);cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.pkq .pkqg:active{background:#f1f3f4;border-color:#c4c7c5}
+.pkq .pkqg svg{display:block;width:17px;height:17px}
 .pksum{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0 2px 7px;font-size:calc(12.5px*var(--fs));font-weight:800;color:#6b7280;letter-spacing:-.2px}
 .pksum .pksum2{margin-left:auto;color:#9aa2ae;font-weight:700;white-space:normal;word-break:keep-all;text-align:right}
 .pksum .pksum2.stale{color:#b45309}
@@ -1500,10 +1511,13 @@ html[data-fs=big] .pkubar .pkdelb{padding:0 8px}
 /* ================================================================
    2026-12-28 v8.1 — 넓은 곳 칩 · 다른 지점 N곳 ▾ · 골라넣기 중 상단 탭 비활성 · 내 일정 카드 사이 슬림 + 골라넣기 · 지역 세로 바 제거
    ================================================================ */
-/* ➕ 내 일정 카드 사이 1줄 슬림 골라넣기 — 높이 30px 고정, 145% 에서도 1줄 */
-.pkaddline{display:flex;align-items:center;justify-content:center;gap:3px;width:calc(100% - 58px*var(--fs));height:30px;min-height:30px;max-height:34px;margin:0 0 10px calc(58px*var(--fs));padding:0 8px;border-radius:10px;border:1px dashed #f3c9b3;background:#fff6f2;color:#b84733;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:calc(12.5px*min(var(--fs),1.14));font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent;overflow:hidden}
-.pkaddline .pkaddline-plus{font-size:calc(14px*min(var(--fs),1.14));font-weight:900;line-height:1;color:#e86f5a}
+/* 🔍 v8.9.3 장소 검색(옛 골라넣기) 슬롯 버튼 — 실선 테두리 · 높이 34px · 돋보기 SVG */
+.pkaddline{display:flex;align-items:center;justify-content:center;gap:5px;width:calc(100% - 58px*var(--fs));height:34px;min-height:34px;max-height:36px;margin:0 0 10px calc(58px*var(--fs));padding:0 8px;border-radius:11px;border:1px solid #f3c9b3;background:#fff7f3;color:#b84733;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:calc(12.5px*min(var(--fs),1.14));font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent;overflow:hidden;box-shadow:0 1px 2px rgba(232,111,90,.08)}
+.pkaddline .pkaddline-ic{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0}
+.pkaddline .pkaddline-ic svg{display:block;width:calc(14px*min(var(--fs),1.14));height:calc(14px*min(var(--fs),1.14))}
 .pkaddline:active{background:#ffe6dd;border-color:#e8a98f}
+.pkbig .pkbig-plus.pkbig-ic{padding:0}
+.pkbig .pkbig-plus.pkbig-ic svg{display:block;width:15px;height:15px}
 @media (hover:hover){.pkaddline:hover{background:#fff0e9;border-color:#e6b29a}}
 /* 🌿 다른 지점 N곳 ▾ — 카드 안쪽 작은 토글 배너 + 펼친 지점 1줄 미니 리스트 */
 .pkbranchwrap{margin:7px 0 0;min-width:0}
@@ -1587,6 +1601,15 @@ html[data-fs=big] .pkubar .pkdelb{padding:0 8px}
 /* ✏️ 점프 시트 맨 위 후보 선택 버튼 */
 .jsh-sel{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:0 0 8px;padding:6px 10px;border-radius:12px;border:0;background:#e86f5a;color:#fff;font:inherit;font-size:calc(14px*min(var(--fs),1.18));font-weight:800;letter-spacing:-.2px;line-height:1.2;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
 .jsh-sel:active{background:#d95f4b}
+/* v8.9.3 — 후보 순서 바꾸기 (시트 안) */
+.jsh-cm{margin:0 0 10px;padding:9px 10px 10px;border-radius:12px;background:#fff8f5;border:1px solid #f3d9cc;min-width:0}
+.jsh-cm-t{margin:0 0 7px;font-size:calc(12px*min(var(--fs),1.14));font-weight:800;color:#8a5a4a;letter-spacing:-.15px;line-height:1.3}
+.jsh-up{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:0 0 6px;padding:6px 10px;border:0;border-radius:12px;background:#e86f5a;color:#fff;font:inherit;font-size:calc(14px*min(var(--fs),1.18));font-weight:800;letter-spacing:-.2px;line-height:1.2;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.jsh-up:active{background:#d95f4b}
+.jsh-cm-row{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.jsh-cmb{flex:1 1 0;min-width:calc(64px*min(var(--fs),1.2));min-height:40px;padding:4px 8px;border:1px solid #eadfd9;border-radius:10px;background:#fff;color:#14161a;font:inherit;font-size:calc(12.5px*min(var(--fs),1.16));font-weight:800;letter-spacing:-.2px;line-height:1.1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.jsh-cmb:active{background:#fff0eb}
+.jsh-cmb.cur{background:#fdeee8;border-color:#f3c9b3;color:#b84733;pointer-events:none}
 /* ☕ 아침 카페 랜덤 뽑기 | 전체 보기 세그먼트 토글 */
 .rc-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 10px;padding:3px;background:#f2ebe7;border-radius:14px}
 .rc-segb{display:flex;align-items:center;justify-content:center;min-height:40px;border:0;background:transparent;font:inherit;font-size:calc(14.5px*min(var(--fs),1.18));font-weight:800;letter-spacing:-.3px;color:#6b7280;padding:8px 4px;border-radius:11px;line-height:1.2;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1662,6 +1685,12 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 .effrlb{display:inline-flex;align-items:center;font-size:calc(11.5px*min(var(--fs),1.15));font-weight:900;letter-spacing:-.1px;line-height:1.35;padding:1px 8px;border-radius:999px;background:#fdeee4;border:1px solid #f2c2a4;color:#a2451f;white-space:nowrap}
 .effalt{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 9px;border-radius:12px;border:1px solid #f8d5ca;background:#fff0eb;color:#b84733;font:inherit;font-size:calc(12.5px*min(var(--fs),1.2));font-weight:800;letter-spacing:-.2px;line-height:1.15;white-space:nowrap;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .effalt:active{background:#ffe6dd}
+/* v8.9.3 — 효율 동선 카드 하단: 구글 평점 + [+ 일정에 추가] [다른 곳] [Grab 호출] [×] (좁으면 깔끔하게 2줄) */
+.effbar{display:flex;flex-wrap:wrap;align-items:center;gap:5px 4px}
+.effbar > .pkacts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:3px;flex:1 1 auto;min-width:0;margin-left:auto}
+.effbar .effadd,.effbar .effalt,.effbar .pkugrab{flex:0 0 auto}
+.effbar .effrm{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;min-width:34px;min-height:34px;padding:0;border-radius:12px;border:1px solid #f8d5ca;background:#fff;color:#b84733;font:inherit;font-size:calc(16px*min(var(--fs),1.2));font-weight:800;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.effbar .effrm:active{background:#ffe6dd}
 
 /* ================================================================
    2026-12-28 v8.7 — 상단 비용 막대 1줄 · 오늘 쓴 비용 1줄 · 오른손 [+ 선택] · 좌석 미상 배지 제거 ·
@@ -1685,15 +1714,21 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 /* ➕ 카드 ‘[+ 선택]’ 오른손 엄지 자리 — Grab 호출 바로 위 오른쪽 끝 (다른 지점 ▾ 은 같은 줄 왼쪽) */
 .pkaddrow{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:8px 0 0;min-width:0}
 .pkaddrow .pkbranchwrap{margin:0;min-width:0;flex:0 1 auto}
-.pkaddslot{flex:none;display:flex;align-items:center;justify-content:flex-end;min-width:0}
+.pkaddslot{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
 .pkaddslot .pkaddb,.pkaddslot .pkchk{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:12px;border:1px solid #e86f5a;background:#e86f5a;color:#fff;font:inherit;font-size:calc(12.5px*min(var(--fs),1.2));font-weight:800;letter-spacing:-.2px;line-height:1.15;white-space:nowrap;box-sizing:border-box;-webkit-tap-highlight-color:transparent;cursor:pointer}
 .pkaddslot .pkaddb:active{background:#d95f4b;border-color:#d95f4b}
 .pkaddslot .pkchk{border:1px solid #bfe3cb;background:#eaf7ef;color:#0b6a4c}
 .pkaddslot .pkchk:active{background:#d8eee0}
 .pkaddrow + .pkbranchlist{margin-top:5px}
+/* v8.9.3 — 넣을 일자 선택 상자 [N일차 ▾] (검색 결과 구글 카드 · 직접 추가 행 공용) */
+.pkdaysel{position:relative;display:inline-flex;align-items:center;flex:0 0 auto;min-width:0}
+.pkdaysel select{-webkit-appearance:none;appearance:none;flex:none;height:34px;margin:0;padding:0 22px 0 10px;border:1px solid #eadfd9;border-radius:10px;background:#fff;color:#14161a;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:calc(12.5px*min(var(--fs),1.18));font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.pkdaysel .pkdaysel-a{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10px;color:#9aa2ae;line-height:1;pointer-events:none}
+.pkqaddrow{display:flex;align-items:center;gap:6px;width:100%;margin:4px 0 8px;min-width:0}
+.pkqaddrow .pkqadd{flex:1 1 auto;min-width:0;width:auto;margin:0}
 /* 🔍 검색 결과 맨 아래 원클릭 추가 행 */
-.pkqadd{display:flex;align-items:center;gap:6px;width:100%;min-height:48px;margin:4px 0 8px;padding:8px 12px;border-radius:14px;border:1.5px dashed #f3c9b3;background:#fff7f3;color:#b84733;font:inherit;font-size:calc(14px*min(var(--fs),1.16));font-weight:800;letter-spacing:-.25px;line-height:1.25;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
-.pkqadd:active{background:#ffe6dd}
+.pkqadd{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;margin:4px 0 8px;padding:8px 12px;border-radius:14px;border:1.5px solid #f3c9b3;background:#fff7f3;color:#b84733;font:inherit;font-size:calc(14px*min(var(--fs),1.16));font-weight:800;letter-spacing:-.25px;line-height:1.25;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;box-shadow:0 1px 3px rgba(60,64,67,.08)}
+.pkqadd:active{background:#ffe6dd;border-color:#e8a98f}
 .pkqadd .pkqadd-plus{flex:none;font-size:calc(16px*min(var(--fs),1.16));font-weight:900;color:#e86f5a;line-height:1}
 .pkqadd .pkqadd-t{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:keep-all}
 /* 📍 지금 내 위치 일정에 넣기 배너 */
@@ -1736,13 +1771,17 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 .pkghead b{color:#b84733;font-family:'DM Sans','Pretendard',sans-serif;font-weight:800}
 .pkgmsg{margin:6px 2px 8px;padding:10px 12px;border-radius:13px;background:#fff7f3;border:1px solid #f3d9cc;color:#8a4b17;font-size:calc(13px*min(var(--fs),1.15));font-weight:700;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
 .pkgmsg.err{background:#fff4f2;border-color:#f3c7bd;color:#9a3412}
-.pkgsearchb{display:flex;align-items:center;gap:6px;width:100%;min-height:48px;margin:4px 0 8px;padding:8px 12px;border-radius:14px;border:1.5px dashed #f3c9b3;background:#fff7f3;color:#b84733;font:inherit;font-size:calc(14px*min(var(--fs),1.16));font-weight:800;letter-spacing:-.25px;line-height:1.25;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
-.pkgsearchb:active{background:#ffe6dd}
-.pkgsearchb .pkqadd-plus{flex:none;font-size:calc(16px*min(var(--fs),1.16));font-weight:900;color:#e86f5a;line-height:1}
+/* v8.9.3 — Google 실시간 검색 버튼: 점선 제거 · 실선 흰 버튼 · 맨 앞 4색 G 로고 · 오른쪽 › */
+.pkgsearchb{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;margin:4px 0 8px;padding:8px 12px;border-radius:14px;border:1.5px solid #dadce0;background:#fff;color:#1f1f1f;font:inherit;font-size:calc(14px*min(var(--fs),1.16));font-weight:800;letter-spacing:-.25px;line-height:1.25;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;box-shadow:0 1px 3px rgba(60,64,67,.12)}
+.pkgsearchb:active{background:#f1f3f4;border-color:#c4c7c5}
+.pkgsearchb .pkgsb-g{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;border:1px solid #eceff1;background:#fff;box-sizing:border-box}
+.pkgsearchb .pkgsb-g svg{display:block;width:16px;height:16px}
 .pkgsearchb .pkqadd-t{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+.pkgsearchb .pkgsb-ar{flex:none;font-size:18px;font-weight:700;color:#9aa0a6;line-height:1}
 .gpcard .pkubar{margin-top:7px}
 .gpcard .pkaddrow{margin-top:8px}
 .gpcard .pkaddslot .pkaddb{max-width:100%;white-space:nowrap}
+.gpcard .pkaddslot{max-width:100%}
 .gpthumb{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:72px;margin:0 0 8px;border-radius:11px;border:1px dashed #dcc9c2;background:#faf6f5;color:#8a6a5f;font:inherit;font-size:calc(12.5px*var(--fs));font-weight:800;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gpthumb:active{background:#f3ebe8}
 .gpbadge{display:inline-flex;align-items:center;margin-left:5px;padding:1px 7px;border-radius:999px;font-size:calc(11px*min(var(--fs),1.12));font-weight:800;line-height:1.4;vertical-align:middle;white-space:nowrap}
@@ -1792,6 +1831,12 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
    · usePrev(직전 일정 기준) 카드만 mapUrl 에 &origin=dayMapOriginQ(prevGroup) 추가 (이름 없음·깨짐 → ll.join(','))
    · 단독 카드·앞 일정 없는 첫 후보 묶음은 v8.5 그대로 origin 생략(내 위치 → 목적지)
    · 그랩 호출·거리 계산·후보 접기·효율 동선 등 기존 기능 무수정
+   ================================================================ */
+/* ================================================================
+   2026-12-28 v8.9.3 — 검색 화면 심플화 + Google 실시간 검색 직관화 + 넣을 일자 선택
+   · 기본 상태(지역·종류 필터 없음)에선 `📍 전체 지역 ▾` · `전체 종류 ▾` 칩과 외로운 `전체` 칩 숨김(필터 걸렸을 때만)
+   · Google 실시간 검색 버튼: 점선 → 실선 흰 버튼 + 4색 G 로고 + `›` / 검색창 안 `×` 옆 Google `G` 버튼
+   · 검색 화면 상단 헤더: `← 돌아가기` + 현재 선택 일자만 / 결과 카드·직접 추가 행에 `N일차 ▾` 선택 상자
    ================================================================ */
 
 </style>
@@ -3681,7 +3726,7 @@ function swapNextSaved(anchorArg, curKeyArg, dayN) {
       aLabel: slot.aLabel, idx: -1, curKey: curKey, origKey: curKey,
       orig: swapCaptureOrig(slot.cur),
       prevKey: slot.prev ? slot.prev.k : '', nextKey: slot.next ? slot.next.k : '',
-      pin: eTime(slot.cur)                       /* 원래 카드의 시간 슬롯을 그대로 지킨다 */
+      pin: pkTimeStart(eTime(slot.cur))            /* 원래 카드의 시간 슬롯을 그대로 지킨다 (v8.9.3 — 체류 범위는 시작 시각만) */
     };
   }
   const n = st.keys.length;
@@ -3786,11 +3831,18 @@ function entries(d) {
    위에서부터 여유 있게(카페 1시간 30분 · 식사·바·쇼핑 2시간 · 마사지·야시장 2시간 30분) 시간을 다시 잡는다.
    카드 사이 지역 이동이 20분을 넘으면(예: 통로→나콘빠톰 65분) 그만큼 뒤 카드를 민다.
    고정 일정(항공편·체크인·체크아웃)과 손으로 고른 시각(🕒)은 그 시각을 지킨다. */
-/* 시각 문자열 ↔ 분 — '익일 03:30'처럼 하루를 넘긴 표기도 1650분으로 읽는다 */
+/* 시각 문자열 ↔ 분 — '익일 03:30'처럼 하루를 넘긴 표기도 1650분으로 읽는다
+   v8.9.3 — `18:06~19:30` / `18:06-19:30` 체류 범위는 시작 시각(18:06)만 읽는다 */
 const toMin = t => {
-  const m = /^(?:(익일|다음날)\s*)?(\d{1,2}):(\d{2})$/.exec(String(t || '').trim());
+  const m = /^(?:(익일|다음날)\s*)?(\d{1,2}):(\d{2})(?:\s*[~\-–]\s*\d{1,2}:\d{2})?$/.exec(String(t || '').trim());
   return m ? (+m[2]) * 60 + (+m[3]) + (m[1] ? 1440 : 0) : null;
 };
+/* v8.9.3 — `18:06~19:30` / `18:06-19:30` 체류 범위 문자열 → { s: 시작, e: 끝 } (단일 시각이면 null) */
+const pkTimeRange = t => {
+  const m = /^(?:(?:익일|다음날)\s*)?(\d{1,2}:\d{2})\s*[~\-–]\s*(\d{1,2}:\d{2})$/.exec(String(t || '').trim());
+  return m ? { s: m[1], e: m[2] } : null;
+};
+const pkTimeStart = t => { const rg = pkTimeRange(t); return rg ? rg.s : String(t || ''); };
 const fmtMin = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 /* 화면·복사에 쓰는 시각 — 24시(1440분)를 넘으면 '익일'을 붙이고 숫자는 00~23시로 되돌린다 */
 const fmtClock = m => String(Math.floor((((m % 1440) + 1440) % 1440) / 60)).padStart(2, '0') + ':' +
@@ -3925,7 +3977,11 @@ function scheduleList(d, list) {
 function fixedMin(o) { return (o && o.fixedTime) ? toMin(o.fixedTime) : null; }
 function eTime(e) {
   if (e && fixedMin(e.o) != null) return String(e.o.fixedTime);
-  return (e && e.rt) ? e.rt : (e && e.o ? e.o.t : '');
+  const rt = (e && e.rt) ? e.rt : '';
+  const ot = (e && e.o && e.o.t != null) ? String(e.o.t).trim() : '';
+  /* v8.9.3 — `18:06~19:30` 같은 체류 범위: 자동 시각이 시작 시각과 같으면 끝 시각까지 그대로 보여 준다 (순서 변경 등으로 시각이 바뀌면 시작 시각만) */
+  if (ot && pkTimeRange(ot) && (!rt || toMin(rt) === toMin(ot))) return ot;
+  return rt || ot;
 }
 /* 정렬·계산에 쓰는 분 단위 시각 — 익일은 1440분을 더한 값 */
 function eMin(e) {
@@ -4100,7 +4156,7 @@ function ratePillHTML(o) {
   const n = parseFloat(m[1]);
   if (!isFinite(n) || n <= 0) return '';
   const rv = Number(o && o.reviews);
-  return '<span class="rl rl-rate" aria-label="구글 평점 ' + n.toFixed(1) + '">★ ' + n.toFixed(1) + (rv > 0 ? ' (' + rv.toLocaleString('en-US') + ')' : '') + '</span>';
+  return '<span class="rl rl-rate" aria-label="구글 평점 ' + n.toFixed(1) + '">구글 ★ ' + n.toFixed(1) + (rv > 0 ? ' (' + rv.toLocaleString('en-US') + ')' : '') + '</span>';
 }
 function roleChip(o, at, dn, tap) {
   const r = roleOf(o, at, dn);
@@ -4121,11 +4177,14 @@ function tmHTML(e, d) {
       ' data-teday="' + d.n + '" aria-label="' + esc(pk(e.o) || '일정') + ' 보류 카드 · ' + esc(eTime(e)) +
       ' 시간 바꾸기" title="보류 카드 · ' + esc(eTime(e)) + '"><span class="tv">보류</span></button>';
   }
-  return '<button type="button" class="tm' + (ov ? ' ov' : '') + (late ? ' late' : '') + '" data-tedit="' + esc(e.k) + '"' +
-    ' data-teday="' + d.n + '" aria-label="' + esc(eTime(e)) + ' ' + esc(pk(e.o) || '일정') +
+  const tt = String(eTime(e) || '');
+  const tr = pkTimeRange(tt);   /* v8.9.3 — `18:06~19:30` 이면 첫 줄 18:06 · 둘째 줄 ~19:30 */
+  return '<button type="button" class="tm' + (ov ? ' ov' : '') + (late ? ' late' : '') + (tr ? ' tmr' : '') + '" data-tedit="' + esc(e.k) + '"' +
+    ' data-teday="' + d.n + '" aria-label="' + esc(tt) + ' ' + esc(pk(e.o) || '일정') +
     ' 시간 바꾸기"' + (ov ? ' title="직접 고른 시각"' : (fixedMin(e.o) != null ? ' title="확정 예약 시각"' : '')) + '>' +
     (late ? '<span class="tl">익일</span>' : '') +
-    '<span class="tv">' + esc(late ? fmtClock(m) : eTime(e)) + '</span></button>';
+    '<span class="tv">' + esc(late ? fmtClock(m) : (tr ? tr.s : tt)) + '</span>' +
+    (tr ? '<span class="tve" aria-hidden="true">~' + esc(tr.e) + '</span>' : '') + '</button>';
 }
 /* ▲ ▼ — 같은 날 안에서 한 칸 위·아래로 순서 바꾸기 (모바일에서 길게 끌지 않아도 된다)
    카드 오른쪽 드래그 란(.mvc)에서 ⋮⋮ 위·아래에 놓인다 — 한 번에 한 버튼씩 그린다. */
@@ -5172,7 +5231,7 @@ function transportHTML(d) {
 }
 /* ➕ 골라넣기 큰 배너 — 내 일정 상단(일차 요약 아래)·하단에 하나씩 */
 function pickCTABigHTML() {
-  return '<button type="button" class="pkbig" data-pkview="pick" aria-label="골라넣기 열기"><span class="pkbig-plus" aria-hidden="true">+</span><span>골라넣기</span></button>';
+  return '<button type="button" class="pkbig" data-pkview="pick" aria-label="장소 검색 열기"><span class="pkbig-plus pkbig-ic" aria-hidden="true">' + pkSearchIconSVG(15) + '</span><span>장소 검색</span></button>';
 }
 /* 🧍 개인 결제 합계 — 화면 줄은 없앴지만 '공동 지출 없음' 문구·계산에는 그대로 쓴다 */
 function daySoloSum(d) { return dayItems(d).filter(x => !isAlt(x.o.id)).reduce((a, x) => a + ((x.o && x.o.solo) ? costAt(x.o) : 0), 0); }
@@ -5277,6 +5336,36 @@ function candSelect(dayN, key) {
       for (let i = 0; i < els.length; i++) if (els[i].dataset.key === key) { els[i].scrollIntoView({ block: 'center' }); break; }
     } catch (err) {}
   }, 30);
+}
+/* 🔀 v8.9.3 후보 묶음 안에서 자리만 바꾸기 — 다른 후보를 접지 않고 순서만 재배치 (실행취소 가능) */
+function candMoveTo(dayN, key, toIdx) {
+  const d = DAYBY[Number(dayN)]; if (!d) return false;
+  const gi = candGroupInfo(d, key); if (!gi) return false;
+  const from = gi.members.findIndex(function (m) { return m.k === key; });
+  const to = Number(toIdx);
+  if (from < 0 || !isFinite(to)) return false;
+  const t = Math.max(0, Math.min(gi.members.length - 1, to));
+  if (t === from) return false;
+  const snap = snapState();
+  const list = entries(d);
+  const keys = list.map(function (e) { return e.k; });
+  const pos = gi.members.map(function (m) { return list.findIndex(function (e) { return e.k === m.k; }); }).filter(function (i) { return i >= 0; });
+  const ord = gi.members.map(function (m) { return m.k; });
+  const mv = ord.splice(from, 1)[0];
+  ord.splice(t, 0, mv);
+  pos.forEach(function (abs, q) { keys[abs] = ord[q]; });
+  clearDayPins(d);
+  state.orders[d.n] = keys;
+  save(); render();
+  const nm = String((gi.members[from].o && gi.members[from].o.name) || key);
+  toastUndo('후보 ' + (t + 1) + '로 옮겼어요 · ' + nm, function () { restoreState(snap); });
+  setTimeout(function () {
+    try {
+      const els = document.querySelectorAll('#view .ent[data-key]');
+      for (let i = 0; i < els.length; i++) if (els[i].dataset.key === key) { els[i].scrollIntoView({ block: 'center' }); break; }
+    } catch (err) {}
+  }, 30);
+  return true;
 }
 function dayHTML(d) {
   const list = entries(d);
@@ -5537,7 +5626,7 @@ const PK_SCOPES = [ { k: 'day', n: '🧭 이 날 동선' }, { k: 's2', n: '❤�
 const PK_ZONE_KEYS = PK_ORIGINS.filter(function (o) { return !o.me; }).map(function (o) { return o.k; });
 
 /* 첫 탭이 📅 일정이므로 저장된 선택이 없으면 일정부터 연다 (bangkok_plan_tab_v1에 저장된 선택은 그대로 따른다) */
-let PICKST = { view: 'plan', step: 'entry', zone: 'all', zones: [], cat: 'all', sub: 'all', mcat: 'all', vibe: 'all', scope: 'all', q: '', geo: null, vbal: false, useMe: false, origins: [], sort: 'near', slot: null };
+let PICKST = { view: 'plan', step: 'entry', zone: 'all', zones: [], cat: 'all', sub: 'all', mcat: 'all', vibe: 'all', scope: 'all', q: '', geo: null, vbal: false, useMe: false, origins: [], sort: 'near', slot: null, day: 0 };
 try {
   const sp = JSON.parse(localStorage.getItem(LSPK) || '{}');
   if (sp && typeof sp === 'object' && !Array.isArray(sp)) {
@@ -7348,9 +7437,12 @@ function pkAreaPillHTML(r) {
   const a = pkAreaName(r);
   return a ? '<div class="pkarea"><span class="rb">📍 ' + esc(a) + '</span></div>' : '';
 }
-/* ⭐ 카드 하단 왼쪽 — 별점만 */
+/* ⭐ 카드 하단 왼쪽 — 구글 평점만 (v8.9.3 — 모든 별표는 구글 평점임을 표시) */
 function pkCardRateHTML(r) {
-  return (r && r.rate) ? '<span class="pkrate">★' + esc(r.rate) + '</span>' : '';
+  if (!(r && r.rate)) return '';
+  const rate = String(r.rate);
+  const m = rate.match(/(\d+(?:\.\d+)?)/);
+  return '<span class="pkrate"' + (m ? ' aria-label="구글 평점 ' + m[1] + '"' : '') + '>구글 ★ ' + esc(rate) + '</span>';
 }
 /* 📍 제목 바로 아래 알약 배너 — 내 일정(ploc)과 같은 문법: [📍 통로] [2.2km] [🛵 7분] (1km 미만 [도보 N분]) */
 function pkCardLocHTML(r, km) {
@@ -7406,7 +7498,7 @@ function pkCardActsHTML(r) {
 /* ★ 별점 · 거리 · 분 (1km 미만 도보 N분 · 그 이상 🛵 N분) */
 function pkCardMetaHTML(r, km) {
   let meta = '';
-  if (r.rate) meta += '<span class="pkrate">★' + esc(r.rate) + '</span>';
+  if (r.rate) { const rm0 = String(r.rate).match(/(\d+(?:\.\d+)?)/); meta += '<span class="pkrate"' + (rm0 ? ' aria-label="구글 평점 ' + rm0[1] + '"' : '') + '>구글 ★ ' + esc(r.rate) + '</span>'; }
   if (km != null && isFinite(km)) {
     const dt = pkDistTxt(km);
     const minTxt = (km < 1) ? ('도보 ' + dt.w + '분') : ('🛵 ' + bikeMinByKm(km) + '분');
@@ -7616,14 +7708,15 @@ function optCardHTML(e, d, mv) {
   h += '</div>';
   return h;
 }
-/* 🔍 검색 결과 맨 아래 원클릭 추가 행 — `＋ "검색어" 바로 3일차(오늘)에 넣기` (v8.7) */
+/* 🔍 검색 결과 맨 아래 원클릭 추가 행 — [N일차 ▾] + `＋ "검색어" 바로 N일차에 넣기` (v8.7 · v8.9.3 일자 선택) */
 function pkQAddRowHTML(q) {
   const qq = String(q || '').replace(/\s+/g, ' ').trim();
   if (!qq) return '';
   const d = pkQuickDay();
-  const lab = d + '일차' + (d === todayDay() ? '(오늘)' : '');
-  return '<button type="button" class="pkqadd" data-pkqadd="1" aria-label="' + esc(qq + ' 바로 ' + lab + '에 넣기') + '">' +
-    '<span class="pkqadd-plus" aria-hidden="true">＋</span><span class="pkqadd-t">"' + esc(qq) + '" 바로 ' + esc(lab) + '에 넣기</span></button>';
+  const lab = d + '일차';
+  return '<div class="pkqaddrow">' + pkDaySelHTML(d) +
+    '<button type="button" class="pkqadd" data-pkqadd="1" aria-label="' + esc(qq + ' 바로 ' + lab + '에 넣기') + '">' +
+    '<span class="pkqadd-plus" aria-hidden="true">＋</span><span class="pkqadd-t">"' + esc(qq) + '" 바로 ' + esc(lab) + '에 넣기</span></button></div>';
 }
 /* ---------- 🔍 Google Places API (New) 실시간 검색 (v8.8) ----------
    · 외부 호출은 전부 Apps Script 프록시(SPLIT_API)로만: action=places_search / places_nearby / places_photo
@@ -7724,7 +7817,7 @@ function pkCatkFromGoogle(pl) {
 }
 function pkGoogleCardHTML(pl, i) {
   var day = pkQuickDay();
-  var lab = day + '일차' + (day === todayDay() ? '(오늘)' : '');
+  var lab = day + '일차';
   var ck = pkCatkFromGoogle(pl);
   var kd = (typeof PK_KIND !== 'undefined' && PK_KIND[ck]) ? PK_KIND[ck] : '';
   var km = (typeof pl.dist_m === 'number' && isFinite(pl.dist_m)) ? Math.max(0, pl.dist_m / 1000) : null;
@@ -7762,11 +7855,20 @@ function pkGoogleCardHTML(pl, i) {
   }
   h += '</a>';
   h += '<div class="pkubar"><div class="pkmeta">' +
-    (pl.rating ? '<span class="pkrate">★ ' + Number(pl.rating).toFixed(1) + (pl.reviews ? ' (' + Number(pl.reviews).toLocaleString('en-US') + ')' : '') + '</span>' : '') +
+    (pl.rating ? '<span class="pkrate" aria-label="구글 평점 ' + Number(pl.rating).toFixed(1) + '">구글 ★ ' + Number(pl.rating).toFixed(1) + (pl.reviews ? ' (' + Number(pl.reviews).toLocaleString('en-US') + ')' : '') + '</span>' : '') +
     '</div><div class="pkacts"><a class="pkugrab" href="' + esc(grabURL({ o: grabO })) + '" target="_blank" rel="noopener" data-pkgrab="1" data-to="' + esc(nm) + '"><span class="grbm">Grab 호출</span></a></div></div>';
-  h += '<div class="pkaddrow"><div class="pkaddslot"><button type="button" class="pkaddb" data-gadd="' + i + '" aria-label="' + esc(nm + ' ' + lab + '에 넣기') + '">＋ ' + esc(lab) + '에 넣기</button></div></div>';
+  h += '<div class="pkaddrow"><div class="pkaddslot">' + pkDaySelHTML(day) + '<button type="button" class="pkaddb" data-gadd="' + i + '" data-gnm="' + esc(nm) + '" aria-label="' + esc(nm + ' ' + lab + '에 넣기') + '">＋ ' + esc(lab) + '에 넣기</button></div></div>';
   h += '</div></div>';
   return h;
+}
+/* v8.9.3 — Google 실시간 검색 버튼 (실선 흰 버튼 · 맨 앞 4색 G 로고 · `Google에서 "<검색어>" 검색` · 오른쪽 ›) */
+function pkGoogleSearchBtnHTML(q, retry) {
+  var qq = String(q || '').replace(/\s+/g, ' ').trim();
+  var verb = retry ? '다시 검색' : '검색';
+  return '<button type="button" class="pkgsearchb" data-pkgsearch="1" aria-label="' + esc('Google에서 ' + qq + ' ' + verb) + '">' +
+    '<span class="pkgsb-g" aria-hidden="true">' + pkGoogleGHTML(16) + '</span>' +
+    '<span class="pkqadd-t">Google에서 "' + esc(qq) + '" ' + verb + '</span>' +
+    '<span class="pkgsb-ar" aria-hidden="true">›</span></button>';
 }
 function pkGoogleBlockHTML(q) {
   var qq = String(q || '').replace(/\s+/g, ' ').trim();
@@ -7784,11 +7886,10 @@ function pkGoogleBlockHTML(q) {
         inner += list.map(function (pl, i) { return pkGoogleCardHTML(pl, i); }).join('');
       }
     } else {
-      inner = '<div class="pkgmsg err">' + esc(GPSR.msg || '실시간 검색을 못 했어요') + '</div>' +
-        '<button type="button" class="pkgsearchb" data-pkgsearch="1" aria-label="구글에서 다시 검색"><span class="pkqadd-plus" aria-hidden="true">🔍</span><span class="pkqadd-t">구글에서 "' + esc(qq) + '" 다시 검색</span></button>';
+      inner = '<div class="pkgmsg err">' + esc(GPSR.msg || '실시간 검색을 못 했어요') + '</div>' + pkGoogleSearchBtnHTML(qq, true);
     }
   } else {
-    inner = '<button type="button" class="pkgsearchb" data-pkgsearch="1" aria-label="' + esc('구글에서 ' + qq + ' 실시간 검색') + '"><span class="pkqadd-plus" aria-hidden="true">🔍</span><span class="pkqadd-t">구글에서 "' + esc(qq) + '" 실시간 검색</span></button>';
+    inner = pkGoogleSearchBtnHTML(qq, false);
   }
   return '<div class="pkgb" id="pkGoogleWrap">' + inner + '</div>';
 }
@@ -8032,7 +8133,7 @@ function pkGeoNearCardHTML(pl, i) {
   h += '<div class="gnc1"><span class="gnnm">' + esc(nm) + '</span>' +
     (pl.open_now === true ? '<span class="gpbadge on">영업 중</span>' : (pl.open_now === false ? '<span class="gpbadge off">영업 종료</span>' : '')) + '</div>';
   const bits = [];
-  if (pl.rating) bits.push('<span class="pkrate">★ ' + Number(pl.rating).toFixed(1) + (pl.reviews ? ' (' + Number(pl.reviews).toLocaleString('en-US') + ')' : '') + '</span>');
+  if (pl.rating) bits.push('<span class="pkrate" aria-label="구글 평점 ' + Number(pl.rating).toFixed(1) + '">구글 ★ ' + Number(pl.rating).toFixed(1) + (pl.reviews ? ' (' + Number(pl.reviews).toLocaleString('en-US') + ')' : '') + '</span>');
   if (pl.hours) bits.push('<span>🕒 ' + esc(pl.hours) + '</span>');
   if (km != null) { const dt = pkDistTxt(km); bits.push('<span>' + esc(dt.d) + ' · ' + esc(km < 1 ? ('도보 ' + dt.w + '분') : ('🛵 ' + bikeMinByKm(km) + '분')) + '</span>'); }
   if (bits.length) h += '<div class="gnrow">' + bits.join('') + '</div>';
@@ -8179,7 +8280,7 @@ function pkAddedToast(day, moved) {
 function pkSlotHTML(d, idx, afterKey, beforeKey) {
   return '<button type="button" class="pkaddline" data-pkview="pick" data-slotday="' + d.n + '" data-slotslot="' + idx +
     '" data-slotafter="' + esc(afterKey || '') + '" data-slotbefore="' + esc(beforeKey || '') +
-    '" aria-label="' + d.n + '일차 ' + (idx + 1) + '번 자리에 골라넣기"><span class="pkaddline-plus" aria-hidden="true">+</span> 골라넣기</button>';
+    '" aria-label="' + d.n + '일차 ' + (idx + 1) + '번 자리에 장소 검색"><span class="pkaddline-ic" aria-hidden="true">' + pkSearchIconSVG(14) + '</span>장소 검색</button>';
 }
 /* 슬롯으로 들어온 골라넣기 — [+ 선택] 하면 일차 시트 없이 그 슬롯 자리(인덱스)에 바로 삽입 */
 function pkAddSlot(key) {
@@ -8360,7 +8461,20 @@ function openJumpSheet(day, key) {
   const nm = String(cur.o.name || pk(cur.o) || '일정');
   let h = '<h3>' + esc(nm) + ' · 몇 번째로 옮길까요?</h3>';
   const giSel = candGroupInfo(d, key);
-  if (giSel) h += '<button type="button" class="jsh-sel" data-jumpsel="' + esc(key) + '" data-candday="' + d.n + '">이 카드로 선택 · 다른 후보 ' + (giSel.members.length - 1) + '곳 접기</button>';
+  if (giSel) {
+    h += '<button type="button" class="jsh-sel" data-jumpsel="' + esc(key) + '" data-candday="' + d.n + '">이 카드로 선택 · 다른 후보 ' + (giSel.members.length - 1) + '곳 접기</button>';
+    /* v8.9.3 — 후보 순서 바꾸기: 다른 후보를 접지 않고 이 카드만 묶음 안에서 옮긴다 */
+    const mIdx = giSel.members.findIndex(function (m) { return m.k === key; });
+    h += '<div class="jsh-cm"><div class="jsh-cm-t">후보 순서 바꾸기</div>';
+    if (mIdx > 0) h += '<button type="button" class="jsh-up" data-candmove="0" data-candmoveday="' + d.n + '" data-candmovekey="' + esc(key) + '" aria-label="' + esc(nm + ' 후보 1로 올리기') + '">후보 1로 올리기</button>';
+    h += '<div class="jsh-cm-row">';
+    giSel.members.forEach(function (m, q) {
+      const on = q === mIdx;
+      h += '<button type="button" class="jsh-cmb' + (on ? ' cur' : '') + '" data-candmove="' + q + '" data-candmoveday="' + d.n + '" data-candmovekey="' + esc(key) + '"' +
+        (on ? ' aria-current="true" disabled' : ' aria-label="' + esc(nm + ' 후보 ' + (q + 1) + ' 자리로 옮기기 · ' + String((m.o && m.o.name) || '')) + '"') + '>후보 ' + (q + 1) + '</button>';
+    });
+    h += '</div></div>';
+  }
   h += '<div class="jsh-q">' +
     '<button type="button" class="jsh-qb" data-jumpq="top"' + (pos === 0 ? ' disabled' : '') + '>맨 위 (1번)</button>' +
     '<button type="button" class="jsh-qb" data-jumpq="bottom"' + (pos === n - 1 ? ' disabled' : '') + '>맨 아래</button>' +
@@ -8432,14 +8546,71 @@ function pkSummaryTxt(n, searched) {
   else if (PICKST.cat !== 'all') what = pkCatMeta(PICKST.cat).l;
   if (!searched && PICKST.vibe && PICKST.vibe !== 'all') what += (what ? ' · ' : '') + ((PK_VIBE_CHIPS.filter(function (c) { return c.k === PICKST.vibe; })[0] || {}).n || '');
   const zm = pkZoneMetaAll();
-  return (what ? what + ' ' : '') + n + '곳 · ' + zm.l;
+  /* v8.9.3 — 지역 칩을 기본 숨김에 맞춰, 특정 지역을 고랐을 때만 ` · 지역명` 꼬리 붙임 */
+  const zsel = PICKST.zone !== 'me' && PICKST.zone !== 'all' && pkZonesNow().length > 0;
+  return (what ? what + ' ' : '') + n + '곳' + (zsel ? ' · ' + zm.l : '');
 }
 function pkSortLabel() { return pkSortAnchors().label; }
 function pkSortTxt() { return pkSortLabel(); }
 function pkSortStale() { return false; }
+/* v8.9.3 — 돋보기(장소 검색) 인라인 SVG 아이콘 */
+function pkSearchIconSVG(sz) {
+  const s = Math.round(Number(sz) || 15);
+  return '<svg class="pksic" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">' +
+    '<circle cx="10.5" cy="10.5" r="6.6" stroke="currentColor" stroke-width="2.2"/>' +
+    '<path d="M15.6 15.6 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+}
+/* v8.9.3 — 공식 Google 4색 G 로고 인라인 SVG (실시간 검색 버튼 · 검색창 안 G 버튼 공용) */
+function pkGoogleGHTML(sz) {
+  const s = Math.round(Number(sz) || 18);
+  return '<svg class="pkgg" width="' + s + '" height="' + s + '" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+    '<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>' +
+    '<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>' +
+    '<path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>' +
+    '<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>' +
+    '</svg>';
+}
+/* 검색창 오른쪽 안 — 검색어가 1자 이상일 때만 `×` 지우기 + Google `G` 버튼 (비어 있으면 아무것도 없음) */
+function pkQTrailHTML(val) {
+  if (!String(val || '').trim()) return '';
+  return '<button type="button" class="pkqclr" data-pkqclr="1" aria-label="검색어 지우기">×</button>' +
+    '<button type="button" class="pkqg" data-pkgsearch="1" aria-label="Google에서 실시간 검색">' + pkGoogleGHTML(17) + '</button>';
+}
+function pkQTrailSync(val) {
+  const tr = document.getElementById('pkQTrail');
+  if (tr) tr.innerHTML = pkQTrailHTML(val);
+}
 function pkSearchBoxHTML(val, ph) {
   const p = ph || '이름·메뉴 검색';
-  return '<div class="pkqrow"><div class="pkq"><span class="ic" aria-hidden="true">🔍</span><input id="pkQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="' + esc(p) + '" aria-label="' + esc(p) + '" value="' + esc(val || '') + '"></div></div>';
+  return '<div class="pkqrow"><div class="pkq"><span class="ic" aria-hidden="true">🔍</span><input id="pkQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="' + esc(p) + '" aria-label="' + esc(p) + '" value="' + esc(val || '') + '"><span class="pkqtr" id="pkQTrail">' + pkQTrailHTML(val) + '</span></div></div>';
+}
+/* v8.9.3 — 넣을 일자 선택 상자 [N일차 ▾] (1~7일차 · 날짜 표시 · 기본값 pkQuickDay()) */
+function pkDaySelHTML(day) {
+  const cur = DAYBY[Number(day)] ? Number(day) : pkQuickDay();
+  return '<label class="pkdaysel"><select data-pkdaysel="1" aria-label="넣을 일자 선택">' +
+    DAYS.map(function (d) { return '<option value="' + d.n + '"' + (d.n === cur ? ' selected' : '') + '>' + d.n + '일차 ' + esc(d.date || '') + '</option>'; }).join('') +
+    '</select><span class="pkdaysel-a" aria-hidden="true">▾</span></label>';
+}
+function pkDayHeadTxt(d) { const dd = DAYBY[Number(d)] || {}; return d + '일차' + (dd.date ? ' ' + dd.date : ''); }
+/* 일자 선택 상자를 바꾸면 같은 검색 화면의 모든 버튼·헤더를 즉시 그 일자로 동기화 */
+function pkSetPickDay(day) {
+  const dd = Number(day);
+  if (!DAYBY[dd]) return;
+  PICKST.day = dd;
+  if (PICKST.slot && Number(PICKST.slot.day) !== dd) PICKST.slot = null;   /* 다른 날로 바꾸면 슬롯 자리 고정은 해제 */
+  const root = document.getElementById('viewPick') || document;
+  Array.prototype.forEach.call(root.querySelectorAll('select[data-pkdaysel]'), function (s) { if (Number(s.value) !== dd) s.value = String(dd); });
+  Array.prototype.forEach.call(root.querySelectorAll('[data-gadd]'), function (b) {
+    const nm = b.getAttribute('data-gnm') || '';
+    b.textContent = '＋ ' + dd + '일차에 넣기';
+    b.setAttribute('aria-label', nm + ' ' + dd + '일차에 넣기');
+  });
+  const qq = String(PICKST.q || '').replace(/\s+/g, ' ').trim();
+  Array.prototype.forEach.call(root.querySelectorAll('[data-pkqadd]'), function (b) {
+    const t = b.querySelector('.pkqadd-t'); if (t) t.textContent = '"' + qq + '" 바로 ' + dd + '일차에 넣기';
+    b.setAttribute('aria-label', qq + ' 바로 ' + dd + '일차에 넣기');
+  });
+  renderTopNav();
 }
 function pkMapSvg() {
   const river = 'M36 -8 C 28 46, 56 88, 62 140 C 67 188, 98 218, 102 268 C 106 320, 66 352, 60 408 L 56 462';
@@ -8512,10 +8683,14 @@ const QK_KINDS = [
   { k: 'all', n: '전체' }, { k: 'food', n: '식당' }, { k: 'cafe', n: '카페' }, { k: 'spa', n: '마사지' },
   { k: 'bar', n: '바' }, { k: 'shop', n: '쇼핑' }, { k: 'sight', n: '구경·명소' }
 ];
+/* v8.9.3 — 넣을 일자 기본값: 골라넣기를 연 일자(PICKST.day) → 현재 일정 탭(state.tab 1~7) → 오늘(todayDay) → 1일차
+   (예전엔 todayDay 가 먼저라서 5일차에서 열어도 늘 3일차(오늘)로 고정됐다) */
 function pkQuickDay() {
+  const pd = Number(PICKST.day);
+  if (DAYBY[pd]) return pd;
+  if (state.tab !== 'all' && DAYBY[Number(state.tab)]) return Number(state.tab);
   const td = todayDay();
   if (DAYBY[td]) return td;
-  if (state.tab !== 'all' && DAYBY[Number(state.tab)]) return Number(state.tab);
   return 1;
 }
 function pkQuickOrigin() {
@@ -8675,6 +8850,8 @@ function pkFilterBarHTML() {
       '</select><span class="pkmar" aria-hidden="true">▾</span></label></div>';
   }
   const chips = PK_VIBE_CHIPS.filter(function (c) { return c.k === 'all' || c.k === PICKST.vibe || menuBase.some(function (it) { return pkVibeOk(it.r, c.k); }); });
+  /* v8.9.3 — `전체` 하나뿐인 외로운 분위기 칩 줄은 그리지 않는다 (실제 칩이 2개 이상일 때만) */
+  if (chips.length <= 1) return h;
   h += '<div class="pkbar pkvbar" id="pkVibe" data-noswipe>';
   chips.forEach(function (c) {
     const on = (PICKST.vibe || 'all') === c.k;
@@ -8705,11 +8882,15 @@ function pkBarChipsHTML() {
 function pkStepListHTML() {
   const list = pkFiltered();
   const zm = pkZoneMetaAll(), cm = pkCatMeta(PICKST.cat);
+  /* v8.9.3 — 기본 상태(지역·종류 필터 없음)에선 칩을 아예 그리지 않는다.
+     특정 지역·종류를 고랐을 때만 그 칩을 보여 주고 해제할 수 있게 유지 */
+  const zsel = PICKST.zone !== 'me' && PICKST.zone !== 'all' && pkZonesNow().length > 0;
+  const csel = PICKST.cat && PICKST.cat !== 'all';
+  let selbar = '';
+  if (zsel) selbar += '<button type="button" class="pksel" data-pkstep="zone" style="--zc:' + esc(zm.c) + '" aria-label="지역 다시 선택 · ' + esc(zm.l) + '">📍 ' + esc(zm.l) + '<span class="pksel-a" aria-hidden="true">▾</span></button>';
+  if (csel) selbar += '<button type="button" class="pksel" data-pkentry="1" aria-label="종류 다시 고르기 · ' + esc(cm.l) + '">' + esc(cm.l) + '<span class="pksel-a" aria-hidden="true">▾</span></button>';
   let h = '<div class="pkw pkl">';
-  h += '<div class="pklbar">' +
-    '<button type="button" class="pksel" data-pkstep="zone" style="--zc:' + esc(zm.c) + '" aria-label="지역 다시 선택 · ' + esc(zm.l) + '">📍 ' + esc(zm.l) + '<span class="pksel-a" aria-hidden="true">▾</span></button>' +
-    '<button type="button" class="pksel" data-pkentry="1" aria-label="종류 다시 고르기 · ' + esc(cm.l) + '">' + esc(cm.l) + '<span class="pksel-a" aria-hidden="true">▾</span></button>' +
-    '</div>';
+  if (selbar) h += '<div class="pklbar">' + selbar + '</div>';
   h += pkSearchBoxHTML(PICKST.q);
   h += '<div class="pkfilters" id="pkFilters">' + pkFilterBarHTML() + '</div>';
   h += '<div class="pksum"><span id="pkSum">' + esc(pkSummaryTxt(list.length, !!pkn(PICKST.q))) + '</span></div>';
@@ -8825,6 +9006,10 @@ document.addEventListener('error', function (e) {
   pkGalUpd(g);
 }, true);
 document.addEventListener('change', e => {
+  if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-pkdaysel')) {
+    pkSetPickDay(e.target.value);
+    return;
+  }
   if (!e.target || e.target.id !== 'pkMenuSel') return;
   PICKST.mcat = e.target.value || 'all'; PICKST.vibe = 'all'; PICKST.q = '';
   savePick(); render(); pkScrollTop();
@@ -8843,6 +9028,7 @@ document.addEventListener('input', e => {
     if (qi) { qi.focus(); try { qi.setSelectionRange(qi.value.length, qi.value.length); } catch (er) {} }
   } else {
     pickListRefresh();
+    pkQTrailSync(qv);
   }
 });
 /* ⌨️ 검색창 Enter — 1건·정확 일치면 바로 추가 · 없으면 구글 실시간 검색(자동) · URL 이면 gmOpen (v8.8) */
@@ -8958,12 +9144,14 @@ function topBackAct(act) {
 /* 🔙 헤더 뒤로가기 상태 — 화면(추천/골라넣기 하위 화면)에만 표시, 내 일정에서는 숨김 */
 function topNavInfo() {
   if (PICKST.view === 'pick') {
-    const baseCtx = PICKST.step === 'entry' ? '골라넣기' : (PICKST.step === 'zone' ? '지역 선택' : (PICKST.step === 'cat' ? '종류 선택' : (PICKST.step === 'quick' ? ('일정 추천 · ' + pkQuickOrigin().label) : pkCatMeta(PICKST.cat || 'all').l)));
+    const baseCtx = PICKST.step === 'entry' ? '장소 검색' : (PICKST.step === 'zone' ? '지역 선택' : (PICKST.step === 'cat' ? '종류 선택' : (PICKST.step === 'quick' ? ('일정 추천 · ' + pkQuickOrigin().label) : pkCatMeta(PICKST.cat || 'all').l)));
     /* ✨ 일정 추천 화면의 ← 돌아가기 는 항상 + 골라넣기 첫 화면(entry)으로 */
     if (PICKST.step === 'quick') return { label: '← 돌아가기', act: 'pickback', ctx: baseCtx };
+    /* v8.9.3 — 검색 결과 화면 헤더: `← 돌아가기` + 지금 넣을 일자만 (중복되던 `· 전체 종류` 제거) */
+    if (PICKST.step === 'list') return { label: '← 돌아가기', act: PICKST.slot ? 'slotback' : 'pickback', ctx: pkDayHeadTxt(pkQuickDay()) };
     /* ➕ 슬롯 골라넣기면 어느 단계에서든 ← 돌아가기 한 번으로 그 일차로 */
     if (PICKST.slot) return { label: '← 돌아가기', act: 'slotback', ctx: (DAYBY[Number(PICKST.slot.day)] ? PICKST.slot.day + '일차 · ' : '') + baseCtx };
-    if (PICKST.step === 'entry') return { label: '← 내 일정으로', act: 'plan', ctx: '골라넣기' };
+    if (PICKST.step === 'entry') return { label: '← 내 일정으로', act: 'plan', ctx: '장소 검색' };
     return { label: '← 돌아가기', act: 'pickback', ctx: baseCtx };
   }
   return null;
@@ -9469,7 +9657,7 @@ function recStopHTML(s, k) {
   const arn = pkAreaName(r);
   h += '<div class="rc-s1"><span class="rc-num">' + (k + 1) + '</span>' +
     '<a class="rc-nm" href="' + esc(r.map) + '" target="_blank" rel="noopener">' + esc(pickDisplayName(r.name)) + '</a>' +
-    (r.rate ? '<span class="rc-rt">★ ' + esc(r.rate) + '</span>' : '') +
+    (r.rate ? '<span class="rc-rt"' + (/\d/.test(String(r.rate)) ? ' aria-label="구글 평점 ' + esc(String(r.rate).match(/(\d+(?:\.\d+)?)/)[1]) + '"' : '') + '>구글 ★ ' + esc(r.rate) + '</span>' : '') +
     (arn ? '<span class="rb rc-arb">📍 ' + esc(arn) + '</span>' : '') + '</div>';
   const hr = cardHours(r);
   if (hr) h += '<div class="rc-s2">🕒 ' + esc(noFreeText(hr)) + '</div>';
@@ -9915,10 +10103,11 @@ function effStopHTML(c, i) {
   h += '</a>';   /* 알약 안에 <a>가 겹치지 않게 — 사진·역할·장소명만 지도 링크 */
   h += effLocHTML(r, s.legKm, i);
   h += pkCardMidHTML(r);
-  h += '<div class="pkubar"><div class="pkmeta">' + pkCardRateHTML(r) + '</div><div class="pkacts">' +
-    '<button type="button" class="pkaddb effadd" data-effaddone="' + i + '" aria-label="' + esc(pickDisplayName(r.name) + ' ' + EFFST.day + '일차에 추가') + '">+ 추가</button>' +
+  h += '<div class="pkubar effbar"><div class="pkmeta">' + pkCardRateHTML(r) + '</div><div class="pkacts">' +
+    '<button type="button" class="pkaddb effadd" data-effaddone="' + i + '" aria-label="' + esc(pickDisplayName(r.name) + ' ' + EFFST.day + '일차 일정에 추가') + '">+ 일정에 추가</button>' +
     '<button type="button" class="effalt" data-effswap="' + i + '" aria-label="' + esc(pickDisplayName(r.name) + ' 다른 곳으로 바꾸기') + '">다른 곳</button>' +
     '<a class="pkugrab" href="' + esc(grabURL({ o: r })) + '" target="_blank" rel="noopener" data-pkgrab="1" data-to="' + esc(r.name) + '"' + grabAria(r) + '><span class="grbm">Grab 호출</span></a>' +
+    '<button type="button" class="effrm" data-effrm="' + i + '" aria-label="' + esc(pickDisplayName(r.name) + ' 효율 동선에서 빼기') + '">×</button>' +
     '</div></div>';
   h += '</div></div>';
   return h;
@@ -9975,6 +10164,13 @@ function effHTML() {
   const znNames = EFFST.zones.length
     ? EFF_ZONES.filter(function (z) { return EFFST.zones.indexOf(z.k) >= 0; }).map(function (z) { return z.n; }).join(' + ')
     : '지금 내 위치 출발';
+  /* v8.9.3 — 코스의 장소를 다 뺀 상태: 안내 + ↻ 다른 조합 으로 복구 */
+  if (!cur.stops.length) {
+    h += '<div class="eff-sum"><span class="eff-st"><span class="eff-zn">' + esc(znNames) + '</span> · 총 <b>0</b>곳</span>' +
+      '<button type="button" class="eff-sh" data-effshuffle="1" aria-label="다른 조합으로 다시 채우기">↻ 다른 조합</button></div>';
+    h += '<div class="pkempty">이 동선의 장소를 모두 뺐어요 — ↻ 다른 조합으로 다시 채워 보세요</div></div>';
+    return h;
+  }
   h += '<div class="eff-sum"><span class="eff-st"><span class="eff-zn">' + esc(znNames) + '</span> · 총 <b>' + cur.stops.length + '</b>곳 · 이동 <b>' + kmTxt + 'km</b> · 약 <b>' + cur.mins + '</b>분</span>' +
     '<button type="button" class="eff-sh" data-effshuffle="1" aria-label="같은 권역의 다른 조합 보기">↻ 다른 조합</button></div>';
   h += '<div class="eff-apply"><label class="eff-dayselw"><select id="effDaySel" class="eff-daysel" aria-label="적용할 일차">' +
@@ -9992,6 +10188,15 @@ function effShuffle() {
   const key = effKey();
   const deck = effDeckObj(key);
   if (!deck.list.length) return;
+  const cur0 = EFFST.courses[key];
+  /* v8.9.3 — × 로 장소를 다 뺀 빈 코스면, ↻ 다른 조합 으로 그 권역 조합을 다시 채운다 */
+  if (cur0 && !cur0.stops.length) {
+    const c0 = deck.list[deck.i] || deck.list[0];
+    if (c0) EFFST.courses[key] = effCloneCourse(c0);
+    render();
+    pkScrollTop();
+    return;
+  }
   if (deck.list.length < 2) { toast('이 권역은 다른 조합이 없어요'); return; }
   if (deck.i + 1 < deck.list.length) {
     deck.i++;
@@ -10044,6 +10249,27 @@ function effSwap(idx) {
   cur.sig = sim.seq.map(function (s) { return s.r.key; }).join('>');
   renderKeepScroll();
   toast('다른 곳으로 바꿨어요 · ' + pickDisplayName(nxt.name));
+}
+/* 🗑 v8.9.3 효율 동선에서 이 장소만 빼기 — 남은 장소끼리 거리·이동 시간·배지 즉시 재계산 + 실행취소 */
+function effRemove(idx) {
+  const cur = effCurrent(); if (!cur) return false;
+  const key = effKey();
+  const st = cur.stops[Number(idx)]; if (!st) return false;
+  const ctx = effCtx(EFFST.day);
+  const backup = effCloneCourse(cur);
+  const nm = pickDisplayName(st.r.name);
+  const left = cur.stops.filter(function (x, i) { return i !== Number(idx); }).map(function (x) { return { r: x.r, sl: x.sl }; });
+  if (left.length) {
+    let sim = effSim(left, ctx ? ctx.origin : cur.origin, ctx ? ctx.dow : cur.dow);
+    if (!sim.seq.length) sim = effSim(left, ctx ? ctx.origin : cur.origin, ctx ? ctx.dow : cur.dow, false);
+    cur.stops = sim.seq; cur.km = sim.km; cur.mins = sim.mins;
+    cur.sig = sim.seq.map(function (s) { return s.r.key; }).join('>');
+  } else {
+    cur.stops = []; cur.km = 0; cur.mins = 0; cur.sig = '';
+  }
+  renderKeepScroll();
+  toastBtn('효율 동선에서 뺐어요 · ' + nm, '실행취소', function () { EFFST.courses[key] = backup; renderKeepScroll(); }, 6000);
+  return true;
 }
 /* 이 장소 하나만 선택 일차에 추가/* 이 장소 하나만 선택 일차에 추가 (다른 날에 있으면 그 날에서 옮긴다 — pkUnplace 후 corrAdd) */
 function effPlaceStop(dn, key) {
@@ -10157,6 +10383,8 @@ document.addEventListener('click', function (e) {
   if (esh) { e.preventDefault(); e.stopPropagation(); effShuffle(); return; }
   const esw = t.closest('[data-effswap]');
   if (esw) { e.preventDefault(); e.stopPropagation(); effSwap(Number(esw.getAttribute('data-effswap'))); return; }
+  const erm = t.closest('[data-effrm]');
+  if (erm) { e.preventDefault(); e.stopPropagation(); effRemove(Number(erm.getAttribute('data-effrm'))); return; }
   const ead = t.closest('[data-effaddone]');
   if (ead) { e.preventDefault(); e.stopPropagation(); effAddOne(Number(ead.getAttribute('data-effaddone'))); return; }
   const eap = t.closest('[data-effapply]');
@@ -11389,6 +11617,9 @@ document.addEventListener('click', e => {
       const sd = pkv.getAttribute('data-slotday');
       /* ➕ 내 일정 카드 사이 슬림 배너로 들어온 경우 — 일차·자리(앞뒤 카드 키)를 기억한다 */
       PICKST.slot = sd ? { day: Number(sd), after: pkv.getAttribute('data-slotafter') || '', before: pkv.getAttribute('data-slotbefore') || '' } : null;
+      /* v8.9.3 — 골라넣기를 연 일자(슬롯 일차 → 현재 일정 탭)를 넣을 일자 기본값으로 기억 */
+      const dOpen = sd ? Number(sd) : Number(state.tab);
+      PICKST.day = DAYBY[dOpen] ? dOpen : 0;
       PICKST.view = 'pick';
       PICKST.step = 'entry'; PICKST.zone = 'all'; PICKST.zones = []; PICKST.useMe = false; PICKST.cat = 'all'; PICKST.sub = 'all'; PICKST.mcat = 'all'; PICKST.vibe = 'all'; PICKST.q = '';
       savePick(); render(); pkScrollTop();
@@ -11557,6 +11788,16 @@ document.addEventListener('click', e => {
   if (csel) { e.preventDefault(); e.stopPropagation(); candSelect(Number(csel.getAttribute('data-candday')), csel.getAttribute('data-candsel')); return; }
   const jsel = e.target.closest ? e.target.closest('[data-jumpsel]') : null;
   if (jsel) { e.preventDefault(); e.stopPropagation(); closeJumpSheet(); candSelect(Number(jsel.getAttribute('data-candday')), jsel.getAttribute('data-jumpsel')); return; }
+  /* v8.9.3 — 후보 순서 바꾸기: [후보 1로 올리기] · [후보 N] 자리 버튼 */
+  const cmv = e.target.closest ? e.target.closest('[data-candmove]') : null;
+  if (cmv) {
+    e.preventDefault(); e.stopPropagation();
+    if (cmv.disabled) return;
+    const cd0 = Number(cmv.getAttribute('data-candmoveday')), ck0 = cmv.getAttribute('data-candmovekey'), ct0 = Number(cmv.getAttribute('data-candmove'));
+    closeJumpSheet();
+    candMoveTo(cd0, ck0, ct0);
+    return;
+  }
   const cfold = e.target.closest ? e.target.closest('[data-candfold]') : null;
   if (cfold) {
     e.preventDefault(); e.stopPropagation();
@@ -11581,9 +11822,18 @@ document.addEventListener('click', e => {
   /* 🔍 검색 결과 맨 아래 `＋ "검색어" 바로 3일차(오늘)에 넣기` — 1탭 정식 카드 추가 (v8.7) */
   const pkqa = e.target.closest ? e.target.closest('[data-pkqadd]') : null;
   if (pkqa) { e.preventDefault(); e.stopPropagation(); closeOvPop(); pkQAddInstant(PICKST.q); return; }
-  /* 🔍 v8.8 Google 실시간 검색 버튼 · 썸네일 사진 로드 · 결과 [+ N일차에 넣기] */
+  /* v8.9.3 — 검색창 안 × 지우기 버튼 */
+  const pkqc = e.target.closest ? e.target.closest('[data-pkqclr]') : null;
+  if (pkqc) {
+    e.preventDefault(); e.stopPropagation();
+    PICKST.q = '';
+    const qi0 = document.getElementById('pkQ'); if (qi0) { qi0.value = ''; try { qi0.focus(); } catch (er) {} }
+    pickListRefresh(); pkQTrailSync('');
+    return;
+  }
+  /* 🔍 v8.8 Google 실시간 검색 버튼(검색 결과 버튼 · 검색창 안 G) · 썸네일 사진 로드 · 결과 [+ N일차에 넣기] */
   const pkgb = e.target.closest ? e.target.closest('[data-pkgsearch]') : null;
-  if (pkgb) { e.preventDefault(); e.stopPropagation(); closeOvPop(); pkGoogleSearch(); return; }
+  if (pkgb) { e.preventDefault(); e.stopPropagation(); closeOvPop(); if (pkGoogleQ().length < 2) { toast('2글자 이상 입력해 주세요'); return; } pkGoogleSearch(); return; }
   const gph = e.target.closest ? e.target.closest('[data-gphoto]') : null;
   if (gph) { e.preventDefault(); e.stopPropagation(); const gi = Number(gph.getAttribute('data-gphoto')); const gpl = (GPSR.places || [])[gi]; if (gpl) pkGooglePhoto(gpl); return; }
   const gadd = e.target.closest ? e.target.closest('[data-gadd]') : null;
