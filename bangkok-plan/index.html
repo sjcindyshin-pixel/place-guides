@@ -2034,6 +2034,7 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
                       카드 하단 [선택]·[후보] 버튼 제거 · 후보 묶음(2장 이상) 카드 맨 오른쪽 [여기로 결정!] (형제 모두 × 빼기처럼 정리 · 실행취소 1탭)
    2026-12-29 v8.12.2 — 4일차 쌔우국수 (Zaew Soi 49) 실제 도착 시각 13:06 (CORR_ACTUAL · visited · isAct는 12:00 floor 미클램프)
    2026-12-29 v8.12.3 — 4일차 쌔우국수 (Zaew Soi 49) 실제 체류 시각 13:06~14:39 (CORR_ACTUAL · visited · isAct는 12:00 floor 미클램프)
+   2026-12-29 v8.12.4 — 오늘(4일차) 미방문 카드(배정 시각이 현재보다 앞선 12:00 Copenn Songwat 등)에도 ▲ ▼ 버튼 복구 — 숨김 기준을 isPastEntry(past) 대신 hideMv(지난 일차 · visited=true)로 분리 (isPastEntry·비용 계산 불변)
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -4693,8 +4694,10 @@ function entryHTML(e, d, mv, ord, ordOpt, prevGroup, dispNum, pkOpt) {
     ? '<button type="button" class="decbtn" data-decide="' + esc(e.k) + '" data-decideday="' + d.n + '" aria-label="' + esc((o.name || '일정') + '으로 결정 · 같은 묶음 ' + (decN - 1) + '곳 빼기') + '">여기로 결정!</button>'
     : '';
   const pickBtn = '';
-  /* v8.9.9 (#58297) — ≡ 드래그 핸들 삭제: 장소명 줄 오른쪽에 ▲ ▼ 두 갈래 탭 이동 (28×28) 만 남긴다 */
-  const mvPair = past ? '' : mvPairHTML(e, d, mv, false, 'pnmv');
+  /* v8.9.9 (#58297) — ≡ 드래그 핸들 삭제: 장소명 줄 오른쪽에 ▲ ▼ 두 갈래 탭 이동 (28×28) 만 남긴다
+     🕰️ v8.12.4 — ▲ ▼ 숨김은 지난 일차·다녀온(visited) 카드만: 오늘 미방문 카드는 배정 시각이 지났어도 순서를 바꿀 수 있다 (past 는 비용 표시 등 그대로) */
+  const hideMv = (d.n < todayDay()) || !!(e.o && e.o.visited === true);
+  const mvPair = hideMv ? '' : mvPairHTML(e, d, mv, false, 'pnmv');
   return '<div class="ent' + (e.alt ? ' alt' : '') + (hasBr ? ' hasbr' : '') + (ordOpt ? ' cand' : '') + (candOn0 ? ' candmk' : '') + (pkOpt && pkOpt.isPick ? ' pickgrp' : '') + (decN >= 2 ? ' decgrp' : '') + '" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-kind="' + esc(e.kind) + '"' +
     ' data-eid="' + esc(o.id) + '"' + (e.kind === 'copied' ? ' data-addid="' + esc(e.addId) + '"' : '') +
     ((e.kind === 'custom' || e.kind === 'corr') ? ' data-cid="' + esc(e.cid || e.corrId) + '"' : '') + (e.alt ? ' data-altcard="1"' : '') + '>' +
