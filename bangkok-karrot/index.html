@@ -1546,6 +1546,14 @@ html[data-theme="light"] .leaflet-control-attribution{background:rgba(255,255,25
 .ta60.ia60{margin-top:2px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .drow.da60 .k{width:66px}
 .da60no{display:inline;font-size:13.5px;color:var(--text);font-weight:600}
+/* ===== v12.6: 가장 가까운 BTS 역 1줄 구글 지도 버튼 (오늘의 일정 상단) — 같은 강변 역 우선 · v8.18 동일 데이터·로직 ===== */
+.btsbtn{display:flex;align-items:center;gap:6px;width:calc(100% - 32px);min-height:38px;margin:0 16px 10px;padding:0 12px;border-radius:12px;background:var(--chip);color:var(--text);font-size:13px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;text-decoration:none;box-sizing:border-box}
+.btsbtn:active{background:var(--surf2)}
+.btsbtn .btsbi{flex:none;font-size:15px;line-height:1}
+.btsbtn .btsbt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btsbtn .btsbt b{font-weight:900;color:var(--text)}
+.btsbtn .btsbd{flex:none;font-family:"DM Sans","Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent)}
+.btsbtn .btsba{flex:none;color:var(--accent);font-weight:900}
 </style>
 </head>
 <body>
@@ -2637,6 +2645,119 @@ function requestGeo() {
   } catch (e) {}
 }
 
+/* ===== v12.6: 가장 가까운 BTS 역 — 방콕 일정표 v8.18과 동일 데이터·로직 =====
+   BTS_ST: 실제 영업 중 60역(수쿰빗선 47 + 실롬선 13 · 시암 공유 · N6 Sena Ruam 제외 · Google Maps 좌표·place_id 2026-12-29 검증)
+   [한글역명, lat, lng, place_id, bank] — bank 'W' = 차오프라야강 서쪽(끄룽톤부리~방와 S7~S12) · 나머지 'E' · 골드라인 제외 */
+var BTS_ST = [
+  ["쿠콧",13.932341,100.646626,"ChIJVdCR3r59HTER9OiYcvv80Qg","E"],
+  ["야엑꺼뽀어",13.924983,100.625876,"ChIJQznZV499HTERTBbw1B4UcDk","E"],
+  ["공군박물관",13.917945,100.621715,"ChIJnUQQ6IB9HTERqAQ-lzr2f0I","E"],
+  ["품리폰병원",13.910722,100.617423,"ChIJBdjErYGC4jARypNqr0Zr-3M","E"],
+  ["사판마이",13.896595,100.609132,"ChIJmSeF8JmC4jARKN9aaCjskSU","E"],
+  ["사이윳",13.888442,100.604292,"ChIJy_s4SryC4jARR19gvNUMSMo","E"],
+  ["파혼요틴 59",13.882454,100.600766,"ChIJa_MzpbmC4jARf8uhvA9OV2g","E"],
+  ["왓프라시마핫탓",13.87448,100.59724,"ChIJg4wT_7WC4jARyX52p8mJIso","E"],
+  ["제11보병연대",13.867528,100.59194,"ChIJi1oNmTSd4jARKUmCfpiTzfc","E"],
+  ["방부아",13.855994,100.585171,"ChIJhelkMCWd4jARofcSYwXYBqU","E"],
+  ["산림청",13.85026,100.581762,"ChIJ35EduCOd4jARjm3BPlbEnAk","E"],
+  ["까셋삿대",13.842296,100.577127,"ChIJD4R1ZB6d4jARlG3x0l4-vSE","E"],
+  ["세나니콤",13.836307,100.573743,"ChIJoz28sOKc4jARKg0C-SHySqk","E"],
+  ["랏차요틴",13.829727,100.569662,"ChIJkTmSpf6c4jAR1h8GlwKyRqs","E"],
+  ["파혼요틴 24",13.82403,100.566459,"ChIJZe1MLFac4jARddMow0kVZI4","E"],
+  ["하야엑랏프라오",13.81655,100.56201,"ChIJr62yYFqc4jARUrELbBIDIQs","E"],
+  ["모칫",13.80257,100.55378,"ChIJLSRNdECc4jAR_K7DUtb6b-o","E"],
+  ["사판콰이",13.793766,100.549709,"ChIJmV56rBec4jARi4bYSLBhZ6E","E"],
+  ["아리",13.779689,100.544646,"ChIJ32L9iR2c4jARHiq_Nd6a0ng","E"],
+  ["사남빠오",13.772642,100.542103,"ChIJnX-blqWe4jARdk-zFwRndd4","E"],
+  ["승리기념탑",13.762793,100.537085,"ChIJgyNezLae4jARDb68DW25BV8","E"],
+  ["파야타이",13.756738,100.534842,"ChIJq6paC8qe4jARc870JwI3e88","E"],
+  ["랏차테위",13.751988,100.531577,"ChIJc8kOncye4jARetUG7_W6eVs","E"],
+  ["시암",13.745606,100.534119,"ChIJp2jmBdKe4jARcn_JYGUPjgY","E"],
+  ["칫롬",13.744094,100.543065,"ChIJS2Zj3dqe4jARPnrGEvpD2AU","E"],
+  ["플른칫",13.743044,100.548974,"ChIJK64V-9ye4jARbN-d2_uZ87M","E"],
+  ["나나",13.740523,100.555434,"ChIJ5w2-3eae4jARO5LHrAU-bQA","E"],
+  ["아속",13.736731,100.560534,"ChIJQ9P2QACf4jAR23V64z2wi1Y","E"],
+  ["프롬퐁",13.730448,100.569768,"ChIJdTEZGwKf4jARlMqIWKaFYh4","E"],
+  ["통로",13.724286,100.57843,"ChIJ852MHqmf4jARWSk1-86Pw58","E"],
+  ["에까마이",13.719517,100.585107,"ChIJQe4gSKWf4jARQXDtDiXmVT0","E"],
+  ["프라카농",13.715174,100.59126,"ChIJg3Gk_ruf4jARCHhU3K1crug","E"],
+  ["온넛",13.705655,100.601003,"ChIJRXUZtOuf4jAR9tah8bSb4c8","E"],
+  ["방짝",13.696738,100.605321,"ChIJQ7jg0vGf4jARXn7MccBpViI","E"],
+  ["푼나위티",13.689267,100.608987,"ChIJiUrv2vmf4jARymP00jovdpg","E"],
+  ["우돔숙",13.679517,100.609309,"ChIJY8HQrzmf4jARFGFU79Q0d_Q","E"],
+  ["방나",13.668148,100.60467,"ChIJJRql2xOg4jARGb6ImAKX3w4","E"],
+  ["베어링",13.661263,100.601807,"ChIJ8dMob2ug4jAR1sMcfgX3pIg","E"],
+  ["삼롱",13.646192,100.595653,"ChIJpQr2312g4jARjdcZK_W6r6M","E"],
+  ["뿌짜오",13.637278,100.592007,"ChIJ1TD7LvSg4jARuJXZ1ggGlpg","E"],
+  ["창에라완",13.62145,100.59011,"ChIJYaZTbemg4jARgnfIpwYbwy0","E"],
+  ["해군사관학교",13.60852,100.59483,"ChIJsRnJr8eg4jARPyr7ccJJouI","E"],
+  ["빡남",13.602092,100.597114,"ChIJ5fBx38mg4jARscR5sdHgYo4","E"],
+  ["시리나카린",13.592079,100.608906,"ChIJX3Urm1Kn4jARKe8IyPZiP3A","E"],
+  ["플랙사",13.584324,100.608027,"ChIJPWDh3U-n4jARJLimg6f-K0Q","E"],
+  ["사이루앗",13.577689,100.60536,"ChIJS0X-fESn4jAR5blDtKZNyBY","E"],
+  ["케하",13.567647,100.607681,"ChIJteOCkGin4jARCnzxKMCS4SY","E"],
+  ["국립체육관",13.74665,100.529161,"ChIJ4Yts2TuZ4jARI0h5tSohwe0","E"],
+  ["랏차담리",13.73945,100.53944,"ChIJrbUbSNee4jAREUtQFgNdMIU","E"],
+  ["살라댕",13.728478,100.534113,"ChIJRYYfCSyf4jARD-VLmdjZB_g","E"],
+  ["총논시",13.72373,100.52943,"ChIJkXS_rNKY4jAR8jkJTDT1HXs","E"],
+  ["세인트루이스",13.72091,100.52692,"ChIJW1UwB82Y4jARBysfMdZ6LOY","E"],
+  ["수라삭",13.719228,100.52153,"ChIJB9yS3c6Y4jAR6xNuyjj5SeI","E"],
+  ["사판탁신",13.7188,100.51409,"ChIJeR-AIsSY4jARds3iUOhQAa8","E"],
+  ["끄룽톤부리",13.72085,100.50272,"ChIJBWKnIumY4jAR2LbIEZOtxEo","W"],
+  ["웡위안야이",13.72105,100.49523,"ChIJLZr62vGY4jARR1u3_ZtrXNA","W"],
+  ["포니밋",13.71916,100.48584,"ChIJ6VHt4PWY4jARUDgC8vhsrqs","W"],
+  ["딸랏플루",13.71421,100.476824,"ChIJs-aph12Y4jAR2p-srPvrCrE","W"],
+  ["웃타깟",13.71307,100.46884,"ChIJYT7A7GmY4jARx-nOVpSB2gs","W"],
+  ["방와",13.720378,100.457181,"ChIJHVP-rT6Y4jARv_dejnb90Zo","W"]
+];
+/* 차오프라야강 중심선 (남→북 · 위도 오름차순 [lat, lng] · OSM 2026-12-29 · 약 16m 오차 단순화) — 같은 강변 역 우선용 동/서 판별 */
+var CHAO_PHR = [[13.708, 100.50358], [13.71, 100.506], [13.712, 100.50788], [13.714, 100.50939], [13.718, 100.51163], [13.722, 100.51256], [13.724, 100.51269], [13.726, 100.51275], [13.73, 100.51213], [13.734, 100.51039], [13.736, 100.50839], [13.738, 100.5028], [13.74, 100.49529], [13.742, 100.49233], [13.744, 100.49059], [13.746, 100.48923], [13.748, 100.48826], [13.752, 100.48762], [13.756, 100.4878], [13.758, 100.48829], [13.76, 100.48924], [13.766, 100.49498], [13.77, 100.49772], [13.774, 100.4997], [13.78, 100.50191], [13.784, 100.50412], [13.786, 100.50545], [13.792, 100.51109], [13.796, 100.51438], [13.798, 100.51546], [13.802, 100.51702], [13.804, 100.51743], [13.808, 100.51749], [13.81, 100.51707], [13.812, 100.51625], [13.814, 100.51394], [13.816, 100.50808], [13.818, 100.50345], [13.82, 100.50188], [13.828, 100.49836], [13.83, 100.49712], [13.836, 100.49264], [13.838, 100.49159], [13.84, 100.49083], [13.846, 100.48944], [13.848, 100.48841], [13.85, 100.48576], [13.852, 100.48217], [13.854, 100.48006]];
+function btsRiverSide(lat, lng) {
+  var R = CHAO_PHR, n = R.length;
+  if (!n) return 'E';
+  var rl;
+  if (lat <= R[0][0]) rl = R[0][1];
+  else if (lat >= R[n - 1][0]) rl = R[n - 1][1];
+  else {
+    for (var i = 1; i < n; i++) {
+      if (lat <= R[i][0]) {
+        var a = R[i - 1], b = R[i], t = (lat - a[0]) / ((b[0] - a[0]) || 1);
+        rl = a[1] + t * (b[1] - a[1]); break;
+      }
+    }
+  }
+  return lng > rl ? 'E' : 'W';
+}
+/* 현재 위치에서 가장 가까운 BTS 역 (직선거리) — 사용자와 같은 강변(bank) 역을 우선, 그쪽에 없으면 전체에서 */
+function btsNear(ll) {
+  if (!ll || ll.length !== 2) return null;
+  var side = btsRiverSide(ll[0], ll[1]);
+  var best = null, bk = 1e9, bestAll = null, ak = 1e9;
+  for (var i = 0; i < BTS_ST.length; i++) {
+    var st = BTS_ST[i], k = hav(ll, [st[1], st[2]]);
+    if (k < ak) { ak = k; bestAll = st; }
+    if (st[4] === side && k < bk) { bk = k; best = st; }
+  }
+  if (!best) { best = bestAll; bk = ak; }
+  return best ? { st: best, km: bk, side: side } : null;
+}
+/* 탭 → Google Maps 도보 길찾기 (현재 좌표 → 역 좌표 + destination_place_id) */
+function btsURL(ll, st) {
+  return 'https://www.google.com/maps/dir/?api=1&origin=' + Number(ll[0]).toFixed(6) + ',' + Number(ll[1]).toFixed(6) +
+    '&destination=' + Number(st[1]).toFixed(6) + ',' + Number(st[2]).toFixed(6) +
+    '&destination_place_id=' + encodeURIComponent(st[3]) + '&travelmode=walking';
+}
+function btsBtnHTML() {
+  var ll = anchorLL(), x = btsNear(ll);
+  if (!x || x.km > 25) return '';   /* 방콕 도시권 밖(예: 서울)에서는 숨김 */
+  var dt = fmtDistObj(x.km), nm = x.st[0];
+  return '<a class="btsbtn" data-bts="1" href="' + esc(btsURL(ll, x.st)) + '" target="_blank" rel="noopener" aria-label="' + esc('가장 가까운 BTS 역 ' + nm + ' · ' + dt.d + ' · 구글 지도 도보 길찾기') + '">' +
+    '<span class="btsbi" aria-hidden="true">🚇</span>' +
+    '<span class="btsbt">가까운 BTS · <b>' + esc(nm) + '</b></span>' +
+    '<span class="btsbd">' + esc(dt.d) + '</span>' +
+    '<span class="btsba" aria-hidden="true">↗</span></a>';
+}
+
 // ---------- filters ----------
 function visiblePlaces() {
   /* v9 #59958: 일정 탭(탐색·검색)은 카페 찾기(CF) 분위기 필터를 절대 공유하지 않는다 — UI.cat + 검색어(UI.q) + 지역(UI.zones)만 */
@@ -3415,6 +3536,7 @@ function todayHTML() {
   var isToday = d.n === todayDay();
   var h = '<div class="rhead2"><h2>오늘의 일정</h2><span class="rsub2">' + d.n + '일차' + (isToday ? ' · 오늘' : '') + ' · ' + pk.list.length + '곳</span></div>';
   h += dayBarHTML(d);
+  h += btsBtnHTML();
   h += '<div class="dayhead"><h2>' + esc(dayTitle(d)) + '</h2><span class="dsum dm">' + pk.list.length + '곳</span></div>';
   h += '<div class="tl todaylist" role="list">';
   var prevE = null;
@@ -6164,7 +6286,7 @@ window.KARROT = {
   routeNext: routeNext, ROUTE_PICK: ROUTE_PICK, applyOrder: applyOrder, eOrderMin: eOrderMin, scrollTop0: scrollTop0,
   HOODS: HOODS, HOOD_BY: HOOD_BY, buildHoodCourse: buildHoodCourse, curHood: curHood, curHoodSel: curHoodSel, hoodSel: hoodSel, hoodNext: hoodNext,
   grabURLFrom: grabURLFrom, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
-  firstMealInfo: firstMealInfo,
+  firstMealInfo: firstMealInfo, BTS_ST: BTS_ST, CHAO_PHR: CHAO_PHR, btsNear: btsNear, btsRiverSide: btsRiverSide, btsURL: btsURL,
   TR: TR, SPLIT_RD: SPLIT_RD, splitSummary: splitSummary, trDoTranslate: trDoTranslate,
   get ST_DET() { return ST_DET; }, get ST_ADD() { return ST_ADD; }, ST_KFULL: ST_KFULL, ST_KLAB: ST_KLAB, stKind: stKind, stKrwOf: stKrwOf, stIsSettle: stIsSettle, stPlainTitle: stPlainTitle, stDayKeyOf: stDayKeyOf, stDayLabelOf: stDayLabelOf, splitLoad: splitLoad, stFetchList: stFetchList
 };
