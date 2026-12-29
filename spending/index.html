@@ -652,11 +652,12 @@ body.lb-open .topbar,body.lb-open .main,body.lb-open .fabrow,body.lb-open .tabba
    일일 지출 트래킹 — 지출 기록은 이 기기의 localStorage에, 스크린샷 사진은 IndexedDB에만 저장됩니다.
    ============================================================ */
 
-var VERSION = '1.6.7';
+var VERSION = '1.6.8';
 var KEY = 'spending.tracker.v1';
 /* 🇹🇭 방콕 여행 예산 (2026-12-26 ~ 2027-01-01) — 도빙이 합산 1,000,000원, 숙소 693,161원 제외.
    트래커의 12/26~1/1 변동 지출 + 방콕 정산 수첩의 공동 지출을 합산한다.
-   국내 결제(자동차세·코원에너지·Apple 피클)와 취소한 버블 인 더 포레스트 29,470원은 합산에서 뺀다. */
+   국내 결제(자동차세·코원에너지·Apple 피클)와 취소한 버블 인 더 포레스트 29,470원,
+   LG화학 의료비 환급(복리후생) -388,200원은 합산에서 뺀다. */
 var BKK_START = '2026-12-26', BKK_END = '2027-01-01';
 var BKK_SPLIT_API = 'https://script.google.com/macros/s/AKfycbyIzXfCNbRnjVywgKqVNMEAFD7sGO5wjH-H3Jqku1XjGAhU2hQqAA0WqC-gMsn6T6Oa/exec';
 var BKK_BUBBLE_ID = 'sms-j85rThfq53fnTRYL2y';   // 트래커 시트의 버블 인 더 포레스트(2인) 29,470원 (12/28 KKday 무료 취소 접수)
@@ -667,9 +668,10 @@ var BKK_EXCLUDE_IDS = {
   'sms-hJ3cV230ge4eGKsbno': 1,   // 12/28 자동납부 코원에너지서비스 104,660원
   'sms-nSXw_wL43mtZm-fpGF': 1,   // 12/28 Apple / 피클: 나만의 AI 에이전트 23,000원
   'sms-USogw1Op9qXRfqqSXC': 1,   // 12/28 Apple / 피클: 나만의 AI 에이전트 46,000원
-  'sms-j85rThfq53fnTRYL2y': 1    // 12/24 케이케이데이 / KKday 버블 인 더 포레스트 29,470원 (취소 접수)
+  'sms-j85rThfq53fnTRYL2y': 1,   // 12/24 케이케이데이 / KKday 버블 인 더 포레스트 29,470원 (취소 접수)
+  'manual_2026-12-28_lg-medical-refund-388200': 1   // 12/28 LG화학 의료비 환급 (복리후생 · 차감) -388,200원
 };
-var BKK_EXCLUDE_RE = /서울시\s*이택스|서울자동차세/;
+var BKK_EXCLUDE_RE = /서울시\s*이택스|서울자동차세|LG화학.*환급|의료비.*환급|복리후생환불/;
 function isBkkExcluded(t){
   if (!t) return false;
   return !!BKK_EXCLUDE_IDS[t.id] || BKK_EXCLUDE_RE.test(String(t.memo || ''));
