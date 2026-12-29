@@ -1852,9 +1852,10 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 /* ================================================================
    2026-12-29 v8.17 — 📍 지금 내 위치: 반경 칩 300m · 500m · 1km (기본 500m · 반경별 12/18/30곳 · 0곳이면 한 줄 원클릭)
    2026-12-29 v8.18 — 📍 지금 내 위치: 가장 가까운 BTS 역 1줄 버튼 + 카테고리 필터 칩 제거 · 주변 목록 카테고리별 섹션(🍽️ 식당 · ☕ 카페 · 🛍️ 쇼핑 · 🍸 바 · 💆 마사지 · 📸 구경 · 📍 기타)
+   2026-12-29 v8.19 — 📍 지금 내 위치: 반경 칩 2km 추가(300m · 500m · 1km · 2km 4개 1줄 · 상한 20/30/50/80곳 · 0곳 넓히기 체인 300→500→1km→2km) · 미리보기 카드 사진/아이콘 탭 → 구글 지도(작은 Google G 배지) · 구글 평점 → 구글 지도 링크(↗) · 목록 왼쪽 카테고리 아이콘(36px) → 그 장소 구글 지도
    ================================================================ */
-.gsrch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
-.gsrch .gmchip{min-height:34px;padding:0 13px;font-size:calc(12.5px*min(var(--fs),1.12));font-variant-numeric:tabular-nums}
+.gsrch{display:flex;flex-wrap:nowrap;gap:5px;margin:0 0 6px}
+.gsrch .gmchip{flex:0 0 auto;min-height:34px;padding:0 11px;font-size:calc(12.5px*min(var(--fs),1.12));font-variant-numeric:tabular-nums}
 .gsemptyb{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:2px 0 4px;padding:8px 12px;border-radius:12px;border:1px solid #f3c9b3;background:#fff7f3;color:#b84733;font:inherit;font-size:calc(13px*min(var(--fs),1.14));font-weight:800;letter-spacing:-.2px;line-height:1.3;text-align:center;word-break:keep-all;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
 .gsemptyb:active{background:#ffe6dd;border-color:#e8a98f}
 /* v8.18 — 🚇 가까운 BTS 역 1줄 버튼 (기존 대중교통(BTS) 칩과 같은 하늘색 · 시트 높이 부담 최소화) */
@@ -1869,6 +1870,29 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 .gssech{display:block;flex:none;margin:5px 2px 0;font-size:calc(11.5px*min(var(--fs),1.12));font-weight:900;letter-spacing:-.1px;line-height:1.3;color:#8a5a4a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gssech:first-child{margin-top:0}
 .gssech .gssecc{font-family:'DM Sans','Pretendard',sans-serif;font-weight:800;color:#b08a7c;font-variant-numeric:tabular-nums}
+/* v8.19 — 미리보기 카드 사진 → 구글 지도 (사진 우하단 작은 Google G 배지 18px · 레이아웃 높이 불변) */
+.geocard .gcpic{position:relative;display:block;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+.geocard .gcpic .pkg{margin:0 0 8px}
+.geocard .gcg{position:absolute;right:7px;bottom:15px;z-index:2;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid #e6e9ee;box-shadow:0 1px 4px rgba(15,23,42,.28);box-sizing:border-box;pointer-events:none}
+.geocard .gcg svg{display:block;width:12px;height:12px}
+/* v8.19 — 사진 없는 카드(카테고리 아이콘 배지 + G 배지) 한 줄 링크 (배지 높이 유지 · 누르기 36px) */
+.geocard .gckind{position:relative;display:flex;width:max-content;max-width:100%;align-items:center;gap:5px;height:40px;margin:0;padding:0 2px 0 0;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+.geocard .gckind .pkkin{display:inline-flex;margin:0}
+.geocard .gckind .gcg.gcg-l{position:static;flex:none;width:16px;height:16px;box-shadow:none;border-color:#eceff1}
+.geocard .gckind .gcg.gcg-l svg{width:11px;height:11px}
+/* v8.19 — 구글 평점 → 구글 지도 링크 (한 줄 · 아주 작은 ↗ · .pkubar a 버튼 스타일 덮어씀) */
+.geocard .pkubar > .pkmeta a.gsrate{flex:0 1 auto;display:inline-flex;align-items:center;gap:3px;min-height:0;height:auto;margin:-6px 0;padding:6px 4px 6px 0;border:0;border-radius:0;background:transparent;color:#b84733;font-size:calc(14px*min(var(--fs),1.25));font-weight:800;letter-spacing:-.2px;line-height:1.2;white-space:nowrap;text-decoration:none;box-shadow:none}
+.geocard .pkubar > .pkmeta a.gsrate .gsr-ar{flex:none;font-size:10px;font-weight:900;color:#c98b7a;line-height:1;transform:translateY(-1px)}
+.geocard .pkubar > .pkmeta a.gsrate:active{color:#8a2f1e}
+/* v8.19 — 일정 카드 [📍 지역] 알약 → 구글 지도 길찾기 링크 (알약 모양·크기·색 그대로 · 밑줄 없음 · 버튼 추가 0개) */
+a.rb.areamap,a.rb.areamap:link,a.rb.areamap:visited{text-decoration:none;color:#16309c}
+a.rb.areamap:active{background:#cfe0ff;transform:scale(.97)}
+/* v8.19 — 목록 행 왼쪽 카테고리 아이콘 → 그 장소 구글 지도 (36px 터치 영역 · stopPropagation 으로 선택 유지) */
+.gsnr .gsni.gsnig{display:inline-flex;align-items:center;justify-content:center;gap:1px;flex:0 0 36px;width:36px;height:36px;margin:0 -4px 0 -10px;padding:0;border-radius:10px;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+.gsnr .gsni.gsnig:active{background:#f3e2db}
+.gsnr .gsni.gsnig .gsnig-em{font-size:calc(15px*min(var(--fs),1.15));line-height:1}
+.gsnr .gsni.gsnig .gsnig-g{flex:none;display:inline-flex;align-items:center;justify-content:center;width:11px;height:11px;line-height:0}
+.gsnr.on .gsni.gsnig:active{background:#f7dcd2}
 
 /* ================================================================
    2026-12-28 v8.9 — 내 일정 카드 하단 액션 줄: ↻ 다른 곳 · 선택 · × 빼기 (v8.9.8 드래그 ≡ 는 장소명 줄 오른쪽으로 이동)
@@ -2111,6 +2135,7 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
    2026-12-29 v8.16 — 4일차 Vanich House 실제 체류 17:05~18:25(출발 확인) · 4일차 18:35 Ros Ocha (รสโอชา · 송왓) 방문 카드(d4-ros-ocha · 수박 스무디 ฿117 · visited · cost 117) · 📍 지금 내 위치 일정에 넣기 시트에 주변 저장 장소 선택 목록(500m 이내 거리순 최대 10곳 · 식당/카페/전체 필 · 탭하면 위 미리보기 카드와 [넣기] 대상이 바뀜)
    2026-12-29 v8.17 — 📍 지금 내 위치 시트에 반경 칩 300m · 500m · 1km (기본 500m · 거리순 · 반경별 최대 12/18/30곳) · 상단 부제 `500m 내 N곳`이 반경·종류에 맞춰 실시간 변경 · 고른 장소가 반경 밖이면 첫 항목으로 · 0곳이면 한 줄 원클릭(`이 반경에 식당 없음 — 1km로 넓혀 보기`) · list 내부 스크롤 그대로 · `주변 다른 장소` 별도 제목줄 제거로 시트 높이 유지 · bangkok-plan/index.html 단독
    2026-12-29 v8.18 — 📍 지금 내 위치 시트: ① 부제 바로 아래 `🚇 가까운 BTS · 역명 · 거리 ↗` 1줄 버튼 — BTS_ST 영업 중 60역(수쿰빗선 47 + 실롬선 13 · 시암 공유 · N6 Sena Ruam 제외 · Google Maps 좌표·place_id 2026-12-29 검증 · bank W=S7~S12) + 차오프라야강 중심선(CHAO_PHR)으로 같은 강변 역 우선 (Song Wat → 사판탁신 2.2km · ICONSIAM → 끄룽톤부리 · 통로 → 통로 · 아속 → 아속) · 탭 → Google Maps 도보 길찾기 새 탭(origin 내 위치 → destination 역 + destination_place_id + travelmode=walking) · 골드라인 제외 · ② `[전체][식당][카페]` 카테고리 필터 칩 제거 · 주변 목록을 카테고리 섹션(🍽️ 식당 → ☕ 카페 → 🛍️ 쇼핑 → 🍸 바 → 💆 마사지 → 📸 구경 → 📍 기타 · 0곳 섹션 숨김 · 섹션 안 거리순)으로 묶음 · 반경 상한 20/30/50곳 · 0곳이면 한 줄 원클릭(`500m로 넓혀 보기`) · Ros Ocha · Vanich House · d4-ros-ocha · MIG_VER 26 · bangkok-plan/index.html 단독
+   2026-12-29 v8.19 — 📍 지금 내 위치 시트: `[2km]` 반경 칩 추가 — `[300m] [500m] [1km] [2km]` 4개 1줄 · 반경별 상한 20 / 30 / 50 / 80곳 · 0곳 한 줄 원클릭 넓히기 체인 300m → 500m → 1km → 2km · 저장 장소가 2km 안에 있으면 반경 시트(1km 0곳이어도 2km로 넓혀 보기) · 아이콘 원클릭 구글 지도 연결: ① 미리보기 카드 사진/아이콘 → 구글 지도 `<a>` + 우하단 작은 Google `G` 배지(18px · 높이 불변) ② `구글 평점 ★ X.Y` → 구글 지도 `<a>` + 아주 작은 ↗ ③ 목록 행 왼쪽 카테고리 아이콘 36px `<a>` + stopPropagation(탭 → 그 장소 구글 지도 새 탭 · 선택 유지) · 행 이름/거리 탭 = 기존대로 미리보기 선택 · 장소 URL은 실제 `map` 우선 없으면 좌표 검색 URL · `🚇 가까운 BTS` 그대로 · ③ 일정 카드의 기존 `[📍 지역]` 알약(`.rb`) → `<a>` 링크: 탭하면 항상 `origin` 없는 실시간 내 위치 → 목적지 구글 지도 길찾기(`data-areamap="1"` · target=_blank rel=noopener · stopPropagation · 알약 모양 그대로 · 버튼 추가 0개 · 목적지 없는 카드는 기존 `<span>` 유지) · 거리 알약(`data-godistmap`)은 v8.9.2(`usePrev` 일 때 `&origin=직전 일정`) 그대로 · bangkok-plan/index.html 단독
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -4945,8 +4970,23 @@ function areaChipHTML(area, o, dist, cls) {
   if (!a) return '';
   return '<span class="rb' + (cls ? ' ' + cls : '') + '" role="button" tabindex="0"' + areaChipAttrs(a, o, dist) + '>📍 ' + esc(a) + '</span>';
 }
+/* v8.19 — 일정 카드의 [📍 지역] 알약: 탭하면 항상 origin 없는 실시간 내 위치 → 목적지 구글 지도 길찾기
+   · 알약(.rb) 모양·크기·색 그대로(버튼 추가 0개) · data-areamap="1" · stopPropagation 으로 카드 접기/열기 간섭 방지
+   · 목적지(gmapQOf)가 없는 카드는 기존 areaChipHTML span 그대로 */
+function areaDirURL(o) {
+  const q = (o && typeof gmapQOf === 'function') ? gmapQOf(o) : '';
+  if (!q) return '';
+  return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q) + '&travelmode=driving';
+}
 function areaPill(o) {
-  return areaChipHTML(areaOf(o), o);
+  const a = String(areaOf(o) || '').trim();
+  if (!a) return '';
+  const url = areaDirURL(o);
+  if (!url) return areaChipHTML(a, o);
+  const nm = String((o && (o.name || o.n)) || '').replace(/\s+/g, ' ').trim();
+  return '<a class="rb areamap" href="' + esc(url) + '" target="_blank" rel="noopener" data-areamap="1" data-amarea="' + esc(a) + '"' +
+    (nm ? ' data-amname="' + esc(nm) + '"' : '') + ' onclick="event.stopPropagation()" aria-label="' +
+    esc('📍 ' + a + (nm ? ' · ' + nm : '') + ' · 내 위치에서 구글 지도 길찾기') + '">📍 ' + esc(a) + '</a>';
 }
 /* 📍 지역 배지 — 2순위 행의 메타 줄에 지역명을 작은 배지로 먼저 보여 준다 */
 function regBadge(i) {
@@ -9339,8 +9379,8 @@ function pkQEnter() {
 
 /* ---------- 📍 지금 내 위치 일정에 넣기 (v8.7 · 1탭) ---------- */
 const GEOADD = { busy: false, ll: null, near: null, km: 0, day: 0, mode: 'near', name: '', kind: 'thai', hours: '', nearby: null, nstatus: 'idle', nmsg: '', nreq: 0, pool: null, rad: 0.5 };
-/* v8.18 — 반경 칩 300m · 500m · 1km (기본 500m) · 반경별 표시 상한 20 / 30 / 50곳 · 카테고리 필터 칩 없음(섹션 묶음) */
-const GEO_RADII = [[0.3, '300m', 20], [0.5, '500m', 30], [1, '1km', 50]];
+/* v8.19 — 반경 칩 300m · 500m · 1km · 2km (기본 500m) · 반경별 표시 상한 20 / 30 / 50 / 80곳 · 카테고리 필터 칩 없음(섹션 묶음) */
+const GEO_RADII = [[0.3, '300m', 20], [0.5, '500m', 30], [1, '1km', 50], [2, '2km', 80]];
 const GEO_NEAR_R = 0.5;
 function pkGeoRadRow(rad) {
   const n0 = Number(rad);
@@ -9497,7 +9537,7 @@ function pkGeoRadCount(rad) {
   const row = pkGeoRadRow(rad);
   return (GEOADD.pool || []).filter(function (x) { return x.km <= row[0]; }).length;
 }
-/* v8.18 — 현재 화면 목록: 고른 반경(300m · 500m · 1km) 안 거리순 → 반경별 상한 20 / 30 / 50곳 (화면은 섹션별로 묶어 출력) */
+/* v8.19 — 현재 화면 목록: 고른 반경(300m · 500m · 1km · 2km) 안 거리순 → 반경별 상한 20 / 30 / 50 / 80곳 (화면은 섹션별로 묶어 출력) */
 function pkGeoListShown() {
   const row = pkGeoRadRow(GEOADD.rad);
   return (GEOADD.pool || []).filter(function (x) { return x.km <= row[0]; }).slice(0, row[2]);
@@ -9517,7 +9557,7 @@ function pkGeoAddStart() {
     GEOADD.day = pkQuickDay();
     GEOADD.nearby = null; GEOADD.nstatus = 'idle'; GEOADD.nmsg = '';
     GEOADD.name = ''; GEOADD.kind = 'thai'; GEOADD.hours = '';
-    const nearAny = !!(GEOADD.pool.length && GEOADD.pool[0].km <= 1);   /* 1km 안에 저장 장소가 있으면 시트(반경 칩) · 없으면 Google 주변 후보 */
+    const nearAny = !!(GEOADD.pool.length && GEOADD.pool[0].km <= 2);   /* v8.19 — 2km 안에 저장 장소가 있으면 시트(반경 칩) · 없으면 Google 주변 후보 */
     if (nearAny) {
       const sh0 = pkGeoListShown();
       if (sh0.length) { GEOADD.near = sh0[0].r; GEOADD.km = sh0[0].km; }
@@ -9536,18 +9576,42 @@ function pkGeoAddStart() {
 }
 function pkGeoDayLabel(dn) { return dn + '일차' + (dn === todayDay() ? '(오늘)' : ''); }
 /* 일정표 정식 카드와 같은 형식의 미리보기 — 사진·카테고리 배지·[📍 지역][거리][분]·영업시간 바·평점·Grab */
+/* v8.19 — 장소 → 구글 지도 URL (저장된 실제 map 링크 우선, 없으면 좌표 + place_id 검색 URL) */
+function pkGeoMapURL(r) {
+  if (!r) return '';
+  if (r.map && /^https?:\/\//i.test(String(r.map))) return String(r.map);
+  if (r.ll && r.ll.length === 2) return 'https://www.google.com/maps/search/?api=1&query=' + Number(r.ll[0]).toFixed(6) + ',' + Number(r.ll[1]).toFixed(6) + (r.pid ? '&query_place_id=' + encodeURIComponent(r.pid) : '');
+  return '';
+}
+/* v8.19 — 미리보기 카드 구글 평점 → 구글 지도 링크 (한 줄 유지 · 아주 작은 ↗) */
+function pkGeoRateHTML(r, mapU) {
+  if (!(r && r.rate)) return '';
+  const rate = String(r.rate);
+  const m = rate.match(/(\d+(?:\.\d+)?)/);
+  const body = '구글 평점 ★ ' + esc(rate) + ' <span class="gsr-ar" aria-hidden="true">↗</span>';
+  if (!mapU) return '<span class="pkrate"' + (m ? ' aria-label="구글 평점 ' + m[1] + '"' : '') + '>구글 평점 ★ ' + esc(rate) + '</span>';
+  return '<a class="pkrate gsrate" data-georate="1" href="' + esc(mapU) + '" target="_blank" rel="noopener" aria-label="' + esc('구글 평점 ' + (m ? m[1] : '') + ' · 구글 지도에서 열기') + '">' + body + '</a>';
+}
+/* v8.19 — 미리보기 카드: 사진/카테고리 아이콘 탭 → 구글 지도(작은 G 배지) · 구글 평점 링크 */
 function pkGeoCardHTML(r, km) {
   const kd = pkKindLabel(r);
   const gal = pkGalHTML(r);
+  const mapU = pkGeoMapURL(r);
+  const ariaMap = r.name + ' 구글 지도에서 열기';
   let h = '<div class="geocard"><div class="pkc">';
-  h += '<a class="pkcl" href="' + esc(r.map) + '" target="_blank" rel="noopener" aria-label="' + esc(r.name + ' 구글 지도에서 열기') + '">';
-  if (gal) h += gal;
-  else if (kd) h += '<div class="pkkin"><span class="pkkind k-' + esc(r.t) + '">' + esc(kd) + '</span></div>';
+  if (gal) {
+    if (mapU) h += '<a class="gcpic" data-geopic="1" href="' + esc(mapU) + '" target="_blank" rel="noopener" aria-label="' + esc(ariaMap) + '">' + gal + '<span class="gcg" aria-hidden="true">' + pkGoogleGHTML(12) + '</span></a>';
+    else h += gal;
+  } else if (kd) {
+    if (mapU) h += '<a class="gckind" data-geoicon="1" href="' + esc(mapU) + '" target="_blank" rel="noopener" aria-label="' + esc(ariaMap) + '"><span class="pkkin"><span class="pkkind k-' + esc(r.t) + '">' + esc(kd) + '</span></span><span class="gcg gcg-l" aria-hidden="true">' + pkGoogleGHTML(11) + '</span></a>';
+    else h += '<div class="pkkin"><span class="pkkind k-' + esc(r.t) + '">' + esc(kd) + '</span></div>';
+  }
+  h += '<a class="pkcl" href="' + esc(mapU) + '" target="_blank" rel="noopener" aria-label="' + esc(ariaMap) + '">';
   h += '<div class="pkc1"><span class="pkcn">' + esc(pickDisplayName(r.name)) + bsBadge(r) + '</span></div>';
   h += pkCardLocHTML(r, km);
   h += pkCardMidHTML(r);
   h += '</a>';
-  h += '<div class="pkubar"><div class="pkmeta">' + pkCardRateHTML(r) + '</div><div class="pkacts">' + pkCardActsHTML(r) + '</div></div>';
+  h += '<div class="pkubar"><div class="pkmeta">' + pkGeoRateHTML(r, mapU) + '</div><div class="pkacts">' + pkCardActsHTML(r) + '</div></div>';
   h += '</div></div>';
   return h;
 }
@@ -9610,15 +9674,20 @@ function pkGeoAddPlace(idx) {
   pkGeoSheetClose();
   pkGoogleAddToDay(pl, { day: day });
 }
+/* v8.19 — 목록 행: 왼쪽 카테고리 아이콘(36px)은 구글 지도 <a> (stopPropagation → 선택 유지) · 이름/거리 영역 탭 = 미리보기 대상 교체 */
 function pkGeoNearRowHTML(x, on) {
   const r = x.r;
   const em = String(pkKindLabel(r) || '📍').split(' ')[0] || '📍';
   const dt = pkDistTxt(x.km);
-  return '<button type="button" class="gsnr' + (on ? ' on' : '') + '" data-geonear="' + esc(r.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(pickDisplayName(r.name) + ' ' + dt.d + (on ? ' 선택됨' : ' 선택')) + '">' +
-    '<span class="gsni" aria-hidden="true">' + em + '</span>' +
+  const mapU = pkGeoMapURL(r);
+  const icon = mapU
+    ? '<a class="gsni gsnig" data-geomap="' + esc(r.key) + '" href="' + esc(mapU) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="' + esc(pickDisplayName(r.name) + ' · 구글 지도에서 열기') + '"><span class="gsnig-em" aria-hidden="true">' + em + '</span><span class="gsnig-g" aria-hidden="true">' + pkGoogleGHTML(10) + '</span></a>'
+    : '<span class="gsni" aria-hidden="true">' + em + '</span>';
+  return '<div class="gsnr' + (on ? ' on' : '') + '" role="button" tabindex="0" data-geonear="' + esc(r.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(pickDisplayName(r.name) + ' ' + dt.d + (on ? ' 선택됨' : ' 선택')) + '">' +
+    icon +
     '<span class="gsnn">' + esc(pickDisplayName(r.name)) + '</span>' +
     '<span class="gsnd">' + esc(dt.d) + '</span>' +
-    '<span class="gsnk" aria-hidden="true">' + (on ? '✓' : '') + '</span></button>';
+    '<span class="gsnk" aria-hidden="true">' + (on ? '✓' : '') + '</span></div>';
 }
 function pkGeoSelect(key) {
   const x = (GEOADD.pool || []).filter(function (v) { return v.r.key === key; })[0];
@@ -9649,7 +9718,7 @@ function pkGeoRadChipsHTML() {
   h += '</div>';
   return h;
 }
-/* v8.18 — 이 반경에 저장 장소가 0곳: 결과가 있는 가장 가까운 넓은 반경(원클릭), 1km도 0곳이면 한 줄 안내 */
+/* v8.19 — 이 반경에 저장 장소가 0곳: 결과가 있는 가장 가까운 넓은 반경(원클릭) — 300m → 500m → 1km → 2km 체인, 2km도 0곳이면 한 줄 안내 */
 function pkGeoEmptyLineHTML() {
   const row = pkGeoRadRow(GEOADD.rad);
   for (let i = 0; i < GEO_RADII.length; i++) {
@@ -9721,7 +9790,7 @@ function pkGeoSheetHTML() {
   else if (GEOADD.nearby && GEOADD.nearby.length) h += '<button type="button" class="gsalt" data-geomode="nearby">주변 가게 목록으로 돌아가기</button>';
   return h;
 }
-function pkGeoHasNearPool() { return !!(GEOADD.pool && GEOADD.pool.length && GEOADD.pool[0].km <= 1); }
+function pkGeoHasNearPool() { return !!(GEOADD.pool && GEOADD.pool.length && GEOADD.pool[0].km <= 2); }
 function pkGeoSheetRender() {
   const inn = document.getElementById('geoIn'); if (!inn) return;
   const l0 = document.getElementById('geoNearList'); const sc = l0 ? l0.scrollTop : 0;
@@ -9756,6 +9825,7 @@ function pkGeoAddManual() {
     if (md) { ev.preventDefault(); const m0 = md.getAttribute('data-geomode'); GEOADD.mode = (m0 === 'manual') ? 'manual' : (m0 === 'nearby' ? 'nearby' : 'near'); pkGeoSheetRender(); return; }
     const op0 = ev.target.closest ? ev.target.closest('[data-pkopenonly]') : null;
     if (op0) { ev.preventDefault(); ev.stopPropagation(); PICKST.openOnly = !(PICKST.openOnly !== false); savePick(); pkGeoSheetRender(); return; }
+    if (ev.target.closest && ev.target.closest('a[data-geomap]')) return;   /* v8.19 — 목록 아이콘 탭 = 구글 지도 새 탭(선택 변경 없음) */
     const gn = ev.target.closest ? ev.target.closest('[data-geonear]') : null;
     if (gn) { ev.preventDefault(); pkGeoSelect(gn.getAttribute('data-geonear') || ''); return; }
     const gr = ev.target.closest ? ev.target.closest('[data-georad]') : null;
@@ -9778,6 +9848,10 @@ function pkGeoAddManual() {
   });
   el.addEventListener('keydown', function (ev) {
     const t = ev.target; if (!t) return;
+    if (ev.key === 'Enter' || ev.key === ' ') {   /* v8.19 — 목록 행 div role=button 키보드 선택 */
+      const gnk = t.closest ? t.closest('[data-geonear]') : null;
+      if (gnk && t === gnk) { ev.preventDefault(); pkGeoSelect(gnk.getAttribute('data-geonear') || ''); return; }
+    }
     if (ev.key !== 'Enter') return;
     if (t.id === 'geoName') { ev.preventDefault(); GEOADD.name = t.value; pkGeoAddManual(); }
     else if (t.id === 'geoHours') { ev.preventDefault(); GEOADD.hours = t.value; }
@@ -14281,6 +14355,7 @@ document.addEventListener('click', e => {
   /* v8.9.9 (#58128) — 카드의 📍 지역명 칩을 누르면 약식 방콕 미니 지도 시트 (그 곳 좌표 핀 · 숙소 기준 방향·거리) */
   const amRb = e.target.closest ? e.target.closest('.rb[data-areamap]') : null;
   if (amRb) {
+    if (amRb.tagName === 'A' && amRb.getAttribute('href')) return;   /* v8.19 — 일정 카드 지역 알약은 구글 지도 길찾기 링크(새 탭) → 가로채지 않음 */
     e.preventDefault(); e.stopPropagation();
     amOpenFromChip(amRb);
     return;
