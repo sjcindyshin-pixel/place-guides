@@ -1958,7 +1958,7 @@ var SVG = {
 };
 var NAV = [
   { k: 'route', n: '오늘의 일정', svg: SVG.sched },
-  { k: 'sched', n: '일정', svg: SVG.route },
+  { k: 'sched', n: '동선 짜기', svg: SVG.route },
   { k: 'map', n: '카페 찾기', svg: SVG.map },
   { k: 'translate', n: '번역', svg: SVG.translate },
   { k: 'settle', n: '정산', svg: SVG.settle }
@@ -2558,11 +2558,11 @@ function todayHTML() {
     h += '<div class="tbody"><div class="tname">' + esc(o.name || '') + '</div>';
     h += '<div class="tmeta">' + (ck && ck !== 'etc' ? '<span class="pillc cat">' + catLabel(ck) + '</span>' : '') +
       (areaTxt ? '<span>' + esc(areaTxt) + '</span>' : '') + (p && p.vint ? '<span class="pillc opt">빈티지·편집샵</span>' : '') +
-      (b.isOpt ? '<button type="button" class="pillc opt jgrp" data-act="jumpgrp" data-day="' + d.n + '" data-slot="' + esc(b.key) + '" data-firstk="' + esc(b.items[0].k) + '" aria-label="' + esc(b.def.n + ' ' + b.items.length + '개 중 선택 · 일정 탭에서 후보 보기') + '">' + b.items.length + '개 중 선택</button>' : '') + '</div>';
+      (b.isOpt ? '<button type="button" class="pillc opt jgrp" data-act="jumpgrp" data-day="' + d.n + '" data-slot="' + esc(b.key) + '" data-firstk="' + esc(b.items[0].k) + '" aria-label="' + esc(b.def.n + ' ' + b.items.length + '개 중 선택 · 동선 짜기에서 후보 보기') + '">' + b.items.length + '개 중 선택</button>' : '') + '</div>';
     h += '<div class="tcost">' + priceStr + '</div></div>';
     h += '</div>';
   });
-  if (!pk.list.length) h += '<div class="empty">이 날은 비어 있어요 · 일정 탭에서 장소를 추가해 보세요</div>';
+  if (!pk.list.length) h += '<div class="empty">이 날은 비어 있어요 · 동선 짜기에서 장소를 추가해 보세요</div>';
   h += '</div>';
   return h;
 }
@@ -2571,7 +2571,7 @@ function schedSearchHTML() {
   var q = String(UI.q || '').trim();
   var list = visiblePlaces();
   var h = '<div class="shead"><h2>' + (q ? ('“' + esc(q) + '” 검색') : '일정에 추가할 곳') + '</h2>' +
-    '<button type="button" class="sclose" data-act="searchclose">← 일정</button></div>';
+    '<button type="button" class="sclose" data-act="searchclose">← 동선 짜기</button></div>';
   h += '<div class="chips cf-chips szchips"><span class="clab">지역</span>' +
     '<button type="button" class="pill' + (!UI.zones.length ? ' on' : '') + '" data-act="szclear" aria-pressed="' + (!UI.zones.length) + '">전체</button>' +
     BAYS.map(function (b) {
@@ -2606,7 +2606,7 @@ function routeMapPoints(day) {
 function renderRouteMapSheet(day) {
   var rm = routeMapPoints(day);
   var h = '<div class="sh-head"><h3>' + esc(rm.title) + ' · ' + rm.list.length + '곳 경로</h3><button type="button" class="sh-x" data-act="closesheet" aria-label="닫기">✕</button></div>';
-  h += '<div class="rmeta">' + rm.d.n + '일차 ' + esc(rm.d.date) + ' · ' + rm.pts.length + '곳 · 번호는 일정 탭과 같아요(핀 탭 → 이름)</div>';
+  h += '<div class="rmeta">' + rm.d.n + '일차 ' + esc(rm.d.date) + ' · ' + rm.pts.length + '곳 · 번호는 동선 짜기와 같아요(핀 탭 → 이름)</div>';
   h += '<div class="rmbox"><div class="rmap" id="rmap" role="application" aria-label="' + esc(rm.title) + ' 경로 지도"></div></div>';
   setSheet(h);
   setTimeout(function () { afterRouteMapRender(rm); }, 40);
