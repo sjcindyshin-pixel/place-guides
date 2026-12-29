@@ -1,5 +1,5 @@
 /**
- * 방콕 정산 동기화  v1.4.0
+ * 방콕 정산 동기화  v1.5.0
  * 방콕 6박 7일(12/26~1/1) 지현·동생 2인 정산용 독립 시트 + 웹 앱 API
  * 시트: 방콕 정산 데이터  (탭: 정산내역, 설정, 일정상태)
  * v1.1.0: split 'settle'(정산 송금) 저장 지원 — 앱은 하위 호환을 위해 split 'mine' + 제목 '[정산송금]' 접두어로도 보낸다.
@@ -13,13 +13,16 @@
  *   · GET  action=places_search&q=<2~80자>&lat=<위도>&lng=<경도> → { ok:true, places:[{id,name,addr,ll,rating,reviews,open_now,hours,map,primaryType,types,photo_name,dist_m}] }
  *   · GET  action=places_nearby&lat=<위도>&lng=<경도> → 반경 250m · 가까운 순 최대 5곳 (동일 형식)
  *   · GET  action=places_photo&name=places/<id>/photos/<id> → { ok:true, photo_url }  (name 화이트리스트 · SSRF 방지)
+ * v1.5.0: 해외 카드 문자 기본 경로를 개인 지출로 — 지현(jihyun·기본값) 해외승인 문자는 공유 `정산내역`에 넣지 않고
+ *   개인 `지출 트래커 데이터`(`지출내역` 10열)로 직행. `취소`·금액≤0 문자는 양쪽 모두 저장하지 않고 skip.
+ *   도현('sis') 문자는 기존 그대로 `정산내역`(half)에 저장.
  */
 var SHEET_ID = '1ALhO-ImiopqpizDNyfgBQJYMEXwVOBnlLDrBJWqqK9E';
 var TAB_ITEMS = '정산내역';
 var TAB_CONFIG = '설정';
 var TAB_PLAN = '일정상태';
 var HEADER = ['id', 'ts', 'day', 'payer', 'title', 'currency', 'amount', 'krw', 'split', 'source', 'raw'];
-var VERSION = '1.4.0';
+var VERSION = '1.5.0';
 var PLAN_SCHEMA = 1;
 var PLAN_FIELDS = ['off', 'moves', 'adds', 'orders', 'alts', 'timeOverrides', 'dayTitles', 'variants', 'custom', 'corrAdds'];
 var TZ = 'Asia/Seoul';
@@ -39,6 +42,17 @@ var SEED = {
 var OVERSEAS_RE = /해외|THB|USD|EUR|JPY|SGD|VND|GBP|BKK|BANGKOK|THAILAND|GRAB|BOLT|AGODA|AIRBNB|7-ELEVEN|BOOTS|WATSONS|ICONSIAM|SIAM|EMSPHERE|TERMINAL/i;
 var CARD_RE = /삼성카드|신한카드|KB국민카드|국민카드|현대카드|NH농협카드|농협카드|롯데카드|하나카드|우리카드|BC카드|카카오뱅크|토스뱅크|케이뱅크|IBK기업은행|기업은행|SC제일은행|씨티카드/g;
 var STATUS_RE = /해외승인|해외결제|승인취소|승인|일시불|할부|결제|취소|입금|출금|누적|잔액/g;
+/* v1.5.0 — 지현 님 해외승인 카드 문자는 도현 님과 공유하는 정산내역이 아니라 개인 `지출 트래커 데이터`로 직행 */
+var TZ_BKK = 'Asia/Bangkok';
+var TRACKER_SHEET_ID = '1o6Akew4XDV0ShMMROJVsPfzBiVRbQ5V36ab0If_bn_E';
+var TRACKER_TAB = '지출내역';
+var TRACKER_HEADER = ['messageId', 'date', 'amount', 'category', 'method', 'memo', 'issuer', 'subject', 'mailDate', 'createdAt'];
+var TRACKER_CAT_RULES = [
+  [/GRAB|BOLT|TAXI|BTS|MRT/i, '교통'],
+  [/STARBUCKS|CAFE|COFFEE|ROASTER|AMAZON/i, '카페·간식'],
+  [/SPA|MASSAGE|HOSPITAL|CLINIC|PHARMACY/i, '의료·건강'],
+  [/SIAM|PARAGON|ICONSIAM|EMSPHERE|TERMINAL|DEPT|MART|7-ELEVEN|BOOTS|WATSONS|BIG C/i, '쇼핑']
+];
 
 /* ------------------------------------------------------------------ setup */
 
@@ -383,7 +397,7 @@ function resolveMapUrl_(raw) {
 
 /* ------------------------------------------------------------------- sms */
 
-function addFromSms_(ss, p) {
+function addFromSms_(ss, p, dryRun) {
   var raw = String(p.text || p.sms || p.raw || '').trim();
   if (!raw) return { ok: false, error: 'empty_text' };
   if (!OVERSEAS_RE.test(raw)) return { ok: true, skipped: true, reason: 'non_overseas' };
@@ -395,6 +409,13 @@ function addFromSms_(ss, p) {
   var title = cleanMerchant_(raw);
   var amount = money ? money.amount : 0;
 
+  /* v1.5.0 — 지현(기본값) 해외 문자는 공유 정산내역에 절대 쓰지 않고 개인 지출 트래커로 직행.
+     `취소` 포함 · 금액≤0 문자는 양쪽 모두 저장하지 않는다. 도현('sis')은 기존 그대로 정산내역(half). */
+  if (payer !== 'sis') {
+    if (/취소/.test(raw) || !(amount > 0)) return { ok: true, skipped: 'cancelled' };
+    return appendTrackerFromSms_(money, raw, title, rate, usd, dryRun);
+  }
+
   // 중복 방지: 최근 5분 내 같은 payer + 같은 amount + 같은 raw
   var sh = sheet_(ss);
   var last = sh.getLastRow();
@@ -405,7 +426,7 @@ function addFromSms_(ss, p) {
     for (var i = vals.length - 1; i >= 0; i--) {
       var r = itemObj_(vals[i]);
       if (r.payer === payer && r.amount === amount && String(r.raw) === raw && (now - r.ts) < 5 * 60 * 1000) {
-        return { ok: true, duplicate: true, reason: 'recent_same', item: r };
+        return { ok: true, routed: 'split', duplicate: true, reason: 'recent_same', item: r };
       }
     }
   }
@@ -423,8 +444,62 @@ function addFromSms_(ss, p) {
     'sms',
     raw
   ];
+  if (dryRun) return { ok: true, routed: 'split', dryRun: true, item: itemObj_(row) };
   sh.appendRow(row);
-  return { ok: true, item: itemObj_(row) };
+  return { ok: true, routed: 'split', item: itemObj_(row) };
+}
+
+/* v1.5.0 — 지현 님 해외승인 문자 → 개인 `지출 트래커 데이터`의 `지출내역` 탭(10열)에 직접 append.
+   ID는 원문 MD5의 base64url 앞 18자(트래커 smsId_와 같은 형식) — 같은 문자를 다시 받아도 중복으로 추가되지 않는다. */
+function appendTrackerFromSms_(money, raw, title, rate, usd, dryRun) {
+  var currency = money ? money.currency : 'THB';
+  var orig = money ? money.amount : 0;
+  var krw = krwOf_(currency, orig, rate, usd);
+  var bkkDate = Utilities.formatDate(new Date(), TZ_BKK, 'yyyy-MM-dd');
+  var id = trackerSmsId_(raw);
+  var category = trackerCategory_(raw);
+  var issuer = trackerIssuer_(raw);
+  var memo = title + ' (' + currency + ' ' + orig + ', 개인 SMS 자동 · 청구 전 임시)';
+  var out = { ok: true, routed: 'tracker', id: id, amount: krw, category: category, currency: currency, memo: memo, issuer: issuer, date: bkkDate };
+  if (dryRun) { out.dryRun = true; return out; }
+
+  var ts = SpreadsheetApp.openById(TRACKER_SHEET_ID);
+  var sh = ts.getSheetByName(TRACKER_TAB);
+  if (!sh) return { ok: false, error: 'tracker_tab_missing' };
+  var head = sh.getRange(1, 1, 1, TRACKER_HEADER.length).getValues()[0].join(',');
+  if (head !== TRACKER_HEADER.join(',')) return { ok: false, error: 'tracker_header_mismatch', header: head };
+  var last = sh.getLastRow();
+  if (last >= 1) {
+    var ids = sh.getRange(1, 1, last, 1).getValues();
+    for (var i = 1; i < ids.length; i++) {   // 1행은 헤더
+      if (String(ids[i][0]) === id) {
+        out.duplicate = true;
+        return out;
+      }
+    }
+  }
+  var row = [id, bkkDate, krw, category, '신용(일시불)', memo, issuer, '문자(SMS) ' + raw, bkkDate, new Date()];
+  sh.getRange(last + 1, 1, 1, TRACKER_HEADER.length).setValues([row]);
+  out.row = last + 1;
+  return out;
+}
+
+function trackerSmsId_(raw) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, String(raw));
+  return 'sms-' + Utilities.base64EncodeWebSafe(bytes).replace(/=+$/, '').slice(0, 18);
+}
+
+function trackerCategory_(raw) {
+  for (var i = 0; i < TRACKER_CAT_RULES.length; i++) {
+    if (TRACKER_CAT_RULES[i][0].test(raw)) return TRACKER_CAT_RULES[i][1];
+  }
+  return '기타';
+}
+
+function trackerIssuer_(raw) {
+  if (/신한/.test(raw)) return '신한카드';
+  if (/농협|NH/i.test(raw)) return 'NH카드';
+  return '삼성카드';
 }
 
 function normPayer_(v) {
