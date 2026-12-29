@@ -5746,11 +5746,14 @@ function candMoveTo(dayN, key, toIdx) {
   }, 30);
   return true;
 }
-/* 🔢 v8.10.0 — 일차별 번호 계산 (내 일정 카드 · 전체 보기 · 옮길 순서 시트 3곳 공용)
+/* 🔢 v8.10.1 — 일차별 번호 계산 (내 일정 카드 · 전체 보기 · 옮길 순서 시트 3곳 공용)
    · v8.4 자동 후보 묶음: 같은 역할 종류가 연속 2곳 이상이면 그 묶음이 후보(cand: q+1) — 접힘·선택은 그대로
    · v8.9.9 후보 지정(isCand): 카드 하단 `후보` 토글로 노란 음영이 된 카드도 후보
-   · 표시 번호(nfo.num): 연속된 후보 묶음(자동 후보 ∪ 후보 지정)은 모두 같은 번호를 나눠 쓰고, 일반 카드는 1씩 센다
-     [후보, 후보, 후보, 일반, 일반, 후보, 후보] → 1, 1, 1, 2, 3, 4, 4 · [일반, 후보, 후보, 일반] → 1, 2, 2, 3
+   · 표시 번호(nfo.num): 후보는 번호를 나눠 쓰되,
+     - 자동 후보 묶음은 묶음(gid)마다 새 번호 — 4일차 아리처럼 카페×2 → 식당×3 → 카페×3이 붙어 있어도 1,1 · 2,2,2 · 3,3,3
+     - 후보 지정(isCand) 카드는 연속된 후보끼리(옆의 자동 후보 묶음과도) 한 번호를 나눈다
+       [후보, 후보, 후보, 일반, 일반, 후보, 후보] → 1, 1, 1, 2, 3, 4, 4 · [일반, 후보, 후보, 일반] → 1, 2, 2, 3
+     - 일반 카드는 1씩 센다
    · 고정 일정(fix)은 번호 없이 흐름을 끊고, 보류(alt)는 번호를 받지 않는다 */
 function dayNumInfo(d, listArg) {
   const list = listArg || entries(d);
@@ -5790,14 +5793,20 @@ function dayNumInfo(d, listArg) {
       vi = vj;
     }
   })();
-  /* 🏷 표시 번호 — 연속된 후보(후보 지정 isCand ∪ 자동 후보 묶음)는 한 번호를 나눠 쓰고, 일반 카드는 새 번호 */
-  let slot = 0, prevCand = false;
+  /* 🏷 표시 번호 — v8.10.1: 자동 후보는 묶음(gid)이 바뀔 때 새 번호, 후보 지정(isCand)은 연속 후보와 같은 번호
+     · 일반 카드 = 새 번호 · 고정(fix)은 흐름을 끊는다
+     · 후보 지정 카드는 직전 후보(자동 후보 묶음 포함)와 같은 번호 → 6일차 [식당, 카페(후보), 식당×2] = 1, 2, 2, 2 */
+  let slot = 0, prevCand = false, prevAutoGid = '';
   actList.forEach(function (e) {
-    if (e.fix) { prevCand = false; return; }
+    if (e.fix) { prevCand = false; prevAutoGid = ''; return; }
     let nfo = NUM.get(e);
     if (!nfo) { nfo = {}; NUM.set(e, nfo); }
     const isC = isCand(e.k) || !!nfo.cand;
-    if (!isC || !prevCand) slot++;
+    const autoGid = nfo.cand ? String(nfo.gid || '') : '';
+    if (!isC) { slot++; prevAutoGid = ''; }
+    else if (!prevCand) { slot++; prevAutoGid = autoGid; }
+    else if (autoGid && prevAutoGid && autoGid !== prevAutoGid) { slot++; prevAutoGid = autoGid; }
+    else if (autoGid && !prevAutoGid) { prevAutoGid = autoGid; }
     nfo.num = slot;
     nfo.isCand = isC;
     prevCand = isC;
