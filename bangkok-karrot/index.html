@@ -908,12 +908,22 @@ main.tab-sched{padding-bottom:calc(196px + var(--sab))}
 /* sheet */
 .backdrop{position:fixed;inset:0;background:var(--bd);z-index:55;opacity:0;pointer-events:none;transition:opacity .18s}
 .backdrop.on{opacity:1;pointer-events:auto}
+/* v12.1: 바텀시트를 뷰포트(dvh·안전영역) 안에 고정 · 헤더/하단 액션바는 shbody 밖 flex:none 슬롯 · 시트 열린 동안 배경 스크롤 잠금 */
+html.sheet-open,html.sheet-open body{overflow:hidden;overscroll-behavior:none}
+html.sheet-open body{position:fixed;left:0;right:0;width:100%}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--sheet-bg);border-radius:22px 22px 0 0;
-  transform:translateY(105%);transition:transform .22s cubic-bezier(.2,.8,.2,1);max-height:88vh;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  transform:translateY(105%);transition:transform .22s cubic-bezier(.2,.8,.2,1);
+  max-height:88vh;max-height:calc(100vh - max(var(--sat), env(safe-area-inset-top, 0px)) - 12px);max-height:calc(100dvh - max(var(--sat), env(safe-area-inset-top, 0px)) - 12px);
+  display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain;box-shadow:var(--shadow)}
 .sheet.on{transform:translateY(0)}
 .shgrab{flex:none;height:18px;display:flex;align-items:center;justify-content:center}
 .shgrab i{width:36px;height:4px;border-radius:2px;background:var(--line2)}
-.shbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px calc(22px + var(--sab))}
+.shslot{flex:none;background:var(--sheet-bg)}
+.shslot:empty{display:none}
+.shslot-top{padding:0 16px}
+.shslot-top .sh-head{padding:6px 0 8px}
+.shbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 16px calc(22px + var(--sab))}
+.sheet.has-foot .shbody{padding-bottom:18px}
 .sh-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 8px}
 .sh-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.02em;line-height:1.3}
 .sh-x{flex:none;width:32px;height:32px;border-radius:50%;background:var(--chip);color:var(--text2);display:flex;align-items:center;justify-content:center;font-size:14px}
@@ -1503,13 +1513,12 @@ html[data-theme="light"] .leaflet-control-attribution{background:rgba(255,255,25
 .inscht{min-width:0}
 .inscht b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-0.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .inscht span{display:block;margin-top:1px;font-size:11.5px;font-weight:700;color:var(--text2);white-space:nowrap}
-.inscall{flex:none;height:34px;padding:0 10px;border-radius:10px;background:var(--accent);color:var(--accent-text);font-size:12px;font-weight:800;white-space:nowrap}
 .insstops{display:flex;flex-direction:column}
 .insstops .insrow:last-child{border-bottom:0}
 .inleg{display:flex;align-items:center;padding:2px 0 2px 26px;font-size:11px;font-weight:700;color:var(--text2)}
 .inleg span{padding:2px 8px;border-radius:7px;background:var(--chip)}
 .inleg.first{padding-bottom:4px}
-.insbar{position:sticky;bottom:calc(-22px - var(--sab));z-index:5;margin:10px -16px calc(-22px - var(--sab));padding:10px 16px calc(12px + var(--sab));background:var(--sheet-bg);border-top:1px solid var(--line)}
+.insbar{flex:none;z-index:5;padding:10px 16px calc(12px + var(--sab));background:var(--sheet-bg);border-top:1px solid var(--line)}
 .insgo{width:100%;height:48px;border-radius:14px;background:var(--accent);color:var(--accent-text);font-size:15px;font-weight:800;letter-spacing:-0.01em}
 .insgo:disabled{background:var(--chip);color:var(--text2);opacity:.75}
 </style>
@@ -1540,12 +1549,16 @@ html[data-theme="light"] .leaflet-control-attribution{background:rgba(255,255,25
 <div class="backdrop" id="backdrop"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="상세">
   <div class="shgrab"><i></i></div>
+  <div class="shslot shslot-top" id="sheetHead"></div>
   <div class="shbody" id="sheetBody"></div>
+  <div class="shslot shslot-bot" id="sheetFoot"></div>
 </section>
 <div class="backdrop bd2" id="backdrop2"></div>
 <section class="sheet sheet2" id="sheet2" role="dialog" aria-modal="true" aria-label="상세">
   <div class="shgrab"><i></i></div>
+  <div class="shslot shslot-top" id="sheetHead2"></div>
   <div class="shbody" id="sheetBody2"></div>
+  <div class="shslot shslot-bot" id="sheetFoot2"></div>
 </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script id="leaflet-1904-js">/* Leaflet 1.9.4 — v12 인라인 (CDN 미의존 · 지도 드래그 보장) */
@@ -3512,11 +3525,16 @@ function insPickToggle(k) {
   var i = INS.picks.indexOf(k);
   if (i >= 0) INS.picks.splice(i, 1); else INS.picks.push(k);
 }
-function insBarLabel() { return '선택 ' + INS.picks.length + '곳 한꺼번에 끼워넣기'; }
+function insBarLabel() {
+  /* v12.1: 코스 보기에서 하나도 안 골랐으면 하단 버튼을 '이 코스 전체(N곳) 끼워넣기'로 */
+  if (INS.course && INS.picks.length === 0) { var c = insCourseData(); return '이 코스 전체(' + c.stops.length + '곳) 끼워넣기'; }
+  return '선택 ' + INS.picks.length + '곳 한꺼번에 끼워넣기';
+}
 function insBarPaint() {
   var b = document.getElementById('insGo'); if (!b) return;
+  var n = (INS.course && INS.picks.length === 0) ? insCourseData().stops.length : INS.picks.length;
   b.textContent = insBarLabel();
-  b.disabled = INS.picks.length === 0;
+  b.disabled = n === 0;
 }
 function insGoogleLabelHTML() {
   var q = String(INS.q || '').trim();
@@ -3632,8 +3650,7 @@ function insCourseHTML() {
     return '<button type="button" class="pill' + (INS.courseArea === a.k ? ' on' : '') + '" data-act="inscoursearea" data-area="' + a.k + '" aria-pressed="' + (INS.courseArea === a.k) + '">' + esc(a.n) + '</button>';
   }).join('') + '</div>';
   if (!c.stops.length) return h + '<div class="empty">이 동네에서 걸어갈 만한 곳을 찾지 못했어요 · 다른 동네를 골라 보세요</div>';
-  h += '<div class="inschd"><div class="inscht"><b>🧭 ' + esc(c.def.n) + ' 도보 코스</b><span>' + c.stops.length + '곳 · ' + c.totalKm.toFixed(1) + 'km · 도보 ' + c.totalMin + '분</span></div>' +
-    '<button type="button" class="inscall" data-act="inscourseadd">이 코스 전체(' + c.stops.length + '곳) 끼워넣기</button></div>';
+  h += '<div class="inschd"><div class="inscht"><b>🧭 ' + esc(c.def.n) + ' 도보 코스</b><span>' + c.stops.length + '곳 · ' + c.totalKm.toFixed(1) + 'km · 도보 ' + c.totalMin + '분</span></div></div>';
   h += '<div class="insstops">';
   c.stops.forEach(function (s, i) {
     var ldt = s.legKm < 0.1 ? (Math.max(10, Math.round(s.legKm * 1000 / 10) * 10) + 'm') : (s.legKm.toFixed(1) + 'km');
@@ -5065,12 +5082,44 @@ function stSetKind() {
 
 // ---------- sheets ----------
 var sheetEl = document.getElementById('sheet'), backdropEl = document.getElementById('backdrop'), sheetBody = document.getElementById('sheetBody');
+var sheetHeadEl = document.getElementById('sheetHead'), sheetFootEl = document.getElementById('sheetFoot');
 var sheet2El = document.getElementById('sheet2'), backdrop2El = document.getElementById('backdrop2'), sheetBody2 = document.getElementById('sheetBody2');
-function openSheet() { sheetEl.classList.add('on'); backdropEl.classList.add('on'); }
-function openSheet2() { sheet2El.classList.add('on'); backdrop2El.classList.add('on'); }
-function closeSheet2() { sheet2El.classList.remove('on'); backdrop2El.classList.remove('on'); sheetBody2.innerHTML = ''; }
-function closeSheet() { closeSheet2(); sheetEl.classList.remove('on'); backdropEl.classList.remove('on'); DET = { key: '', pick: 0, pickOpen: false, stacked: false }; MOV = { day: 0, k: '' }; SWAP = { day: 0, k: '' }; AREA = { mode: '', bay: null, place: null }; ADD = { q: '', sel: '', day: 0 }; INS = { day: 0, after: '', before: '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur' }; if (RMAP.map) { try { RMAP.map.remove(); } catch (e) {} RMAP.map = null; RMAP.tiles = []; RMAP.layer = null; } }
-function setSheet(html) { if (sheet2El && sheet2El.classList.contains('on')) closeSheet2(); sheetBody.innerHTML = html; sheetBody.scrollTop = 0; openSheet(); sheetBody.dataset.kind = sheetBody.dataset.kind || ''; }
+var sheetHead2El = document.getElementById('sheetHead2'), sheetFoot2El = document.getElementById('sheetFoot2');
+/* v12.1: 시트가 열린 동안 배경 페이지 스크롤 잠금 — body position:fixed + top:-scrollY(닫을 때 스크롤 위치 복원) */
+var BODY_LOCK = { on: false, y: 0 };
+function lockBodyScroll() {
+  if (BODY_LOCK.on) return;
+  var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+  BODY_LOCK.y = y; BODY_LOCK.on = true;
+  document.body.style.top = (-y) + 'px';
+  document.documentElement.classList.add('sheet-open');
+}
+function unlockBodyScroll() {
+  if (!BODY_LOCK.on) return;
+  var y = BODY_LOCK.y;
+  BODY_LOCK.on = false;
+  document.documentElement.classList.remove('sheet-open');
+  document.body.style.top = '';
+  try { window.scrollTo(0, y); } catch (e) {}
+}
+function openSheet() { sheetEl.classList.add('on'); backdropEl.classList.add('on'); lockBodyScroll(); }
+function openSheet2() { sheet2El.classList.add('on'); backdrop2El.classList.add('on'); lockBodyScroll(); }
+function closeSheet2() { sheet2El.classList.remove('on'); backdrop2El.classList.remove('on'); sheetBody2.innerHTML = ''; sheetHead2El.innerHTML = ''; sheetFoot2El.innerHTML = ''; sheet2El.classList.remove('has-foot'); if (!sheetEl.classList.contains('on')) unlockBodyScroll(); }
+function closeSheet() { closeSheet2(); sheetEl.classList.remove('on'); backdropEl.classList.remove('on'); DET = { key: '', pick: 0, pickOpen: false, stacked: false }; MOV = { day: 0, k: '' }; SWAP = { day: 0, k: '' }; AREA = { mode: '', bay: null, place: null }; ADD = { q: '', sel: '', day: 0 }; INS = { day: 0, after: '', before: '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur' }; if (RMAP.map) { try { RMAP.map.remove(); } catch (e) {} RMAP.map = null; RMAP.tiles = []; RMAP.layer = null; } unlockBodyScroll(); }
+function setSheet(html) {
+  if (sheet2El && sheet2El.classList.contains('on')) closeSheet2();
+  /* v12.1: .sh-head(제목·닫기)와 .insbar(하단 고정 버튼)는 스크롤 영역 밖 flex:none 고정 슬롯으로 분리 */
+  var tpl = document.createElement('template'); tpl.innerHTML = html;
+  var frag = tpl.content;
+  var head = frag.querySelector('.sh-head');
+  var foot = frag.querySelector('.insbar');
+  sheetHeadEl.innerHTML = ''; sheetFootEl.innerHTML = '';
+  if (head) sheetHeadEl.appendChild(head);
+  if (foot) sheetFootEl.appendChild(foot);
+  sheetEl.classList.toggle('has-foot', !!foot);
+  sheetBody.innerHTML = ''; sheetBody.appendChild(frag);
+  sheetBody.scrollTop = 0; openSheet(); sheetBody.dataset.kind = sheetBody.dataset.kind || '';
+}
 
 // ---- detail ----
 var DET = { key: '', pick: 0, pickOpen: false, stacked: false };
@@ -5726,9 +5775,9 @@ document.addEventListener('click', function (ev) {
   if (act === 'insgoogle') { insGoogleSearch(); return; }
   if (act === 'inspick') { var ipk = el.getAttribute('data-k') || ''; if (!ipk) return; insPickToggle(ipk); var ipo = insPickHas(ipk); el.classList.toggle('on', ipo); el.setAttribute('aria-pressed', ipo ? 'true' : 'false'); insBarPaint(); return; }
   if (act === 'inscourse') { INS.course = !INS.course; insRedrawList(); return; }
-  if (act === 'inscoursearea') { INS.courseArea = el.getAttribute('data-area') || 'cur'; var icl = document.getElementById('insList'); if (icl) icl.innerHTML = insCourseHTML(); return; }
+  if (act === 'inscoursearea') { INS.courseArea = el.getAttribute('data-area') || 'cur'; var icl = document.getElementById('insList'); if (icl) icl.innerHTML = insCourseHTML(); insBarPaint(); return; }
   if (act === 'inscourseadd') { var icd = insCourseData(); if (!icd.stops.length) return; INS.picks = icd.stops.map(function (s) { return s.p.key; }); insMultiInsert(); return; }
-  if (act === 'insmulti') { insMultiInsert(); return; }
+  if (act === 'insmulti') { if (INS.course && INS.picks.length === 0) { var icd0 = insCourseData(); if (!icd0.stops.length) return; INS.picks = icd0.stops.map(function (s) { return s.p.key; }); } insMultiInsert(); return; }
   if (act === 'insdo') { var ip = BY[k]; if (ip) { var isd = day || INS.day; var okI = insertPlaceBetween(ip, isd, el.getAttribute('data-after') || INS.after, el.getAttribute('data-before') || INS.before); if (okI) { closeSheet(); UI.day = isd; saveUI(); renderAll(); } } return; }
   if (act === 'slotpick') { toggleSlotPick(day, el.getAttribute('data-pk') || el.getAttribute('data-slot') || '', k); return; }
   if (act === 'swdel') { ev.stopPropagation(); SW.open = null; SW.drag = null; SW.swallow = false; removeEntry(day, k); return; }
