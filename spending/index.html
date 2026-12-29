@@ -652,7 +652,7 @@ body.lb-open .topbar,body.lb-open .main,body.lb-open .fabrow,body.lb-open .tabba
    일일 지출 트래킹 — 지출 기록은 이 기기의 localStorage에, 스크린샷 사진은 IndexedDB에만 저장됩니다.
    ============================================================ */
 
-var VERSION = '1.6.5';
+var VERSION = '1.6.6';
 var KEY = 'spending.tracker.v1';
 /* 🇹🇭 방콕 여행 예산 (2026-12-26 ~ 2027-01-01) — 도빙이 합산 1,000,000원, 숙소 693,161원 제외.
    트래커의 12/26~1/1 변동 지출 + 방콕 정산 수첩의 공동 지출(100% · 버블 인 더 포레스트 29,470원 포함)을 합산한다. */
@@ -660,6 +660,13 @@ var BKK_START = '2026-12-26', BKK_END = '2027-01-01';
 var BKK_SPLIT_API = 'https://script.google.com/macros/s/AKfycbyIzXfCNbRnjVywgKqVNMEAFD7sGO5wjH-H3Jqku1XjGAhU2hQqAA0WqC-gMsn6T6Oa/exec';
 var BKK_BUBBLE_ID = 'sms-j85rThfq53fnTRYL2y';   // 트래커 시트의 버블 인 더 포레스트(2인) 29,470원
 var BKK_BUBBLE_FALLBACK = 29470;                  // 정산 수첩을 못 불러올 때 버블(2인 전체)만 먼저 포함
+/* 방콕 100만 원 합산에서만 빼는 국내 결제 (개인 가계부·12월 총지출에는 그대로 남는다) */
+var BKK_EXCLUDE_IDS = { 'sms-K1REcxjEPDoHEjBP0v': 1 };   // 12/29 서울시 이택스 / 서울자동차세자동차 102,290원
+var BKK_EXCLUDE_RE = /서울시\s*이택스|서울자동차세/;
+function isBkkExcluded(t){
+  if (!t) return false;
+  return !!BKK_EXCLUDE_IDS[t.id] || BKK_EXCLUDE_RE.test(String(t.memo || ''));
+}
 /* 고정지출(구독·고정) — 주간 변동비 예산에서 빼고 따로 보여 줍니다.
    월정기주차·통신비·정기구독처럼 매달 나가는 건은 예전에 교통/기타로 저장돼 있어도 여기로 모읍니다. */
 var FIXED_CAT = '구독·고정';
@@ -1356,7 +1363,7 @@ function splitRowHTML(rec){
 }
 function bkkStats(){
   var today = todayD(), tstr = ymd(today);
-  var inWin = state.txns.filter(function(t){ return t.date >= BKK_START && t.date <= BKK_END && !isFixedSpend(t); });
+  var inWin = state.txns.filter(function(t){ return t.date >= BKK_START && t.date <= BKK_END && !isFixedSpend(t) && !isBkkExcluded(t); });
   var trackerSum = sum(inWin);
   var trackerToday = 0;
   var keys = {};
@@ -1687,12 +1694,13 @@ function weekHTML(){
   var dlTone = pillDelivery > dl ? 'bad' : (pillDelivery >= dl ? 'warn' : 'ok');
   var dlNote = dl > 0 ? ('/ ' + dl + '회') : '/ 0회';
 
-  // chart
+  // chart (방콕 기간에는 방콕 합산에서 뺀 국내 결제도 막대에서 뺀다)
+  var chartSrc = bkkMode ? st.variable.filter(function(t){ return !isBkkExcluded(t); }) : st.variable;
   var days = [], maxDay = 0;
   for (var i = 0; i < 7; i++){
     var d = addDays(ws, i);
     var amt = 0;
-    st.variable.forEach(function(t){ if (t.date === ymd(d)) amt += t.amount; });
+    chartSrc.forEach(function(t){ if (t.date === ymd(d)) amt += t.amount; });
     days.push({d:d, amt:amt});
     if (amt > maxDay) maxDay = amt;
   }
