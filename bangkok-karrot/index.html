@@ -105,34 +105,34 @@ html[data-palette="peach"][data-theme="light"]{
   --thumbbg:#F9EBE4;
   --pin-line:#FFFFFF; --route-glow:rgba(201,109,80,.22);
 }
-/* ===== palette: pink — 네온 핫핑크 + 검정 (기본 · ?theme=gold|peach|default 로 전환) ===== */
+/* ===== palette: pink — 로즈 핑크(#E06D93) + 검정 (기본 · ?theme=gold|peach|default 로 전환) ===== */
 html[data-palette="pink"]{
   --bg:#0B0B0D; --surf:#141518; --surf2:#1E2025; --text:#F5F6F8; --text2:#A8AAB3; --line:#27282D; --line2:#34363D;
-  --accent:#FF2E93; --accent-bright:#FF64AE; --accent-ink:#0B0B0D; --accent-text:#0B0B0D; --accent-soft:rgba(255,46,147,.16); --accent-glow:rgba(255,46,147,.34);
+  --accent:#E06D93; --accent-bright:#EE95B2; --accent-ink:#0B0B0D; --accent-text:#0B0B0D; --accent-soft:rgba(224,109,147,.16); --accent-glow:rgba(224,109,147,.34);
   --chip:#1E2025; --chip-tx:#D7D9DF; --chip-on:#F5F6F8; --chip-on-tx:#0B0B0D;
-  --cand-bg:#2B1622; --cand-pill-bg:#4A1B33; --cand-pill-tx:#FFA9CF;
-  --amber-bg:rgba(255,120,170,.10); --amber-line:rgba(255,120,170,.38); --amber-tx:#FFB3D4;
+  --cand-bg:#2B1922; --cand-pill-bg:#4A2434; --cand-pill-tx:#FFB8CE;
+  --amber-bg:rgba(238,149,178,.10); --amber-line:rgba(238,149,178,.38); --amber-tx:#F5B8CB;
   --slot-bg:#17181C; --slot-tx:#D3D5DB;
   --green-bg:#153A24; --green-tx:#86EFAC; --teal-bg:#0F3330; --teal-tx:#5EEAD4;
-  --gal-bg:#1E2025; --nav-bg:rgba(17,18,21,.88); --nav-line:rgba(255,255,255,.09); --nav-active:rgba(255,46,147,.18);
+  --gal-bg:#1E2025; --nav-bg:rgba(17,18,21,.88); --nav-line:rgba(255,255,255,.09); --nav-active:rgba(224,109,147,.18);
   --sheet-bg:#141518; --bd:rgba(0,0,0,.66); --shadow:0 10px 28px rgba(0,0,0,.55);
   --map-bg:#121316; --map-land:#141518; --map-park:#15261f; --map-river:#152a3c; --map-river2:#1e3d57; --map-bts:#234237; --map-lab:#8d8792; --map-dot:#3a3b40;
   --thumbbg:#1E2025;
-  --pin-line:#0B0B0D; --route-glow:rgba(255,46,147,.22);
+  --pin-line:#0B0B0D; --route-glow:rgba(224,109,147,.22);
 }
 html[data-palette="pink"][data-theme="light"]{
   --bg:#FFF9FC; --surf:#FFF0F6; --surf2:#FBE0EC; --text:#1B1418; --text2:#6F5A64; --line:#F3DFE9; --line2:#EACDDC;
-  --accent:#D61F7A; --accent-bright:#E0418F; --accent-soft:rgba(214,31,122,.10); --accent-text:#FFFFFF; --accent-ink:#FFFFFF; --accent-glow:rgba(214,31,122,.24);
+  --accent:#B84B70; --accent-bright:#BE5277; --accent-soft:rgba(184,75,112,.12); --accent-text:#FFFFFF; --accent-ink:#FFFFFF; --accent-glow:rgba(184,75,112,.24);
   --chip:#FBEAF2; --chip-tx:#5C4A53; --chip-on:#1B1418; --chip-on-tx:#FFF9FC;
-  --cand-bg:#FFF0F6; --cand-pill-bg:#FAD3E4; --cand-pill-tx:#8A1F55;
-  --amber-bg:rgba(214,31,122,.08); --amber-line:rgba(214,31,122,.36); --amber-tx:#8A1F55;
+  --cand-bg:#FFF0F6; --cand-pill-bg:#F5D3DF; --cand-pill-tx:#7E2A47;
+  --amber-bg:rgba(184,75,112,.08); --amber-line:rgba(184,75,112,.36); --amber-tx:#7E2A47;
   --slot-bg:#FDF1F7; --slot-tx:#5C4A53;
   --green-bg:#DCFCE7; --green-tx:#166534; --teal-bg:#CCFBF1; --teal-tx:#0F766E;
-  --gal-bg:#FBEAF2; --nav-bg:rgba(255,250,252,.88); --nav-line:rgba(60,20,40,.08); --nav-active:rgba(214,31,122,.12);
+  --gal-bg:#FBEAF2; --nav-bg:rgba(255,250,252,.88); --nav-line:rgba(60,20,40,.08); --nav-active:rgba(184,75,112,.12);
   --sheet-bg:#FFF9FC; --bd:rgba(60,15,40,.42); --shadow:0 10px 28px rgba(80,20,50,.15);
   --map-bg:#FDF5F9; --map-land:#FFF9FC; --map-park:#E3F0E4; --map-river:#CFE4F0; --map-river2:#E7F3FA; --map-bts:#C9E0D3; --map-lab:#8A7A83; --map-dot:#DCCBC2;
   --thumbbg:#FBEAF2;
-  --pin-line:#FFFFFF; --route-glow:rgba(214,31,122,.22);
+  --pin-line:#FFFFFF; --route-glow:rgba(184,75,112,.22);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);}
@@ -2818,7 +2818,7 @@ setInterval(function () { if (document.visibilityState === 'visible' && !sheetEl
   var theme = savedTh || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   document.documentElement.setAttribute('data-theme', theme);
   var qth = ''; try { qth = String((new URLSearchParams(location.search).get('theme') || '')).toLowerCase(); } catch (e) {}
-  /* 기본 팔레트 = pink(네온 핫핑크 #FF2E93 + 검정 #0B0B0D) 최종 고정. ?theme=gold / peach / default(주황)로만 전환 */
+  /* 기본 팔레트 = pink(로즈 핑크 #E06D93 + 검정 #0B0B0D) 최종 고정. ?theme=gold / peach / default(주황)로만 전환 */
   var pal = 'pink';
   if (qth === 'gold') pal = 'gold';
   else if (qth === 'peach') pal = 'peach';
