@@ -1,5 +1,5 @@
 /**
- * 방콕 정산 동기화  v1.5.0
+ * 방콕 정산 동기화  v1.5.1
  * 방콕 6박 7일(12/26~1/1) 지현·동생 2인 정산용 독립 시트 + 웹 앱 API
  * 시트: 방콕 정산 데이터  (탭: 정산내역, 설정, 일정상태)
  * v1.1.0: split 'settle'(정산 송금) 저장 지원 — 앱은 하위 호환을 위해 split 'mine' + 제목 '[정산송금]' 접두어로도 보낸다.
@@ -16,13 +16,21 @@
  * v1.5.0: 해외 카드 문자 기본 경로를 개인 지출로 — 지현(jihyun·기본값) 해외승인 문자는 공유 `정산내역`에 넣지 않고
  *   개인 `지출 트래커 데이터`(`지출내역` 10열)로 직행. `취소`·금액≤0 문자는 양쪽 모두 저장하지 않고 skip.
  *   도현('sis') 문자는 기존 그대로 `정산내역`(half)에 저장.
+ * v1.5.1: 지현·도빙이 실시간 장소 투표 — 별도 `장소투표` 탭(key/who/vote/name/updated_at) · plan_set과 완전 분리
+ *   · GET  action=votes_get → { ok:true, version, updated_at, votes:{ "<key>": { j:"up", d:"mid", _name?, _ts } } }
+ *   · POST/GET action=vote_set (key, who='j'|'d'|[a-z0-9_-]{1,16}, vote='up'|'mid'|'no', name?) → { ok:true, version, key, who, vote, entry, updated_at }
+ *        vote='' 이면 해당 (key, who) 행 삭제(해제). entry는 그 key의 남은 투표(없으면 null).
  */
 var SHEET_ID = '1ALhO-ImiopqpizDNyfgBQJYMEXwVOBnlLDrBJWqqK9E';
 var TAB_ITEMS = '정산내역';
 var TAB_CONFIG = '설정';
 var TAB_PLAN = '일정상태';
+var TAB_VOTES = '장소투표';
+var VOTE_HEADER = ['key', 'who', 'vote', 'name', 'updated_at'];
+var VOTE_VALUES = ['up', 'mid', 'no'];
+var VOTE_WHO_RE = /^[a-z0-9_-]{1,16}$/;
 var HEADER = ['id', 'ts', 'day', 'payer', 'title', 'currency', 'amount', 'krw', 'split', 'source', 'raw'];
-var VERSION = '1.5.0';
+var VERSION = '1.5.1';
 var PLAN_SCHEMA = 1;
 var PLAN_FIELDS = ['off', 'moves', 'adds', 'orders', 'alts', 'timeOverrides', 'dayTitles', 'variants', 'custom', 'corrAdds'];
 var TZ = 'Asia/Seoul';
@@ -82,11 +90,13 @@ function setupSheet() {
 
   /* v1.2.0: 일정상태 탭 (key/value — plan_json, updated_at, schema_ver) */
   ensurePlanTab_(ss);
+  /* v1.5.1: 장소투표 탭 (key/who/vote/name/updated_at) — 일정상태와 분리 */
+  ensureVotesTab_(ss);
 
-  // remove other default tabs (keep only 정산내역, 설정, 일정상태)
+  // remove other default tabs (keep only 정산내역, 설정, 일정상태, 장소투표)
   ss.getSheets().forEach(function (s) {
     var n = s.getName();
-    if (n !== TAB_ITEMS && n !== TAB_CONFIG && n !== TAB_PLAN && ss.getSheets().length > 3) ss.deleteSheet(s);
+    if (n !== TAB_ITEMS && n !== TAB_CONFIG && n !== TAB_PLAN && n !== TAB_VOTES && ss.getSheets().length > 4) ss.deleteSheet(s);
   });
   try { if (ss.getSheetByName(TAB_ITEMS).getIndex() !== 1) ss.setActiveSheet(ss.getSheetByName(TAB_ITEMS)); ss.moveActiveSheet(1); } catch (e) {}
 
@@ -169,6 +179,8 @@ function handle_(e, isGet) {
     if (action === 'sms') return out_(addFromSms_(ss, p));
     if (action === 'plan_get') return out_(planPayload_(ss));
     if (action === 'plan_set') return out_(planSet_(ss, p));
+    if (action === 'votes_get') return out_(votesPayload_(ss));
+    if (action === 'vote_set') return out_(voteSet_(ss, p));
     if (action === 'resolve_map') return out_(resolveMapUrl_(p.url));
     return out_({ ok: false, error: 'unknown_action', action: action });
   } catch (err) {
@@ -335,6 +347,112 @@ function planSet_(ss, p) {
   var sh = ensurePlanTab_(ss);
   sh.getRange('A2:B4').setValues([['plan_json', json], ['updated_at', now], ['schema_ver', PLAN_SCHEMA]]);
   return { ok: true, version: VERSION, updated_at: now, schema_ver: PLAN_SCHEMA };
+}
+
+/* --------------------------------------------------- 실시간 장소 투표 (v1.5.1)
+   · 별도 `장소투표` 탭: key, who, vote(up|mid|no), name, updated_at — `일정상태`(plan_json)와 완전히 분리.
+   · vote_set(vote='')는 해당 (key, who) 행 삭제(해제). 같은 key의 다른 사람 행은 건드리지 않는다.
+   · 시트 수식 주입 방지: key·name이 =, +, @ 로 시작하면 거절. who는 '_'로 시작 불가(메타 _name/_ts 예약). */
+function ensureVotesTab_(ss) {
+  var sh = ss.getSheetByName(TAB_VOTES);
+  if (!sh) sh = ss.insertSheet(TAB_VOTES);
+  if (sh.getLastRow() === 0 || String(sh.getRange(1, 1).getValue()) !== 'key') {
+    sh.getRange(1, 1, 1, VOTE_HEADER.length).setValues([VOTE_HEADER]);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, VOTE_HEADER.length).setFontWeight('bold').setBackground('#efeae0');
+  }
+  return sh;
+}
+function voteClean_(v) {
+  return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function votesRead_(sh) {
+  var votes = {}, names = {}, updated = 0;
+  var last = sh.getLastRow();
+  if (last >= 2) {
+    var vals = sh.getRange(2, 1, last - 1, VOTE_HEADER.length).getValues();
+    for (var i = 0; i < vals.length; i++) {
+      var key = voteClean_(vals[i][0]);
+      var who = String(vals[i][1] == null ? '' : vals[i][1]).trim().toLowerCase();
+      var vote = String(vals[i][2] == null ? '' : vals[i][2]).trim().toLowerCase();
+      var name = voteClean_(vals[i][3]);
+      var ts = Number(vals[i][4]) || 0;
+      if (!key || !who || VOTE_VALUES.indexOf(vote) < 0) continue;
+      if (!votes[key]) { votes[key] = {}; names[key] = { name: '', ts: -1 }; }
+      votes[key][who] = vote;
+      if (name && ts >= names[key].ts) { names[key].name = name; names[key].ts = ts; }
+      if (ts > (votes[key]._ts || 0)) votes[key]._ts = ts;
+      if (ts > updated) updated = ts;
+    }
+  }
+  for (var k in votes) {
+    if (names[k] && names[k].name) votes[k]._name = names[k].name;
+  }
+  return { votes: votes, updated_at: updated };
+}
+function votesPayload_(ss) {
+  var sh = ensureVotesTab_(ss);
+  var r = votesRead_(sh);
+  return { ok: true, version: VERSION, updated_at: r.updated_at, votes: r.votes };
+}
+function voteSet_(ss, p) {
+  var key = voteClean_(p.key);
+  var who = String(p.who == null ? '' : p.who).trim().toLowerCase();
+  if (!who) who = 'j';
+  if (p.vote === null || p.vote === undefined) return { ok: false, error: 'bad_vote', version: VERSION };
+  var vote = String(p.vote).trim().toLowerCase();
+  var name = voteClean_(p.name).slice(0, 80);
+  if (!key || key.length > 120 || /^[=+@]/.test(key)) return { ok: false, error: 'bad_key', version: VERSION };
+  if (!VOTE_WHO_RE.test(who) || who.charAt(0) === '_') return { ok: false, error: 'bad_who', version: VERSION };
+  if (vote !== '' && VOTE_VALUES.indexOf(vote) < 0) return { ok: false, error: 'bad_vote', version: VERSION };
+  if (/^[=+@]/.test(name)) return { ok: false, error: 'bad_name', version: VERSION };
+
+  var sh = ensureVotesTab_(ss);
+  var last = sh.getLastRow();
+  var hit = -1;
+  if (last >= 2) {
+    var keys = sh.getRange(2, 1, last - 1, 2).getValues();
+    for (var i = 0; i < keys.length; i++) {
+      if (voteClean_(keys[i][0]) === key && String(keys[i][1] == null ? '' : keys[i][1]).trim().toLowerCase() === who) {
+        hit = i + 2;
+        break;
+      }
+    }
+  }
+  var now = Date.now();
+  if (vote === '') {
+    if (hit > 0) {
+      var delName = voteClean_(sh.getRange(hit, 4).getValue());
+      sh.deleteRow(hit);                          // 해제: 이 (key, who) 행만 삭제
+      if (delName) {                              // 지운 행이 장소명을 갖고 있었다면 남은 같은 key 행으로 승계
+        var last2 = sh.getLastRow();
+        if (last2 >= 2) {
+          var rest = sh.getRange(2, 1, last2 - 1, 4).getValues();
+          for (var k = rest.length - 1; k >= 0; k--) {
+            if (voteClean_(rest[k][0]) === key && !voteClean_(rest[k][3])) {
+              sh.getRange(k + 2, 4).setValue(delName);
+              break;
+            }
+          }
+        }
+      }
+    }
+  } else if (hit > 0) {
+    var prevName = voteClean_(sh.getRange(hit, 4).getValue());
+    sh.getRange(hit, 3, 1, 3).setValues([[vote, name || prevName, now]]);
+  } else {
+    sh.getRange(sh.getLastRow() + 1, 1, 1, VOTE_HEADER.length).setValues([[key, who, vote, name, now]]);
+  }
+  var r = votesRead_(sh);
+  return {
+    ok: true,
+    version: VERSION,
+    key: key,
+    who: who,
+    vote: vote,
+    entry: r.votes[key] || null,
+    updated_at: now
+  };
 }
 
 /* --------------------------------------------------- 구글 지도 짧은 링크 풀기 (v1.3.0)
