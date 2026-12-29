@@ -898,12 +898,12 @@ main.tab-sched{padding-bottom:calc(196px + var(--sab))}
 .nbtn.on svg{stroke-width:2.2}
 
 /* FAB */
-.fab{position:fixed;right:16px;bottom:calc(86px + var(--sab));z-index:45;height:46px;padding:0 18px 0 14px;
-  border-radius:999px;background:var(--accent);color:var(--accent-text);font-size:15px;font-weight:800;display:flex;align-items:center;gap:5px;
-  box-shadow:0 6px 18px var(--accent-glow)}
-.fab svg{width:18px;height:18px}
-.fab.fab-mini{right:14px;width:48px;height:48px;padding:0;gap:0;border-radius:50%;justify-content:center}
-.fab.fab-mini svg{width:22px;height:22px}
+/* v12.7: #fab = pill `주변 검색` (원형 + 아님) — 콤팩트 height 42 · padding 0 14 */
+.fab{position:fixed;right:16px;bottom:calc(86px + var(--sab));z-index:45;height:42px;padding:0 14px;
+  border-radius:999px;background:var(--accent);color:var(--accent-text);font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:5px;
+  box-shadow:0 6px 18px var(--accent-glow);white-space:nowrap}
+.fab svg{width:16px;height:16px;flex:none}
+.fab:active{filter:brightness(1.1)}
 
 /* sheet */
 .backdrop{position:fixed;inset:0;background:var(--bd);z-index:55;opacity:0;pointer-events:none;transition:opacity .18s}
@@ -1554,6 +1554,78 @@ html[data-theme="light"] .leaflet-control-attribution{background:rgba(255,255,25
 .btsbtn .btsbt b{font-weight:900;color:var(--text)}
 .btsbtn .btsbd{flex:none;font-family:"DM Sans","Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent)}
 .btsbtn .btsba{flex:none;color:var(--accent);font-weight:900}
+/* ===== v12.7: 동선 짜기 글씨 + (상자 높이·줄바꿈 유지 · line-height 로 보정) ===== */
+.tst{font-size:13.5px;line-height:1.3}
+.tst.yik{font-size:12.5px;letter-spacing:-.02em}
+.ten{font-size:11px;line-height:1.3}
+.tname{font-size:14px;line-height:1.195;letter-spacing:-.02em}
+.fixrow .tname{font-size:14px}
+.tmeta{font-size:11.5px;line-height:1.24}
+.pillc{font-size:11.5px;line-height:1.2}
+.tcost{font-size:12.5px;line-height:1.12}
+.ta60{font-size:11.2px}
+.tact{font-size:12px}
+.tmove{font-size:12px}
+.tmv-ins{font-size:12px}
+.slotlbl{font-size:12.5px}
+.slotlbl b{font-size:12.5px}
+.slotlbl .sic{font-size:13px}
+.slotlbl .sl-pick{font-size:11.5px}
+.daymap{font-size:13px}
+.dpill b{font-size:14.5px}
+.dpill span{font-size:11.5px}
+/* ===== v12.7: 📍 지금 내 위치 일정에 넣기 시트 (#fab `주변 검색`) — bangkok-plan v8.18 이식 · karrot 테마 토큰 ===== */
+.gssub{margin:2px 2px 8px;font-size:13px;font-weight:700;color:var(--text2);line-height:1.35;overflow-wrap:anywhere}
+.gssub b{color:var(--accent);font-weight:800}
+.gsbts{display:flex;align-items:center;gap:6px;width:100%;min-height:38px;margin:0 0 8px;padding:0 12px;border-radius:12px;background:var(--chip);color:var(--text);font-size:13.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;text-decoration:none;box-sizing:border-box}
+.gsbts:active{background:var(--surf2)}
+.gsbts .gsbts-i{flex:none;font-size:15px;line-height:1}
+.gsbts .gsbts-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gsbts .gsbts-t b{font-weight:900;color:var(--text)}
+.gsbts .gsbts-d{flex:none;font-family:"DM Sans","Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent)}
+.gsbts .gsbts-a{flex:none;color:var(--accent);font-weight:900}
+.geocard{margin:0 0 8px;padding:10px 12px;border-radius:14px;background:var(--surf);border:1px solid var(--line);min-width:0}
+.geoc-top{display:flex;gap:10px;align-items:flex-start}
+.geoc-thumb{flex:none;width:54px;height:54px;border-radius:10px;overflow:hidden;background:var(--thumbbg);display:flex;align-items:center;justify-content:center;font-size:22px}
+.geoc-thumb img{width:100%;height:100%;object-fit:cover}
+.geoc-main{flex:1;min-width:0}
+.geoc-l1{display:flex;align-items:flex-start;gap:5px;min-width:0}
+.geoc-l1 .pillc{flex:none;margin-top:1px}
+.geoc-name{flex:1 1 auto;min-width:0;font-size:15px;font-weight:800;line-height:1.28;letter-spacing:-0.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.geoc-meta{margin-top:3px;font-size:12.5px;font-weight:700;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.geoc-price{margin-top:2px;font-family:"DM Sans","Pretendard Variable",sans-serif;font-size:13px;font-weight:800;letter-spacing:-0.01em;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.geoc-price .won{font-weight:600;font-size:.9em;opacity:.9}
+.geoc-price.txt{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:12.5px;font-weight:600;color:var(--text2)}
+.geoc-hours{margin-top:2px;font-size:12px;font-weight:600;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.geoc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.geoc-rate{min-width:0;font-size:12.5px;font-weight:700;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.geoc-rate b{font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;color:var(--text)}
+.geoc-grab{flex:none;height:34px;padding:0 12px;border-radius:10px;background:rgba(0,177,79,.16);color:#16a34a;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap}
+.geoc-grab:active{background:rgba(0,177,79,.28)}
+html[data-theme="light"] .geoc-grab{color:#067a40}
+.gmchips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.gsrch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.gmchip{flex:none;height:34px;padding:0 14px;border-radius:999px;background:var(--chip);color:var(--chip-tx);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.gmchip.on{background:var(--chip-on);color:var(--chip-on-tx);font-weight:800}
+.gsnl{display:flex;flex-direction:column;gap:5px;max-height:24vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 1px 1px;margin:2px 0 2px}
+.gssech{display:block;flex:none;margin:5px 2px 0;font-size:12.5px;font-weight:900;letter-spacing:-0.01em;line-height:1.3;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gssech:first-child{margin-top:0}
+.gssech .gssecc{font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;color:var(--text2);font-variant-numeric:tabular-nums}
+.gsnr{flex:none;display:flex;align-items:center;gap:7px;width:100%;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--surf);color:var(--text);font-size:14px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;text-align:left}
+.gsnr .gsni{flex:none;width:20px;text-align:center;font-size:15px;line-height:1}
+.gsnr .gsnn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gsnr .gsnd{flex:none;font-family:"DM Sans","Pretendard Variable",sans-serif;font-size:12.5px;font-weight:800;color:var(--text2);font-variant-numeric:tabular-nums}
+.gsnr .gsnk{flex:none;width:14px;text-align:center;font-size:13px;font-weight:900;color:var(--accent);line-height:1}
+.gsnr.on{background:var(--accent-soft);border-color:var(--accent);color:var(--text)}
+.gsnr.on .gsnd{color:var(--accent)}
+.gsnr:active{background:var(--surf2)}
+.gsemptyb{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:2px 0 4px;padding:8px 12px;border-radius:12px;border:1px solid var(--accent-soft);background:var(--accent-soft);color:var(--accent);font-size:13.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.3;text-align:center;word-break:keep-all}
+.gsempty{margin:0 2px 4px;padding:9px 11px;border-radius:11px;background:var(--chip);color:var(--text2);font-size:13px;font-weight:700;line-height:1.4;word-break:keep-all}
+.insbar.geofoot{display:flex;flex-direction:column;gap:7px}
+.gsadd{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:14px;background:var(--accent);color:var(--accent-text);font-size:15.5px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap}
+.gsadd:disabled{background:var(--chip);color:var(--text2);opacity:.75}
+.gsalt{display:flex;align-items:center;justify-content:center;width:100%;height:42px;border:1px solid var(--line);border-radius:13px;background:var(--chip);color:var(--chip-tx);font-size:13.5px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap}
+.gsalt:active{background:var(--surf2)}
 </style>
 </head>
 <body>
@@ -1577,7 +1649,7 @@ html[data-theme="light"] .leaflet-control-attribution{background:rgba(255,255,25
 </div>
 <div class="pills" id="pills"></div>
 <main id="view"></main>
-<button type="button" class="fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>추가</button>
+<button type="button" class="fab" id="fab" aria-label="주변 검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>주변 검색</button>
 <nav class="nav" id="nav" aria-label="하단 메뉴"></nav>
 <div class="backdrop" id="backdrop"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="상세">
@@ -2758,6 +2830,237 @@ function btsBtnHTML() {
     '<span class="btsba" aria-hidden="true">↗</span></a>';
 }
 
+/* ===== v12.7: 📍 지금 내 위치 일정에 넣기 시트 — bangkok-plan v8.18 이식 (karrot 테마) =====
+   · #fab(`주변 검색`) → 현재 위치(GPS · 없으면 anchorLL() 폴백) 기준 저장 장소를 반경 300m/500m/1km · 거리순 카테고리 섹션
+   · 가까운 BTS 1줄 버튼 = v12.6 btsNear / btsURL 그대로 재사용 (25km 밖 숨김)
+   · 고른 장소 [N일차(오늘)에 넣기] → addPlaceToDay(기존 저장 로직) · [다른 이름 직접 입력] → 기존 추가/검색 시트 */
+var GEOADD = { busy: false, ll: null, pool: null, near: null, km: 0, day: 0, rad: 0.5 };
+var GEO_RADII = [[0.3, '300m', 20], [0.5, '500m', 30], [1, '1km', 50]];
+var GEO_NEAR_R = 0.5;
+var GEO_SECS = [
+  { k: 'food', l: '🍽️ 식당', ts: ['thai', 'west'] },
+  { k: 'cafe', l: '☕ 카페', ts: ['cafe', 'amazon'] },
+  { k: 'shop', l: '🛍️ 쇼핑', ts: ['shop'] },
+  { k: 'bar', l: '🍸 바', ts: ['bar'] },
+  { k: 'spa', l: '💆 마사지', ts: ['spa'] },
+  { k: 'sight', l: '📸 구경', ts: ['sight'] },
+  { k: 'etc', l: '📍 기타', ts: [] }
+];
+function geoRadRow(rad) {
+  var n0 = Number(rad);
+  for (var i = 0; i < GEO_RADII.length; i++) if (Math.abs(GEO_RADII[i][0] - n0) < 1e-6) return GEO_RADII[i];
+  return GEO_RADII[1];
+}
+function geoSectionOf(t) {
+  for (var i = 0; i < GEO_SECS.length; i++) if (GEO_SECS[i].ts.indexOf(t) >= 0) return GEO_SECS[i].k;
+  return 'etc';
+}
+/* 카탈로그(PL)에서 영업 중인 저장 장소 — 영구/임시 폐업 제외 · 거리 오름차순 */
+function geoNearPlacesFrom(ll) {
+  var arr = [];
+  PL.forEach(function (p) {
+    if (!p || !p.ll || p.bs === 'CLOSED_PERMANENTLY' || p.bs === 'CLOSED_TEMPORARILY') return;
+    arr.push({ r: p, km: hav(ll, p.ll) });
+  });
+  arr.sort(function (a, b) { return a.km - b.km; });
+  return arr;
+}
+function geoRadCount(rad) {
+  var row = geoRadRow(rad);
+  return (GEOADD.pool || []).filter(function (x) { return x.km <= row[0]; }).length;
+}
+/* 현재 반경 목록: 반경 안 거리순 → 반경별 상한 20 / 30 / 50곳 */
+function geoListShown() {
+  var row = geoRadRow(GEOADD.rad);
+  return (GEOADD.pool || []).filter(function (x) { return x.km <= row[0]; }).slice(0, row[2]);
+}
+/* 반경을 줄였을 때 고른 장소가 밖으로 나가면 첫 항목 자동 선택 · 그 안이 0곳이면 선택 없음 */
+function geoFixNear() {
+  var shown = geoListShown();
+  if (!shown.length) { GEOADD.near = null; GEOADD.km = 0; return; }
+  if (!(GEOADD.near && shown.some(function (x) { return x.r.key === GEOADD.near.key; }))) {
+    GEOADD.near = shown[0].r; GEOADD.km = shown[0].km;
+  }
+}
+function geoSelect(key) {
+  var x = (GEOADD.pool || []).filter(function (v) { return v.r.key === key; })[0];
+  if (!x) return;
+  GEOADD.near = x.r; GEOADD.km = x.km;
+  geoSheetRender(true);
+}
+function geoSetRad(rad) {
+  GEOADD.rad = geoRadRow(rad)[0];
+  geoFixNear();
+  geoSheetRender(true);
+}
+function geoDayLabel(dn) { return dn + '일차' + (dn === todayDay() ? '(오늘)' : ''); }
+/* 가까운 BTS 1줄 버튼 — v12.6 btsNear / btsURL 그대로 (현재 위치 GEOADD.ll 기준) */
+function geoBtsHTML() {
+  var ll = GEOADD.ll, x = btsNear(ll);
+  if (!x || x.km > 25) return '';
+  var dt = fmtDistObj(x.km), nm = x.st[0];
+  return '<a class="gsbts" data-gebts="1" href="' + esc(btsURL(ll, x.st)) + '" target="_blank" rel="noopener" aria-label="' + esc('가장 가까운 BTS 역 ' + nm + ' · ' + dt.d + ' · 구글 지도 도보 길찾기') + '">' +
+    '<span class="gsbts-i" aria-hidden="true">🚇</span>' +
+    '<span class="gsbts-t">가까운 BTS · <b>' + esc(nm) + '</b></span>' +
+    '<span class="gsbts-d">' + esc(dt.d) + '</span>' +
+    '<span class="gsbts-a" aria-hidden="true">↗</span></a>';
+}
+function geoPriceHTML(r) {
+  var amt = priceAmt(r);
+  if (amt != null) return '฿' + fmtN(amt) + ' <span class="won">(' + fmtWon(amt) + ')</span>';
+  var txt = r.pg || String(r.price || '').slice(0, 24) || '가격 미확인';
+  return esc(txt);
+}
+/* 미리보기 카드 — 카테고리 배지 · 이름 · 지역/거리/도보 · 가격대(฿/원화 괄호) · 영업시간 · 구글 평점 · Grab 호출 */
+function geoCardHTML(r, km) {
+  if (!r) return '';
+  var dt = fmtDistObj(km);
+  var area = r.area || (r.bay ? bayName(r.bay) : '');
+  var ph = (r.photos && r.photos.length) ? '<img src="' + photoSrc(r.photos[0]) + '" alt="" loading="lazy" decoding="async">' : (catEmoji(r.t));
+  var h = '<div class="geocard" id="geoCard">';
+  h += '<div class="geoc-top"><div class="geoc-thumb">' + ph + '</div><div class="geoc-main">';
+  h += '<div class="geoc-l1"><span class="pillc cat">' + esc(catLabel(r.t)) + '</span><b class="geoc-name">' + esc(r.name) + '</b></div>';
+  h += '<div class="geoc-meta">' + (area ? esc(area) + ' · ' : '') + esc(dt.d) + ' · ' + esc(dt.t) + '</div>';
+  h += '<div class="geoc-price' + (priceAmt(r) == null ? ' txt' : '') + '">' + geoPriceHTML(r) + '</div>';
+  h += '<div class="geoc-hours">🕒 ' + esc(r.hours || '영업시간 미확인') + '</div>';
+  h += '</div></div>';
+  h += '<div class="geoc-foot"><span class="geoc-rate">' + (Number(r.rate) > 0 ? ('구글 평점 <b>★ ' + Number(r.rate).toFixed(1) + '</b>') : '구글 평점 없음') + '</span>' +
+    '<a class="geoc-grab" href="' + esc(grabURL(r)) + '" target="_blank" rel="noopener" aria-label="' + esc(r.name + ' Grab 호출') + '">Grab 호출</a></div>';
+  h += '</div>';
+  return h;
+}
+function geoRadChipsHTML() {
+  var cur = geoRadRow(GEOADD.rad)[0];
+  var h = '<div class="gmchips gsrch" id="geoNearRad" role="group" aria-label="반경">';
+  GEO_RADII.forEach(function (rr) {
+    var on = Math.abs(rr[0] - cur) < 1e-6;
+    h += '<button type="button" class="gmchip' + (on ? ' on' : '') + '" data-act="georad" data-rad="' + rr[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="반경 ' + rr[1] + (on ? ' 선택됨' : '') + '">' + rr[1] + '</button>';
+  });
+  h += '</div>';
+  return h;
+}
+/* 이 반경에 저장 장소가 0곳 → 결과가 있는 가장 가까운 넓은 반경 한 줄 원클릭 · 1km도 0곳이면 안내 */
+function geoEmptyLineHTML() {
+  var row = geoRadRow(GEOADD.rad);
+  for (var i = 0; i < GEO_RADII.length; i++) {
+    var rr = GEO_RADII[i];
+    if (rr[0] > row[0] + 1e-9 && geoRadCount(rr[0]) > 0) {
+      return '<button type="button" class="gsemptyb" data-act="georad" data-rad="' + rr[0] + '">' + esc(row[1]) + ' 안에 저장된 장소 없음 — ' + esc(rr[1]) + '로 넓혀 보기</button>';
+    }
+  }
+  return '<div class="gsempty">' + esc(row[1]) + ' 안에 저장된 장소가 없어요</div>';
+}
+function geoNearRowHTML(x, on) {
+  var r = x.r, dt = fmtDistObj(x.km);
+  return '<button type="button" class="gsnr' + (on ? ' on' : '') + '" data-act="geonear" data-k="' + esc(r.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(r.name + ' ' + dt.d + (on ? ' 선택됨' : ' 선택')) + '">' +
+    '<span class="gsni" aria-hidden="true">' + catEmoji(r.t) + '</span>' +
+    '<span class="gsnn">' + esc(r.name) + '</span>' +
+    '<span class="gsnd">' + esc(dt.d) + '</span>' +
+    '<span class="gsnk" aria-hidden="true">' + (on ? '✓' : '') + '</span></button>';
+}
+/* 카테고리 섹션: 🍽️ 식당 → ☕ 카페(아마존 포함) → 🛍️ 쇼핑 → 🍸 바 → 💆 마사지 → 📸 구경 → 📍 기타 (0곳 섹션 숨김 · 안은 거리순) */
+function geoGroupedListHTML(shown, selKey) {
+  var h = '';
+  GEO_SECS.forEach(function (sec) {
+    var arr = shown.filter(function (x) { return geoSectionOf(x.r.t) === sec.k; });
+    if (!arr.length) return;
+    h += '<div class="gssech" data-gsec="' + sec.k + '">' + sec.l + ' <span class="gssecc">· ' + arr.length + '</span></div>';
+    h += arr.map(function (x) { return geoNearRowHTML(x, x.r.key === selKey); }).join('');
+  });
+  return h;
+}
+function geoSheetHeadHTML() {
+  return '<div class="sh-head"><h3>📍 지금 내 위치 일정에 넣기</h3><button type="button" class="sh-x" data-act="closesheet" aria-label="닫기">✕</button></div>';
+}
+function geoSubHTML() {
+  var row = geoRadRow(GEOADD.rad), radLab = row[1], nAll = geoRadCount(row[0]);
+  if (GEOADD.near) {
+    var km = GEOADD.km, dt = fmtDistObj(km);
+    var tm = km < 1 ? dt.t : ('🛵 ' + bikeMinByKm(km) + '분');
+    return '<div class="gssub" data-nokrw>현재 위치에서 <b>' + esc(dt.d) + '</b> · ' + esc(tm) + ' · ' + esc(radLab) + ' 내 ' + nAll + '곳</div>';
+  }
+  return '<div class="gssub" data-nokrw>현재 위치 · <b>' + esc(radLab) + '</b> 내 ' + nAll + '곳</div>';
+}
+function geoSheetBodyHTML() {
+  var shown = geoListShown();
+  var h = geoSubHTML();
+  h += geoBtsHTML();
+  if (GEOADD.near) {
+    h += geoCardHTML(GEOADD.near, GEOADD.km);
+    h += geoRadChipsHTML();
+    h += '<div class="gsnl" id="geoNearList">' + geoGroupedListHTML(shown, GEOADD.near.key) + '</div>';
+  } else {
+    h += geoRadChipsHTML();
+    h += geoEmptyLineHTML();
+  }
+  return h;
+}
+function geoSheetFootHTML() {
+  var day = Number(GEOADD.day || UI.day || todayDay());
+  var lab = geoDayLabel(day) + '에 넣기';
+  return '<div class="insbar geofoot">' +
+    '<button type="button" class="gsadd" data-act="geoaddnear"' + (GEOADD.near ? '' : ' disabled aria-disabled="true"') + '>' + esc(lab) + '</button>' +
+    '<button type="button" class="gsalt" data-act="geomanual">다른 이름 직접 입력</button>' +
+    '</div>';
+}
+function geoSheetRender(keep) {
+  var b0 = sheetBody ? sheetBody.scrollTop : 0;
+  var l0e = document.getElementById('geoNearList'), l0 = l0e ? l0e.scrollTop : 0;
+  sheetHeadEl.innerHTML = geoSheetHeadHTML();
+  sheetBody.innerHTML = geoSheetBodyHTML();
+  sheetFootEl.innerHTML = geoSheetFootHTML();
+  sheetEl.classList.add('has-foot');
+  if (keep) {
+    if (sheetBody) sheetBody.scrollTop = b0;
+    var l1 = document.getElementById('geoNearList'); if (l1) l1.scrollTop = l0;
+  } else if (sheetBody) sheetBody.scrollTop = 0;
+}
+function geoSheetOpen() {
+  geoSheetRender(false);
+  openSheet();
+}
+/* #fab `주변 검색` → 새 GPS(maximumAge 0) · 실패하거나 방콕 밖이면 기존 anchorLL() 폴백(숙소=통로) */
+function geoAddStart() {
+  if (GEOADD.busy) { toast('위치 확인 중…'); return; }
+  GEOADD.busy = true;
+  toast('📍 현재 위치 확인 중…');
+  var settled = false;
+  function go(ll) {
+    if (settled) return; settled = true;
+    GEOADD.busy = false;
+    try { var t0 = document.getElementById('toast'); if (t0) t0.classList.remove('on'); } catch (e) {}
+    GEOADD.ll = ll;
+    GEOADD.pool = geoNearPlacesFrom(ll);
+    GEOADD.rad = GEO_NEAR_R;
+    GEOADD.day = UI.day || todayDay();
+    GEOADD.near = null; GEOADD.km = 0;
+    geoFixNear();
+    geoSheetOpen();
+  }
+  if (!navigator.geolocation) { go(anchorLL()); return; }
+  try {
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var ll = [pos.coords.latitude, pos.coords.longitude];
+      if (hav(ll, HOTEL) > 80) { go(anchorLL()); return; }
+      GEO = { ll: ll, at: Date.now() };
+      try { localStorage.setItem(GEO_KEY, JSON.stringify(GEO)); } catch (e) {}
+      go(ll);
+    }, function () { go(anchorLL()); }, { timeout: 8000, maximumAge: 0 });
+  } catch (e) { go(anchorLL()); }
+}
+function geoAddNear() {
+  var p = GEOADD.near; if (!p) return;
+  var day = Number(GEOADD.day || UI.day || todayDay());
+  var d = DAYBY[day]; if (!d) return;
+  closeSheet();
+  UI.day = day; saveUI();
+  addPlaceToDay(p, day);
+  if (UI.tab !== 'sched') { UI.tab = 'sched'; saveUI(); }
+  renderAll();
+}
+/* [다른 이름 직접 입력] → 기존 #fab 이 열던 추가/검색 시트 그대로 */
+function geoManual() { ADD = { q: '', sel: '', day: 0 }; renderAddSheet(); }
+
 // ---------- filters ----------
 function visiblePlaces() {
   /* v9 #59958: 일정 탭(탐색·검색)은 카페 찾기(CF) 분위기 필터를 절대 공유하지 않는다 — UI.cat + 검색어(UI.q) + 지역(UI.zones)만 */
@@ -2907,13 +3210,10 @@ function renderNav() {
   document.getElementById('nav').innerHTML = NAV.map(function (n) {
     return '<button type="button" class="nbtn' + (UI.tab === n.k ? ' on' : '') + '" data-act="tab" data-tab="' + n.k + '" aria-label="' + n.n + '" aria-current="' + (UI.tab === n.k ? 'page' : 'false') + '">' + n.svg + '<span>' + n.n + '</span></button>';
   }).join('');
+  /* v12.7: 동선 짜기 탭 오른쪽 아래 pill = `주변 검색` — 누르면 📍 지금 내 위치 일정에 넣기 시트 */
   var fab = document.getElementById('fab');
   if (UI.tab === 'sched' && !schedSearchOn()) fab.classList.remove('hidden'); else fab.classList.add('hidden');
-  var mini = UI.tab === 'sched';
-  fab.classList.toggle('fab-mini', mini);
-  fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>' + (mini ? '' : '추가');
-  fab.setAttribute('aria-label', mini ? '일정 추가' : '추가');
-  document.getElementById('view').classList.toggle('tab-sched', mini);
+  document.getElementById('view').classList.toggle('tab-sched', UI.tab === 'sched');
   var srch = document.getElementById('srch');
   srch.classList.toggle('on', !!UI.searchOpen);
 }
@@ -3482,7 +3782,8 @@ function schedHTML() {
       var cls = 'trow' + (cand ? ' cand' : '') + (e.fix ? ' fix fixrow' : '') + (e.alt ? ' alt' : '') + (e.slotGrp ? ' optgrp' : '') + (isPicked ? ' picked' : '') + (isSoft ? ' soft' : '');
       var rw = '';
       rw += '<div class="' + cls + '" role="listitem" data-act="' + (e.fix ? 'fixrow' : 'schedrow') + '" data-k="' + esc(e.k) + '" data-day="' + d.n + '">';
-      rw += '<div class="tcol"><div class="tst">' + esc(tMain || '–') + '</div>' + (endStr ? '<div class="ten">' + esc(endStr) + '</div>' : '') + '</div>';
+      /* v12.7: `익일 HH:MM` 은 글씨를 키우지 않고 그대로(12.5px) — 36px 시각 칸을 넘어 번호 배지와 겹치지 않게 */
+      rw += '<div class="tcol"><div class="tst' + (/^익일/.test(String(tMain || '')) ? ' yik' : '') + '">' + esc(tMain || '–') + '</div>' + (endStr ? '<div class="ten">' + esc(endStr) + '</div>' : '') + '</div>';
       if (!e.fix) {
         rw += '<button type="button" class="tnum' + (e.slotGrp ? ' grp' : '') + (e.alt ? ' alt' : '') + '" data-act="movesheet" data-k="' + esc(e.k) + '" data-day="' + d.n + '" aria-label="' + (e.alt ? '옵션 카드' : ((e.slotNum == null ? '' : e.slotNum) + '번째')) + ' · 몇 번째로 옮길까요?"' + '>' + numTxt + '</button>';
       }
@@ -3560,7 +3861,7 @@ function todayHTML() {
     var swTray = swTrayHTML(d, e);
     h += (swTray ? ('<div class="sw' + (e.fix ? ' sw-fix' : '') + '" data-sw="' + esc(e.k) + '">' + swTray) : '') +
       '<div class="' + cls + '" role="listitem" data-act="' + (e.fix ? 'fixrow' : 'schedrow') + '" data-k="' + esc(e.k) + '" data-day="' + d.n + '">';
-    h += '<div class="tcol"><div class="tst">' + esc(tMain || '–') + '</div>' + (endStr ? '<div class="ten">' + esc(endStr) + '</div>' : '') + '</div>';
+    h += '<div class="tcol"><div class="tst' + (/^익일/.test(String(tMain || '')) ? ' yik' : '') + '">' + esc(tMain || '–') + '</div>' + (endStr ? '<div class="ten">' + esc(endStr) + '</div>' : '') + '</div>';
     if (!e.fix) h += '<div class="tnum' + ((e.slotGrp || b.isOpt) ? ' grp' : '') + '">' + numTxt + '</div>';
     h += '<div class="tthumb">' + thumb + '</div>';
     h += '<div class="tbody"><div class="tname">' + esc(o.name || '') + '</div>';
@@ -5950,6 +6251,11 @@ document.addEventListener('click', function (ev) {
   if (act === 'routedaypick') { openRouteDaySheet(); return; }
   if (act === 'routeday') { UI.day = Number(el.getAttribute('data-day')) || UI.day; saveUI(); closeSheet(); renderAll(); return; }
   if (act === 'insopen') { INS = { day: day || UI.day, after: k, before: el.getAttribute('data-before') || '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur' }; renderInsertSheet(); return; }
+  /* v12.7 — 📍 지금 내 위치 일정에 넣기 시트 */
+  if (act === 'geonear') { geoSelect(k); return; }
+  if (act === 'georad') { geoSetRad(Number(el.getAttribute('data-rad')) || 0.5); return; }
+  if (act === 'geoaddnear') { geoAddNear(); return; }
+  if (act === 'geomanual') { geoManual(); return; }
   if (act === 'inscat') { INS.cat = el.getAttribute('data-cat') || 'all'; insRedrawAll(); return; }
   if (act === 'insgoogle') { insGoogleSearch(); return; }
   if (act === 'inspick') { var ipk = el.getAttribute('data-k') || ''; if (!ipk) return; insPickToggle(ipk); var ipo = insPickHas(ipk); el.classList.toggle('on', ipo); el.setAttribute('aria-pressed', ipo ? 'true' : 'false'); insBarPaint(); return; }
@@ -6236,7 +6542,7 @@ document.getElementById('searchBtn').addEventListener('click', function () {
 document.getElementById('qIn').addEventListener('input', function (ev) { UI.q = ev.target.value; UI.searchOpen = true; if (UI.tab !== 'sched') { UI.tab = 'sched'; saveUI(); } renderNav(); renderPills(); renderView(); });
 document.getElementById('qX').addEventListener('click', function () { closeSchedSearch(); });
 document.getElementById('locBtn').addEventListener('click', function () { if (UI.tab === 'translate') return; openAreaPicker(); });
-document.getElementById('fab').addEventListener('click', function () { ADD = { q: '', sel: '', day: 0 }; renderAddSheet(); });
+document.getElementById('fab').addEventListener('click', function () { geoAddStart(); });
 
 window.addEventListener('scroll', function () {
   var box = document.getElementById('pills');
@@ -6287,6 +6593,7 @@ window.KARROT = {
   HOODS: HOODS, HOOD_BY: HOOD_BY, buildHoodCourse: buildHoodCourse, curHood: curHood, curHoodSel: curHoodSel, hoodSel: hoodSel, hoodNext: hoodNext,
   grabURLFrom: grabURLFrom, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
   firstMealInfo: firstMealInfo, BTS_ST: BTS_ST, CHAO_PHR: CHAO_PHR, btsNear: btsNear, btsRiverSide: btsRiverSide, btsURL: btsURL,
+  GEOADD: GEOADD, GEO_RADII: GEO_RADII, GEO_SECS: GEO_SECS, geoRadRow: geoRadRow, geoNearPlacesFrom: geoNearPlacesFrom, geoRadCount: geoRadCount, geoListShown: geoListShown, geoFixNear: geoFixNear, geoSelect: geoSelect, geoSetRad: geoSetRad, geoBtsHTML: geoBtsHTML, geoCardHTML: geoCardHTML, geoSheetBodyHTML: geoSheetBodyHTML, geoSheetFootHTML: geoSheetFootHTML, geoSheetRender: geoSheetRender, geoSheetOpen: geoSheetOpen, geoAddStart: geoAddStart, geoAddNear: geoAddNear, geoManual: geoManual, geoEmptyLineHTML: geoEmptyLineHTML, geoGroupedListHTML: geoGroupedListHTML, geoSectionOf: geoSectionOf, geoDayLabel: geoDayLabel,
   TR: TR, SPLIT_RD: SPLIT_RD, splitSummary: splitSummary, trDoTranslate: trDoTranslate,
   get ST_DET() { return ST_DET; }, get ST_ADD() { return ST_ADD; }, ST_KFULL: ST_KFULL, ST_KLAB: ST_KLAB, stKind: stKind, stKrwOf: stKrwOf, stIsSettle: stIsSettle, stPlainTitle: stPlainTitle, stDayKeyOf: stDayKeyOf, stDayLabelOf: stDayLabelOf, splitLoad: splitLoad, stFetchList: stFetchList
 };
