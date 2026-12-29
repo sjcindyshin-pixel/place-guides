@@ -1586,8 +1586,12 @@ html[data-theme="light"] .leaflet-control-attribution{background:rgba(255,255,25
 .gsbts .gsbts-a{flex:none;color:var(--accent);font-weight:900}
 .geocard{margin:0 0 8px;padding:10px 12px;border-radius:14px;background:var(--surf);border:1px solid var(--line);min-width:0}
 .geoc-top{display:flex;gap:10px;align-items:flex-start}
-.geoc-thumb{flex:none;width:54px;height:54px;border-radius:10px;overflow:hidden;background:var(--thumbbg);display:flex;align-items:center;justify-content:center;font-size:22px}
+.geoc-thumb{position:relative;flex:none;width:54px;height:54px;border-radius:10px;overflow:hidden;background:var(--thumbbg);display:flex;align-items:center;justify-content:center;font-size:22px}
+.geoc-thumb:active{filter:brightness(.9)}
 .geoc-thumb img{width:100%;height:100%;object-fit:cover}
+/* v12.8: 사진/아이콘 탭 = 구글 지도 · 우하단 작은 Google G 배지 18px (배치 절대 → 카드 높이 불변) */
+.geoc-gb{position:absolute;right:3px;bottom:3px;width:18px;height:18px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.38);pointer-events:none}
+.geoc-gb svg{width:12px;height:12px;display:block}
 .geoc-main{flex:1;min-width:0}
 .geoc-l1{display:flex;align-items:flex-start;gap:5px;min-width:0}
 .geoc-l1 .pillc{flex:none;margin-top:1px}
@@ -1600,19 +1604,22 @@ html[data-theme="light"] .leaflet-control-attribution{background:rgba(255,255,25
 .geoc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .geoc-rate{min-width:0;font-size:12.5px;font-weight:700;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .geoc-rate b{font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;color:var(--text)}
+a.geoc-rate:active{opacity:.65}
 .geoc-grab{flex:none;height:34px;padding:0 12px;border-radius:10px;background:rgba(0,177,79,.16);color:#16a34a;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap}
 .geoc-grab:active{background:rgba(0,177,79,.28)}
 html[data-theme="light"] .geoc-grab{color:#067a40}
 .gmchips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-.gsrch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+/* v12.8: 반경 칩 [300m][500m][1km][2km] 4개 한 줄 */
+.gsrch{display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 6px;min-width:0}
 .gmchip{flex:none;height:34px;padding:0 14px;border-radius:999px;background:var(--chip);color:var(--chip-tx);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 .gmchip.on{background:var(--chip-on);color:var(--chip-on-tx);font-weight:800}
 .gsnl{display:flex;flex-direction:column;gap:5px;max-height:24vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 1px 1px;margin:2px 0 2px}
 .gssech{display:block;flex:none;margin:5px 2px 0;font-size:12.5px;font-weight:900;letter-spacing:-0.01em;line-height:1.3;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gssech:first-child{margin-top:0}
 .gssech .gssecc{font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;color:var(--text2);font-variant-numeric:tabular-nums}
-.gsnr{flex:none;display:flex;align-items:center;gap:7px;width:100%;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--surf);color:var(--text);font-size:14px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;text-align:left}
-.gsnr .gsni{flex:none;width:20px;text-align:center;font-size:15px;line-height:1}
+.gsnr{flex:none;display:flex;align-items:center;gap:7px;width:100%;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--surf);color:var(--text);font-size:14px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;text-align:left;cursor:pointer}
+.gsnr .gsni{flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin:-4px -6px -4px -9px;border-radius:10px;text-align:center;font-size:15px;line-height:1}
+.gsnr .gsni:active{background:var(--surf2)}
 .gsnr .gsnn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gsnr .gsnd{flex:none;font-family:"DM Sans","Pretendard Variable",sans-serif;font-size:12.5px;font-weight:800;color:var(--text2);font-variant-numeric:tabular-nums}
 .gsnr .gsnk{flex:none;width:14px;text-align:center;font-size:13px;font-weight:900;color:var(--accent);line-height:1}
@@ -2835,7 +2842,7 @@ function btsBtnHTML() {
    · 가까운 BTS 1줄 버튼 = v12.6 btsNear / btsURL 그대로 재사용 (25km 밖 숨김)
    · 고른 장소 [N일차(오늘)에 넣기] → addPlaceToDay(기존 저장 로직) · [다른 이름 직접 입력] → 기존 추가/검색 시트 */
 var GEOADD = { busy: false, ll: null, pool: null, near: null, km: 0, day: 0, rad: 0.5 };
-var GEO_RADII = [[0.3, '300m', 20], [0.5, '500m', 30], [1, '1km', 50]];
+var GEO_RADII = [[0.3, '300m', 20], [0.5, '500m', 30], [1, '1km', 50], [2, '2km', 80]];
 var GEO_NEAR_R = 0.5;
 var GEO_SECS = [
   { k: 'food', l: '🍽️ 식당', ts: ['thai', 'west'] },
@@ -2869,7 +2876,7 @@ function geoRadCount(rad) {
   var row = geoRadRow(rad);
   return (GEOADD.pool || []).filter(function (x) { return x.km <= row[0]; }).length;
 }
-/* 현재 반경 목록: 반경 안 거리순 → 반경별 상한 20 / 30 / 50곳 */
+/* 현재 반경 목록: 반경 안 거리순 → 반경별 상한 20 / 30 / 50 / 80곳 */
 function geoListShown() {
   var row = geoRadRow(GEOADD.rad);
   return (GEOADD.pool || []).filter(function (x) { return x.km <= row[0]; }).slice(0, row[2]);
@@ -2911,20 +2918,32 @@ function geoPriceHTML(r) {
   var txt = r.pg || String(r.price || '').slice(0, 24) || '가격 미확인';
   return esc(txt);
 }
-/* 미리보기 카드 — 카테고리 배지 · 이름 · 지역/거리/도보 · 가격대(฿/원화 괄호) · 영업시간 · 구글 평점 · Grab 호출 */
+/* v12.8: 장소 → Google Maps URL (실제 map URL 우선 · 없으면 좌표 search) */
+function geoMapURL(r) {
+  if (!r) return '';
+  if (typeof r.map === 'string' && /^https?:\/\//i.test(r.map)) return r.map;
+  if (r.ll && r.ll.length === 2) return 'https://www.google.com/maps/search/?api=1&query=' + Number(r.ll[0]).toFixed(5) + ',' + Number(r.ll[1]).toFixed(5);
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((r.name || '') + ' Bangkok');
+}
+/* 미리보기 카드 — 카테고리 배지 · 이름 · 지역/거리/도보 · 가격대(฿/원화 괄호) · 영업시간 · 구글 평점 · Grab 호출
+   v12.8: 왼쪽 사진/아이콘 탭 = 구글 지도 새 탭 (Google G 18px 배지) · `구글 평점 ★ X.Y` 탭 = 구글 지도 새 탭 */
 function geoCardHTML(r, km) {
   if (!r) return '';
   var dt = fmtDistObj(km);
   var area = r.area || (r.bay ? bayName(r.bay) : '');
+  var mapU = geoMapURL(r);
   var ph = (r.photos && r.photos.length) ? '<img src="' + photoSrc(r.photos[0]) + '" alt="" loading="lazy" decoding="async">' : (catEmoji(r.t));
   var h = '<div class="geocard" id="geoCard">';
-  h += '<div class="geoc-top"><div class="geoc-thumb">' + ph + '</div><div class="geoc-main">';
+  h += '<div class="geoc-top"><a class="geoc-thumb" href="' + esc(mapU) + '" target="_blank" rel="noopener" data-gthumb="1" aria-label="' + esc(r.name + ' 구글 지도 열기') + '">' + ph + '<span class="geoc-gb" aria-hidden="true">' + G_GICON + '</span></a><div class="geoc-main">';
   h += '<div class="geoc-l1"><span class="pillc cat">' + esc(catLabel(r.t)) + '</span><b class="geoc-name">' + esc(r.name) + '</b></div>';
   h += '<div class="geoc-meta">' + (area ? esc(area) + ' · ' : '') + esc(dt.d) + ' · ' + esc(dt.t) + '</div>';
   h += '<div class="geoc-price' + (priceAmt(r) == null ? ' txt' : '') + '">' + geoPriceHTML(r) + '</div>';
   h += '<div class="geoc-hours">🕒 ' + esc(r.hours || '영업시간 미확인') + '</div>';
   h += '</div></div>';
-  h += '<div class="geoc-foot"><span class="geoc-rate">' + (Number(r.rate) > 0 ? ('구글 평점 <b>★ ' + Number(r.rate).toFixed(1) + '</b>') : '구글 평점 없음') + '</span>' +
+  var rateIn = (Number(r.rate) > 0 ? ('구글 평점 <b>★ ' + Number(r.rate).toFixed(1) + '</b>') : '구글 평점 없음');
+  h += '<div class="geoc-foot">' + ((Number(r.rate) > 0 && mapU)
+    ? ('<a class="geoc-rate" href="' + esc(mapU) + '" target="_blank" rel="noopener" data-grate="1" aria-label="' + esc(r.name + ' 구글 평점 · 구글 지도 열기') + '">' + rateIn + '</a>')
+    : ('<span class="geoc-rate">' + rateIn + '</span>')) +
     '<a class="geoc-grab" href="' + esc(grabURL(r)) + '" target="_blank" rel="noopener" aria-label="' + esc(r.name + ' Grab 호출') + '">Grab 호출</a></div>';
   h += '</div>';
   return h;
@@ -2939,7 +2958,7 @@ function geoRadChipsHTML() {
   h += '</div>';
   return h;
 }
-/* 이 반경에 저장 장소가 0곳 → 결과가 있는 가장 가까운 넓은 반경 한 줄 원클릭 · 1km도 0곳이면 안내 */
+/* 이 반경에 저장 장소가 0곳 → 결과가 있는 가장 가까운 넓은 반경 한 줄 원클릭(300m→500m→1km→2km) · 2km도 0곳이면 안내 */
 function geoEmptyLineHTML() {
   var row = geoRadRow(GEOADD.rad);
   for (var i = 0; i < GEO_RADII.length; i++) {
@@ -2951,12 +2970,13 @@ function geoEmptyLineHTML() {
   return '<div class="gsempty">' + esc(row[1]) + ' 안에 저장된 장소가 없어요</div>';
 }
 function geoNearRowHTML(x, on) {
-  var r = x.r, dt = fmtDistObj(x.km);
-  return '<button type="button" class="gsnr' + (on ? ' on' : '') + '" data-act="geonear" data-k="' + esc(r.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(r.name + ' ' + dt.d + (on ? ' 선택됨' : ' 선택')) + '">' +
-    '<span class="gsni" aria-hidden="true">' + catEmoji(r.t) + '</span>' +
+  var r = x.r, dt = fmtDistObj(x.km), mapU = geoMapURL(r);
+  /* v12.8: 왼쪽 카테고리 아이콘(<a> · 38px 터치) 탭 = 그 장소 구글 지도 새 탭 (stopPropagation 으로 선택 유지) · 이름/거리 탭 = 미리보기 교체 */
+  return '<div class="gsnr' + (on ? ' on' : '') + '" role="button" tabindex="0" data-act="geonear" data-k="' + esc(r.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(r.name + ' ' + dt.d + (on ? ' 선택됨' : ' 선택')) + '">' +
+    '<a class="gsni" href="' + esc(mapU) + '" target="_blank" rel="noopener" data-grow="1" onclick="event.stopPropagation()" aria-label="' + esc(r.name + ' 구글 지도 열기') + '">' + catEmoji(r.t) + '</a>' +
     '<span class="gsnn">' + esc(r.name) + '</span>' +
     '<span class="gsnd">' + esc(dt.d) + '</span>' +
-    '<span class="gsnk" aria-hidden="true">' + (on ? '✓' : '') + '</span></button>';
+    '<span class="gsnk" aria-hidden="true">' + (on ? '✓' : '') + '</span></div>';
 }
 /* 카테고리 섹션: 🍽️ 식당 → ☕ 카페(아마존 포함) → 🛍️ 쇼핑 → 🍸 바 → 💆 마사지 → 📸 구경 → 📍 기타 (0곳 섹션 숨김 · 안은 거리순) */
 function geoGroupedListHTML(shown, selKey) {
@@ -6593,7 +6613,7 @@ window.KARROT = {
   HOODS: HOODS, HOOD_BY: HOOD_BY, buildHoodCourse: buildHoodCourse, curHood: curHood, curHoodSel: curHoodSel, hoodSel: hoodSel, hoodNext: hoodNext,
   grabURLFrom: grabURLFrom, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
   firstMealInfo: firstMealInfo, BTS_ST: BTS_ST, CHAO_PHR: CHAO_PHR, btsNear: btsNear, btsRiverSide: btsRiverSide, btsURL: btsURL,
-  GEOADD: GEOADD, GEO_RADII: GEO_RADII, GEO_SECS: GEO_SECS, geoRadRow: geoRadRow, geoNearPlacesFrom: geoNearPlacesFrom, geoRadCount: geoRadCount, geoListShown: geoListShown, geoFixNear: geoFixNear, geoSelect: geoSelect, geoSetRad: geoSetRad, geoBtsHTML: geoBtsHTML, geoCardHTML: geoCardHTML, geoSheetBodyHTML: geoSheetBodyHTML, geoSheetFootHTML: geoSheetFootHTML, geoSheetRender: geoSheetRender, geoSheetOpen: geoSheetOpen, geoAddStart: geoAddStart, geoAddNear: geoAddNear, geoManual: geoManual, geoEmptyLineHTML: geoEmptyLineHTML, geoGroupedListHTML: geoGroupedListHTML, geoSectionOf: geoSectionOf, geoDayLabel: geoDayLabel,
+  GEOADD: GEOADD, GEO_RADII: GEO_RADII, GEO_SECS: GEO_SECS, geoRadRow: geoRadRow, geoNearPlacesFrom: geoNearPlacesFrom, geoRadCount: geoRadCount, geoListShown: geoListShown, geoFixNear: geoFixNear, geoSelect: geoSelect, geoSetRad: geoSetRad, geoBtsHTML: geoBtsHTML, geoMapURL: geoMapURL, geoCardHTML: geoCardHTML, geoSheetBodyHTML: geoSheetBodyHTML, geoSheetFootHTML: geoSheetFootHTML, geoSheetRender: geoSheetRender, geoSheetOpen: geoSheetOpen, geoAddStart: geoAddStart, geoAddNear: geoAddNear, geoManual: geoManual, geoEmptyLineHTML: geoEmptyLineHTML, geoGroupedListHTML: geoGroupedListHTML, geoSectionOf: geoSectionOf, geoDayLabel: geoDayLabel,
   TR: TR, SPLIT_RD: SPLIT_RD, splitSummary: splitSummary, trDoTranslate: trDoTranslate,
   get ST_DET() { return ST_DET; }, get ST_ADD() { return ST_ADD; }, ST_KFULL: ST_KFULL, ST_KLAB: ST_KLAB, stKind: stKind, stKrwOf: stKrwOf, stIsSettle: stIsSettle, stPlainTitle: stPlainTitle, stDayKeyOf: stDayKeyOf, stDayLabelOf: stDayLabelOf, splitLoad: splitLoad, stFetchList: stFetchList
 };
