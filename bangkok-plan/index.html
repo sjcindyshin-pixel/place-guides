@@ -2024,6 +2024,8 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 /* ================================================================
    2026-12-29 v8.11 — 왼쪽 카테고리 슬롯 레일(아침·오전 카페·점심·오후 카페·구경·저녁·마사지·바·밤·고정)
                       · N개 중 고르기 배지 · 이걸로 확정/✓ 확정 (형제 카드 은은한 디밍 .52)
+   2026-12-29 v8.11.1 — 카페 슬롯 판정: 그 날 첫 식사(점심·저녁) 앞 카페는 시각과 무관하게 오전 카페,
+                        첫 식사 뒤 카페는 오후 카페 (식사가 없는 날은 11:30 기준 유지)
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -5794,7 +5796,8 @@ function candMoveTo(dayN, key, toIdx) {
    karrot 의 slotOfEntry 를 bangkok-plan 의 catk·역할·시각에 맞춘 것.
    · 고정(fix·숙소 복귀 같은 비카테고리) → fixed
    · 식사(thai·west) → 시각으로 아침(<11:00) / 점심(<15:30) / 저녁
-   · 카페·아마존 → 11:30 전이면 오전 카페, 아니면 오후 카페
+   · 카페·아마존 → v8.11.1: 그 날 첫 식사(점심·저녁 — thai/west & 시각 11:00 이후) 전이면 시각과 무관하게 오전 카페,
+     그 뒤면 오후 카페 · 식사가 아예 없는 날은 예전처럼 11:30 전이면 오전 카페, 아니면 오후 카페
    · 마사지(spa) · 바·밤(bar) · 구경(shop·sight) */
 const SLOT_DEF = {
   breakfast: { ic: '🌅', n: '아침' },
@@ -5807,7 +5810,7 @@ const SLOT_DEF = {
   night: { ic: '🍸', n: '바·밤' },
   fixed: { ic: '📌', n: '고정' }
 };
-function slotOfEntry(e, d) {
+function slotOfEntry(e, d, preMeal) {
   if (e && e.fix) return 'fixed';
   const o = (e && e.o) || {};
   const nm = String(o.name || '');
@@ -5818,7 +5821,10 @@ function slotOfEntry(e, d) {
   if (t === 'spa' || rk === 'spa') return 'spa';
   if (t === 'bar' || rk === 'bar') return 'night';
   if (t === 'shop' || t === 'sight' || rk === 'shop' || rk === 'sight') return 'sight';
-  if (t === 'cafe' || t === 'amazon' || rk === 'cafe' || rk === 'dessert') return (st != null && st < 690) ? 'am_cafe' : 'pm_cafe';
+  if (t === 'cafe' || t === 'amazon' || rk === 'cafe' || rk === 'dessert') {
+    if (preMeal) return preMeal.has(e.k) ? 'am_cafe' : 'pm_cafe';
+    return (st != null && st < 690) ? 'am_cafe' : 'pm_cafe';
+  }
   if (t === 'thai' || t === 'west' || rk === 'food') {
     if (st != null && st < 660) return 'breakfast';
     if (st != null && st < 930) return 'lunch';
@@ -5827,6 +5833,28 @@ function slotOfEntry(e, d) {
   if (/(숙소|체크인|체크아웃|출국|공항|도착|이동)/.test(nm)) return 'fixed';
   if (st != null && st < 660) return 'breakfast';
   return 'sight';
+}
+/* 🕚 v8.11.1 — 그 날 첫 식사(점심·저녁: thai/west · 시각 >= 11:00) "앞"에 있는 항목 key 집합
+   · 반환이 null 이면 그 날엔 점심·저녁 식사가 없다는 뜻 → 카페는 기존 11:30 기준 그대로
+   · 첫 식사 자체와 그 뒤의 카페는 집합에 없다 → 오후 카페 */
+function slotMealBefore(d, actList) {
+  const act = actList || (d ? entries(d).filter(function (x) { return !x.alt; }) : []);
+  let mealKey = '';
+  for (let i = 0; i < act.length; i++) {
+    const e = act[i];
+    if (!e || e.fix || e.alt) continue;
+    const sk0 = slotOfEntry(e, d, null);
+    if (sk0 !== 'lunch' && sk0 !== 'dinner') continue;
+    let st = eMin(e); if (st != null) st = st % 1440;
+    if (st != null && st >= 660) { mealKey = e.k; break; }
+  }
+  if (!mealKey) return null;
+  const pre = new Set();
+  for (let i = 0; i < act.length; i++) {
+    if (act[i] && act[i].k === mealKey) break;
+    if (act[i]) pre.add(act[i].k);
+  }
+  return pre;
 }
 function slotPickKeyOf(dn, sk, items) { return 's|' + dn + '|' + sk + '|' + items.map(function (x) { return x.k; }).sort().join('|'); }
 const LSSLOTPICK = 'bplan_slot_picks_v1';
@@ -5859,6 +5887,7 @@ function toggleSlotPick(dayN, pkey, key) {
 function dayNumInfo(d, listArg) {
   const list = listArg || entries(d);
   const actList = list.filter(e => !e.alt);
+  const preMeal = slotMealBefore(d, actList);   /* 🕚 v8.11.1 — 첫 식사 앞 카페 = 오전 카페 */
   const NUM = new Map(), FOLD = new Map();
   let ordN = 0;
   (function () {
@@ -5907,7 +5936,7 @@ function dayNumInfo(d, listArg) {
     if (!nfo) { nfo = {}; NUM.set(e, nfo); }
     const isC = isCand(e.k) || !!nfo.cand;
     const autoGid = nfo.cand ? String(nfo.gid || '') : '';
-    const sk = slotOfEntry(e, d);
+    const sk = slotOfEntry(e, d, preMeal);
     const slotLink = !!prevSk && prevSk === sk;      /* 같은 슬롯 레일 묶음이면 같은 번호 */
     let candLink = false;
     if (isC && prevCand && !(autoGid && prevAutoGid && autoGid !== prevAutoGid)) candLink = true;
@@ -5940,9 +5969,10 @@ function dayHTML(d) {
   const lastFormalK = formal.length ? formal[formal.length - 1].k : '';
   let slotN = 0, slotPrev = '', postTrail = '';
   /* 🧱 v8.11 — 왼쪽 카테고리 슬롯 레일: 비-alt 항목 순서 그대로, 인접한 같은 슬롯만 한 묶음으로 (기존 entries 순서 불변) */
+  const preMealShot = slotMealBefore(d, actList);   /* 🕚 v8.11.1 — 첫 식사 앞 카페 = 오전 카페 */
   const blocks = [];
   actList.forEach(function (e) {
-    const sk = slotOfEntry(e, d);
+    const sk = slotOfEntry(e, d, preMealShot);
     const last = blocks.length ? blocks[blocks.length - 1] : null;
     if (last && last.key === sk) last.items.push(e);
     else blocks.push({ key: sk, def: SLOT_DEF[sk] || SLOT_DEF.sight, items: [e] });
