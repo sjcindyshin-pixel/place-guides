@@ -137,6 +137,11 @@ html[data-palette="pink"][data-theme="light"]{
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);}
 html{overflow-x:clip;overflow-anchor:none;scroll-padding-top:calc(52px + var(--sat));}
+/* v9.1 — 오늘의 일정 `N개 중 선택` 배지 버튼 · 일정 탭 묶음으로 이동했을 때 1.2초 로즈 핑크 하이라이트 */
+button.jgrp{border:0;font-family:inherit;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.jgrp:active{filter:brightness(1.18)}
+.slotlbl.grp-jump{background:rgba(244,63,94,.20);box-shadow:inset 0 0 0 2px #f43f5e;transition:background .25s ease,box-shadow .25s ease}
+.sw.grp-jump .trow{background:linear-gradient(rgba(244,63,94,.16),rgba(244,63,94,.16)),var(--bg);box-shadow:inset 0 0 0 2px #f43f5e;transition:background .25s ease,box-shadow .25s ease}
 body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   font-size:15px;line-height:1.4;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;min-height:100dvh;}
 button{font-family:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit}
@@ -835,6 +840,13 @@ function catLabel(t) { return CAT_LABEL[t] || '장소'; }
 function catEmoji(t) { return CAT_EMOJI[t] || '📍'; }
 function bayName(k) { return (BAY_BY[k] && BAY_BY[k].n) || '방콕'; }
 function photoSrc(f) { f = String(f == null ? '' : f); if (/^https?:\/\//i.test(f)) return f; if (f.indexOf('photos/') === 0) return f; return '../bangkok/photos/' + encodeURIComponent(f); }
+/* 📷 v9.1 — 직접 추가(corrAdds) 카드 사진: 룽르엉 · 쌔우국수 (bangkok-karrot/photos/ 420px ≤45KB × 4장) */
+var CORR_PHOTO = {
+  'q:룽르엉(rungrueang)': ['photos/rungrueang_1.jpg', 'photos/rungrueang_2.jpg', 'photos/rungrueang_3.jpg', 'photos/rungrueang_4.jpg'],
+  'q:쌔우국수(zaewsoi49)': ['photos/zaew49_1.jpg', 'photos/zaew49_2.jpg', 'photos/zaew49_3.jpg', 'photos/zaew49_4.jpg'],
+  '룽르엉(rungrueang)': ['photos/rungrueang_1.jpg', 'photos/rungrueang_2.jpg', 'photos/rungrueang_3.jpg', 'photos/rungrueang_4.jpg'],
+  '쌔우국수(zaewsoi49)': ['photos/zaew49_1.jpg', 'photos/zaew49_2.jpg', 'photos/zaew49_3.jpg', 'photos/zaew49_4.jpg']
+};
 function hav(a, b) {
   if (!a || !b) return 9999;
   var rad = Math.PI / 180, dLa = (b[0] - a[0]) * rad, dLo = (b[1] - a[1]) * rad;
@@ -1184,6 +1196,8 @@ function corrItem(a) {
     info: 1, visited: false, why: src.feat || '', warn: '', tz: src.tz || '', rg: src.rg || 'etc', corr: 1, t: '99:99', key: src.key || a.key };
   if (a.pid && BYID[a.pid] && BYID[a.pid].star != null) it.star = BYID[a.pid].star;
   if (av) { if (av.t) it.t = av.t; if (av.visited) it.visited = true; }
+  var cph = (!p) ? (CORR_PHOTO[a.key] || CORR_PHOTO[pkn(a.name || '')] || null) : null;
+  if (cph) it.photos = cph.slice();
   return it;
 }
 function isOn(id) { return state.off.indexOf(id) < 0; }
@@ -2349,7 +2363,8 @@ function schedHTML() {
       var endStr = rng ? ('~' + rng.e) : '';
       if (!rng && !e.fix && startM != null && !/숙소|체크인|체크아웃|출국|도착/.test(String(o.name || ''))) { var dur = durOf(o); endStr = '~' + fmtClock(startM + dur); }
       var thumb = '';
-      if (p && p.photos && p.photos.length) thumb = '<img src="' + photoSrc(p.photos[0]) + '" alt="" loading="lazy" decoding="async">';
+      var tph = (p && p.photos && p.photos.length) ? p.photos : (o.photos || []);
+      if (tph.length) thumb = '<img src="' + photoSrc(tph[0]) + '" alt="" loading="lazy" decoding="async">';
       else thumb = '<div class="ph">' + (o.icon || (p ? catEmoji(p.t) : '🏠')) + '</div>';
       var ck = o.catk || (p ? p.t : '');
       var areaTxt = (p && p.area) || o.area || o.ab || (e.fix ? o.area : '');
@@ -2431,7 +2446,8 @@ function todayHTML() {
     var tMain = rng ? rng.s : tStr;
     var endStr = rng ? ('~' + rng.e) : '';
     if (!rng && !e.fix && startM != null && !/숙소|체크인|체크아웃|출국|도착/.test(String(o.name || ''))) { endStr = '~' + fmtClock(startM + durOf(o)); }
-    var thumb = (p && p.photos && p.photos.length) ? '<img src="' + photoSrc(p.photos[0]) + '" alt="" loading="lazy" decoding="async">' : '<div class="ph">' + (o.icon || (p ? catEmoji(p.t) : '🏠')) + '</div>';
+    var tph = (p && p.photos && p.photos.length) ? p.photos : (o.photos || []);
+    var thumb = tph.length ? '<img src="' + photoSrc(tph[0]) + '" alt="" loading="lazy" decoding="async">' : '<div class="ph">' + (o.icon || (p ? catEmoji(p.t) : '🏠')) + '</div>';
     var ck = o.catk || (p ? p.t : '');
     var areaTxt = (p && p.area) || o.area || o.ab || '';
     var cst = Number(o.cost) || (p ? (priceAmt(p) || 0) : 0);
@@ -2445,7 +2461,7 @@ function todayHTML() {
     h += '<div class="tbody"><div class="tname">' + esc(o.name || '') + '</div>';
     h += '<div class="tmeta">' + (ck && ck !== 'etc' ? '<span class="pillc cat">' + catLabel(ck) + '</span>' : '') +
       (areaTxt ? '<span>' + esc(areaTxt) + '</span>' : '') + (p && p.vint ? '<span class="pillc opt">빈티지·편집샵</span>' : '') +
-      (b.isOpt ? '<span class="pillc opt">' + b.items.length + '개 중 선택</span>' : '') + '</div>';
+      (b.isOpt ? '<button type="button" class="pillc opt jgrp" data-act="jumpgrp" data-day="' + d.n + '" data-slot="' + esc(b.key) + '" data-firstk="' + esc(b.items[0].k) + '" aria-label="' + esc(b.def.n + ' ' + b.items.length + '개 중 선택 · 일정 탭에서 후보 보기') + '">' + b.items.length + '개 중 선택</button>' : '') + '</div>';
     h += '<div class="tcost">' + priceStr + '</div></div>';
     h += '</div>';
   });
@@ -3663,6 +3679,34 @@ document.addEventListener('click', function (ev) {
   var k = el.getAttribute('data-k') || '';
   var day = Number(el.getAttribute('data-day')) || 0;
   if (act === 'tab') { switchTab(el.getAttribute('data-tab')); return; }
+  /* v9.1 — 오늘의 일정 `N개 중 선택` → 일정 탭 같은 날짜로 전환 + 해당 묶음(섹션 라벨·첫 카드)으로 스크롤 + 1.2초 로즈 핑크 하이라이트 */
+  if (act === 'jumpgrp') {
+    ev.stopPropagation();
+    var jd = Number(el.getAttribute('data-day')) || UI.day;
+    var jfk = el.getAttribute('data-firstk') || '';
+    var jslot = el.getAttribute('data-slot') || '';
+    UI.tab = 'sched'; UI.searchOpen = false; UI.q = ''; UI.cat = 'all'; UI.zones = [];
+    UI.day = jd; saveUI();
+    scrollTop0(); renderAll();
+    setTimeout(function () {
+      var tgt = null, ji;
+      if (jfk) { var trs = document.querySelectorAll('#view .trow[data-k]'); for (ji = 0; ji < trs.length; ji++) { if (trs[ji].getAttribute('data-k') === jfk) { tgt = trs[ji]; break; } } }
+      if (!tgt && jslot) { var lbs = document.querySelectorAll('#view .slotlbl'); for (ji = 0; ji < lbs.length; ji++) { if (lbs[ji].getAttribute('data-slot') === jslot) { tgt = lbs[ji]; break; } } }
+      if (!tgt) return;
+      var wrp = (tgt.closest && tgt.closest('.sw')) || tgt;
+      var lbl = null; var all = document.querySelectorAll('#view .slotlbl');
+      for (ji = 0; ji < all.length; ji++) { if (all[ji].compareDocumentPosition(wrp) & 4) lbl = all[ji]; else break; }
+      var sc = lbl || tgt;
+      try { sc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e0) { try { sc.scrollIntoView(); } catch (e1) {} }
+      if (lbl) lbl.classList.add('grp-jump');
+      if (wrp && wrp.classList) wrp.classList.add('grp-jump');
+      setTimeout(function () {
+        if (lbl) lbl.classList.remove('grp-jump');
+        if (wrp && wrp.classList) wrp.classList.remove('grp-jump');
+      }, 1200);
+    }, 60);
+    return;
+  }
   if (act === 'mapmode') { UI.mapMode = el.getAttribute('data-mode') === 'route' ? 'route' : 'all'; MAP.pick = ''; saveUI(); renderView(); return; }
   if (act === 'cfzone') { var czb = el.getAttribute('data-bay'); var czi = CF.zones.indexOf(czb); if (czi >= 0) CF.zones.splice(czi, 1); else CF.zones.push(czb); saveCF(); MAP.pick = ''; renderHeader(); renderView(); return; }
   if (act === 'cfvibe') { var czv = el.getAttribute('data-vibe'); var czj = CF.vibes.indexOf(czv); if (czj >= 0) CF.vibes.splice(czj, 1); else CF.vibes.push(czv); saveCF(); MAP.pick = ''; renderView(); return; }

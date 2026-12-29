@@ -2030,6 +2030,8 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
                       효율 동선 올드타운·송왓 = 송왓·탈랏노이 포함 · 오후 구경·쇼핑 자리 빈티지 최우선 · 다른 추천 순환 ·
                       롱롯 검색 별칭 · 3일차 실제 시각(CORR_ACTUAL) 3곳
    2026-12-29 v8.12.1 — 4일차 카페 아마존 수쿰빗 39 소이 15 실제 도착 시각 11:36 (CORR_ACTUAL · isAct는 12:00 floor 미클램프)
+   2026-12-29 v8.13 — 🍜 룽르엉 · 쌔우국수 실제 사진 4장씩(PK_PHOTO → 직접 추가 corrAdds 카드 캐러셀 연결) ·
+                      카드 하단 [선택]·[후보] 버튼 제거 · 후보 묶음(2장 이상) 카드 맨 오른쪽 [여기로 결정!] (형제 모두 × 빼기처럼 정리 · 실행취소 1탭)
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -2058,8 +2060,11 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 .fxrow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;min-width:0}
 .fxrow .nm,.fxrow a.nm{flex:1 1 auto;min-width:0;margin:0}
 /* v8.12 — '이걸로 확정' 버튼·형제 디밍 제거 (N개 중 고르기 팁·레일 그라데이션은 유지) */
-.ent.pickgrp .acts{flex-wrap:wrap;row-gap:4px}
-.ent.pickgrp .acts .actsR{flex:1 1 auto;flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
+.ent.pickgrp .acts,.ent.decgrp .acts{flex-wrap:wrap;row-gap:4px}
+.ent.pickgrp .acts .actsR,.ent.decgrp .acts .actsR{flex:1 1 auto;flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
+/* 🟠 v8.13 (#60554) — [여기로 결정!] 코랄 강조 버튼 (같은 후보 묶음 2장 이상 카드 맨 오른쪽) */
+.ent .acts .decbtn{flex:0 0 auto;border:1px solid #e86f5a;background:#e86f5a;color:#fff;padding:0 9px;border-radius:10px;box-shadow:0 1px 3px rgba(232,111,90,.30);-webkit-tap-highlight-color:transparent}
+.ent .acts .decbtn:active{background:#d95f4b;border-color:#d95f4b}
 </style>
 <script>
 /* 🔠 글자 크기 — 첫 화면을 그리기 전에 저장된 배율을 먼저 적용해 깜빡임을 막는다 */
@@ -4663,15 +4668,16 @@ function entryHTML(e, d, mv, ord, ordOpt, prevGroup, dispNum, pkOpt) {
     ? '<button type="button" class="swapb" data-swap="' + esc(SWAP_ALIAS[e.k] || e.k) + '" data-swapkey="' + esc(e.k) + '" data-swapday="' + d.n +
       '" aria-label="' + esc((o.name || '일정') + ' 다른 추천으로 바꾸기') + '">↻ 다른 추천</button>'
     : '';
-  /* v8.9.9 (#58244) — 후보 지정 토글 (정식 카드 하단 액션 줄 · 누르면 노란 음영 #58308) */
-  const candBtn = (!past && !e.fix)
-    ? '<button type="button" class="candtog' + (candOn0 ? ' on' : '') + '" data-candtog="' + esc(e.k) + '" data-candtogday="' + d.n + '" aria-pressed="' + (candOn0 ? 'true' : 'false') + '" aria-label="' + esc((o.name || '일정') + (candOn0 ? ' 후보 해제' : ' 후보로 지정')) + '">' + (candOn0 ? '후보 해제' : '후보') + '</button>'
+  /* 🟠 v8.13 (#60554) — 카드 하단 액션 줄에서 [선택]·[후보] 버튼 제거(cands 데이터·번호 로직은 그대로) ·
+     같은 후보 묶음(2장 이상) 카드는 맨 오른쪽에 [여기로 결정!] (같은 묶음 형제를 × 빼기처럼 정리) */
+  const decN = (pkOpt && pkOpt.decide) || 0;
+  const decideBtn = (!e.fix && decN >= 2)
+    ? '<button type="button" class="decbtn" data-decide="' + esc(e.k) + '" data-decideday="' + d.n + '" aria-label="' + esc((o.name || '일정') + '으로 결정 · 같은 묶음 ' + (decN - 1) + '곳 빼기') + '">여기로 결정!</button>'
     : '';
-  /* 🧱 v8.12 — '이걸로 확정' 버튼 제거: N개 중 고르기 팁·왼쪽 레일만 남기고 카드 액션은 [선택] [후보] [↻ 다른 추천] [× 빼기] 그대로 */
   const pickBtn = '';
   /* v8.9.9 (#58297) — ≡ 드래그 핸들 삭제: 장소명 줄 오른쪽에 ▲ ▼ 두 갈래 탭 이동 (28×28) 만 남긴다 */
   const mvPair = past ? '' : mvPairHTML(e, d, mv, false, 'pnmv');
-  return '<div class="ent' + (e.alt ? ' alt' : '') + (hasBr ? ' hasbr' : '') + (ordOpt ? ' cand' : '') + (candOn0 ? ' candmk' : '') + (pkOpt && pkOpt.isPick ? ' pickgrp' : '') + '" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-kind="' + esc(e.kind) + '"' +
+  return '<div class="ent' + (e.alt ? ' alt' : '') + (hasBr ? ' hasbr' : '') + (ordOpt ? ' cand' : '') + (candOn0 ? ' candmk' : '') + (pkOpt && pkOpt.isPick ? ' pickgrp' : '') + (decN >= 2 ? ' decgrp' : '') + '" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-kind="' + esc(e.kind) + '"' +
     ' data-eid="' + esc(o.id) + '"' + (e.kind === 'copied' ? ' data-addid="' + esc(e.addId) + '"' : '') +
     ((e.kind === 'custom' || e.kind === 'corr') ? ' data-cid="' + esc(e.cid || e.corrId) + '"' : '') + (e.alt ? ' data-altcard="1"' : '') + '>' +
     '<div class="bd">' + visitedBadge(e) +
@@ -4687,9 +4693,8 @@ function entryHTML(e, d, mv, ord, ordOpt, prevGroup, dispNum, pkOpt) {
     spaEntryBookRowHTML(o) +
     (visNote ? '<div class="vnote">' + esc(visNote) + '</div>' : '') +
     '<div class="acts' + (past ? ' past' : '') + (ordOpt ? ' cand' : '') + '">' +
-    (past ? '<span class="actsR">' + pickBtn + rm + '</span>' : (hasBr ? dayBranchBtnHTML(e, d) : '') + '<span class="actsR">' +
-      pickBtn + (ordOpt ? '<button type="button" class="ordsel" data-candsel="' + esc(e.k) + '" data-candday="' + d.n + '" aria-label="' + esc(o.name + ' 이곳 선택 · 다른 후보 접기') + '">선택</button>' : '') +
-      candBtn + swapBtn + rm + '</span>') + '</div>' +
+    (past ? '<span class="actsR">' + pickBtn + rm + decideBtn + '</span>' : (hasBr ? dayBranchBtnHTML(e, d) : '') + '<span class="actsR">' +
+      pickBtn + swapBtn + rm + decideBtn + '</span>') + '</div>' +
     (past ? '' : dayBranchListHTML(e, d, ordOpt)) +
     '</div>' +
     '</div>';
@@ -5773,6 +5778,40 @@ function candSelect(dayN, key) {
     } catch (err) {}
   }, 30);
 }
+/* 🟠 v8.13 (#60554) — [여기로 결정!] 같은 후보 묶음(같은 표시 번호 · 2장 이상)의 다른 카드를
+   `× 빼기`와 똑같이 일정에서 뺀다(원래 일정 → state.off · corrAdds → corrAdds 제거 · 실행취소 1탭) */
+function decideGroup(dayN, key) {
+  const d = DAYBY[Number(dayN)]; if (!d) return false;
+  const list = entries(d);
+  const act = list.filter(function (e) { return !e.alt; });
+  const me = act.filter(function (e) { return e.k === key; })[0];
+  if (!me || me.fix) return false;
+  const NUM = dayNumInfo(d, list).NUM;
+  const myNum = (NUM.get(me) || {}).num;
+  if (!myNum) return false;
+  const others = act.filter(function (e) { return !e.fix && e !== me && (NUM.get(e) || {}).num === myNum; });
+  if (!others.length) return false;
+  const snap = snapState();
+  let anyCustom = false;
+  others.forEach(function (e) {
+    if (e.kind === 'custom') {
+      const ca = state.custom.filter(function (a) { return a.cid === e.cid; })[0];
+      if (ca) delete state.alts['c:' + ca.k];
+      state.custom = state.custom.filter(function (a) { return a.cid !== e.cid; });
+      anyCustom = true;
+    } else {
+      removePlacement(e);
+    }
+  });
+  if (anyCustom) saveCustom();
+  saveCorr();
+  save(); renderKeepScroll();
+  const full = String((me.o && me.o.name) || key);
+  const mm = full.match(/\(([^)]+)\)/);
+  const nm = (mm && /[가-힣]/.test(mm[1]) && mm[1].length <= 16) ? mm[1].trim() : full.split(' (')[0].trim();
+  toastUndo(others.length + '곳 정리 · ' + nm + '으로 결정!', function () { restoreState(snap); });
+  return true;
+}
 /* 🔀 v8.9.3 후보 묶음 안에서 자리만 바꾸기 — 다른 후보를 접지 않고 순서만 재배치 (실행취소 가능) */
 function candMoveTo(dayN, key, toIdx) {
   const d = DAYBY[Number(dayN)]; if (!d) return false;
@@ -5960,6 +5999,9 @@ function dayHTML(d) {
   const mvFirst = mvIdx.length ? mvIdx[0] : -1, mvLast = mvIdx.length ? mvIdx[mvIdx.length - 1] : -1;
   /* 🔢 v8.10.0 — 번호 계산은 dayNumInfo(d) 로 공용화 (내 일정 카드 · 전체 보기 · 옮길 순서 시트가 같은 표시 번호를 쓴다) */
   const NINFO = dayNumInfo(d, list), NUM = NINFO.NUM, FOLD = NINFO.FOLD;
+  /* 🟠 v8.13 (#60554) — 후보 묶음(같은 표시 번호) 크기: 2장 이상인 묶음 카드에만 [여기로 결정!] 버튼 */
+  const DECN = {};
+  actList.forEach(function (e) { if (e.fix) return; const nf0 = NUM.get(e) || {}; if (nf0.num) DECN[nf0.num] = (DECN[nf0.num] || 0) + 1; });
   /* ➕ 정식 일정 카드(고정 일정·보류·접힌 후보 제외) 사이마다 1줄 슬림 + 골라넣기 — 첫 카드 위·마지막 카드 아래 */
   const formal = actList.filter(e => !e.fix && !(NUM.get(e) && NUM.get(e).fold));
   const lastFormalK = formal.length ? formal[formal.length - 1].k : '';
@@ -5993,7 +6035,7 @@ function dayHTML(d) {
       }
       const fold = FOLD.get(e);
       const card = entryHTML(e, d, { up: i !== mvFirst, dn: i !== mvLast }, ord, ordOpt, nfo.prevGroup || null, nfo.num || 0,
-        isPick ? { isPick: true } : null);
+        { isPick: isPick, decide: DECN[nfo.num] || 0 });
       /* ➕ v8.11 — 검색 버튼은 묶음 첫 카드 위 한 번만 (같은 묶음 카드 사이에는 넣지 않아 레일 묶음이 끊기지 않는다) */
       if (slotPre && !pre0) pre0 = slotPre;
       inner += card + (fold ? candFoldHTML(fold) : '');
@@ -7243,6 +7285,9 @@ const PK_PHOTO = {
   'horseunit': 'shop_horse_unit_1.jpg shop_horse_unit_2.jpg shop_horse_unit_3.jpg shop_horse_unit_4.jpg',
   'dumdumvintage': 'shop_dumdum_vintage_1.jpg shop_dumdum_vintage_2.jpg shop_dumdum_vintage_3.jpg shop_dumdum_vintage_4.jpg',
   'wedidn\'tlandonthemoonsince1987bkk': 'bar_moon1987_1.jpg bar_moon1987_2.jpg bar_moon1987_3.jpg bar_moon1987_4.jpg',
+  /* 🍜 v8.13 — 4일차 직접 추가(corrAdds) 국수집 2곳: 룽르엉 · 쌔우국수 (Google Maps 실제 매장·국수 사진 4장씩) */
+  '룽르엉(rungrueang)': 'rungrueang_1.jpg rungrueang_2.jpg rungrueang_3.jpg rungrueang_4.jpg',
+  '쌔우국수(zaewsoi49)': 'zaew49_1.jpg zaew49_2.jpg zaew49_3.jpg zaew49_4.jpg',
 };
 
 /* ✨ 신규 피클 추천 12곳 (2026-12-28 · new-pickle-recs.json · 저장 목록과 중복 0건) — `피클 추천` 배너에는 isNewRec=true 인 이 12곳만 나온다
@@ -7364,6 +7409,15 @@ function pickRecOf(o) {
     return { key: r ? r.key : pkn(o.name), name: o.name || (r && r.name) || '', t: (o.catk || (r && r.t) || ''), rate: String(o.rating != null && o.rating !== '' ? o.rating : ((r && r.rate) || o.rate || '')),
       photos: [gph], area: o.area || o.ab || (r && r.area) || '', hours: o.hours || (r && r.hours) || '', map: o.map || (r && r.map) || '', ll: o.ll || (r && r.ll) || null,
       book: (r && r.book) || '', bookL: (r && r.bookL) || '' };
+  }
+  /* 📷 v8.13 — 직접 추가(corrAdds) 카드도 PK_PHOTO 에 저장 사진이 있으면 그 사진 세트를 캐러셀에 그대로 쓴다 (룽르엉 · 쌔우국수) */
+  if (!r) {
+    const sph = PK_PHOTO[pkn(o.name)];
+    if (sph) {
+      return { key: pkn(o.name), name: o.name || '', t: (o.catk || ''), rate: pkRate(o.rate),
+        photos: sph.split(' '), area: o.area || o.ab || '', hours: o.hours || '', map: o.map || '', ll: o.ll || null,
+        book: o.book || '', bookL: o.bookL || '' };
+    }
   }
   return r || null;
 }
@@ -13231,6 +13285,9 @@ document.addEventListener('click', e => {
     if (wasSheet) openJumpSheet(d0, k0);      /* 시트가 열려 있으면 그대로 두고 토글 문구만 바꾼다 */
     return;
   }
+  /* 🟠 v8.13 (#60554) — [여기로 결정!] 같은 후보 묶음 형제 모두 빼기 */
+  const dcd = e.target.closest ? e.target.closest('[data-decide]') : null;
+  if (dcd) { e.preventDefault(); e.stopPropagation(); decideGroup(Number(dcd.getAttribute('data-decideday')), dcd.getAttribute('data-decide')); return; }
   const csel = e.target.closest ? e.target.closest('[data-candsel]') : null;
   if (csel) { e.preventDefault(); e.stopPropagation(); candSelect(Number(csel.getAttribute('data-candday')), csel.getAttribute('data-candsel')); return; }
   const jsel = e.target.closest ? e.target.closest('[data-jumpsel]') : null;
