@@ -629,7 +629,8 @@ html[data-theme="light"] .rsdepart,html[data-theme="light"] .rsmove{border-color
 .gsph span{display:flex;flex-direction:column;align-items:center;gap:6px}
 .gsph small{font-size:12.5px;font-weight:700;color:var(--accent)}
 .gsacts{flex-wrap:wrap}
-.gsacts .rsadd{flex:1 1 40%}
+.gsacts .rsadd{flex:1 1 0;min-width:0;padding:0 5px;font-size:12.5px}
+.gsacts.gs4 .rsadd{flex:1 1 40%}
 .gsprice{font-size:13px;font-weight:700;color:var(--text2);font-family:"Pretendard Variable",Pretendard,sans-serif}
 .gsmsg{padding:24px 4px;text-align:center;color:var(--text2);font-size:13.5px;font-weight:600}
 .gsdp{margin:0 0 12px}
@@ -3169,7 +3170,7 @@ function googleCardHTML(pl, i) {
     '<span class="rsopen' + (open ? '' : ' closed') + '">' + (open ? '영업중' : '영업종료') + '</span>' +
     '<span class="rsdot">·</span><span>' + esc(catLabel(catk)) + (p.area ? ' · ' + esc(p.area) : '') + '</span></div>';
   h += '<div class="rsmeta rsmeta2"><span class="rsprice gsprice">가격 미정</span><span class="rsdot">·</span><span>' + dt.d + '</span>' + (hrs ? '<span class="rsdot">·</span><span>' + esc(hrs) + '</span>' : '') + '</div>';
-  h += '<div class="rsacts gsacts">';
+  h += '<div class="rsacts gsacts' + ((GS.ctx && GS.ctx.kind === 'swap') ? ' gs4' : '') + '">';
   h += '<button type="button" class="rsadd" data-act="gsadd" data-idx="' + i + '">+ 일정에 추가</button>';
   if (GS.ctx && GS.ctx.kind === 'swap') h += '<button type="button" class="rsadd next" data-act="gsswap" data-idx="' + i + '">이걸로 교체</button>';
   h += '<a class="rsadd ghost" href="' + esc(p.map) + '" target="_blank" rel="noopener noreferrer">구글 지도 ↗</a>';
