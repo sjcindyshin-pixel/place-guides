@@ -225,7 +225,7 @@ main.tab-sched{padding-bottom:calc(196px + var(--sab))}
   border:1px solid var(--nav-line);box-shadow:var(--shadow)}
 .nbtn{flex:1;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:24px;color:var(--text2)}
 .nbtn svg{width:22px;height:22px}
-.nbtn span{font-size:11px;font-weight:700;letter-spacing:-0.01em}
+.nbtn span{font-size:11px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap}
 .nbtn.on{background:var(--nav-active);color:var(--accent)}
 .nbtn.on svg{stroke-width:2.2}
 
@@ -484,6 +484,53 @@ html[data-theme="light"] .mpick-btn.grab{color:#067a40}
 .rsadd{height:28px;padding:0 10px;border-radius:8px;background:var(--accent);color:var(--accent-text);font-size:12px;font-weight:800;white-space:nowrap}
 .rsadd.ghost{background:var(--chip);color:var(--text)}
 .rsadd.next{background:var(--accent-soft);color:var(--accent)}
+/* v6: 동네 추천 칩 + 큰 사진 카드 (동선 추천) */
+.rhead2 h2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhead2 h2.h2-sm{font-size:16.5px}
+.rhead2 .seg{flex:none}
+.hoods{display:flex;gap:6px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}
+.hoods::-webkit-scrollbar{display:none}
+.hood{flex:none;height:30px;padding:0 12px;border-radius:999px;background:var(--chip);color:var(--chip-tx);font-size:12.5px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center}
+.hood.on{background:var(--accent);color:var(--accent-text);font-weight:800}
+.rsstop{display:block;padding:0;border-bottom:0}
+.rscard{margin:0 16px 0;padding:8px 8px 10px;border-radius:18px;background:var(--surf);border:1px solid var(--line)}
+.rshero{position:relative;width:100%;height:180px;border-radius:14px;overflow:hidden;background:var(--thumbbg);cursor:pointer}
+.rsgal{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rsgal::-webkit-scrollbar{display:none}
+.rsgi{flex:0 0 100%;height:100%;scroll-snap-align:center}
+.rsgi img{width:100%;height:100%;object-fit:cover;display:block}
+.rshero-ph{display:flex;align-items:center;justify-content:center;height:100%;font-size:56px;opacity:.5}
+.rsphoto-n{position:absolute;right:10px;top:10px;height:24px;padding:0 8px;border-radius:999px;background:rgba(11,11,13,.62);color:#fff;font-family:"DM Sans",sans-serif;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;pointer-events:none}
+.rsbadge{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 11px 0 4px;border-radius:999px;background:var(--accent);color:var(--accent-text);font-size:12.5px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none}
+.rsbadge .rsnum{width:20px;height:20px;border-radius:50%;background:var(--accent-text);color:var(--accent);font-family:"DM Sans",sans-serif;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin:0}
+.rsbadge .rsrole{display:inline;height:auto;padding:0;margin:0;border-radius:0;background:none;color:inherit;font-size:12.5px;font-weight:800}
+.rsbadge .rsrole::before{content:"·";margin-right:4px;opacity:.75}
+.rsbody{padding:10px 6px 0}
+.rsname{font-size:19px;font-weight:800;line-height:1.28;letter-spacing:-0.025em;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rsmeta{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:5px;font-size:13px;font-weight:600;color:var(--text2);white-space:normal;overflow:visible}
+.rsdot{opacity:.55}
+.rsrate{color:var(--text);font-weight:800;font-family:"DM Sans","Pretendard Variable",sans-serif}
+.rsopen{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:#22c55e}
+.rsopen::before{content:"";width:6px;height:6px;border-radius:50%;background:#22c55e;display:inline-block}
+.rsopen.closed{color:var(--text2)}
+.rsopen.closed::before{background:currentColor}
+html[data-theme="light"] .rsopen{color:#15803d}
+html[data-theme="light"] .rsopen::before{background:#16a34a}
+html[data-theme="light"] .rsopen.closed::before{background:currentColor}
+.rsmeta2{margin-top:3px}
+.rsprice{font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;font-size:15px;letter-spacing:-0.02em;color:var(--accent);white-space:nowrap}
+html[data-theme="light"] .rsprice{color:#A84467}
+.rsprice .won{font-weight:600;font-size:.84em;opacity:.9}
+.rsacts{display:flex;gap:6px;margin-top:10px}
+.rsadd{flex:1.25;height:42px;padding:0 8px;border-radius:12px;background:var(--accent);color:var(--accent-text);font-size:13.5px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.rsadd.next{flex:1.1;background:var(--accent-soft);color:var(--accent)}
+.rsadd.ghost{flex:.78;background:var(--chip);color:var(--text)}
+.rsmove{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;font-size:12.5px;font-weight:700;color:var(--text2)}
+/* v6: 일정 탭 하단 — 어디 갈까? 검색 + 동네 칩 */
+.whereto{margin:14px 16px 0;padding:10px;border-radius:16px;background:var(--surf);border:1px solid var(--line)}
+.wt-search{display:flex;align-items:center;gap:8px;width:100%;height:44px;padding:0 12px;border-radius:12px;background:var(--chip);color:var(--text2);font-size:14px;font-weight:600;text-align:left}
+.wt-search svg{flex:none}
+.whereto .hoods{padding:10px 10px 0;margin:0 -10px}
 
 /* settle tab */
 .stwrap{padding:6px 16px 0}
@@ -1505,7 +1552,7 @@ function addPlaceToDay(p, day, opt) {
 
 // ---------- UI state / theme / geo ----------
 var UI_KEY = 'karrot_ui_v1', THEME_KEY = 'karrot_theme', GEO_KEY = 'karrot_geo_v1';
-var UI = { tab: 'home', cat: 'all', exAmazon: false, exMall: false, openOnly: false, zones: [], vibes: [], q: '', day: todayDay(), routeMode: 'now', mapMode: 'all', searchOpen: false };
+var UI = { tab: 'home', cat: 'all', exAmazon: false, exMall: false, openOnly: false, zones: [], vibes: [], q: '', day: todayDay(), routeMode: 'now', mapMode: 'all', searchOpen: false, hood: '' };
 try {
   var _u = JSON.parse(localStorage.getItem(UI_KEY) || '{}');
   if (_u && typeof _u === 'object') {
@@ -1616,7 +1663,7 @@ var NAV = [
   { k: 'home', n: '홈', svg: SVG.home },
   { k: 'sched', n: '일정', svg: SVG.sched },
   { k: 'map', n: '지도', svg: SVG.map },
-  { k: 'route', n: '동선', svg: SVG.route },
+  { k: 'route', n: '동선 추천', svg: SVG.route },
   { k: 'settle', n: '정산', svg: SVG.settle }
 ];
 
@@ -2117,6 +2164,7 @@ function schedHTML() {
   });
   if (!list.length) h += '<div class="empty">이 날은 비어 있어요 · 아래 + 추가로 장소를 넣어 보세요</div>';
   h += '</div>';
+  h += wheretoHTML();
   return h;
 }
 function placeOfEntry(o) {
@@ -2217,6 +2265,7 @@ function buildCourse() {
 }
 /* ↻ 다른 추천: 이 슬롯의 다음 영업/후보 장소로 순환 교체 (다른 슬롯·오늘 일정에 이미 있는 곳 제외) · 이동시간·거리 즉시 재계산 */
 function routeNext(roleK) {
+  if (curHood()) return hoodNext(roleK);
   var day = UI.day, d = DAYBY[day]; if (!d) return false;
   var c = buildCourse();
   var idx = -1; c.stops.forEach(function (s, i) { if (s.role.k === roleK) idx = i; });
@@ -2238,30 +2287,216 @@ function routeNext(roleK) {
   toast(cur.role.n + ' 다른 추천 · ' + nx.name);
   return true;
 }
+// ---------- 동네별 동선 추천 (어디 갈까?) ----------
+var HOODS = [
+  { k: 'oldtown', n: '올드타운', areas: ['올드타운'], near: ['송왓', '짜오프라야', '리버사이드', '카오산', '차이나타운', '아이콘시암'] },
+  { k: 'ari', n: '아리', areas: ['아리'], near: ['짜뚜짝', '라차다', '방켄', '라차테위'] },
+  { k: 'songwat', n: '송왓', areas: ['송왓'], near: ['짜오프라야', '아이콘시암', '리버사이드', '올드타운'] },
+  { k: 'thonglor', n: '통로', areas: ['통로'], near: ['에까마이', '프롬퐁', '라마4', '아속'] },
+  { k: 'phromphong', n: '프롬퐁', areas: ['프롬퐁'], near: ['통로', '아속', '라마4', '에까마이'] },
+  { k: 'ekamai', n: '에까마이', areas: ['에까마이'], near: ['통로', '프롬퐁', '라마4', '온넛'] },
+  { k: 'silom', n: '실롬', areas: ['실롬'], near: ['사톤', '룸피니', '시암', '치들롬'] },
+  { k: 'sathorn', n: '사톤', areas: ['사톤'], near: ['실롬', '룸피니', '리버사이드', '시암'] },
+  { k: 'siam', n: '시암·룸피니', areas: ['시암', '룸피니'], near: ['라차테위', '치들롬', '실롬', '사톤'] },
+  { k: 'riverside', n: '리버사이드', areas: ['리버사이드'], near: ['아이콘시암', '짜오프라야', '송왓', '사톤'] },
+  { k: 'chatuchak', n: '짜뚜짝', areas: ['짜뚜짝'], near: ['아리', '라차다', '방켄'] }
+];
+var HOOD_BY = {}; HOODS.forEach(function (h) { HOOD_BY[h.k] = h; });
+var HOOD_NEAR_KM = 3.0;
+/* 아침 → 점심 → 카페 → 구경/쇼핑 → 저녁 → 마사지 → 바 */
+var HOOD_ROLES = [
+  { k: 'morning', n: '아침', types: ['cafe', 'west'], at: 9 * 60, dur: 60 },
+  { k: 'lunch', n: '점심', types: ['thai', 'west'], at: 11 * 60 + 30, dur: 60 },
+  { k: 'cafe', n: '카페', types: ['cafe', 'amazon'], at: 14 * 60, dur: 75 },
+  { k: 'sight', n: '구경·쇼핑', types: ['shop', 'sight'], at: 15 * 60 + 30, dur: 60 },
+  { k: 'dinner', n: '저녁', types: ['thai', 'west'], at: 18 * 60, dur: 75 },
+  { k: 'spa', n: '마사지', types: ['spa'], at: 19 * 60 + 30, dur: 90 },
+  { k: 'night', n: '바', types: ['bar'], at: 21 * 60 + 15, dur: 90 }
+];
+function curHood() { return (UI.hood && HOOD_BY[UI.hood]) ? HOOD_BY[UI.hood] : null; }
+function hoodPickKey(day, hoodK, roleK) { return 'h|' + day + '|' + hoodK + '|' + roleK; }
+function hoodRolesNow(min) {
+  if (min < 11 * 60 + 30) return HOOD_ROLES.slice();
+  if (min < 14 * 60) return HOOD_ROLES.slice(1);
+  if (min < 15 * 60 + 30) return HOOD_ROLES.slice(2);
+  if (min < 18 * 60) return HOOD_ROLES.slice(3);
+  if (min < 19 * 60 + 30) return HOOD_ROLES.slice(4);
+  if (min < 21 * 60 + 15) return HOOD_ROLES.slice(5);
+  return [HOOD_ROLES[6]];
+}
+function hoodCenter(hood) {
+  var la = 0, lo = 0, n = 0;
+  PL.forEach(function (p) { if (p.ll && hood.areas.indexOf(p.area) >= 0) { la += p.ll[0]; lo += p.ll[1]; n++; } });
+  return n ? [la / n, lo / n] : anchorLL();
+}
+function hoodPool(role, dow, at, used, hood, cen) {
+  var out = [];
+  PL.forEach(function (p) {
+    if (role.types.indexOf(p.t) < 0) return;
+    if (p.visited || !p.ll || !p.map) return;
+    if (p.bs === 'CLOSED_PERMANENTLY' || p.bs === 'CLOSED_TEMPORARILY') return;
+    if (used.has(p.key) || used.has(pkn(p.name))) return;
+    if (/지역\s*핀|교통\s*거점|복귀해|불꽃놀이/.test(String(p.feat || '') + ' ' + String(p.price || ''))) return;
+    if (/휴무\s*표기|방문\s*전\s*확인|폐업/.test(String(p.hours || ''))) return;
+    if (closedOn(p, dow) || !openAt(p, dow, at)) return;
+    if (hood.areas.indexOf(p.area) >= 0) { out.push(p); return; }
+    if (hood.near.indexOf(p.area) < 0) return;
+    if (hav(cen, p.ll) > HOOD_NEAR_KM) return;   /* 빈 슬롯 fallback: 동네 중심에서 아주 가까운 인접 지역만 */
+    out.push(p);
+  });
+  return out;
+}
+function hoodCandInfo(role, dow, at, used, hood, sortLL) {
+  var cen = hoodCenter(hood);
+  var order = {}; hood.areas.forEach(function (a, i) { order[a] = i; });
+  var by = function (a, b) { return courseScore(sortLL, a) - courseScore(sortLL, b); };
+  var prim = [], near = [];
+  hoodPool(role, dow, at, used, hood, cen).forEach(function (p) {
+    if (hood.areas.indexOf(p.area) >= 0) prim.push(p); else near.push(p);
+  });
+  prim.sort(by); near.sort(by);
+  return { prim: prim, near: near };
+}
+function buildHoodCourse(hood) {
+  var day = UI.day, d = DAYBY[day] || DAYBY[1], dow = d.dow;
+  var now = bkkNow();
+  var isAll = UI.routeMode === 'all' || day !== todayDay();
+  var roles = isAll ? HOOD_ROLES.slice() : hoodRolesNow(now.min);
+  var used = courseBlockSet(d);
+  var prevLL = anchorLL();
+  var curAt = isAll ? 0 : (now.min + 15);
+  var stops = [], totalMin = 0, totalKm = 0;
+  roles.forEach(function (role) {
+    var at = Math.max(role.at, curAt);
+    var ci = hoodCandInfo(role, dow, at, used, hood, prevLL);
+    var list = ci.prim.length ? ci.prim : ci.near;
+    var want = ROUTE_PICK[hoodPickKey(day, hood.k, role.k)] || '';
+    var p = null;
+    if (want) {
+      for (var w = 0; w < list.length; w++) { if (list[w].key === want) { p = list[w]; break; } }
+      if (!p) { for (var w2 = 0; w2 < ci.near.length; w2++) { if (ci.near[w2].key === want) { p = ci.near[w2]; break; } } }
+    }
+    if (!p) p = list[0];
+    if (!p) return;
+    var km = hav(prevLL, p.ll);
+    var mvMin = km < 0.35 ? 5 : bikeMinByKm(km);
+    totalKm += km; totalMin += mvMin;
+    stops.push({ p: p, role: role, km: km, mvMin: mvMin, at: at, near: hood.areas.indexOf(p.area) < 0 });
+    used.add(p.key); used.add(pkn(p.name));
+    prevLL = p.ll;
+    curAt = at + role.dur + mvMin;
+  });
+  return { stops: stops, totalMin: totalMin, totalKm: totalKm, day: day, roles: roles, hood: hood };
+}
+/* ↻ 다른 추천 (동네 코스): 그 동네 영업/후보 장소로 순환 교체 (동네에 하나뿐이면 근처 대안 포함) */
+function hoodNext(roleK) {
+  var hood = curHood(); if (!hood) return false;
+  var day = UI.day, d = DAYBY[day]; if (!d) return false;
+  var c = buildHoodCourse(hood);
+  var idx = -1; c.stops.forEach(function (s, i) { if (s.role.k === roleK) idx = i; });
+  if (idx < 0) return false;
+  var cur = c.stops[idx];
+  var blocked = courseBlockSet(d);
+  c.stops.forEach(function (s, i) { if (i === idx) return; blocked.add(s.p.key); blocked.add(pkn(s.p.name)); });
+  var prevLL = idx > 0 ? c.stops[idx - 1].p.ll : anchorLL();
+  var ci = hoodCandInfo(cur.role, d.dow, cur.at, blocked, hood, prevLL);
+  var list = ci.prim.length ? ci.prim : ci.near;
+  if (ci.prim.length === 1) list = ci.prim.concat(ci.near);
+  if (list.length <= 1) { toast('이 슬롯에 바꿀 다른 추천이 없어요'); return false; }
+  var ck = -1; list.forEach(function (p, i) { if (p.key === cur.p.key) ck = i; });
+  var nx = list[(ck + 1) % list.length];
+  if (!nx || nx.key === cur.p.key) { toast('이 슬롯에 바꿀 다른 추천이 없어요'); return false; }
+  c.stops.forEach(function (s, i) { if (i !== idx) ROUTE_PICK[hoodPickKey(day, hood.k, s.role.k)] = s.p.key; });
+  ROUTE_PICK[hoodPickKey(day, hood.k, roleK)] = nx.key;
+  renderView();
+  toast(cur.role.n + ' 다른 추천 · ' + nx.name);
+  return true;
+}
+function hoodChipsHTML(activeK) {
+  var h = '<div class="hoods" role="group" aria-label="동네 선택">';
+  h += '<button type="button" class="hood' + (!activeK ? ' on' : '') + '" data-act="hood" data-hood="" aria-pressed="' + (!activeK) + '">내 근처</button>';
+  HOODS.forEach(function (hd) {
+    h += '<button type="button" class="hood' + (activeK === hd.k ? ' on' : '') + '" data-act="hood" data-hood="' + hd.k + '" aria-pressed="' + (activeK === hd.k) + '">' + esc(hd.n) + '</button>';
+  });
+  h += '</div>';
+  return h;
+}
+function wheretoHTML() {
+  var h = '<section class="whereto" aria-label="어디 갈까">';
+  h += '<button type="button" class="wt-search" data-act="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>어디 갈까? 장소 검색</button>';
+  h += '<div class="hoods wt-hoods" role="group" aria-label="동네별 하루 추천 코스">';
+  HOODS.forEach(function (hd) {
+    h += '<button type="button" class="hood" data-act="hood" data-hood="' + hd.k + '">' + esc(hd.n) + '</button>';
+  });
+  h += '</div></section>';
+  return h;
+}
+function shortHours(p) {
+  var s = String((p && p.hours) || '');
+  if (!s) return '';
+  var m = /(\d{1,2}:\d{2})\s*[–~\-—]\s*(?:익일\s*)?(\d{1,2}:\d{2})/.exec(s);
+  if (m) return m[1] + '–' + m[2];
+  if (/24\s*시간/.test(s)) return '24시간';
+  var o = /(\d{1,2}:\d{2})\s*오픈/.exec(s);
+  return o ? (o[1] + ' 오픈') : '';
+}
+function stopOpen(p, s) {
+  var d = DAYBY[UI.day] || DAYBY[1];
+  return !closedOn(p, d.dow) && openAt(p, d.dow, s.at % 1440);
+}
+function routeCardHTML(s, i) {
+  var p = s.p;
+  var dt = fmtDistObj(s.km);
+  var open = stopOpen(p, s);
+  var ph = p.photos || [];
+  var hero;
+  if (ph.length) {
+    hero = '<div class="rsgal">' + ph.map(function (f, k) {
+      return '<div class="rsgi"><img src="' + photoSrc(f) + '" alt=""' + (k === 0 ? '' : ' loading="lazy"') + ' decoding="async"></div>';
+    }).join('') + '</div>' + (ph.length > 1 ? '<span class="rsphoto-n">1/' + ph.length + '</span>' : '');
+  } else {
+    hero = '<div class="rshero-ph">' + catEmoji(p.t) + '</div>';
+  }
+  var amt = priceAmt(p);
+  var pgTxt = String(p.pg || '').trim();
+  var priceTxt = amt != null
+    ? '<span class="rsprice">฿' + fmtN(amt) + ' <span class="won">(' + fmtWon(amt) + ')</span></span>'
+    : (pgTxt ? '<span class="rsprice">' + esc(pgTxt) + '</span>' : '');
+  var hrs = shortHours(p);
+  var areaTxt = esc(p.area || '') + (s.near ? ' 근처' : '');
+  var h = '<div class="rsstop" data-role="' + s.role.k + '">';
+  h += '<div class="rscard">';
+  h += '<div class="rshero" data-act="row" data-k="' + esc(p.key) + '" role="button" tabindex="0" aria-label="' + esc(p.name) + ' 자세히 보기">' + hero +
+    '<div class="rsbadge"><span class="rsnum">' + (i + 1) + '</span><span class="rsrole">' + esc(s.role.n) + '</span></div></div>';
+  h += '<div class="rsbody">';
+  h += '<div class="rsname">' + esc(p.name) + '</div>';
+  h += '<div class="rsmeta">' +
+    (p.rate ? '<span class="rsrate">★ ' + Number(p.rate).toFixed(1) + '</span><span class="rsdot">·</span>' : '') +
+    '<span class="rsopen' + (open ? '' : ' closed') + '">' + (open ? '영업중' : '영업종료') + '</span>' +
+    '<span class="rsdot">·</span><span>' + catLabel(p.t) + ' · ' + areaTxt + '</span></div>';
+  h += '<div class="rsmeta rsmeta2">' + (priceTxt ? priceTxt + '<span class="rsdot">·</span>' : '') +
+    '<span>' + dt.d + '</span>' + (hrs ? '<span class="rsdot">·</span><span>' + esc(hrs) + '</span>' : '') + '</div>';
+  h += '<div class="rsacts">' +
+    '<button type="button" class="rsadd" data-act="routeadd" data-k="' + esc(p.key) + '">+ 일정에 추가</button>' +
+    '<button type="button" class="rsadd next" data-act="routenext" data-role="' + s.role.k + '" aria-label="' + esc(s.role.n) + ' 다른 추천으로 바꾸기">↻ 다른 추천</button>' +
+    '<button type="button" class="rsadd ghost" data-act="row" data-k="' + esc(p.key) + '">자세히</button></div>';
+  h += '</div></div></div>';
+  return h;
+}
 function routeHTML() {
-  var c = buildCourse();
+  var hood = curHood();
+  var c = hood ? buildHoodCourse(hood) : buildCourse();
   var isToday = UI.day === todayDay();
-  var h = '<div class="rhead2"><h2>효율 동선</h2><div class="seg" role="tablist">' +
+  var title = hood ? (hood.n + ' 동선 추천') : '동선 추천';
+  var h = '<div class="rhead2"><h2' + (title.length > 9 ? ' class="h2-sm"' : '') + '>' + esc(title) + '</h2><div class="seg" role="tablist">' +
     '<button type="button" class="segb' + (UI.routeMode === 'now' ? ' on' : '') + '" data-act="routemode" data-mode="now" aria-pressed="' + (UI.routeMode === 'now') + '">지금부터</button>' +
     '<button type="button" class="segb' + (UI.routeMode === 'all' ? ' on' : '') + '" data-act="routemode" data-mode="all" aria-pressed="' + (UI.routeMode === 'all') + '">하루 전체</button></div></div>';
-  h += '<div class="rsub">' + c.day + '일차' + (isToday ? ' (오늘)' : '') + ' · ' + c.stops.length + '곳 · 이동 ' + c.totalMin + '분</div>';
+  h += '<div class="rsub">' + c.day + '일차' + (isToday ? ' (오늘)' : '') + (hood ? ' · ' + esc(hood.n) + ' 추천' : '') + ' · ' + c.stops.length + '곳 · 이동 ' + c.totalMin + '분</div>';
   h += '<button type="button" class="rssearch" data-act="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>장소 검색: 어디 갈까요?</button>';
-  if (!c.stops.length) return h + '<div class="empty">지금 이 시간에 열려 있는 곳을 찾지 못했어요</div>';
-  var prevLL = anchorLL();
+  h += hoodChipsHTML(hood ? hood.k : '');
+  if (!c.stops.length) return h + '<div class="empty">' + (hood ? ('지금 이 시간에 ' + esc(hood.n) + ' 근처에서 열려 있는 곳을 찾지 못했어요') : '지금 이 시간에 열려 있는 곳을 찾지 못했어요') + '</div>';
   c.stops.forEach(function (s, i) {
-    var p = s.p;
-    var dt = fmtDistObj(s.km);
-    var open = isOpenNow(p);
-    h += '<div class="rsstop" data-role="' + s.role.k + '">';
-    h += '<div class="rsnum">' + (i + 1) + '</div>';
-    h += '<div class="rsbody">';
-    h += '<span class="rsrole' + (p.t === 'bar' ? ' bar' : '') + '">' + s.role.n + '</span>';
-    h += '<div class="rsname">' + esc(p.name) + '</div>';
-    h += '<div class="rsmeta">' + catLabel(p.t) + ' · ' + esc(p.area || '') + ' · ' + dt.d + ' · ' + priceHTML(p).replace(/<\/?span[^>]*>/g, '') + ' · ' + (open ? '영업중' : '영업종료') + '</div>';
-    h += '<div class="rsacts"><button type="button" class="rsadd" data-act="routeadd" data-k="' + esc(p.key) + '">+ 일정에 추가</button>' +
-      '<button type="button" class="rsadd next" data-act="routenext" data-role="' + s.role.k + '" aria-label="' + esc(s.role.n) + ' 다른 추천으로 바꾸기">↻ 다른 추천</button>' +
-      '<button type="button" class="rsadd ghost" data-act="row" data-k="' + esc(p.key) + '">자세히</button></div>';
-    h += '</div></div>';
+    h += routeCardHTML(s, i);
     if (i < c.stops.length - 1) {
       var nx = c.stops[i + 1];
       h += '<div class="rsmove">↓ ' + (nx.km < 0.35 ? '도보 ' + nx.mvMin + '분' : '🛵 ' + nx.mvMin + '분') + ' · ' + fmtDistObj(nx.km).d + '</div>';
@@ -2660,6 +2895,12 @@ document.addEventListener('click', function (ev) {
   if (act === 'routemode') { UI.routeMode = el.getAttribute('data-mode') === 'all' ? 'all' : 'now'; saveUI(); renderView(); return; }
   if (act === 'routeadd') { var rp = BY[k]; if (rp) { addPlaceToDay(rp, UI.day); renderView(); } return; }
   if (act === 'routenext') { ev.stopPropagation(); routeNext(el.getAttribute('data-role')); return; }
+  if (act === 'hood') {
+    var hk = el.getAttribute('data-hood') || '';
+    UI.hood = (hk && HOOD_BY[hk]) ? hk : '';
+    if (UI.tab !== 'route') { UI.tab = 'route'; UI.searchOpen = false; }
+    scrollTop0(); saveUI(); renderAll(); return;
+  }
   if (act === 'search') { openSearch(); return; }
   if (act === 'mmall') { UI.zones = []; AREA.bay = null; saveUI(); renderAreaSheet(); renderHeader(); renderView(); renderPills(); return; }
   if (act === 'mmbay') { var mb = el.getAttribute('data-bay'); var mi = UI.zones.indexOf(mb); if (mi >= 0) UI.zones.splice(mi, 1); else UI.zones.push(mb); AREA.bay = mb; saveUI(); renderAreaSheet(); renderHeader(); renderView(); renderPills(); return; }
@@ -2747,6 +2988,15 @@ document.addEventListener('click', function (ev) {
   if (!SW.swallow) return;
   SW.swallow = false;
   ev.stopPropagation(); ev.preventDefault();
+}, true);
+/* 동선 추천 큰 사진 갤러리: 좌우 스와이프 시 사진 수 배지(1/4) 갱신 */
+document.addEventListener('scroll', function (ev) {
+  var g = ev.target;
+  if (!g || !g.classList || !g.classList.contains('rsgal')) return;
+  var tot = g.children.length, w = g.clientWidth || 1;
+  var n = Math.min(tot, Math.max(1, Math.round(g.scrollLeft / w) + 1));
+  var b = g.parentNode ? g.parentNode.querySelector('.rsphoto-n') : null;
+  if (b) b.textContent = n + '/' + tot;
 }, true);
 
 function entryByKey(day, k) {
@@ -2845,7 +3095,8 @@ window.KARROT = {
   dayTitle: dayTitle, dayRegionTitle: dayRegionTitle, buildDaySlots: buildDaySlots, slotOfEntry: slotOfEntry,
   mapURLFor: mapURLFor, tileURL: tileURL, tileLayersForTheme: tileLayersForTheme, routePoints: routePoints, MAP: MAP, SLOT_PICKS: SLOT_PICKS, hideMapPick: hideMapPick,
   confMin: confMin, dayFloor: dayFloor, scheduleList: scheduleList, corrScheduleList: corrScheduleList, ovRaw: ovRaw,
-  routeNext: routeNext, ROUTE_PICK: ROUTE_PICK, applyOrder: applyOrder, eOrderMin: eOrderMin, scrollTop0: scrollTop0
+  routeNext: routeNext, ROUTE_PICK: ROUTE_PICK, applyOrder: applyOrder, eOrderMin: eOrderMin, scrollTop0: scrollTop0,
+  HOODS: HOODS, HOOD_BY: HOOD_BY, buildHoodCourse: buildHoodCourse, curHood: curHood, hoodNext: hoodNext
 };
 })();
 
