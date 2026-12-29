@@ -2140,6 +2140,7 @@ a.rb.areamap:active{background:#cfe0ff;transform:scale(.97)}
    2026-12-29 v8.21 — 📍 지금 내 위치 시트: '찾는 곳 없음? 구글에서 찾기' → 같은 시트 nearby 모드(← 저장 목록 · 가게 이름 검색 places_search · 주변 places_nearby/검색 결과 컴팩트 행 · 왼쪽 G 지도 링크 · ＋추가 원클릭) · 🏠 맨 마지막 일정 아래 숙소로 귀가 (CJ ELAND) 컴팩트 Grab(#00B14F) 카드 · 4일차 20:12 시암 파라곤 (Siam Paragon) 방문 카드(d4-siam-paragon) · MIG_VER 27 · bangkok-plan/index.html 단독
    2026-12-29 v8.22 — 🍰 6일차 20:30 The Cheesecake Factory (센트럴월드)(d6-cheesecake · 센트럴월드 1층 유닛 B131 · ★4.4 (2,158) · 월–금 11:00–22:00 · 사진 cheesecake_factory_1.jpg · 공식 전화 +66 2 078 1079) 1순위로 새로 넣음(MIG_ON v28) · 직접 입력 빈 스텁 'cheesecake factory'(q:cheesecakefactory)는 정식 카드 d6-cheesecake 하나로 통합(공유 시트 미수정 · 동기화 전송 0) · orders[6] 마지막에 d6-cheesecake 배치 · MIG_VER 28 · bangkok-plan/index.html 단독
    2026-12-29 v8.23 — 스와이프 원형 Grab 버튼 라벨 `그랩 호출` → `호출` 한 단어만 · `호출` 폰트 9.5px → 13px·굵기 900으로 확대(지도·삭제와 밸런스 · 원형 안 중앙 정렬 · 줄바꿈/잘림 0) · `Grab` 워드마크 SVG 유지 · 하단 `🏠 숙소로 귀가 (CJ ELAND)` 가로 초록 버튼 `Grab 호출` 불변 · bangkok-plan/index.html 단독
+   2026-12-29 v8.24 — 스와이프 원형 Grab 버튼 라벨 `호출` 삭제(텍스트 0 · 원 안엔 Grab 워드마크만) · Grab 워드마크 SVG 29px → 42px 확대(글자 잉크 ≈39px · viewBox 타이트 크롭 · #00B14F 원 정중앙 · 100/130/145% 무잘림) · 지도·삭제 원형 버튼·하단 숙소로 귀가 가로 `Grab 호출` 불변 · bangkok-plan/index.html 단독
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -2196,10 +2197,9 @@ a.rb.areamap:active{background:#cfe0ff;transform:scale(.97)}
 .hassw .swb .swic svg{display:block;width:calc(20px*min(var(--fs),1.1));height:calc(20px*min(var(--fs),1.1))}
 .hassw .swb .swlb{font-size:calc(10px*min(var(--fs),1.22));font-weight:800;letter-spacing:-.25px;line-height:1;pointer-events:none;white-space:nowrap}
 .hassw .swb-del{background:#e85d3f}
-/* 🟢 v8.14.2 · v8.23 — 가운데 그랩 버튼: Grab 브랜드 그린 원(#00B14F) + 흰 Grab 워드마크 · 라벨 `호출`(13px·900 굵게) */
+/* 🟢 v8.14.2 · v8.23 · v8.24 — 가운데 그랩 버튼: Grab 브랜드 그린 원(#00B14F) + 흰 Grab 워드마크만(라벨 없음 · 원 정중앙 · 42px) */
 .hassw .swb-grab{background:#00b14f}
-.hassw .swb-grab .swic svg{width:calc(29px*min(var(--fs),1.1));height:calc(13.3px*min(var(--fs),1.1))}
-.hassw .swb-grab .swlb{font-size:calc(13px*min(var(--fs),1.2));font-weight:900;letter-spacing:-.1px}
+.hassw .swb-grab .swic svg{width:calc(42px*min(var(--fs),1.1));height:calc(24.06px*min(var(--fs),1.1))}
 /* ================================================================
    2026-12-29 v8.20 — 💬 LINE · 메일 · 전화 자동 예약 문의 시트 (bk*) · ✉️ 예약 문의 / 📞 문의 버튼
    ================================================================ */
@@ -4917,7 +4917,7 @@ const DRH_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" str
 /* 🎯 v8.14 — 카드 왼쪽 스와이프 트레이 원형 버튼 3개 (지도 · 그랩 호출 · 삭제) 아이콘
    · 지도: 컬러 Google `G` 인라인 SVG · 그랩 호출: Grab 브랜드 그린 원(#00B14F) + 흰 `Grab` 워드마크 SVG · 삭제: 흰 휴지통 */
 const SW_G_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
-const SW_GRAB_SVG = '<svg viewBox="0 0 48 22" aria-hidden="true"><text x="24" y="16.6" text-anchor="middle" font-family="DM Sans, Pretendard, -apple-system, sans-serif" font-size="17.5" font-weight="800" font-style="italic" letter-spacing="-.7" fill="#fff">Grab</text></svg>';
+const SW_GRAB_SVG = '<svg viewBox="3.9 0 41.9 24" aria-hidden="true"><text x="24" y="17.5" text-anchor="middle" font-family="DM Sans, Pretendard, -apple-system, sans-serif" font-size="17.5" font-weight="800" font-style="italic" letter-spacing="-.7" fill="#fff">Grab</text></svg>';
 const SW_TRASH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.2 7V5.4c0-.8.6-1.4 1.4-1.4h2.8c.8 0 1.4.6 1.4 1.4V7"/><path d="M6.4 7l.7 11.9c.1 1 .9 1.7 1.9 1.7h6c1 0 1.8-.7 1.9-1.7L17.6 7"/><path d="M10.2 11v5.6M13.8 11v5.6"/></g></svg>';
 /* 카드 뒤에 깔리는 액션 트레이 — 지도(Google 지도 새 탭) · 그랩(Grab 딥링크) · 삭제(바로 삭제 + 실행취소) */
 function swTrayHTML(e, d) {
@@ -4928,7 +4928,7 @@ function swTrayHTML(e, d) {
   const grabHref = grabURL({ o: o });
   return '<div class="swact">' +
     '<a class="swb swb-map" href="' + esc(mapHref) + '" target="_blank" rel="noopener" data-swmap="1" aria-label="' + nm + ' 구글 지도에서 열기"><span class="swic">' + SW_G_SVG + '</span><span class="swlb">지도</span></a>' +
-    '<a class="swb swb-grab" href="' + esc(grabHref) + '" target="_blank" rel="noopener" data-swgrab="1" data-to="' + nm + '" aria-label="' + nm + ' 그랩 호출"><span class="swic">' + SW_GRAB_SVG + '</span><span class="swlb">호출</span></a>' +
+    '<a class="swb swb-grab" href="' + esc(grabHref) + '" target="_blank" rel="noopener" data-swgrab="1" data-to="' + nm + '" aria-label="' + nm + ' 그랩 호출"><span class="swic">' + SW_GRAB_SVG + '</span></a>' +
     '<button type="button" class="swb swb-del" data-swdel="1" data-delday="' + d.n + '" data-delkey="' + esc(e.k) + '" aria-label="' + nm + ' ' + d.n + '일차에서 삭제"><span class="swic">' + SW_TRASH_SVG + '</span><span class="swlb">삭제</span></button>' +
     '</div>';
 }
@@ -4940,7 +4940,7 @@ function pkSwTrayHTML(r) {
   const hasLL = !!(r.ll && r.ll.length === 2);
   return '<div class="swact">' +
     '<a class="swb swb-map" href="' + esc(mapHref) + '" target="_blank" rel="noopener" data-swmap="1" aria-label="' + nm + ' 구글 지도에서 열기"><span class="swic">' + SW_G_SVG + '</span><span class="swlb">지도</span></a>' +
-    (hasLL ? '<a class="swb swb-grab" href="' + esc(grabURL({ o: r })) + '" target="_blank" rel="noopener" data-swgrab="1" data-pkgrab="1" data-to="' + nm + '" aria-label="' + nm + ' 그랩 호출"><span class="swic">' + SW_GRAB_SVG + '</span><span class="swlb">호출</span></a>' : '') +
+    (hasLL ? '<a class="swb swb-grab" href="' + esc(grabURL({ o: r })) + '" target="_blank" rel="noopener" data-swgrab="1" data-pkgrab="1" data-to="' + nm + '" aria-label="' + nm + ' 그랩 호출"><span class="swic">' + SW_GRAB_SVG + '</span></a>' : '') +
     '<button type="button" class="swb swb-del" data-swpkdel="' + esc(r.key) + '" aria-label="' + nm + ' 목록에서 삭제"><span class="swic">' + SW_TRASH_SVG + '</span><span class="swlb">삭제</span></button>' +
     '</div>';
 }
