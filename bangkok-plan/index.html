@@ -2021,6 +2021,44 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 .ent.candmk .bd{background:#fffbeb;border-color:#f0dd9d}
 .ovr.candmk{background:#fffbeb;box-shadow:inset 0 0 0 1px #f0dd9d}
 .jsh-row.candmk:not(.cur){background:#fffbeb;border-color:#f0dd9d}
+/* ================================================================
+   2026-12-29 v8.11 — 왼쪽 카테고리 슬롯 레일(아침·오전 카페·점심·오후 카페·구경·저녁·마사지·바·밤·고정)
+                      · N개 중 고르기 배지 · 이걸로 확정/✓ 확정 (형제 카드 은은한 디밍 .52)
+   ================================================================ */
+.slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
+.sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
+.sgrail::before{content:'';position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:3px;background:#ecbcab}
+.sgrail .sgic{flex:none;font-size:calc(14.5px*min(var(--fs),1.12));line-height:1}
+.sgrail .sglb{flex:none;writing-mode:vertical-rl;text-orientation:upright;font-size:calc(11.5px*min(var(--fs),1.16));font-weight:900;letter-spacing:-.1px;line-height:1;color:#b15a44;white-space:nowrap}
+.slgrp[data-slot="fixed"] .sgrail::before{background:#d8cdc6}
+.slgrp[data-slot="fixed"] .sglb{color:#8d7a6f}
+.slgrp.pickgrp .sgrail::before{background:linear-gradient(180deg,#e8836b 0%,#eeb35d 100%)}
+.slgrp.pickgrp .sgrail .sglb{color:#b84733}
+.sgcards{flex:1 1 auto;min-width:0}
+.sgcards .pkaddline,.slpre .pkaddline{width:100%;margin-left:0}
+.slpre{padding-left:42px}
+.sgcards .candfold{margin-left:0}
+.sghd{display:flex;align-items:center;gap:6px;margin:0 0 7px;min-width:0}
+.sgpick{display:inline-flex;align-items:center;min-height:calc(24px*min(var(--fs),1.12));padding:1px 10px;border-radius:999px;background:#fff0eb;border:1px solid #f3c9b3;color:#b84733;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:calc(12px*min(var(--fs),1.14));font-weight:900;letter-spacing:-.2px;line-height:1.25;white-space:nowrap}
+/* 🕒 시각 — 왼쪽 칸 대신 카드 안 배지로 통합 (레일이 왼쪽 칸을 대신한다) */
+.ent .bd .tm{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:2px;height:auto;min-height:0;margin:0;padding:2px 8px;border:1px solid #e1e6ee;border-radius:999px;background:#f5f7fa;font-family:'DM Sans','Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;font-size:calc(12px*min(var(--fs),1.2));font-weight:700;color:#3d4656;letter-spacing:-.1px;line-height:1.25;text-align:center;white-space:nowrap;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ent .bd .tm .tv{border-bottom:0;padding-bottom:0}
+.ent .bd .tm:active{background:#fff3e2;border-color:#e6b98a}
+.ent .bd .tm.ov{color:#b45309;background:#fff7e8;border-color:#f1d3a8}
+.ent .bd .tm.late{color:#b45309}
+.ent .bd .tm .tl{display:inline;margin-right:2px;font-size:calc(10px*min(var(--fs),1.14));font-weight:900}
+.ent .bd .tm .tve{display:inline;margin:0 0 0 1px;font-size:calc(10.5px*min(var(--fs),1.14));font-weight:800;color:#6b7484}
+/* 고정(fix) 카드 — 시각 배지 + 이름 한 줄 */
+.fxrow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;min-width:0}
+.fxrow .nm,.fxrow a.nm{flex:1 1 auto;min-width:0;margin:0}
+/* ✓ 이걸로 확정 */
+.ent .acts .pickb{border:1px solid #e8b4a1;background:#fff5ef;color:#b84733;padding:0 8px}
+.ent .acts .pickb:active{background:#ffe6dd}
+.ent .acts .pickb.on{background:#e86f5a;border-color:#e86f5a;color:#fff}
+.ent.pickgrp .acts{flex-wrap:wrap;row-gap:4px}
+.ent.pickgrp .acts .actsR{flex:1 1 auto;flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
+.ent.soft .bd{opacity:.52}
+.ent.picked .bd{border-color:#e8836b;box-shadow:0 2px 12px rgba(232,111,90,.16)}
 </style>
 <script>
 /* 🔠 글자 크기 — 첫 화면을 그리기 전에 저장된 배율을 먼저 적용해 깜빡임을 막는다 */
@@ -4544,17 +4582,19 @@ function visitNoteShort(o) {
 
 /* v8.9.8 — 드래그 손잡이 ≡ (3줄 SVG) — 내 일정 카드 장소명 줄(.pnm) · 전체 보기(.ovr) 줄 공용 */
 const DRH_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
-function entryHTML(e, d, mv, ord, ordOpt, prevGroup, dispNum) {
+function entryHTML(e, d, mv, ord, ordOpt, prevGroup, dispNum, pkOpt) {
   const o = e.o;
+  const pickState = (pkOpt && pkOpt.pickState) || '';
+  const pickKey = (pkOpt && pkOpt.pickKey) || '';
   if (e.fix) {
     const fnm = (o.icon ? o.icon + ' ' : '') + esc(o.name);
     const fgd = goDistHTML(o, e.prevFormal);
     return '<div class="ent fix" data-key="' + esc(e.k) + '" data-day="' + d.n + '">' +
-      tmHTML(e, d) + '<div class="bd">' + visitedBadge(e) +
-      '<div class="pnm"><div class="pnm-t">' + (o.map
+      '<div class="bd">' + visitedBadge(e) +
+      '<div class="pnm"><div class="pnm-t"><div class="fxrow">' + tmHTML(e, d) + (o.map
         ? '<a class="nm" href="' + esc(o.map) + '" target="_blank" rel="noopener" data-nmap="1" aria-label="' +
           esc(o.name) + ' 구글 지도에서 열기"><span class="nt">' + fnm + '</span></a>'
-        : '<div class="nm">' + fnm + '</div>') + '</div></div>' +
+        : '<div class="nm">' + fnm + '</div>') + '</div></div></div>' +
       ((areaOf(o) || fgd) ? '<div class="ploc">' + areaPill(o) + fgd + '</div>' : '') +
       (o.note ? '<div class="mt">' + esc(noFreeText(o.note)) + '</div>' : '') +
       '</div></div>';
@@ -4601,7 +4641,7 @@ function entryHTML(e, d, mv, ord, ordOpt, prevGroup, dispNum) {
   const numTxt = dispNum || ord || 0;
   const ordHTML = numTxt ? ('<button type="button" class="ordn' + (candNum0 ? ' candnum' : '') + '" data-jump="' + esc(e.k) + '" data-jumpday="' + d.n +
       '" aria-label="순서 이동" aria-haspopup="dialog" title="탭해서 순서 바로 옮기기">' + numTxt + '</button>') : '';
-  const metaParts = ordHTML + (candOn0 ? '<span class="candb">후보</span>' : '') +
+  const metaParts = tmHTML(e, d) + ordHTML + (candOn0 ? '<span class="candb">후보</span>' : '') +
     (e.alt ? '<span class="altb">보류</span>' : '') +
     (photoKind ? '' : roleChip(o, eTime(e), d.n, true)) + ratePillHTML(o) +
     (o.solo ? '<span class="solo-tag">개인</span>' : '');
@@ -4620,12 +4660,16 @@ function entryHTML(e, d, mv, ord, ordOpt, prevGroup, dispNum) {
   const candBtn = (!past && !e.fix)
     ? '<button type="button" class="candtog' + (candOn0 ? ' on' : '') + '" data-candtog="' + esc(e.k) + '" data-candtogday="' + d.n + '" aria-pressed="' + (candOn0 ? 'true' : 'false') + '" aria-label="' + esc((o.name || '일정') + (candOn0 ? ' 후보 해제' : ' 후보로 지정')) + '">' + (candOn0 ? '후보 해제' : '후보') + '</button>'
     : '';
+  /* 🧱 v8.11 — 이걸로 확정 (N개 중 고르기 묶음 안 카드만) */
+  const pickBtn = (pkOpt && pkOpt.isPick)
+    ? '<button type="button" class="pickb' + (pickState === 'picked' ? ' on' : '') + '" data-slotpick="' + esc(pickKey) + '" data-spk="' + esc(e.k) + '" data-spday="' + d.n + '" aria-pressed="' + (pickState === 'picked' ? 'true' : 'false') + '" aria-label="' + esc((o.name || '일정') + (pickState === 'picked' ? ' 확정 해제' : ' 이걸로 확정')) + '">' + (pickState === 'picked' ? '✓ 확정' : '이걸로 확정') + '</button>'
+    : '';
   /* v8.9.9 (#58297) — ≡ 드래그 핸들 삭제: 장소명 줄 오른쪽에 ▲ ▼ 두 갈래 탭 이동 (28×28) 만 남긴다 */
   const mvPair = past ? '' : mvPairHTML(e, d, mv, false, 'pnmv');
-  return '<div class="ent' + (e.alt ? ' alt' : '') + (hasBr ? ' hasbr' : '') + (ordOpt ? ' cand' : '') + (candOn0 ? ' candmk' : '') + '" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-kind="' + esc(e.kind) + '"' +
+  return '<div class="ent' + (e.alt ? ' alt' : '') + (hasBr ? ' hasbr' : '') + (ordOpt ? ' cand' : '') + (candOn0 ? ' candmk' : '') + (pkOpt && pkOpt.isPick ? ' pickgrp' : '') + (pickState === 'picked' ? ' picked' : '') + (pickState === 'soft' ? ' soft' : '') + '" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-kind="' + esc(e.kind) + '"' +
     ' data-eid="' + esc(o.id) + '"' + (e.kind === 'copied' ? ' data-addid="' + esc(e.addId) + '"' : '') +
     ((e.kind === 'custom' || e.kind === 'corr') ? ' data-cid="' + esc(e.cid || e.corrId) + '"' : '') + (e.alt ? ' data-altcard="1"' : '') + '>' +
-    tmHTML(e, d) + '<div class="bd">' + visitedBadge(e) +
+    '<div class="bd">' + visitedBadge(e) +
     (gal ? '<div class="pngal" data-noswipe="1">' + gal + '</div>' : '') +
     '<div class="pnm"><div class="pnm-t">' + nmHTML(o) + bsBadge(o) + '</div>' + mvPair + '</div>' +
     badgeRow + costRow + locRow + hrsRow +
@@ -4638,8 +4682,8 @@ function entryHTML(e, d, mv, ord, ordOpt, prevGroup, dispNum) {
     spaEntryBookRowHTML(o) +
     (visNote ? '<div class="vnote">' + esc(visNote) + '</div>' : '') +
     '<div class="acts' + (past ? ' past' : '') + (ordOpt ? ' cand' : '') + '">' +
-    (past ? rm : (hasBr ? dayBranchBtnHTML(e, d) : '') + '<span class="actsR">' +
-      (ordOpt ? '<button type="button" class="ordsel" data-candsel="' + esc(e.k) + '" data-candday="' + d.n + '" aria-label="' + esc(o.name + ' 이곳 선택 · 다른 후보 접기') + '">선택</button>' : '') +
+    (past ? '<span class="actsR">' + pickBtn + rm + '</span>' : (hasBr ? dayBranchBtnHTML(e, d) : '') + '<span class="actsR">' +
+      pickBtn + (ordOpt ? '<button type="button" class="ordsel" data-candsel="' + esc(e.k) + '" data-candday="' + d.n + '" aria-label="' + esc(o.name + ' 이곳 선택 · 다른 후보 접기') + '">선택</button>' : '') +
       candBtn + swapBtn + rm + '</span>') + '</div>' +
     (past ? '' : dayBranchListHTML(e, d, ordOpt)) +
     '</div>' +
@@ -5746,6 +5790,63 @@ function candMoveTo(dayN, key, toIdx) {
   }, 30);
   return true;
 }
+/* 🧱 v8.11 — 왼쪽 카테고리 슬롯 레일 · N개 중 고르기 · 이걸로 확정 (localStorage 전용 — 공유 서버 plan_set에는 넣지 않는다)
+   karrot 의 slotOfEntry 를 bangkok-plan 의 catk·역할·시각에 맞춘 것.
+   · 고정(fix·숙소 복귀 같은 비카테고리) → fixed
+   · 식사(thai·west) → 시각으로 아침(<11:00) / 점심(<15:30) / 저녁
+   · 카페·아마존 → 11:30 전이면 오전 카페, 아니면 오후 카페
+   · 마사지(spa) · 바·밤(bar) · 구경(shop·sight) */
+const SLOT_DEF = {
+  breakfast: { ic: '🌅', n: '아침' },
+  am_cafe: { ic: '☕', n: '오전 카페' },
+  lunch: { ic: '🍚', n: '점심' },
+  pm_cafe: { ic: '☕', n: '오후 카페' },
+  sight: { ic: '📷', n: '구경' },
+  dinner: { ic: '🍽️', n: '저녁' },
+  spa: { ic: '💆', n: '마사지' },
+  night: { ic: '🍸', n: '바·밤' },
+  fixed: { ic: '📌', n: '고정' }
+};
+function slotOfEntry(e, d) {
+  if (e && e.fix) return 'fixed';
+  const o = (e && e.o) || {};
+  const nm = String(o.name || '');
+  const t = String(o.catk || '').toLowerCase();
+  let st = eMin(e); if (st != null) st = st % 1440;
+  const r = d ? roleOf(o, eTime(e), d.n) : null;
+  const rk = r ? String(r.k || '') : '';
+  if (t === 'spa' || rk === 'spa') return 'spa';
+  if (t === 'bar' || rk === 'bar') return 'night';
+  if (t === 'shop' || t === 'sight' || rk === 'shop' || rk === 'sight') return 'sight';
+  if (t === 'cafe' || t === 'amazon' || rk === 'cafe' || rk === 'dessert') return (st != null && st < 690) ? 'am_cafe' : 'pm_cafe';
+  if (t === 'thai' || t === 'west' || rk === 'food') {
+    if (st != null && st < 660) return 'breakfast';
+    if (st != null && st < 930) return 'lunch';
+    return 'dinner';
+  }
+  if (/(숙소|체크인|체크아웃|출국|공항|도착|이동)/.test(nm)) return 'fixed';
+  if (st != null && st < 660) return 'breakfast';
+  return 'sight';
+}
+function slotPickKeyOf(dn, sk, items) { return 's|' + dn + '|' + sk + '|' + items.map(function (x) { return x.k; }).sort().join('|'); }
+const LSSLOTPICK = 'bplan_slot_picks_v1';
+const SLOT_PICKS = {};
+try {
+  const sp0 = JSON.parse(localStorage.getItem(LSSLOTPICK) || '{}');
+  if (sp0 && typeof sp0 === 'object' && !Array.isArray(sp0)) Object.keys(sp0).forEach(function (k) { if (typeof sp0[k] === 'string' && sp0[k]) SLOT_PICKS[k] = sp0[k]; });
+} catch (e) {}
+function saveSlotPicks() { try { localStorage.setItem(LSSLOTPICK, JSON.stringify(SLOT_PICKS)); } catch (e) {} }
+/* ✓ 이걸로 확정 — 같은 묶음 안에서 한 곳만. 다시 누르면 해제. localStorage 전용(서버 동기화 없음) */
+function toggleSlotPick(dayN, pkey, key) {
+  const d = DAYBY[Number(dayN)]; if (!d || !pkey || !key) return;
+  const on = SLOT_PICKS[pkey] === key;
+  if (on) delete SLOT_PICKS[pkey]; else SLOT_PICKS[pkey] = key;
+  saveSlotPicks();
+  renderKeepScroll();
+  let nm = '';
+  entries(d).forEach(function (e) { if (e.k === key) nm = String((e.o && e.o.name) || ''); });
+  toast(on ? ('확정 해제 · ' + nm) : ('✓ 확정 · ' + nm));
+}
 /* 🔢 v8.10.1 — 일차별 번호 계산 (내 일정 카드 · 전체 보기 · 옮길 순서 시트 3곳 공용)
    · v8.4 자동 후보 묶음: 같은 역할 종류가 연속 2곳 이상이면 그 묶음이 후보(cand: q+1) — 접힘·선택은 그대로
    · v8.9.9 후보 지정(isCand): 카드 하단 `후보` 토글로 노란 음영이 된 카드도 후보
@@ -5796,20 +5897,30 @@ function dayNumInfo(d, listArg) {
   /* 🏷 표시 번호 — v8.10.1: 자동 후보는 묶음(gid)이 바뀔 때 새 번호, 후보 지정(isCand)은 연속 후보와 같은 번호
      · 일반 카드 = 새 번호 · 고정(fix)은 흐름을 끊는다
      · 후보 지정 카드는 직전 후보(자동 후보 묶음 포함)와 같은 번호 → 6일차 [식당, 카페(후보), 식당×2] = 1, 2, 2, 2 */
-  let slot = 0, prevCand = false, prevAutoGid = '';
+  /* 🧱 v8.11 — 표시 번호는 왼쪽 슬롯 레일 묶음과도 호응한다: 인접한 같은 슬롯(레일 한 묶음) 카드는 같은 번호
+     · v8.10.1 후보 묶음 규칙(자동 후보 묶음·연속 후보 지정)은 그대로 — 둘 중 하나라도 이어지면 같은 번호
+     · 고정(fix)은 흐름을 끊는다 */
+  let slot = 0, prevCand = false, prevAutoGid = '', prevSk = '';
   actList.forEach(function (e) {
-    if (e.fix) { prevCand = false; prevAutoGid = ''; return; }
+    if (e.fix) { prevCand = false; prevAutoGid = ''; prevSk = ''; return; }
     let nfo = NUM.get(e);
     if (!nfo) { nfo = {}; NUM.set(e, nfo); }
     const isC = isCand(e.k) || !!nfo.cand;
     const autoGid = nfo.cand ? String(nfo.gid || '') : '';
-    if (!isC) { slot++; prevAutoGid = ''; }
-    else if (!prevCand) { slot++; prevAutoGid = autoGid; }
-    else if (autoGid && prevAutoGid && autoGid !== prevAutoGid) { slot++; prevAutoGid = autoGid; }
-    else if (autoGid && !prevAutoGid) { prevAutoGid = autoGid; }
+    const sk = slotOfEntry(e, d);
+    const slotLink = !!prevSk && prevSk === sk;      /* 같은 슬롯 레일 묶음이면 같은 번호 */
+    let candLink = false;
+    if (isC && prevCand && !(autoGid && prevAutoGid && autoGid !== prevAutoGid)) candLink = true;
+    if (!(slotLink || candLink)) slot++;
+    if (!isC) prevAutoGid = '';
+    else if (!prevCand) prevAutoGid = autoGid;
+    else if (autoGid && prevAutoGid && autoGid !== prevAutoGid) prevAutoGid = autoGid;
+    else if (autoGid && !prevAutoGid) prevAutoGid = autoGid;
     nfo.num = slot;
     nfo.isCand = isC;
+    nfo.slot = sk;
     prevCand = isC;
+    prevSk = sk;
   });
   return { NUM: NUM, FOLD: FOLD };
 }
@@ -5827,24 +5938,52 @@ function dayHTML(d) {
   /* ➕ 정식 일정 카드(고정 일정·보류·접힌 후보 제외) 사이마다 1줄 슬림 + 골라넣기 — 첫 카드 위·마지막 카드 아래 */
   const formal = actList.filter(e => !e.fix && !(NUM.get(e) && NUM.get(e).fold));
   const lastFormalK = formal.length ? formal[formal.length - 1].k : '';
-  let slotN = 0, slotPrev = '';
-  h += list.map((e, i) => {
-    if (e.alt) return '';
-    const nfo = NUM.get(e) || {};
-    if (nfo.fold) return '';   /* 접힌 후보 2… — 후보 1 아래 `▸ +N` 화살표로만 펼친다 */
-    /* 🧹 카드 사이 분홍 이동 배너(.trw)는 내 일정에서 삭제 — 카드 사이엔 얇은 1줄 + 골라넣기만 남긴다 */
-    const ord = nfo.ord || 0, ordOpt = nfo.cand || 0;
-    let slotPre = '', slotPost = '';
-    if (!e.fix) {
-      slotPre = pkSlotHTML(d, slotN, slotPrev, e.k);
-      slotPrev = e.k; slotN++;
-      if (e.k === lastFormalK) slotPost = pkSlotHTML(d, slotN, slotPrev, '');
-    }
-    const fold = FOLD.get(e);
-    return slotPre + entryHTML(e, d, { up: i !== mvFirst, dn: i !== mvLast }, ord, ordOpt, nfo.prevGroup || null, nfo.num || 0) + (fold ? candFoldHTML(fold) : '') + slotPost;
-  }).join('');
+  let slotN = 0, slotPrev = '', postTrail = '';
+  /* 🧱 v8.11 — 왼쪽 카테고리 슬롯 레일: 비-alt 항목 순서 그대로, 인접한 같은 슬롯만 한 묶음으로 (기존 entries 순서 불변) */
+  const blocks = [];
+  actList.forEach(function (e) {
+    const sk = slotOfEntry(e, d);
+    const last = blocks.length ? blocks[blocks.length - 1] : null;
+    if (last && last.key === sk) last.items.push(e);
+    else blocks.push({ key: sk, def: SLOT_DEF[sk] || SLOT_DEF.sight, items: [e] });
+  });
+  blocks.forEach(function (b) {
+    const vis = b.items.filter(function (e) { return !(NUM.get(e) && NUM.get(e).fold); });
+    if (!vis.length) return;   /* 접힌 후보만 남은 묶음은 그리지 않는다 */
+    const isPick = b.key !== 'fixed' && b.items.length >= 2;             /* 2개 이상일 때만 N개 중 고르기 · 이걸로 확정 */
+    const pkey = isPick ? slotPickKeyOf(d.n, b.key, b.items) : '';
+    const picked0 = (isPick && SLOT_PICKS[pkey] && b.items.some(function (x) { return x.k === SLOT_PICKS[pkey]; })) ? SLOT_PICKS[pkey] : '';
+    let inner = '', pre0 = '';
+    if (isPick) inner += '<div class="sghd"><span class="sgpick">' + b.items.length + '개 중 고르기</span></div>';
+    b.items.forEach(function (e) {
+      const nfo = NUM.get(e) || {};
+      if (nfo.fold) return;   /* 접힌 후보 2… — 후보 1 아래 `▸ +N` 화살표로만 펼친다 */
+      /* 🧹 카드 사이 분홍 이동 배너(.trw)는 내 일정에서 삭제 — 카드 사이엔 얇은 1줄 + 골라넣기만 남긴다 */
+      const i = list.indexOf(e);
+      const ord = nfo.ord || 0, ordOpt = nfo.cand || 0;
+      let slotPre = '', slotPost = '';
+      if (!e.fix) {
+        slotPre = pkSlotHTML(d, slotN, slotPrev, e.k);
+        slotPrev = e.k; slotN++;
+        if (e.k === lastFormalK) slotPost = pkSlotHTML(d, slotN, slotPrev, '');
+      }
+      const fold = FOLD.get(e);
+      const pstate = isPick ? (picked0 === e.k ? 'picked' : (picked0 ? 'soft' : '')) : '';
+      const card = entryHTML(e, d, { up: i !== mvFirst, dn: i !== mvLast }, ord, ordOpt, nfo.prevGroup || null, nfo.num || 0,
+        isPick ? { pickKey: pkey, isPick: true, pickState: pstate } : null);
+      /* ➕ v8.11 — 검색 버튼은 묶음 첫 카드 위 한 번만 (같은 묶음 카드 사이에는 넣지 않아 레일 묶음이 끊기지 않는다) */
+      if (slotPre && !pre0) pre0 = slotPre;
+      inner += card + (fold ? candFoldHTML(fold) : '');
+      if (slotPost) postTrail = slotPost;
+    });
+    h += (pre0 ? '<div class="slpre">' + pre0 + '</div>' : '') +
+      '<section class="slgrp' + (isPick ? ' pickgrp' : '') + '" data-slot="' + esc(b.key) + '">' +
+      '<div class="sgrail" aria-hidden="true"><span class="sgic">' + b.def.ic + '</span><span class="sglb">' + esc(b.def.n) + '</span></div>' +
+      '<div class="sgcards">' + inner + '</div></section>';
+  });
   if (!actList.length) h += '<div class="note">일정이 비어 있어요 — 아래 버튼으로 장소를 추가해 보세요</div>';
-  if (!formal.length) h += pkSlotHTML(d, 0, '', '');
+  if (!formal.length) h += '<div class="slpre">' + pkSlotHTML(d, 0, '', '') + '</div>';
+  if (postTrail) h += '<div class="slpre">' + postTrail + '</div>';
   /* 🅾 옵션 목록 — 기본 접힘, 토글 배너 한 줄 `옵션 N곳 ▾` (펼치면 `▴`) */
   if (optList.length) {
     const open = !!OPT_OPEN[d.n];
@@ -13027,6 +13166,9 @@ document.addEventListener('click', e => {
     if (wasSheet) openJumpSheet(d0, k0);      /* 시트가 열려 있으면 그대로 두고 토글 문구만 바꾼다 */
     return;
   }
+  /* 🧱 v8.11 — ✓ 이걸로 확정 / 이걸로 확정 토글 (같은 묶음 형제는 은은하게 디밍 · localStorage 전용) */
+  const spb = e.target.closest ? e.target.closest('[data-slotpick]') : null;
+  if (spb) { e.preventDefault(); e.stopPropagation(); toggleSlotPick(spb.getAttribute('data-spday'), spb.getAttribute('data-slotpick'), spb.getAttribute('data-spk')); return; }
   const csel = e.target.closest ? e.target.closest('[data-candsel]') : null;
   if (csel) { e.preventDefault(); e.stopPropagation(); candSelect(Number(csel.getAttribute('data-candday')), csel.getAttribute('data-candsel')); return; }
   const jsel = e.target.closest ? e.target.closest('[data-jumpsel]') : null;
