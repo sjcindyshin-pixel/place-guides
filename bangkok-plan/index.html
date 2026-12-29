@@ -2033,6 +2033,7 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
    2026-12-29 v8.13 — 🍜 룽르엉 · 쌔우국수 실제 사진 4장씩(PK_PHOTO → 직접 추가 corrAdds 카드 캐러셀 연결) ·
                       카드 하단 [선택]·[후보] 버튼 제거 · 후보 묶음(2장 이상) 카드 맨 오른쪽 [여기로 결정!] (형제 모두 × 빼기처럼 정리 · 실행취소 1탭)
    2026-12-29 v8.12.2 — 4일차 쌔우국수 (Zaew Soi 49) 실제 도착 시각 13:06 (CORR_ACTUAL · visited · isAct는 12:00 floor 미클램프)
+   2026-12-29 v8.12.3 — 4일차 쌔우국수 (Zaew Soi 49) 실제 체류 시각 13:06~14:39 (CORR_ACTUAL · visited · isAct는 12:00 floor 미클램프)
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -2360,8 +2361,10 @@ DAYS.forEach(d => d.items.forEach(i => { if (i.star !== 1) DEFAULT_OFF.push(i.id
    · v21(2026-12-29): 새로 켤/끌 항목 없음 — 4일차 카페 아마존 수쿰빗 39 소이 15 실제 도착 시각(11:36)을
    CORR_ACTUAL 로 반영만 한다(off·moves·orders 그대로)
    · v22(2026-12-29): 새로 켤/끌 항목 없음 — 4일차 쌔우국수 (Zaew Soi 49) 실제 도착 시각(13:06)을
+   CORR_ACTUAL 로 반영만 한다(off·moves·orders 그대로)
+   · v23(2026-12-29): 새로 켤/끌 항목 없음 — 4일차 쌔우국수 (Zaew Soi 49) 실제 체류 시각(13:06~14:39)을
    CORR_ACTUAL 로 반영만 한다(off·moves·orders 그대로) */
-const MIG_VER = 22;
+const MIG_VER = 23;
 const MIG_OFF = [{ v: 1, id: 'd1-healthy' }, { v: 2, id: 'd1-sabai' },
                  { v: 3, id: 'd1-cafe-amazon-bigc-rama4' }, { v: 3, id: 'd1-cafe-amazon-rama4-3366' },
                  { v: 4, id: 'd1-cafe-amazon-thonglo' }, { v: 5, id: 'd1-bigc-ekkamai' },
@@ -2388,7 +2391,8 @@ const MIG_OFF = [{ v: 1, id: 'd1-healthy' }, { v: 2, id: 'd1-sabai' },
    · v19(2026-12-28): 새로 켤 항목 없음 — d3-signiel 은 v19 MIG_OFF 로 꺼 둔다
    · v20(2026-12-28): 3일차 23:22 숙소 복귀 (CJ ELAND)(d3-home-2322) 1순위로 새로 넣음
    · v21(2026-12-29): 새로 켤 항목 없음 — 4일차 카페 아마존 수쿰빗 39 소이 15 실제 도착 시각(11:36) CORR_ACTUAL 반영만
-   · v22(2026-12-29): 새로 켤 항목 없음 — 4일차 쌔우국수 (Zaew Soi 49) 실제 도착 시각(13:06) CORR_ACTUAL 반영만 */
+   · v22(2026-12-29): 새로 켤 항목 없음 — 4일차 쌔우국수 (Zaew Soi 49) 실제 도착 시각(13:06) CORR_ACTUAL 반영만
+   · v23(2026-12-29): 새로 켤 항목 없음 — 4일차 쌔우국수 (Zaew Soi 49) 실제 체류 시각(13:06~14:39) CORR_ACTUAL 반영만 */
 const MIG_ON = [{ v: 7, id: 'd2-healthland_asok' }, { v: 8, id: 'd5-bubble' }, { v: 9, id: 'd2-amazon-exp-ari' }, { v: 10, id: 'd2-samzap' },
                 { v: 11, id: 'd1-bigc-ekkamai' }, { v: 11, id: 'd2-massage-phromphong' }, { v: 11, id: 'd2-villamarket' },
                 { v: 11, id: 'd2-amazon-s23' }, { v: 11, id: 'd2-blackcanyon' }, { v: 12, id: 'd2-home' }, { v: 14, id: 'd2-manjai' },
@@ -2572,6 +2576,11 @@ try {
   /* 🔁 v22(2026-12-29): 4일차 쌔우국수 (Zaew Soi 49) 실제 도착 시각 13:06(CORR_ACTUAL)이 그대로 보이게
      예전 저장에 이 카드의 손 시각(timeOv)이 걸려 있으면 지운다 */
   if ((raw.mig || 0) < 22) {
+    Object.keys(state.timeOv).forEach(k => { if (/쌔우국수|zaewsoi49/i.test(k)) delete state.timeOv[k]; });
+  }
+  /* 🔁 v23(2026-12-29): 4일차 쌔우국수 (Zaew Soi 49) 실제 체류 시각 13:06~14:39(CORR_ACTUAL)이 그대로 보이게
+     예전 저장에 이 카드의 손 시각(timeOv)이 걸려 있으면 지운다 */
+  if ((raw.mig || 0) < 23) {
     Object.keys(state.timeOv).forEach(k => { if (/쌔우국수|zaewsoi49/i.test(k)) delete state.timeOv[k]; });
   }
 } catch (e) {}
@@ -5198,6 +5207,7 @@ function corrCostFor(plan, c) {
    · v8.12(2026-12-29): Roots at Saladaeng 11:43 · Starbucks Reserve @ One Bangkok 14:59 · 카페 아마존 원방콕 B1 16:00 추가
    · v8.12.1(2026-12-29): 4일차 카페 아마존 수쿰빗 39 소이 15 11:36 추가 (도착 시각만 · 출발 시각·경로·예약 번호는 적지 않는다)
    · v8.12.2(2026-12-29): 4일차 쌔우국수 (Zaew Soi 49) 13:06 추가 — corrAdds 키 'q:쌔우국수(zaewsoi49)' · 이름 pkn 키 '쌔우국수(zaewsoi49)' 둘 다 (도착 시각만 · 출발 시각·경로·예약 번호·이동 수단은 적지 않는다)
+   · v8.12.3(2026-12-29): 4일차 쌔우국수 (Zaew Soi 49) 체류 시각 13:06~14:39 — 왼쪽 시각 칸 2줄 `13:06` / `~14:39` (도착·출발 시각만 · 경로·예약 번호·이동 수단은 적지 않는다)
    · 카르마카멧 센트럴월드점: visited · 체류 `18:06~20:03` (왼쪽 시각 칸 2줄 `18:06` / `~20:03`)
    · Health Land Spa & Massage Asoke (헬스랜드 아속): visited · 체류 `20:16~22:42` (왼쪽 시각 칸 2줄 `20:16` / `~22:42`)
      — 2026-12-28 22:42 BKK 실제 시술 마치고 나옴(영수증 20:38 · 승인 20:42:35 · ฿1,900). 금액·결제수단·경로는 카드에 적지 않는다
@@ -5211,9 +5221,9 @@ const CORR_ACTUAL = {
   '카페아마존원방콕b1(라마4)': { t: '16:00', visited: true },
   /* 2026-12-29(4일차) 카페 아마존 수쿰빗 39 소이 15 — 실제 도착 11:36 (도착 시각만) */
   '카페아마존수쿰빗39소이15': { t: '11:36', visited: true },
-  /* 2026-12-29(4일차) 쌔우국수 (Zaew Soi 49) — 실제 도착 13:06 (도착 시각만 · corrAdds 키 'q:쌔우국수(zaewsoi49)' 와 이름 pkn 키 둘 다) */
-  'q:쌔우국수(zaewsoi49)': { t: '13:06', visited: true },
-  '쌔우국수(zaewsoi49)': { t: '13:06', visited: true }
+  /* 2026-12-29(4일차) 쌔우국수 (Zaew Soi 49) — 실제 체류 13:06~14:39 (도착·출발 시각만 · corrAdds 키 'q:쌔우국수(zaewsoi49)' 와 이름 pkn 키 둘 다) */
+  'q:쌔우국수(zaewsoi49)': { t: '13:06~14:39', visited: true },
+  '쌔우국수(zaewsoi49)': { t: '13:06~14:39', visited: true }
 };
 function corrActualOf(a) {
   if (!a) return null;
