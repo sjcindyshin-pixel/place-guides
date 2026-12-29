@@ -946,16 +946,18 @@ html.sheet-open body{position:fixed;left:0;right:0;width:100%}
 .drow{display:flex;gap:10px;font-size:13.5px;line-height:1.45}
 .drow .k{flex:none;width:52px;color:var(--text2);font-weight:600;font-size:12.5px;padding-top:1px}
 .drow .v{flex:1;min-width:0;color:var(--text);word-break:break-word}
-.dlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dlinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:42px;padding:0 14px;border-radius:12px;background:var(--chip);color:var(--text);font-size:13.5px;font-weight:700;white-space:nowrap}
 .btn.primary{background:var(--accent);color:var(--accent-text)}
 .btn.lineb{background:#06C755;color:#fff;font-weight:800}
 .dlinks .btn.lineb:link,.dlinks .btn.lineb:visited{background:#06C755;color:#fff}
-.btn.gmap{background:var(--chip)}
+.btn.gmap{background:var(--chip);gap:6px}
+.btn.gmap svg{width:16px;height:16px;flex:none;display:block}
 .btn:disabled{opacity:.4}
-.dacts{display:flex;gap:8px;margin-top:12px}
-.dacts .btn{flex:1;height:46px;font-size:14.5px}
-.dacts .btn.primary{flex:1.4}
+/* v12.2: 상세 시트 하단 액션 = 2×2 동일 크기 그리드(4개 버튼 같은 폭·높이·글자) · 홀수면 마지막 버튼이 한 줄 전체 */
+.dacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.dlinks .btn,.dacts .btn{width:100%;min-width:0;height:46px;padding:0 10px;font-size:14.5px;font-weight:700;border-radius:12px;line-height:1.15}
+.dlinks .btn:last-child:nth-child(odd),.dacts .btn:last-child:nth-child(odd){grid-column:1 / -1}
 .dprice{font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;font-size:14.5px;letter-spacing:-0.02em;color:var(--accent);white-space:nowrap}
 .dprice .won{font-weight:600;font-size:.88em;opacity:.9}
 .dprice-note{display:block;margin-top:2px;font-size:12.5px;color:var(--text2);font-weight:500}
@@ -1081,13 +1083,18 @@ html[data-theme="light"] .tact.grab{color:#067a40}
 .fixrow .tacts{margin-top:4px}
 .trow.optgrp .tname{letter-spacing:-0.02em}
 
-/* swipe-to-delete — iOS식 오른쪽→왼쪽: 빨간 삭제 */
+/* v12.3: 카카오톡식 왼쪽 스와이프 액션 트레이 — 원형 지도(Google G)·그랩·삭제 */
 .sw{position:relative;overflow:hidden;background:var(--bg)}
-.sw-del{position:absolute;top:1px;right:0;bottom:1px;width:82px;background:#DC2626;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  font-size:13px;font-weight:800;letter-spacing:-0.02em;cursor:pointer;-webkit-user-select:none;user-select:none}
-.sw-del svg{width:19px;height:19px;pointer-events:none}
-.sw-del span{pointer-events:none}
-.sw-del:active{background:#C81E1E}
+.sw-tray{position:absolute;top:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:0 10px 0 14px;z-index:0}
+.sw-act{flex:none;width:56px;height:56px;border-radius:50%;background:#3f434e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:11.5px;font-weight:800;letter-spacing:-0.02em;line-height:1;text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none;
+  transform:scale(.82);opacity:.55;transition:transform .18s cubic-bezier(.2,.8,.2,1),opacity .18s}
+.sw.sw-open .sw-act,.sw.sw-drag .sw-act{transform:scale(1);opacity:1}
+.sw-act:active{filter:brightness(1.18)}
+.sw-act svg{width:20px;height:20px;flex:none;display:block}
+.sw-act span{pointer-events:none}
+.sw-act.del{background:#ff5a2d}
+.sw-act.del:active{background:#e84a1d;filter:none}
 .sw > .trow{position:relative;z-index:1;background:var(--bg);transform:translateX(0);will-change:transform;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .sw > .trow.cand{background:var(--cand-bg)}
 .sw > .trow.picked{background:var(--bg);box-shadow:inset 0 0 0 999px var(--accent-soft)}
@@ -1097,7 +1104,8 @@ html[data-theme="light"] .tact.grab{color:#067a40}
 .slot-cards > .sw{border-bottom:1px solid var(--line)}
 .slot-cards > .sw:last-child{border-bottom:0}
 .slot-cards > .sw > .trow{border-bottom:0}
-html[data-theme="light"] .sw-del{background:#DC2626;color:#fff}
+html[data-theme="light"] .sw-act{background:#474c57}
+html[data-theme="light"] .sw-act.del{background:#ff5a2d}
 
 /* move sheet (몇 번째로 옮길까요?) */
 .mvcur{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);font-weight:600;margin-bottom:10px}
@@ -3138,6 +3146,21 @@ var SLOT_DEF = {
   fixed: { n: '고정', ic: '📌' }
 };
 var SW_TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.9 12.2a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/><path d="M10 11v5.5M14 11v5.5"/></svg>';
+var SW_GRAB_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.3 10.2l1.4-4.1A2 2 0 0 1 8.6 4.8h6.8a2 2 0 0 1 1.9 1.3l1.4 4.1c.8.4 1.3 1.2 1.3 2.1v4.2a1 1 0 0 1-1 1h-1.2a1 1 0 0 1-1-1v-.9H7.2v.9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4.2c0-.9.5-1.7 1.3-2.1zm2.5-.5h8.4l-1-3.1a.4.4 0 0 0-.4-.3H8.7a.4.4 0 0 0-.4.3l-1 3.1zM7 13.4a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8zm10 0a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8z"/></svg>';
+/* v12.3: 일정 카드 왼쪽 스와이프 트레이 — 지도(Google G)·그랩·삭제(고정 일정은 삭제 없이 지도·그랩만) */
+function swTrayHTML(d, e) {
+  var o = (e && e.o) || {}, p = placeOfEntry(o);
+  var ll = entryLL(e) || o.ll || null;
+  var mapU = (p && p.map) || o.map || (ll ? ('https://www.google.com/maps/search/?api=1&query=' + ll[0] + ',' + ll[1]) : '');
+  var gObj = p || (ll ? { name: o.name || '', ll: ll, aka: o.aka || '' } : null);
+  var grabU = gObj ? grabURLFrom(null, gObj, pickupPoint().label) : '';
+  var nm = o.name || '';
+  var h = '';
+  if (mapU) h += '<a class="sw-act map" href="' + esc(mapU) + '" target="_blank" rel="noopener" data-swact="map" aria-label="' + esc(nm + ' 구글 지도 열기') + '">' + G_GICON + '<span>지도</span></a>';
+  if (grabU) h += '<a class="sw-act grab" href="' + esc(grabU) + '" target="_blank" rel="noopener" data-swact="grab" aria-label="' + esc(nm + '까지 Grab 호출') + '">' + SW_GRAB_SVG + '<span>그랩</span></a>';
+  if (!e.fix) h += '<button type="button" class="sw-act del" data-act="swdel" data-swact="del" data-k="' + esc(e.k) + '" data-day="' + d.n + '" aria-label="' + esc(nm + ' 삭제') + '">' + SW_TRASH_SVG + '<span>삭제</span></button>';
+  return h ? ('<div class="sw-tray">' + h + '</div>') : '';
+}
 var SP_KEY = 'karrot_slot_picks_v1';
 var SLOT_PICKS = {};
 try { var _sp = JSON.parse(localStorage.getItem(SP_KEY) || '{}'); if (_sp && typeof _sp === 'object' && !Array.isArray(_sp)) SLOT_PICKS = _sp; } catch (e) {}
@@ -3334,13 +3357,9 @@ function schedHTML() {
           '<button type="button" data-act="down" data-k="' + esc(e.k) + '" data-day="' + d.n + '" ' + (mi >= mov.length - 1 ? 'disabled' : '') + ' aria-label="아래로 이동">▼</button></div>';
       }
       rw += '</div>';
-      if (e.fix) { h += rw; }
-      else {
-        /* 삭제 가능한 일정 카드: iOS식 오른쪽→왼쪽 스와이프 → 빨간 삭제 (고정행 fixrow 제외) */
-        h += '<div class="sw" data-sw="' + esc(e.k) + '">' +
-          '<button type="button" class="sw-del" data-act="swdel" data-k="' + esc(e.k) + '" data-day="' + d.n + '" aria-label="' + esc((o.name || '일정') + ' 삭제') + '">' + SW_TRASH_SVG + '<span>삭제</span></button>' +
-          rw + '</div>';
-      }
+      var swTray = swTrayHTML(d, e);
+      if (swTray) h += '<div class="sw' + (e.fix ? ' sw-fix' : '') + '" data-sw="' + esc(e.k) + '">' + swTray + rw + '</div>';
+      else h += rw;
     });
   });
   if (!list.length) h += '<div class="empty">이 날은 비어 있어요 · 아래 + 추가로 장소를 넣어 보세요</div>';
@@ -3389,7 +3408,9 @@ function todayHTML() {
     var priceStr = cst > 0 ? ('฿' + fmtN(cst) + ' <span class="won">(' + fmtWon(cst) + ')</span>') : ((p && p.pg) ? esc(p.pg) : esc((p && p.price || '').slice(0, 18)));
     var numTxt = e.alt ? '·' : (e.slotNum == null ? '' : String(e.slotNum));
     var cls = 'trow todayrow' + (e.fix ? ' fix fixrow' : '');
-    h += '<div class="' + cls + '" role="listitem" data-act="' + (e.fix ? 'fixrow' : 'schedrow') + '" data-k="' + esc(e.k) + '" data-day="' + d.n + '">';
+    var swTray = swTrayHTML(d, e);
+    h += (swTray ? ('<div class="sw' + (e.fix ? ' sw-fix' : '') + '" data-sw="' + esc(e.k) + '">' + swTray) : '') +
+      '<div class="' + cls + '" role="listitem" data-act="' + (e.fix ? 'fixrow' : 'schedrow') + '" data-k="' + esc(e.k) + '" data-day="' + d.n + '">';
     h += '<div class="tcol"><div class="tst">' + esc(tMain || '–') + '</div>' + (endStr ? '<div class="ten">' + esc(endStr) + '</div>' : '') + '</div>';
     if (!e.fix) h += '<div class="tnum' + ((e.slotGrp || b.isOpt) ? ' grp' : '') + '">' + numTxt + '</div>';
     h += '<div class="tthumb">' + thumb + '</div>';
@@ -3398,7 +3419,7 @@ function todayHTML() {
       (areaTxt ? '<span>' + esc(areaTxt) + '</span>' : '') + (p && p.vint ? '<span class="pillc opt">빈티지·편집샵</span>' : '') +
       (b.isOpt ? '<button type="button" class="pillc opt jgrp" data-act="jumpgrp" data-day="' + d.n + '" data-slot="' + esc(b.key) + '" data-firstk="' + esc(b.items[0].k) + '" aria-label="' + esc(b.def.n + ' ' + b.items.length + '개 중 선택 · 동선 짜기에서 후보 보기') + '">' + b.items.length + '개 중 선택</button>' : '') + '</div>';
     h += '<div class="tcost">' + priceStr + '</div></div>';
-    h += '</div>';
+    h += '</div>' + (swTray ? '</div>' : '');
   });
   if (!pk.list.length) h += '<div class="empty">이 날은 비어 있어요 · 동선 짜기에서 장소를 추가해 보세요</div>';
   h += '</div>';
@@ -5192,6 +5213,8 @@ function dayPickerHTML(p, kind) {
     '<button type="button" class="btn primary" data-act="detdone"' + (DET.pick ? '' : ' disabled') + '>완료</button></div></div>';
   return h;
 }
+/* v12.2: 상세 시트 '구글 지도' 버튼용 컬러 Google G 아이콘(인라인 SVG · 외부 요청 없음) */
+var G_GICON = '<svg viewBox="0 0 48 48" width="16" height="16" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 function renderDetail() {
   var p = BY[DET.key]; if (!p) return;
   var cand = isPlaceCand(p);
@@ -5221,7 +5244,7 @@ function renderDetail() {
   h += '<div class="drow"><span class="k">거리</span><span class="v">' + (GEO ? '내 위치' : '숙소') + '에서 ' + dt.d + ' · ' + dt.t + (p.area ? ' · ' + esc(p.area) : '') + '</span></div>';
   h += '</div>';
   h += '<div class="dlinks">';
-  if (p.map) h += '<a class="btn gmap" href="' + esc(p.map) + '" target="_blank" rel="noopener" data-gmap="1">구글 지도 ↗</a>';
+  if (p.map) h += '<a class="btn gmap" href="' + esc(p.map) + '" target="_blank" rel="noopener" data-gmap="1">' + G_GICON + '구글 지도</a>';
   h += '<a class="btn primary" href="' + esc(grabURL(p)) + '" target="_blank" rel="noopener" data-grab="1">Grab 호출</a>';
   if (p.line && p.line.u) h += '<a class="btn lineb" href="' + esc(p.line.u) + '" target="_blank" rel="noopener" data-line="1" title="LINE 공식' + (p.line.b ? ' · ' + esc(p.line.b) : '') + '">LINE</a>';
   if (p.book) h += '<a class="btn' + ((/line\.me|lin\.ee/i.test(p.book) || /LINE/i.test(String(p.bookL || ''))) ? ' lineb' : '') + '" href="' + esc(p.book) + '" target="_blank" rel="noopener"' + (/LINE/i.test(String(p.bookL || '')) ? ' data-line="2"' : '') + '>' + esc(p.bookL || '예약 ↗') + '</a>';
@@ -5903,16 +5926,17 @@ document.addEventListener('click', function (ev) {
   if (act === 'stdel') { if (ST_DET.busy) return; var dit = stItemById(ST_DET.id); if (!dit) return; if (!ST_DET.del) { ST_DET.del = true; renderStDetail(); return; } stDeleteItem(dit); return; }
   if (act === 'strefresh') { stRefreshClick(); return; }
 });
-// ---------- iOS-style swipe-to-delete (오른쪽 → 왼쪽: 빨간 삭제) ----------
-var SW_OPEN_X = -82, SW_THRESHOLD_X = -40;
+// ---------- v12.3: 카카오톡식 왼쪽 스와이프 액션 트레이 (원형 지도·그랩·삭제) ----------
 var SW_TRANS = 'transform .22s cubic-bezier(.22,.9,.28,1)';
 var SW = { open: null, drag: null, swallow: false };
 function swRowOf(sw) { return sw ? sw.querySelector('.trow') : null; }
+function swTrayW(sw) { var t = sw ? sw.querySelector('.sw-tray') : null; return t ? Math.round(t.getBoundingClientRect().width) : 0; }
 function swSet(sw, x, animate) {
   var row = swRowOf(sw); if (!row) return;
   row.style.transition = animate ? SW_TRANS : 'none';
   row.style.transform = 'translateX(' + x + 'px)';
-  sw.classList.toggle('sw-open', x <= SW_OPEN_X + 0.5);
+  var w = swTrayW(sw);
+  sw.classList.toggle('sw-open', w > 0 && x <= -w + 0.5);
 }
 function swClose(sw, animate) {
   if (!sw) return;
@@ -5922,7 +5946,8 @@ function swClose(sw, animate) {
 }
 function swOpen(sw) {
   if (SW.open && SW.open !== sw) swClose(SW.open, true);
-  swSet(sw, SW_OPEN_X, true);
+  var w = swTrayW(sw); if (w <= 0) return;
+  swSet(sw, -w, true);
   sw.classList.add('sw-open'); sw.classList.remove('sw-drag');
   SW.open = sw;
 }
@@ -5933,7 +5958,7 @@ document.addEventListener('pointerdown', function (ev) {
   if (_tg && _tg.closest && _tg.closest('.mapbox')) return;   /* v12: 지도 위 터치는 드래그·핀 탭 전용 — 스와이프 제스처 가드 */
   var t = ev.target;
   if (!t || !t.closest) return;
-  if (t.closest('.sw-del')) return;   /* 빨간 삭제 버튼은 그대로 클릭 */
+  if (t.closest('.sw-act')) return;   /* v12.3: 트레이 원형 버튼은 그대로 클릭 */
   var row = t.closest('.sw > .trow');
   var msw = row ? row.parentNode : null;
   if (SW.open && msw !== SW.open) {
@@ -5941,8 +5966,10 @@ document.addEventListener('pointerdown', function (ev) {
     if (t.closest('#view')) SW.swallow = true;  /* 다른 카드/다른 곳 탭 → 열린 카드만 닫힘 */
   }
   if (!row) return;
-  var base = (SW.open === msw) ? SW_OPEN_X : 0;
-  SW.drag = { sw: msw, row: row, id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, base: base, x: base, locked: false };
+  var w = swTrayW(msw);
+  if (w <= 0) return;   /* 트레이 없는 행은 스와이프 비활성 */
+  var base = (SW.open === msw) ? -w : 0;
+  SW.drag = { sw: msw, row: row, id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, base: base, x: base, max: -w, locked: false };
 }, true);
 document.addEventListener('pointermove', function (ev) {
   var g = SW.drag; if (!g || ev.pointerId !== g.id) return;
@@ -5959,7 +5986,7 @@ document.addEventListener('pointermove', function (ev) {
   }
   var x = g.base + dx;
   if (x > 0) x = 0;
-  if (x < SW_OPEN_X) x = SW_OPEN_X;
+  if (x < g.max) x = g.max;
   g.x = x;
   g.row.style.transform = 'translateX(' + x + 'px)';
 }, { passive: true });
@@ -5967,23 +5994,23 @@ function swEnd(ev, cancelled) {
   var g = SW.drag; if (!g || ev.pointerId !== g.id) return;
   SW.drag = null;
   if (!g.locked) {
-    if (g.base === SW_OPEN_X) {   /* 열린 카드 몸통을 탭 → 닫기만 */
+    if (g.base < 0) {   /* 열린 카드 몸통을 탭 → 닫기만 */
       swClose(g.sw, true);
       SW.swallow = true;
     }
     return;
   }
   g.sw.classList.remove('sw-drag');
-  var openIt = cancelled ? (g.base === SW_OPEN_X) : (g.x <= SW_THRESHOLD_X);
+  var openIt = cancelled ? (g.base < 0) : (g.x <= g.max * 0.42);
   if (openIt) swOpen(g.sw); else swClose(g.sw, true);
   SW.swallow = true;   /* 스와이프 뒤 따라오는 click(상세 열기 등) 차단 */
 }
 document.addEventListener('pointerup', function (ev) { swEnd(ev, false); }, true);
 document.addEventListener('pointercancel', function (ev) { swEnd(ev, true); }, true);
 document.addEventListener('click', function (ev) {
-  if (!SW.swallow) return;
-  SW.swallow = false;
-  ev.stopPropagation(); ev.preventDefault();
+  if (SW.swallow) { SW.swallow = false; ev.stopPropagation(); ev.preventDefault(); return; }
+  var sa = ev.target && ev.target.closest ? ev.target.closest('.sw-act') : null;
+  if (sa && sa.tagName === 'A') { var ssw = sa.closest('.sw'); if (ssw) setTimeout(function () { swClose(ssw, true); }, 30); }
 }, true);
 /* 동선 추천 큰 사진 갤러리: 좌우 스와이프 시 사진 수 배지(1/4) 갱신 */
 document.addEventListener('scroll', function (ev) {
