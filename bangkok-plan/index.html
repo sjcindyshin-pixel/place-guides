@@ -2136,6 +2136,7 @@ a.rb.areamap:active{background:#cfe0ff;transform:scale(.97)}
    2026-12-29 v8.17 — 📍 지금 내 위치 시트에 반경 칩 300m · 500m · 1km (기본 500m · 거리순 · 반경별 최대 12/18/30곳) · 상단 부제 `500m 내 N곳`이 반경·종류에 맞춰 실시간 변경 · 고른 장소가 반경 밖이면 첫 항목으로 · 0곳이면 한 줄 원클릭(`이 반경에 식당 없음 — 1km로 넓혀 보기`) · list 내부 스크롤 그대로 · `주변 다른 장소` 별도 제목줄 제거로 시트 높이 유지 · bangkok-plan/index.html 단독
    2026-12-29 v8.18 — 📍 지금 내 위치 시트: ① 부제 바로 아래 `🚇 가까운 BTS · 역명 · 거리 ↗` 1줄 버튼 — BTS_ST 영업 중 60역(수쿰빗선 47 + 실롬선 13 · 시암 공유 · N6 Sena Ruam 제외 · Google Maps 좌표·place_id 2026-12-29 검증 · bank W=S7~S12) + 차오프라야강 중심선(CHAO_PHR)으로 같은 강변 역 우선 (Song Wat → 사판탁신 2.2km · ICONSIAM → 끄룽톤부리 · 통로 → 통로 · 아속 → 아속) · 탭 → Google Maps 도보 길찾기 새 탭(origin 내 위치 → destination 역 + destination_place_id + travelmode=walking) · 골드라인 제외 · ② `[전체][식당][카페]` 카테고리 필터 칩 제거 · 주변 목록을 카테고리 섹션(🍽️ 식당 → ☕ 카페 → 🛍️ 쇼핑 → 🍸 바 → 💆 마사지 → 📸 구경 → 📍 기타 · 0곳 섹션 숨김 · 섹션 안 거리순)으로 묶음 · 반경 상한 20/30/50곳 · 0곳이면 한 줄 원클릭(`500m로 넓혀 보기`) · Ros Ocha · Vanich House · d4-ros-ocha · MIG_VER 26 · bangkok-plan/index.html 단독
    2026-12-29 v8.19 — 📍 지금 내 위치 시트: `[2km]` 반경 칩 추가 — `[300m] [500m] [1km] [2km]` 4개 1줄 · 반경별 상한 20 / 30 / 50 / 80곳 · 0곳 한 줄 원클릭 넓히기 체인 300m → 500m → 1km → 2km · 저장 장소가 2km 안에 있으면 반경 시트(1km 0곳이어도 2km로 넓혀 보기) · 아이콘 원클릭 구글 지도 연결: ① 미리보기 카드 사진/아이콘 → 구글 지도 `<a>` + 우하단 작은 Google `G` 배지(18px · 높이 불변) ② `구글 평점 ★ X.Y` → 구글 지도 `<a>` + 아주 작은 ↗ ③ 목록 행 왼쪽 카테고리 아이콘 36px `<a>` + stopPropagation(탭 → 그 장소 구글 지도 새 탭 · 선택 유지) · 행 이름/거리 탭 = 기존대로 미리보기 선택 · 장소 URL은 실제 `map` 우선 없으면 좌표 검색 URL · `🚇 가까운 BTS` 그대로 · ③ 일정 카드의 기존 `[📍 지역]` 알약(`.rb`) → `<a>` 링크: 탭하면 항상 `origin` 없는 실시간 내 위치 → 목적지 구글 지도 길찾기(`data-areamap="1"` · target=_blank rel=noopener · stopPropagation · 알약 모양 그대로 · 버튼 추가 0개 · 목적지 없는 카드는 기존 `<span>` 유지) · 거리 알약(`data-godistmap`)은 v8.9.2(`usePrev` 일 때 `&origin=직전 일정`) 그대로 · bangkok-plan/index.html 단독
+   2026-12-29 v8.20 — 💬 LINE · 메일 · 전화 자동 예약 시트: 초록 LINE 버튼 → openBookSheet(placeKey) (날짜·시간·프로그램·인원·이름 → 영문 문구 1박스 → LINE oaMessage/개인ID 복사·mailto·tel·복사) · LINE 없는 스파·식당 카드에 ✉️ 예약 문의 / 📞 문의 1개 (BOOK_X: 공식 검증 전화·메일 — De Rest @derestspa·derestspabangkok@gmail.com·+66 2 652 0636 · Health Land 에까마이/아속 @healthlandspa·+66 2 392 2233/+66 2 261 1110 · Sofitel H5213@sofitel.com·+66 2 126 9999 · Signiel 개인 signiel1234·+66 83 782 1234) · 웹 예약 링크는 시트 하단 조용한 1줄 · 문구에는 닉네임(기본 Cindy)만
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -2196,6 +2197,39 @@ a.rb.areamap:active{background:#cfe0ff;transform:scale(.97)}
 .hassw .swb-grab{background:#00b14f}
 .hassw .swb-grab .swic svg{width:calc(29px*min(var(--fs),1.1));height:calc(13.3px*min(var(--fs),1.1))}
 .hassw .swb-grab .swlb{font-size:calc(9.5px*min(var(--fs),1.16));letter-spacing:-.35px}
+/* ================================================================
+   2026-12-29 v8.20 — 💬 LINE · 메일 · 전화 자동 예약 문의 시트 (bk*) · ✉️ 예약 문의 / 📞 문의 버튼
+   ================================================================ */
+.pkask{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 10px;border-radius:12px;border:1px solid #f3c9b3;background:#fff6f2;color:#b84733;font:inherit;font-size:calc(12.5px*min(var(--fs),1.2));font-weight:800;letter-spacing:-.2px;line-height:1.15;white-space:nowrap;text-decoration:none;box-sizing:border-box;-webkit-tap-highlight-color:transparent;flex:0 0 auto;cursor:pointer}
+.pkask:active{background:#ffe6dd}
+.bookrow .pkask{flex:0 0 auto;min-height:34px}
+.pkacts{flex-wrap:wrap;justify-content:flex-end}
+.sheet.bksheet .in{max-height:90vh}
+.bksub{margin:0 2px 6px;font-size:calc(14.5px*min(var(--fs),1.16));font-weight:800;color:#2b303a;line-height:1.35;overflow-wrap:anywhere;word-break:keep-all}
+.bkrow{display:flex;align-items:flex-start;gap:6px;margin-top:7px;min-width:0}
+.bklab{flex:0 0 54px;margin:0;padding-top:11px;font-size:calc(12px*min(var(--fs),1.1));font-weight:800;color:#8a919e;letter-spacing:.1px;line-height:1.2;white-space:nowrap}
+.bkrow .bkchips{flex:1 1 auto;min-width:0}
+.bkrow .bkin{flex:1 1 auto;width:auto;min-width:0;margin-top:0}
+.bkunder{display:block;width:calc(100% - 60px);margin:6px 0 0 60px}
+.bkmlab{display:block;margin:10px 2px 5px;font-size:calc(12px*min(var(--fs),1.1));font-weight:800;color:#8a919e;letter-spacing:.1px}
+.bkchips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.bkchip{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 11px;border-radius:999px;border:1px solid #eadfd9;background:#fff;color:#5b6472;font:inherit;font-size:calc(13px*min(var(--fs),1.14));font-weight:700;letter-spacing:-.2px;line-height:1.1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.bkchip.on{background:#fdf0ec;border-color:#f3c9b3;color:#b84733;font-weight:800}
+.bkchip:active{background:#faf5f3}
+.bkin{display:block;width:100%;margin-top:6px;min-height:42px;padding:6px 10px;border:1.5px solid #efe4e0;border-radius:11px;background:#fff;color:#14161a;font:inherit;font-size:calc(15px*min(var(--fs),1.15));font-weight:700;letter-spacing:-.2px;box-sizing:border-box;-webkit-appearance:none}
+.bkin:focus{outline:2px solid #e86f5a;outline-offset:0;border-color:#e86f5a}
+.bkmsg{margin:9px 0 0;padding:10px 12px;border-radius:12px;background:#faf5f2;border:1px solid #eee0da;font-family:'DM Sans','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;font-size:calc(14px*min(var(--fs),1.16));font-weight:700;line-height:1.45;color:#2b303a;overflow-wrap:anywhere;word-break:break-word}
+.bkbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bkbtn{flex:1 1 44%;min-width:0;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 8px;border-radius:13px;border:1px solid #eadfd9;background:#fff;color:#3b4250;font:inherit;font-size:calc(14px*min(var(--fs),1.12));font-weight:800;letter-spacing:-.2px;line-height:1.15;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.bkbtn.bkl{background:#06C755;border-color:#06C755;color:#fff}
+.bkbtn.bkl:active{background:#05b34c}
+.bkbtn.bkmail{background:#eaf4ff;border-color:#c6dcf5;color:#145b91}
+.bkbtn.bkmail:active{background:#d9ebfa}
+.bkbtn.bktel{background:#eaf7ef;border-color:#bfe3cb;color:#0b6a4c}
+.bkbtn.bktel:active{background:#d8eee0}
+.bkbtn.bkghost{flex:1 1 100%;min-height:42px;background:#f7f8fa;color:#5b6472}
+.bkbtn.bkghost:active{background:#eceef3}
+.bkweb{display:block;margin:9px 2px 0;text-align:center;font-size:calc(12.5px*min(var(--fs),1.1));font-weight:700;color:#8a919e;text-decoration:underline;overflow-wrap:anywhere}
 </style>
 <script>
 /* 🔠 글자 크기 — 첫 화면을 그리기 전에 저장된 배율을 먼저 적용해 깜빡임을 막는다 */
@@ -2366,6 +2400,11 @@ try{var _fsN=parseFloat(localStorage.getItem('bangkok_plan_font'));if(_fsN>=0.8&
 <!-- 📍 지금 내 위치 일정에 넣기 — 근처 저장 장소 미리보기 / Google 주변 후보 1탭 / 직접 입력 (v8.8) -->
 <div class="sheet geosheet" id="geoSheet" data-noswipe>
   <div class="in" id="geoIn"></div>
+</div>
+
+<!-- 💬 v8.20 — LINE · 메일 · 전화 자동 예약 문의 시트 (openBookSheet) -->
+<div class="sheet bksheet" id="bookSheet" data-noswipe role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+  <div class="in" id="bookIn"></div>
 </div>
 
 <!-- 🚗 내 위치 → 찍은 카드 바로 가기 (카드의 🚗 가기) -->
@@ -8570,48 +8609,134 @@ function spaLineOf(o) {
   const k = pkn(o.name || o.n || '');
   return SPA_LINE[k] || (o.key && SPA_LINE[o.key]) || null;
 }
+/* 💬 v8.20 — 예약 문의 연락처 (공식 사이트·Google Maps 2026-12-29 확인분만 · 키 = pkn(장소명))
+   ph = 전화 · em = 메일 · ln = LINE 초대 링크(ID 없음) — LINE 공식 @계정은 SPA_LINE 재사용 */
+const BOOK_X = {
+  "thequeensalon&spa(thonglor)": {"ph": "+66 88 932 8969"},
+  "healthymassagesukhumvit33phromphong": {"ph": "+66 81 110 0709"},
+  "eszencemassage&spa": {"ph": "+66 95 279 6016"},
+  "treasurespathonglor": {"ph": "+66 87 793 4360"},
+  "오아시스스파(oasisspasukhumvit31)": {"ph": "+66 2 262 2122"},
+  "leléstudio": {"ph": "+66 94 949 8896"},
+  "manjaispa(만짜이마사지)": {"ph": "+66 89 215 5799"},
+  "signielmassage시그니엘마사지(에까마이)": {"ph": "+66 83 782 1234"},
+  "whitewoodgreenspa&wellness(에까마이12)": {"ph": "+66 61 802 2244"},
+  "healthlandspa&massageekkamai(헬스랜드에까마이)": {"ph": "+66 2 392 2233"},
+  "betterdayhealthymassage@novotelsukhumvit20": {"ph": "+66 81 101 0729"},
+  "athai&massage(byaspa)": {"ph": "+66 2 001 2621"},
+  "sensesmassagesukhumvit19": {"ph": "+66 92 271 2551"},
+  "makkhahealth&spa(헤리티지아속)": {"ph": "+66 65 524 4249"},
+  "relaxingtimemassageandspaasok": {"ph": "+66 88 885 7797"},
+  "edentheultimatespa&massage(수쿰윗11)": {"ph": "+66 83 593 6262"},
+  "healthlandspa&massageasoke(헬스랜드아속)": {"ph": "+66 2 261 1110"},
+  "lekmassagebangkok-lekfootmassage(시암)": {"ph": "+66 2 658 3930"},
+  "siamserenesilommassage(시암세린실롬)": {"ph": "+66 2 064 9944"},
+  "onceuponathai(라차담리·프라이빗온천)": {"ph": "+66 95 292 9699"},
+  "erawanthaimassageandheadspa(올드타운)": {"ph": "+66 97 974 7270"},
+  "armarapa(아리)": {"ph": "+66 88 623 2163"},
+  "myspa(아속)": {"ph": "+66 61 415 9722"},
+  "sofitelspawithl'occitane(록시땅스파)": {"em": "H5213@sofitel.com", "ph": "+66 2 126 9999"},
+  "유노모리온천&스파(yunomori)": {"ph": "+66 2 259 5778"},
+  "포타이프리미엄마사지통로(pothai)": {"ph": "+66 61 919 6954"},
+  "드레스트스파(derestspa)": {"ph": "+66 2 652 0636", "em": "derestspabangkok@gmail.com"},
+  "serenemassage(시암세린방락·강변)": {"ph": "+66 2 630 7744"},
+  "signielmassage시그니엘마사지": {"ph": "+66 83 782 1234"},
+  "tuengnuatuengtuamookata&bar(parkx에까마이)": {"ph": "+66 65 665 4697"},
+  "sritratrestaurantandbar": {"ph": "+66 2 088 0968"},
+  "blackcanyon(수쿰빗71·에까마이)": {"ph": "+66 2 382 2015"},
+  "쌩차이포차나": {"ph": "+66 81 376 0150"},
+  "ombramoderntavern@seenspace": {"ph": "+66 64 790 7343"},
+  "nonnanellabylenzi": {"ph": "+66 2 038 2184"},
+  "yumyum": {"ph": "+66 63 927 5628"},
+  "schnitzel's": {"ph": "+66 61 496 8551", "ln": "https://lin.ee/sbZmy0sK"}
+};
+function bkKeyOf(o) { return pkn((o && (o.name || o.n)) || '') || ((o && o.key) || ''); }
+function bkExtraOf(o) {
+  if (!o) return {};
+  const k1 = pkn(o.name || o.n || '');
+  return BOOK_X[k1] || (o.key && BOOK_X[o.key]) || {};
+}
+function bkLineOf(o) {
+  if (!o) return null;
+  const k1 = pkn(o.name || o.n || '');
+  const sl = SPA_LINE[k1] || (o.key && SPA_LINE[o.key]) || null;
+  if (sl && (sl.id || sl.u)) return { id: sl.id || '', u: sl.u || '', b: sl.b || '' };
+  const x = bkExtraOf(o);
+  if (x.ln) return { id: '', u: x.ln, b: '' };
+  const bk = String(o.book || '');
+  if (pkIsLineUrl(bk)) {
+    let id = '';
+    const m = bk.match(/line\.me\/(?:R\/)?ti\/p\/([^/?#]+)/i);
+    if (m) { try { id = decodeURIComponent(m[1]); } catch (e) { id = m[1]; } if (id.charAt(0) === '~') id = id.slice(1); }
+    return { id: id, u: bk, b: '' };
+  }
+  return null;
+}
+function bookContactOf(o) {
+  if (!o) return null;
+  const t = o.catk || o.t || '';
+  if (t !== 'spa' && t !== 'thai' && t !== 'west') return null;
+  const x = bkExtraOf(o), line = bkLineOf(o);
+  const email = x.em || '', phone = x.ph || '';
+  if (!line && !email && !phone) return null;
+  const bk = String(o.book || '');
+  return { key: bkKeyOf(o), name: o.name || o.n || '', t: t, line: line, email: email, phone: phone,
+    book: pkIsLineUrl(bk) ? '' : bk, bookL: o.bookL || '' };
+}
+function pkAskBtnHTML(o, c, cls) {
+  const lbl = (c && c.email) ? '✉️ 예약 문의' : '📞 문의';
+  return '<button type="button" class="pkask' + (cls ? ' ' + cls : '') + '" data-bkopen="' + esc(bkKeyOf(o)) + '" aria-label="' + esc(((o && (o.name || o.n)) || '') + ((c && c.email) ? ' 예약 문의 시트 열기 · 이메일' : ' 문의 시트 열기 · 전화')) + '">' + lbl + '</button>';
+}
 function pkLineBtnHTML(o, line, cls) {
   if (!line || !line.u) return '';
   const done = /예약\s*완료/.test(String((o && o.bookL) || ''));
   const lbl = done ? '예약 완료 · LINE' : 'LINE';
-  return '<a class="pklineb' + (cls ? ' ' + cls : '') + '" href="' + esc(line.u) + '" target="_blank" rel="noopener" data-pkline="1"' +
+  return '<button type="button" class="pklineb' + (cls ? ' ' + cls : '') + '" data-pkline="1" data-bkopen="' + esc(bkKeyOf(o)) + '"' +
     (line.id ? ' data-lineid="' + esc(line.id) + '"' : '') +
     (line.b ? ' data-branch="' + esc(line.b) + '"' : '') +
-    ' title="' + esc('LINE 공식' + (line.b ? ' · ' + line.b : '')) + '"' +
-    ' aria-label="' + esc(((o && o.name) || '') + ' 공식 LINE 열기' + (line.id ? ' · ' + line.id : '') + (line.b ? ' · ' + line.b : '')) + '">' + lbl + '</a>';
+    ' title="' + esc('LINE 예약 문의' + (line.b ? ' · ' + line.b : '')) + '"' +
+    ' aria-label="' + esc(((o && (o.name || o.n)) || '') + ' 예약 문의 시트 열기' + (line.id ? ' · LINE ' + line.id : '') + (line.b ? ' · ' + line.b : '')) + '">' + lbl + '</button>';
 }
-/* 마사지·스파 카드 예약 버튼 — book 이 line.me 가 아니면 [예약 ↗]+[LINE], line.me 면 LINE 하나만 */
-function pkSpaRelHTML(o, cls) {
+/* 마사지·스파·식당 카드 예약 버튼 — LINE 있으면 [LINE](→ 예약 시트) · 없으면 [✉️ 예약 문의]·[📞 문의] 1개
+   웹 예약 URL(GoWabi·Klook·공식)은 [예약 ↗] 그대로 (시트 하단에도 조용한 링크 1줄) */
+function pkContactRelHTML(o, cls) {
   if (!o) return '';
   const isSpa = (o.catk || o.t) === 'spa';
-  if (!isSpa) return '';
-  const line = spaLineOf(o);
+  const c = bookContactOf(o);
   const book = String(o.book || '');
   const bookLine = pkIsLineUrl(book);
   let h = '';
   const bookBtn = '<a class="pkubook' + (cls ? ' ' + cls : '') + '" href="' + esc(book) + '" target="_blank" rel="noopener" data-pkbook="1" aria-label="' + esc((o.name || '') + ' 예약 페이지 열기 · ' + (o.bookL || '예약')) + '" title="' + esc(o.bookL || '예약') + '">예약 ↗</a>';
-  if (line) {
+  if (c && c.line) {
     if (book && !bookLine) h += bookBtn;
-    h += pkLineBtnHTML(o, line, cls);
-  } else if (book) {
-    if (bookLine) h += '<a class="pklineb' + (cls ? ' ' + cls : '') + '" href="' + esc(book) + '" target="_blank" rel="noopener" data-pkline="1">LINE</a>';
-    else h += bookBtn;
+    h += pkLineBtnHTML(o, c.line, cls);
+  } else if (c && (c.email || c.phone)) {
+    if (book && !bookLine) h += bookBtn;
+    h += pkAskBtnHTML(o, c, cls);
+  } else if (isSpa && book && !bookLine) {
+    h += bookBtn;
   }
   return h;
 }
-/* 내 일정 카드의 예약 줄 — 스파 verified 는 LINE 1개(외부 예약이면 예약+LINE 나란히) */
+/* 옛 이름 유지 — pkSpaRelHTML 은 pkContactRelHTML(식당까지 확장) 로 연결 */
+function pkSpaRelHTML(o, cls) { return pkContactRelHTML(o, cls); }
+/* 내 일정 카드의 예약 줄 — LINE은 예약 시트로 · LINE 없으면 ✉️ 예약 문의 / 📞 문의 1개 · 웹 예약은 그대로 */
 function spaEntryBookRowHTML(o) {
   if (!o) return '';
-  const isSpa = (o.catk || o.t) === 'spa';
-  const line = isSpa ? spaLineOf(o) : null;
+  const c = bookContactOf(o);
   const book = String(o.book || '');
-  if (line) {
-    if (book && !pkIsLineUrl(book)) {
-      return '<div class="bookrow"><a class="bookln" href="' + esc(book) + '" target="_blank" rel="noopener">' + esc(o.bookL || '🔗 예약') + '</a>' + pkLineBtnHTML(o, line) + '</div>';
-    }
-    return pkLineBtnHTML(o, line, 'blk');
+  const bookLine = pkIsLineUrl(book);
+  const webBook = (book && !bookLine) ? '<a class="bookln" href="' + esc(book) + '" target="_blank" rel="noopener">' + esc(o.bookL || '🔗 예약') + '</a>' : '';
+  if (c && c.line) {
+    if (webBook) return '<div class="bookrow">' + webBook + pkLineBtnHTML(o, c.line) + '</div>';
+    return pkLineBtnHTML(o, c.line, 'blk');
   }
-  if (book) return '<a class="bookln" href="' + esc(book) + '" target="_blank" rel="noopener">' + esc(o.bookL || '🔗 예약') + '</a>';
+  if (c && (c.email || c.phone)) {
+    const ask = pkAskBtnHTML(o, c);
+    if (webBook) return '<div class="bookrow">' + webBook + ask + '</div>';
+    return '<div class="bookrow">' + ask + '</div>';
+  }
+  if (webBook) return webBook;
   return '';
 }
 /* 💆 v8.15 — 전 마사지·스파 ‘아로마 60분’ 가격 (work/_spa_aroma60_verified.json · 2026-12-29 공식 메뉴·GoWabi 확인)
@@ -8824,7 +8949,7 @@ function pkCardMidHTML(r) {
 function pkCardActsHTML(r) {
   const isSpa = r.t === 'spa';
   let ub = '';
-  if (isSpa) ub += pkSpaRelHTML(r);   /* v8.9.5 — verified 24곳 LINE · 외부 예약이면 예약 ↗ + LINE */
+  ub += pkContactRelHTML(r);   /* v8.20 — LINE은 예약 시트로 · LINE 없으면 ✉️ 예약 문의 / 📞 문의 */
   if (r.ll) ub += '<a class="pkugrab" href="' + esc(grabURL({ o: r })) + '" target="_blank" rel="noopener" data-pkgrab="1" data-to="' + esc(r.name) + '"' + grabAria(r) + '><span class="grbm">Grab 호출</span></a>';
   return ub;
 }
@@ -8989,7 +9114,7 @@ function pkCardHTML(it) {
   h += '<div class="pkaddrow">' + pkBranchBtnHTML(r) + '<div class="pkaddslot">' + addBtn + '</div></div>';
   h += pkBranchListHTML(r);
   /* v8.14.1 — 카드 표면 [삭제]·[Grab 호출] 걷어냄(왼쪽 스와이프 트레이로 이동) → ★평점(+ spa 예약/LINE 링크)만 남긴다 */
-  const spaActs = pkSpaRelHTML(r);
+  const spaActs = pkContactRelHTML(r);
   h += '<div class="pkubar"><div class="pkmeta">' + pkCardRateHTML(r) + '</div>' +
     (spaActs ? '<div class="pkacts">' + spaActs + '</div>' : '') + '</div>';
   h += '</div></div>';
@@ -9036,7 +9161,7 @@ function optCardHTML(e, d, mv) {
   h += (mp ? '</a>' : '</div>');
   /* 카드 안쪽 하단 1줄 — 왼쪽 ★ | 오른쪽 [일정에 넣기] [× 빼기] (레거시 보류 항목 전용 · v8.4) */
   h += '<div class="pkubar optubar"><div class="pkmeta">' + pkCardRateHTML(r) + '</div><div class="pkacts optacts" data-noswipe="1">' +
-    pkSpaRelHTML(r) + altBtnHTML(e) + rm + '</div></div>';
+    pkContactRelHTML(r) + altBtnHTML(e) + rm + '</div></div>';
   h += '</div>';
   h += '</div>';
   return h;
@@ -9857,6 +9982,270 @@ function pkGeoAddManual() {
     else if (t.id === 'geoHours') { ev.preventDefault(); GEOADD.hours = t.value; }
   });
 })();
+/* ---------- 💬 v8.20 — LINE · 메일 · 전화 자동 예약 문의 시트 (openBookSheet) ----------
+   · 날짜(오늘·내일·직접) · 시간(지금+30분·지금+1시간·19~22시·직접) · 프로그램 · 인원 · 이름(기본 Cindy · localStorage)
+   · 실시간 영문 문구 1박스 → LINE(공식 @ oaMessage / 개인 ID 복사+ti/p/~) · mailto · tel · 문구만 복사
+   · 개인정보: 문구에는 닉네임만 — 전화·숙소·성명·여권·결제정보 없음 */
+const BKST = { key: '', rec: null, c: null, kind: 'spa', dateSel: 'today', dateVal: '', timeSel: '', timeVal: '', progSel: 'thai60', progCustom: '', party: 1, name: 'Cindy' };
+const BK_NAME_KEY = 'bangkok_plan_book_name';
+const BK_PROGS = [
+  ['thai60', '타이 60분', 'Thai Massage (60 min)'],
+  ['thai90', '타이 90분', 'Thai Massage (90 min)'],
+  ['aroma60', '아로마 60분', 'Aroma Massage (60 min)'],
+  ['aroma90', '아로마 90분', 'Aroma Massage (90 min)'],
+  ['foot60', '발 60분', 'Foot Massage (60 min)'],
+  ['custom', '직접 입력', '']
+];
+const BK_DINE_PROGS = [['table', '테이블 예약', ''], ['custom', '직접 입력', '']];
+const BK_PARTIES = [1, 2, 3, 4];
+const BK_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function bkNowBkk() {
+  const d = new Date(Date.now() + 7 * 3600 * 1000);
+  return { y: d.getUTCFullYear(), mo: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes() };
+}
+function bkISO(p) { return p.y + '-' + String(p.mo).padStart(2, '0') + '-' + String(p.d).padStart(2, '0'); }
+function bkTodayISO() { return bkISO(bkNowBkk()); }
+function bkAddDays(iso, n) {
+  const a = String(iso).split('-').map(Number);
+  const t = new Date(Date.UTC(a[0], a[1] - 1, a[2] + n));
+  return t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0') + '-' + String(t.getUTCDate()).padStart(2, '0');
+}
+function bkNowMin() { const p = bkNowBkk(); return p.h * 60 + p.mi; }
+function bkRound30(m) { let r = Math.round(m / 30) * 30; if (r >= 1440) r = 1410; return r; }
+function bkHM(m) { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+function bkFmtDate(iso) {
+  const a = String(iso || '').split('-').map(Number);
+  if (a.length !== 3 || !a[1] || !a[2]) return '';
+  return (BK_MON[a[1] - 1] || '') + ' ' + a[2];
+}
+function bkFmtTime(hhmm) {
+  const m = String(hhmm || '').match(/^(\d{1,2}):(\d{2})$/); if (!m) return '';
+  const h = Number(m[1]) % 24, mi = Number(m[2]);
+  const ap = h >= 12 ? 'PM' : 'AM', h12 = (h % 12) || 12;
+  return h12 + ':' + String(mi).padStart(2, '0') + ' ' + ap;
+}
+function bkTimeChips() {
+  const n = bkNowMin();
+  return [
+    { k: 'now30', label: '지금+30분', t: bkHM(bkRound30(n + 30)) },
+    { k: 'now60', label: '지금+1시간', t: bkHM(bkRound30(n + 60)) },
+    { k: '19:00', label: '19:00', t: '19:00' },
+    { k: '20:00', label: '20:00', t: '20:00' },
+    { k: '21:00', label: '21:00', t: '21:00' },
+    { k: '21:30', label: '21:30', t: '21:30' },
+    { k: '22:00', label: '22:00', t: '22:00' }
+  ];
+}
+function bkFindByKey(key) {
+  if (!key) return null;
+  if (typeof PICK_BY !== 'undefined' && PICK_BY[key]) return PICK_BY[key];
+  for (let i = 0; i < PICK.length; i++) if (PICK[i].key === key) return PICK[i];
+  for (let i = 0; i < DAYS.length; i++) {
+    const its = DAYS[i].items || [];
+    for (let j = 0; j < its.length; j++) if (pkn(its[j].name) === key) return its[j];
+  }
+  return null;
+}
+function bkProgEn() {
+  const custom = String(BKST.progCustom || '').replace(/\s+/g, ' ').trim();
+  if (BKST.progSel === 'custom') return custom;
+  if (BKST.kind !== 'spa') return '';
+  for (let i = 0; i < BK_PROGS.length; i++) if (BK_PROGS[i][0] === BKST.progSel) return BK_PROGS[i][2];
+  return 'Thai Massage (60 min)';
+}
+function bkNameText() { return String(BKST.name || '').replace(/\s+/g, ' ').trim() || 'Cindy'; }
+function bkMsgText() {
+  const date = bkFmtDate(BKST.dateVal), time = bkFmtTime(BKST.timeVal);
+  const n = Number(BKST.party) || 1;
+  const who = n + (n === 1 ? ' person' : ' people');
+  const pe = bkProgEn();
+  if (BKST.kind === 'spa') return 'Hello! Can I reserve ' + (pe || 'Thai Massage (60 min)') + ' for ' + who + ' on ' + date + ' at ' + time + '? Name: ' + bkNameText() + '. Thank you!';
+  return 'Hello! Can I reserve ' + (pe || 'a table') + ' for ' + who + ' on ' + date + ' at ' + time + '? Name: ' + bkNameText() + '. Thank you!';
+}
+function bkSubjectText() {
+  const date = bkFmtDate(BKST.dateVal), time = bkFmtTime(BKST.timeVal);
+  if (BKST.kind === 'spa') return 'Reservation request: ' + (bkProgEn() || 'Thai Massage (60 min)') + ' · ' + date + ' ' + time;
+  const n = Number(BKST.party) || 1;
+  return 'Table reservation request: ' + n + (n === 1 ? ' person' : ' people') + ' · ' + date + ' ' + time;
+}
+function bkLineHrefOf(c) {
+  if (!c || !c.line) return '';
+  const id = String(c.line.id || '');
+  if (!id) return String(c.line.u || '');
+  if (id.charAt(0) === '@') return 'https://line.me/R/oaMessage/' + encodeURIComponent(id) + '/?' + encodeURIComponent(bkMsgText());
+  return 'https://line.me/ti/p/~' + encodeURIComponent(id);
+}
+function bkMailHrefOf(c) {
+  if (!c || !c.email) return '';
+  return 'mailto:' + c.email + '?subject=' + encodeURIComponent(bkSubjectText()) + '&body=' + encodeURIComponent(bkMsgText());
+}
+function bkTelHrefOf(c) {
+  if (!c || !c.phone) return '';
+  return 'tel:' + String(c.phone).replace(/[^\d+]/g, '');
+}
+function bkCopyText(t) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(String(t)).catch(function () {}); return true; }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea'); ta.value = String(t); ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+  } catch (e) { return false; }
+}
+function bkSheetHTML() {
+  const c = BKST.c, rec = BKST.rec;
+  if (!c || !rec) return '';
+  const line = c.line, email = c.email, phone = c.phone;
+  let h = '<div class="gsh"><h3 id="bkTitle">💬 예약 문의</h3><button type="button" class="gsx" data-bkclose="1" aria-label="닫기">✕</button></div>';
+  h += '<div class="bksub">' + esc(rec.name || '') + '</div>';
+  /* 날짜 */
+  h += '<div class="bkrow"><span class="bklab">날짜</span><div class="bkchips" role="group" aria-label="날짜">';
+  [['today', '오늘'], ['tomorrow', '내일'], ['custom', '직접']].forEach(function (d) {
+    const on = BKST.dateSel === d[0];
+    h += '<button type="button" class="bkchip' + (on ? ' on' : '') + '" data-bkdate="' + d[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + d[1] + '</button>';
+  });
+  h += '</div></div>';
+  if (BKST.dateSel === 'custom') h += '<input class="bkin bkunder" id="bkDateIn" type="date" value="' + esc(BKST.dateVal) + '" aria-label="예약 날짜">';
+  /* 시간 */
+  h += '<div class="bkrow"><span class="bklab">시간</span><div class="bkchips" role="group" aria-label="시간">';
+  bkTimeChips().forEach(function (t) {
+    const on = BKST.timeSel === t.k;
+    h += '<button type="button" class="bkchip' + (on ? ' on' : '') + '" data-bktime="' + esc(t.k) + '" data-bktval="' + esc(t.t) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(t.label) + '</button>';
+  });
+  const ct = BKST.timeSel === 'custom';
+  h += '<button type="button" class="bkchip' + (ct ? ' on' : '') + '" data-bktime="custom" aria-pressed="' + (ct ? 'true' : 'false') + '">직접</button>';
+  h += '</div></div>';
+  if (ct) h += '<input class="bkin bkunder" id="bkTimeIn" type="time" value="' + esc(BKST.timeVal) + '" aria-label="예약 시간">';
+  /* 프로그램 */
+  const progs = BKST.kind === 'spa' ? BK_PROGS : BK_DINE_PROGS;
+  h += '<div class="bkrow"><span class="bklab">프로그램</span><div class="bkchips" role="group" aria-label="프로그램">';
+  progs.forEach(function (p) {
+    const on = BKST.progSel === p[0];
+    h += '<button type="button" class="bkchip' + (on ? ' on' : '') + '" data-bkprog="' + esc(p[0]) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(p[1]) + '</button>';
+  });
+  h += '</div></div>';
+  if (BKST.progSel === 'custom') h += '<input class="bkin bkunder" id="bkProgIn" type="text" value="' + esc(BKST.progCustom) + '" placeholder="예: Herbal Ball Massage (90 min)" aria-label="프로그램 직접 입력" autocomplete="off">';
+  /* 인원 */
+  h += '<div class="bkrow"><span class="bklab">인원</span><div class="bkchips" role="group" aria-label="인원">';
+  BK_PARTIES.forEach(function (n) {
+    const on = Number(BKST.party) === n;
+    h += '<button type="button" class="bkchip' + (on ? ' on' : '') + '" data-bkparty="' + n + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + n + '명</button>';
+  });
+  h += '</div></div>';
+  /* 이름 */
+  h += '<div class="bkrow"><span class="bklab">이름</span><input class="bkin" id="bkName" type="text" value="' + esc(BKST.name) + '" maxlength="24" autocomplete="off" autocapitalize="words" aria-label="예약자 이름"></div>';
+  /* 영문 문구 */
+  h += '<div class="bkmlab">영문 예약 문구</div><div class="bkmsg" id="bkMsg" aria-live="polite">' + esc(bkMsgText()) + '</div>';
+  /* 채널 버튼 — 실제 보유 채널만 */
+  h += '<div class="bkbtns">';
+  if (line) {
+    if (line.id && line.id.charAt(0) === '@') {
+      h += '<a class="bkbtn bkl" id="bkLine" href="' + esc(bkLineHrefOf(c)) + '" target="_blank" rel="noopener" data-bkline="oa">💬 LINE으로 열기</a>';
+    } else {
+      h += '<button type="button" class="bkbtn bkl" id="bkLine" data-bklinep="' + esc(bkLineHrefOf(c)) + '">💬 LINE으로 열기</button>';
+    }
+  }
+  if (email) h += '<a class="bkbtn bkmail" id="bkMail" href="' + esc(bkMailHrefOf(c)) + '" data-bkmail="1">✉️ 메일로 열기</a>';
+  if (phone) h += '<a class="bkbtn bktel" id="bkTel" href="' + esc(bkTelHrefOf(c)) + '" data-bktel="1">📞 전화 걸기</a>';
+  h += '<button type="button" class="bkbtn bkghost" id="bkCopy" data-bkcopy="1">📋 문구만 복사</button>';
+  h += '</div>';
+  if (c.book) h += '<a class="bkweb" href="' + esc(c.book) + '" target="_blank" rel="noopener">' + esc(c.bookL || '예약 페이지') + ' ↗</a>';
+  return h;
+}
+function bkUpdate() {
+  const c = BKST.c; if (!c) return;
+  const m = document.getElementById('bkMsg'); if (m) m.textContent = bkMsgText();
+  const ln = document.getElementById('bkLine');
+  if (ln) { if (ln.tagName === 'A') ln.setAttribute('href', bkLineHrefOf(c)); else ln.setAttribute('data-bklinep', bkLineHrefOf(c)); }
+  const ml = document.getElementById('bkMail'); if (ml) ml.setAttribute('href', bkMailHrefOf(c));
+}
+function bkRender() {
+  const inn = document.getElementById('bookIn'); if (!inn) return;
+  inn.innerHTML = bkSheetHTML();
+}
+function openBookSheet(placeKey) {
+  const key = String(placeKey || '');
+  const r = bkFindByKey(key);
+  const c = r ? bookContactOf(r) : null;
+  if (!r || !c) { toast('예약 연락처가 없는 장소예요'); return false; }
+  BKST.key = key; BKST.rec = r; BKST.c = c;
+  BKST.kind = (r.catk || r.t) === 'spa' ? 'spa' : 'dine';
+  BKST.dateSel = 'today'; BKST.dateVal = bkTodayISO();
+  BKST.timeVal = bkHM(bkRound30(bkNowMin())); BKST.timeSel = '';
+  bkTimeChips().forEach(function (t) { if (!BKST.timeSel && t.t === BKST.timeVal) BKST.timeSel = t.k; });
+  if (!BKST.timeSel) BKST.timeSel = 'custom';
+  BKST.progSel = BKST.kind === 'spa' ? 'thai60' : 'table'; BKST.progCustom = '';
+  BKST.party = 1;
+  let nm = ''; try { nm = localStorage.getItem(BK_NAME_KEY) || ''; } catch (e) {}
+  BKST.name = nm || 'Cindy';
+  bkRender();
+  const el = document.getElementById('bookSheet'); if (el) el.classList.add('on');
+  return true;
+}
+function closeBookSheet() { const el = document.getElementById('bookSheet'); if (el) el.classList.remove('on'); }
+(function bookSheetInit() {
+  const el = document.getElementById('bookSheet'); if (!el) return;
+  el.addEventListener('click', function (ev) {
+    const tg = ev.target;
+    if (tg === el) { closeBookSheet(); return; }
+    const cl = tg.closest ? tg.closest('[data-bkclose]') : null;
+    if (cl) { ev.preventDefault(); closeBookSheet(); return; }
+    const dc = tg.closest ? tg.closest('[data-bkdate]') : null;
+    if (dc) {
+      ev.preventDefault(); const dk = dc.getAttribute('data-bkdate') || 'today';
+      BKST.dateSel = dk;
+      if (dk === 'today') BKST.dateVal = bkTodayISO();
+      else if (dk === 'tomorrow') BKST.dateVal = bkAddDays(bkTodayISO(), 1);
+      bkRender(); return;
+    }
+    const tc = tg.closest ? tg.closest('[data-bktime]') : null;
+    if (tc) {
+      ev.preventDefault(); const tk = tc.getAttribute('data-bktime') || '';
+      if (tk === 'custom') { BKST.timeSel = 'custom'; bkRender(); return; }
+      BKST.timeSel = tk; BKST.timeVal = tc.getAttribute('data-bktval') || BKST.timeVal; bkRender(); return;
+    }
+    const pc = tg.closest ? tg.closest('[data-bkprog]') : null;
+    if (pc) { ev.preventDefault(); BKST.progSel = pc.getAttribute('data-bkprog') || 'thai60'; bkRender(); return; }
+    const pr = tg.closest ? tg.closest('[data-bkparty]') : null;
+    if (pr) { ev.preventDefault(); BKST.party = Number(pr.getAttribute('data-bkparty')) || 1; bkRender(); return; }
+    const cp = tg.closest ? tg.closest('[data-bkcopy]') : null;
+    if (cp) { ev.preventDefault(); bkCopyText(bkMsgText()); toast('문구 복사됨'); return; }
+    const lp = tg.closest ? tg.closest('[data-bklinep]') : null;
+    if (lp) {
+      ev.preventDefault();
+      const url = lp.getAttribute('data-bklinep') || '';
+      bkCopyText(bkMsgText());
+      toast('문구 복사됨! 채팅창에 붙여넣기만 하세요');
+      if (url) { try { const w = window.open(url, '_blank'); if (w) w.opener = null; } catch (e) { location.href = url; } }
+      return;
+    }
+  });
+  el.addEventListener('input', function (ev) {
+    const t = ev.target; if (!t) return;
+    if (t.id === 'bkName') {
+      BKST.name = t.value;
+      try { const v = String(t.value || '').trim(); if (v) localStorage.setItem(BK_NAME_KEY, v); else localStorage.removeItem(BK_NAME_KEY); } catch (e) {}
+      bkUpdate();
+    }
+    else if (t.id === 'bkProgIn') { BKST.progCustom = t.value; bkUpdate(); }
+    else if (t.id === 'bkDateIn' && t.value) { BKST.dateSel = 'custom'; BKST.dateVal = t.value; bkUpdate(); }
+    else if (t.id === 'bkTimeIn' && t.value) { BKST.timeSel = 'custom'; BKST.timeVal = t.value; bkUpdate(); }
+  });
+  el.addEventListener('change', function (ev) {
+    const t = ev.target; if (!t) return;
+    if (t.id === 'bkDateIn' && t.value) { BKST.dateSel = 'custom'; BKST.dateVal = t.value; bkUpdate(); }
+    else if (t.id === 'bkTimeIn' && t.value) { BKST.timeSel = 'custom'; BKST.timeVal = t.value; bkUpdate(); }
+  });
+})();
+/* 전역 트리거 — 초록 LINE 버튼 · ✉️ 예약 문의 / 📞 문의 → openBookSheet */
+document.addEventListener('click', function (e) {
+  const b = e.target && e.target.closest ? e.target.closest('[data-bkopen]') : null;
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  openBookSheet(b.getAttribute('data-bkopen') || '');
+}, true);
 /* ---------- 📅 골라보기 → `＋ 일정에 추가` 7일차 고르기 시트 ---------- */
 const pkSheetEl = document.getElementById('pkSheet');
 const pkWhoEl = document.getElementById('pkWho');
@@ -12214,7 +12603,7 @@ function effStopHTML(c, i) {
   h += '<div class="pkubar effbar"><div class="pkmeta">' + pkCardRateHTML(r) + '</div><div class="pkacts">' +
     '<button type="button" class="pkaddb effadd" data-effaddone="' + i + '" aria-label="' + esc(pickDisplayName(r.name) + ' ' + EFFST.day + '일차 일정에 추가') + '">+ 일정에 추가</button>' +
     '<button type="button" class="effalt" data-effswap="' + i + '" aria-label="' + esc(pickDisplayName(r.name) + ' 다른 추천으로 바꾸기') + '">다른 추천</button>' +
-    pkSpaRelHTML(r) +
+    pkContactRelHTML(r) +
     '<a class="pkugrab" href="' + esc(grabURL({ o: r })) + '" target="_blank" rel="noopener" data-pkgrab="1" data-to="' + esc(r.name) + '"' + grabAria(r) + '><span class="grbm">Grab 호출</span></a>' +
     '<button type="button" class="effrm" data-effrm="' + i + '" aria-label="' + esc(pickDisplayName(r.name) + ' 효율 동선에서 빼기') + '">×</button>' +
     '</div></div>';
