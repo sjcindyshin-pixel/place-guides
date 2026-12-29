@@ -2021,6 +2021,19 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 .ent.candmk .bd{background:#fffbeb;border-color:#f0dd9d}
 .ovr.candmk{background:#fffbeb;box-shadow:inset 0 0 0 1px #f0dd9d}
 .jsh-row.candmk:not(.cur){background:#fffbeb;border-color:#f0dd9d}
+/* 🔢 v8.13 — 복수 선택 함께 이동: `여러 개 선택` 토글 칩 · 선택한 행 묶음 음영(코랄 틴트 + 진한 테두리 + 왼쪽 강조 바) · ✓ 표시 */
+.jsh-cand[disabled]{opacity:.38;pointer-events:none}
+.jsh-multi{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid #cfd5df;background:#fff;color:#374151;font:inherit;font-size:calc(12.5px*min(var(--fs),1.15));font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.jsh-multi:active{background:#f1f4f8}
+.jsh-multi.on{background:#374151;border-color:#374151;color:#fff}
+.jsh-row.sel,.jsh-row.candmk.sel{background:#ffdfd2;border-color:#e86f5a;box-shadow:inset 0 0 0 1.5px #e86f5a,inset 4px 0 0 #e86f5a}
+.jsh-row.sel:active{background:#ffd3c2}
+.jsh-row.sel .jsh-nm{font-weight:800;color:#8f3a29}
+.jsh-row.sel .jsh-n{background:#c4533f}
+.jsh-row.sel .jsh-n.candnum{background:#fde68a;color:#78350f;border:1px solid #f0dd9d}
+.jsh-ck{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;border:1.5px solid #c5ccd6;background:#fff;color:#fff;box-sizing:border-box}
+.jsh-ck.on{background:#e86f5a;border-color:#e86f5a}
+.jsh-ck svg{display:block;width:13px;height:13px;pointer-events:none}
 /* ================================================================
    2026-12-29 v8.11 — 왼쪽 카테고리 슬롯 레일(아침·오전 카페·점심·오후 카페·구경·저녁·마사지·바·밤·고정)
                       · N개 중 고르기 배지 (v8.12 — '이걸로 확정' 버튼·형제 디밍 제거)
@@ -2035,6 +2048,7 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
    2026-12-29 v8.12.2 — 4일차 쌔우국수 (Zaew Soi 49) 실제 도착 시각 13:06 (CORR_ACTUAL · visited · isAct는 12:00 floor 미클램프)
    2026-12-29 v8.12.3 — 4일차 쌔우국수 (Zaew Soi 49) 실제 체류 시각 13:06~14:39 (CORR_ACTUAL · visited · isAct는 12:00 floor 미클램프)
    2026-12-29 v8.12.4 — 오늘(4일차) 미방문 카드(배정 시각이 현재보다 앞선 12:00 Copenn Songwat 등)에도 ▲ ▼ 버튼 복구 — 숨김 기준을 isPastEntry(past) 대신 hideMv(지난 일차 · visited=true)로 분리 (isPastEntry·비용 계산 불변)
+   2026-12-29 v8.13 — 옮길 순서 시트 `여러 개 선택` 복수 선택 함께 이동 — 시트 상단 `여러 개 선택` 토글 칩 · 고른 행 전체 코랄 음영+왼쪽 강조 바+✓ · ▲▼로 선택 묶음(블록)을 상대 순서 그대로 위/아래 한 칸 이동 · 제목 `N곳 선택 · 함께 이동` · 후보로 지정은 1곳 선택일 때만 · bangkok-plan/index.html 단독
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -9529,7 +9543,9 @@ if (delSheetEl) delSheetEl.addEventListener('click', function (ev) { if (ev.targ
 const jumpSheetEl = document.getElementById('jumpSheet');
 const jumpInEl = document.getElementById('jumpIn');
 let jumpTarget = null;
-function closeJumpSheet() { if (jumpSheetEl) jumpSheetEl.classList.remove('on'); jumpTarget = null; }
+let jumpSel = [];        /* 🔢 v8.13 — 복수 선택: 지금 고른 정식 카드 키 (목록 순) */
+let jumpMulti = false;   /* 🔢 v8.13 — `여러 개 선택` 모드 */
+function closeJumpSheet() { if (jumpSheetEl) jumpSheetEl.classList.remove('on'); jumpTarget = null; jumpSel = []; jumpMulti = false; }
 function jumpFormalIdx(list) {
   const idxs = [];
   list.forEach(function (e, i) { if (!e.fix && !e.alt) idxs.push(i); });
@@ -9544,6 +9560,100 @@ function jshCatOf(e) {
   if (!k) k = 'etc';
   return { k: k, n: JSH_CAT[k] || '' };
 }
+const JSH_CK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.4" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* 🔢 v8.13 — 시트 다시 그리기 (시트를 닫지 않고 순번 목록·`현재`·선택 음영·▲▼ 활성 상태를 바로 갱신)
+   · 여러 개 선택 모드(jumpMulti)에선 고른 행 전체를 같은 코랄 음영 + ✓ 로 묶음 표시
+   · scrollKey 가 있으면 그 행이 목록 안에 보이도록 맞춘다 */
+function renderJumpSheet(scrollKey) {
+  if (!jumpTarget || !jumpInEl) return;
+  const d = DAYBY[Number(jumpTarget.day)];
+  if (!d) return;
+  const list = entries(d);
+  const idxs = jumpFormalIdx(list);
+  const fkeys = idxs.map(function (i) { return list[i].k; });
+  const n = idxs.length;
+  /* 선택은 지금도 정식 카드로 남아 있는 것만 — 목록 순서 그대로(상대 순서 유지) */
+  jumpSel = fkeys.filter(function (k) { return jumpSel.indexOf(k) >= 0; });
+  if (!jumpSel.length && !jumpMulti && fkeys.indexOf(jumpTarget.key) >= 0) jumpSel = [jumpTarget.key];
+  const selN = jumpSel.length;
+  const selSlots = jumpSel.map(function (k) { return fkeys.indexOf(k); });
+  const canUp = selN > 0 && Math.min.apply(null, selSlots) > 0;
+  const canDn = selN > 0 && Math.max.apply(null, selSlots) < n - 1;
+  const curKey = selN === 1 ? jumpSel[0] : '';
+  const curI = curKey ? idxs[fkeys.indexOf(curKey)] : -1;
+  const cur = curI >= 0 ? list[curI] : null;
+  const tgtKey = selN && jumpSel.indexOf(jumpTarget.key) >= 0 ? jumpTarget.key : (selN ? jumpSel[0] : jumpTarget.key);
+  const tgtI = fkeys.indexOf(tgtKey);
+  const tgt = list[tgtI >= 0 ? idxs[tgtI] : (idxs.length ? idxs[0] : 0)];
+  const nm = String((cur && (cur.o.name || pk(cur.o))) || (tgt && (tgt.o.name || pk(tgt.o))) || '일정');
+  const candOn = selN === 1 && isCand(curKey);
+  const JNUM = dayNumInfo(d, list).NUM;   /* 🔢 v8.10.0 — 목록 줄 번호도 내 일정 카드와 같은 표시 번호 (연속 후보 = 같은 번호) */
+  let h;
+  if (selN >= 2) h = '<h3>' + esc(selN + '곳 선택 · 함께 이동') + '</h3>';
+  else if (selN === 1) h = '<h3>' + esc(nm) + ' · 몇 번째로 옮길까요?</h3>';
+  else h = '<h3>' + esc('옮길 곳을 선택하세요') + '</h3>';
+  /* v8.9.9 (#58244) — 시트 안에서도 후보로 지정/해제 (카드 하단 토글과 같은 state.cands · 1곳 선택일 때만)
+     v8.13 — `후보로 지정` 옆에 `여러 개 선택` 모드 토글 칩 */
+  h += '<div class="jsh-head">' +
+    '<button type="button" class="jsh-cand' + (candOn ? ' on' : '') + '" data-candtog="' + esc(selN === 1 ? curKey : '') + '" data-candtogday="' + d.n + '"' +
+    (selN === 1 ? '' : ' disabled aria-disabled="true"') +
+    ' aria-pressed="' + (candOn ? 'true' : 'false') + '" aria-label="' + esc(nm + (candOn ? ' 후보 해제' : ' 후보로 지정')) + '">' + (candOn ? '후보 해제' : '후보로 지정') + '</button>' +
+    '<button type="button" class="jsh-multi' + (jumpMulti ? ' on' : '') + '" data-jumpmulti="1" aria-pressed="' + (jumpMulti ? 'true' : 'false') + '" aria-label="여러 개 선택 ' + (jumpMulti ? '끄기' : '켜기') + '">' + (jumpMulti ? '✓ 여러 개 선택' : '여러 개 선택') + '</button>' +
+    '</div>';
+  const giSel = selN === 1 ? candGroupInfo(d, curKey) : null;
+  if (giSel) {
+    h += '<button type="button" class="jsh-sel" data-jumpsel="' + esc(curKey) + '" data-candday="' + d.n + '">이 카드로 선택 · 다른 후보 ' + (giSel.members.length - 1) + '곳 접기</button>';
+    /* v8.9.3 — 후보 순서 바꾸기: 다른 후보를 접지 않고 이 카드만 묶음 안에서 옮긴다 */
+    const mIdx = giSel.members.findIndex(function (m) { return m.k === curKey; });
+    h += '<div class="jsh-cm"><div class="jsh-cm-t">후보 순서 바꾸기</div>';
+    if (mIdx > 0) h += '<button type="button" class="jsh-up" data-candmove="0" data-candmoveday="' + d.n + '" data-candmovekey="' + esc(curKey) + '" aria-label="' + esc(nm + ' 맨 앞으로 올리기') + '">맨 앞으로</button>';
+    h += '<div class="jsh-cm-row">';
+    giSel.members.forEach(function (m, q) {
+      const on = q === mIdx;
+      h += '<button type="button" class="jsh-cmb' + (on ? ' cur' : '') + '" data-candmove="' + q + '" data-candmoveday="' + d.n + '" data-candmovekey="' + esc(curKey) + '"' +
+        (on ? ' aria-current="true" disabled' : ' aria-label="' + esc(nm + ' 후보 중 ' + (q + 1) + '번째로 옮기기 · ' + String((m.o && m.o.name) || '')) + '"') + '>' + (q + 1) + '번째</button>';
+    });
+    h += '</div></div>';
+  }
+  /* v8.9.9 (#58244) — 맨 위/맨 아래 버튼 대신 ▲▼ 한 칸씩 바로 이동 (시트는 열린 채로 · 선택한 여러 곳은 한 묶음으로) */
+  const stepLbl = selN >= 2 ? esc(selN + '곳 함께 ') : '';
+  h += '<div class="jsh-q" id="jshStep">' +
+    '<button type="button" class="jsh-qb jsh-step" data-jumpstep="-1" aria-label="' + stepLbl + '한 칸 위로 옮기기"' + (canUp ? '' : ' disabled aria-disabled="true"') + '>▲</button>' +
+    '<button type="button" class="jsh-qb jsh-step" data-jumpstep="1" aria-label="' + stepLbl + '한 칸 아래로 옮기기"' + (canDn ? '' : ' disabled aria-disabled="true"') + '>▼</button>' +
+    '</div>';
+  h += '<div class="jsh-list">';
+  idxs.forEach(function (li, si) {
+    const e = list[li];
+    const isSel = selN > 0 && jumpSel.indexOf(e.k) >= 0;
+    const now = !jumpMulti && selN === 1 && e.k === curKey;
+    const ct = jshCatOf(e);
+    const cnm = String(e.o.name || pk(e.o) || '일정');
+    const jnfo = JNUM.get(e) || {};
+    const jnum = jnfo.num || (si + 1);
+    const jcand = isCand(e.k) || !!jnfo.cand;
+    h += '<button type="button" class="jsh-row' + (now ? ' cur' : '') + (jumpMulti && isSel ? ' sel' : '') + (isCand(e.k) ? ' candmk' : '') + '" data-jumpgo="' + si + '" data-jkey="' + esc(e.k) + '"' +
+      (now ? ' aria-current="true"' : '') + (jumpMulti ? ' aria-pressed="' + (isSel ? 'true' : 'false') + '"' : '') +
+      ' aria-label="' + esc(jnum + '번' + (jcand ? ' 후보' : '') + ' ' + cnm + (ct.n ? ' · ' + ct.n : '') + (now ? ' · 현재' : '') + (jumpMulti ? (isSel ? ' · 선택됨' : ' · 선택 안 됨') : '')) + '">' +
+      '<span class="jsh-n' + (jcand ? ' candnum' : '') + '">' + jnum + '.</span>' +
+      '<span class="jsh-nm">' + esc(cnm) + '</span>' +
+      (ct.n ? '<span class="jsh-cat k-' + esc(ct.k) + '">' + esc(ct.n) + '</span>' : '') +
+      (now ? '<span class="jsh-cur">현재</span>' : '') +
+      (jumpMulti ? '<span class="jsh-ck' + (isSel ? ' on' : '') + '" aria-hidden="true">' + (isSel ? JSH_CK_SVG : '') + '</span>' : '') +
+      '</button>';
+  });
+  h += '</div>';
+  h += '<div class="row"><button type="button" id="jumpCancel">닫기</button></div>';
+  jumpInEl.innerHTML = h;
+  try {
+    let c = null;
+    if (scrollKey) {
+      const rows = jumpInEl.querySelectorAll('.jsh-row');
+      for (let i = 0; i < rows.length; i++) if (rows[i].getAttribute('data-jkey') === scrollKey) { c = rows[i]; break; }
+    }
+    if (!c) c = jumpInEl.querySelector('.jsh-row.sel') || jumpInEl.querySelector('.jsh-row.cur');
+    if (c && c.scrollIntoView) c.scrollIntoView({ block: 'nearest' });
+  } catch (err) {}
+}
 function openJumpSheet(day, key) {
   const d = DAYBY[Number(day)];
   if (!d || !jumpInEl) return;
@@ -9553,58 +9663,29 @@ function openJumpSheet(day, key) {
   if (pos < 0) return;
   closeRolePop(); closeOvPop(); closeDelSheet();
   jumpTarget = { day: d.n, key: key };
-  const cur = list[idxs[pos]];
-  const n = idxs.length;
-  const nm = String(cur.o.name || pk(cur.o) || '일정');
-  const candOn = isCand(key);
-  const JNUM = dayNumInfo(d, list).NUM;   /* 🔢 v8.10.0 — 목록 줄 번호도 내 일정 카드와 같은 표시 번호 (연속 후보 = 같은 번호) */
-  let h = '<h3>' + esc(nm) + ' · 몇 번째로 옮길까요?</h3>';
-  /* v8.9.9 (#58244) — 시트 안에서도 후보로 지정/해제 (카드 하단 토글과 같은 state.cands) */
-  h += '<div class="jsh-head"><button type="button" class="jsh-cand' + (candOn ? ' on' : '') + '" data-candtog="' + esc(key) + '" data-candtogday="' + d.n + '" aria-pressed="' + (candOn ? 'true' : 'false') + '" aria-label="' + esc(nm + (candOn ? ' 후보 해제' : ' 후보로 지정')) + '">' + (candOn ? '후보 해제' : '후보로 지정') + '</button></div>';
-  const giSel = candGroupInfo(d, key);
-  if (giSel) {
-    h += '<button type="button" class="jsh-sel" data-jumpsel="' + esc(key) + '" data-candday="' + d.n + '">이 카드로 선택 · 다른 후보 ' + (giSel.members.length - 1) + '곳 접기</button>';
-    /* v8.9.3 — 후보 순서 바꾸기: 다른 후보를 접지 않고 이 카드만 묶음 안에서 옮긴다 */
-    const mIdx = giSel.members.findIndex(function (m) { return m.k === key; });
-    h += '<div class="jsh-cm"><div class="jsh-cm-t">후보 순서 바꾸기</div>';
-    if (mIdx > 0) h += '<button type="button" class="jsh-up" data-candmove="0" data-candmoveday="' + d.n + '" data-candmovekey="' + esc(key) + '" aria-label="' + esc(nm + ' 맨 앞으로 올리기') + '">맨 앞으로</button>';
-    h += '<div class="jsh-cm-row">';
-    giSel.members.forEach(function (m, q) {
-      const on = q === mIdx;
-      h += '<button type="button" class="jsh-cmb' + (on ? ' cur' : '') + '" data-candmove="' + q + '" data-candmoveday="' + d.n + '" data-candmovekey="' + esc(key) + '"' +
-        (on ? ' aria-current="true" disabled' : ' aria-label="' + esc(nm + ' 후보 중 ' + (q + 1) + '번째로 옮기기 · ' + String((m.o && m.o.name) || '')) + '"') + '>' + (q + 1) + '번째</button>';
-    });
-    h += '</div></div>';
-  }
-  /* v8.9.9 (#58244) — 맨 위/맨 아래 버튼 대신 ▲▼ 한 칸씩 바로 이동 (시트는 열린 채로) */
-  h += '<div class="jsh-q" id="jshStep">' +
-    '<button type="button" class="jsh-qb jsh-step" data-jumpstep="-1" aria-label="한 칸 위로 옮기기"' + (pos === 0 ? ' disabled aria-disabled="true"' : '') + '>▲</button>' +
-    '<button type="button" class="jsh-qb jsh-step" data-jumpstep="1" aria-label="한 칸 아래로 옮기기"' + (pos === n - 1 ? ' disabled aria-disabled="true"' : '') + '>▼</button>' +
-    '</div>';
-  h += '<div class="jsh-list">';
-  idxs.forEach(function (li, si) {
-    const e = list[li];
-    const now = si === pos;
-    const ct = jshCatOf(e);
-    const cnm = String(e.o.name || pk(e.o) || '일정');
-    const jnfo = JNUM.get(e) || {};
-    const jnum = jnfo.num || (si + 1);
-    const jcand = isCand(e.k) || !!jnfo.cand;
-    h += '<button type="button" class="jsh-row' + (now ? ' cur' : '') + (isCand(e.k) ? ' candmk' : '') + '" data-jumpgo="' + si + '"' +
-      (now ? ' aria-current="true"' : '') + ' aria-label="' + esc(jnum + '번' + (jcand ? ' 후보' : '') + ' ' + cnm + (ct.n ? ' · ' + ct.n : '') + (now ? ' · 현재' : '')) + '">' +
-      '<span class="jsh-n' + (jcand ? ' candnum' : '') + '">' + jnum + '.</span>' +
-      '<span class="jsh-nm">' + esc(cnm) + '</span>' +
-      (ct.n ? '<span class="jsh-cat k-' + esc(ct.k) + '">' + esc(ct.n) + '</span>' : '') +
-      (now ? '<span class="jsh-cur">현재</span>' : '') + '</button>';
-  });
-  h += '</div>';
-  h += '<div class="row"><button type="button" id="jumpCancel">닫기</button></div>';
-  jumpInEl.innerHTML = h;
+  jumpSel = [key];          /* v8.13 — 기본은 지금 탭한 1곳 선택 (기존 1개 선택 경험 그대로) */
+  jumpMulti = false;
+  renderJumpSheet(key);
   if (jumpSheetEl) jumpSheetEl.classList.add('on');
-  try {
-    const c = jumpInEl.querySelector('.jsh-row.cur');
-    if (c && c.scrollIntoView) c.scrollIntoView({ block: 'nearest' });
-  } catch (err) {}
+}
+/* 🔢 v8.13 — `여러 개 선택` 모드 켜기/끄기 */
+function jumpToggleMulti() {
+  if (!jumpTarget) return;
+  jumpMulti = !jumpMulti;
+  if (!jumpMulti) {
+    /* 1개 모드로 돌아가면 — 원래 탭한 카드가 선택돼 있으면 그 카드, 아니면 첫 번째 선택만 남긴다 */
+    const keep = jumpSel.indexOf(jumpTarget.key) >= 0 ? jumpTarget.key : (jumpSel[0] || jumpTarget.key);
+    jumpTarget.key = keep;
+    jumpSel = [keep];
+  }
+  renderJumpSheet(jumpTarget.key);
+}
+/* 🔢 v8.13 — 여러 개 선택 모드에서 행을 누르면 선택 켜기/끄기 (이동하지 않음) */
+function jumpToggleRow(key) {
+  if (!jumpTarget) return;
+  const i = jumpSel.indexOf(key);
+  if (i >= 0) jumpSel.splice(i, 1); else jumpSel.push(key);
+  renderJumpSheet(key);
 }
 /* 특정 순번(0부터)으로 옮기기 — 고정 일정 자리는 그대로 두고 정식 카드 자리끼리 자리를 바꾼다. 바뀐 자리(0부터)를 돌려준다 */
 function jumpMoveTo(slot) {
@@ -9654,23 +9735,48 @@ function jumpEntryGo(slot) {
   toast((dn0 || (t0 + 1)) + '번으로 이동');
   jumpScrollTo(key);
 }
-/* v8.9.9 (#58244) — ▲▼ 한 칸씩 바로 옮기기: 시트를 닫지 않고 순번 목록·`현재`·▲▼ 활성 상태를 바로 갱신 */
+/* v8.9.9 (#58244) — ▲▼ 한 칸씩 바로 옮기기: 시트를 닫지 않고 순번 목록·`현재`·▲▼ 활성 상태를 바로 갱신
+   v8.13 — 여러 곳을 골랐으면 상대 순서 그대로 한 묶음(블록)으로 위/아래 한 칸 이동
+   (블록을 가장 위/아래 선택 항목 바로 너머의 정식 카드 1곳과 통째로 자리 바꿈 — 고정·옵션 카드는 건너뛴다) */
 function jumpStep(dir) {
   if (!jumpTarget) return;
-  const day = jumpTarget.day, key = jumpTarget.key;
+  const day = jumpTarget.day;
   const d = DAYBY[Number(day)]; if (!d) return;
   const list = entries(d);
   const idxs = jumpFormalIdx(list);
-  const fromPos = idxs.findIndex(function (i) { return list[i].k === key; });
-  if (fromPos < 0) return;
-  const t = fromPos + Number(dir);
-  if (t < 0 || t >= idxs.length) return;
-  const nt = jumpMoveTo(t);
-  if (nt < 0) return;
-  const dn0 = jumpDispNum(day, key);
-  openJumpSheet(day, key);
-  toast((dn0 || (nt + 1)) + '번으로 이동');
-  jumpScrollTo(key);
+  const fkeys = idxs.map(function (i) { return list[i].k; });
+  if (!fkeys.length) return;
+  /* 선택된 카드 — 목록에 남아 있는 것만, 지금 목록 순서 그대로 (상대 순서 유지) */
+  const sel = fkeys.filter(function (k) { return jumpSel.indexOf(k) >= 0; });
+  if (!sel.length) return;
+  const two = sel.length >= 2;
+  const slots = sel.map(function (k) { return fkeys.indexOf(k); }).sort(function (a, b) { return a - b; });
+  const rest = fkeys.filter(function (k) { return sel.indexOf(k) < 0; });
+  let out;
+  if (dir < 0) {
+    const lo = slots[0];
+    if (lo <= 0) return;
+    const nbr = fkeys[lo - 1];                 /* 블록 바로 위의 정식 카드 */
+    const at = rest.indexOf(nbr);
+    out = rest.slice(0, at).concat(sel, rest.slice(at));
+  } else {
+    const hi = slots[slots.length - 1];
+    if (hi >= fkeys.length - 1) return;
+    const nbr = fkeys[hi + 1];                 /* 블록 바로 아래의 정식 카드 */
+    const at = rest.indexOf(nbr) + 1;
+    out = rest.slice(0, at).concat(sel, rest.slice(at));
+  }
+  if (out.length !== fkeys.length) return;
+  const keys = list.map(function (e) { return e.k; });
+  idxs.forEach(function (abs, q) { keys[abs] = out[q]; });
+  clearDayPins(d);
+  state.orders[d.n] = keys;
+  save(); render();
+  const anchor = sel[0];
+  const dn0 = jumpDispNum(day, anchor);
+  renderJumpSheet(anchor);
+  toast(two ? sel.length + '곳 함께 이동' : ((dn0 || '') + '번으로 이동'));
+  jumpScrollTo(anchor);
 }
 if (jumpSheetEl) jumpSheetEl.addEventListener('click', function (ev) { if (ev.target === jumpSheetEl) closeJumpSheet(); });
 document.addEventListener('keydown', function (e) {
@@ -13308,7 +13414,7 @@ document.addEventListener('click', e => {
     const d0 = Number(ctg.getAttribute('data-candtogday'));
     const wasSheet = !!(jumpSheetEl && jumpSheetEl.classList.contains('on'));
     setCand(k0);
-    if (wasSheet) openJumpSheet(d0, k0);      /* 시트가 열려 있으면 그대로 두고 토글 문구만 바꾼다 */
+    if (wasSheet) renderJumpSheet(k0);        /* 시트가 열려 있으면 그대로 두고 토글 문구만 바꾼다 (v8.13 — 선택·복수 모드 유지) */
     return;
   }
   /* 🟠 v8.13 (#60554) — [여기로 결정!] 같은 후보 묶음 형제 모두 빼기 */
@@ -13463,6 +13569,9 @@ document.addEventListener('click', e => {
     openJumpSheet(jb.getAttribute('data-jumpday'), jb.getAttribute('data-jump'));
     return;
   }
+  /* 🔢 v8.13 — 옮길 순서 시트 `여러 개 선택` 모드 토글 */
+  const jmm = e.target.closest ? e.target.closest('[data-jumpmulti]') : null;
+  if (jmm) { e.preventDefault(); e.stopPropagation(); jumpToggleMulti(); return; }
   /* v8.9.9 (#58244) — 옮길 순서 시트 ▲▼ 한 칸 이동 (시트 열린 채) */
   const jst = e.target.closest ? e.target.closest('[data-jumpstep]') : null;
   if (jst) {
@@ -13481,6 +13590,8 @@ document.addEventListener('click', e => {
   const jg = e.target.closest ? e.target.closest('[data-jumpgo]') : null;
   if (jg) {
     e.preventDefault(); e.stopPropagation();
+    /* v8.13 — 여러 개 선택 모드에선 행 탭 = 선택 켜기/끄기 (이동·닫힘 없음) · 평소엔 지금처럼 그 자리로 바로 이동 */
+    if (jumpMulti) { jumpToggleRow(jg.getAttribute('data-jkey')); return; }
     jumpEntryGo(Number(jg.getAttribute('data-jumpgo')));
     return;
   }
