@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="dark" data-palette="gold">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111214">
+<meta name="theme-color" content="#0B0B0D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="방콕 일정">
 <title>방콕 일정 — 통로 · 6박 7일</title>
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.json?v=20261229gold">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261229gold">
+<link rel="icon" href="icon.png?v=20261229gold">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,6 +150,7 @@ img{display:block}
 
 /* list */
 main{display:block;padding-bottom:150px;min-height:60vh}
+main.tab-sched{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 .row{display:flex;gap:12px;padding:14px 16px 12px;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
 .row:active{background:var(--surf)}
 .row.cand{background:var(--cand-bg)}
@@ -201,6 +202,8 @@ main{display:block;padding-bottom:150px;min-height:60vh}
   border-radius:999px;background:var(--accent);color:var(--accent-text);font-size:15px;font-weight:800;display:flex;align-items:center;gap:5px;
   box-shadow:0 6px 18px var(--accent-glow)}
 .fab svg{width:18px;height:18px}
+.fab.fab-mini{right:14px;width:48px;height:48px;padding:0;gap:0;border-radius:50%;justify-content:center}
+.fab.fab-mini svg{width:22px;height:22px}
 
 /* sheet */
 .backdrop{position:fixed;inset:0;background:var(--bd);z-index:55;opacity:0;pointer-events:none;transition:opacity .18s}
@@ -338,6 +341,24 @@ html[data-theme="light"] .tact.grab{color:#067a40}
 .tact.pick.on{background:var(--accent);color:var(--accent-text);box-shadow:none}
 .fixrow .tacts{margin-top:4px}
 .trow.optgrp .tname{letter-spacing:-0.02em}
+
+/* swipe-to-delete — iOS식 오른쪽→왼쪽: 빨간 삭제 */
+.sw{position:relative;overflow:hidden;background:var(--bg)}
+.sw-del{position:absolute;top:1px;right:0;bottom:1px;width:82px;background:#DC2626;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:13px;font-weight:800;letter-spacing:-0.02em;cursor:pointer;-webkit-user-select:none;user-select:none}
+.sw-del svg{width:19px;height:19px;pointer-events:none}
+.sw-del span{pointer-events:none}
+.sw-del:active{background:#C81E1E}
+.sw > .trow{position:relative;z-index:1;background:var(--bg);transform:translateX(0);will-change:transform;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.sw > .trow.cand{background:var(--cand-bg)}
+.sw > .trow.picked{background:var(--bg);box-shadow:inset 0 0 0 999px var(--accent-soft)}
+.sw > .trow.cand.picked{background:var(--cand-bg);box-shadow:inset 0 0 0 1.5px var(--amber-line),inset 0 0 0 999px var(--accent-soft)}
+.sw > .trow.soft{opacity:1}
+.sw > .trow.soft > *{opacity:.46}
+.slot-cards > .sw{border-bottom:1px solid var(--line)}
+.slot-cards > .sw:last-child{border-bottom:0}
+.slot-cards > .sw > .trow{border-bottom:0}
+html[data-theme="light"] .sw-del{background:#DC2626;color:#fff}
 
 /* move sheet (몇 번째로 옮길까요?) */
 .mvcur{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);font-weight:600;margin-bottom:10px}
@@ -1566,6 +1587,11 @@ function renderNav() {
   }).join('');
   var fab = document.getElementById('fab');
   if (UI.tab === 'home' || UI.tab === 'sched') fab.classList.remove('hidden'); else fab.classList.add('hidden');
+  var mini = UI.tab === 'sched';
+  fab.classList.toggle('fab-mini', mini);
+  fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>' + (mini ? '' : '추가');
+  fab.setAttribute('aria-label', mini ? '일정 추가' : '추가');
+  document.getElementById('view').classList.toggle('tab-sched', mini);
   var srch = document.getElementById('srch');
   srch.classList.toggle('on', !!UI.searchOpen);
 }
@@ -1858,6 +1884,7 @@ var SLOT_DEF = {
   night: { n: '바·밤', ic: '🍸' },
   fixed: { n: '고정', ic: '📌' }
 };
+var SW_TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.9 12.2a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/><path d="M10 11v5.5M14 11v5.5"/></svg>';
 var SP_KEY = 'karrot_slot_picks_v1';
 var SLOT_PICKS = {};
 try { var _sp = JSON.parse(localStorage.getItem(SP_KEY) || '{}'); if (_sp && typeof _sp === 'object' && !Array.isArray(_sp)) SLOT_PICKS = _sp; } catch (e) {}
@@ -1886,11 +1913,18 @@ function slotOfEntry(e, d) {
 }
 function buildDaySlots(d) {
   var list = entriesOf(d);
-  var blocks = [], by = {};
+  /* 시간순(entriesOf) 순서를 절대 깨지 않고, 인접한(연속된) 같은 슬롯 카드만 한 레일/묶음으로 합친다.
+     (3일차: 오후 카페 3장이 12:00 점심 위로 올라오던 날짜 전체 기준 묶기 버그 수정) */
+  var blocks = [], cur = null, keyCnt = {};
   list.forEach(function (e) {
     var sk = slotOfEntry(e, d);
-    if (!by[sk]) { by[sk] = { key: sk, def: SLOT_DEF[sk] || SLOT_DEF.sight, items: [] }; blocks.push(by[sk]); }
-    by[sk].items.push(e);
+    if (!cur || cur.key !== sk) {
+      var rno = (keyCnt[sk] = (keyCnt[sk] || 0) + 1);
+      cur = { key: sk, def: SLOT_DEF[sk] || SLOT_DEF.sight, items: [], runNo: rno,
+        pickKey: slotPickKey(d.n, sk) + (rno > 1 ? ('#' + rno) : '') };
+      blocks.push(cur);
+    }
+    cur.items.push(e);
   });
   var num = 0;
   var candSet = buildCandSet();
@@ -1907,14 +1941,14 @@ function buildDaySlots(d) {
         else { num++; e.slotNum = num; e.slotGrp = false; b.num = num; }
       });
     }
-    b.pick = SLOT_PICKS[slotPickKey(d.n, b.key)] || '';
+    b.pick = SLOT_PICKS[b.pickKey] || '';
     if (b.pick && !b.items.some(function (e) { return e.k === b.pick; })) b.pick = '';
   });
   return { blocks: blocks, list: list };
 }
 function toggleSlotPick(day, sk, key) {
   var d = DAYBY[Number(day)]; if (!d || !sk || !key) return;
-  var pk = slotPickKey(d.n, sk);
+  var pk = String(sk).indexOf('|') >= 0 ? String(sk) : slotPickKey(d.n, sk);
   var on = SLOT_PICKS[pk] === key;
   if (on) delete SLOT_PICKS[pk]; else SLOT_PICKS[pk] = key;
   saveSlotPicks();
@@ -1970,36 +2004,44 @@ function schedHTML() {
       var isPicked = b.isOpt && b.pick === e.k;
       var isSoft = b.isOpt && b.pick && b.pick !== e.k;
       var cls = 'trow' + (cand ? ' cand' : '') + (e.fix ? ' fix fixrow' : '') + (e.alt ? ' alt' : '') + (b.isOpt ? ' optgrp' : '') + (isPicked ? ' picked' : '') + (isSoft ? ' soft' : '');
-      h += '<div class="' + cls + '" role="listitem" data-act="' + (e.fix ? 'fixrow' : 'schedrow') + '" data-k="' + esc(e.k) + '" data-day="' + d.n + '">';
-      h += '<div class="tcol"><div class="tst">' + esc(tMain || '–') + '</div>' + (endStr ? '<div class="ten">' + esc(endStr) + '</div>' : '') + '</div>';
+      var rw = '';
+      rw += '<div class="' + cls + '" role="listitem" data-act="' + (e.fix ? 'fixrow' : 'schedrow') + '" data-k="' + esc(e.k) + '" data-day="' + d.n + '">';
+      rw += '<div class="tcol"><div class="tst">' + esc(tMain || '–') + '</div>' + (endStr ? '<div class="ten">' + esc(endStr) + '</div>' : '') + '</div>';
       if (!e.fix) {
-        h += '<button type="button" class="tnum' + (e.slotGrp ? ' grp' : '') + (e.alt ? ' alt' : '') + '" data-act="movesheet" data-k="' + esc(e.k) + '" data-day="' + d.n + '" aria-label="' + (e.alt ? '옵션 카드' : ((e.slotNum == null ? '' : e.slotNum) + '번째')) + ' · 몇 번째로 옮길까요?">' + (e.alt ? '·' : (e.slotNum == null ? '' : e.slotNum)) + '</button>';
+        rw += '<button type="button" class="tnum' + (e.slotGrp ? ' grp' : '') + (e.alt ? ' alt' : '') + '" data-act="movesheet" data-k="' + esc(e.k) + '" data-day="' + d.n + '" aria-label="' + (e.alt ? '옵션 카드' : ((e.slotNum == null ? '' : e.slotNum) + '번째')) + ' · 몇 번째로 옮길까요?">' + (e.alt ? '·' : (e.slotNum == null ? '' : e.slotNum)) + '</button>';
       }
-      h += '<div class="tthumb">' + thumb + '</div>';
-      h += '<div class="tbody">';
-      h += '<div class="tname">' + esc(o.name || '') + '</div>';
-      h += '<div class="tmeta">' + (ck && ck !== 'etc' ? '<span class="pillc cat">' + catLabel(ck) + '</span>' : '') + (e.alt ? '<span class="pillc opt">옵션</span>' : '') + (cand ? '<span class="pillc cand">후보</span>' : '') +
+      rw += '<div class="tthumb">' + thumb + '</div>';
+      rw += '<div class="tbody">';
+      rw += '<div class="tname">' + esc(o.name || '') + '</div>';
+      rw += '<div class="tmeta">' + (ck && ck !== 'etc' ? '<span class="pillc cat">' + catLabel(ck) + '</span>' : '') + (e.alt ? '<span class="pillc opt">옵션</span>' : '') + (cand ? '<span class="pillc cand">후보</span>' : '') +
         (areaTxt ? '<span>' + esc(areaTxt) + '</span>' : '') + (dt.d !== '–' ? '<span>· ' + dt.d + '</span>' : '') + '</div>';
-      h += '<div class="tcost">' + priceStr + '</div>';
+      rw += '<div class="tcost">' + priceStr + '</div>';
       var mapU = mapURLFor(o, p);
       var hasLL = !!(llOf(o) || (p && p.ll));
       var grabAllowed = !e.fix && hasLL && !/숙소|체크인|체크아웃|도착|출국|공항|이동/.test(String(o.name || ''));
-      h += '<div class="tacts">';
-      h += '<a class="tact map" href="' + esc(mapU) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc((o.name || '장소') + ' 구글 지도 열기') + '">지도 ↗</a>';
-      if (grabAllowed) h += '<a class="tact grab" href="' + esc(grabURL(o)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc((o.name || '장소') + ' Grab 호출') + '">Grab</a>';
+      rw += '<div class="tacts">';
+      rw += '<a class="tact map" href="' + esc(mapU) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc((o.name || '장소') + ' 구글 지도 열기') + '">지도 ↗</a>';
+      if (grabAllowed) rw += '<a class="tact grab" href="' + esc(grabURL(o)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc((o.name || '장소') + ' Grab 호출') + '">Grab</a>';
       if (!e.fix) {
-        if (b.isOpt) h += '<button type="button" class="tact pick' + (isPicked ? ' on' : '') + '" data-act="slotpick" data-slot="' + esc(b.key) + '" data-k="' + esc(e.k) + '" data-day="' + d.n + '" aria-pressed="' + (isPicked ? 'true' : 'false') + '">' + (isPicked ? '✓ 확정' : '이걸로 확정') + '</button>';
-        h += '<button type="button" class="tact" data-act="swap" data-k="' + esc(e.k) + '" data-day="' + d.n + '">다른 추천</button>';
-        h += '<button type="button" class="tact" data-act="del" data-k="' + esc(e.k) + '" data-day="' + d.n + '" aria-label="' + esc((o.name || '') + ' 빼기') + '">×</button>';
+        if (b.isOpt) rw += '<button type="button" class="tact pick' + (isPicked ? ' on' : '') + '" data-act="slotpick" data-slot="' + esc(b.key) + '" data-pk="' + esc(b.pickKey) + '" data-k="' + esc(e.k) + '" data-day="' + d.n + '" aria-pressed="' + (isPicked ? 'true' : 'false') + '">' + (isPicked ? '✓ 확정' : '이걸로 확정') + '</button>';
+        rw += '<button type="button" class="tact" data-act="swap" data-k="' + esc(e.k) + '" data-day="' + d.n + '">다른 추천</button>';
+        rw += '<button type="button" class="tact" data-act="del" data-k="' + esc(e.k) + '" data-day="' + d.n + '" aria-label="' + esc((o.name || '') + ' 빼기') + '">×</button>';
       }
-      h += '</div>';
-      h += '</div>';
+      rw += '</div>';
+      rw += '</div>';
       if (!e.fix && !e.alt) {
         var mi = -1; mov.forEach(function (x, q) { if (x.k === e.k) mi = q; });
-        h += '<div class="tup"><button type="button" data-act="up" data-k="' + esc(e.k) + '" data-day="' + d.n + '" ' + (mi <= 0 ? 'disabled' : '') + ' aria-label="위로 이동">▲</button>' +
+        rw += '<div class="tup"><button type="button" data-act="up" data-k="' + esc(e.k) + '" data-day="' + d.n + '" ' + (mi <= 0 ? 'disabled' : '') + ' aria-label="위로 이동">▲</button>' +
           '<button type="button" data-act="down" data-k="' + esc(e.k) + '" data-day="' + d.n + '" ' + (mi >= mov.length - 1 ? 'disabled' : '') + ' aria-label="아래로 이동">▼</button></div>';
       }
-      h += '</div>';
+      rw += '</div>';
+      if (e.fix) { h += rw; }
+      else {
+        /* 삭제 가능한 일정 카드: iOS식 오른쪽→왼쪽 스와이프 → 빨간 삭제 (고정행 fixrow 제외) */
+        h += '<div class="sw" data-sw="' + esc(e.k) + '">' +
+          '<button type="button" class="sw-del" data-act="swdel" data-k="' + esc(e.k) + '" data-day="' + d.n + '" aria-label="' + esc((o.name || '일정') + ' 삭제') + '">' + SW_TRASH_SVG + '<span>삭제</span></button>' +
+          rw + '</div>';
+      }
     });
     h += '</div></section>';
   });
@@ -2433,6 +2475,7 @@ function renderAddSheet() {
 
 // ---------- views / render ----------
 function renderView() {
+  SW.open = null; SW.drag = null; SW.swallow = false;
   var v = document.getElementById('view');
   if (UI.tab === 'home') v.innerHTML = homeHTML();
   else if (UI.tab === 'map') { v.innerHTML = mapHTML(); afterMapRender(); }
@@ -2460,7 +2503,8 @@ document.addEventListener('click', function (ev) {
   var day = Number(el.getAttribute('data-day')) || 0;
   if (act === 'tab') { switchTab(el.getAttribute('data-tab')); return; }
   if (act === 'mapmode') { UI.mapMode = el.getAttribute('data-mode') === 'route' ? 'route' : 'all'; MAP.pick = ''; saveUI(); renderView(); return; }
-  if (act === 'slotpick') { toggleSlotPick(day, el.getAttribute('data-slot') || '', k); return; }
+  if (act === 'slotpick') { toggleSlotPick(day, el.getAttribute('data-pk') || el.getAttribute('data-slot') || '', k); return; }
+  if (act === 'swdel') { ev.stopPropagation(); SW.open = null; SW.drag = null; SW.swallow = false; removeEntry(day, k); return; }
   if (act === 'mappickopen') { if (k) openDetail(k); return; }
   if (act === 'mappickclose') { hideMapPick(); return; }
   if (act === 'cat') { UI.cat = el.getAttribute('data-cat'); UI.q = ''; if (UI.searchOpen) { var qi = document.getElementById('qIn'); if (qi) qi.value = ''; } saveUI(); renderPills(); renderView(); window.scrollTo(0, 0); return; }
@@ -2510,6 +2554,87 @@ document.addEventListener('click', function (ev) {
   if (act === 'addcancel') { ADD.sel = ''; ADD.day = 0; renderAddSheet(); return; }
   if (act === 'adddone') { var ap = BY[ADD.sel]; if (ap && ADD.day) { var ad = ADD.day; addPlaceToDay(ap, ad); closeSheet(); UI.day = ad; if (UI.tab === 'sched') renderAll(); } return; }
 });
+// ---------- iOS-style swipe-to-delete (오른쪽 → 왼쪽: 빨간 삭제) ----------
+var SW_OPEN_X = -82, SW_THRESHOLD_X = -40;
+var SW_TRANS = 'transform .22s cubic-bezier(.22,.9,.28,1)';
+var SW = { open: null, drag: null, swallow: false };
+function swRowOf(sw) { return sw ? sw.querySelector('.trow') : null; }
+function swSet(sw, x, animate) {
+  var row = swRowOf(sw); if (!row) return;
+  row.style.transition = animate ? SW_TRANS : 'none';
+  row.style.transform = 'translateX(' + x + 'px)';
+  sw.classList.toggle('sw-open', x <= SW_OPEN_X + 0.5);
+}
+function swClose(sw, animate) {
+  if (!sw) return;
+  swSet(sw, 0, animate !== false);
+  sw.classList.remove('sw-open', 'sw-drag');
+  if (SW.open === sw) SW.open = null;
+}
+function swOpen(sw) {
+  if (SW.open && SW.open !== sw) swClose(SW.open, true);
+  swSet(sw, SW_OPEN_X, true);
+  sw.classList.add('sw-open'); sw.classList.remove('sw-drag');
+  SW.open = sw;
+}
+document.addEventListener('pointerdown', function (ev) {
+  SW.swallow = false;
+  if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+  var t = ev.target;
+  if (!t || !t.closest) return;
+  if (t.closest('.sw-del')) return;   /* 빨간 삭제 버튼은 그대로 클릭 */
+  var row = t.closest('.sw > .trow');
+  var msw = row ? row.parentNode : null;
+  if (SW.open && msw !== SW.open) {
+    swClose(SW.open, true);
+    if (t.closest('#view')) SW.swallow = true;  /* 다른 카드/다른 곳 탭 → 열린 카드만 닫힘 */
+  }
+  if (!row) return;
+  var base = (SW.open === msw) ? SW_OPEN_X : 0;
+  SW.drag = { sw: msw, row: row, id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, base: base, x: base, locked: false };
+}, true);
+document.addEventListener('pointermove', function (ev) {
+  var g = SW.drag; if (!g || ev.pointerId !== g.id) return;
+  var dx = ev.clientX - g.x0, dy = ev.clientY - g.y0;
+  if (!g.locked) {
+    if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      g.locked = true;
+      g.sw.classList.add('sw-drag');
+      g.row.style.transition = 'none';
+    } else if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) {
+      SW.drag = null;  /* 세로 스크롤에 양보 */
+      return;
+    } else return;
+  }
+  var x = g.base + dx;
+  if (x > 0) x = 0;
+  if (x < SW_OPEN_X) x = SW_OPEN_X;
+  g.x = x;
+  g.row.style.transform = 'translateX(' + x + 'px)';
+}, { passive: true });
+function swEnd(ev, cancelled) {
+  var g = SW.drag; if (!g || ev.pointerId !== g.id) return;
+  SW.drag = null;
+  if (!g.locked) {
+    if (g.base === SW_OPEN_X) {   /* 열린 카드 몸통을 탭 → 닫기만 */
+      swClose(g.sw, true);
+      SW.swallow = true;
+    }
+    return;
+  }
+  g.sw.classList.remove('sw-drag');
+  var openIt = cancelled ? (g.base === SW_OPEN_X) : (g.x <= SW_THRESHOLD_X);
+  if (openIt) swOpen(g.sw); else swClose(g.sw, true);
+  SW.swallow = true;   /* 스와이프 뒤 따라오는 click(상세 열기 등) 차단 */
+}
+document.addEventListener('pointerup', function (ev) { swEnd(ev, false); }, true);
+document.addEventListener('pointercancel', function (ev) { swEnd(ev, true); }, true);
+document.addEventListener('click', function (ev) {
+  if (!SW.swallow) return;
+  SW.swallow = false;
+  ev.stopPropagation(); ev.preventDefault();
+}, true);
+
 function entryByKey(day, k) {
   var d = DAYBY[Number(day)]; if (!d) return null;
   var list = entriesOf(d), res = null;
@@ -2520,7 +2645,7 @@ document.getElementById('backdrop').addEventListener('click', function () { clos
 
 function applyThemeChrome() {
   var dark = document.documentElement.getAttribute('data-theme') !== 'light';
-  var pal = document.documentElement.getAttribute('data-palette') || 'orange';
+  var pal = document.documentElement.getAttribute('data-palette') || 'gold';
   var c = dark ? (pal === 'gold' ? '#0B0B0D' : pal === 'peach' ? '#0D0B0C' : '#111214')
                : (pal === 'gold' ? '#FFFDF8' : pal === 'peach' ? '#FFFAF7' : '#ffffff');
   var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', c);
@@ -2579,11 +2704,11 @@ setInterval(function () { if (document.visibilityState === 'visible' && !sheetEl
   var theme = savedTh || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   document.documentElement.setAttribute('data-theme', theme);
   var qth = ''; try { qth = String((new URLSearchParams(location.search).get('theme') || '')).toLowerCase(); } catch (e) {}
-  var pal = 'orange', stored = '';
-  try { stored = localStorage.getItem('karrot_palette') || ''; } catch (e) {}
-  if (qth === 'gold' || qth === 'peach') { pal = qth; try { localStorage.setItem('karrot_palette', pal); } catch (e) {} }
-  else if (qth === 'orange' || qth === 'default') { pal = 'orange'; try { localStorage.removeItem('karrot_palette'); } catch (e) {} }
-  else if (stored === 'gold' || stored === 'peach') pal = stored;
+  /* 기본 팔레트 = gold(금색 + 검정) 최종 고정. ?theme=peach / ?theme=default(주황)로만 전환 */
+  var pal = 'gold';
+  if (qth === 'peach') pal = 'peach';
+  else if (qth === 'orange' || qth === 'default') pal = 'orange';
+  try { if (pal === 'gold') localStorage.setItem('karrot_palette', 'gold'); } catch (e) {}
   document.documentElement.setAttribute('data-palette', pal);
   applyThemeChrome();
   loadPlan();
