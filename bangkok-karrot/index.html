@@ -696,6 +696,97 @@ html[data-theme="light"] .rsdepart,html[data-theme="light"] .rsmove{border-color
 /* v9: Tiles © Esri 우상단 라운드 모서리 잘림 해결 */
 .leaflet-top.leaflet-right .leaflet-control-attribution{margin:6px 6px 0 0!important;border-radius:6px!important;font-size:9px!important;padding:1px 5px!important}
 html[data-theme="light"] .leaflet-control-attribution{background:rgba(255,255,255,.78)!important;color:rgba(20,22,26,.72)!important}
+/* ===== v10: 5탭 내비 (번역 추가) ===== */
+.nav{padding:0 5px}
+.nbtn{min-width:0;padding:0 2px}
+.nbtn span{font-size:10.5px;letter-spacing:-0.02em}
+/* ===== v10: 번역 탭 ===== */
+.trwrap{padding:4px 16px 0}
+.trseg{display:flex;gap:6px;margin-bottom:10px}
+.trseg button{flex:1;min-width:0;height:36px;border-radius:11px;background:var(--chip);color:var(--chip-tx);font-size:13px;font-weight:700;white-space:nowrap}
+.trseg button.on{background:var(--accent);color:var(--accent-text);font-weight:800}
+.trinputbox{display:flex;align-items:flex-start;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:4px 6px 4px 2px}
+.trin{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-family:inherit;font-size:16px;font-weight:600;line-height:1.42;letter-spacing:-0.01em;padding:10px 8px 10px 12px;resize:none;min-height:72px;max-height:160px}
+.trin::placeholder{color:var(--text2);font-weight:500}
+.trclr{flex:none;width:34px;height:34px;border-radius:50%;color:var(--text2);font-size:15px;margin-top:8px;margin-right:2px}
+.trbtns{display:flex;gap:8px;margin-top:8px}
+.trbtn{flex:1;height:44px;border-radius:13px;background:var(--chip);color:var(--text);font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.trbtn.pri{background:var(--accent);color:var(--accent-text)}
+.trbtn:disabled{opacity:.55}
+.trbtn.listening{background:var(--accent-soft);color:var(--accent)}
+.trhint{margin:8px 2px 0;font-size:12.5px;color:var(--text2);font-weight:600;line-height:1.4}
+.trres{margin-top:12px;border-radius:16px;background:var(--surf);border:1px solid var(--line);padding:12px 14px 12px 14px}
+.trres.pend{opacity:.8}
+.trrt{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--text2);margin-bottom:4px}
+.trx{width:26px;height:26px;border-radius:50%;background:var(--chip);color:var(--text2);font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.trbody{transition:transform .22s ease}
+.trres.flipped .trbody{transform:rotate(180deg)}
+.trsrc{margin:0;font-size:13px;color:var(--text2);font-weight:600;line-height:1.35}
+.trtgt{margin:4px 0 0;font-size:22px;line-height:1.35;font-weight:800;color:var(--text);letter-spacing:-0.01em;word-break:break-word}
+.trtgt.ko{font-size:20px}
+.trres.flipped .trtgt{font-size:26px}
+.trsub{margin:5px 0 0;font-size:12.5px;color:var(--text2);font-weight:600;line-height:1.4}
+.trerr{margin:0;font-size:13.5px;color:var(--amber-tx);font-weight:700;line-height:1.45}
+.trerr a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.tracts{display:flex;gap:6px;margin-top:10px}
+.tracts button{flex:1;min-width:0;height:36px;border-radius:10px;background:var(--chip);color:var(--chip-tx);font-size:12.5px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.tracts button.on{background:var(--accent-soft);color:var(--accent)}
+.tracts button.done{background:var(--green-bg);color:var(--green-tx)}
+.trsect{margin:16px 2px 7px;font-size:13.5px;font-weight:800;letter-spacing:-0.01em}
+.trchips{display:flex;flex-wrap:wrap;gap:6px}
+.trchip{height:34px;padding:0 12px;border-radius:999px;background:var(--chip);color:var(--chip-tx);font-size:13px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center}
+.trchip:active{background:var(--accent-soft);color:var(--accent)}
+.trcats{display:flex;gap:6px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}
+.trcats::-webkit-scrollbar{display:none}
+.trcat{flex:none;height:34px;padding:0 12px;border-radius:999px;background:var(--chip);color:var(--chip-tx);font-size:13px;font-weight:700;white-space:nowrap}
+.trcat.on{background:var(--chip-on);color:var(--chip-on-tx);font-weight:800}
+.trphrs{display:flex;flex-direction:column;border-radius:16px;background:var(--surf);border:1px solid var(--line);overflow:hidden}
+.trphr{display:flex;flex-direction:column;gap:2px;width:100%;padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.trphr:last-child{border-bottom:0}
+.trphr:active{background:var(--accent-soft)}
+.trphr b{font-size:14.5px;font-weight:700;color:var(--text);letter-spacing:-0.01em}
+.trphr span{font-size:13.5px;font-weight:600;color:var(--accent);line-height:1.35}
+.trfoot{margin:16px 0 0;padding-bottom:4px;text-align:center}
+.trfoot a{font-size:12px;font-weight:600;color:var(--text2);text-decoration:underline;text-underline-offset:2px}
+/* ===== v10: 정산 탭 — 잔액·최근 공동 내역 (읽기 전용) ===== */
+.splitlive{display:block;margin-bottom:10px;padding:14px 16px;border-radius:16px;background:var(--surf);color:var(--text)}
+.splitlive:active{background:var(--surf2)}
+.splitbal{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.splitbal span{font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap}
+.splitbal b{font-size:17px;font-weight:800;letter-spacing:-0.02em;color:var(--accent);white-space:nowrap;font-family:"DM Sans","Pretendard Variable",sans-serif}
+.splitcap{margin:10px 0 0;font-size:11px;font-weight:700;color:var(--text2)}
+.splitlist{list-style:none;margin:2px 0 0;padding:0}
+.splitrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
+.splitrow:first-child{border-top:0}
+.splitrow .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--text)}
+.splitrow .a{flex:none;font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:700;font-size:12.5px;color:var(--text2);white-space:nowrap}
+.splitgo{display:block;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--accent);text-align:right}
+.splitwait{margin:0;font-size:12.5px;color:var(--text2);font-weight:600}
+/* ===== v10: 끼워넣기 복수 선택 + 도보 코스 ===== */
+.ins-course-btn{display:flex;align-items:center;gap:8px;width:100%;height:42px;padding:0 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-size:13.5px;font-weight:800;margin-bottom:8px;text-align:left}
+.ins-course-btn .ar{margin-left:auto;font-size:15px}
+.ins-course-btn.on{background:var(--accent);color:var(--accent-text)}
+.insrow{padding:8px 8px;border-radius:12px}
+.insrow.on{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.insrow .inum{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-text);font-family:"DM Sans","Pretendard Variable",sans-serif;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.insrow .ick{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);color:transparent;font-size:13px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;background:transparent}
+.insrow.on .ick{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.insccats{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.insccats::-webkit-scrollbar{display:none}
+.insccats .pill{flex:none}
+.inschd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px;padding:10px 12px;border-radius:12px;background:var(--surf);border:1px solid var(--line)}
+.inscht{min-width:0}
+.inscht b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-0.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inscht span{display:block;margin-top:1px;font-size:11.5px;font-weight:700;color:var(--text2);white-space:nowrap}
+.inscall{flex:none;height:34px;padding:0 10px;border-radius:10px;background:var(--accent);color:var(--accent-text);font-size:12px;font-weight:800;white-space:nowrap}
+.insstops{display:flex;flex-direction:column}
+.insstops .insrow:last-child{border-bottom:0}
+.inleg{display:flex;align-items:center;padding:2px 0 2px 26px;font-size:11px;font-weight:700;color:var(--text2)}
+.inleg span{padding:2px 8px;border-radius:7px;background:var(--chip)}
+.inleg.first{padding-bottom:4px}
+.insbar{position:sticky;bottom:calc(-22px - var(--sab));z-index:5;margin:10px -16px calc(-22px - var(--sab));padding:10px 16px calc(12px + var(--sab));background:var(--sheet-bg);border-top:1px solid var(--line)}
+.insgo{width:100%;height:48px;border-radius:14px;background:var(--accent);color:var(--accent-text);font-size:15px;font-weight:800;letter-spacing:-0.01em}
+.insgo:disabled{background:var(--chip);color:var(--text2);opacity:.75}
 </style>
 </head>
 <body>
@@ -1742,7 +1833,7 @@ try {
   var _u = JSON.parse(localStorage.getItem(UI_KEY) || '{}');
   if (_u && typeof _u === 'object') {
     if (_u.tab === 'home') _u.tab = 'route';
-    if (['route', 'sched', 'map', 'settle'].indexOf(_u.tab) >= 0) UI.tab = _u.tab;
+    if (['route', 'sched', 'map', 'translate', 'settle'].indexOf(_u.tab) >= 0) UI.tab = _u.tab;
     if (CAT_MATCH[_u.cat]) UI.cat = _u.cat;
     UI.exAmazon = _u.exAmazon === true; UI.exMall = _u.exMall === true; UI.openOnly = _u.openOnly === true;
     if (Array.isArray(_u.zones)) UI.zones = _u.zones.filter(function (k) { return !!BAY_BY[k]; });
@@ -1862,17 +1953,20 @@ var SVG = {
   sched: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>',
   map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
   route: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg>',
+  translate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M5.4 5c.5 2.3 2.2 4.3 4.8 5.4M10.6 5c-.7 2.8-2.6 5-6.4 6.2"/><path d="M13 20l3.9-9.6L20.8 20"/><path d="M14.5 16.6h4.8"/></svg>',
   settle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 7V5h8v2"/><path d="M9 12h6M9 15h4"/></svg>'
 };
 var NAV = [
   { k: 'route', n: '오늘의 일정', svg: SVG.sched },
   { k: 'sched', n: '일정', svg: SVG.route },
   { k: 'map', n: '카페 찾기', svg: SVG.map },
+  { k: 'translate', n: '번역', svg: SVG.translate },
   { k: 'settle', n: '정산', svg: SVG.settle }
 ];
 
 function zoneLabel() {
   /* v9: 일정 탭 = 지역 필터(UI.zones) · 카페 찾기 = CF.zones · 오늘의 일정·정산은 항상 내 위치 기준 */
+  if (UI.tab === 'translate') return '한 ↔ 태 번역';
   var zs = (UI.tab === 'sched') ? UI.zones : (UI.tab === 'map' ? CF.zones : []);
   if (!zs.length) return '내 위치 · ' + nearestBayName(anchorLL());
   if (zs.length === 1) return '필터 · ' + bayName(zs[0]);
@@ -1880,6 +1974,9 @@ function zoneLabel() {
 }
 function renderHeader() {
   document.getElementById('locTxt').textContent = zoneLabel();
+  var sbh = document.getElementById('searchBtn'); if (sbh) sbh.classList.toggle('hidden', UI.tab === 'translate');
+  var lcv = document.querySelector('#locBtn .car'); if (lcv) lcv.classList.toggle('hidden', UI.tab === 'translate');
+  var lcb = document.getElementById('locBtn'); if (lcb) lcb.setAttribute('aria-label', UI.tab === 'translate' ? '한 ↔ 태 번역' : '지역 선택 · 방콕 미니 지도');
   var th = document.documentElement.getAttribute('data-theme');
   document.getElementById('themeBtn').innerHTML = th === 'dark'
     ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>'
@@ -2550,12 +2647,24 @@ function afterRouteMapRender(rm) {
   setTimeout(function () { try { map.invalidateSize(); } catch (e) {} }, 80);
   setTimeout(function () { try { map.invalidateSize(); } catch (e) {} }, 360);
 }
-/* 일정 카드 A↔B 사이 끼워넣기 — 중간 지점 가까운 저장 장소 추천 + 검색 + 구글 검색 */
-var INS = { day: 0, after: '', before: '', q: '', cat: 'all' };
+/* 일정 카드 A↔B 사이 끼워넣기 — v10: 행 탭 복수 선택 + 한꺼번에 끼워넣기 + 🧭 도보 코스 추천 */
+var INS = { day: 0, after: '', before: '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur' };
 var INS_CATS = [
   { k: 'all', n: '전체' }, { k: 'cafe', n: '카페' }, { k: 'food', n: '식당' }, { k: 'bar', n: '바' },
   { k: 'spa', n: '마사지' }, { k: 'shop', n: '쇼핑' }, { k: 'sight', n: '구경' }
 ];
+var INS_COURSE_AREAS = [
+  { k: 'cur', n: '현재 A↔B 주변', areas: null, radius: 1.2 },
+  { k: 'oldtown', n: '올드타운·송왓', areas: ['올드타운', '송왓'] },
+  { k: 'ari', n: '아리', areas: ['아리'] },
+  { k: 'thonglor', n: '통로', areas: ['통로', '에까마이'] },
+  { k: 'phromphong', n: '프롬퐁', areas: ['프롬퐁', '아속', '나나'] },
+  { k: 'siam', n: '시암·룸피니', areas: ['시암', '룸피니'] }
+];
+/* 걸어가며 구경하기 좋은 순서: 구경(빈티지·편집샵) → 카페 → 구경 → 맛집 → 카페 */
+var INS_COURSE_WANT = ['sight', 'cafe', 'sight', 'food', 'cafe'];
+var INS_COURSE_BAD = /Gateway|게이트웨이|Big C|빅씨|마트|Market|주말시장|Station|^BTS\b|^MRT\b|센트럴월드|CentralWorld|Central\s|Paragon|EmQuartier|Emporium|ICONSIAM|Terminal 21|One Bangkok|COMMONS|MBK/i;
+
 function insItemCat(p) {
   if (p.t === 'cafe' || p.t === 'amazon') return 'cafe';
   if (p.t === 'thai' || p.t === 'west') return 'food';
@@ -2573,6 +2682,32 @@ function insMidLL() {
   if (a && b) return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   return a || b || anchorLL();
 }
+function insPickHas(k) { return INS.picks.indexOf(k) >= 0; }
+function insPickToggle(k) {
+  var i = INS.picks.indexOf(k);
+  if (i >= 0) INS.picks.splice(i, 1); else INS.picks.push(k);
+}
+function insBarLabel() { return '선택 ' + INS.picks.length + '곳 한꺼번에 끼워넣기'; }
+function insBarPaint() {
+  var b = document.getElementById('insGo'); if (!b) return;
+  b.textContent = insBarLabel();
+  b.disabled = INS.picks.length === 0;
+}
+function insGoogleLabelHTML() {
+  var q = String(INS.q || '').trim();
+  if (!q) return '구글에서 새 장소 검색';
+  return '구글에서 “<span id="insGq">' + esc(q) + '</span>” 찾기';
+}
+function insRowHTML(p, km, prefix) {
+  var dt = fmtDistObj(km);
+  var on = insPickHas(p.key);
+  var th = (p.photos && p.photos.length) ? '<img src="' + photoSrc(p.photos[0]) + '" alt="" loading="lazy" decoding="async">' : catEmoji(p.t);
+  return '<button type="button" class="insrow' + (on ? ' on' : '') + '" data-act="inspick" data-k="' + esc(p.key) + '" aria-pressed="' + on + '" aria-label="' + esc(p.name) + ' 선택">' +
+    (prefix ? '<span class="inum">' + prefix + '</span>' : '') +
+    '<span class="ith">' + th + '</span>' +
+    '<span class="ibd"><span class="inm">' + esc(p.name) + '</span><span class="imt">' + esc(catLabel(p.t)) + (p.area ? ' · ' + esc(p.area) : '') + (km == null ? '' : ' · ' + dt.d) + '</span></span>' +
+    '<span class="ick" aria-hidden="true">✓</span></button>';
+}
 function insResultsHTML() {
   var d = DAYBY[Number(INS.day)] || DAYBY[UI.day] || DAYBY[1];
   var q = String(INS.q || '').trim().toLowerCase();
@@ -2589,14 +2724,118 @@ function insResultsHTML() {
   var mid = insMidLL();
   list.sort(function (x, y) { return (distKm(mid, x.ll) - distKm(mid, y.ll)) || ((y.rate || 0) - (x.rate || 0)); });
   if (!list.length) return '<div class="empty">' + (q ? ('저장된 곳에서 \'' + esc(INS.q.trim()) + '\' 결과가 없어요 · 위 구글 검색을 눌러 보세요') : '끼워넣을 저장 장소가 없어요') + '</div>';
-  return list.slice(0, 24).map(function (p) {
-    var km = distKm(mid, p.ll), dt = fmtDistObj(km);
-    var th = (p.photos && p.photos.length) ? '<img src="' + photoSrc(p.photos[0]) + '" alt="" loading="lazy" decoding="async">' : catEmoji(p.t);
-    return '<button type="button" class="insrow" data-act="insdo" data-k="' + esc(p.key) + '" data-day="' + d.n + '" data-after="' + esc(INS.after) + '" data-before="' + esc(INS.before) + '">' +
-      '<span class="ith">' + th + '</span>' +
-      '<span class="ibd"><span class="inm">' + esc(p.name) + '</span><span class="imt">' + esc(catLabel(p.t)) + (p.area ? ' · ' + esc(p.area) : '') + ' · ' + dt.d + '</span></span>' +
-      '<span class="iadd">+ 끼워넣기</span></button>';
-  }).join('');
+  return list.slice(0, 24).map(function (p) { return insRowHTML(p, distKm(mid, p.ll), ''); }).join('');
+}
+
+/* ---------- 🧭 주변 도보 코스 추천 (nearest-neighbor · 지그재그 최소화) ---------- */
+function insCourseAreaDef(k) {
+  for (var i = 0; i < INS_COURSE_AREAS.length; i++) if (INS_COURSE_AREAS[i].k === k) return INS_COURSE_AREAS[i];
+  return INS_COURSE_AREAS[0];
+}
+function insCourseCat(p) {
+  var c = insItemCat(p);
+  if (c === 'shop' || c === 'sight') return 'sight';
+  if (c === 'cafe') return 'cafe';
+  if (c === 'food') return 'food';
+  return c;
+}
+function insCourseEligible(p, daySet) {
+  if (!p || !p.ll || p.t === 'etc') return false;
+  if (p.visited) return false;
+  if (p.bs === 'CLOSED_PERMANENTLY' || p.bs === 'CLOSED_TEMPORARILY') return false;
+  var c = insCourseCat(p);
+  if (c !== 'sight' && c !== 'cafe' && c !== 'food') return false;
+  if (daySet && (daySet[p.key] || daySet[pkn(p.name)])) return false;
+  var f = String(p.feat || '') + ' ' + String(p.price || '');
+  if (/지역\s*핀|교통\s*거점|복귀해|불꽃놀이|숙소\s*거점/.test(f)) return false;
+  if (/휴무\s*표기|방문\s*전\s*확인|폐업/.test(String(p.hours || ''))) return false;
+  if (MALL_RE.test(p.name) || MALL_SET[pkn(p.name)]) return false;
+  if (INS_COURSE_BAD.test(p.name)) return false;
+  return true;
+}
+function insCourseData() {
+  var d = DAYBY[Number(INS.day)] || DAYBY[UI.day] || DAYBY[1];
+  var daySet = {};
+  dayItems(d).forEach(function (x) { var kk = placeKeyOfItem(x.o); if (kk) daySet[kk] = 1; daySet[pkn(x.o.name)] = 1; });
+  var def = insCourseAreaDef(INS.courseArea);
+  var ae = insFindEntry(INS.day, INS.after), be = insFindEntry(INS.day, INS.before);
+  var aLL = ae ? entryLL(ae) : null, bLL = be ? entryLL(be) : null;
+  var mid = insMidLL();
+  var pool = [];
+  if (def.k === 'cur') {
+    var center = aLL || mid;
+    pool = PL.filter(function (p) { return p.ll && insCourseEligible(p, daySet) && distKm(center, p.ll) <= def.radius; });
+    if (pool.length < 3 && bLL) pool = PL.filter(function (p) { return p.ll && insCourseEligible(p, daySet) && distKm(mid, p.ll) <= def.radius; });
+  } else {
+    pool = PL.filter(function (p) { return p.ll && insCourseEligible(p, daySet) && def.areas.indexOf(p.area) >= 0; });
+  }
+  if (!pool.length) return { def: def, stops: [], totalKm: 0, totalMin: 0, startLL: null };
+  var cen = [0, 0];
+  pool.forEach(function (p) { cen[0] += p.ll[0]; cen[1] += p.ll[1]; });
+  cen = [cen[0] / pool.length, cen[1] / pool.length];
+  var startLL;
+  if (def.k === 'cur' && (aLL || mid)) startLL = aLL || mid;
+  else startLL = (aLL && hav(aLL, cen) <= 2.5) ? aLL : cen;
+  var remain = pool.slice(), cur = startLL, stops = [];
+  for (var si = 0; si < INS_COURSE_WANT.length && stops.length < 5; si++) {
+    var slot = INS_COURSE_WANT[si];
+    var cands = remain.filter(function (p) { return insCourseCat(p) === slot; });
+    if (!cands.length) cands = remain.slice();
+    if (!cands.length) break;
+    var near = cands.filter(function (p) { return distKm(cur, p.ll) <= 0.9; });
+    if (!near.length) near = cands.filter(function (p) { return distKm(cur, p.ll) <= 1.6; });
+    if (!near.length) { if (stops.length >= 3) continue; near = cands; }
+    var best = null, bs = -1e9;
+    for (var ci = 0; ci < near.length; ci++) {
+      var q = near[ci];
+      var sc = -distKm(cur, q.ll) + (slot === 'sight' && q.vint ? 0.35 : 0) + (Number(q.rate) || 0) * 0.06;
+      if (sc > bs) { bs = sc; best = q; }
+    }
+    if (!best) break;
+    var legKm = distKm(cur, best.ll);
+    stops.push({ p: best, legKm: legKm, legMin: Math.max(1, Math.round(legKm * 1000 / 75)) });
+    cur = best.ll;
+    remain = remain.filter(function (q2) { return q2 !== best && distKm(best.ll, q2.ll) > 0.035; });
+  }
+  var totalKm = 0, totalMin = 0;
+  stops.forEach(function (s) { totalKm += s.legKm; totalMin += s.legMin; });
+  return { def: def, stops: stops, totalKm: totalKm, totalMin: totalMin, startLL: startLL };
+}
+function insCourseHTML() {
+  var c = insCourseData();
+  var h = '<div class="insccats">' + INS_COURSE_AREAS.map(function (a) {
+    return '<button type="button" class="pill' + (INS.courseArea === a.k ? ' on' : '') + '" data-act="inscoursearea" data-area="' + a.k + '" aria-pressed="' + (INS.courseArea === a.k) + '">' + esc(a.n) + '</button>';
+  }).join('') + '</div>';
+  if (!c.stops.length) return h + '<div class="empty">이 동네에서 걸어갈 만한 곳을 찾지 못했어요 · 다른 동네를 골라 보세요</div>';
+  h += '<div class="inschd"><div class="inscht"><b>🧭 ' + esc(c.def.n) + ' 도보 코스</b><span>' + c.stops.length + '곳 · ' + c.totalKm.toFixed(1) + 'km · 도보 ' + c.totalMin + '분</span></div>' +
+    '<button type="button" class="inscall" data-act="inscourseadd">이 코스 전체(' + c.stops.length + '곳) 끼워넣기</button></div>';
+  h += '<div class="insstops">';
+  c.stops.forEach(function (s, i) {
+    var ldt = s.legKm < 0.1 ? (Math.max(10, Math.round(s.legKm * 1000 / 10) * 10) + 'm') : (s.legKm.toFixed(1) + 'km');
+    if (i === 0) h += '<div class="inleg first"><span>첫 곳까지 도보 ' + s.legMin + '분 · ' + ldt + '</span></div>';
+    else h += '<div class="inleg"><span>↓ 도보 ' + s.legMin + '분 · ' + ldt + '</span></div>';
+    h += insRowHTML(s.p, null, String(i + 1));
+  });
+  h += '</div>';
+  return h;
+}
+
+function insRedrawList() {
+  var l = document.getElementById('insList');
+  if (l) l.innerHTML = INS.course ? insCourseHTML() : insResultsHTML();
+  var cats = document.querySelector('.ins-cats'); if (cats) cats.classList.toggle('hidden', INS.course);
+  var cb = document.getElementById('insCourseBtn');
+  if (cb) { cb.classList.toggle('on', INS.course); cb.setAttribute('aria-pressed', INS.course ? 'true' : 'false'); }
+  insBarPaint();
+}
+function insRedrawAll() {
+  var cats = document.querySelectorAll('.ins-cats .pill');
+  for (var i = 0; i < cats.length; i++) {
+    var on = cats[i].getAttribute('data-cat') === INS.cat;
+    cats[i].classList.toggle('on', on);
+    cats[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  insRedrawList();
 }
 function renderInsertSheet() {
   var d = DAYBY[Number(INS.day)] || DAYBY[UI.day] || DAYBY[1];
@@ -2606,24 +2845,75 @@ function renderInsertSheet() {
   h += '<div class="ins-ctx"><b>' + esc(an) + '</b> ↔ <b>' + esc(bn) + '</b> · ' + d.n + '일차 · 중간 지점 가까운 순</div>';
   h += '<div class="insbox"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="color:var(--text2);flex:none"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>' +
     '<input id="insQ" type="search" placeholder="저장된 장소 검색" value="' + esc(INS.q) + '" autocomplete="off" enterkeyhint="search" aria-label="끼워넣을 장소 검색"></div>';
-  h += '<button type="button" class="ins-google" data-act="insgoogle"><span class="gg" aria-hidden="true">G</span><span>구글에서 “<span id="insGq">' + esc(INS.q.trim()) + '</span>” 찾기</span><span aria-hidden="true" style="margin-left:auto">›</span></button>';
-  h += '<div class="chips ins-cats">' + INS_CATS.map(function (c) {
+  h += '<button type="button" class="ins-google" data-act="insgoogle"><span class="gg" aria-hidden="true">G</span><span id="insGoogleLbl">' + insGoogleLabelHTML() + '</span><span aria-hidden="true" style="margin-left:auto">›</span></button>';
+  h += '<button type="button" class="ins-course-btn' + (INS.course ? ' on' : '') + '" id="insCourseBtn" data-act="inscourse" aria-pressed="' + (INS.course ? 'true' : 'false') + '"><span aria-hidden="true">🧭</span><span>주변 코스 추천</span><span class="ar" aria-hidden="true">›</span></button>';
+  h += '<div class="chips ins-cats' + (INS.course ? ' hidden' : '') + '">' + INS_CATS.map(function (c) {
     return '<button type="button" class="pill' + (INS.cat === c.k ? ' on' : '') + '" data-act="inscat" data-cat="' + c.k + '" aria-pressed="' + (INS.cat === c.k) + '">' + c.n + '</button>';
   }).join('') + '</div>';
-  h += '<div class="acts" id="insList">' + insResultsHTML() + '</div>';
+  h += '<div class="acts" id="insList">' + (INS.course ? insCourseHTML() : insResultsHTML()) + '</div>';
+  h += '<div class="insbar"><button type="button" class="insgo" id="insGo" data-act="insmulti"' + (INS.picks.length ? '' : ' disabled') + '>' + insBarLabel() + '</button></div>';
   setSheet(h);
   var inp = document.getElementById('insQ');
   if (inp) {
     inp.addEventListener('input', function () {
       INS.q = inp.value;
-      var l = document.getElementById('insList'); if (l) l.innerHTML = insResultsHTML();
-      var gq = document.getElementById('insGq'); if (gq) gq.textContent = INS.q.trim();
+      var gl = document.getElementById('insGoogleLbl'); if (gl) gl.innerHTML = insGoogleLabelHTML();
+      if (INS.course) { INS.course = false; }
+      insRedrawList();
     });
     inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); insGoogleSearch(); } });
   }
 }
 function insGoogleSearch() {
   openGoogleSearch({ kind: 'insert', day: INS.day, after: INS.after, before: INS.before }, INS.q.trim());
+}
+/* v10: 선택한 N곳을 선택 순서대로 A↔B 사이에 한 번에(commit 1회 = plan_set 1회) 끼워넣기 */
+function insMultiInsert() {
+  var day = Number(INS.day) || UI.day, d = DAYBY[day];
+  if (!d) return;
+  var keys = INS.picks.slice();
+  if (!keys.length) return;
+  var daySet = {};
+  dayItems(d).forEach(function (x) { var kk = placeKeyOfItem(x.o); if (kk) daySet[kk] = 1; daySet[pkn(x.o.name)] = 1; });
+  var added = [], prevK = INS.after || '';
+  for (var i = 0; i < keys.length; i++) {
+    var p = BY[keys[i]]; if (!p) continue;
+    if (daySet[p.key] || daySet[pkn(p.name)]) continue;
+    var nk = addPlaceToDay(p, day, { silent: true });
+    if (!nk) continue;
+    (state.corrAdds || []).forEach(function (a) { if (a.id === nk) { a.afterKey = prevK; a.beforeKey = INS.before || ''; } });
+    daySet[p.key] = 1; daySet[pkn(p.name)] = 1;
+    added.push({ k: nk, p: p });
+    prevK = nk;
+  }
+  if (!added.length) { toast(d.n + '일차에 이미 있어요'); return; }
+  saveCorr();
+  var ks = entriesOf(d).map(function (e) { return e.k; });
+  var addSet = {}; added.forEach(function (x) { addSet[x.k] = 1; });
+  ks = ks.filter(function (k) { return !addSet[k]; });
+  var addKs = added.map(function (x) { return x.k; });
+  var ai = INS.after ? ks.indexOf(INS.after) : -1;
+  if (ai >= 0) ks.splice.apply(ks, [ai + 1, 0].concat(addKs));
+  else if (INS.before && ks.indexOf(INS.before) >= 0) ks.splice.apply(ks, [ks.indexOf(INS.before), 0].concat(addKs));
+  else ks = ks.concat(addKs);
+  if (ks.length > 1) state.orders[d.n] = ks;
+  var bk = buildDaySlots(d);
+  bk.blocks.forEach(function (b2) {
+    if (!b2.isOpt) return;
+    for (var j = added.length - 1; j >= 0; j--) {
+      if (b2.items.some(function (e2) { return e2.k === added[j].k; })) { SLOT_PICKS[b2.pickKey] = added[j].k; saveSlotPicks(); }
+    }
+  });
+  clearDayPins(d);
+  var ae = insFindEntry(day, INS.after);
+  var an = (ae && ae.o && ae.o.name) || '';
+  var names = added.map(function (x) { return x.p.name; });
+  commit(false);
+  toast(d.n + '일차 · ' + (an ? an + ' 다음에 ' : '') + added.length + '곳 끼워넣음' + (added.length <= 2 ? ' · ' + names.join(', ') : ''));
+  closeSheet();
+  UI.day = day; saveUI();
+  renderAll();
+  return added;
 }
 function insertPlaceBetween(p, day, afterK, beforeK) {
   var d = DAYBY[Number(day)]; if (!p || !d) return null;
@@ -3052,15 +3342,586 @@ function routeHTML() {
   });
   return h;
 }
-// ---------- settle tab ----------
+// ---------- translate tab (v10 — thai-talk 검증 코어를 로즈 핑크 탭으로 내장) ----------
+var TR_CACHE_KEY = 'karrot_tr_cache_v1';
+var TR_LABEL = { ko2th: '한국어 → 태국어', th2ko: '태국어 → 한국어' };
+var TR_PH = { ko2th: '한국어로 입력하거나 🎤 말하기', th2ko: '태국어로 입력하거나 🎤 말하기' };
+var TR_CATS = [
+  { k: 'taxi', n: '택시' }, { k: 'food', n: '식당' }, { k: 'shop', n: '쇼핑' },
+  { k: 'spa', n: '마사지·숙소' }, { k: 'basic', n: '기본' }
+];
+var TR_COMBO = [
+  { ko: '안 맵게', th: 'ไม่เผ็ดนะคะ', en: 'Not spicy', pron: '마이 펫 나카' },
+  { ko: '덜 달게', th: 'หวานน้อยนะคะ', en: 'Less sweet', pron: '완 너이 나카' },
+  { ko: '얼음 적게', th: 'น้ำแข็งน้อยนะคะ', en: 'Less ice', pron: '남캥 너이 나카' },
+  { ko: '고수 빼기', th: 'ไม่ใส่ผักชีนะคะ', en: 'No cilantro', pron: '마이 사이 팍치 나카' },
+  { ko: '포장', th: 'ใส่กล่องกลับบ้านนะคะ', en: 'To go', pron: '사이 끌렁 끌랍반 나카' },
+  { ko: '카드 결제', th: 'จ่ายบัตรได้ไหมคะ', en: 'Can I pay by card?', pron: '짜이 밧 다이 마이 카' },
+  { ko: '계산서', th: 'เช็กบิลด้วยค่ะ', en: 'The bill, please', pron: '첵빈 두아이 카' }
+];
+var TR_PHRASES = {"taxi": [{"ko": "미터기로 가주세요", "th": "ใช้มิเตอร์นะคะ", "en": "Please use the meter.", "pron": "차이 미떠 나카"}, {"ko": "빅씨 에까마이로 가주세요", "th": "ไปบิ๊กซี เอกมัยนะคะ", "en": "To Big C Ekkamai, please.", "pron": "빠이 빅씨 에까마이 나카"}, {"ko": "여기서 세워 주세요", "th": "จอดตรงนี้นะคะ", "en": "Please stop here.", "pron": "쩃 뜨롱니 나카"}, {"ko": "이 주소로 가주세요", "th": "ไปตามที่อยู่นี้ค่ะ", "en": "Please go to this address.", "pron": "빠이 따암 티유니 카"}, {"ko": "톨비 포함 얼마예요?", "th": "รวมค่าทางด่วนแล้วเท่าไหร่คะ", "en": "How much is it including tolls?", "pron": "루암 카탕두안 래오 타오라이 카"}], "food": [{"ko": "덜 맵게 해주세요", "th": "ขอเผ็ดน้อยหน่อยค่ะ", "en": "Less spicy, please.", "pron": "커 펫너이 너이 카"}, {"ko": "고수 빼주세요", "th": "ไม่ใส่ผักชีนะคะ", "en": "No cilantro, please.", "pron": "마이 사이 팍치 나카"}, {"ko": "돼지고기 빼주세요", "th": "ไม่ใส่หมูนะคะ", "en": "No pork, please.", "pron": "마이 사이 무 나카"}, {"ko": "물 한 병 주세요", "th": "ขอน้ำเปล่าหนึ่งขวดค่ะ", "en": "One bottle of water, please.", "pron": "커 남쁠라오 능 쿠앗 카"}, {"ko": "계산서 주세요", "th": "ขอเช็กบิลด้วยค่ะ", "en": "The bill, please.", "pron": "커 첵빈 두아이 카"}, {"ko": "포장해 주세요", "th": "ใส่กล่องกลับบ้านนะคะ", "en": "To go, please.", "pron": "사이 끌렁 끌랍반 나카"}], "shop": [{"ko": "이거 얼마예요?", "th": "อันนี้เท่าไหร่คะ", "en": "How much is this?", "pron": "안니 타오라이 카"}, {"ko": "택스 리펀 되나요?", "th": "ขอคืนภาษีได้ไหมคะ", "en": "Can I get a VAT refund?", "pron": "커 큰 파시 다이 마이 카"}, {"ko": "봉투 하나 주세요", "th": "ขอกระเป๋าหนึ่งใบค่ะ", "en": "One bag, please.", "pron": "커 끄라빠오 능 바이 카"}, {"ko": "더 큰 사이즈 있나요?", "th": "มีไซส์ใหญ่กว่านี้ไหมคะ", "en": "Do you have a bigger size?", "pron": "미 사이 야이꽈니 마이 카"}, {"ko": "조금만 깎아 주실 수 있나요?", "th": "ลดหน่อยได้ไหมคะ", "en": "Could you give a small discount?", "pron": "롣 너이 다이 마이 카"}], "spa": [{"ko": "살살 해주세요", "th": "เบาๆ นะคะ", "en": "Please be gentle.", "pron": "바오바오 나카"}, {"ko": "어깨·목 위주로 해주세요", "th": "ขอเน้นไหล่กับคอนะคะ", "en": "Please focus on my shoulders and neck.", "pron": "커 넨 라이깝코 나카"}, {"ko": "수건 하나 더 주세요", "th": "ขอผ้าขนหนูอีกผืนค่ะ", "en": "One more towel, please.", "pron": "커 파콘누 익프언 카"}, {"ko": "체크아웃하고 짐 맡길 수 있나요?", "th": "เช็กเอาต์แล้วฝากกระเป๋าได้ไหมคะ", "en": "Can I leave my luggage after check-out?", "pron": "첵아웃 래오 팍 끄라빠오 다이 마이 카"}, {"ko": "아파요!", "th": "เจ็บค่ะ!", "en": "It hurts!", "pron": "쩹 카"}], "basic": [{"ko": "감사합니다", "th": "ขอบคุณค่ะ", "en": "Thank you.", "pron": "컵쿤 카"}, {"ko": "괜찮아요", "th": "ไม่เป็นไรค่ะ", "en": "It's okay.", "pron": "마이 뻰라이 카"}, {"ko": "천천히 말해 주세요", "th": "พูดช้าๆ หน่อยค่ะ", "en": "Please speak slowly.", "pron": "풋 차차 너이 카"}, {"ko": "화장실이 어디예요?", "th": "ห้องน้ำอยู่ที่ไหนคะ", "en": "Where is the restroom?", "pron": "홍남 유 티나이 카"}, {"ko": "도와주세요!", "th": "ช่วยด้วยค่ะ!", "en": "Help!", "pron": "추아이 두아이 카"}, {"ko": "병원이 어디예요?", "th": "โรงพยาบาลอยู่ที่ไหนคะ", "en": "Where is the hospital?", "pron": "롱파야반 유 티나이 카"}]};
+
+function trNormKo(s) { return String(s == null ? '' : s).toLowerCase().replace(/[^0-9a-z가-힣]/g, ''); }
+function trNormTh(s) { return String(s == null ? '' : s).replace(/[\s.,!?"'“”‘’…()\-–—]/g, ''); }
+var TR_IDX = { ko2th: {}, th2ko: {} };
+(function trBuildIndex() {
+  function add(ko, th, en, pron) {
+    if (ko) TR_IDX.ko2th[trNormKo(ko)] = { target: th || '', en: en || '', pron: pron || '' };
+    if (th) TR_IDX.th2ko[trNormTh(th)] = { target: ko || '', en: en || '', pron: pron || '' };
+  }
+  TR_COMBO.forEach(function (c) { add(c.ko, c.th, c.en, c.pron); });
+  Object.keys(TR_PHRASES).forEach(function (k) {
+    TR_PHRASES[k].forEach(function (p) { add(p.ko, p.th, p.en, p.pron); });
+  });
+})();
+
+var TR = { dir: 'ko2th', input: '', cat: 'food', result: null, busy: false, seq: 0, flipped: false, listening: false, hint: '', cache: null, timer: 0 };
+
+function trAddPolite(t) {
+  var s = String(t || '').trim();
+  if (!s) return s;
+  var m = s.match(/[!?.…]+$/u);
+  var punct = m ? m[0] : '';
+  var core = m ? s.slice(0, s.length - punct.length) : s;
+  if (/(ค่ะ|คะ|ครับ|นะ|จ้ะ|จ้า)$/u.test(core)) return s;
+  return core + 'นะคะ' + punct;
+}
+function trDisplay(r) {
+  if (!r) return '';
+  if (r.kind === 'free' && r.dir === 'ko2th') return trAddPolite(r.target);
+  return r.target || '';
+}
+function trCacheStore() {
+  if (TR.cache) return TR.cache;
+  try { var o = JSON.parse(localStorage.getItem(TR_CACHE_KEY) || '{}'); TR.cache = (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch (e) { TR.cache = {}; }
+  return TR.cache;
+}
+function trCacheGet(dir, text) {
+  var c = trCacheStore(), k = dir + '|' + (dir === 'ko2th' ? trNormKo(text) : trNormTh(text));
+  var v = c[k];
+  return (v && typeof v.target === 'string' && v.target) ? v : null;
+}
+function trCacheSet(dir, text, out) {
+  var c = trCacheStore(), k = dir + '|' + (dir === 'ko2th' ? trNormKo(text) : trNormTh(text));
+  c[k] = { target: out.target || '', en: out.en || '', pron: out.pron || out.roman || '', ts: Date.now() };
+  var ks = Object.keys(c);
+  if (ks.length > 100) {
+    ks.sort(function (a, b) { return ((c[a] && c[a].ts) || 0) - ((c[b] && c[b].ts) || 0); });
+    ks.slice(0, ks.length - 100).forEach(function (x) { delete c[x]; });
+  }
+  try { localStorage.setItem(TR_CACHE_KEY, JSON.stringify(c)); } catch (e) {}
+}
+
+/* ---------- online translation: clients5 → gtx → MyMemory (thai-talk 과 동일) ---------- */
+function trFetchJson(url, timeoutMs) {
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = null;
+  if (ctrl) timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs);
+  var p = fetch(url, ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' }).then(function (res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  });
+  return new Promise(function (resolve, reject) {
+    p.then(function (j) { if (timer) clearTimeout(timer); resolve(j); }, function (e) { if (timer) clearTimeout(timer); reject(e); });
+  });
+}
+function trParseClients5(data) {
+  if (Array.isArray(data)) {
+    var parts = [];
+    data.forEach(function (item) {
+      if (typeof item === 'string') parts.push(item);
+      else if (Array.isArray(item)) {
+        if (typeof item[0] === 'string') parts.push(item[0]);
+        else if (Array.isArray(item[0]) && typeof item[0][0] === 'string') parts.push(item[0][0]);
+      } else if (item && typeof item === 'object' && typeof item.trans === 'string') {
+        parts.push(item.trans);
+      }
+    });
+    return parts.join('').trim();
+  }
+  if (data && Array.isArray(data.sentences)) {
+    return data.sentences.map(function (s) { return (s && s.trans) || ''; }).join('').trim();
+  }
+  return '';
+}
+function trParseGtx(data) {
+  if (!Array.isArray(data) || !Array.isArray(data[0])) return null;
+  var out = '', tRoman = '', sRoman = '';
+  data[0].forEach(function (seg) {
+    if (!Array.isArray(seg)) return;
+    if (typeof seg[0] === 'string') out += seg[0];
+    if (typeof seg[2] === 'string' && seg[2].trim()) tRoman = seg[2].trim();
+    if (typeof seg[3] === 'string' && seg[3].trim()) sRoman = seg[3].trim();
+  });
+  out = out.trim();
+  if (!out) return null;
+  return { target: out, tRoman: tRoman, sRoman: sRoman };
+}
+function trGetClients5(sl, tl, text, timeoutMs) {
+  var url = 'https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=' + sl + '&tl=' + tl + '&q=' + encodeURIComponent(text);
+  return trFetchJson(url, timeoutMs).then(function (d) {
+    var t = trParseClients5(d);
+    if (!t) throw new Error('empty');
+    return t;
+  });
+}
+function trGetGtx(sl, tl, text, timeoutMs) {
+  var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' + sl + '&tl=' + tl + '&dt=t&dt=rm&q=' + encodeURIComponent(text);
+  return trFetchJson(url, timeoutMs).then(function (d) {
+    var g = trParseGtx(d);
+    if (!g) throw new Error('empty');
+    return g;
+  });
+}
+function trGetMyMemory(sl, tl, text, timeoutMs) {
+  var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + encodeURIComponent(sl + '|' + tl);
+  return trFetchJson(url, timeoutMs).then(function (d) {
+    var t = String((d && d.responseData && d.responseData.translatedText) || '').trim();
+    if (!t || /MYMEMORY WARNING/i.test(t) || /QUERY LENGTH LIMIT|INVALID LANGUAGE PAIR/i.test(t)) throw new Error('mymemory unavailable');
+    var ta = document.createElement('textarea');
+    ta.innerHTML = t;
+    t = ta.value.trim();
+    if (!t) throw new Error('empty');
+    return t;
+  });
+}
+function trTranslateOnline(text, dir) {
+  var sl = dir === 'ko2th' ? 'ko' : 'th';
+  var tl = dir === 'ko2th' ? 'th' : 'ko';
+  var mainP = trGetClients5(sl, tl, text, 6000).then(function (t) {
+    return { target: t, en: '', roman: '', provider: 'google' };
+  });
+  var enP = trGetClients5(sl, 'en', text, 6000).catch(function () { return ''; });
+  return Promise.allSettled([mainP, enP]).then(function (rs) {
+    var en = (rs[1].status === 'fulfilled') ? (rs[1].value || '') : '';
+    if (rs[0].status === 'fulfilled') {
+      var out = rs[0].value;
+      out.en = en;
+      return out;
+    }
+    return trGetGtx(sl, tl, text, 4000).then(function (g) {
+      return { target: g.target, en: en, roman: (dir === 'ko2th' ? g.tRoman : g.sRoman) || '', provider: 'google' };
+    }).catch(function () {
+      return trGetMyMemory(sl, tl, text, 4000).then(function (t) {
+        if (en) return { target: t, en: en, roman: '', provider: 'mymemory' };
+        return trGetMyMemory(sl, 'en', text, 3000).catch(function () { return ''; }).then(function (en2) {
+          return { target: t, en: en2 || '', roman: '', provider: 'mymemory' };
+        });
+      });
+    });
+  }).then(function (res) {
+    if (!res || !res.target) throw new Error('번역 서버 응답이 늦어요. 잠시 뒤 다시 한 번 눌러 주세요.');
+    return res;
+  });
+}
+
+/* ---------- translate UI ---------- */
+function trResultHTML() {
+  var r = TR.result;
+  if (!r) return '';
+  if (r.pending) {
+    return '<div class="trres pend" id="trResCard" aria-live="polite"><div class="trrt"><span>' + esc(TR_LABEL[r.dir]) + ' · 번역 중…</span></div>' +
+      '<p class="trsrc">' + esc(r.source) + '</p><p class="trtgt" style="color:var(--text2)">번역하는 중…</p></div>';
+  }
+  if (r.kind === 'err') {
+    return '<div class="trres" id="trResCard" role="alert"><div class="trrt"><span>번역하지 못했어요</span><button type="button" class="trx" data-tr-act="clrres" aria-label="닫기">✕</button></div>' +
+      '<p class="trerr">' + esc(r.error || '번역 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.') +
+      ' <a href="../thai-talk/" target="_blank" rel="noopener">통역 앱 열기 ↗</a></p></div>';
+  }
+  var isKo = r.dir === 'th2ko';
+  var tgt = trDisplay(r);
+  var sub = [];
+  if (r.pron) sub.push('발음 · ' + r.pron);
+  if (r.en) sub.push(r.en);
+  var kindLbl = r.kind === 'preset' ? ' · 빠른 문장' : r.kind === 'combo' ? ' · 주문 칩' : '';
+  return '<div class="trres' + (TR.flipped ? ' flipped' : '') + '" id="trResCard" aria-live="polite">' +
+    '<div class="trrt"><span>' + esc(TR_LABEL[r.dir]) + kindLbl + '</span><button type="button" class="trx" data-tr-act="clrres" aria-label="닫기">✕</button></div>' +
+    '<div class="trbody"><p class="trsrc" lang="' + (isKo ? 'th' : 'ko') + '">' + esc(r.source) + '</p>' +
+    '<p class="trtgt' + (isKo ? ' ko' : '') + '" lang="' + (isKo ? 'ko' : 'th') + '">' + esc(tgt) + '</p>' +
+    (sub.length ? '<p class="trsub">' + esc(sub.join(' · ')) + '</p>' : '') + '</div>' +
+    '<div class="tracts"><button type="button" data-tr-act="speak">🔊 듣기</button>' +
+    '<button type="button" class="trflip' + (TR.flipped ? ' on' : '') + '" data-tr-act="flip" aria-pressed="' + TR.flipped + '">↻ 180° 뒤집기</button>' +
+    '<button type="button" data-tr-act="copy">복사</button></div></div>';
+}
+function trPhrasesHTML() {
+  var arr = TR_PHRASES[TR.cat] || [];
+  return arr.map(function (p, i) {
+    return '<button type="button" class="trphr" data-tr-act="phrase" data-cat="' + TR.cat + '" data-i="' + i + '"><b>' + esc(p.ko) + '</b><span lang="th">' + esc(p.th) + '</span></button>';
+  }).join('');
+}
+function translateHTML() {
+  var h = '<div class="trwrap">';
+  h += '<div class="trseg" role="tablist" aria-label="번역 방향">' +
+    '<button type="button" class="' + (TR.dir === 'ko2th' ? 'on' : '') + '" data-tr-act="dir" data-dir="ko2th" aria-pressed="' + (TR.dir === 'ko2th') + '">한국어 → 태국어</button>' +
+    '<button type="button" class="' + (TR.dir === 'th2ko' ? 'on' : '') + '" data-tr-act="dir" data-dir="th2ko" aria-pressed="' + (TR.dir === 'th2ko') + '">태국어 → 한국어</button></div>';
+  h += '<div class="trinputbox"><textarea id="trIn" class="trin" rows="2" enterkeyhint="send" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(TR_PH[TR.dir]) + '" aria-label="번역할 문장"></textarea>' +
+    '<button type="button" class="trclr' + (TR.input ? '' : ' hidden') + '" id="trClr" data-tr-act="clear" aria-label="입력 지우기">✕</button></div>';
+  h += '<div class="trbtns"><button type="button" class="trbtn' + (TR.listening ? ' listening' : '') + '" id="trMic" data-tr-act="mic" aria-pressed="' + (TR.listening ? 'true' : 'false') + '">🎤 <span id="trMicLabel">' + (TR.listening ? '듣는 중…' : '말하기') + '</span></button>' +
+    '<button type="button" class="trbtn pri" id="trGo" data-tr-act="go"' + (TR.busy ? ' disabled' : '') + '>' + (TR.busy ? '번역 중…' : '번역') + '</button></div>';
+  h += '<p class="trhint" id="trHint"' + (TR.hint ? '' : ' hidden') + '>' + esc(TR.hint) + '</p>';
+  h += '<div id="trResult">' + trResultHTML() + '</div>';
+  h += '<div class="trsect">빠른 주문·요청</div><div class="trchips">' + TR_COMBO.map(function (c, i) {
+    return '<button type="button" class="trchip" data-tr-act="combo" data-i="' + i + '">' + esc(c.ko) + '</button>';
+  }).join('') + '</div>';
+  h += '<div class="trsect">상황별 문장</div>';
+  h += '<div class="trcats" role="tablist" aria-label="상황별 문장 분류">' + TR_CATS.map(function (c) {
+    return '<button type="button" class="trcat' + (TR.cat === c.k ? ' on' : '') + '" data-tr-act="cat" data-cat="' + c.k + '" aria-pressed="' + (TR.cat === c.k) + '">' + c.n + '</button>';
+  }).join('') + '</div>';
+  h += '<div class="trphrs" id="trPhrs">' + trPhrasesHTML() + '</div>';
+  h += '<div class="trfoot"><a href="../thai-talk/" target="_blank" rel="noopener">통역 앱 단독 열기 ↗</a></div>';
+  h += '</div>';
+  return h;
+}
+function trPaint() {
+  var box = document.getElementById('trResult');
+  if (box) box.innerHTML = trResultHTML();
+}
+function trHintPaint() {
+  var h = document.getElementById('trHint'); if (!h) return;
+  h.textContent = TR.hint || ''; h.hidden = !TR.hint;
+}
+function trBusyUI(b) {
+  var go = document.getElementById('trGo');
+  if (go) { go.disabled = !!b; go.textContent = b ? '번역 중…' : '번역'; }
+}
+function trVoiceUI() {
+  var b = document.getElementById('trMic'); if (!b) return;
+  b.classList.toggle('listening', TR.listening);
+  b.setAttribute('aria-pressed', TR.listening ? 'true' : 'false');
+  var lb = document.getElementById('trMicLabel'); if (lb) lb.textContent = TR.listening ? '듣는 중… 탭해 종료' : '말하기';
+}
+function trDirUI() {
+  var els = document.querySelectorAll('.trseg [data-tr-act="dir"]');
+  for (var i = 0; i < els.length; i++) {
+    var on = els[i].getAttribute('data-dir') === TR.dir;
+    els[i].classList.toggle('on', on);
+    els[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  var inp = document.getElementById('trIn'); if (inp) inp.placeholder = TR_PH[TR.dir];
+}
+function trAutoGrow(inp) {
+  if (!inp) return;
+  inp.style.height = 'auto';
+  inp.style.height = Math.min(Math.max(inp.scrollHeight, 72), 160) + 'px';
+}
+function trReveal() {
+  var card = document.getElementById('trResCard'); if (!card) return;
+  try {
+    var r = card.getBoundingClientRect();
+    if (r.top < 56 || r.top > window.innerHeight * 0.62) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } catch (e) {}
+}
+function trShow(r) {
+  TR.result = r; TR.flipped = false; trPaint();
+}
+function trScheduleAuto() {
+  clearTimeout(TR.timer);
+  var t = String(TR.input || '').trim();
+  if (!t) { if (TR.result) { TR.result = null; TR.flipped = false; trPaint(); } return; }
+  if (t.length < 2) return;
+  TR.timer = setTimeout(function () {
+    var cur = String(TR.input || '').replace(/\s+/g, ' ').trim();
+    if (cur && cur === t.replace(/\s+/g, ' ')) trDoTranslate();
+  }, 900);
+}
+function trDoTranslate() {
+  if (TR.busy) return;
+  var text = String(TR.input || '').replace(/\s+/g, ' ').trim();
+  if (!text) { var i0 = document.getElementById('trIn'); if (i0) { try { i0.focus(); } catch (e) {} } return; }
+  if (text.length > 500) text = text.slice(0, 500);
+  TR.hint = ''; trHintPaint();
+  var dir = TR.dir, seq = ++TR.seq;
+  var loc = TR_IDX[dir][dir === 'ko2th' ? trNormKo(text) : trNormTh(text)];
+  if (loc) { trShow({ kind: 'free', dir: dir, source: text, target: loc.target, en: loc.en || '', pron: loc.pron || '', provider: 'local' }); return; }
+  var hit = trCacheGet(dir, text);
+  if (hit) { trShow({ kind: 'free', dir: dir, source: text, target: hit.target, en: hit.en || '', pron: hit.pron || '', provider: 'google' }); return; }
+  TR.busy = true;
+  TR.result = { kind: 'free', dir: dir, source: text, target: '', pending: true, en: '', pron: '' };
+  TR.flipped = false; trPaint(); trBusyUI(true);
+  trTranslateOnline(text, dir).then(function (out) {
+    if (seq !== TR.seq) return;
+    trCacheSet(dir, text, out);
+    trShow({ kind: 'free', dir: dir, source: text, target: out.target, en: out.en || '', pron: out.pron || out.roman || '', provider: out.provider || 'google' });
+  }).catch(function (err) {
+    if (seq !== TR.seq) return;
+    var msg = (err && err.message) ? String(err.message) : '';
+    if (!msg || /HTTP |Failed to fetch|NetworkError|abort/i.test(msg)) msg = '번역 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+    TR.result = { kind: 'err', dir: dir, source: text, target: '', error: msg };
+    TR.flipped = false; trPaint();
+  }).then(function () {
+    TR.busy = false; trBusyUI(false);
+  });
+}
+
+/* ---------- 🎤 말하기 (SpeechRecognition) ---------- */
+var TR_SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+var trRecog = null;
+function trStopVoice() { if (trRecog) { try { trRecog.stop(); } catch (e) {} } }
+function trStartVoice() {
+  if (!TR_SR) { TR.hint = '사파리에서 열면 🎤 말하기 버튼과 키보드 마이크를 바로 쓸 수 있어요.'; trHintPaint(); return; }
+  if (TR.busy || TR.listening) return;
+  TR.hint = ''; trHintPaint();
+  var voiceErr = '';
+  try {
+    trRecog = new TR_SR();
+    trRecog.lang = TR.dir === 'ko2th' ? 'ko-KR' : 'th-TH';
+    trRecog.interimResults = true; trRecog.continuous = false; trRecog.maxAlternatives = 1;
+  } catch (e) { trRecog = null; TR.hint = '음성 인식을 시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.'; trHintPaint(); return; }
+  trRecog.onstart = function () { TR.listening = true; trVoiceUI(); };
+  trRecog.onresult = function (ev) {
+    var t = '';
+    try { for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript; } catch (e) {}
+    t = t.replace(/\s+/g, ' ').trim();
+    TR.input = t;
+    var inp = document.getElementById('trIn'); if (inp) inp.value = t;
+    var c = document.getElementById('trClr'); if (c) c.classList.remove('hidden');
+    trAutoGrow(inp);
+  };
+  trRecog.onerror = function (ev) {
+    var code = (ev && ev.error) || '';
+    if (code === 'no-speech') voiceErr = '말소리가 들리지 않았어요. 다시 눌러 말해 주세요.';
+    else if (code === 'not-allowed' || code === 'service-not-allowed') voiceErr = '마이크 권한이 꺼져 있어요. iPhone 설정 → Safari → 마이크를 켜 주세요.';
+    else if (code === 'audio-capture') voiceErr = '마이크를 찾지 못했어요.';
+    else if (code === 'network') voiceErr = '음성 인식 서버에 연결하지 못했어요. 잠시 뒤 다시 눌러 주세요.';
+    else if (code === 'aborted') { /* 사용자가 종료 */ }
+    else voiceErr = '음성 인식을 쓰지 못했어요. 잠시 뒤 다시 눌러 주세요.';
+  };
+  trRecog.onend = function () {
+    TR.listening = false; trRecog = null; trVoiceUI();
+    var text = String(TR.input || '').trim();
+    if (text) { trDoTranslate(); if (voiceErr) { TR.hint = voiceErr; trHintPaint(); } return; }
+    if (voiceErr) { TR.hint = voiceErr; trHintPaint(); }
+  };
+  try { TR.listening = true; trVoiceUI(); trRecog.start(); }
+  catch (e) { TR.listening = false; trRecog = null; trVoiceUI(); TR.hint = '음성 인식을 시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.'; trHintPaint(); }
+}
+
+/* ---------- 🔊 듣기 (TTS) ---------- */
+function trSpeak(r) {
+  if (!r || !r.target) return;
+  var text = trDisplay(r);
+  var isTh = /[\u0E00-\u0E7F]/.test(text);
+  try {
+    if (!('speechSynthesis' in window)) { TR.hint = '이 기기에서는 소리를 지원하지 않아요.'; trHintPaint(); return; }
+    var synth = window.speechSynthesis;
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = isTh ? 'th-TH' : 'ko-KR';
+    u.rate = 0.92;
+    var voices = synth.getVoices() || [];
+    for (var i = 0; i < voices.length; i++) {
+      var vl = (voices[i].lang || '').toLowerCase().replace('_', '-');
+      if (vl.indexOf(isTh ? 'th' : 'ko') === 0) { u.voice = voices[i]; break; }
+    }
+    synth.cancel(); synth.speak(u);
+  } catch (e) { TR.hint = '소리를 재생하지 못했어요.'; trHintPaint(); }
+}
+
+/* ---------- 복사 ---------- */
+function trLegacyCopy(text) {
+  var ok = false;
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0;font-size:16px;';
+    document.body.appendChild(ta);
+    try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); }
+    ta.select(); ta.setSelectionRange(0, text.length);
+    ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+  } catch (e) { ok = false; }
+  return ok;
+}
+function trCopy(btn) {
+  var r = TR.result; if (!r || !r.target) return;
+  var text = trDisplay(r);
+  function fb(ok) {
+    if (!btn || !document.body.contains(btn)) return;
+    btn.textContent = ok ? '복사됨' : '복사';
+    btn.classList.toggle('done', ok);
+    clearTimeout(trCopy._t);
+    trCopy._t = setTimeout(function () { if (document.body.contains(btn)) { btn.textContent = '복사'; btn.classList.remove('done'); } }, 1500);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { fb(true); }, function () { fb(trLegacyCopy(text)); });
+  } else fb(trLegacyCopy(text));
+}
+
+function trAfterRender() {
+  var inp = document.getElementById('trIn'); if (!inp) return;
+  inp.value = TR.input;
+  inp.addEventListener('input', function () {
+    TR.input = inp.value; trAutoGrow(inp);
+    var c = document.getElementById('trClr'); if (c) c.classList.toggle('hidden', !TR.input);
+    trScheduleAuto();
+  });
+  inp.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); trDoTranslate(); }
+  });
+  trAutoGrow(inp);
+  trBusyUI(TR.busy);
+  trVoiceUI();
+}
+
+document.addEventListener('click', function (ev) {
+  if (ev.target && ev.target.closest && ev.target.closest('a[href]')) return;
+  var el = ev.target && ev.target.closest ? ev.target.closest('[data-tr-act]') : null;
+  if (!el) return;
+  var act = el.getAttribute('data-tr-act');
+  if (act === 'dir') {
+    var nd = el.getAttribute('data-dir') === 'th2ko' ? 'th2ko' : 'ko2th';
+    if (nd === TR.dir) return;
+    if (TR.listening) trStopVoice();
+    clearTimeout(TR.timer);
+    TR.dir = nd; TR.input = ''; TR.result = null; TR.flipped = false; TR.hint = '';
+    var inp = document.getElementById('trIn');
+    if (inp) { inp.value = ''; try { inp.focus({ preventScroll: true }); } catch (e) {} }
+    var clr = document.getElementById('trClr'); if (clr) clr.classList.add('hidden');
+    trDirUI(); trHintPaint(); trPaint(); trAutoGrow(inp);
+    return;
+  }
+  if (act === 'clear') {
+    clearTimeout(TR.timer);
+    TR.input = ''; TR.result = null; TR.flipped = false;
+    var inp2 = document.getElementById('trIn');
+    if (inp2) { inp2.value = ''; trAutoGrow(inp2); try { inp2.focus(); } catch (e) {} }
+    trPaint(); return;
+  }
+  if (act === 'go') { trDoTranslate(); return; }
+  if (act === 'mic') { if (TR.listening) trStopVoice(); else trStartVoice(); return; }
+  if (act === 'clrres') { TR.result = null; TR.flipped = false; trPaint(); return; }
+  if (act === 'speak') { trSpeak(TR.result); return; }
+  if (act === 'flip') {
+    TR.flipped = !TR.flipped;
+    var card = document.getElementById('trResCard'); if (!card) return;
+    card.classList.toggle('flipped', TR.flipped);
+    var fb = card.querySelector('.trflip');
+    if (fb) { fb.classList.toggle('on', TR.flipped); fb.setAttribute('aria-pressed', TR.flipped ? 'true' : 'false'); }
+    return;
+  }
+  if (act === 'copy') { trCopy(el); return; }
+  if (act === 'cat') {
+    var ck = el.getAttribute('data-cat') || 'food';
+    if (TR.cat === ck) return;
+    TR.cat = ck;
+    var cats = document.querySelectorAll('.trcats .trcat');
+    for (var ci = 0; ci < cats.length; ci++) {
+      var on = cats[ci].getAttribute('data-cat') === ck;
+      cats[ci].classList.toggle('on', on);
+      cats[ci].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var pl = document.getElementById('trPhrs'); if (pl) pl.innerHTML = trPhrasesHTML();
+    return;
+  }
+  if (act === 'phrase') {
+    var pc = el.getAttribute('data-cat'), pi = Number(el.getAttribute('data-i'));
+    var p = (TR_PHRASES[pc] || [])[pi]; if (!p) return;
+    clearTimeout(TR.timer);
+    TR.dir = 'ko2th'; trDirUI();
+    trShow({ kind: 'preset', dir: 'ko2th', source: p.ko, target: p.th, en: p.en || '', pron: p.pron || '', provider: 'local' });
+    trReveal();
+    return;
+  }
+  if (act === 'combo') {
+    var co = TR_COMBO[Number(el.getAttribute('data-i'))]; if (!co) return;
+    clearTimeout(TR.timer);
+    TR.dir = 'ko2th'; trDirUI();
+    trShow({ kind: 'combo', dir: 'ko2th', source: co.ko, target: co.th, en: co.en || '', pron: co.pron || '', provider: 'local' });
+    trReveal();
+    return;
+  }
+});
+
+// ---------- settle tab (v10 — 도빙이 정산 수첩만 + 읽기 전용 잔액/최근 공동 내역) ----------
+var SPLIT_RD_KEY = 'karrot_split_read_v1';
+var SPLIT_RD = { data: null, at: 0, busy: false, status: 'idle' };
+try {
+  var _srd = JSON.parse(localStorage.getItem(SPLIT_RD_KEY) || 'null');
+  if (_srd && _srd.data && Array.isArray(_srd.data.items)) { SPLIT_RD.data = _srd.data; SPLIT_RD.at = Number(_srd.at) || 0; }
+} catch (e) {}
+function splitSlim(d) {
+  return {
+    rate: Number(d.rate) || 39, usd: Number(d.usd) || 1430,
+    items: (d.items || []).map(function (it) {
+      return { id: it.id, ts: it.ts, payer: it.payer, title: it.title, currency: it.currency, amount: it.amount, krw: it.krw, split: it.split };
+    })
+  };
+}
+function splitSummary(d) {
+  var rate = Number(d.rate) || 39, usd = Number(d.usd) || 1430;
+  function krwOf(it) {
+    if (it.currency === 'THB') return Math.round(Number(it.amount) * rate);
+    if (it.currency === 'USD') return Math.round(Number(it.amount) * usd);
+    return Math.round(Number(it.amount) || 0);
+  }
+  function isSettle(it) { if (!it) return false; if (it.split === 'settle') return true; return String(it.title || '').replace(/^\s+/, '').indexOf('[정산송금]') === 0; }
+  var total = 0, jh = 0, si = 0, adj = 0, shared = [];
+  (d.items || []).forEach(function (it) {
+    var k = krwOf(it);
+    if (isSettle(it)) { adj += (it.payer === 'sis' ? -k : k); return; }
+    if (it.split === 'mine') return;
+    total += k;
+    if (it.payer === 'jihyun') jh += k; else si += k;
+    shared.push({ it: it, krw: k });
+  });
+  var diff = Math.round((jh - si) / 2) + adj;
+  shared.sort(function (a, b) { return (Number(b.it.ts) || 0) - (Number(a.it.ts) || 0); });
+  return { diff: diff, total: total, recent: shared.slice(0, 3), rate: rate };
+}
+function splitAmountText(it, rate) {
+  if (it.currency === 'THB') return '฿' + fmtN(it.amount) + ' (₩' + fmtN(it.krw != null ? it.krw : Math.round(Number(it.amount) * (rate || 39))) + ')';
+  if (it.currency === 'USD') return '$' + fmtN(it.amount) + ' (₩' + fmtN(it.krw != null ? it.krw : Math.round(Number(it.amount) * 1430)) + ')';
+  return '₩' + fmtN(it.krw != null ? it.krw : it.amount);
+}
+function splitLiveHTML() {
+  if (!SPLIT_RD.data) {
+    if (SPLIT_RD.status === 'err') return '<div class="splitlive"><p class="splitwait">잔액을 불러오지 못했어요. 정산 수첩에서 확인해 주세요.</p></div>';
+    return '<div class="splitlive"><p class="splitwait">정산 잔액 불러오는 중…</p></div>';
+  }
+  var s = splitSummary(SPLIT_RD.data);
+  var bal = s.diff > 0 ? ('도빙이 → 지현 ' + fmtN(s.diff) + '원') : (s.diff < 0 ? ('지현 → 도빙이 ' + fmtN(Math.abs(s.diff)) + '원') : '0원 · 딱 맞아요');
+  var h = '<a class="splitlive" href="../bangkok-split/" target="_blank" rel="noopener" aria-label="방콕 정산 수첩 열기">';
+  h += '<div class="splitbal"><span>지금 잔액</span><b>' + esc(bal) + '</b></div>';
+  if (s.recent.length) {
+    h += '<div class="splitcap">최근 공동 내역</div><ul class="splitlist">' + s.recent.map(function (x) {
+      var t = String(x.it.title || '지출').replace(/^\s*\[정산송금\]\s*/, '');
+      return '<li class="splitrow"><span class="t">' + esc(t) + '</span><span class="a">' + esc(splitAmountText(x.it, s.rate)) + '</span></li>';
+    }).join('') + '</ul>';
+  }
+  h += '</a>';
+  return h;
+}
+function splitLiveRedraw() {
+  var box = document.getElementById('splitLive');
+  if (box) box.innerHTML = splitLiveHTML();
+}
+function splitLoad(force) {
+  if (typeof fetch !== 'function') return;
+  var now = Date.now();
+  if (!force && SPLIT_RD.data && (now - SPLIT_RD.at) < 15000) return;
+  if (SPLIT_RD.busy) return;
+  SPLIT_RD.busy = true;
+  if (!SPLIT_RD.data) { SPLIT_RD.status = 'loading'; splitLiveRedraw(); }
+  fetch(SPLIT_API + '?action=list&_=' + now, { cache: 'no-store', redirect: 'follow' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(function (txt) {
+      var d = JSON.parse(String(txt || '').trim());
+      if (!d || d.ok !== true || !Array.isArray(d.items)) throw new Error('bad_payload');
+      SPLIT_RD.data = splitSlim(d);
+      SPLIT_RD.at = Date.now();
+      SPLIT_RD.status = 'ok';
+      SPLIT_RD.busy = false;
+      try { localStorage.setItem(SPLIT_RD_KEY, JSON.stringify({ at: SPLIT_RD.at, data: SPLIT_RD.data })); } catch (e) {}
+      splitLiveRedraw();
+    })
+    .catch(function () { SPLIT_RD.busy = false; SPLIT_RD.status = 'err'; splitLiveRedraw(); });
+}
 function settleHTML() {
   var at = SY.at ? new Date(SY.at) : null;
   var syncTxt = at ? ('마지막 동기화 ' + at.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })) : '아직 동기화 기록이 없어요';
-  var h = '<div class="stwrap"><h2>정산</h2><p class="sub">오늘의 지출과 정산은 아래 앱에서 이어서</p>';
+  var h = '<div class="stwrap"><h2>정산</h2><p class="sub">도빙이와 반씩 나눈 공동 지출</p>';
   h += '<a class="hub" href="../bangkok-split/" target="_blank" rel="noopener"><span class="hi">🤝</span><div><b>방콕 정산 수첩</b><span>도빙이와 반씩 나누는 2인 정산표</span></div><span class="ar">↗</span></a>';
-  h += '<a class="hub" href="../spending/" target="_blank" rel="noopener"><span class="hi">💳</span><div><b>지출 앱</b><span>기록·주간 예산·방콕 여행 예산</span></div><span class="ar">↗</span></a>';
-  h += '<a class="hub" href="../bangkok-plan/" target="_blank" rel="noopener"><span class="hi">🗓️</span><div><b>기존 버전 (bangkok-plan)</b><span>전체 일정표·골라보기</span></div><span class="ar">↗</span></a>';
-  h += '<div class="syncbox">일정 동기화 · ' + esc(syncTxt) + '<br>이 화면의 순서 변경·추가·빼기·후보는 기존 일정표와 같은 일정을 함께 씁니다.</div></div>';
+  h += '<div id="splitLive">' + splitLiveHTML() + '</div>';
+  h += '<div class="syncbox">일정 동기화 · ' + esc(syncTxt) + '<br>순서 변경·추가·빼기는 일정표와 함께 저장돼요.</div></div>';
   return h;
 }
 
@@ -3070,7 +3931,7 @@ var sheet2El = document.getElementById('sheet2'), backdrop2El = document.getElem
 function openSheet() { sheetEl.classList.add('on'); backdropEl.classList.add('on'); }
 function openSheet2() { sheet2El.classList.add('on'); backdrop2El.classList.add('on'); }
 function closeSheet2() { sheet2El.classList.remove('on'); backdrop2El.classList.remove('on'); sheetBody2.innerHTML = ''; }
-function closeSheet() { closeSheet2(); sheetEl.classList.remove('on'); backdropEl.classList.remove('on'); DET = { key: '', pick: 0, pickOpen: false, stacked: false }; MOV = { day: 0, k: '' }; SWAP = { day: 0, k: '' }; AREA = { mode: '', bay: null, place: null }; ADD = { q: '', sel: '', day: 0 }; INS = { day: 0, after: '', before: '', q: '', cat: 'all' }; if (RMAP.map) { try { RMAP.map.remove(); } catch (e) {} RMAP.map = null; RMAP.tiles = []; RMAP.layer = null; } }
+function closeSheet() { closeSheet2(); sheetEl.classList.remove('on'); backdropEl.classList.remove('on'); DET = { key: '', pick: 0, pickOpen: false, stacked: false }; MOV = { day: 0, k: '' }; SWAP = { day: 0, k: '' }; AREA = { mode: '', bay: null, place: null }; ADD = { q: '', sel: '', day: 0 }; INS = { day: 0, after: '', before: '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur' }; if (RMAP.map) { try { RMAP.map.remove(); } catch (e) {} RMAP.map = null; RMAP.tiles = []; RMAP.layer = null; } }
 function setSheet(html) { if (sheet2El && sheet2El.classList.contains('on')) closeSheet2(); sheetBody.innerHTML = html; sheetBody.scrollTop = 0; openSheet(); sheetBody.dataset.kind = sheetBody.dataset.kind || ''; }
 
 // ---- detail ----
@@ -3646,6 +4507,8 @@ function renderView() {
   if (UI.tab === 'route') v.innerHTML = todayHTML();
   else if (UI.tab === 'sched') v.innerHTML = schedSearchOn() ? schedSearchHTML() : schedHTML();
   else if (UI.tab === 'map') { v.innerHTML = mapHTML(); afterMapRender(); }
+  else if (UI.tab === 'translate') { v.innerHTML = translateHTML(); trAfterRender(); }
+  else if (UI.tab === 'settle') { v.innerHTML = settleHTML(); splitLoad(false); }
   else v.innerHTML = settleHTML();
 }
 function renderAll() {
@@ -3717,9 +4580,14 @@ document.addEventListener('click', function (ev) {
   if (act === 'routemap') { renderRouteMapSheet(day || UI.day); return; }
   if (act === 'routedaypick') { openRouteDaySheet(); return; }
   if (act === 'routeday') { UI.day = Number(el.getAttribute('data-day')) || UI.day; saveUI(); closeSheet(); renderAll(); return; }
-  if (act === 'insopen') { INS = { day: day || UI.day, after: k, before: el.getAttribute('data-before') || '', q: '', cat: 'all' }; renderInsertSheet(); return; }
-  if (act === 'inscat') { INS.cat = el.getAttribute('data-cat') || 'all'; renderInsertSheet(); return; }
+  if (act === 'insopen') { INS = { day: day || UI.day, after: k, before: el.getAttribute('data-before') || '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur' }; renderInsertSheet(); return; }
+  if (act === 'inscat') { INS.cat = el.getAttribute('data-cat') || 'all'; insRedrawAll(); return; }
   if (act === 'insgoogle') { insGoogleSearch(); return; }
+  if (act === 'inspick') { var ipk = el.getAttribute('data-k') || ''; if (!ipk) return; insPickToggle(ipk); var ipo = insPickHas(ipk); el.classList.toggle('on', ipo); el.setAttribute('aria-pressed', ipo ? 'true' : 'false'); insBarPaint(); return; }
+  if (act === 'inscourse') { INS.course = !INS.course; insRedrawList(); return; }
+  if (act === 'inscoursearea') { INS.courseArea = el.getAttribute('data-area') || 'cur'; var icl = document.getElementById('insList'); if (icl) icl.innerHTML = insCourseHTML(); return; }
+  if (act === 'inscourseadd') { var icd = insCourseData(); if (!icd.stops.length) return; INS.picks = icd.stops.map(function (s) { return s.p.key; }); insMultiInsert(); return; }
+  if (act === 'insmulti') { insMultiInsert(); return; }
   if (act === 'insdo') { var ip = BY[k]; if (ip) { var isd = day || INS.day; var okI = insertPlaceBetween(ip, isd, el.getAttribute('data-after') || INS.after, el.getAttribute('data-before') || INS.before); if (okI) { closeSheet(); UI.day = isd; saveUI(); renderAll(); } } return; }
   if (act === 'slotpick') { toggleSlotPick(day, el.getAttribute('data-pk') || el.getAttribute('data-slot') || '', k); return; }
   if (act === 'swdel') { ev.stopPropagation(); SW.open = null; SW.drag = null; SW.swallow = false; removeEntry(day, k); return; }
@@ -3981,7 +4849,7 @@ document.getElementById('searchBtn').addEventListener('click', function () {
 });
 document.getElementById('qIn').addEventListener('input', function (ev) { UI.q = ev.target.value; UI.searchOpen = true; if (UI.tab !== 'sched') { UI.tab = 'sched'; saveUI(); } renderNav(); renderPills(); renderView(); });
 document.getElementById('qX').addEventListener('click', function () { closeSchedSearch(); });
-document.getElementById('locBtn').addEventListener('click', function () { openAreaPicker(); });
+document.getElementById('locBtn').addEventListener('click', function () { if (UI.tab === 'translate') return; openAreaPicker(); });
 document.getElementById('fab').addEventListener('click', function () { ADD = { q: '', sel: '', day: 0 }; renderAddSheet(); });
 
 window.addEventListener('scroll', function () {
@@ -4031,8 +4899,9 @@ window.KARROT = {
   confMin: confMin, dayFloor: dayFloor, scheduleList: scheduleList, corrScheduleList: corrScheduleList, ovRaw: ovRaw,
   routeNext: routeNext, ROUTE_PICK: ROUTE_PICK, applyOrder: applyOrder, eOrderMin: eOrderMin, scrollTop0: scrollTop0,
   HOODS: HOODS, HOOD_BY: HOOD_BY, buildHoodCourse: buildHoodCourse, curHood: curHood, curHoodSel: curHoodSel, hoodSel: hoodSel, hoodNext: hoodNext,
-  grabURLFrom: grabURLFrom, cfVisible: cfVisible, CF: CF, INS: INS, insertPlaceBetween: insertPlaceBetween, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
-  firstMealInfo: firstMealInfo
+  grabURLFrom: grabURLFrom, cfVisible: cfVisible, CF: CF, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
+  firstMealInfo: firstMealInfo,
+  TR: TR, SPLIT_RD: SPLIT_RD, splitSummary: splitSummary, trDoTranslate: trDoTranslate
 };
 })();
 
