@@ -566,16 +566,48 @@ html[data-theme="light"] .rsprice{color:#A84467}
 .wt-search svg{flex:none}
 .whereto .hoods{padding:10px 10px 0;margin:0 -10px}
 
-/* settle tab */
-.stwrap{padding:6px 16px 0}
-.stwrap h2{margin:0 0 4px;font-size:20px;font-weight:800;letter-spacing:-0.025em}
-.stwrap p.sub{margin:0 0 14px;font-size:12.5px;color:var(--text2);font-weight:500}
-.hub{display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;background:var(--surf);margin-bottom:10px}
-.hub .hi{width:42px;height:42px;border-radius:12px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
-.hub b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-0.02em}
-.hub span{display:block;font-size:12px;color:var(--text2);margin-top:2px;font-weight:500}
-.hub .ar{margin-left:auto;color:var(--text2);font-size:16px}
-.syncbox{margin-top:8px;padding:12px 14px;border-radius:12px;background:var(--surf);font-size:12px;color:var(--text2);font-weight:500;line-height:1.5}
+/* ===== v11: 정산 탭 — 방콕 정산 수첩 내장 (잔액 히어로 · 날짜별 내역) ===== */
+.stw{padding:2px 16px 0}
+.sthero{position:relative;padding:16px 18px 14px;border-radius:20px;background:var(--surf);border:1px solid var(--line);overflow:hidden}
+.sthero-k{position:relative;display:block;font-size:12.5px;font-weight:700;color:var(--text2);letter-spacing:-0.01em}
+.sthero-bal{position:relative;display:flex;align-items:baseline;gap:8px;margin-top:3px;min-width:0;white-space:nowrap}
+.sthero-bal .dir{font-size:16.5px;font-weight:800;letter-spacing:-0.03em;color:var(--text)}
+.sthero-bal .num{font-family:"DM Sans","Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;font-size:clamp(30px,10.6vw,40px);line-height:1.1;font-weight:800;letter-spacing:-0.04em;color:var(--accent)}
+.sthero-bal.zero .dir{display:none}
+.sthero-bal.zero .num{font-size:clamp(28px,9.4vw,36px)}
+.sthero-stats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.ststat{min-width:0}
+.ststat span{display:block;font-size:11.5px;font-weight:600;color:var(--text2);letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ststat b{display:block;margin-top:2px;font-family:"DM Sans","Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;font-size:15px;font-weight:800;letter-spacing:-0.025em;color:var(--text);white-space:nowrap}
+.sthero-note{position:relative;margin:7px 0 0;font-size:11.5px;font-weight:600;color:var(--text2);letter-spacing:-0.01em}
+.stadd{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:48px;margin-top:10px;border-radius:14px;background:var(--accent);color:var(--accent-text);font-size:15.5px;font-weight:800;letter-spacing:-0.01em}
+.stadd:active{filter:brightness(1.08)}
+.stadd svg{width:17px;height:17px}
+.stwait{margin:10px 0 0;padding:22px 14px;border-radius:16px;background:var(--surf);border:1px solid var(--line);text-align:center;font-size:13px;font-weight:600;color:var(--text2);line-height:1.5}
+.stwait b{color:var(--text);font-weight:800}
+.stday{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:18px 2px 7px}
+.stday b{font-size:13.5px;font-weight:800;letter-spacing:-0.02em;color:var(--text)}
+.stday span{font-size:12px;font-weight:600;color:var(--text2);white-space:nowrap}
+.strow{display:block;width:100%;padding:11px 14px 10px;border-radius:14px;background:var(--surf);margin-bottom:6px;text-align:left}
+.strow:active{background:var(--surf2)}
+.strow.pm .strow-t{color:var(--text2)}
+.strow-t{display:block;font-size:14.5px;font-weight:700;line-height:1.32;letter-spacing:-0.015em;color:var(--text);overflow-wrap:anywhere}
+.strow-b{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;min-width:0}
+.strow-m{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto}
+.stwho{font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap}
+.stwho.dir{color:var(--accent)}
+.stbadge{flex:none;font-size:11px;font-weight:800;line-height:1;padding:4px 7px;border-radius:7px;white-space:nowrap;letter-spacing:-0.01em}
+.stbadge.k-half{background:var(--accent-soft);color:var(--accent)}
+.stbadge.k-mine{background:var(--chip);color:var(--text2)}
+.stbadge.k-sis{background:var(--teal-bg);color:var(--teal-tx)}
+.stbadge.k-settle{background:var(--green-bg);color:var(--green-tx)}
+.stamt{flex:none;font-family:"DM Sans","Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;font-size:14px;font-weight:800;letter-spacing:-0.02em;color:var(--text);white-space:nowrap}
+.stamt .won{font-weight:600;font-size:.86em;color:var(--text2);letter-spacing:-0.01em}
+.stfoot{margin:18px 0 4px;text-align:center;font-size:12px;font-weight:600;color:var(--text2)}
+.stfoot-r{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.stfoot-b{font-size:12px;font-weight:700;color:var(--accent)}
+.stfoot-a{font-size:12px;font-weight:700;color:var(--text2)}
+.stfoot-s{margin-top:5px;font-size:11.5px;font-weight:600;color:var(--text2)}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:calc(96px + var(--sab));transform:translate(-50%,20px);z-index:80;
@@ -748,20 +780,33 @@ html[data-theme="light"] .leaflet-control-attribution{background:rgba(255,255,25
 .trphr span{font-size:13.5px;font-weight:600;color:var(--accent);line-height:1.35}
 .trfoot{margin:16px 0 0;padding-bottom:4px;text-align:center}
 .trfoot a{font-size:12px;font-weight:600;color:var(--text2);text-decoration:underline;text-underline-offset:2px}
-/* ===== v10: 정산 탭 — 잔액·최근 공동 내역 (읽기 전용) ===== */
-.splitlive{display:block;margin-bottom:10px;padding:14px 16px;border-radius:16px;background:var(--surf);color:var(--text)}
-.splitlive:active{background:var(--surf2)}
-.splitbal{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.splitbal span{font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap}
-.splitbal b{font-size:17px;font-weight:800;letter-spacing:-0.02em;color:var(--accent);white-space:nowrap;font-family:"DM Sans","Pretendard Variable",sans-serif}
-.splitcap{margin:10px 0 0;font-size:11px;font-weight:700;color:var(--text2)}
-.splitlist{list-style:none;margin:2px 0 0;padding:0}
-.splitrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
-.splitrow:first-child{border-top:0}
-.splitrow .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--text)}
-.splitrow .a{flex:none;font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:700;font-size:12.5px;color:var(--text2);white-space:nowrap}
-.splitgo{display:block;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--accent);text-align:right}
-.splitwait{margin:0;font-size:12.5px;color:var(--text2);font-weight:600}
+/* ===== v11: 정산 추가·상세 바텀시트 ===== */
+.stin{display:block;width:100%;height:50px;padding:0 14px;border:0;outline:0;border-radius:14px;background:var(--chip);color:var(--text);font-size:16px;font-weight:700;letter-spacing:-0.01em;font-family:inherit}
+.stin::placeholder{color:var(--text2);font-weight:500}
+.stamtbox{display:flex;align-items:center;gap:8px;margin-top:8px}
+.stamtin{flex:1;min-width:0;height:56px;padding:0 14px;border:0;outline:0;border-radius:14px;background:var(--chip);color:var(--text);font-family:"DM Sans","Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;font-size:26px;font-weight:800;letter-spacing:-0.03em}
+.stamtin::placeholder{color:var(--text2);font-weight:700}
+.stcur{flex:none;display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--chip)}
+.stcur-b{width:44px;height:48px;border-radius:10px;font-family:"DM Sans",sans-serif;font-size:17px;font-weight:800;color:var(--text2)}
+.stcur-b.on{background:var(--accent);color:var(--accent-text)}
+.stconv{min-height:17px;margin:6px 2px 0;font-family:"DM Sans","Pretendard Variable",sans-serif;font-size:12.5px;font-weight:700;color:var(--accent)}
+.stlbl{margin:12px 2px 6px;font-size:11.5px;font-weight:700;color:var(--text2);letter-spacing:-0.01em}
+.stseg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.stseg2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.stseg button,.stseg2 button{height:42px;border-radius:12px;background:var(--chip);color:var(--chip-tx);font-size:13.5px;font-weight:700;white-space:nowrap;letter-spacing:-0.02em}
+.stseg2 button{padding:0 2px;font-size:12.5px}
+.stseg button.on,.stseg2 button.on{background:var(--accent);color:var(--accent-text);font-weight:800}
+.stseg2 button.pick{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.sthint{min-height:17px;margin:8px 2px 0;font-size:12px;font-weight:600;color:var(--text2);letter-spacing:-0.01em}
+.stsave{display:block;width:100%;height:50px;margin-top:12px;border-radius:14px;background:var(--accent);color:var(--accent-text);font-size:15.5px;font-weight:800;letter-spacing:-0.01em}
+.stsave:disabled{opacity:.55}
+.stdel{display:block;width:100%;height:46px;margin-top:8px;border-radius:14px;background:var(--chip);color:var(--text2);font-size:14px;font-weight:700}
+.stdel.on{background:#dc2626;color:#fff}
+.stsh{padding-bottom:2px}
+.stdambig .stamt{font-size:30px;font-weight:800;letter-spacing:-0.035em;color:var(--accent)}
+.stdambig .stamt .won{font-size:.55em;color:var(--text2);font-weight:700}
+.stdmeta{margin-top:5px;font-size:12.5px;font-weight:600;color:var(--text2)}
+
 /* ===== v10: 끼워넣기 복수 선택 + 도보 코스 ===== */
 .ins-course-btn{display:flex;align-items:center;gap:8px;width:100%;height:42px;padding:0 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-size:13.5px;font-weight:800;margin-bottom:8px;text-align:left}
 .ins-course-btn .ar{margin-left:auto;font-size:15px}
@@ -1158,7 +1203,7 @@ var SPLIT_API = 'https://script.google.com/macros/s/AKfycbyIzXfCNbRnjVywgKqVNMEA
 var SYNC_KEY = 'bangkok_plan_sync_v1';
 var SY = { mode: 'idle', at: 0, lastJson: '', baseJson: '', pushing: false, dirty: false, timer: 0, applying: false, busy: false, pullT: 0 };
 try { var _sm = JSON.parse(localStorage.getItem(SYNC_KEY) || '{}'); if (_sm && typeof _sm === 'object') SY.at = Number(_sm.at) || 0; } catch (e) {}
-function syncMetaSave() { try { localStorage.setItem(SYNC_KEY, JSON.stringify({ at: SY.at })); } catch (e) {} }
+function syncMetaSave() { try { localStorage.setItem(SYNC_KEY, JSON.stringify({ at: SY.at })); } catch (e) {} stSyncRefresh(); }
 function corrSnap(a) {
   var o = { day: a.day, key: a.key, pid: a.pid || null, catK: a.catK || null, afterKey: a.afterKey || '', beforeKey: a.beforeKey || '', dur: a.dur || 0, name: a.name || '', manual: a.manual ? 1 : 0 };
   if (a.manual) {
@@ -3831,68 +3876,192 @@ document.addEventListener('click', function (ev) {
   }
 });
 
-// ---------- settle tab (v10 — 도빙이 정산 수첩만 + 읽기 전용 잔액/최근 공동 내역) ----------
-var SPLIT_RD_KEY = 'karrot_split_read_v1';
+// ---------- settle tab (v11 — 방콕 정산 수첩 완전 내장: 잔액 히어로 · 날짜별 내역 · 추가/분배 전환/삭제) ----------
+// 계산은 bangkok-split 의 summarize() 와 같은 공식: THB×rate · USD×usd 반올림, mine 제외, settle 대납/송금 합산.
+var SPLIT_RD_KEY = 'karrot_split_v11';
 var SPLIT_RD = { data: null, at: 0, busy: false, status: 'idle' };
+var ST_KINDS = ['half', 'mine', 'sis', 'settle'];
+var ST_KLAB = { half: '공동', mine: '내 것', sis: '도빙이', settle: '정산' };
+var ST_KFULL = { half: '공동(1/2)', mine: '내 것', sis: '도빙이', settle: '정산' };
+var ST_DET = { id: '', pick: '', del: false, busy: false };
+var ST_ADD = { cur: 'THB', kind: 'half', payer: 'jihyun', title: '', amt: '', busy: false };
+var ST_DOW = ['일', '월', '화', '수', '목', '금', '토'];
+var ST_MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+try { localStorage.removeItem('karrot_split_read_v1'); } catch (e) {}
 try {
   var _srd = JSON.parse(localStorage.getItem(SPLIT_RD_KEY) || 'null');
-  if (_srd && _srd.data && Array.isArray(_srd.data.items)) { SPLIT_RD.data = _srd.data; SPLIT_RD.at = Number(_srd.at) || 0; }
+  if (_srd && _srd.data && Array.isArray(_srd.data.items)) { SPLIT_RD.data = splitSlim(_srd.data); SPLIT_RD.at = Number(_srd.at) || 0; }
 } catch (e) {}
+
 function splitSlim(d) {
   return {
     rate: Number(d.rate) || 39, usd: Number(d.usd) || 1430,
     items: (d.items || []).map(function (it) {
-      return { id: it.id, ts: it.ts, payer: it.payer, title: it.title, currency: it.currency, amount: it.amount, krw: it.krw, split: it.split };
+      return { id: String(it.id == null ? '' : it.id), ts: Number(it.ts) || 0, day: String(it.day == null ? '' : it.day),
+        payer: it.payer === 'sis' ? 'sis' : 'jihyun', title: String(it.title == null ? '' : it.title),
+        currency: String(it.currency || 'KRW').toUpperCase(), amount: Number(it.amount) || 0, krw: Number(it.krw) || 0,
+        split: String(it.split || 'half') };
     })
   };
 }
+function stIsSettle(it) { if (!it) return false; if (it.split === 'settle') return true; return String(it.title || '').replace(/^\s+/, '').indexOf('[정산송금]') === 0; }
+function stPlainTitle(it) { return String((it && it.title) || '').replace(/^\s*\[정산송금\]\s*/, '') || (stIsSettle(it) ? '송금' : '지출'); }
+function stKrwOf(it, rate, usd) {
+  var r = Number(rate) || 39, u = Number(usd) || 1430;
+  if (it.currency === 'THB') return Math.round(Number(it.amount) * r);
+  if (it.currency === 'USD') return Math.round(Number(it.amount) * u);
+  return Math.round(Number(it.amount) || 0);
+}
+function stAmtNum(n) { return (Math.round((Number(n) || 0) * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+function stAmtHTML(it, s) {
+  var k = stKrwOf(it, s.rate, s.usd);
+  if (it.currency === 'THB') return '<span class="stamt">฿' + stAmtNum(it.amount) + ' <span class="won">(₩' + fmtN(k) + ')</span></span>';
+  if (it.currency === 'USD') return '<span class="stamt">$' + stAmtNum(it.amount) + ' <span class="won">(₩' + fmtN(k) + ')</span></span>';
+  return '<span class="stamt">₩' + fmtN(k) + '</span>';
+}
 function splitSummary(d) {
   var rate = Number(d.rate) || 39, usd = Number(d.usd) || 1430;
-  function krwOf(it) {
-    if (it.currency === 'THB') return Math.round(Number(it.amount) * rate);
-    if (it.currency === 'USD') return Math.round(Number(it.amount) * usd);
-    return Math.round(Number(it.amount) || 0);
-  }
-  function isSettle(it) { if (!it) return false; if (it.split === 'settle') return true; return String(it.title || '').replace(/^\s+/, '').indexOf('[정산송금]') === 0; }
-  var total = 0, jh = 0, si = 0, adj = 0, shared = [];
+  var total = 0, jh = 0, si = 0, mine = 0, adj = 0, settleSum = 0;
   (d.items || []).forEach(function (it) {
-    var k = krwOf(it);
-    if (isSettle(it)) { adj += (it.payer === 'sis' ? -k : k); return; }
-    if (it.split === 'mine') return;
+    var k = stKrwOf(it, rate, usd);
+    if (stIsSettle(it)) {
+      settleSum += k;
+      if (it.payer === 'sis') adj -= k; else adj += k;
+      return;
+    }
+    if (it.split === 'mine') { mine += k; return; }
     total += k;
     if (it.payer === 'jihyun') jh += k; else si += k;
-    shared.push({ it: it, krw: k });
   });
   var diff = Math.round((jh - si) / 2) + adj;
-  shared.sort(function (a, b) { return (Number(b.it.ts) || 0) - (Number(a.it.ts) || 0); });
-  return { diff: diff, total: total, recent: shared.slice(0, 3), rate: rate };
+  return { diff: diff, total: total, jihyun: jh, sis: si, mine: mine, settleSum: settleSum, settleAdj: adj, rate: rate, usd: usd };
 }
-function splitAmountText(it, rate) {
-  if (it.currency === 'THB') return '฿' + fmtN(it.amount) + ' (₩' + fmtN(it.krw != null ? it.krw : Math.round(Number(it.amount) * (rate || 39))) + ')';
-  if (it.currency === 'USD') return '$' + fmtN(it.amount) + ' (₩' + fmtN(it.krw != null ? it.krw : Math.round(Number(it.amount) * 1430)) + ')';
-  return '₩' + fmtN(it.krw != null ? it.krw : it.amount);
+function stKind(it) {
+  if (stIsSettle(it)) return 'settle';
+  if (it.split === 'mine') return it.payer === 'sis' ? 'sis' : 'mine';
+  return 'half';
 }
-function splitLiveHTML() {
-  if (!SPLIT_RD.data) {
-    if (SPLIT_RD.status === 'err') return '<div class="splitlive"><p class="splitwait">잔액을 불러오지 못했어요. 정산 수첩에서 확인해 주세요.</p></div>';
-    return '<div class="splitlive"><p class="splitwait">정산 잔액 불러오는 중…</p></div>';
+function stWhoText(it) {
+  if (stIsSettle(it)) return it.payer === 'jihyun' ? '지현 → 도빙이' : '도빙이 → 지현';
+  return it.payer === 'jihyun' ? '지현' : '도빙이';
+}
+function stDayKeyOf(it) {
+  var day = String((it && it.day) || '').trim();
+  if (/^사전/.test(day)) return 'pre';
+  var y = 0, m = 0, d = 0, mm;
+  if ((mm = /(\d{4})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})/.exec(day))) { y = +mm[1]; m = +mm[2]; d = +mm[3]; }
+  else if ((mm = /(\d{1,2})\s*\/\s*(\d{1,2})/.exec(day))) { m = +mm[1]; d = +mm[2]; y = m >= 11 ? 2026 : 2027; }
+  else if ((mm = /([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})\s+(\d{4})/.exec(day)) && ST_MON[mm[1].toLowerCase()]) { m = ST_MON[mm[1].toLowerCase()]; d = +mm[2]; y = +mm[3]; }
+  if (!(y && m && d)) {
+    var ts = Number(it && it.ts) || 0;
+    if (!(ts > 0)) return 'pre';
+    var b = new Date(ts + (new Date(ts).getTimezoneOffset() + 420) * 60000);
+    y = b.getFullYear(); m = b.getMonth() + 1; d = b.getDate();
   }
-  var s = splitSummary(SPLIT_RD.data);
-  var bal = s.diff > 0 ? ('도빙이 → 지현 ' + fmtN(s.diff) + '원') : (s.diff < 0 ? ('지현 → 도빙이 ' + fmtN(Math.abs(s.diff)) + '원') : '0원 · 딱 맞아요');
-  var h = '<a class="splitlive" href="../bangkok-split/" target="_blank" rel="noopener" aria-label="방콕 정산 수첩 열기">';
-  h += '<div class="splitbal"><span>지금 잔액</span><b>' + esc(bal) + '</b></div>';
-  if (s.recent.length) {
-    h += '<div class="splitcap">최근 공동 내역</div><ul class="splitlist">' + s.recent.map(function (x) {
-      var t = String(x.it.title || '지출').replace(/^\s*\[정산송금\]\s*/, '');
-      return '<li class="splitrow"><span class="t">' + esc(t) + '</span><span class="a">' + esc(splitAmountText(x.it, s.rate)) + '</span></li>';
-    }).join('') + '</ul>';
-  }
-  h += '</a>';
+  var pad = function (v) { return (v < 10 ? '0' : '') + v; };
+  return y + '-' + pad(m) + '-' + pad(d);
+}
+function stDayLabelOf(key) {
+  if (key === 'pre') return '사전';
+  var p = key.split('-'), m = Number(p[1]), d = Number(p[2]);
+  var md = m + '/' + d, i;
+  for (i = 0; i < DAYS.length; i++) if (String(DAYS[i].date || '').split('(')[0] === md) return DAYS[i].date;
+  var w = new Date(Number(p[0]), m - 1, d).getDay();
+  return md + '(' + ST_DOW[w] + ')';
+}
+function stRowHTML(it, s) {
+  var kind = stKind(it);
+  var settle = kind === 'settle';
+  var pm = !settle && it.split === 'mine';
+  return '<button type="button" class="strow' + (pm ? ' pm' : '') + '" data-act="stdet" data-id="' + esc(it.id) + '">' +
+    '<span class="strow-t">' + esc(stPlainTitle(it)) + '</span>' +
+    '<span class="strow-b"><span class="strow-m"><span class="stwho' + (settle ? ' dir' : '') + '">' + esc(stWhoText(it)) + (settle ? '' : ' 결제') + '</span>' +
+    '<span class="stbadge k-' + kind + '">' + ST_KLAB[kind] + '</span></span>' + stAmtHTML(it, s) + '</span></button>';
+}
+function stDaysHTML(items, s) {
+  var groups = {}, order = [];
+  items.forEach(function (it) {
+    var k = stDayKeyOf(it);
+    if (!groups[k]) { groups[k] = []; order.push(k); }
+    groups[k].push(it);
+  });
+  order.sort(function (a, b) { if (a === 'pre') return 1; if (b === 'pre') return -1; return a < b ? 1 : (a > b ? -1 : 0); });
+  var h = '';
+  order.forEach(function (k) {
+    var arr = groups[k].slice().sort(function (x, y) { return (Number(y.ts) || 0) - (Number(x.ts) || 0); });
+    h += '<div class="stday"><b>' + esc(stDayLabelOf(k)) + '</b><span>' + arr.length + '건</span></div>';
+    arr.forEach(function (it) { h += stRowHTML(it, s); });
+  });
   return h;
 }
-function splitLiveRedraw() {
-  var box = document.getElementById('splitLive');
-  if (box) box.innerHTML = splitLiveHTML();
+function stSyncText() {
+  var at = SY.at ? new Date(SY.at) : null;
+  return at ? ('일정 동기화 · ' + at.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })) : '일정 동기화 · 아직 없음';
+}
+function stHeroHTML() {
+  if (!SPLIT_RD.data) {
+    if (SPLIT_RD.status === 'err') return '<div class="stwait">잔액을 불러오지 못했어요.<br>아래 <b>새로고침</b>을 눌러 주세요.</div>';
+    return '<div class="stwait">정산 불러오는 중…</div>';
+  }
+  var s = splitSummary(SPLIT_RD.data);
+  var d = s.diff;
+  var bal;
+  if (d === 0) {
+    bal = '<div class="sthero-bal zero"><span class="num">0원 딱 맞음!</span></div>';
+  } else {
+    bal = '<div class="sthero-bal"><span class="dir">' + (d > 0 ? '도빙이 → 지현' : '지현 → 도빙이') + '</span><span class="num">' + fmtN(Math.abs(d)) + '원</span></div>';
+  }
+  var note = [];
+  if (s.mine > 0) note.push('개인 ₩' + fmtN(s.mine) + ' 제외');
+  if (s.settleSum > 0) note.push('송금 ₩' + fmtN(s.settleSum) + ' 반영');
+  var h = '<section class="sthero" aria-label="정산 잔액">';
+  h += '<span class="sthero-k">' + (d === 0 ? '정산 잔액' : '지금 정산하면') + '</span>' + bal;
+  h += '<div class="sthero-stats">' +
+    '<div class="ststat"><span>공동 지출 합계</span><b>₩' + fmtN(s.total) + '</b></div>' +
+    '<div class="ststat"><span>지현 결제</span><b>₩' + fmtN(s.jihyun) + '</b></div>' +
+    '<div class="ststat"><span>도빙이 결제</span><b>₩' + fmtN(s.sis) + '</b></div></div>';
+  if (note.length) h += '<p class="sthero-note">' + note.join(' · ') + '</p>';
+  h += '</section>';
+  return h;
+}
+function settleHTML() {
+  var h = '<div class="stw">' + stHeroHTML();
+  h += '<button type="button" class="stadd" data-act="staddopen" aria-label="정산 항목 추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>추가</button>';
+  if (SPLIT_RD.data && SPLIT_RD.data.items.length) {
+    h += stDaysHTML(SPLIT_RD.data.items, splitSummary(SPLIT_RD.data));
+  } else if (SPLIT_RD.data) {
+    h += '<div class="stwait">아직 기록이 없어요.</div>';
+  }
+  h += '<div class="stfoot"><div class="stfoot-r"><button type="button" class="stfoot-b" data-act="strefresh">새로고침</button><span aria-hidden="true">·</span>' +
+    '<a class="stfoot-a" href="../bangkok-split/" target="_blank" rel="noopener">단독 정산 수첩 열기 ↗</a></div>' +
+    '<div class="stfoot-s">' + esc(stSyncText()) + '</div></div></div>';
+  return h;
+}
+function stSyncRefresh() { var sy = document.querySelector('#view .stfoot-s'); if (sy) sy.textContent = stSyncText(); }
+function stRedraw() {
+  if (UI.tab !== 'settle') return;
+  var v = document.getElementById('view');
+  if (v) v.innerHTML = settleHTML();
+  stSyncRefresh();
+}
+var ST_FETCH_SEQ = 0, ST_APPLIED = 0;
+function stFetchList() {
+  var seq = ++ST_FETCH_SEQ;
+  return fetch(SPLIT_API + '?action=list&_=' + Date.now(), { cache: 'no-store', redirect: 'follow' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(function (txt) {
+      var d = null; try { d = JSON.parse(String(txt || '').trim()); } catch (e) {}
+      if (!d || d.ok !== true || !Array.isArray(d.items)) throw new Error('bad_payload');
+      if (seq < ST_APPLIED) return true;   /* 먼저 보낸 요청의 늦은 응답은 버린다 */
+      ST_APPLIED = seq;
+      SPLIT_RD.data = splitSlim(d);
+      SPLIT_RD.at = Date.now();
+      SPLIT_RD.status = 'ok';
+      SPLIT_RD.busy = false;
+      try { localStorage.setItem(SPLIT_RD_KEY, JSON.stringify({ at: SPLIT_RD.at, data: SPLIT_RD.data })); } catch (e) {}
+      stRedraw();
+      return true;
+    });
 }
 function splitLoad(force) {
   if (typeof fetch !== 'function') return;
@@ -3900,29 +4069,218 @@ function splitLoad(force) {
   if (!force && SPLIT_RD.data && (now - SPLIT_RD.at) < 15000) return;
   if (SPLIT_RD.busy) return;
   SPLIT_RD.busy = true;
-  if (!SPLIT_RD.data) { SPLIT_RD.status = 'loading'; splitLiveRedraw(); }
-  fetch(SPLIT_API + '?action=list&_=' + now, { cache: 'no-store', redirect: 'follow' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-    .then(function (txt) {
-      var d = JSON.parse(String(txt || '').trim());
-      if (!d || d.ok !== true || !Array.isArray(d.items)) throw new Error('bad_payload');
-      SPLIT_RD.data = splitSlim(d);
-      SPLIT_RD.at = Date.now();
-      SPLIT_RD.status = 'ok';
-      SPLIT_RD.busy = false;
-      try { localStorage.setItem(SPLIT_RD_KEY, JSON.stringify({ at: SPLIT_RD.at, data: SPLIT_RD.data })); } catch (e) {}
-      splitLiveRedraw();
-    })
-    .catch(function () { SPLIT_RD.busy = false; SPLIT_RD.status = 'err'; splitLiveRedraw(); });
+  if (!SPLIT_RD.data) { SPLIT_RD.status = 'loading'; stRedraw(); }
+  var mySeq = ST_FETCH_SEQ + 1;
+  stFetchList().catch(function () { if (ST_FETCH_SEQ !== mySeq) return; SPLIT_RD.busy = false; SPLIT_RD.status = 'err'; stRedraw(); });
 }
-function settleHTML() {
-  var at = SY.at ? new Date(SY.at) : null;
-  var syncTxt = at ? ('마지막 동기화 ' + at.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })) : '아직 동기화 기록이 없어요';
-  var h = '<div class="stwrap"><h2>정산</h2><p class="sub">도빙이와 반씩 나눈 공동 지출</p>';
-  h += '<a class="hub" href="../bangkok-split/" target="_blank" rel="noopener"><span class="hi">🤝</span><div><b>방콕 정산 수첩</b><span>도빙이와 반씩 나누는 2인 정산표</span></div><span class="ar">↗</span></a>';
-  h += '<div id="splitLive">' + splitLiveHTML() + '</div>';
-  h += '<div class="syncbox">일정 동기화 · ' + esc(syncTxt) + '<br>순서 변경·추가·빼기는 일정표와 함께 저장돼요.</div></div>';
-  return h;
+function stRefreshClick() {
+  if (SPLIT_RD.busy) { toast('불러오는 중…'); return; }
+  SPLIT_RD.busy = true;
+  stFetchList().then(function () { toast('새로고침했어요'); }).catch(function () {
+    SPLIT_RD.busy = false; SPLIT_RD.status = 'err'; stRedraw(); toast('불러오지 못했어요');
+  });
+}
+function stPost(payload) {
+  return fetch(SPLIT_API, { method: 'POST', cache: 'no-store', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(function (t) {
+      var d = null; try { d = JSON.parse(String(t || '').trim()); } catch (e) {}
+      if (!d || typeof d !== 'object') throw new Error('bad_response');
+      return d;
+    });
+}
+function stAfterChange(optItem, delId) {
+  return stFetchList().catch(function () {
+    if (!SPLIT_RD.data) SPLIT_RD.data = { rate: 39, usd: 1430, items: [] };
+    if (delId) SPLIT_RD.data.items = SPLIT_RD.data.items.filter(function (x) { return x.id !== delId; });
+    if (optItem) SPLIT_RD.data.items.push(optItem);
+    SPLIT_RD.at = Date.now(); SPLIT_RD.status = 'ok'; SPLIT_RD.busy = false;
+    try { localStorage.setItem(SPLIT_RD_KEY, JSON.stringify({ at: SPLIT_RD.at, data: SPLIT_RD.data })); } catch (e) {}
+    stRedraw();
+    return false;
+  });
+}
+function stDefaultDay() {
+  var b = bkkDate(); var y = b.getFullYear(), m = b.getMonth() + 1, d = b.getDate();
+  var key = y * 10000 + m * 100 + d;
+  var map = { 20261226: '12/26', 20261227: '12/27', 20261228: '12/28', 20261229: '12/29', 20261230: '12/30', 20261231: '12/31', 20270101: '1/1' };
+  if (map[key]) return map[key];
+  if (key < 20261226) return '사전';
+  return '1/1';
+}
+function stAddConv(a) {
+  var v = parseFloat(String(a.amt == null ? '' : a.amt).replace(/,/g, ''));
+  if (!(v > 0)) return '';
+  var rate = (SPLIT_RD.data && Number(SPLIT_RD.data.rate)) || 39;
+  if (a.cur === 'THB') return '≈ ₩' + fmtN(Math.round(v * rate));
+  return '≈ ฿' + stAmtNum(v / rate);
+}
+function stAddHint(a) {
+  if (a.kind === 'half') return '둘이 반씩 나눠요';
+  if (a.kind === 'mine') return '지현 개인 · 공동 지출에서 빼요';
+  if (a.kind === 'sis') return '도빙이 개인 · 공동 지출에서 빼요';
+  return a.payer === 'jihyun' ? '지현 → 도빙이 대납·송금' : '도빙이 → 지현 대납·송금';
+}
+function stGrabAdd() {
+  var ti = document.getElementById('stTitle'), am = document.getElementById('stAmt');
+  if (ti) ST_ADD.title = ti.value;
+  if (am) ST_ADD.amt = am.value;
+}
+function stOpenAdd() {
+  ST_ADD = { cur: 'THB', kind: 'half', payer: 'jihyun', title: '', amt: '', busy: false };
+  renderStAdd();
+}
+function renderStAdd() {
+  var a = ST_ADD;
+  var h = '<div class="stsh">';
+  h += '<div class="sh-head"><h3>정산 추가</h3><button type="button" class="sh-x" data-act="closesheet" aria-label="닫기">✕</button></div>';
+  h += '<input id="stTitle" class="stin" type="text" placeholder="' + (a.kind === 'settle' ? '예: 숙소비 송금' : '어디서 썼나요?') + '" maxlength="50" autocomplete="off" value="' + esc(a.title) + '">';
+  h += '<div class="stamtbox"><input id="stAmt" class="stamtin" type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="' + esc(a.amt) + '" aria-label="금액">' +
+    '<div class="stcur"><button type="button" class="stcur-b' + (a.cur === 'THB' ? ' on' : '') + '" data-act="stcur" data-cur="THB" aria-label="바트" aria-pressed="' + (a.cur === 'THB') + '">฿</button>' +
+    '<button type="button" class="stcur-b' + (a.cur === 'KRW' ? ' on' : '') + '" data-act="stcur" data-cur="KRW" aria-label="원화" aria-pressed="' + (a.cur === 'KRW') + '">₩</button></div></div>';
+  h += '<div class="stconv" id="stConv">' + esc(stAddConv(a)) + '</div>';
+  h += '<div class="stlbl">결제자</div><div class="stseg">' +
+    '<button type="button" class="' + (a.payer === 'jihyun' ? 'on' : '') + '" data-act="stpayer" data-payer="jihyun" aria-pressed="' + (a.payer === 'jihyun') + '">지현</button>' +
+    '<button type="button" class="' + (a.payer === 'sis' ? 'on' : '') + '" data-act="stpayer" data-payer="sis" aria-pressed="' + (a.payer === 'sis') + '">도빙이</button></div>';
+  h += '<div class="stlbl">분배</div><div class="stseg2">' + ST_KINDS.map(function (k) {
+    return '<button type="button" class="' + (a.kind === k ? 'on' : '') + '" data-act="stkind" data-kind="' + k + '" aria-pressed="' + (a.kind === k) + '">' + ST_KFULL[k] + '</button>';
+  }).join('') + '</div>';
+  h += '<div class="sthint" id="stHint">' + esc(stAddHint(a)) + '</div>';
+  h += '<button type="button" class="stsave" id="stSave" data-act="stsave"' + (a.busy ? ' disabled' : '') + '>' + (a.busy ? '저장 중…' : '저장') + '</button>';
+  h += '</div>';
+  setSheet(h);
+  var ti = document.getElementById('stTitle'), am = document.getElementById('stAmt');
+  if (ti) ti.addEventListener('input', function () { ST_ADD.title = ti.value; });
+  if (am) am.addEventListener('input', function () {
+    ST_ADD.amt = am.value;
+    var c = document.getElementById('stConv'); if (c) c.textContent = stAddConv(ST_ADD);
+  });
+}
+function stAddSave() {
+  if (ST_ADD.busy) return;
+  stGrabAdd();
+  var amt = parseFloat(String(ST_ADD.amt || '').replace(/,/g, ''));
+  if (!(amt > 0)) { var ael = document.getElementById('stAmt'); if (ael) ael.focus(); toast('금액을 입력해 주세요'); return; }
+  var cur = ST_ADD.cur === 'KRW' ? 'KRW' : 'THB';
+  var kind = ST_ADD.kind;
+  var payer = kind === 'mine' ? 'jihyun' : (kind === 'sis' ? 'sis' : ST_ADD.payer);
+  var settle = kind === 'settle';
+  var rawTitle = String(ST_ADD.title || '').trim();
+  var title = settle ? ('[정산송금] ' + (rawTitle || '송금')) : (rawTitle || '지출');
+  var split = (kind === 'half') ? 'half' : 'mine';
+  var payload = { action: 'add', payer: payer, currency: cur, amount: amt, title: title, day: stDefaultDay(), split: split };
+  ST_ADD.busy = true;
+  var sv = document.getElementById('stSave'); if (sv) { sv.disabled = true; sv.textContent = '저장 중…'; }
+  stPost(payload).then(function (res) {
+    if (!res || res.ok !== true) throw new Error('add_failed');
+    var item = res.item ? splitSlim({ items: [res.item] }).items[0] : null;
+    return stAfterChange(item, '');
+  }).then(function () {
+    ST_ADD.busy = false;
+    closeSheet();
+    toast((cur === 'KRW' ? ('₩' + fmtN(amt)) : ('฿' + stAmtNum(amt))) + (settle ? ' 송금 기록했어요' : ' 기록했어요'));
+  }).catch(function () {
+    ST_ADD.busy = false;
+    var b = document.getElementById('stSave'); if (b) { b.disabled = false; b.textContent = '저장'; }
+    toast('저장하지 못했어요. 다시 시도해 주세요');
+  });
+}
+function stItemById(id) {
+  var arr = (SPLIT_RD.data && SPLIT_RD.data.items) || [];
+  for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+  return null;
+}
+function stOpenDetail(id) {
+  if (!stItemById(id)) return;
+  ST_DET = { id: id, pick: '', del: false, busy: false };
+  renderStDetail();
+}
+function stDetailHint(it, kind, pick) {
+  if (pick) return ST_KFULL[pick] + ' 기준으로 다시 계산해요';
+  if (kind === 'half') return '둘이 반씩 나눠요';
+  if (kind === 'mine') return '지현 개인 · 공동 지출에서 빼요';
+  if (kind === 'sis') return '도빙이 개인 · 공동 지출에서 빼요';
+  return stWhoText(it) + ' 대납·송금';
+}
+function renderStDetail() {
+  var it = stItemById(ST_DET.id);
+  if (!it) { closeSheet(); return; }
+  var s = splitSummary(SPLIT_RD.data);
+  var kind = stKind(it);
+  var pick = (ST_DET.pick && ST_DET.pick !== kind) ? ST_DET.pick : '';
+  var h = '<div class="stsh">';
+  h += '<div class="sh-head"><h3>' + esc(stPlainTitle(it)) + '</h3><button type="button" class="sh-x" data-act="closesheet" aria-label="닫기">✕</button></div>';
+  h += '<div class="stdambig">' + stAmtHTML(it, s) + '</div>';
+  h += '<div class="stdmeta">' + esc(stWhoText(it) + (stIsSettle(it) ? '' : ' 결제')) + ' · ' + esc(stDayLabelOf(stDayKeyOf(it))) + '</div>';
+  h += '<div class="stlbl">분배</div><div class="stseg2">' + ST_KINDS.map(function (k) {
+    var cls = k === kind ? 'on' : (k === pick ? 'pick' : '');
+    return '<button type="button" class="' + cls + '" data-act="stdpick" data-kind="' + k + '" aria-pressed="' + (k === kind) + '">' + ST_KFULL[k] + '</button>';
+  }).join('') + '</div>';
+  h += '<div class="sthint">' + esc(stDetailHint(it, kind, pick)) + '</div>';
+  if (pick) h += '<button type="button" class="stsave" data-act="stset"' + (ST_DET.busy ? ' disabled' : '') + '>' + (ST_DET.busy ? '바꾸는 중…' : (ST_KFULL[pick] + '으로 바꾸기')) + '</button>';
+  h += '<button type="button" class="stdel' + (ST_DET.del ? ' on' : '') + '" data-act="stdel"' + (ST_DET.busy ? ' disabled' : '') + '>' + (ST_DET.busy ? '처리 중…' : (ST_DET.del ? '정말 삭제할까요?' : '삭제')) + '</button>';
+  h += '</div>';
+  setSheet(h);
+}
+function stDeleteItem(it) {
+  ST_DET.busy = true; renderStDetail();
+  stPost({ action: 'delete', id: it.id }).then(function (res) {
+    if (!res || res.ok !== true) throw new Error('del_failed');
+    return stAfterChange(null, it.id);
+  }).then(function () {
+    ST_DET.busy = false;
+    closeSheet();
+    toast('삭제했어요');
+  }).catch(function () {
+    ST_DET.busy = false;
+    renderStDetail();
+    toast('삭제하지 못했어요. 다시 시도해 주세요');
+  });
+}
+function stSetKind() {
+  if (ST_DET.busy) return;
+  var it = stItemById(ST_DET.id); if (!it) return;
+  var kind = stKind(it);
+  var nk = ST_DET.pick;
+  if (!nk || nk === kind || ST_KINDS.indexOf(nk) < 0) return;
+  var settle = nk === 'settle';
+  var payer = nk === 'mine' ? 'jihyun' : (nk === 'sis' ? 'sis' : it.payer);
+  var plain = stPlainTitle(it);
+  var payload = { action: 'add', payer: payer, currency: it.currency, amount: it.amount,
+    title: settle ? ('[정산송금] ' + plain) : plain, day: it.day || stDefaultDay(), split: (nk === 'half') ? 'half' : 'mine' };
+  var added = null;
+  ST_DET.busy = true; renderStDetail();
+  stPost(payload).then(function (res) {
+    if (!res || res.ok !== true) throw new Error('add_failed');
+    added = (res.item && res.item.id) ? splitSlim({ items: [res.item] }).items[0] : null;
+    return stPost({ action: 'delete', id: it.id });
+  }).then(function (del) {
+    if (!del || del.ok !== true) { var e2 = new Error('del_failed'); e2.delFailed = true; throw e2; }
+    return stAfterChange(added, it.id);
+  }).then(function () {
+    ST_DET.busy = false;
+    closeSheet();
+    toast(ST_KFULL[nk] + '으로 바꿨어요');
+  }).catch(function (err) {
+    if (err && err.delFailed && added) {
+      stPost({ action: 'delete', id: added.id }).then(function (rb) {
+        ST_DET.busy = false;
+        var rolled = rb && rb.ok === true;
+        stAfterChange(null, '').then(function () {
+          if (rolled) { renderStDetail(); toast('바꾸지 못했어요. 다시 시도해 주세요'); }
+          else { closeSheet(); toast('기존 항목을 지우지 못했어요. 새로고침 후 확인해 주세요'); }
+        });
+      }).catch(function () {
+        ST_DET.busy = false;
+        toast('기존 항목을 지우지 못했어요. 새로고침 후 확인해 주세요');
+        stAfterChange(null, '').then(function () { closeSheet(); });
+      });
+      return;
+    }
+    ST_DET.busy = false;
+    renderStDetail();
+    toast('바꾸지 못했어요. 다시 시도해 주세요');
+  });
 }
 
 // ---------- sheets ----------
@@ -4701,6 +5059,17 @@ document.addEventListener('click', function (ev) {
   if (act === 'addday') { ADD.day = Number(el.getAttribute('data-day')) || 0; renderAddSheet(); return; }
   if (act === 'addcancel') { ADD.sel = ''; ADD.day = 0; renderAddSheet(); return; }
   if (act === 'adddone') { var ap = BY[ADD.sel]; if (ap && ADD.day) { var ad = ADD.day; addPlaceToDay(ap, ad); closeSheet(); UI.day = ad; if (UI.tab === 'sched') renderAll(); } return; }
+  /* v11: 정산 탭 — 추가 시트 · 상세(분배 전환/삭제) 시트 · 새로고침 */
+  if (act === 'staddopen') { stOpenAdd(); return; }
+  if (act === 'stcur') { stGrabAdd(); ST_ADD.cur = el.getAttribute('data-cur') === 'KRW' ? 'KRW' : 'THB'; renderStAdd(); return; }
+  if (act === 'stpayer') { stGrabAdd(); ST_ADD.payer = el.getAttribute('data-payer') === 'sis' ? 'sis' : 'jihyun'; if (ST_ADD.kind === 'mine' || ST_ADD.kind === 'sis') ST_ADD.kind = ST_ADD.payer === 'sis' ? 'sis' : 'mine'; renderStAdd(); return; }
+  if (act === 'stkind') { stGrabAdd(); var skd = el.getAttribute('data-kind'); ST_ADD.kind = ST_KINDS.indexOf(skd) >= 0 ? skd : 'half'; if (ST_ADD.kind === 'mine') ST_ADD.payer = 'jihyun'; else if (ST_ADD.kind === 'sis') ST_ADD.payer = 'sis'; renderStAdd(); return; }
+  if (act === 'stsave') { stAddSave(); return; }
+  if (act === 'stdet') { stOpenDetail(el.getAttribute('data-id') || ''); return; }
+  if (act === 'stdpick') { if (ST_DET.busy) return; ST_DET.pick = el.getAttribute('data-kind') || ''; ST_DET.del = false; renderStDetail(); return; }
+  if (act === 'stset') { stSetKind(); return; }
+  if (act === 'stdel') { if (ST_DET.busy) return; var dit = stItemById(ST_DET.id); if (!dit) return; if (!ST_DET.del) { ST_DET.del = true; renderStDetail(); return; } stDeleteItem(dit); return; }
+  if (act === 'strefresh') { stRefreshClick(); return; }
 });
 // ---------- iOS-style swipe-to-delete (오른쪽 → 왼쪽: 빨간 삭제) ----------
 var SW_OPEN_X = -82, SW_THRESHOLD_X = -40;
@@ -4901,7 +5270,8 @@ window.KARROT = {
   HOODS: HOODS, HOOD_BY: HOOD_BY, buildHoodCourse: buildHoodCourse, curHood: curHood, curHoodSel: curHoodSel, hoodSel: hoodSel, hoodNext: hoodNext,
   grabURLFrom: grabURLFrom, cfVisible: cfVisible, CF: CF, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
   firstMealInfo: firstMealInfo,
-  TR: TR, SPLIT_RD: SPLIT_RD, splitSummary: splitSummary, trDoTranslate: trDoTranslate
+  TR: TR, SPLIT_RD: SPLIT_RD, splitSummary: splitSummary, trDoTranslate: trDoTranslate,
+  get ST_DET() { return ST_DET; }, get ST_ADD() { return ST_ADD; }, ST_KFULL: ST_KFULL, ST_KLAB: ST_KLAB, stKind: stKind, stKrwOf: stKrwOf, stIsSettle: stIsSettle, stPlainTitle: stPlainTitle, stDayKeyOf: stDayKeyOf, stDayLabelOf: stDayLabelOf, splitLoad: splitLoad, stFetchList: stFetchList
 };
 })();
 
