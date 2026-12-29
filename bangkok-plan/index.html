@@ -2051,6 +2051,9 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
    2026-12-29 v8.13 — 옮길 순서 시트 `여러 개 선택` 복수 선택 함께 이동 — 시트 상단 `여러 개 선택` 토글 칩 · 고른 행 전체 코랄 음영+왼쪽 강조 바+✓ · ▲▼로 선택 묶음(블록)을 상대 순서 그대로 위/아래 한 칸 이동 · 제목 `N곳 선택 · 함께 이동` · 후보로 지정은 1곳 선택일 때만 · bangkok-plan/index.html 단독
    2026-12-29 v8.13.1 — 4일차 마더 로스터 까페 실제 도착 시각 15:50 (CORR_ACTUAL · visited · isAct는 12:00 floor 미클램프)
    2026-12-29 v8.13.2 — 4일차 마더 로스터 까페 실제 체류 시각 15:50~16:53 (CORR_ACTUAL · visited · isAct는 12:00 floor 미클램프 · 16:53 출발 확인)
+   2026-12-29 v8.14 — 카카오톡 스타일 왼쪽 스와이프 원형 버튼 3개 (지도 Google G · 그랩 호출 · 삭제 휴지통) · 카드 본문 × 빼기 제거 · 삭제는 실행취소 토스트 유지 · 사진 갤러리/▲▼/배지/링크 탭 충돌 0 · 한 번에 1개 카드만 열림
+   2026-12-29 v8.14.1 — 같은 스와이프 트레이를 골라넣기·일정 추천 카드(.pkw2 = pkCardHTML)에도 적용 — 카드 표면 [삭제]·[Grab 호출] 걷어내고 ★평점(+ spa 예약/LINE)만 · 삭제=pkHidePlace(되돌리기) · 그랩=grabURL · 지도=r.map
+   2026-12-29 v8.14.2 — 가운데 버튼: Grab 브랜드 그린 원(#00B14F) + 흰 `Grab` 워드마크 인라인 SVG + 라벨 `그랩 호출` (기존 차콜 스쿠터 `그랩` → 교체) · 카드 텍스트 선택 방지(user-select:none)
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -2084,6 +2087,33 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 /* 🟠 v8.13 (#60554) — [여기로 결정!] 코랄 강조 버튼 (같은 후보 묶음 2장 이상 카드 맨 오른쪽) */
 .ent .acts .decbtn{flex:0 0 auto;border:1px solid #e86f5a;background:#e86f5a;color:#fff;padding:0 9px;border-radius:10px;box-shadow:0 1px 3px rgba(232,111,90,.30);-webkit-tap-highlight-color:transparent}
 .ent .acts .decbtn:active{background:#d95f4b;border-color:#d95f4b}
+/* ================================================================
+   2026-12-29 v8.14 — 카카오톡 스타일 왼쪽 스와이프 액션 트레이 (지도 · 그랩 · 삭제)
+   · 카드(.hassw = .ent.hassw · .pkw2.hassw)를 왼쪽으로 밀면 오른쪽 뒤로 원형 버튼 3개가 드러난다 (카드 본문 .bd/.pkc 가 왼쪽으로 이동)
+   · 내 일정 카드: × 빼기 제거 · 골라넣기/일정 추천 카드: [삭제]·[Grab 호출] 제거
+   · 고정(fix) 카드 · 보류(alt) 카드는 그대로 (고정 카드 스와이프 없음)
+   ================================================================ */
+.hassw{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hassw a{-webkit-user-drag:none}
+.ent.hassw>.bd,.pkw2.hassw>.pkc{position:relative;z-index:2;transition:transform .24s cubic-bezier(.22,.9,.28,1)}
+.ent.hassw.swdrag>.bd,.pkw2.hassw.swdrag>.pkc{transition:none;will-change:transform}
+.hassw>.swact{position:absolute;top:0;right:0;bottom:0;z-index:1;display:flex;align-items:center;gap:8px;padding:0 6px 0 0;
+ opacity:0;visibility:hidden;pointer-events:none;-webkit-user-select:none;user-select:none}
+.hassw.swopen>.swact,.hassw.swdrag>.swact{opacity:1;visibility:visible}
+.hassw.swopen .swb{pointer-events:auto}
+.hassw .swb{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ width:calc(52px*min(var(--fs),1.12));height:calc(52px*min(var(--fs),1.12));margin:0;padding:0;border:0;border-radius:50%;
+ background:#3f4654;color:#fff;text-decoration:none;font:inherit;cursor:pointer;
+ box-shadow:0 2px 8px rgba(15,23,42,.20);-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.hassw .swb:active{filter:brightness(.9)}
+.hassw .swb .swic{display:flex;align-items:center;justify-content:center;line-height:0;pointer-events:none}
+.hassw .swb .swic svg{display:block;width:calc(20px*min(var(--fs),1.1));height:calc(20px*min(var(--fs),1.1))}
+.hassw .swb .swlb{font-size:calc(10px*min(var(--fs),1.22));font-weight:800;letter-spacing:-.25px;line-height:1;pointer-events:none;white-space:nowrap}
+.hassw .swb-del{background:#e85d3f}
+/* 🟢 v8.14.2 — 가운데 그랩 버튼: Grab 브랜드 그린 원(#00B14F) + 흰 Grab 워드마크 · 라벨 `그랩 호출` */
+.hassw .swb-grab{background:#00b14f}
+.hassw .swb-grab .swic svg{width:calc(29px*min(var(--fs),1.1));height:calc(13.3px*min(var(--fs),1.1))}
+.hassw .swb-grab .swlb{font-size:calc(9.5px*min(var(--fs),1.16));letter-spacing:-.35px}
 </style>
 <script>
 /* 🔠 글자 크기 — 첫 화면을 그리기 전에 저장된 배율을 먼저 적용해 깜빡임을 막는다 */
@@ -4639,6 +4669,36 @@ function visitNoteShort(o) {
 
 /* v8.9.8 — 드래그 손잡이 ≡ (3줄 SVG) — 내 일정 카드 장소명 줄(.pnm) · 전체 보기(.ovr) 줄 공용 */
 const DRH_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+/* 🎯 v8.14 — 카드 왼쪽 스와이프 트레이 원형 버튼 3개 (지도 · 그랩 호출 · 삭제) 아이콘
+   · 지도: 컬러 Google `G` 인라인 SVG · 그랩 호출: Grab 브랜드 그린 원(#00B14F) + 흰 `Grab` 워드마크 SVG · 삭제: 흰 휴지통 */
+const SW_G_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+const SW_GRAB_SVG = '<svg viewBox="0 0 48 22" aria-hidden="true"><text x="24" y="16.6" text-anchor="middle" font-family="DM Sans, Pretendard, -apple-system, sans-serif" font-size="17.5" font-weight="800" font-style="italic" letter-spacing="-.7" fill="#fff">Grab</text></svg>';
+const SW_TRASH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.2 7V5.4c0-.8.6-1.4 1.4-1.4h2.8c.8 0 1.4.6 1.4 1.4V7"/><path d="M6.4 7l.7 11.9c.1 1 .9 1.7 1.9 1.7h6c1 0 1.8-.7 1.9-1.7L17.6 7"/><path d="M10.2 11v5.6M13.8 11v5.6"/></g></svg>';
+/* 카드 뒤에 깔리는 액션 트레이 — 지도(Google 지도 새 탭) · 그랩(Grab 딥링크) · 삭제(바로 삭제 + 실행취소) */
+function swTrayHTML(e, d) {
+  const o = e.o || {};
+  const nm = esc(o.name || '');
+  const mb = String(o.map || '').trim();
+  const mapHref = mb || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(String(o.name || '') + ' Bangkok'));
+  const grabHref = grabURL({ o: o });
+  return '<div class="swact">' +
+    '<a class="swb swb-map" href="' + esc(mapHref) + '" target="_blank" rel="noopener" data-swmap="1" aria-label="' + nm + ' 구글 지도에서 열기"><span class="swic">' + SW_G_SVG + '</span><span class="swlb">지도</span></a>' +
+    '<a class="swb swb-grab" href="' + esc(grabHref) + '" target="_blank" rel="noopener" data-swgrab="1" data-to="' + nm + '" aria-label="' + nm + ' 그랩 호출"><span class="swic">' + SW_GRAB_SVG + '</span><span class="swlb">그랩 호출</span></a>' +
+    '<button type="button" class="swb swb-del" data-swdel="1" data-delday="' + d.n + '" data-delkey="' + esc(e.k) + '" aria-label="' + nm + ' ' + d.n + '일차에서 삭제"><span class="swic">' + SW_TRASH_SVG + '</span><span class="swlb">삭제</span></button>' +
+    '</div>';
+}
+/* 🎯 v8.14.1 — 골라넣기·일정 추천 카드(.pkw2) 뒤 스와이프 트레이 — 지도(r.map) · 그랩(grabURL) · 삭제(pkHidePlace → 되돌리기) */
+function pkSwTrayHTML(r) {
+  const nm = esc(r.name || '');
+  const mb = String(r.map || '').trim();
+  const mapHref = mb || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(String(r.name || '') + ' Bangkok'));
+  const hasLL = !!(r.ll && r.ll.length === 2);
+  return '<div class="swact">' +
+    '<a class="swb swb-map" href="' + esc(mapHref) + '" target="_blank" rel="noopener" data-swmap="1" aria-label="' + nm + ' 구글 지도에서 열기"><span class="swic">' + SW_G_SVG + '</span><span class="swlb">지도</span></a>' +
+    (hasLL ? '<a class="swb swb-grab" href="' + esc(grabURL({ o: r })) + '" target="_blank" rel="noopener" data-swgrab="1" data-pkgrab="1" data-to="' + nm + '" aria-label="' + nm + ' 그랩 호출"><span class="swic">' + SW_GRAB_SVG + '</span><span class="swlb">그랩 호출</span></a>' : '') +
+    '<button type="button" class="swb swb-del" data-swpkdel="' + esc(r.key) + '" aria-label="' + nm + ' 목록에서 삭제"><span class="swic">' + SW_TRASH_SVG + '</span><span class="swlb">삭제</span></button>' +
+    '</div>';
+}
 function entryHTML(e, d, mv, ord, ordOpt, prevGroup, dispNum, pkOpt) {
   const o = e.o;
   if (e.fix) {
@@ -4657,14 +4717,7 @@ function entryHTML(e, d, mv, ord, ordOpt, prevGroup, dispNum, pkOpt) {
   const hcard = cardHours(o);
   const meta = hcard ? noFreeText(hcard) : '';
   const cb = closedOf(o, d);
-  const dattrs = ' data-delday="' + d.n + '" data-delkey="' + esc(e.k) + '"';
-  const rm = e.kind === 'copied'
-    ? '<button type="button" class="delbtn" data-unadd="' + esc(e.addId) + '"' + dattrs + ' aria-label="' + esc(o.name) + ' ' + d.n + '일차에서 빼기">× 빼기</button>'
-    : e.kind === 'custom'
-    ? '<button type="button" class="delbtn" data-cunadd="' + esc(e.cid) + '"' + dattrs + ' aria-label="' + esc(o.name) + ' ' + d.n + '일차에서 빼기">× 빼기</button>'
-    : e.kind === 'corr'
-    ? '<button type="button" class="delbtn" data-corrunadd="' + esc(e.corrId || e.cid || o.id) + '"' + dattrs + ' aria-label="' + esc(o.name) + ' ' + d.n + '일차에서 빼기">× 빼기</button>'
-    : '<button type="button" class="delbtn" data-toggle="' + esc(o.id) + '" data-tday="' + d.n + '"' + dattrs + ' aria-label="' + esc(o.name) + ' ' + d.n + '일차에서 빼기">× 빼기</button>';
+  /* 🧹 v8.14 — 카드 본문 `× 빼기` 버튼 제거: 삭제는 왼쪽 스와이프 트레이의 빨간 원 `삭제` 하나로 (실행취소 토스트 유지) */
   const past = isPastEntry(e, d);
   const estCost = !past && !isConfirmedEntry(e, d);      /* 미래·미방문 일정만 `예상비용` 표시 (지나간 확정 카드 제외) */
   const paxTxt = (paxMul(o) === 2 ? '2인' : '1인') + ' 기준';
@@ -4722,9 +4775,16 @@ function entryHTML(e, d, mv, ord, ordOpt, prevGroup, dispNum, pkOpt) {
      🕰️ v8.12.4 — ▲ ▼ 숨김은 지난 일차·다녀온(visited) 카드만: 오늘 미방문 카드는 배정 시각이 지났어도 순서를 바꿀 수 있다 (past 는 비용 표시 등 그대로) */
   const hideMv = (d.n < todayDay()) || !!(e.o && e.o.visited === true);
   const mvPair = hideMv ? '' : mvPairHTML(e, d, mv, false, 'pnmv');
-  return '<div class="ent' + (e.alt ? ' alt' : '') + (hasBr ? ' hasbr' : '') + (ordOpt ? ' cand' : '') + (candOn0 ? ' candmk' : '') + (pkOpt && pkOpt.isPick ? ' pickgrp' : '') + (decN >= 2 ? ' decgrp' : '') + '" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-kind="' + esc(e.kind) + '"' +
+  /* 🎯 v8.14 — 비고정 카드는 왼쪽 스와이프 가능(.hassw) + 뒤에 지도·그랩·삭제 트레이. 카드 본문 버튼이 하나도 없으면 .acts 줄 자체를 그리지 않는다 */
+  const actsRInner = pickBtn + (past ? '' : swapBtn) + decideBtn;
+  const actsHTML = (hasBr || actsRInner)
+    ? '<div class="acts' + (past ? ' past' : '') + (ordOpt ? ' cand' : '') + '">' +
+      (past ? '<span class="actsR">' + actsRInner + '</span>' : (hasBr ? dayBranchBtnHTML(e, d) : '') + '<span class="actsR">' + actsRInner + '</span>') + '</div>'
+    : '';
+  return '<div class="ent hassw' + (e.alt ? ' alt' : '') + (hasBr ? ' hasbr' : '') + (ordOpt ? ' cand' : '') + (candOn0 ? ' candmk' : '') + (pkOpt && pkOpt.isPick ? ' pickgrp' : '') + (decN >= 2 ? ' decgrp' : '') + '" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-kind="' + esc(e.kind) + '"' +
     ' data-eid="' + esc(o.id) + '"' + (e.kind === 'copied' ? ' data-addid="' + esc(e.addId) + '"' : '') +
     ((e.kind === 'custom' || e.kind === 'corr') ? ' data-cid="' + esc(e.cid || e.corrId) + '"' : '') + (e.alt ? ' data-altcard="1"' : '') + '>' +
+    swTrayHTML(e, d) +
     '<div class="bd">' + visitedBadge(e) +
     (gal ? '<div class="pngal" data-noswipe="1">' + gal + '</div>' : '') +
     '<div class="pnm"><div class="pnm-t">' + nmHTML(o) + bsBadge(o) + '</div>' + mvPair + '</div>' +
@@ -4737,9 +4797,7 @@ function entryHTML(e, d, mv, ord, ordOpt, prevGroup, dispNum, pkOpt) {
     (o.bsnote ? '<div class="warn">' + esc(noFreeText(o.bsnote)) + '</div>' : '') +
     spaEntryBookRowHTML(o) +
     (visNote ? '<div class="vnote">' + esc(visNote) + '</div>' : '') +
-    '<div class="acts' + (past ? ' past' : '') + (ordOpt ? ' cand' : '') + '">' +
-    (past ? '<span class="actsR">' + pickBtn + rm + decideBtn + '</span>' : (hasBr ? dayBranchBtnHTML(e, d) : '') + '<span class="actsR">' +
-      pickBtn + swapBtn + rm + decideBtn + '</span>') + '</div>' +
+    actsHTML +
     (past ? '' : dayBranchListHTML(e, d, ordOpt)) +
     '</div>' +
     '</div>';
@@ -8711,7 +8769,8 @@ function pkCardHTML(it) {
   const r = it.r, km = it.km;
   const kd = pkCardKindLabel(r);
   const isSpa = r.t === 'spa';
-  let h = '<div class="pkw2" data-pkk="' + esc(r.key) + '" data-pklp="' + esc(r.key) + '">';
+  let h = '<div class="pkw2 hassw" data-pkk="' + esc(r.key) + '" data-pklp="' + esc(r.key) + '">';
+  h += pkSwTrayHTML(r);
   h += '<div class="pkc"><a class="pkcl" href="' + esc(r.map) + '" target="_blank" rel="noopener">';
   const gal = pkGalHTML(r);
   h += gal;
@@ -8729,11 +8788,10 @@ function pkCardHTML(it) {
     : '<button type="button" class="pkaddb" data-pkadd="' + esc(r.key) + '" aria-label="' + esc(pickDisplayName(r.name) + ' 일정에 추가 · 날짜 고르기') + '">+ 선택</button>';
   h += '<div class="pkaddrow">' + pkBranchBtnHTML(r) + '<div class="pkaddslot">' + addBtn + '</div></div>';
   h += pkBranchListHTML(r);
-  /* 하단 1줄 — 왼쪽 ★ | 오른쪽 [삭제] [예약 ↗] [Grab 호출] */
-  h += '<div class="pkubar"><div class="pkmeta">' + pkCardRateHTML(r) + '</div><div class="pkacts">' +
-    '<button type="button" class="pkdelb" data-pkdel="' + esc(r.key) + '" aria-label="' + esc(r.name + ' 목록에서 삭제') + '">삭제</button>' +
-    pkCardActsHTML(r) +
-    '</div></div>';
+  /* v8.14.1 — 카드 표면 [삭제]·[Grab 호출] 걷어냄(왼쪽 스와이프 트레이로 이동) → ★평점(+ spa 예약/LINE 링크)만 남긴다 */
+  const spaActs = pkSpaRelHTML(r);
+  h += '<div class="pkubar"><div class="pkmeta">' + pkCardRateHTML(r) + '</div>' +
+    (spaActs ? '<div class="pkacts">' + spaActs + '</div>' : '') + '</div>';
   h += '</div></div>';
   return h;
 }
@@ -9527,15 +9585,15 @@ function delSheetMove(targetDay) {
   else if (e.kind === 'corr') { if (moveCorr(e.corrId || e.cid, targetDay)) render(); }
   else moveTo(e.o.id, targetDay);
 }
-function delSheetDelete() {
-  if (!delTarget) return;
-  const d = DAYBY[Number(delTarget.day)], e = findEntry(delTarget.day, delTarget.key);
-  closeDelSheet();
-  if (!e || !d) return;
+/* 🗑 v8.14 — 카드 하나를 일정에서 삭제 + 실행취소 (기존 빼기 시트의 `일정에서 삭제`와 같은 규칙)
+   · copied → adds · custom → custom · corr → corrAdds · native/moved → state.off · 고정 카드는 삭제 불가 */
+function deleteEntryByKey(day, key) {
+  const d = DAYBY[Number(day)], e = findEntry(Number(day), key);
+  if (!e || !d || e.fix) return false;
   const snap = snapState();
   const nm = e.o.name || '';
-  if (e.kind === 'copied') { state.adds = state.adds.filter(a => a.id !== e.addId); delete state.alts[e.o.id]; dropOv('a', '', e.addId, ''); save(); render(); }
-  else if (e.kind === 'custom') { state.custom = state.custom.filter(a => a.cid !== e.cid); delete state.alts[e.o.id]; dropOv('c', '', '', e.cid); saveCustom(); save(); render(); }
+  if (e.kind === 'copied') { state.adds = state.adds.filter(a => a.id !== e.addId); delete state.alts[e.o.id]; dropOv('a', '', e.addId, ''); save(); renderKeepScroll(); }
+  else if (e.kind === 'custom') { state.custom = state.custom.filter(a => a.cid !== e.cid); delete state.alts[e.o.id]; dropOv('c', '', '', e.cid); saveCustom(); save(); renderKeepScroll(); }
   else if (e.kind === 'corr') {
     const id = e.corrId || e.cid;
     const a = (state.corrAdds || []).find(x => x.id === id);
@@ -9545,12 +9603,19 @@ function delSheetDelete() {
       dropOv('i', id, '', '');
       if (!state.corrAdds.some(x => x.day === a.day)) delete state.orders[a.day];
       else if (state.orders[a.day]) state.orders[a.day] = state.orders[a.day].filter(k => k !== id);
-      saveCorr(); save(); render();
+      saveCorr(); save(); renderKeepScroll();
     }
   } else {
     toggleInDay(e.o.id, d.n);
   }
   toastUndo(d.n + '일차에서 삭제 · ' + nm, () => restoreState(snap));
+  return true;
+}
+function delSheetDelete() {
+  if (!delTarget) return;
+  const t = delTarget;
+  closeDelSheet();
+  deleteEntryByKey(t.day, t.key);
 }
 if (delSheetEl) delSheetEl.addEventListener('click', function (ev) { if (ev.target === delSheetEl) closeDelSheet(); });
 /* ---------- 🔢 번호 알약 → 몇 번째로 옮길까요? 순번 바로 이동 시트 ---------- */
@@ -10283,7 +10348,7 @@ document.addEventListener('click', function (e) {
 /* 📍 v8.9.4 — Grab 호출 버튼 꾹 누르기(0.45초) → 출발 핀 조정 시트 (짧은 탭은 지금처럼 즉시 Grab 호출)
    대상: 이동 배너 .trgrab · 골라보기/옵션 .pkugrab · 다른 지점 .pkbr-grab · 효율 동선 .rc-grab · goSheet .gob.grab · 내 일정 [🛵 N분] 알약 a.godist.godur */
 const GRAB_LP = { timer: 0, el: null, x: 0, y: 0, fired: false, at: 0 };
-const GRAB_LP_SEL = '.trgrab, .pkugrab, .pkbr-grab, .rc-grab, .gob.grab, a.godist.godur';
+const GRAB_LP_SEL = '.trgrab, .pkugrab, .pkbr-grab, .rc-grab, .gob.grab, a.godist.godur, .swb-grab';
 function grabLpEnd() { if (GRAB_LP.timer) { clearTimeout(GRAB_LP.timer); GRAB_LP.timer = 0; } GRAB_LP.el = null; }
 function grabDestFromHref(a) {
   let href = '';
@@ -10546,7 +10611,7 @@ function silentGeoRefresh(force) {
   }, function () {}, { timeout: 6000, maximumAge: 0, keepZone: true });
 }
 document.addEventListener('click', function (e) {
-  const g = e.target && e.target.closest ? e.target.closest('[data-grab],[data-pkgrab],[data-rcgrab],[data-gograb]') : null;
+  const g = e.target && e.target.closest ? e.target.closest('[data-grab],[data-pkgrab],[data-rcgrab],[data-gograb],[data-swgrab]') : null;
   if (g && !(typeof GRAB_LP !== 'undefined' && GRAB_LP.fired)) silentGeoRefresh(true);
 }, true);
 
@@ -12994,6 +13059,137 @@ if (window.PointerEvent) {
   }, true);
   document.addEventListener('pointercancel', e => { if (e.pointerType === 'mouse') SW.on = false; }, true);
 }
+
+/* ---------- 🎯 v8.14 카드 왼쪽 스와이프 — 카카오톡 스타일 원형 버튼 3개 (지도 · 그랩 · 삭제) ----------
+   · 카드(.ent.hassw) 본문을 왼쪽으로 밀면 오른쪽 뒤 .swact 트레이가 드러난다 (카드 .bd 는 translateX)
+   · 사진 갤러리(.pngal = data-noswipe) · ▲▼(.mvp) · 버튼·링크 위에서는 절대 열리지 않는다
+   · 수직 스크롤 우선: |dx| > 10 && |dx| > |dy| * 1.25 일 때만 수평 잠금
+   · 한 번에 1개 카드만 열림 · 다른 카드/바깥 탭 → 닫힘 · 닫힌 카드 오른쪽 스와이프는 기존 일자 전환(SW) 그대로
+   · 스와이프 뒤 따라오는 click 은 한 번 삼킨다 (CSW.swallow) */
+const CSW = { g: null, openEl: null, swallow: false };
+const CSW_OPEN_RATIO = 0.42;
+function cswBd(ent) { return ent ? ent.querySelector(':scope > .bd, :scope > .pkc') : null; }
+function cswTrayW(ent) { const t = ent ? ent.querySelector(':scope > .swact') : null; return t ? t.offsetWidth : 0; }
+function cswMove(ent, x) { const bd = cswBd(ent); if (bd) bd.style.transform = 'translateX(' + x + 'px)'; }
+function cswOpen(ent) {
+  if (!ent) return;
+  if (CSW.openEl && CSW.openEl !== ent) cswClose(CSW.openEl);
+  const W = cswTrayW(ent); if (!W) return;
+  ent.classList.remove('swdrag');
+  ent.classList.add('swopen');
+  cswMove(ent, -W);
+  CSW.openEl = ent;
+}
+function cswClose(ent) {
+  if (!ent) return;
+  ent.classList.remove('swopen', 'swdrag');
+  cswMove(ent, 0);
+  if (CSW.openEl === ent) CSW.openEl = null;
+  clearTimeout(ent._cswT);
+  ent._cswT = setTimeout(function () { if (!ent.classList.contains('swopen') && !ent.classList.contains('swdrag')) { const bd = cswBd(ent); if (bd) bd.style.transform = ''; } }, 300);
+}
+function cswBlocked(t) {
+  if (!t || !t.closest) return true;
+  if (t.closest('.swact')) return true;                 /* 트레이 버튼은 클릭 그대로 */
+  if (t.closest('[data-noswipe]')) return true;         /* 사진 갤러리(.pngal) · ▲▼(.mvp) · 시트 */
+  if (t.closest('.pngal, .pkg, .pkgt')) return true;    /* 골라넣기 카드 사진 갤러리(.pkg/.pkgt)도 전용 가로 스와이프 */
+  if (t.closest('input, select, textarea')) return true;
+  if (t.closest('.tm, .ordn, .decbtn, .swapb, .dbrbtn, .pkkind')) return true;  /* 시각·번호 배지·[여기로 결정!]·[다른 추천] 등 조작 버튼은 탭 방해 0 */
+  let n = t, i = 0;
+  while (n && n.nodeType === 1 && n !== document.body && i++ < 6) {
+    const cs = getComputedStyle(n);
+    if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && n.scrollWidth > n.clientWidth + 2) return true;
+    n = n.parentElement;
+  }
+  return false;
+}
+function cswEntOf(t) { return (t && t.closest) ? t.closest('#view .hassw') : null; }
+if (window.PointerEvent) {
+  document.addEventListener('pointerdown', function (e) {
+    CSW.swallow = false;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (!e.target || !e.target.closest) return;
+    if (CSW.openEl && !document.documentElement.contains(CSW.openEl)) CSW.openEl = null;   /* 다시 그려져 사라진 카드 */
+    if (e.target.closest('.swact')) return;             /* 지도·그랩·삭제 버튼은 그대로 클릭 */
+    const ent = cswEntOf(e.target);
+    const open = CSW.openEl;
+    if (open && ent !== open) { cswClose(open); if (e.target.closest('#view')) CSW.swallow = true; }   /* 다른 카드·배경 터치 → 이전 카드만 닫힘 */
+    if (!ent) return;
+    if (open === ent && e.target.closest('.pkw2[data-pklp]')) { try { pkLpEnd(); } catch (er) {} }   /* 열린 추천 카드 몸통을 꾹 눌러도 길게누르기 시트 안 열림 */
+    const blocked = cswBlocked(e.target);
+    const base = (open === ent) ? -cswTrayW(ent) : 0;
+    CSW.g = { ent: ent, id: e.pointerId, x0: e.clientX, y0: e.clientY, base: base, x: base, locked: false, canDrag: !blocked };
+  }, true);
+  document.addEventListener('pointermove', function (e) {
+    const g = CSW.g; if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+    if (!g.locked) {
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        if (dx < 0) {
+          if (!g.canDrag) return;                       /* 사진 갤러리 등 — 카드 스와이프 안 함 */
+          g.locked = true; SW.on = false;               /* 일자 전환 스와이프 취소 */
+          if (CSW.openEl && CSW.openEl !== g.ent) cswClose(CSW.openEl);
+          if (CSW.openEl === g.ent) CSW.openEl = null;
+          g.ent.classList.add('swdrag'); g.ent.classList.remove('swopen');
+        } else if (g.base < 0) {                         /* 열린 카드를 오른쪽으로 → 닫기 */
+          g.locked = true; SW.on = false;
+          if (CSW.openEl === g.ent) CSW.openEl = null;
+          g.ent.classList.add('swdrag'); g.ent.classList.remove('swopen');
+        } else {
+          return;                                        /* 닫힌 카드 오른쪽 = 기존 일자 전환(SW) */
+        }
+      } else if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) {
+        CSW.g = null;                                    /* 세로 스크롤 우선 */
+        return;
+      } else return;
+    }
+    const W = cswTrayW(g.ent);
+    let x = g.base + dx;
+    if (x > 0) x = 0;
+    if (x < -W) x = -W;
+    g.x = x;
+    cswMove(g.ent, x);
+  }, { passive: true });
+  function cswEnd(e, cancelled) {
+    const g = CSW.g; if (!g || (e && e.pointerId !== g.id)) return;
+    CSW.g = null;
+    if (g.locked) {
+      g.ent.classList.remove('swdrag');
+      const W = cswTrayW(g.ent);
+      const openNow = g.x <= -W * CSW_OPEN_RATIO;
+      if (cancelled) { if (g.base < 0) cswOpen(g.ent); else cswClose(g.ent); }
+      else if (openNow) cswOpen(g.ent);
+      else cswClose(g.ent);
+      CSW.swallow = true;
+      return;
+    }
+    /* 움직임 없는 탭: 열린 카드 몸통을 탭하면 닫기만 */
+    if (!cancelled && CSW.openEl && CSW.openEl === g.ent) { cswClose(g.ent); CSW.swallow = true; }
+  }
+  document.addEventListener('pointerup', function (e) { cswEnd(e, false); }, true);
+  document.addEventListener('pointercancel', function (e) { cswEnd(e, true); }, true);
+  /* 데스크톱 마우스로 장소명 링크를 왼쪽으로 끌 때 브라우저 링크 드래그가 스와이프를 가로채지 않게 */
+  document.addEventListener('dragstart', function (e) { if (e.target && e.target.closest && e.target.closest('.hassw')) e.preventDefault(); }, true);
+}
+/* 스와이프 직후 따라오는 클릭 1회 삼킴 + 트레이 `삭제` → 기존 삭제 규칙(실행취소 토스트 · 골라넣기는 숨기기/되돌리기) */
+document.addEventListener('click', function (e) {
+  if (CSW.swallow) { CSW.swallow = false; e.preventDefault(); e.stopPropagation(); return; }
+  const pd = e.target && e.target.closest ? e.target.closest('[data-swpkdel]') : null;
+  if (pd) {
+    e.preventDefault(); e.stopPropagation();
+    const ent = pd.closest('.hassw');
+    if (ent) cswClose(ent);
+    pkHidePlace(pd.getAttribute('data-swpkdel'));
+    return;
+  }
+  const b = e.target && e.target.closest ? e.target.closest('[data-swdel]') : null;
+  if (!b) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const ent = b.closest('.ent');
+  if (ent) cswClose(ent);
+  deleteEntryByKey(Number(b.dataset.delday), b.dataset.delkey);
+}, true);
 
 /* ---------- events ---------- */
 /* 🏷️ 역할 배지 → 작은 선택 팝오버 (점심·저녁·카페 … 한 번 눌러 바로 변경) */
