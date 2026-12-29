@@ -1733,7 +1733,7 @@ function afterMapRender() {
   });
   drawMapLayers();
   if (UI.mapMode === 'route' && !v) {
-    var pts = routePoints(UI.day).map(function (x) { return x.ll; }).concat([HOTEL]);
+    var pts = routePoints(UI.day).map(function (x) { return x.ll; });
     if (pts.length > 1) {
       var bb = L.latLngBounds(pts);
       map.fitBounds(bb, { padding: [34, 34], maxZoom: 14 });
