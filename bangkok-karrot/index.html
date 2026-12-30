@@ -811,7 +811,7 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
   font-size:15px;line-height:1.4;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased;width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y;min-height:100vh;min-height:100dvh;}
 /* ===== v12.21 (2026-12-30) #69998 — 화면 틀 고정: 핀치 줌 금지(viewport maximum-scale=1·user-scalable=no) + html/body 가로 clip·overscroll-behavior-x:none·touch-action:pan-y(세로만) =====
    가로 스크롤이 꼭 필요한 영역(필터 칩 · 일차 탭 · 사진 갤러리 · 끼워넣기 카테고리 칩)은 개별 pan-x pan-y 유지 — 터치 가로 스크롤·카드 왼쪽 스와이프는 그대로 동작 */
-#view .todaylist, #view .slotlbl, #view .dayhead, #view .rhead2, #view .topacts, #view .btsrow, #view .taddrow, #view .whereto, #view .row, #view .shead, #view .secthd, #view .mapcount { touch-action:pan-y; }
+#view .todaylist, #view .daybanner, #view .slotlbl, #view .dayhead, #view .rhead2, #view .topacts, #view .btsrow, #view .taddrow, #view .whereto, #view .row, #view .shead, #view .secthd, #view .mapcount { touch-action:pan-y; }
 .chips, .pills, .daybar, .gal, .ins-cats, .insccats, .trcats, .hoods, #pills, .gsrch { touch-action:pan-x pan-y; -webkit-overflow-scrolling:touch; }
 button{font-family:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit}
 a{color:inherit;text-decoration:none}
@@ -2452,6 +2452,16 @@ html[data-theme="light"] .trgeo .tg-arr{color:#C8507A}
 .gm-ck{flex:none;font-size:15px;font-weight:900;color:var(--accent);line-height:1}
 .gm-arr{flex:none;font-size:19px;font-weight:800;line-height:1;color:#E06D93}
 html[data-theme="light"] .gm-arr{color:#C8507A}
+
+/* ===== v12.29 (2026-12-30) — 일차 탭 접기/펼치기: 1줄 요약 배너([N일차] 로즈 핑크 채움 pill + 그날 지역명 + ▾/▴) · 기본 접힘(localStorage karrot_daytabs_open='1' 일 때만 펼침) · 기존 .daybar 는 펼침 시에만 노출 ===== */
+.daybanner{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;margin:0;padding:2px 16px 8px;background:transparent;border:0;color:var(--text);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.daybanner:active .dbreg{opacity:.72}
+.daybanner .dbpill{flex:none;display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;border-radius:999px;background:#E06D93;color:#fff;font-size:12.5px;font-weight:800;line-height:1.25;letter-spacing:-0.01em;white-space:nowrap}
+.daybanner .dbreg{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:800;letter-spacing:-0.02em;line-height:1.3;color:var(--text)}
+.daybanner .dbarr{flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;color:#E989AA;transition:transform .18s ease}
+.daybanner .dbarr svg{display:block;width:16px;height:16px}
+.daybanner[aria-expanded="true"] .dbarr{transform:rotate(180deg)}
+html[data-theme="light"] .daybanner .dbarr{color:#C94E78}
 </style>
 </head>
 <body>
@@ -4899,8 +4909,23 @@ function toggleSlotPick(day, sk, key) {
   entriesOf(d).forEach(function (e) { if (e.k === key) nm = e.o.name || ''; });
   toast(on ? ('확정 해제 · ' + nm) : ('확정 · ' + nm));
 }
+/* ===== v12.29 (2026-12-30) — 일차 탭 접기/펼치기 상태: 기본 접힘 · localStorage karrot_daytabs_open='1' 이면 펼침 ===== */
+var DAYTABS = { open: false };
+try { DAYTABS.open = localStorage.getItem('karrot_daytabs_open') === '1'; } catch (e) {}
+function saveDayTabs() { try { if (DAYTABS.open) localStorage.setItem('karrot_daytabs_open', '1'); else localStorage.removeItem('karrot_daytabs_open'); } catch (e) {} }
+var DB_ARR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg>';
+/* v12.29 — 1줄 요약 배너: [N일차] 로즈 핑크 채움 pill + 그날 지역명(dayTitle 그대로) + ▾/▴ · 탭 → 아래 1~7일차 .daybar 펼침/접힘 */
+function dayBannerHTML(d) {
+  var open = !!DAYTABS.open;
+  var reg = dayTitle(d);
+  return '<button type="button" class="daybanner" data-act="daytabs" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="daybar" aria-label="' + esc(d.n + '일차 ' + reg + ' · 일차 탭 ' + (open ? '접기' : '펼치기')) + '">' +
+    '<span class="dbpill">' + d.n + '일차</span>' +
+    '<span class="dbreg">' + esc(reg) + '</span>' +
+    '<span class="dbarr" aria-hidden="true">' + DB_ARR_SVG + '</span>' +
+    '</button>';
+}
 function dayBarHTML(d) {
-  var h = '<div class="daybar" aria-label="일차 선택">';
+  var h = '<div class="daybar" id="daybar" aria-label="일차 선택">';
   DAYS.forEach(function (dd) {
     h += '<button type="button" class="dpill' + (dd.n === d.n ? ' on' : '') + '" data-act="day" data-day="' + dd.n + '" aria-pressed="' + (dd.n === d.n) + '">' +
       (dd.n === todayDay() ? '<i class="tdot"></i>' : '') + '<b>' + dd.n + '일차</b><span>' + esc(dd.date) + '</span></button>';
@@ -4976,7 +5001,7 @@ function tColHTML(tMain, endStr) {
 function schedHTML() {
   var day = UI.day;
   var d = DAYBY[day]; if (!d) d = DAYBY[1];
-  var h = dayBarHTML(d);
+  var h = DAYTABS.open ? dayBarHTML(d) : '';   /* v12.29 — 일차 탭 접힘 기본(미사용 sched 경로도 동일 규칙) */
   /* v9: 일정 탭 초슬림 유지 — 카드 사이 28px 이동 줄(이전 일정 기준 거리 + Grab 호출 + 끼워넣기),
      카드 메타의 '내 위치 기준 거리'는 제거(이동 줄이 이전 일정→다음 일정 거리를 표시 · 1번 카드는 내 위치(통로) 기준) */
   var built = buildDaySlots(d);
@@ -5120,9 +5145,10 @@ function todayHTML() {
   var pk = todayPicks(d);
   var isToday = d.n === todayDay();
   /* v12.26 #71865 — 상단 [📍 주변]·[＋ 내 위치]·중간 BTS 바 제거 → 제목 행 오른쪽 [🗺️ 동선] pill 하나만 (세로 공간 확보) */
-  var h = '<div class="rhead2 todayhd"><h2>오늘의 일정</h2><span class="rsub2">' + d.n + '일차' + (isToday ? ' · 오늘' : '') + ' · ' + pk.list.length + '곳</span>' + todayTopBarHTML(d) + '</div>';
-  h += dayBarHTML(d);
-  h += '<div class="dayhead"><h2>' + esc(dayTitle(d)) + '</h2><span class="dsum dm">' + pk.list.length + '곳</span></div>';
+  /* v12.29 — 상단 부제 `5일차 · 오늘 · 11곳` → `12/30(수) · 11곳`(일차 중복 0 · 날짜·곳수 유지) · 일차 탭은 1줄 요약 배너(기본 접힘) · 펼침 시에만 .daybar · 지역명 큰 제목 줄은 배너로 통합 */
+  var h = '<div class="rhead2 todayhd"><h2>오늘의 일정</h2><span class="rsub2">' + esc(d.date) + ' · ' + pk.list.length + '곳</span>' + todayTopBarHTML(d) + '</div>';
+  h += dayBannerHTML(d);
+  if (DAYTABS.open) h += dayBarHTML(d);
   h += '<div class="tl todaylist" role="list">';
   var prevE = null, prevBlk = null;
   pk.list.forEach(function (x) {
@@ -10168,7 +10194,8 @@ document.addEventListener('click', function (ev) {
   if (act === 'cat') { UI.cat = el.getAttribute('data-cat'); UI.q = ''; if (UI.searchOpen) { var qi = document.getElementById('qIn'); if (qi) qi.value = ''; } saveUI(); renderPills(); renderView(); scrollTop0(); return; }
   if (act === 'ex') { var x = el.getAttribute('data-ex'); if (x === 'amazon') UI.exAmazon = !UI.exAmazon; else UI.exMall = !UI.exMall; saveUI(); renderPills(); renderView(); return; }
   if (act === 'openonly') { UI.openOnly = !UI.openOnly; saveUI(); renderPills(); renderView(); return; }
-  if (act === 'day') { UI.day = Number(el.getAttribute('data-day')) || 1; saveUI(); renderAll(); scrollTopSoon(); return; }
+  if (act === 'daytabs') { DAYTABS.open = !DAYTABS.open; saveDayTabs(); renderView(); return; }   /* v12.29 — 1줄 배너 탭 → 일차 탭 펼침/접힘 */
+  if (act === 'day') { UI.day = Number(el.getAttribute('data-day')) || 1; DAYTABS.open = false; saveDayTabs(); saveUI(); renderAll(); scrollTopSoon(); return; }   /* v12.29 — 일차 선택 → 즉시 전환 + 자동 접힘 */
   if (act === 'baysel') { var b = el.getAttribute('data-bay'); var i = UI.zones.indexOf(b); if (i >= 0) UI.zones.splice(i, 1); else UI.zones.push(b); saveUI(); renderHeader(); renderView(); renderPills(); if (sheetEl.classList.contains('on') && sheetBody.querySelector('.ammap')) { if (AREA.mode === 'picker') { AREA.bay = b; renderAreaSheet(); } } return; }
   if (act === 'vibesel') { var vb = el.getAttribute('data-vibe'); var j = UI.vibes.indexOf(vb); if (j >= 0) UI.vibes.splice(j, 1); else UI.vibes.push(vb); saveUI(); renderView(); return; }
   if (act === 'row') { openDetail(k); return; }
