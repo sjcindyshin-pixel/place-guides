@@ -8112,8 +8112,8 @@ function trRoute(ca, cb) {
   var r = cands[0]; if (!r) return null;
   var mins = 0, w = [3, 3, 4], ps = [2, 2, 4];
   for (k = 0; k < r.parts.length; k++) { var pt = r.parts[k]; if (pt.stops > 0) mins += w[pt.sys] + pt.stops * ps[pt.sys]; }
-  /* v12.16 #67644 — 환승 1회당 +7분 (실제 Asok↔Sukhumvit 도보·승강장 이동·대기 포함 → Google Maps 실경로에 가깝게) */
-  mins += r.xfers.length * 7;
+  /* v12.16.1 #67866 — 서로 다른 운영사 환승(BTS↔MRT 등) 1회당 +12분: 밴딩 머신·티켓 재구매 10~15분(중간값) + 승강장 이동 반영 */
+  mins += r.xfers.length * 12;
   r.mins = Math.max(1, Math.round(mins));
   return r;
 }
@@ -8282,7 +8282,7 @@ function trFootHTML() {
   if (r.xfers.length) {
     var xf = [];
     for (var x = 0; x < r.xfers.length; x++) xf.push(esc(trName(TR_ST[r.xfers[x][0]][0])) + ' ↔ ' + esc(trName(TR_ST[r.xfers[x][1]][0])));
-    meta += ' · 환승 ' + xf.join(' · ');
+    meta += ' · 환승 ' + xf.join(' · ') + ' · ' + brXferTicketTxt(r);
   }
   var url = trDirURL(a, b);
   var h = '<div class="trrs"><div class="trr1"><div class="trr-total"><span class="trr-k">총 요금</span><b>฿' + fmtN(r.total) + '</b><span class="trr-won">(' + won + ')</span></div>' +
@@ -8397,6 +8397,8 @@ function brStObj(code) {
   var st = TR_ST[i];
   return { code: code, i: i, en: st[3], ko: st[4] || '', ll: [st[5], st[6]], sys: st[2] };
 }
+/* v12.16.1 #67866 — 환승 페널티 라벨 (BTS↔MRT 등 티켓 새로 사는 환승 1회 약 12분) */
+function brXferTicketTxt(r) { return '환승·티켓 약 ' + (12 * r.xfers.length) + '분'; }
 function brXfText(r) {
   var xf = [];
   for (var x = 0; x < r.xfers.length; x++) xf.push(trName(TR_ST[r.xfers[x][0]][0]) + ' ↔ ' + trName(TR_ST[r.xfers[x][1]][0]));
@@ -8652,7 +8654,7 @@ function trRouteBodyHTML() {
         h += '<div class="brcard brfeat" data-brcard="1" data-brk="combo" data-ast="' + esc(t.a.code) + '" data-bst="' + esc(t.b.code) + '" data-legam="' + t.am + '" data-legbm="' + t.bm + '">' +
           '<div class="brhead">' + badge + '<span class="brttl">Grab + 🚇 전철</span></div>' +
           legA +
-          '<div class="brleg"><span class="bric" aria-hidden="true">🚇</span><span class="brt"><b>' + esc(t.a.en) + '</b>→<b>' + esc(t.b.en) + '</b> ' + r.mins + '분 <em>฿' + fmtN(r.total) + '</em> <small>· ' + r.stops + '정거장' + (xf ? ' · 환승 ' + esc(xf) : '') + '</small></span></div>' +
+          '<div class="brleg"><span class="bric" aria-hidden="true">🚇</span><span class="brt"><b>' + esc(t.a.en) + '</b>→<b>' + esc(t.b.en) + '</b> ' + r.mins + '분 <em>฿' + fmtN(r.total) + '</em> <small>· ' + r.stops + '정거장' + (xf ? ' · 환승 ' + esc(xf) + ' · ' + brXferTicketTxt(r) : '') + '</small></span></div>' +
           legB +
           '<div class="brtotal">' + brSumHTML(comboMin, t.totalFare, '', liveC) + '</div>' +
           '</div>';
@@ -8661,7 +8663,7 @@ function trRouteBodyHTML() {
           (aW ? '<span class="bralt-wk" data-legwalk="a">🚶 출발→역 ' + cm1 + '분</span>' : '<a class="brgrab" href="' + esc(brGrabA(c, t.a)) + '" target="_blank" rel="noopener" data-brgrab="a" aria-label="' + esc(t.a.en + '역까지 Grab') + '">출발→역' + GRAB_WM_SVG + '</a>') +
           (bW ? '<span class="bralt-wk" data-legwalk="b">🚶 역→도착 ' + cm3 + '분</span>' : '<a class="brgrab" href="' + esc(brGrabB(c, t.b)) + '" target="_blank" rel="noopener" data-brgrab="b" aria-label="도착지까지 Grab">역→도착' + GRAB_WM_SVG + '</a>') +
           '</span>';
-        h += '<div class="bralt" data-brcombo="1" data-brk="combo" data-legam="' + t.am + '" data-legbm="' + t.bm + '"><div class="bralt-l"><b>Grab + 🚇 전철</b>' + brSumHTML(comboMin, t.totalFare, '', liveC) + '<div class="brdet">' + esc(t.a.en) + ' → ' + esc(t.b.en) + ' · ' + r.stops + '정거장</div></div>' +
+        h += '<div class="bralt" data-brcombo="1" data-brk="combo" data-legam="' + t.am + '" data-legbm="' + t.bm + '"><div class="bralt-l"><b>Grab + 🚇 전철</b>' + brSumHTML(comboMin, t.totalFare, '', liveC) + '<div class="brdet">' + esc(t.a.en) + ' → ' + esc(t.b.en) + ' · ' + r.stops + '정거장' + (r.xfers.length ? ' · ' + brXferTicketTxt(r) : '') + '</div></div>' +
           btnsC + '</div>';
       }
     } else if (o.k === 'direct') {
