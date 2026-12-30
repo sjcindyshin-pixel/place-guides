@@ -2156,6 +2156,16 @@ html[data-palette="pink"][data-theme="light"]{--star:#B26A00}
 .brtraf.light{background:#DCF8E4;color:#008A3C}
 .brtraf.mod{background:#FEF3C7;color:#B45309}
 .brtraf.heavy{background:#FEE2E2;color:#C2410C}
+/* v12.16 #67692 — 전철+도보 / 🚶 도보 직행 카드 `[G 지도 길찾기 ↗]` · `[G 도보 길찾기 ↗]` (Grab 직행 [G 실시간 교통 ↗]과 동일한 강조색 + 흰 원 4색 G) */
+.brtotal.brtr-hasbtn{flex-wrap:wrap;align-items:center;row-gap:6px}
+.brtotal.brtr-hasbtn .brsum{flex:1 1 auto;min-width:0}
+.brgrab.brgmap-row{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 11px;margin-left:auto;border-radius:10px;background:var(--accent);color:var(--accent-text);border:1px solid transparent;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;text-decoration:none}
+.brgrab.brgmap-row .ggb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#fff}
+.brgrab.brgmap-row .ggb svg{display:block;width:13px;height:13px}
+.brgrab.brgmap-row:active{filter:brightness(1.08)}
+.bralt[data-brk="walk"],.bralt[data-brk="walkdir"]{flex-wrap:wrap;row-gap:6px}
+/* v12.16 #67710 — Grab + 전철 한쪽 끝이 자동 도보일 때 대체 라벨 */
+.bralt-wk{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 7px;border-radius:9px;background:var(--chip);color:var(--text2);font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;box-sizing:border-box}
 .vmini.has.mix{white-space:normal;word-break:keep-all;overflow-wrap:normal;height:auto;min-height:28px;max-width:88px;padding:4px 8px;border-radius:14px;line-height:1.12;text-align:center;font-size:11.5px}
 </style>
 </head>
@@ -8102,7 +8112,8 @@ function trRoute(ca, cb) {
   var r = cands[0]; if (!r) return null;
   var mins = 0, w = [3, 3, 4], ps = [2, 2, 4];
   for (k = 0; k < r.parts.length; k++) { var pt = r.parts[k]; if (pt.stops > 0) mins += w[pt.sys] + pt.stops * ps[pt.sys]; }
-  mins += r.xfers.length * 5;
+  /* v12.16 #67644 — 환승 1회당 +7분 (실제 Asok↔Sukhumvit 도보·승강장 이동·대기 포함 → Google Maps 실경로에 가깝게) */
+  mins += r.xfers.length * 7;
   r.mins = Math.max(1, Math.round(mins));
   return r;
 }
@@ -8368,7 +8379,10 @@ function brFareBand(m) {
   return [lo, hi];
 }
 function brBikeFare(km) { var m = bikeMinByKm(km); var b = brFareBand(m); return Math.round(((b[0] + b[1]) / 2) / 5) * 5; }
-function brWalkMin(km) { return Math.max(1, Math.round(km * 1000 / 75)); }
+function trWalkMin(km) { return Math.max(1, Math.round(km * 1000 / 75)); }
+function brWalkMin(km) { return trWalkMin(km); }
+/* v12.16 #67644 — 출발→도착 직선거리 ≤ 1.5km 면 🚶 도보 직행 후보 (약 N분 · 무료). ≤ 0.6km(약 8분 이하)는 시트에서 무조건 1순위 [추천] */
+var BR_WALKDIR_MAX = 1.5, BR_WALKDIR_FORCE = 0.6;
 function brCandStations(ll) {
   var arr = [];
   for (var i = 0; i < TR_ST.length; i++) {
@@ -8388,6 +8402,9 @@ function brXfText(r) {
   for (var x = 0; x < r.xfers.length; x++) xf.push(trName(TR_ST[r.xfers[x][0]][0]) + ' ↔ ' + trName(TR_ST[r.xfers[x][1]][0]));
   return xf.join(' · ');
 }
+/* v12.16 #67710 — Grab + 전철 조합의 양 끝 구간(출발→역 · 역→도착) 자동 선택:
+   km ≤ 0.35 (도보 ≤ 5분) 또는 도보 시간 ≤ Grab 시간이면 `🚶 도보 N분 · 무료` (Grab 요금 0 · route_live 자동차 호출 생략) */
+function brLegIsWalk(km) { return (km <= 0.35) || (trWalkMin(km) <= bikeMinByKm(km)); }
 function brBestCalc(aLL, bLL) {
   trBuild();
   if (!aLL || !bLL) return null;
@@ -8402,10 +8419,13 @@ function brBestCalc(aLL, bLL) {
     var ca = CA[x].code, cb = CB[y].code;
     if (ca === cb) continue;
     var r = trRoute(ca, cb); if (!r) continue;
-    var m1 = bikeMinByKm(CA[x].d), m3 = bikeMinByKm(CB[y].d);
-    var x1 = brBikeFare(CA[x].d), x3 = brBikeFare(CB[y].d);
+    var ka = CA[x].d, kb = CB[y].d;
+    var aw = brLegIsWalk(ka), bw = brLegIsWalk(kb);
+    var m1 = aw ? trWalkMin(ka) : bikeMinByKm(ka), m3 = bw ? trWalkMin(kb) : bikeMinByKm(kb);
+    var x1 = aw ? 0 : brBikeFare(ka), x3 = bw ? 0 : brBikeFare(kb);
     var sa = brStObj(ca), sb = brStObj(cb);
-    var o = { a: sa, b: sb, route: r, m1: m1, m3: m3, x1: x1, x3: x3, w1: brWalkMin(CA[x].d), w3: brWalkMin(CB[y].d),
+    /* am/bm: 'walk' | 'grab' — 이 구간은 Grab 요금 없음 · route_live pairs 요청에서도 제외 */
+    var o = { a: sa, b: sb, route: r, ka: ka, kb: kb, am: aw ? 'walk' : 'grab', bm: bw ? 'walk' : 'grab', m1: m1, m3: m3, x1: x1, x3: x3, w1: brWalkMin(ka), w3: brWalkMin(kb),
       totalMin: m1 + r.mins + m3, totalFare: r.total + x1 + x3, ai: CA[x].i, bi: CB[y].i };
     cands.push(o);
     wcands.push({ a: sa, b: sb, route: r, w1: o.w1, w3: o.w3, totalMin: o.w1 + r.mins + o.w3, fare: r.total, ai: o.ai, bi: o.bi });
@@ -8413,7 +8433,8 @@ function brBestCalc(aLL, bLL) {
   cands.sort(function (p, q) { return (p.totalMin - q.totalMin) || (p.totalFare - q.totalFare) || (p.route.stops - q.route.stops) || (p.ai - q.ai) || (p.bi - q.bi); });
   wcands.sort(function (p, q) { return (p.totalMin - q.totalMin) || (p.fare - q.fare) || (p.route.stops - q.route.stops) || (p.ai - q.ai) || (p.bi - q.bi); });
   var km0 = hav(A, B);
-  var out = { aLL: A, bLL: B, trip: cands[0] || null, walk: wcands[0] || null, direct: { km: km0, min: bikeMinByKm(km0), fare: brBikeFare(km0) } };
+  var walkdir = (km0 <= BR_WALKDIR_MAX) ? { km: km0, min: trWalkMin(km0), m: Math.round(km0 * 1000) } : null;
+  var out = { aLL: A, bLL: B, trip: cands[0] || null, walk: wcands[0] || null, direct: { km: km0, min: bikeMinByKm(km0), fare: brBikeFare(km0) }, walkdir: walkdir };
   BR_CACHE[ck] = out;
   return out;
 }
@@ -8422,11 +8443,21 @@ function trGoBtnHTML(d, prevE, curE) {
   if (!prevE || !curE) return '';
   var aLL = entryLL(prevE), bLL = entryLL(curE);
   if (!aLL || !bLL) return '';
-  if (hav(aLL, bLL) < 0.05) return '';
+  /* v12.16 #67644 — 50m 미만도 `최적 교통 확인` 유지(예: CJ ELAND → Schnitzel's 23m → 시트에서 🚶 도보 직행 약 1분 · 무료 [추천]). 같은 좌표(5m 미만)만 숨김 */
+  if (hav(aLL, bLL) < 0.005) return '';
   var b = brBestCalc(aLL, bLL);
-  if (!b || (!b.trip && !b.direct)) return '';
+  if (!b || (!b.trip && !b.direct && !b.walkdir)) return '';
   /* #66545/#66559 — [BTS/MRT] + [Grab] → `🛵 최적 교통` 칩 1개 (탭 → 최단 루트·요금 시트 · 거리 km 는 이동 줄 텍스트에 유지) */
   return '<button type="button" class="trgo trgo-opt" data-act="trgo" data-day="' + d.n + '" data-prev="' + esc(prevE.k) + '" data-k="' + esc(curE.k) + '" aria-label="' + esc('최적 교통 확인 · 최단 루트·요금 보기 · ' + ((prevE.o && prevE.o.name) || '') + ' → ' + ((curE.o && curE.o.name) || '')) + '">최적 교통 확인</button>';
+}
+/* v12.16 #67692 — 전철+도보 / 🚶 도보 직행 카드 원클릭 Google Maps 길찾기
+   (Grab 직행 `[G 실시간 교통 ↗]`과 동일 스타일: 강조색 알약 + 흰 원 4색 G · 새 탭 noopener) */
+function brGmapURL(c, mode) {
+  return 'https://www.google.com/maps/dir/?api=1&origin=' + Number(c.aLL[0]).toFixed(6) + ',' + Number(c.aLL[1]).toFixed(6) +
+    '&destination=' + Number(c.bLL[0]).toFixed(6) + ',' + Number(c.bLL[1]).toFixed(6) + '&travelmode=' + mode;
+}
+function brGmapBtn(c, mode, label) {
+  return '<a class="brgrab brgmap-row" href="' + esc(brGmapURL(c, mode)) + '" target="_blank" rel="noopener" data-brgmap="' + mode + '" aria-label="' + esc(c.bName + '까지 구글 지도 ' + (mode === 'walking' ? '도보' : '대중교통') + ' 길찾기') + '"><span class="ggb" aria-hidden="true">' + G_GICON + '</span>' + label + '</a>';
 }
 function brDriveURL(c) {
   return 'https://www.google.com/maps/dir/?api=1&origin=' + Number(c.aLL[0]).toFixed(6) + ',' + Number(c.aLL[1]).toFixed(6) +
@@ -8451,6 +8482,10 @@ function brSumHTML(min, fare, prefix, live) {
   return '<div class="brsum"><span class="bs-t">약 <b>' + min + '분</b> · <em>' + (prefix || '') + '฿' + fmtN(fare) + '</em></span> <small>(' + fmtWon(fare) + ')</small></div>';
 }
 /* v12.15 #66888/#66925 — Grab 직행 버튼 줄: 왼쪽 연두색 [Grab] | 오른쪽 [G 실시간 교통 ↗](구글 지도 driving · 새 창) */
+/* v12.16 #67644 — 🚶 도보 직행 합계: `약 N분 · 무료` (요금·원화 없음) */
+function brWalkSumHTML(min) {
+  return '<div class="brsum" data-brwalkfree="1"><span class="bs-t">약 <b>' + min + '분</b> · <em>무료</em></span></div>';
+}
 function brDirectBtnsHTML(c) {
   return '<div class="brbtnrow">' +
     '<a class="brgrab brgrab-full" href="' + esc(brGrabDirect(c)) + '" target="_blank" rel="noopener" data-brgrab="direct" aria-label="' + esc(c.bName + '까지 Grab') + '">' + GRAB_WM_SVG + '</a>' +
@@ -8498,9 +8533,34 @@ function routeLiveKick() {
       if (TR.ctx && rlCtxKey(TR.ctx.aLL, TR.ctx.bLL) === ck && TR.view === 'route') routeLiveApply();
     }).catch(function () { RL_BUSY[dk] = 0; });
   }
-  /* ② Grab + 전철 — 앞뒤 두 Grab 구간 pairs */
+  /* ② Grab + 전철 — Grab으로 선택된 구간만 요청 (#67710: 20m 도보 구간에 자동차 DRIVE 호출 금지) */
   var trip = b.trip;
-  if (trip && trip.a && trip.a.ll && trip.b && trip.b.ll) {
+  var gA = !!(trip && trip.am !== 'walk'), gB = !!(trip && trip.bm !== 'walk');
+  if (trip && trip.a && trip.a.ll && trip.b && trip.b.ll && (!gA && !gB)) {
+    /* 양 끝 모두 도보 → 자동차 실시간 호출 0 (도보 구간은 실시간 대상 아님) */
+  } else if (trip && trip.a && trip.a.ll && trip.b && trip.b.ll && (gA !== gB)) {
+    /* 한쪽 끝만 Grab → 그 구간만 단일 route_live (기본 DRIVE) */
+    var gFrom = gA ? c.aLL : trip.b.ll, gTo = gA ? trip.a.ll : c.bLL;
+    var otherM = gA ? trip.m3 : trip.m1;
+    var ck1 = 'C1|' + (gA ? 'A|' : 'B|') + rlPt(gFrom) + '>' + rlPt(gTo) + '|' + otherM;
+    var ch1 = rlCacheGet(ck1);
+    if (ch1) { cur.combo = ch1; cached = true; }
+    else if (!RL_BUSY[ck1]) {
+      RL_BUSY[ck1] = 1;
+      var u1 = SPLIT_API + '?action=route_live&olat=' + Number(gFrom[0]).toFixed(6) + '&olng=' + Number(gFrom[1]).toFixed(6) + '&dlat=' + Number(gTo[0]).toFixed(6) + '&dlng=' + Number(gTo[1]).toFixed(6);
+      fetch(u1, { cache: 'no-store', redirect: 'follow' }).then(function (r) { return r.text(); }).then(function (t) {
+        RL_BUSY[ck1] = 0;
+        var d = null; try { d = JSON.parse(String(t || '').trim()); } catch (e) {}
+        if (!d || d.ok !== true || !(Number(d.duration_min) > 0)) return;
+        var dur = Math.round(Number(d.duration_min)), dl1 = Math.max(0, Math.round(Number(d.delay_min) || 0));
+        var v1 = gA ? { m1: dur, m2: trip.m3, delay_min: dl1, traffic: String(d.traffic || rlTrafficOf(dl1)) } : { m1: trip.m1, m2: dur, delay_min: dl1, traffic: String(d.traffic || rlTrafficOf(dl1)) };
+        rlCacheSet(ck1, v1);
+        if (TR.live !== cur) return;
+        cur.combo = v1;
+        if (TR.ctx && rlCtxKey(TR.ctx.aLL, TR.ctx.bLL) === ck && TR.view === 'route') routeLiveApply();
+      }).catch(function () { RL_BUSY[ck1] = 0; });
+    }
+  } else if (trip && trip.a && trip.a.ll && trip.b && trip.b.ll) {
     var ck2 = 'C|' + rlPt(c.aLL) + '>' + rlPt(trip.a.ll) + '|' + rlPt(trip.b.ll) + '>' + rlPt(c.bLL);
     var ch = rlCacheGet(ck2);
     if (ch) { cur.combo = ch; cached = true; }
@@ -8544,10 +8604,16 @@ function trRouteBodyHTML() {
   var comboMin = b.trip ? (lvC ? (lvC.m1 + b.trip.route.mins + lvC.m2) : b.trip.totalMin) : null;
   /* 🚀 #66545 · v12.16 — Grab 직행 · Grab + 전철 · 전철 + 도보: 실시간 응답 전엔 추정치, 도착 후엔 실제 실시간 소요시간 기준 오름차순(동률이면 저비용) */
   var opts = [];
-  if (b.trip) opts.push({ k: 'combo', min: comboMin, fare: b.trip.totalFare });
+  if (b.walkdir) opts.push({ k: 'walkdir', min: b.walkdir.min, fare: 0 });
+  /* #67710 — Grab+전철 조합의 양 끝이 모두 자동 도보(무료)면 `전철 + 도보`와 같은 경로이므로 조합 카드는 생략 (중복 0) */
+  if (b.trip && !(b.trip.am === 'walk' && b.trip.bm === 'walk')) opts.push({ k: 'combo', min: comboMin, fare: b.trip.totalFare });
   if (b.direct) opts.push({ k: 'direct', min: lvD ? lvD.duration_min : b.direct.min, fare: b.direct.fare });
   if (b.walk) opts.push({ k: 'walk', min: b.walk.totalMin, fare: b.walk.fare });
   opts.sort(function (p, q) { return (p.min - q.min) || (p.fare - q.fare); });
+  /* #67644 — 0.6km 이하(도보 약 8분 이내)는 Grab 배차·환승보다 무조건 빠르므로 🚶 도보 직행을 1순위 [추천] · ⚡ 최단으로 고정 */
+  if (b.walkdir && b.walkdir.km <= BR_WALKDIR_FORCE) {
+    for (var wk = 0; wk < opts.length; wk++) { if (opts[wk].k === 'walkdir') { if (wk > 0) opts.unshift(opts.splice(wk, 1)[0]); break; } }
+  }
   TR.brOrder = opts.map(function (o) { return o.k; });
   TR.brBestK = opts.length ? opts[0].k : '';
   TR.brLiveK = (lvD || lvC) ? TR.brOrder.slice() : null;
@@ -8558,24 +8624,45 @@ function trRouteBodyHTML() {
     '<div class="trpin to"><span class="trp-k"><i></i>도착</span><span class="trp-v">' + esc(c.bName) + '</span></div></div>';
   opts.forEach(function (o, idx) {
     var feat = idx === 0, badge = feat ? '<span class="brreco" data-brreco="1">추천</span><span class="brbadge" data-brbadge="' + o.k + '">⚡ 최단</span>' : '';
-    if (o.k === 'combo') {
+    if (o.k === 'walkdir') {
+      var wd = b.walkdir;
+      var wmtxt = wd.km < 1 ? ('약 ' + Math.max(10, Math.round(wd.km * 1000 / 10) * 10) + 'm') : (wd.km.toFixed(1) + 'km');
+      if (feat) {
+        h += '<div class="brcard brfeat" data-brwalkdir="1" data-brk="walkdir">' +
+          '<div class="brhead">' + badge + '<span class="brttl">🚶 도보 직행</span></div>' +
+          '<div class="brleg"><span class="bric" aria-hidden="true">🚶</span><span class="brt">' + esc(c.bName) + '까지 ' + wmtxt + ' · 도보 ' + wd.min + '분 <em>무료</em></span></div>' +
+          '<div class="brtotal brtr-hasbtn">' + brWalkSumHTML(wd.min) + brGmapBtn(c, 'walking', '도보 길찾기 ↗') + '</div></div>';
+      } else {
+        h += '<div class="bralt" data-brwalkdir="1" data-brk="walkdir"><div class="bralt-l"><b>🚶 도보 직행</b>' + brWalkSumHTML(wd.min) + '<div class="brdet">' + wmtxt + ' · 도보 ' + wd.min + '분 · 무료</div></div>' + brGmapBtn(c, 'walking', '도보 길찾기 ↗') + '</div>';
+      }
+    } else if (o.k === 'combo') {
       var t = b.trip, r = t.route, xf = brXfText(r);
+      var aW = (t.am === 'walk'), bW = (t.bm === 'walk');
       var cm1 = lvC ? lvC.m1 : t.m1, cm3 = lvC ? lvC.m2 : t.m3;
       var liveC = lvC ? { min: comboMin, traffic: lvC.traffic, delay: lvC.delay_min } : null;
+      var legA = aW
+        ? '<div class="brleg" data-legwalk="a"><span class="bric" aria-hidden="true">🚶</span><span class="brt">출발→<b>' + esc(t.a.en) + '</b> ' + cm1 + '분 도보 <em>무료</em></span></div>'
+        : '<div class="brleg" data-leggrab="a"><span class="bric" aria-hidden="true">🛵</span><span class="brt">출발→<b>' + esc(t.a.en) + '</b> ' + cm1 + '분 <em>~฿' + fmtN(t.x1) + '</em></span>' +
+          '<a class="brgrab" href="' + esc(brGrabA(c, t.a)) + '" target="_blank" rel="noopener" data-brgrab="a" aria-label="' + esc(t.a.en + '역까지 Grab') + '">' + GRAB_WM_SVG + '</a></div>';
+      var legB = bW
+        ? '<div class="brleg" data-legwalk="b"><span class="bric" aria-hidden="true">🚶</span><span class="brt"><b>' + esc(t.b.en) + '</b>→도착 ' + cm3 + '분 도보 <em>무료</em></span></div>'
+        : '<div class="brleg" data-leggrab="b"><span class="bric" aria-hidden="true">🛵</span><span class="brt"><b>' + esc(t.b.en) + '</b>→도착 ' + cm3 + '분 <em>~฿' + fmtN(t.x3) + '</em></span>' +
+          '<a class="brgrab" href="' + esc(brGrabB(c, t.b)) + '" target="_blank" rel="noopener" data-brgrab="b" aria-label="도착지까지 Grab">' + GRAB_WM_SVG + '</a></div>';
       if (feat) {
-        h += '<div class="brcard brfeat" data-brcard="1" data-brk="combo" data-ast="' + esc(t.a.code) + '" data-bst="' + esc(t.b.code) + '">' +
+        h += '<div class="brcard brfeat" data-brcard="1" data-brk="combo" data-ast="' + esc(t.a.code) + '" data-bst="' + esc(t.b.code) + '" data-legam="' + t.am + '" data-legbm="' + t.bm + '">' +
           '<div class="brhead">' + badge + '<span class="brttl">Grab + 🚇 전철</span></div>' +
-          '<div class="brleg"><span class="bric" aria-hidden="true">🛵</span><span class="brt">출발→<b>' + esc(t.a.en) + '</b> ' + cm1 + '분 <em>~฿' + fmtN(t.x1) + '</em></span>' +
-            '<a class="brgrab" href="' + esc(brGrabA(c, t.a)) + '" target="_blank" rel="noopener" data-brgrab="a" aria-label="' + esc(t.a.en + '역까지 Grab') + '">' + GRAB_WM_SVG + '</a></div>' +
+          legA +
           '<div class="brleg"><span class="bric" aria-hidden="true">🚇</span><span class="brt"><b>' + esc(t.a.en) + '</b>→<b>' + esc(t.b.en) + '</b> ' + r.mins + '분 <em>฿' + fmtN(r.total) + '</em> <small>· ' + r.stops + '정거장' + (xf ? ' · 환승 ' + esc(xf) : '') + '</small></span></div>' +
-          '<div class="brleg"><span class="bric" aria-hidden="true">🛵</span><span class="brt"><b>' + esc(t.b.en) + '</b>→도착 ' + cm3 + '분 <em>~฿' + fmtN(t.x3) + '</em></span>' +
-            '<a class="brgrab" href="' + esc(brGrabB(c, t.b)) + '" target="_blank" rel="noopener" data-brgrab="b" aria-label="도착지까지 Grab">' + GRAB_WM_SVG + '</a></div>' +
+          legB +
           '<div class="brtotal">' + brSumHTML(comboMin, t.totalFare, '', liveC) + '</div>' +
           '</div>';
       } else {
-        h += '<div class="bralt" data-brcombo="1" data-brk="combo"><div class="bralt-l"><b>Grab + 🚇 전철</b>' + brSumHTML(comboMin, t.totalFare, '', liveC) + '<div class="brdet">' + esc(t.a.en) + ' → ' + esc(t.b.en) + ' · ' + r.stops + '정거장</div></div>' +
-          '<span class="bralt-btns"><a class="brgrab" href="' + esc(brGrabA(c, t.a)) + '" target="_blank" rel="noopener" data-brgrab="a" aria-label="' + esc(t.a.en + '역까지 Grab') + '">출발→역' + GRAB_WM_SVG + '</a>' +
-          '<a class="brgrab" href="' + esc(brGrabB(c, t.b)) + '" target="_blank" rel="noopener" data-brgrab="b" aria-label="도착지까지 Grab">역→도착' + GRAB_WM_SVG + '</a></span></div>';
+        var btnsC = '<span class="bralt-btns">' +
+          (aW ? '<span class="bralt-wk" data-legwalk="a">🚶 출발→역 ' + cm1 + '분</span>' : '<a class="brgrab" href="' + esc(brGrabA(c, t.a)) + '" target="_blank" rel="noopener" data-brgrab="a" aria-label="' + esc(t.a.en + '역까지 Grab') + '">출발→역' + GRAB_WM_SVG + '</a>') +
+          (bW ? '<span class="bralt-wk" data-legwalk="b">🚶 역→도착 ' + cm3 + '분</span>' : '<a class="brgrab" href="' + esc(brGrabB(c, t.b)) + '" target="_blank" rel="noopener" data-brgrab="b" aria-label="도착지까지 Grab">역→도착' + GRAB_WM_SVG + '</a>') +
+          '</span>';
+        h += '<div class="bralt" data-brcombo="1" data-brk="combo" data-legam="' + t.am + '" data-legbm="' + t.bm + '"><div class="bralt-l"><b>Grab + 🚇 전철</b>' + brSumHTML(comboMin, t.totalFare, '', liveC) + '<div class="brdet">' + esc(t.a.en) + ' → ' + esc(t.b.en) + ' · ' + r.stops + '정거장</div></div>' +
+          btnsC + '</div>';
       }
     } else if (o.k === 'direct') {
       var dd = b.direct;
@@ -8596,9 +8683,9 @@ function trRouteBodyHTML() {
           '<div class="brleg"><span class="bric" aria-hidden="true">🚶</span><span class="brt">출발→<b>' + esc(w.a.en) + '</b> ' + w.w1 + '분 도보</span></div>' +
           '<div class="brleg"><span class="bric" aria-hidden="true">🚇</span><span class="brt"><b>' + esc(w.a.en) + '</b>→<b>' + esc(w.b.en) + '</b> ' + w.route.mins + '분 <em>฿' + fmtN(w.route.total) + '</em> <small>· ' + w.route.stops + '정거장</small></span></div>' +
           '<div class="brleg"><span class="bric" aria-hidden="true">🚶</span><span class="brt"><b>' + esc(w.b.en) + '</b>→도착 ' + w.w3 + '분 도보</span></div>' +
-          '<div class="brtotal">' + brSumHTML(w.totalMin, w.fare, '') + '</div></div>';
+          '<div class="brtotal brtr-hasbtn">' + brSumHTML(w.totalMin, w.fare, '') + brGmapBtn(c, 'transit', '지도 길찾기 ↗') + '</div></div>';
       } else {
-        h += '<div class="bralt" data-brwalk="1" data-brk="walk"><div class="bralt-l"><b>전철 + 도보</b>' + brSumHTML(w.totalMin, w.fare, '') + '<div class="brdet">' + w.w1 + '분 도보 → ' + esc(w.a.en) + ' → ' + esc(w.b.en) + ' → ' + w.w3 + '분 도보</div></div></div>';
+        h += '<div class="bralt" data-brwalk="1" data-brk="walk"><div class="bralt-l"><b>전철 + 도보</b>' + brSumHTML(w.totalMin, w.fare, '') + '<div class="brdet">' + w.w1 + '분 도보 → ' + esc(w.a.en) + ' → ' + esc(w.b.en) + ' → ' + w.w3 + '분 도보</div></div>' + brGmapBtn(c, 'transit', '지도 길찾기 ↗') + '</div>';
       }
     }
   });
@@ -8653,7 +8740,15 @@ function trMapSheetShow(fromC, toC) {
 function trOpen() { trMapSheetShow(); }
 function trMapView() {
   var a = null, bb = null;
-  if (TR.ctx) { var r = brBestCalc(TR.ctx.aLL, TR.ctx.bLL); if (r && r.trip) { a = r.trip.a.code; bb = r.trip.b.code; } }
+  if (TR.ctx) {
+    var r = brBestCalc(TR.ctx.aLL, TR.ctx.bLL);
+    /* v12.16 #67713 — 하단 고정 요약 바(역·요금·정거장) = 전철 기반 1순위 [추천] 카드와 일치:
+       `전철 + 도보`가 1순위면 그 역, `Grab + 전철`이면 조합 역 */
+    if (r) {
+      if (TR.brBestK === 'walk' && r.walk) { a = r.walk.a.code; bb = r.walk.b.code; }
+      else if (r.trip) { a = r.trip.a.code; bb = r.trip.b.code; }
+    }
+  }
   trMapSheetShow(a, bb);
 }
 function geoShortName(r) { return (r && (r.short || rowName(r))) || (r && r.name) || '도착'; }
@@ -9608,7 +9703,7 @@ window.KARROT = {
   openBookSheet: openBookSheet, bkHasChannels: bkHasChannels, bkMessage: bkMessage, get BOOK() { return BOOK; }, bkLineURL: bkLineURL, bkMailURL: bkMailURL, bkPhoneURL: bkPhoneURL, bkPhoneDigits: bkPhoneDigits, bkSubject: bkSubject, bkNearestHalf: bkNearestHalf, bkDateEN: bkDateEN, bkTime12: bkTime12, bkSelYMD: bkSelYMD, bkTodayYMD: bkTodayYMD, bkRefresh: bkRefresh,
   movCommit: movCommit, movStep: movStep, movToggleRow: movToggleRow, get MOV() { return MOV; }, slotMapOfDay: slotMapOfDay, slotKindOf: slotKindOf,
   rtOpen: rtOpen, rtOptCalc: rtOptCalc, rtOptGo: rtOptGo, rtOptApply: rtOptApply, rtOptCancel: rtOptCancel, rtSelect: rtSelect, rtRefresh: rtRefresh, rtReload: rtReload, get RT() { return RT; }, homeReturnHTML: homeReturnHTML, HOME_RETURN: HOME_RETURN,
-  trOpenBest: trOpenBest, trOpenFromEntry: trOpenFromEntry, trMapView: trMapView, trCtxSwap: trCtxSwap, trRouteBack: trRouteBack, brBestCalc: brBestCalc, brFareBand: brFareBand, brBikeFare: brBikeFare, brCandStations: brCandStations, trGoBtnHTML: trGoBtnHTML, trGoFromRow: trGoFromRow, routeLiveKick: routeLiveKick, routeLiveFor: routeLiveFor, get RL_CACHE() { return RL_CACHE; },
+  trOpenBest: trOpenBest, trOpenFromEntry: trOpenFromEntry, trWalkMin: trWalkMin, trMapView: trMapView, trCtxSwap: trCtxSwap, trRouteBack: trRouteBack, brBestCalc: brBestCalc, brFareBand: brFareBand, brBikeFare: brBikeFare, brCandStations: brCandStations, trGoBtnHTML: trGoBtnHTML, trGoFromRow: trGoFromRow, routeLiveKick: routeLiveKick, routeLiveFor: routeLiveFor, get RL_CACHE() { return RL_CACHE; },
   get VOTE() { return VOTE; }, voteTap: voteTap, voteLoad: voteLoad, voteWhoSet: voteWhoSet, voteSetMap: voteSetMapFromResp, voteMiniHTML: voteMiniHTML, voteBlockHTML: voteBlockHTML, D5_ALIAS_PAIRS: D5_ALIAS_PAIRS, orderKeysFor: orderKeysFor, voteMiniInner: voteMiniInner,
   TR: TR, SPLIT_RD: SPLIT_RD, splitSummary: splitSummary, trDoTranslate: trDoTranslate,
   get ST_DET() { return ST_DET; }, get ST_ADD() { return ST_ADD; }, ST_KFULL: ST_KFULL, ST_KLAB: ST_KLAB, stKind: stKind, stKrwOf: stKrwOf, stIsSettle: stIsSettle, stPlainTitle: stPlainTitle, stDayKeyOf: stDayKeyOf, stDayLabelOf: stDayLabelOf, splitLoad: splitLoad, stFetchList: stFetchList
