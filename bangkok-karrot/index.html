@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="dark" data-palette="pink">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0B0B0D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -801,14 +801,18 @@ html[data-palette="pink"][data-theme="light"]{
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);}
-html{overflow-x:clip;overflow-anchor:none;scroll-padding-top:calc(52px + var(--sat));}
+html{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y;overflow-anchor:none;scroll-padding-top:calc(52px + var(--sat));}
 /* v9.1 — 오늘의 일정 `N개 중 선택` 배지 버튼 · 일정 탭 묶음으로 이동했을 때 1.2초 로즈 핑크 하이라이트 */
 button.jgrp{border:0;font-family:inherit;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button.jgrp:active{filter:brightness(1.18)}
 .slotlbl.grp-jump{background:rgba(244,63,94,.20);box-shadow:inset 0 0 0 2px #f43f5e;transition:background .25s ease,box-shadow .25s ease}
 .sw.grp-jump .trow{background:linear-gradient(rgba(244,63,94,.16),rgba(244,63,94,.16)),var(--bg);box-shadow:inset 0 0 0 2px #f43f5e;transition:background .25s ease,box-shadow .25s ease}
 body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-  font-size:15px;line-height:1.4;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;min-height:100dvh;}
+  font-size:15px;line-height:1.4;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased;width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y;min-height:100vh;min-height:100dvh;}
+/* ===== v12.21 (2026-12-30) #69998 — 화면 틀 고정: 핀치 줌 금지(viewport maximum-scale=1·user-scalable=no) + html/body 가로 clip·overscroll-behavior-x:none·touch-action:pan-y(세로만) =====
+   가로 스크롤이 꼭 필요한 영역(필터 칩 · 일차 탭 · 사진 갤러리 · 끼워넣기 카테고리 칩)은 개별 pan-x pan-y 유지 — 터치 가로 스크롤·카드 왼쪽 스와이프는 그대로 동작 */
+#view .todaylist, #view .slotlbl, #view .dayhead, #view .rhead2, #view .topacts, #view .btsrow, #view .taddrow, #view .whereto, #view .row, #view .shead, #view .secthd, #view .mapcount { touch-action:pan-y; }
+.chips, .pills, .daybar, .gal, .ins-cats, .insccats, .trcats, .hoods, #pills { touch-action:pan-x pan-y; -webkit-overflow-scrolling:touch; }
 button{font-family:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit}
 a{color:inherit;text-decoration:none}
 img{display:block}
@@ -1528,6 +1532,13 @@ html[data-theme="light"] .leaflet-control-attribution{background:rgba(255,255,25
 .insrow .inum{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-text);font-family:"DM Sans","Pretendard Variable",sans-serif;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
 .insrow .ick{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);color:transparent;font-size:13px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;background:transparent}
 .insrow.on .ick{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+/* v12.21 #69865 — 사이에 끼워넣기 검색: 이미 그날 일차에 있는 장소 행 + [이 사이로 옮기기] 1탭 버튼 */
+.insrow.inshere{align-items:center;background:var(--surf);border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.insrow.inshere .ibd{min-width:0}
+.insrow.inshere .inst{display:block;margin-top:3px;font-size:11.5px;font-weight:800;color:var(--accent);letter-spacing:-0.01em;line-height:1.22;word-break:keep-all;overflow-wrap:break-word}
+.insrow.inshere.hidepick .inst{color:var(--text2)}
+.insrow.inshere .insmv{flex:none;align-self:center;height:auto;min-height:34px;padding:5px 9px;border-radius:10px;background:var(--accent);color:var(--accent-text);font-size:12px;font-weight:800;line-height:1.18;letter-spacing:-0.01em;white-space:normal;word-break:keep-all;text-align:center;max-width:6.2em}
+.insrow.inshere .insmv:active{filter:brightness(1.08)}
 .insccats{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
 .insccats::-webkit-scrollbar{display:none}
 .insccats .pill{flex:none}
@@ -2233,6 +2244,7 @@ html[data-theme="light"] .vmini.star{background:#fff;border-color:#E06D93;color:
 .trow:not(.todayrow) .tmeta > .tarea-in{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .todayrow .tright{align-self:flex-start;padding-top:0}
 .todayrow .vmini.star{height:27px;padding:0 9px 0 7px}
+/* ===== v12.21 (2026-12-30) #69865 #69998 #70012 — ① 사이에 끼워넣기 검색: 이미 그날 일차에 있는 장소 행 + [이 사이로 옮기기](SLOT_PICKS 확정 해제 · orders[day]만 이동) ② 화면 틀 고정: viewport maximum-scale=1·user-scalable=no + html/body 가로 clip·overscroll-behavior-x:none + 세로 영역 touch-action:pan-y ③ 오늘의 일정: v12.18 슬롯 구분 헤더(.slotlbl) 복원 + 투표는 옵션 2개 이상 묶음에서만 ===== */
 /* 슬림 이동 줄 — 한 줄 전체가 원클릭 탭 영역 (최단 루트·요금) */
 .tmove.tmove-go{display:flex;align-items:center;gap:4px;height:auto;min-height:30px;padding:1px 8px 1px 50px;color:var(--text2);font-size:12.5px;font-weight:700;letter-spacing:-0.01em}
 /* ===== v12.20 (2026-12-30) — 이동 줄 자체를 연핑크 칩으로 감싸 버튼임이 한눈에 보이게 [↓ 🛵 4분 · 710m ›] + 오른쪽 [+ 끼워넣기] ===== */
@@ -4880,9 +4892,17 @@ function todayHTML() {
   h += btsBtnHTML();
   h += '<div class="dayhead"><h2>' + esc(dayTitle(d)) + '</h2><span class="dsum dm">' + pk.list.length + '곳</span></div>';
   h += '<div class="tl todaylist" role="list">';
-  var prevE = null;
+  var prevE = null, prevBlk = null;
   pk.list.forEach(function (x) {
     var e = x.e, o = e.o, b = x.b, p = placeOfEntry(o);
+    /* v12.21 #70012 — 오늘의 일정에도 동선 짜기(v12.18)에 있던 1줄 슬롯/카테고리 구분 헤더 복원(표시 순서 그대로 · orders/off 재배열 0) */
+    if (b !== prevBlk) {
+      prevBlk = b;
+      var bdef = b.def || SLOT_DEF.sight;
+      h += '<div class="slotlbl" data-slot="' + esc(b.key) + '">' +
+        '<span class="sic" aria-hidden="true">' + bdef.ic + '</span><b>' + esc(bdef.n) + '</b>' +
+        (b.isOpt ? '<span class="sl-pick"> · ' + b.items.length + '개 중 고르기</span>' : '') + '</div>';
+    }
     if (entryLL(e)) { var mv = schedMoveRow(d, prevE, e, 'today'); if (mv) h += mv; prevE = e; }
     var tStr = e.fix ? String(o.t || '') : eTime(e);
     var rng = pkTimeRange(tStr);
@@ -4909,7 +4929,7 @@ function todayHTML() {
     h += todayLine2HTML(o, p, areaTxt, ck, entryLL(e) || (p && p.ll) || o.ll);
     h += todayLine3HTML(o, p, cst, b, d, x);
     h += '</div>';
-    if (!e.fix) h += '<div class="tright">' + voteMiniHTML(p ? p.key : pkn(o.name)) + '</div>';
+    if (!e.fix && b.isOpt) h += '<div class="tright">' + voteMiniHTML(p ? p.key : pkn(o.name)) + '</div>';   /* v12.21 #70012 — 투표는 같은 슬롯에 옵션 2개 이상(후보 묶음)일 때만 · 단독 항목은 숨김 */
     h += '</div>' + (swTray ? '</div>' : '');
   });
   if (!pk.list.length) h += '<div class="empty">이 날은 비어 있어요 · ＋ 일정 추가로 장소를 넣어 보세요</div>';
@@ -5582,23 +5602,118 @@ function insRowHTML(p, km, prefix) {
     '<span class="ibd"><span class="inm">' + esc(p.name) + '</span><span class="imt">' + esc(catLabel(p.t)) + (p.area ? ' · ' + esc(p.area) : '') + (km == null ? '' : ' · ' + dt.d) + '</span>' + a60HTML(p, 'ia60') + '</span>' +
     '<span class="ick" aria-hidden="true">✓</span></button>';
 }
+/* v12.21 #69865 — 검색 hay (기존 insResultsHTML 필터와 동일) */
+function insHayOf(p) {
+  return [p.name, p.short, p.aka, p.area, p.tl, catLabel(p.t), p.pg, p.price, p.feat].filter(Boolean).join(' ').toLowerCase();
+}
+/* v12.21 #69865 — 이미 그날 일차에 있는 장소 행: 상태 배지 + 오른쪽 [이 사이로 옮기기] 1탭 버튼 (중복 생성 X) */
+function insHereRowHTML(p, e, km, d, hidden, names) {
+  var dt = fmtDistObj(km);
+  var th = (p.photos && p.photos.length) ? '<img src="' + photoSrc(p.photos[0]) + '" alt="" loading="lazy" decoding="async">' : catEmoji(p.t);
+  var badge = hidden ? '확정에서 제외됨' : ('이미 ' + d.n + '일차에 있어요');
+  var aria = p.name + '을 ' + ((names && names.a && names.b) ? (names.a + ' ↔ ' + names.b + ' 사이로 옮기기') : '이 사이로 옮기기');
+  return '<div class="insrow inshere' + (hidden ? ' hidepick' : '') + '" data-k="' + esc(e.k) + '">' +
+    '<span class="ith">' + th + '</span>' +
+    '<span class="ibd"><span class="inm">' + esc(p.name) + '</span>' +
+      '<span class="imt">' + esc(catLabel(p.t)) + (p.area ? ' · ' + esc(p.area) : '') + ' · ' + dt.d + '</span>' +
+      '<span class="inst">' + esc(badge) + '</span></span>' +
+    '<button type="button" class="insmv" data-act="insmove" data-k="' + esc(e.k) + '" data-day="' + d.n + '" aria-label="' + esc(aria) + '">이 사이로 옮기기</button>' +
+  '</div>';
+}
 function insResultsHTML() {
   var d = DAYBY[Number(INS.day)] || DAYBY[UI.day] || DAYBY[1];
   var q = String(INS.q || '').trim().toLowerCase();
+  var mid = insMidLL();
+  if (!q) {
+    /* 검색어 없음: 기존 그대로 — 아직 그날 일차에 없는 저장 장소만 */
+    var daySet0 = {};
+    dayItems(d).forEach(function (x) { var kk = placeKeyOfItem(x.o); if (kk) daySet0[kk] = 1; daySet0[pkn(x.o.name)] = 1; });
+    var list0 = PL.filter(function (p) {
+      if (!p.ll) return false;
+      if (INS.cat !== 'all' && insItemCat(p) !== INS.cat) return false;
+      if (daySet0[p.key] || daySet0[pkn(p.name)]) return false;
+      return true;
+    });
+    list0.sort(function (x, y) { return (distKm(mid, x.ll) - distKm(mid, y.ll)) || ((y.rate || 0) - (x.rate || 0)); });
+    if (!list0.length) return '<div class="empty">끼워넣을 저장 장소가 없어요</div>';
+    return list0.slice(0, 24).map(function (p) { return insRowHTML(p, distKm(mid, p.ll), ''); }).join('');
+  }
+  /* v12.21 #69865 — 검색어가 있으면 이미 그날 일차에 있는 장소도 숨기지 않고 별도 행으로 (이미 5일차에 있어요 / 확정에서 제외됨 + [이 사이로 옮기기]) */
   var daySet = {};
   dayItems(d).forEach(function (x) { var kk = placeKeyOfItem(x.o); if (kk) daySet[kk] = 1; daySet[pkn(x.o.name)] = 1; });
-  var list = PL.filter(function (p) {
-    if (!p.ll) return false;
-    if (INS.cat !== 'all' && insItemCat(p) !== INS.cat) return false;
-    if (daySet[p.key] || daySet[pkn(p.name)]) return false;
-    if (!q) return true;
-    var hay = [p.name, p.short, p.aka, p.area, p.tl, catLabel(p.t), p.pg, p.price, p.feat].filter(Boolean).join(' ').toLowerCase();
-    return hay.indexOf(q) >= 0;
+  var tp = todayPicks(d);
+  var dayEntries = (tp.all || []).filter(function (e) { return !e.fix && !e.alt; });
+  var visSet = {};
+  (tp.list || []).forEach(function (x) { if (x && x.e) visSet[x.e.k] = 1; });
+  var here = [], list = [];
+  PL.forEach(function (p) {
+    if (!p.ll) return;
+    if (INS.cat !== 'all' && insItemCat(p) !== INS.cat) return;
+    if (insHayOf(p).indexOf(q) < 0) return;
+    if (daySet[p.key] || daySet[pkn(p.name)]) {
+      var de = null;
+      for (var i = 0; i < dayEntries.length; i++) {
+        var e = dayEntries[i], o = e.o || {};
+        if (placeKeyOfItem(o) === p.key || pkn(o.name) === pkn(p.name)) { de = e; break; }
+      }
+      if (de) here.push({ p: p, e: de, hidden: !visSet[de.k] });
+      return;
+    }
+    list.push(p);
   });
-  var mid = insMidLL();
+  here.sort(function (x, y) { return (distKm(mid, x.p.ll) - distKm(mid, y.p.ll)) || ((y.p.rate || 0) - (x.p.rate || 0)); });
   list.sort(function (x, y) { return (distKm(mid, x.ll) - distKm(mid, y.ll)) || ((y.rate || 0) - (x.rate || 0)); });
-  if (!list.length) return '<div class="empty">' + (q ? ('저장된 곳에서 \'' + esc(INS.q.trim()) + '\' 결과가 없어요 · 위 구글 검색을 눌러 보세요') : '끼워넣을 저장 장소가 없어요') + '</div>';
-  return list.slice(0, 24).map(function (p) { return insRowHTML(p, distKm(mid, p.ll), ''); }).join('');
+  if (!here.length && !list.length) return '<div class="empty">저장된 곳에서 \'' + esc(INS.q.trim()) + '\' 결과가 없어요 · 위 구글 검색을 눌러 보세요</div>';
+  var h = '';
+  if (here.length) {
+    var ae = insFindEntry(INS.day, INS.after), be = insFindEntry(INS.day, INS.before);
+    var names = { a: (ae && ae.o && ae.o.name) || '', b: (be && be.o && be.o.name) || '' };
+    h += here.map(function (x) { return insHereRowHTML(x.p, x.e, distKm(mid, x.p.ll), d, x.hidden, names); }).join('');
+  }
+  h += list.slice(0, Math.max(0, 24 - here.length)).map(function (p) { return insRowHTML(p, distKm(mid, p.ll), ''); }).join('');
+  return h;
+}
+/* v12.21 #69865 — 이미 그날 일차에 있는 장소를 A↔B 사이로 1탭 이동:
+   · SLOT_PICKS 로 접혀 가려졌으면 그 묶음의 확정만 해제(항목은 그대로 다시 보이게)
+   · orders[day] 에서 해당 키를 빼서 INS.after 바로 뒤(또는 INS.before 앞)로 옮긴다 — 다른 일차·off·timeOv 는 건드리지 않음 */
+function insMoveBetween(entryKey, day) {
+  var d = DAYBY[Number(day)] || DAYBY[Number(INS.day)] || DAYBY[UI.day];
+  if (!d || !entryKey) return false;
+  var list = entriesOf(d);
+  var e = null; list.forEach(function (x) { if (x.k === entryKey) e = x; });
+  if (!e || e.fix) return false;
+  var afterK = INS.after || '', beforeK = INS.before || '';
+  if (afterK === entryKey || beforeK === entryKey) { toast('이미 이 자리에 있어요'); return false; }
+  var released = 0;
+  function releaseHidingPick() {
+    var bk = buildDaySlots(d);
+    bk.blocks.forEach(function (b) {
+      if (!b.isOpt) return;
+      if (!b.items.some(function (x) { return x.k === entryKey; })) return;
+      if (b.pick && b.pick !== entryKey) { delete SLOT_PICKS[b.pickKey]; released++; }
+    });
+  }
+  releaseHidingPick();
+  var oldKs = list.map(function (x) { return x.k; });
+  var ks = oldKs.filter(function (k) { return k !== entryKey; });
+  var ai = afterK ? ks.indexOf(afterK) : -1;
+  if (ai >= 0) ks.splice(ai + 1, 0, entryKey);
+  else if (beforeK && ks.indexOf(beforeK) >= 0) ks.splice(ks.indexOf(beforeK), 0, entryKey);
+  else ks.push(entryKey);
+  var moved = oldKs.join('|') !== ks.join('|');
+  if (moved && ks.length > 1) state.orders[d.n] = ks;
+  if (moved) releaseHidingPick();   /* 옮긴 뒤 새 묶음에서도 가려지면 그 확정 해제 (예: 오후 카페 묶음) */
+  if (released) saveSlotPicks();
+  if (!moved && !released) { toast('이미 이 자리에 있어요 · ' + ((e.o && e.o.name) || '')); return false; }
+  commit(false);
+  var ae = insFindEntry(d.n, afterK), be = insFindEntry(d.n, beforeK);
+  var an = (ae && ae.o && ae.o.name) || '', bn = (be && be.o && be.o.name) || '';
+  var nm = (e.o && e.o.name) || '';
+  toast(d.n + '일차 · ' + (an && bn ? (an + ' ↔ ' + bn + ' 사이로 ') : (an ? (an + ' 다음으로 ') : '')) + nm + ' 옮김');
+  closeSheet();
+  UI.day = d.n; saveUI();
+  renderAll();
+  return true;
 }
 
 /* ---------- 🧭 주변 도보 코스 추천 (nearest-neighbor · 지그재그 최소화) ---------- */
@@ -9487,6 +9602,7 @@ document.addEventListener('click', function (ev) {
   if (act === 'inscourseadd') { var icd = insCourseData(); if (!icd.stops.length) return; INS.picks = icd.stops.map(function (s) { return s.p.key; }); insMultiInsert(); return; }
   if (act === 'insmulti') { if (INS.course && INS.picks.length === 0) { var icd0 = insCourseData(); if (!icd0.stops.length) return; INS.picks = icd0.stops.map(function (s) { return s.p.key; }); } insMultiInsert(); return; }
   if (act === 'insdo') { var ip = BY[k]; if (ip) { var isd = day || INS.day; var okI = insertPlaceBetween(ip, isd, el.getAttribute('data-after') || INS.after, el.getAttribute('data-before') || INS.before); if (okI) { closeSheet(); UI.day = isd; saveUI(); renderAll(); } } return; }
+  if (act === 'insmove') { ev.stopPropagation(); insMoveBetween(k, day || INS.day); return; }   /* v12.21 #69865 — 이미 그날 일차에 있는 장소를 A↔B 사이로 1탭 이동 */
   if (act === 'slotpick') { toggleSlotPick(day, el.getAttribute('data-pk') || el.getAttribute('data-slot') || '', k); return; }
   if (act === 'swdel') { ev.stopPropagation(); SW.open = null; SW.drag = null; SW.swallow = false; removeEntry(day, k); return; }
   if (act === 'mappickopen') { if (k) openDetail(k); return; }
@@ -10134,7 +10250,7 @@ window.KARROT = {
   confMin: confMin, dayFloor: dayFloor, scheduleList: scheduleList, corrScheduleList: corrScheduleList, ovRaw: ovRaw,
   routeNext: routeNext, ROUTE_PICK: ROUTE_PICK, applyOrder: applyOrder, eOrderMin: eOrderMin, scrollTop0: scrollTop0,
   HOODS: HOODS, HOOD_BY: HOOD_BY, buildHoodCourse: buildHoodCourse, curHood: curHood, curHoodSel: curHoodSel, hoodSel: hoodSel, hoodNext: hoodNext,
-  grabURLFrom: grabURLFrom, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
+  grabURLFrom: grabURLFrom, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, insMoveBetween: insMoveBetween, insResultsHTML: insResultsHTML, insHereRowHTML: insHereRowHTML, insHayOf: insHayOf, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
   adgSearch: adgSearch, adgAdd: adgAdd, trSharePlace: trSharePlace, trShareGoogle: trShareGoogle, trShareBuild: trShareBuild, get ADG() { return ADG; }, get ADD() { return ADD; }, renderAddSheet: renderAddSheet, renderDetail: renderDetail, openDetail: openDetail,
   trOpen: trOpen, trPick: trPick, trRoute: trRoute, trStops: trStops, trFareSeg: trFareSeg, trNearest: trNearest, trDirURL: trDirURL, trDefView: trDefView, trZoomAt: trZoomAt, TR_ST: TR_ST, TR_XF: TR_XF, TR_LBL: TR_LBL, get TR() { return TR; }, trSyncAll: trSyncAll, trFootHTML: trFootHTML, trName: trName,
   firstMealInfo: firstMealInfo, BTS_ST: BTS_ST, CHAO_PHR: CHAO_PHR, btsNear: btsNear, btsRiverSide: btsRiverSide, btsURL: btsURL,
