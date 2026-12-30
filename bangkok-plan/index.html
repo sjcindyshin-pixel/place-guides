@@ -2609,7 +2609,8 @@ body[data-cmpon="1"] #view .cmv .trbts{font-size:calc(10.5px*min(var(--fs),1.05)
 .trc-grab .gg{flex:none;display:block;width:15px;height:15px}
 /* 8️⃣ 🗳️ v8.30 (#67252) — 카드 투표 버튼 1개: 0표 `투표` 알약 → 1표 이상 실시간 결과 pill (탭 → 컴팩트 투표 시트) */
 .vmin{display:inline-flex;align-items:center;gap:3px;flex:none;margin-left:auto;min-width:0}
-.vpoll{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:28px;min-width:46px;padding:0 11px;border-radius:999px;border:1px solid #dfcdc7;background:#fff;color:#8f432c;font:inherit;font-size:calc(12px*min(var(--fs),1.12));font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ent .ploc{column-gap:4px}   /* 결과 pill 도 3줄 안에 들어오게 */
+.vpoll{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:28px;min-width:42px;padding:0 9px;border-radius:999px;border:1px solid #dfcdc7;background:#fff;color:#8f432c;font:inherit;font-size:calc(12px*min(var(--fs),1.12));font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .vpoll:active{background:#fff1ee}
 .vpoll.has{background:#fff0eb;border-color:#e86f5a;color:#b84733;box-shadow:0 1px 5px -2px rgba(232,111,90,.45)}
 .vpoll.has:active{background:#ffe3da}
