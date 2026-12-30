@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>방콕 6박 7일 일정</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="방콕 일정">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -25,8 +25,9 @@
  size-adjust:92%}
 :root{--fs:1;--bg:#eef2f6;--card:#fff;--ink:#14161a;--sub:#6b7280;--line:#e5e7ec;--gold:#f59e0b;--rose:#e0456a;--teal:#0f766e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);
+/* #69998 v8.36 — 화면 틀 고정: 핀치·더블탭 확대/축소와 가로 흔들림 차단 (앱 안 `가 85~145%` 가 글자 크기 담당) · 가로 스크롤 영역은 각자 touch-action:pan-x pan-y 유지 */
+html{-webkit-text-size-adjust:100%;width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y}
+body{margin:0;width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y;background:var(--bg);color:var(--ink);
  font:calc(17.5px*var(--fs))/1.55 'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
  letter-spacing:-.015em;
  padding-bottom:calc(30px + env(safe-area-inset-bottom))}
@@ -579,19 +580,19 @@ footer button{border:0;background:none;color:#8a919e;font:inherit;font-size:calc
 .arl .mt{margin:0}
 .ent.fix .arl{margin-top:3px}
 /* 2순위 선택지 지역 필터 칩 */
-.ochips{display:flex;gap:4px;overflow-x:auto;padding:0 0 7px;scrollbar-width:none;touch-action:pan-x}
+.ochips{display:flex;gap:4px;overflow-x:auto;padding:0 0 7px;scrollbar-width:none;touch-action:pan-x pan-y}
 .ochips::-webkit-scrollbar{display:none}
 .ochip{flex:0 0 auto;font:inherit;font-size:calc(13.5px*var(--fs));font-weight:800;border:1px solid var(--line);background:#fff;
  color:#3b4250;border-radius:999px;padding:4px 8px;letter-spacing:-.2px;line-height:1.25;white-space:nowrap}
 .ochip.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
 /* ➕ 다른 날·뺀 장소 패널 — 카테고리 필터 칩 */
-.pchips{display:flex;gap:4px;overflow-x:auto;padding:2px 0 7px;scrollbar-width:none;touch-action:pan-x}
+.pchips{display:flex;gap:4px;overflow-x:auto;padding:2px 0 7px;scrollbar-width:none;touch-action:pan-x pan-y}
 .pchips::-webkit-scrollbar{display:none}
 .pchip{flex:0 0 auto;font:inherit;font-size:calc(13.5px*var(--fs));font-weight:800;border:1px solid var(--line);background:#fff;
  color:#3b4250;border-radius:999px;padding:4px 8px;letter-spacing:-.2px;line-height:1.25;white-space:nowrap}
 .pchip.on{background:var(--ink);border-color:var(--ink);color:#fff}
 /* 지역 필터 칩 (추가 패널·전체 장소) */
-.prchips,.crchips{display:flex;gap:4px;overflow-x:auto;padding:0 0 7px;scrollbar-width:none;touch-action:pan-x}
+.prchips,.crchips{display:flex;gap:4px;overflow-x:auto;padding:0 0 7px;scrollbar-width:none;touch-action:pan-x pan-y}
 .prchips::-webkit-scrollbar,.crchips::-webkit-scrollbar{display:none}
 .prchip,.crchip{flex:0 0 auto;font:inherit;font-size:calc(13.5px*var(--fs));font-weight:800;border:1px solid #d8e2fb;
  background:#f6f9ff;color:#2b4a8a;border-radius:999px;padding:4px 8px;letter-spacing:-.2px;line-height:1.25;white-space:nowrap}
@@ -609,7 +610,7 @@ footer button{border:0;background:none;color:#8a919e;font:inherit;font-size:calc
  background:#fff;border:1px solid var(--line);border-radius:10px}
 .cpq input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:calc(16px*var(--fs));color:var(--ink);padding:0}
 .cpq .ic{font-size:calc(15px*var(--fs));opacity:.5}
-.cchips{display:flex;gap:4px;overflow-x:auto;padding:0 0 6px;scrollbar-width:none;touch-action:pan-x}
+.cchips{display:flex;gap:4px;overflow-x:auto;padding:0 0 6px;scrollbar-width:none;touch-action:pan-x pan-y}
 .cchips::-webkit-scrollbar{display:none}
 .cchip{flex:0 0 auto;font:inherit;font-size:calc(13.5px*var(--fs));font-weight:800;border:1px solid var(--line);background:#fff;
  color:#3b4250;border-radius:999px;padding:4px 8px;letter-spacing:-.2px;line-height:1.25;white-space:nowrap}
@@ -702,7 +703,7 @@ footer button{border:0;background:none;color:#8a919e;font:inherit;font-size:calc
 body[data-pv=pick] #pickBar{display:block}
 body[data-pv=pick] .top2,body[data-pv=pick] .tabs,body[data-pv=pick] footer{display:none}
 body[data-pv=rec] .top2,body[data-pv=rec] .tabs,body[data-pv=rec] footer{display:none}
-.pkrow{display:flex;gap:5px;overflow-x:auto;padding:0 12px 6px;scrollbar-width:none;touch-action:pan-x;-webkit-overflow-scrolling:touch}
+.pkrow{display:flex;gap:5px;overflow-x:auto;padding:0 12px 6px;scrollbar-width:none;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
 .pkrow::-webkit-scrollbar{display:none}
 .pkchip{flex:0 0 auto;font:inherit;font-size:calc(13.5px*min(var(--fs),1.15));font-weight:800;border:1px solid var(--line);background:#fff;color:#3b4250;border-radius:999px;padding:5px 10px;letter-spacing:-.2px;line-height:1.25;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .pkchip:active{opacity:.8}
@@ -1375,7 +1376,7 @@ html[data-fs=big] .pnm .nm{font-size:calc(16.5px*var(--fs))}
 /* 거리·분 한 줄 — 좁은 폭에서 Grab 버튼과 겹치지 않게 자연 줄바꿈 */
 .pkubar > .pkmeta{flex-wrap:wrap;row-gap:1px;min-width:0}
 /* ---------- 🧭 골라넣기 필터·정렬 배너 (얇은 1줄 가로 스크롤) ---------- */
-.pkbar{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;margin:0 -12px 2px;padding:2px 12px 7px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}
+.pkbar{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;margin:0 -12px 2px;padding:2px 12px 7px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}
 .pkbar::-webkit-scrollbar{display:none}
 .pkbchip{flex:0 0 auto;display:inline-flex;align-items:center;height:31px;padding:0 11px;border-radius:999px;border:1px solid #eae0dc;background:#fff;color:#5b6472;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:calc(12.5px*min(var(--fs),1.14));font-weight:700;letter-spacing:-.25px;line-height:1;white-space:nowrap;-webkit-tap-highlight-color:transparent;cursor:pointer;box-sizing:border-box}
 .pkbchip:active{background:#faf5f3}
@@ -1687,7 +1688,7 @@ html[data-fs=big] .pkubar .pkdelb{padding:0 8px}
 .gmadd:active{background:#d95f4b}
 /* 🧭 일정 추천(빠른 목록) — 거리순 1칩 + 종목 칩 2줄 + 거리순 카드 목록 */
 .qk-bar{display:flex;flex-direction:column;gap:0;min-width:0;margin:0 0 4px}
-.qk-row{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;margin:0 -12px;padding:2px 12px 5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}
+.qk-row{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;margin:0 -12px;padding:2px 12px 5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}
 .qk-row::-webkit-scrollbar{display:none}
 .qk-row .pkbchip{height:34px;padding:0 13px;font-size:calc(13.5px*min(var(--fs),1.14))}
 .qk-row .pkbchip.on{background:#e86f5a;border-color:#e86f5a;color:#fff;font-weight:800;box-shadow:0 2px 6px rgba(232,111,90,.28)}
@@ -1701,7 +1702,7 @@ body[data-pv=pick][data-pstep=entry] .wrap{padding-top:0}
 /* ================================================================
    🧭 효율 동선 (v8.6) — 권역 칩 · 요약 1줄 · 일차 선택/적용 · 역할 라벨 카드
    ================================================================ */
-.eff-zone-row{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;margin:0 -12px;padding:2px 12px 6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}
+.eff-zone-row{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;margin:0 -12px;padding:2px 12px 6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}
 .eff-zone-row::-webkit-scrollbar{display:none}
 .eff-zone-row .pkbchip{flex:0 0 auto;height:34px;padding:0 12px;font-size:calc(13.5px*min(var(--fs),1.14))}
 .eff-zone-row .pkbchip.on{background:#e86f5a;border-color:#e86f5a;color:#fff;font-weight:800;box-shadow:0 2px 6px rgba(232,111,90,.28)}
@@ -2143,7 +2144,7 @@ body[data-rtfab="1"] footer{padding-bottom:calc(56px + env(safe-area-inset-botto
 .rtdiag .rt-mv{display:block;margin-top:3px;font-size:calc(12px*min(var(--fs),1.1));font-weight:700;color:#6b7280;word-break:keep-all}
 .rtstat{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:0 2px;font-size:calc(12.5px*min(var(--fs),1.12));font-weight:700;color:#5b6472;line-height:1.3}
 .rtstat b{color:#3d4656;font-family:'DM Sans','Pretendard',sans-serif;font-variant-numeric:tabular-nums}
-.rtlist{flex:1 1 auto;min-height:0;max-height:15vh;display:flex;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:2px 0 6px;min-width:0;scrollbar-width:none}
+.rtlist{flex:1 1 auto;min-height:0;max-height:15vh;display:flex;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:2px 0 6px;min-width:0;scrollbar-width:none;touch-action:pan-x pan-y}
 .rtlist::-webkit-scrollbar{display:none}
 .rtchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:36px;max-width:180px;padding:0 10px 0 4px;border-radius:999px;border:1px solid #eadfd9;background:#fff;color:#2b303a;font:inherit;font-size:calc(12.5px*min(var(--fs),1.14));font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
 .rtchip:active{background:#faf5f3}
@@ -2196,6 +2197,7 @@ body[data-rtfab="1"] footer{padding-bottom:calc(56px + env(safe-area-inset-botto
    2026-12-30 v8.31 — 🚦 최단 루트·요금 시트 실시간 교통(route_live v1.5.2 · Routes API TRAFFIC_AWARE DRIVE · 시트 열 때 최대 2요청 · 5분 Map 캐시 → 재오픈 0요청 · 직행 `실시간 40분` + 원활/보통/정체 배지 · 조합 각 Grab 구간 실시간 분+합계 갱신 · 실제 시간 기준 자동 재정렬 [추천]·⚡ 최단 · 실패는 조용히 정적 폴백) · #67412 시트 제목 20.5·출발→도착 15.5·[추천] 14·카드 제목 18·⚡ 최단 13·구간 14.5px 확대 · #67369 ★ 4.4 이름 옆 인라인(자리 없으면 다음 줄 맨 앞) · 2줄 `🕐 영업시간 · 2인 ฿240 (₩9,360)`(1인·고정은 그 기준대로) · 🔁 5일차 karrot↔plan ID 별칭 7쌍(읽기 전용 매핑) · corrAdds photo·place_id·rating·reviews 보존 · 🗳️ 요약 모드 카드·`N개 중 고르기` 묶음 헤더 투표(핑크 별 SVG `투표`/`투표 N/M` 틴트 pill · 묶음 투표 시트) · 내가 미투표면 항상 핑크 별 `투표` 배지(내가 투표하면 결과 pill · #67503·#67517) · bangkok-plan/index.html 단독
    2026-12-30 v8.34 — 5일차(12/30) 실제 방문 시각 2곳 반영: Cloud Phranakhon(d5-cloud-phranakhon) 실제 체류 11:54~13:07 · Ban Khaek Fried Pork (톤부리)(d5-ban-khaek) 실제 도착 13:36 (둘 다 visited · DATA + CORR_ACTUAL · 경로 문구·note 없음) · MIG_VER 31(timeOv 정리만 · 새로 켤/끌 항목 0 · off·moves·orders 그대로) · bangkok-plan/index.html 단독
    2026-12-30 v8.35 — #69620 최단 루트·요금 시트 출발지 확인·변경: 맨 위 `출발 [이름] [변경]` / `도착 [이름]` 2줄 확인 바 → [변경] 탭 시 출발지 빠른 선택(📍 현재 위치 = 신선한 GPS 재측정 · 🏨 숙소 (CJ ELAND) · 🚇 노선도에서 역 고르기 · 📅 오늘 일정 칩 1탭) → 고르는 즉시 trRecommend→trAutoPin→trLiveStart→trRender · Grab 직행·leg1 링크·지도 링크가 바꾼 출발지(TR.pl.o) 기준 · #69676 GPS 미감지/10분+ 오래됨이면 시트 상단 인라인 `📍 내 위치를 못 잡았어요 — [다시 잡기] · [직접 선택]`(실패 시 안내 + 빠른 선택 펼침) · 앱 진입 시 위치 없음/오래됨이면 일정 맨 위 컴팩트 1줄 `📍 내 위치를 못 잡았어요 — 눌러서 확인/선택`(탭 → GPS 재측정, 실패 → 권역 선택 시트) · 전수 수정: ① 요약(컴팩트) 카드 🛵 최적 교통 출발지가 후보 묶음에서 직전 후보로 어긋나던 것을 일반 카드와 같은 prevGroup 규칙으로 ② localStorage TR.from/to/auto(수동 핀)가 다른 출발→도착 시트에 묻어와 하단 요금이 옛 역으로 나오던 것 — plKey 로 경로 바뀌면 자동 핀 재설정 · 현재 위치 출발 Grab 링크 pickUpAddress 제거 · bangkok-plan/index.html 단독
+   2026-12-30 v8.36 — #69979 📝 요약 모드 → bangkok-karrot v12.20 `오늘의 일정` 컴팩트 3줄 풀블리드 통일(시각 시작/~종료 · 원형 번호 · 둥근 썸네일 56px · ① 이름+★ ② 지역·역·영업시간 ③ ฿금액(₩) · 1px 얇은 구분선 · 이동 칩 연핑크/테라코타 둥근 칩 [↓ 🛵 4분 · 710m ›] · 카드 앞 배치 · 탭 → v8.35 최단 루트·요금 시트 · prevGroup 출발지 규칙 유지) · #70012 투표는 옵션 2개+ 묶음 헤더 오른쪽 [★ 투표]/[투표 완료] 1개만(단독 항목 0) · 기존 .cmp-h 카테고리 헤더·후보 접기·스와이프·번호 순서 변경·상세 시트 그대로 · #69998 화면 틀 고정(viewport maximum-scale=1 · user-scalable=no · html/body width/max-width 100% · overflow-x clip · overscroll-behavior-x none · touch-action pan-y · 가로 스크롤 영역 pan-x pan-y) · 일반 모드 무변경 · 일정 저장 POST 0 · #70084 일차 버튼 그리드 접기/펼치기(기본 접힘 1줄 바 `📅 N일차 · 날짜` + `[일차 ▾]` · 펼침 `[접기 ▴]` + 기존 2줄 그리드 · 일차 탭 누르면 자동 접기 · localStorage bkk_plan_tabs_open · 100/130/145% 잘림 0) — bangkok-plan/index.html 단독
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -2375,7 +2377,7 @@ button.torow:active{background:#f1f3f6}
 .togpsw .tgw-b:active{background:#fff1d6}
 .topick{margin:0 0 7px;padding:8px 9px 9px;border-radius:14px;border:1px solid var(--line);background:#fff;min-width:0}
 .topick-row{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
-.topick-row.tscroll{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:1px 0 3px}
+.topick-row.tscroll{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:1px 0 3px;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .topick-lab{margin:7px 2px 3px;font-size:calc(11px*min(var(--fs),1.1));font-weight:800;color:#6b7280}
 .topck{flex:none;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid #dfe4ec;background:#f7f8fa;color:#14161a;font:inherit;font-size:calc(12px*min(var(--fs),1.13));font-weight:800;letter-spacing:-.2px;white-space:nowrap;cursor:pointer}
 .topck:active{background:#eceef3}
@@ -2775,10 +2777,111 @@ html[data-fs=big] .trc-mapbtn{flex:1 1 100%}
 .ent .ploc.plocvp>.godist{flex:0 0 auto}
 .ent .ploc .vpoll.star{height:26px;padding:0 8px;gap:3px;font-size:calc(11.5px*min(var(--fs),1.12))}
 .ent .ploc .vpoll.star .vp-st{width:calc(12px*min(var(--fs),1.14));height:calc(12px*min(var(--fs),1.14))}
+
+/* ================================================================
+   v8.36 (2026-12-30) — #69979 📝 요약 모드 → bangkok-karrot v12.20 `오늘의 일정` 컴팩트 3줄 풀블리드 통일
+   · 시각(시작/~종료) → 원형 번호 → 둥근 썸네일 → 3줄(① 이름+★ ② 지역·역·영업시간 ③ ฿금액(₩)) · 1px 얇은 구분선 · 좌우 풀블리드
+   · 카드 사이 이동 칩 = 연핑크/테라코타 둥근 칩 [↓ 🛵 4분 · 710m ›] (탭 → v8.35 최단 루트·요금 시트 · prevGroup 출발지 규칙 유지)
+   · #70012 옵션이 2개 이상인 묶음만 묶음 헤더 오른쪽 [★ 투표] / [투표 완료] 1개 · 단독 항목 투표 0
+   · #70025 기존 .cmp-h 카테고리 헤더·후보 접기·왼쪽 스와이프(지도·Grab·삭제)·번호 순서 변경·상세 시트 그대로
+   · body[data-cmpon="1"] 에서만 적용 (일반 모드 body[data-cmpon="0"] 무변경)
+   ================================================================ */
+body[data-cmpon="1"] #view{padding-left:0;padding-right:0}
+body[data-cmpon="1"] #view > .dh{margin:0 14px 4px}
+body[data-cmpon="1"] #view > .sl{margin:6px 14px 5px}
+body[data-cmpon="1"] #view > .geoask{width:auto;margin:0 12px 7px}
+body[data-cmpon="1"] #view > .note{margin:0 14px}
+/* 슬롯(카테고리) 1줄 구분 헤더 — 얇은 선 + 아이콘·이름 · 2개+ 이면 `· N개 중 고르기` + 헤더 오른쪽 투표 1개 */
+body[data-cmpon="1"] #view .cmpgrp{display:block;margin:0;padding:0;min-width:0}
+body[data-cmpon="1"] #view .cmp-h{display:flex;align-items:center;gap:5px;margin:0;padding:7px 14px 6px;border-top:1px solid #eeddd7;background:transparent;
+ font-size:calc(12px*min(var(--fs),1.12));font-weight:800;color:#94604f;letter-spacing:-.2px;line-height:1.25;min-width:0}
+body[data-cmpon="1"] #view .cmpgrp:first-of-type .cmp-h{border-top:0}
+body[data-cmpon="1"] #view .cmp-h .cmp-ic{flex:none;font-size:calc(12.5px*min(var(--fs),1.1))}
+body[data-cmpon="1"] #view .cmp-h .cmp-lb{flex:none;font-weight:800;color:#7d5a4e}
+body[data-cmpon="1"] #view .cmp-h .cmp-pick{flex:none;color:#c4533d;font-weight:800;font-size:calc(11px*min(var(--fs),1.08))}
+body[data-cmpon="1"] #view .cmp-h .cmp-pick::before{content:"· ";color:#cdb8b0;font-weight:800}
+body[data-cmpon="1"] #view .cmp-h .vmin{margin-left:auto;flex:0 0 auto;margin-top:0;margin-bottom:0}
+body[data-cmpon="1"] #view .cmp-h .vpoll.star{height:26px;padding:0 8px;gap:3px;font-size:calc(11px*min(var(--fs),1.08));border-radius:9px}
+body[data-cmpon="1"] #view .cmp-h .vpoll.star .vp-st{width:calc(11px*min(var(--fs),1.1));height:calc(11px*min(var(--fs),1.1))}
+body[data-cmpon="1"] #view .cmp-h .vpoll.has{height:26px;padding:0 8px;font-size:calc(10.5px*min(var(--fs),1.06));border-radius:9px}
+/* 요약 카드 = 풀블리드 3줄 행 (겉 .cent.hassw = 스와이프 트레이 · 안 .bd = 흰 행 본문) */
+body[data-cmpon="1"] #view .cent{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+body[data-cmpon="1"] #view .cent.hassw{display:block;position:relative;padding:0;margin:0;border-bottom:1px solid #f2e4df;border-radius:0;background:transparent;box-shadow:none;cursor:default}
+body[data-cmpon="1"] #view .sgcards > .cent:last-child{border-bottom:0}
+body[data-cmpon="1"] #view .cent.hassw > .bd{display:flex;align-items:flex-start;gap:6px;min-width:0;width:100%;padding:9px 10px 9px 12px;border:0;border-radius:0;
+ background:#fffdfc;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+body[data-cmpon="1"] #view .cent.hassw > .bd:active{background:#fbf3ef}
+body[data-cmpon="1"] #view .cent.fix{display:flex;align-items:center;gap:6px;min-width:0;padding:9px 10px 9px 12px;border-bottom:1px solid #f2e4df;background:#fbf7f5;cursor:pointer}
+/* 왼쪽 시간 칸 — 시작 시각(굵게) 위 · `~종료` 아래 · 절대 잘리지 않게 폭 자동(nowrap) */
+body[data-cmpon="1"] #view .cent .ct{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:calc(40px*min(var(--fs),1.2));padding-top:1px}
+body[data-cmpon="1"] #view .cent .ct .cts,body[data-cmpon="1"] #view .cent .ct b{font-family:'DM Sans','Pretendard',sans-serif;font-size:calc(13.5px*min(var(--fs),1.2));font-weight:800;color:#1b1418;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.15;letter-spacing:-.02em}
+body[data-cmpon="1"] #view .cent .ct .cte{font-family:'DM Sans','Pretendard',sans-serif;font-size:calc(10.5px*min(var(--fs),1.15));font-weight:700;color:#7b6b66;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.15;letter-spacing:-.01em}
+body[data-cmpon="1"] #view .cent .ct .ctl{display:block;font-size:calc(8.5px*min(var(--fs),1.1));font-weight:800;color:#b45309;line-height:1.1}
+/* 원형 번호 배지 (탭 → 기존 순서 이동 시트 data-jump) */
+body[data-cmpon="1"] #view .cent .ordn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:calc(24px*min(var(--fs),1.2));height:calc(24px*min(var(--fs),1.2));margin:1px 0 0;padding:0 5px;border-radius:999px;
+ font-family:'DM Sans','Pretendard',sans-serif;font-size:calc(12px*min(var(--fs),1.12));font-weight:800;line-height:1;box-sizing:border-box;background:#e86f5a;color:#fff;border:0;box-shadow:0 1px 3px rgba(232,111,90,.30);cursor:pointer;-webkit-tap-highlight-color:transparent}
+body[data-cmpon="1"] #view .cent .ordn.candnum{background:#fef3c7;color:#92400e;border:1px solid #f0dd9d;box-shadow:0 1px 2px rgba(180,131,20,.22)}
+body[data-cmpon="1"] #view .cent .ordn:active{transform:scale(.94)}
+/* 둥근 정사각 썸네일 56px */
+body[data-cmpon="1"] #view .cent .cth{flex:none;width:calc(56px*min(var(--fs),1.12));height:calc(56px*min(var(--fs),1.12));border-radius:11px;overflow:hidden;background:#f7ece8;display:flex;align-items:center;justify-content:center}
+body[data-cmpon="1"] #view .cent .cth img{width:100%;height:100%;object-fit:cover;display:block}
+body[data-cmpon="1"] #view .cent .cth.fx{font-size:calc(24px*min(var(--fs),1.1));line-height:1}
+/* 가운데 3줄 */
+body[data-cmpon="1"] #view .cent .cm{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;padding-top:1px}
+body[data-cmpon="1"] #view .cent .cnm{display:flex;align-items:baseline;gap:5px;min-width:0;font-size:calc(15px*min(var(--fs),1.16));font-weight:800;color:#1b1418;letter-spacing:-.025em;line-height:1.2;white-space:nowrap;overflow:hidden;word-break:keep-all}
+body[data-cmpon="1"] #view .cent .cnm .cnm-t{flex:0 1 auto;min-width:0;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-line-clamp:unset;-webkit-box-orient:initial;word-break:keep-all}
+body[data-cmpon="1"] #view .cent .cnm .prate{flex:none;font-family:'DM Sans','Pretendard',sans-serif;font-size:calc(12px*min(var(--fs),1.12));font-weight:800;color:#b26a00;letter-spacing:-.01em;white-space:nowrap;line-height:1.15;font-variant-numeric:tabular-nums}
+body[data-cmpon="1"] #view .cent .csubrow{display:flex;align-items:baseline;gap:0;min-width:0;font-size:calc(12px*min(var(--fs),1.13));font-weight:600;color:#6b7280;letter-spacing:-.015em;line-height:1.25;white-space:nowrap;overflow:hidden}
+body[data-cmpon="1"] #view .cent .csubrow .cna{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:1000}
+body[data-cmpon="1"] #view .cent .csubrow .cnh{flex:0 0 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+body[data-cmpon="1"] #view .cent .csubrow .cnsep{flex:none;white-space:pre;opacity:.75}
+body[data-cmpon="1"] #view .cent .csubrow.cmpL3{margin-top:1px}
+body[data-cmpon="1"] #view .cent .ccost{flex:none;font-family:'DM Sans','Pretendard',sans-serif;font-size:calc(14.5px*min(var(--fs),1.16));font-weight:800;color:#e86f5a;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+body[data-cmpon="1"] #view .cent .ccost .krw{font-family:'DM Sans','Pretendard',sans-serif;font-size:calc(11px*min(var(--fs),1.1));font-weight:700;color:#7b6b66;letter-spacing:-.01em}
+/* 🗳️ #70012 — 단독 항목(옵션 1개) 투표 0: 행 투표는 숨기고, 옵션 2개+ 묶음만 헤더 오른쪽 1개 (data-vpollwrap 는 묶음 투표 시트 연결용으로 남김) */
+body[data-cmpon="1"] #view .cent .vmin.cmpvmin{display:none!important}
+/* 카드 사이 이동 칩 — 연핑크/테라코타 둥근 칩 [↓ 🛵 4분 · 710m ›] (탭 → 최단 루트·요금 시트 · data-tro=prevGroup 출발지) */
+body[data-cmpon="1"] #view .cmv{display:flex;align-items:center;height:auto;min-height:0;margin:0;padding:1px 12px 4px calc(14px + 42px*min(var(--fs),1.18));min-width:0;overflow:visible}
+body[data-cmpon="1"] #view .cmv-chip{flex:0 1 auto;display:inline-flex;align-items:center;gap:4px;width:fit-content;max-width:100%;min-width:0;min-height:28px;padding:4px 10px 4px 11px;border:1px solid rgba(232,111,90,.34);border-radius:999px;background:rgba(232,111,90,.10);
+ color:#8f432c;font:inherit;font-size:calc(12.5px*min(var(--fs),1.1));font-weight:700;letter-spacing:-.01em;line-height:1.1;text-align:left;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+body[data-cmpon="1"] #view .cmv-chip:active{background:rgba(232,111,90,.20);border-color:rgba(232,111,90,.52)}
+body[data-cmpon="1"] #view .cmv-chip .cmv-a{flex:none;font-weight:800;font-size:calc(12px*min(var(--fs),1.08));line-height:1;color:#7b6b66}
+body[data-cmpon="1"] #view .cmv-chip .cmv-t{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body[data-cmpon="1"] #view .cmv-chip .cmv-arr{flex:none;margin-left:1px;font-size:calc(15px*min(var(--fs),1.08));line-height:.9;font-weight:700;color:#c4533d}
+/* 후보 접기 (기존 기능 유지 · 얇은 1줄) */
+body[data-cmpon="1"] #view .sgcards .candfold{display:flex;align-items:center;justify-content:center;gap:2px;width:auto;min-height:28px;height:auto;margin:0;padding:4px 12px 5px;border:0;border-radius:0;background:transparent;color:#a3867c;font-size:calc(11.5px*min(var(--fs),1.08));font-weight:800;letter-spacing:-.2px;line-height:1.15;cursor:pointer}
+body[data-cmpon="1"] #view .sgcards .candfold.closed{background:transparent;border-color:transparent;color:#b45309}
+/* 보류(옵션) 섹션 — 풀블리드 여백 보정 */
+body[data-cmpon="1"] #view > .optsec{margin:14px 0 2px}
+body[data-cmpon="1"] #view > .optsec .optbanner{width:auto;margin:0 12px;min-height:40px}
+body[data-cmpon="1"] #view > .optsec .optbody{padding:8px 12px 0}
+
+/* ================================================================
+   v8.36 (2026-12-30) — #70084 📅 일차 버튼 그리드 접기/펼치기
+   · 기본(접힘): 얇은 1줄 바 `📅 5일차 · 12/30(수)` + 오른쪽 `[일차 ▾]` (36px · 세로 ~60px 절약)
+   · 펼침(html[data-tabsopen="1"]): 기존 2줄 그리드 그대로 + 상단 오른쪽 `[접기 ▴]` · 일차 탭 누르면 자동 접기
+   · 상태 localStorage['bkk_plan_tabs_open'] ('1' 펼침 · 그 외 접힘) · 일정 데이터(orders/off/moves) 무변경
+   ================================================================ */
+.tabsbar{display:flex;align-items:center;gap:6px;width:calc(100% - 24px);height:36px;margin:1px 12px 8px;padding:0 6px 0 12px;border:1px solid #ede4e1;border-radius:12px;background:#fff;color:#1e2433;
+ font:inherit;font-size:calc(14px*min(var(--fs),1.16));font-weight:800;letter-spacing:-.3px;line-height:1.15;white-space:nowrap;text-align:left;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+.tabsbar:active{background:#faf3f1}
+.tabsbar .tb-ic{flex:none;font-size:calc(14px*min(var(--fs),1.12));line-height:1}
+.tabsbar .tb-txt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tabsbar .tb-btn{flex:none;margin-left:auto;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;border:1px solid #f8d5ca;background:#fff1ee;color:#b84733;font-size:calc(12px*min(var(--fs),1.12));font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap}
+.tabsfold{display:none;justify-content:flex-end;padding:0 12px 2px}
+.tabsfold-btn{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;border:1px solid #ede4e1;background:#fff;color:#6b5b56;font:inherit;font-size:calc(12px*min(var(--fs),1.12));font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.tabsfold-btn:active{background:#faf3f1}
+.tabs{display:none}
+html[data-tabsopen="1"] body:not([data-pv="pick"]):not([data-pv="rec"]) .tabs{display:grid}
+html[data-tabsopen="1"] body:not([data-pv="pick"]):not([data-pv="rec"]) .tabsbar{display:none}
+html[data-tabsopen="1"] body:not([data-pv="pick"]):not([data-pv="rec"]) .tabsfold{display:flex}
+body[data-pv="pick"] .tabsbar,body[data-pv="pick"] .tabsfold,body[data-pv="rec"] .tabsbar,body[data-pv="rec"] .tabsfold{display:none}
 </style>
 <script>
 /* 🔠 글자 크기 — 첫 화면을 그리기 전에 저장된 배율을 먼저 적용해 깜빡임을 막는다 */
 try{var _fsN=parseFloat(localStorage.getItem('bangkok_plan_font'));if(_fsN>=0.8&&_fsN<=1.5){document.documentElement.style.setProperty('--fs',String(_fsN));if(_fsN>=1.3)document.documentElement.dataset.fs='big'}}catch(e){}
+/* 📅 v8.36 (#70084) — 일차 버튼 그리드 접기/펼치기: 저장된 펼침 상태를 첫 화면 전에 적용 (기본 접힘) */
+try{if(localStorage.getItem('bkk_plan_tabs_open')==='1')document.documentElement.dataset.tabsopen='1'}catch(e){}
 </script>
 </head>
 <body>
@@ -2801,6 +2904,8 @@ try{var _fsN=parseFloat(localStorage.getItem('bangkok_plan_font'));if(_fsN>=0.8&
       <div class="cbtoday" id="cbToday" hidden></div>
     </div>
   </div>
+  <button type="button" class="tabsbar" id="tabsBar" data-tabstoggle="1" aria-expanded="false" aria-controls="tabs" aria-label="일차 선택 펼치기"><span class="tb-ic" aria-hidden="true">📅</span><span class="tb-txt" id="tabsBarTxt">5일차 · 12/30(수)</span><span class="tb-btn" aria-hidden="true">일차 ▾</span></button>
+  <div class="tabsfold" id="tabsFold"><button type="button" class="tabsfold-btn" data-tabstoggle="1" aria-expanded="true" aria-label="일차 선택 접기">접기 ▴</button></div>
   <div class="tabs" id="tabs"></div>
   <div id="pickBar"></div>
 </div>
@@ -14595,6 +14700,23 @@ function gmOpenFromUrl() {
   });
 })();
 
+/* 📅 v8.36 (#70084) — 일차 버튼 그리드 접기/펼치기 (기본 접힘 · localStorage['bkk_plan_tabs_open']='1' 이면 펼침 · orders/off/moves 무변경) */
+const LS_TABS = 'bkk_plan_tabs_open';
+function tabsOpen() { try { return localStorage.getItem(LS_TABS) === '1'; } catch (e) { return false; } }
+function tabsBarPaint() {
+  const el = document.getElementById('tabsBarTxt'); if (!el) return;
+  if (String(state.tab) === 'all') { el.textContent = '전체 보기'; return; }
+  const d = DAYS.find(function (x) { return String(x.n) === String(state.tab); }) || DAYS[0];
+  el.textContent = d.n + '일차' + (d.date ? ' · ' + d.date : '');
+}
+function tabsApply(v) {
+  const on = (v == null) ? tabsOpen() : !!v;
+  try { if (on) document.documentElement.dataset.tabsopen = '1'; else document.documentElement.removeAttribute('data-tabsopen'); } catch (e) {}
+  const bar = document.getElementById('tabsBar'); if (bar) bar.setAttribute('aria-expanded', on ? 'true' : 'false');
+  tabsBarPaint();
+}
+function tabsSetOpen(on) { try { localStorage.setItem(LS_TABS, on ? '1' : '0'); } catch (e) {} tabsApply(on); }
+
 /* ---------- render ---------- */
 function render() {
   const tabs = document.getElementById('tabs');
@@ -14612,6 +14734,7 @@ function render() {
   Array.prototype.forEach.call(tabs.querySelectorAll('button'), b => {
     b.classList.toggle('on', b.dataset.tab === state.tab);
   });
+  tabsApply();   /* 📅 v8.36 (#70084) — 접힌 1줄 바 `📅 N일차 · 날짜` + 펼침 상태 반영 */
   /* 💰 v8.7 상단 비용 막대 1줄 + 오늘 쓴 비용 1줄 */
   updateCostBar();
   document.body.dataset.pv = PICKST.view;
@@ -14699,6 +14822,7 @@ function scrollTop() { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } 
 function dgTabAt(x, y) {
   const tabs = document.getElementById('tabs');
   if (!tabs) return null;
+  if (getComputedStyle(tabs).display === 'none') return null;   /* 📅 v8.36 (#70084) — 접힌 상태에서는 탭 드롭 목표 없음 */
   const tr = tabs.getBoundingClientRect();
   if (y < tr.top - 24 || y > tr.bottom + 22) return null;
   const btns = Array.prototype.slice.call(tabs.querySelectorAll('button[data-tab]'))
@@ -15997,6 +16121,12 @@ document.addEventListener('click', e => {
     save(); render();
     return;
   }
+  const tbt = e.target.closest('[data-tabstoggle]');
+  if (tbt) {   /* 📅 v8.36 (#70084) — 일차 그리드 펼치기/접기 토글 */
+    e.preventDefault();
+    tabsSetOpen(!tabsOpen());
+    return;
+  }
   const tab = e.target.closest('[data-tab]');
   if (tab) {
     state.tab = tab.dataset.tab;
@@ -16006,6 +16136,7 @@ document.addEventListener('click', e => {
       else state.tab = String(EFFST.day || todayDay());
     }
     save(); render();
+    if (tabsOpen()) tabsSetOpen(false);       /* #70084 — 일차를 누르면 이동하면서 자동으로 접기 */
     if (state.tab !== 'all') window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
@@ -18576,6 +18707,48 @@ function realLL(o) {
   return (o && Array.isArray(o.ll) && o.ll.length === 2 && isFinite(o.ll[0]) && isFinite(o.ll[1])) ? [Number(o.ll[0]), Number(o.ll[1])] : null;
 }
 const CMP_CAT_IC = { cafe: '☕', amazon: '🦜', thai: '🍽️', west: '🍽️', spa: '💆', bar: '🍸', shop: '🛍️', sight: '📍' };
+/* 🕒 v8.36 (#69979) — 요약 카드 왼쪽 시간 칸: 시작 시각 + `~종료` (체류 범위가 있으면 그 끝 · 없으면 시작+체류시간 · 고정·숙소 등 제외) */
+function cmpTimeColHTML(e, d) {
+  const tt = String(eTime(e) || '');
+  const tr = pkTimeRange(tt);
+  const lateM = /^(익일|다음날)\s*(.+)$/.exec(tr ? tr.s : tt);
+  const startTxt = tr ? tr.s : (lateM ? lateM[2] : tt);
+  let endTxt = tr ? ('~' + tr.e) : '';
+  if (!tr && !e.fix) {
+    const nm = String((e.o && e.o.name) || '');
+    const sm = toMin(tt);
+    if (sm != null && !/숙소|체크인|체크아웃|출국|도착|복귀/.test(nm)) endTxt = '~' + fmtClock(sm + durOf(e.o));
+  }
+  return '<div class="ct">' +
+    (lateM ? '<span class="ctl">' + esc(lateM[1]) + '</span>' : '') +
+    '<b class="cts">' + esc(startTxt || '–') + '</b>' +
+    (endTxt ? '<span class="cte">' + esc(endTxt) + '</span>' : '') + '</div>';
+}
+/* 🕒 v8.36 — 2줄: `지역 · 가까운 역 · 영업시간` (지역·역은 먼저 말줄임 · 영업시간은 끝까지 · 24시간 영업 포함) */
+function cmpHoursTxt(o) {
+  let h = hoursCardBrief(o);
+  if (!h) { const raw = String((o && o.hours) || ''); if (/24\s*시간/.test(raw)) h = '24시간'; }
+  return h;
+}
+function cmpLine2HTML(o) {
+  const ar = areaOf(o) || '';
+  const stn = nearStationKo(o) || '';
+  const lead = [];
+  if (ar) lead.push(ar);
+  if (stn && String(ar).indexOf(stn) < 0) lead.push(stn);
+  const hrs = cmpHoursTxt(o);
+  if (!lead.length && !hrs) return '';
+  return '<div class="csubrow cmpL2">' +
+    (lead.length ? '<span class="cna">' + esc(lead.join(' · ')) + '</span>' : '') +
+    (lead.length && hrs ? '<span class="cnsep"> · </span>' : '') +
+    (hrs ? '<span class="cnh">' + esc(hrs) + '</span>' : '') + '</div>';
+}
+/* 💰 v8.36 — 3줄: `฿금액 (₩원화)` (krwify 가 원화를 괄호로 붙인다 · 금액 없으면 줄 생략) */
+function cmpLine3HTML(o) {
+  const cst = costOf(o) ? costAt(o) : 0;
+  if (!cst) return '';
+  return '<div class="csubrow cmpL3"><span class="ccost">' + thb(cst) + '</span></div>';
+}
 function compactMoveHTML(e, d, ordOpt, prevGroup) {
   const o = (e && e.o) || {};
   const lb = realLL(o);
@@ -18593,46 +18766,53 @@ function compactMoveHTML(e, d, ordOpt, prevGroup) {
   if (!orgLL) return '';
   const km = kmBetween(orgLL, lb), dt = pkDistTxt(km), walk = km < 1;
   const minTxt = walk ? ('도보 ' + dt.w + '분') : ('🛵 ' + bikeMinByKm(km) + '분');
-  const trp = trPillHTML(orgLL, lb, orgNm, String(o.name || ''));
-  const gmv = '<a class="cmv-g" href="' + esc(grabURL({ o: o })) + '" target="_blank" rel="noopener" data-gograb="1" data-to="' + esc(String(o.name || '')) + '"' + grabAria(o) + '>' +
-      esc(minTxt + ' · ' + dt.d) + '</a>';
-  /* v8.28 (#66545) — 요약 카드 이동 줄도 [BTS/MRT] + [Grab] 2칩 → `🛵 최적 교통` 1칩 */
-  return '<div class="cmv"><span class="cmv-a" aria-hidden="true">↓</span>' + (trp || gmv) + '</div>';
+  const chipTxt = minTxt + ' · ' + dt.d;
+  const dnm = String(o.name || '');
+  /* v8.36 (#69979) — bangkok-karrot v12.20 `.tmv-go` 스타일 연핑크/테라코타 둥근 칩 [↓ 🛵 4분 · 710m ›] */
+  const inner = '<span class="cmv-a" aria-hidden="true">↓</span><span class="cmv-t">' + esc(chipTxt) + '</span><span class="cmv-arr" aria-hidden="true">›</span>';
+  const rec = (pkHav(orgLL, lb) > 0.005) ? trRecommend(orgLL, lb) : null;
+  if (rec) {
+    /* 탭 → v8.35 최단 루트·요금 시트 (data-tro 출발지 = 위에서 고른 prevGroup/직전 카드/locOrigin 그대로) */
+    return '<div class="cmv"><button type="button" class="cmv-chip cmv-go" data-tropen="1" data-tro="' +
+      Number(orgLL[0]).toFixed(6) + ',' + Number(orgLL[1]).toFixed(6) + '" data-trd="' + Number(lb[0]).toFixed(6) + ',' + Number(lb[1]).toFixed(6) +
+      '" data-tron="' + esc(orgNm) + '" data-trdn="' + esc(dnm) + '" title="' +
+      esc('최단 루트·요금 · ' + (orgNm || '출발') + ' → ' + dnm) + '" aria-label="' +
+      esc('최단 루트·요금 보기: ' + (orgNm || '출발') + ' → ' + dnm) + '">' + inner + '</button></div>';
+  }
+  /* 추천 경로가 없으면 기존대로 Grab 호출 링크 */
+  return '<div class="cmv"><a class="cmv-chip" href="' + esc(grabURL({ o: o })) + '" target="_blank" rel="noopener" data-gograb="1" data-to="' + esc(dnm) + '"' + grabAria(o) + '>' + inner + '</a></div>';
 }
 function compactEntryHTML(e, d, mv, num, pkOpt, ordOpt, prevGroup) {
   const o = e.o || {};
   if (e.fix) {
     const fnm = (o.icon ? o.icon + ' ' : '') + esc(o.name || '');
     return '<div class="cent fix" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-cdetail="1">' +
+      cmpTimeColHTML(e, d) +
       '<div class="cth fx" aria-hidden="true">📌</div>' +
-      '<div class="cm"><div class="cnm">' + fnm + '</div><div class="csubrow"><span class="csub">' + esc(eTime(e)) + '</span></div></div></div>';
+      '<div class="cm"><div class="cnm"><span class="cnm-t">' + fnm + '</span></div></div></div>';
   }
   const rec = pickRecOf(o);
   const ph = (rec && rec.photos && rec.photos[0]) || o.img || '';
   const th = ph ? '<div class="cth"><img src="' + esc(pkPhotoSrc(ph)) + '" alt="" loading="lazy" decoding="async"></div>'
     : '<div class="cth fx" aria-hidden="true">' + (CMP_CAT_IC[String(o.catk || '')] || '📍') + '</div>';
-  const ar = areaOf(o);
-  const stn = nearStationKo(o);   /* 🚉 v8.33 (#68149) — 가까운 역 한국어 약칭(2.5km 안) · 지역 줄에만 인라인(높이 0) */
-  const stnOk = (stn && stn !== ar && String(ar || '').indexOf(stn) < 0) ? stn : '';
-  const cst = costOf(o) ? costAt(o) : 0;
-  const csub = (ar ? '<span class="csub">📍 ' + esc(ar) + (stnOk ? '<span class="csubS"> · ' + esc(stnOk) + '</span>' : '') + '</span>' : '') +
-    (cst ? '<span class="csub ccost">' + thb(cst) + '</span>' : '') +
-    /* 🗳️ v8.31 (#67425 · #67517) — 요약 카드에도 투표 버튼 (0표·내 미투표 → 핑크 별 `투표` / 내가 투표 → 결과 pill) */
-    (voteKeyOf(o) ? '<span class="vmin cmpvmin" data-vpollwrap="' + esc(voteKeyOf(o)) + '" data-noswipe="1">' + votePollBtnHTML(voteKeyOf(o)) + '</span>' : '');
   const numTxt = num || 0;
   const ordHTML = numTxt ? '<button type="button" class="ordn' + ((ordOpt || isCand(e.k)) ? ' candnum' : '') + '" data-jump="' + esc(e.k) + '" data-jumpday="' + d.n +
     '" aria-label="순서 이동" aria-haspopup="dialog" title="탭해서 순서 바로 옮기기">' + numTxt + '</button>' : '';
-  const t0 = pkTimeStart(eTime(e));
-  /* 🎯 v8.33 — 요약 카드도 왼쪽 스와이프(.cent.hassw + 뒤 .swact 트레이 · 본문 .bd 슬라이드) — 일반 카드와 같은 swTrayHTML 재사용 */
+  const vk = voteKeyOf(o);
+  /* 🎯 v8.33 — 요약 카드도 왼쪽 스와이프(.cent.hassw + 뒤 .swact 트레이 · 본문 .bd 슬라이드) — 일반 카드와 같은 swTrayHTML 재사용
+     📝 v8.36 (#69979 · #70012) — karrot v12.20 3줄 풀블리드: 시각 · 번호 원 · 썸네일 · ① 이름+★ ② 지역·역·영업시간 ③ ฿(₩)
+     🗳️ 투표 버튼은 단독 항목 0 (행 투표 숨김) · 옵션 2개+ 묶음만 묶음 헤더 오른쪽 1개 (v8.31 voteGroupBtnHTML 그대로) */
   return '<div class="cent hassw' + (e.alt ? ' alt' : '') + '" data-key="' + esc(e.k) + '" data-day="' + d.n + '" data-cdetail="1">' +
     swTrayHTML(e, d) +
     '<div class="bd">' +
-    '<div class="ct"><b>' + esc(t0) + '</b></div>' + th +
-    '<div class="cm"><div class="cnm cnmh">' + ordHTML + '<span class="cnm-t">' + esc(String(o.name || '')) + '</span></div>' +   /* v8.30 — 번호 원을 이름 바로 왼쪽으로 */
-      (csub ? '<div class="csubrow">' + csub + '</div>' : '') + '</div>' +
-    '<span class="cmpmv" data-noswipe="1">' + mvPairHTML(e, d, mv, false, 'cmpv') + '</span>' +
+    cmpTimeColHTML(e, d) + ordHTML + th +
+    '<div class="cm">' +
+      '<div class="cnm"><span class="cnm-t">' + esc(String(o.name || '')) + '</span>' + rateBriefHTML(o) + '</div>' +
+      cmpLine2HTML(o) + cmpLine3HTML(o) +
+      ((vk && pkOpt && pkOpt.isPick) ? '<span class="vmin cmpvmin" data-vpollwrap="' + esc(vk) + '" data-noswipe="1">' + votePollBtnHTML(vk) + '</span>' : '') +   /* #70012 — 옵션 2개+ 묶음 카드만(묶음 투표 시트 연결용 · 화면엔 숨김) · 단독 항목 투표 DOM 0 */
     '</div>' +
-  '</div>' + compactMoveHTML(e, d, ordOpt, prevGroup);
+    '</div>' +
+  '</div>';
 }
 function dayHTMLCompact(d) {
   const list = entries(d);
@@ -18662,6 +18842,8 @@ function dayHTMLCompact(d) {
       const nfo = NUM.get(e) || {};
       if (nfo.fold) return;
       const i = list.indexOf(e);
+      /* 📝 v8.36 — karrot v12.20 처럼 이동 칩이 도착 카드 '바로 위'에 오도록 카드 앞에 그린다 (prevGroup 출발지 규칙 그대로) */
+      inner += compactMoveHTML(e, d, nfo.cand || 0, nfo.prevGroup || null);
       inner += compactEntryHTML(e, d, { up: i !== mvFirst, dn: i !== mvLast }, nfo.num || 0, { isPick: isPick, decide: DECN[nfo.num] || 0 }, nfo.cand || 0, nfo.prevGroup || null);
       const fold = FOLD.get(e);
       if (fold) inner += candFoldHTML(fold);
