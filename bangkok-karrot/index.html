@@ -690,6 +690,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   --amber-bg:rgba(245,196,81,.10); --amber-line:rgba(245,196,81,.42); --amber-tx:#f3d488;
   --slot-bg:#1b1d21; --slot-tx:#cfd3da;
   --green-bg:#153a24; --green-tx:#86efac; --teal-bg:#0f3330; --teal-tx:#5eead4;
+  --grab-bg:#DCF8E4; --grab-line:#8CE0A7; --grab-ink:#008A3C;
   --gal-bg:#22242a; --nav-bg:rgba(34,36,41,.88); --nav-line:rgba(255,255,255,.09); --nav-active:rgba(255,255,255,.10);
   --sheet-bg:#1a1b1f; --bd:rgba(0,0,0,.6); --shadow:0 10px 28px rgba(0,0,0,.45);
   --map-bg:#17191d; --map-land:#1e2127; --map-park:#1c2f27; --map-river:#1c3448; --map-river2:#24435c; --map-bts:#24453a; --map-lab:#8b93a1; --map-dot:#3a3f48;
@@ -704,6 +705,7 @@ html[data-theme="light"]{
   --amber-bg:rgba(217,160,30,.10); --amber-line:rgba(217,160,30,.40); --amber-tx:#7c5807;
   --slot-bg:#f7f8fa; --slot-tx:#4b5563;
   --green-bg:#dcfce7; --green-tx:#166534; --teal-bg:#ccfbf1; --teal-tx:#0f766e;
+  --grab-bg:#D5F5DE; --grab-line:#8CE0A7; --grab-ink:#009E46;
   --gal-bg:#eef0f3; --nav-bg:rgba(255,255,255,.86); --nav-line:rgba(20,22,26,.08); --nav-active:rgba(20,22,26,.06);
   --sheet-bg:#ffffff; --bd:rgba(15,18,24,.42); --shadow:0 10px 28px rgba(20,22,26,.14);
   --map-bg:#fafbfc; --map-land:#ffffff; --map-park:#dcefe0; --map-river:#cde6f4; --map-river2:#e6f4fc; --map-bts:#bfe3d2; --map-lab:#7a828f; --map-dot:#cbbfb9;
@@ -926,7 +928,11 @@ html.sheet-open body{position:fixed;left:0;right:0;width:100%}
 .sheet.has-foot .shbody{padding-bottom:18px}
 .sh-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 8px}
 .sh-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.02em;line-height:1.3}
-.sh-x{flex:none;width:32px;height:32px;border-radius:50%;background:var(--chip);color:var(--text2);display:flex;align-items:center;justify-content:center;font-size:14px}
+/* v12.15 #67158 — 닫기 × 크게(39px)·선명하게(고대비) */
+.sh-x{flex:none;width:39px;height:39px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.sh-x:active{background:rgba(255,255,255,.30);filter:none}
+html[data-theme="light"] .sh-x{background:#F0F1F4;border-color:#D8DBE2;color:#1C1E22}
+html[data-theme="light"] .sh-x:active{background:#E1E4EA}
 .sh-sub{margin:0 0 8px;font-size:13px;color:var(--text2);font-weight:500}
 
 /* detail sheet */
@@ -949,6 +955,9 @@ html.sheet-open body{position:fixed;left:0;right:0;width:100%}
 .dlinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:42px;padding:0 14px;border-radius:12px;background:var(--chip);color:var(--text);font-size:13.5px;font-weight:700;white-space:nowrap}
 .btn.primary{background:var(--accent);color:var(--accent-text)}
+.btn.grab{background:var(--grab-bg);color:var(--grab-ink);border:1px solid var(--grab-line);font-weight:800}
+.btn.grab:active{filter:brightness(.96)}
+.btn.grab .gr-wm{display:block;flex:none;width:46px;height:26.3px}
 .btn.lineb{background:#06C755;color:#fff;font-weight:800}
 .dlinks .btn.lineb:link,.dlinks .btn.lineb:visited{background:#06C755;color:#fff}
 .btn.gmap{background:var(--chip);gap:6px}
@@ -1094,10 +1103,10 @@ html[data-theme="light"] .tact.grab{color:#067a40}
 .sw-act:active{filter:brightness(1.18)}
 .sw-act svg{width:20px;height:20px;flex:none;display:block}
 .sw-act span{pointer-events:none}
-.sw-act.grab{background:#00B14F}
-.sw-act.grab:active{filter:brightness(1.1)}
-.sw-act.grab svg.sw-grabwm{width:40px;height:16px}
-.sw-act.grab span{font-size:11px;letter-spacing:-0.03em;white-space:nowrap}
+.sw-act.grab{background:var(--grab-bg);border:1.5px solid var(--grab-line);color:var(--grab-ink)}
+.sw-act.grab:active{filter:brightness(.96)}
+.sw-act.grab .gr-wm{width:42px;height:24.1px;margin:0 auto}
+.sw-act.grab span{display:none}
 .sw-act.del{background:#ff5a2d}
 .sw-act.del:active{background:#e84a1d;filter:none}
 .sw > .trow{position:relative;z-index:1;background:var(--bg);transform:translateX(0);will-change:transform;touch-action:pan-y;-webkit-user-select:none;user-select:none}
@@ -1110,7 +1119,7 @@ html[data-theme="light"] .tact.grab{color:#067a40}
 .slot-cards > .sw:last-child{border-bottom:0}
 .slot-cards > .sw > .trow{border-bottom:0}
 html[data-theme="light"] .sw-act{background:#474c57}
-html[data-theme="light"] .sw-act.grab{background:#00B14F}
+html[data-theme="light"] .sw-act.grab{background:var(--grab-bg);border-color:var(--grab-line);color:var(--grab-ink)}
 html[data-theme="light"] .sw-act.del{background:#ff5a2d}
 
 /* move sheet (몇 번째로 옮길까요?) */
@@ -1188,8 +1197,9 @@ html[data-theme="light"] .leaflet-control-attribution{background:rgba(255,255,25
 .mpick-acts{display:flex;gap:6px;margin-top:6px}
 .mpick-btn{height:26px;padding:0 10px;border-radius:8px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap}
 .mpick-btn.gmap{background:var(--accent-soft);color:var(--accent)}
-.mpick-btn.grab{background:rgba(0,177,79,.16);color:#16a34a}
-html[data-theme="light"] .mpick-btn.grab{color:#067a40}
+.mpick-btn.grab{background:var(--grab-bg);color:var(--grab-ink);border:1px solid var(--grab-line);font-weight:800}
+.mpick-btn.grab .gr-wm{display:block;width:26px;height:14.9px}
+html[data-theme="light"] .mpick-btn.grab{color:var(--grab-ink)}
 .mpick-x{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--chip);color:var(--text2);font-size:11px;display:flex;align-items:center;justify-content:center}
 
 /* mini map sheet */
@@ -1605,9 +1615,10 @@ html[data-theme="light"] .leaflet-control-attribution{background:rgba(255,255,25
 .geoc-rate{min-width:0;font-size:12.5px;font-weight:700;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .geoc-rate b{font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;color:var(--text)}
 a.geoc-rate:active{opacity:.65}
-.geoc-grab{flex:none;height:34px;padding:0 12px;border-radius:10px;background:rgba(0,177,79,.16);color:#16a34a;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap}
-.geoc-grab:active{background:rgba(0,177,79,.28)}
-html[data-theme="light"] .geoc-grab{color:#067a40}
+.geoc-grab{flex:none;height:34px;padding:0 10px;border-radius:10px;background:var(--grab-bg);color:var(--grab-ink);border:1px solid var(--grab-line);font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap}
+.geoc-grab:active{filter:brightness(.96)}
+html[data-theme="light"] .geoc-grab{color:var(--grab-ink)}
+.geoc-grab .gr-wm{display:block;width:34px;height:19.5px}
 .gmchips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
 /* v12.8: 반경 칩 [300m][500m][1km][2km] 4개 한 줄 */
 .gsrch{display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 6px;min-width:0}
@@ -1895,22 +1906,31 @@ html[data-theme="light"]{--tr-arl:#C8102E;--tr-tx:#14161a;--tr-xf:#9aa1ac}
 .rtsum #rtOptCmp { display: inline; line-height: 1.5; word-break: keep-all; overflow-wrap: break-word }
 
 /* v12.13 #66545/#66559 — `🛵 최적 교통` 통합 칩 · 최단 루트 정렬 카드 */
-.tmove .trgo-opt { font-family: "Pretendard Variable", Pretendard, "DM Sans", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: -0.02em; height: 23px; padding: 0 8px; gap: 2px }
+/* v12.15 #67202/#67209 — 동선 짜기 연결 줄 오른쪽 끝 `최적 교통 확인` 핑크 아웃라인 알약(채우지 않음) · + 끼워넣기는 왼쪽에 작고 연하게 */
+.tmove .trgo-opt { font-family: "Pretendard Variable", Pretendard, "DM Sans", sans-serif; font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; height: 31px; padding: 0 12px; gap: 3px; border-radius: 999px; background: rgba(224,109,147,.08); color: #FFA3C2; border: 2px solid #F082A8; box-shadow: none }
+.tmove .trgo-opt:active { filter: brightness(1.08); background: rgba(224,109,147,.18) }
+html[data-theme="light"] .tmove .trgo-opt { background: #FFFFFF; color: #C93D6B; border-color: #E06D93 }
+html[data-theme="light"] .tmove .trgo-opt:active { background: #FFEAF1 }
 .bralt-btns { flex: none; display: flex; flex-direction: column; gap: 4px; align-items: stretch }
-.bralt-btns .brgrab { height: 26px; padding: 0 8px; font-size: 10.5px; white-space: nowrap }
-.brcard.brfeat .brttl { font-size: 14.5px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; line-height: 1.25 }
+.bralt-btns .brgrab { height: 26px; padding: 0 6px; gap: 3px; font-size: 11px; white-space: nowrap }
+.bralt-btns .brgrab .gr-wm { width: 22px; height: 12.6px }
+.brcard.brfeat .brttl { font-size: 16px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; line-height: 1.25 }
 .brgrab.brgrab-full { display: flex; width: 100%; height: 38px; border-radius: 11px; font-size: 13px; font-weight: 800; margin-top: 1px }
-/* v12.14 #66774 — Grab 직행·Grab+전철·전철+도보 합계 줄을 한 모양으로: 큼직한 강조색 `약 N분 · ~฿X` + 회색 `(₩Y)` */
-.brsum { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 5px; min-width: 0; font-family: "DM Sans", "Pretendard Variable", sans-serif; font-size: 17px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums }
+/* v12.15 #66903 — 시트 글씨 한 단계 확대 + keep-all · 카드 높이는 패딩/gap 으로 상쇄 */
+.brsum { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 5px; min-width: 0; font-family: "DM Sans", "Pretendard Variable", sans-serif; font-size: 18.5px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; word-break: keep-all; overflow-wrap: break-word }
 .brsum .bs-t { white-space: nowrap }
 .brsum b, .brsum em { font-weight: 800 }
 .brsum em { font-style: normal }
-.brsum small { font-size: 12px; font-weight: 700; color: var(--text2); white-space: nowrap }
-.brdet { margin-top: 1px; font-size: 11.5px; font-weight: 700; color: var(--text2); letter-spacing: -0.01em; line-height: 1.35; word-break: keep-all; overflow-wrap: break-word }
-/* v12.14 #66774 — Grab 직행 버튼 줄 2등분: Grab 호출 | 실시간 교통(구글 지도 driving) */
+.brsum small { font-size: 13px; font-weight: 700; color: var(--text2); white-space: nowrap }
+.brdet { margin-top: 1px; font-size: 12.5px; font-weight: 700; color: var(--text2); letter-spacing: -0.01em; line-height: 1.3; word-break: keep-all; overflow-wrap: break-word }
+/* v12.15 #66903 — 1순위 최단 코스 제목 맨 앞 큰 `추천` 배지 (강조색 바탕 + 흰 글씨 · 오른쪽 ⚡ 최단 배지와 나란히) */
+.brreco { flex: none; display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; box-sizing: border-box }
+/* v12.15 #66888/#66925 — Grab 직행 버튼 줄 2등분: 왼쪽 연두색 [Grab] | 오른쪽 [G 실시간 교통 ↗](구글 지도 driving · v12.14 위치 그대로) */
 .brbtnrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-width: 0; margin-top: 1px }
 .brbtnrow .brgrab.brgrab-full { width: 100%; height: 38px; border-radius: 11px; font-size: 13px; font-weight: 800; margin-top: 0; padding: 0 8px }
-.brbtnrow .brgmap { background: var(--accent); color: var(--accent-text) }
+.brbtnrow .brgmap { background: var(--accent); color: var(--accent-text); border-color: transparent; gap: 5px }
+.brbtnrow .brgmap .ggb { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 21px; height: 21px; border-radius: 50%; background: #fff }
+.brbtnrow .brgmap .ggb svg { display: block; width: 15px; height: 15px }
 .brbtnrow .brgmap:active { filter: brightness(1.08) }
 .bralt[data-brk="direct"] { flex-direction: column; align-items: stretch; gap: 8px }
 
@@ -1920,7 +1940,7 @@ html[data-theme="light"]{--tr-arl:#C8102E;--tr-tx:#14161a;--tr-xf:#9aa1ac}
    ===================================================================== */
 /* 🔢 v12.13 — 순서 바꾸기 시트 (제목× · ▲▼ 한 줄 · 노란 음영 다중 선택 목록 · [완료]) */
 .jsh-hd h3{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jsh-steprow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin:0 0 9px}
+.jsh-steprow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0}
 .jsh-step{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--chip);color:var(--text);font:inherit;font-size:20px;font-weight:800;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .jsh-step:active{background:var(--surf2)}
 .jsh-step:disabled{opacity:.36;pointer-events:none}
@@ -1943,7 +1963,7 @@ html[data-theme="dark"] .jsh-row.sel{background:rgba(245,158,11,.20);border-colo
 html[data-theme="dark"] .jsh-row.sel:active{background:rgba(245,158,11,.30)}
 html[data-theme="dark"] .jsh-row.sel .jsh-nm{color:#FDE68A}
 html[data-theme="dark"] .jsh-row.sel .jsh-cat{background:rgba(245,158,11,.28);color:#FDE68A}
-.jsh-foot{display:flex}
+.jsh-foot{display:flex;flex-direction:column;gap:9px}
 .jsh-done{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-text);font:inherit;font-size:17px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
 .jsh-done:active{filter:brightness(1.08)}
 
@@ -1994,8 +2014,9 @@ html[data-theme="dark"] .rtchip.on{background:rgba(245,158,11,.20);color:#FDE68A
 .hrc-map{flex:none;display:inline-flex;align-items:center;gap:2px;min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);background:var(--chip);color:var(--text2);font-size:11.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.1;text-decoration:none;white-space:nowrap;box-sizing:border-box}
 .hrc-meta{margin:3px 1px 8px;font-size:12.5px;font-weight:700;color:var(--text2);line-height:1.35;overflow-wrap:break-word;word-break:keep-all}
 .hrc-meta b{font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
-.hrc-grab{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;border-radius:13px;background:#00B14F;color:#fff;font-size:15px;font-weight:900;letter-spacing:-0.01em;line-height:1.2;text-decoration:none;white-space:nowrap;box-sizing:border-box}
-.hrc-grab:active{filter:brightness(.94)}
+.hrc-grab{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;border-radius:13px;background:var(--grab-bg);color:var(--grab-ink);border:1px solid var(--grab-line);text-decoration:none;white-space:nowrap;box-sizing:border-box}
+.hrc-grab:active{filter:brightness(.96)}
+.hrc-grab .gr-wm{display:block;width:50px;height:28.6px}
 
 /* 🚇 v12.13 — 카드 사이 이모지 없는 BTS / MRT pill 버튼 */
 .trgo{flex:none;display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);font-family:"DM Sans","Pretendard Variable",sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.02em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
@@ -2005,25 +2026,29 @@ html[data-theme="dark"] .rtchip.on{background:rgba(245,158,11,.20);color:#FDE68A
 .trback{flex:none;height:30px;padding:0 10px;border-radius:9px;background:var(--chip);color:var(--chip-tx);font:inherit;font-size:12px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;cursor:pointer}
 .trback:active{background:var(--surf2)}
 .trctxbar{margin-top:0}
-.brcard{display:flex;flex-direction:column;gap:7px;padding:11px 12px 12px;border-radius:16px;background:var(--surf);border:1.5px solid var(--accent);min-width:0}
+.brcard{display:flex;flex-direction:column;gap:6px;padding:10px 12px 11px;border-radius:16px;background:var(--surf);border:1.5px solid var(--accent);min-width:0}
 .brhead{display:flex;align-items:center;gap:6px;min-width:0}
-.brbadge{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:var(--accent);color:var(--accent-text);font-size:11.5px;font-weight:900;letter-spacing:-0.01em;line-height:1;white-space:nowrap}
-.brttl{flex:1 1 auto;min-width:0;font-size:13px;font-weight:800;color:var(--text);letter-spacing:-0.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brleg{display:flex;align-items:center;gap:7px;min-height:30px;min-width:0}
+.brbadge{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:999px;background:var(--accent);color:var(--accent-text);font-size:12.5px;font-weight:900;letter-spacing:-0.01em;line-height:1;white-space:nowrap}
+.brttl{flex:1 1 auto;min-width:0;font-size:14px;font-weight:800;color:var(--text);letter-spacing:-0.01em;line-height:1.25;white-space:normal;overflow-wrap:break-word;word-break:keep-all}
+.brleg{display:flex;align-items:center;gap:6px;min-height:30px;min-width:0}
 .bric{flex:none;width:22px;text-align:center;font-size:15px;line-height:1}
-.brt{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--text);letter-spacing:-0.01em;line-height:1.35;word-break:keep-all;overflow-wrap:break-word}
+.brt{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:700;color:var(--text);letter-spacing:-0.01em;line-height:1.3;word-break:keep-all;overflow-wrap:break-word}
 .brt b{font-weight:800}
 .brt em{font-style:normal;font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
-.brt small{font-size:11px;font-weight:700;color:var(--text2)}
-.brgrab{flex:none;display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 9px;border-radius:9px;background:#00B14F;color:#fff;font-size:11px;font-weight:800;letter-spacing:-0.01em;line-height:1;white-space:nowrap;text-decoration:none;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-.brtotal{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-top:8px;margin-top:1px;border-top:1px dashed var(--line2);min-width:0}
+.brt small{font-size:12px;font-weight:700;color:var(--text2)}
+.brgrab{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:28px;padding:0 7px;border-radius:9px;background:var(--grab-bg);color:var(--grab-ink);border:1px solid var(--grab-line);font-size:11px;font-weight:800;letter-spacing:-0.01em;line-height:1;white-space:nowrap;text-decoration:none;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.brgrab:active{filter:brightness(.96)}
+.brgrab .gr-wm{flex:none;display:block;width:30px;height:17.2px}
+.brgrab.brgrab-full .gr-wm{width:42px;height:24.1px}
+.brtotal{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-top:7px;margin-top:1px;border-top:1px dashed var(--line2);min-width:0}
 .brtotal .bk{font-size:12px;font-weight:800;color:var(--text2);white-space:nowrap}
 .brtotal .bv{font-family:"DM Sans","Pretendard Variable",sans-serif;font-size:19px;font-weight:800;color:var(--accent);letter-spacing:-0.02em;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
 .brtotal .bv small{font-size:12px;font-weight:700;color:var(--text2)}
-.bralt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 12px;border-radius:14px;background:var(--surf);border:1px solid var(--line);min-width:0;margin-top:7px}
+.bralt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:6px 12px;border-radius:14px;background:var(--surf);border:1px solid var(--line);min-width:0;margin-top:7px}
 .bralt-l{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
-.bralt-l > b{font-size:12.5px;font-weight:800;color:var(--text);letter-spacing:-0.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bralt-l span{font-size:12.5px;font-weight:700;color:var(--text2);letter-spacing:-0.01em;line-height:1.3;word-break:keep-all}
+.bralt-l > b{font-size:14px;font-weight:800;color:var(--text);letter-spacing:-0.01em;line-height:1.25;white-space:normal;overflow-wrap:break-word;word-break:keep-all}
+.bralt-l > span{font-size:13.5px;font-weight:700;color:var(--text2);letter-spacing:-0.01em;line-height:1.3;word-break:keep-all;overflow-wrap:break-word}
+.bralt .brsum{line-height:1.15}
 .bralt-l span em{font-style:normal;font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
 .braltwalk{padding:4px 4px 0;font-size:11.5px;font-weight:700;color:var(--text2);line-height:1.35;word-break:keep-all;overflow-wrap:break-word}
 .trfootrow{display:flex;gap:6px;align-items:stretch;margin-top:10px;min-width:0}
@@ -2044,7 +2069,17 @@ html[data-theme="dark"] .rtchip.on{background:rgba(245,158,11,.20);color:#FDE68A
 .vchip:active{filter:brightness(1.1)}
 .vother{margin-top:6px;font-size:12px;font-weight:700;color:var(--text2);line-height:1.3;word-break:keep-all}
 .vother b{color:var(--text);font-weight:800}
-.vmini{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:var(--text2);letter-spacing:-0.01em;line-height:1.2;white-space:nowrap}
+/* v12.15 #67237/#67252 — 카드 위 단일 투표 pill: 0표 `투표`(은은한 핑크 테두리) ↔ 1표↑ 결과 pill(로즈 틴트 · 탭해서 수정·해제) */
+.vmini{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:24px;padding:0 9px;border-radius:999px;border:1px solid var(--accent-soft);background:transparent;color:var(--text);font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-0.01em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.vmini:active{filter:brightness(1.08);background:var(--accent-soft)}
+.vmini.has{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:800}
+/* 상세 시트 둘이 투표 — 버튼 안 표 수 + 하단 결과 1줄 요약 */
+.vchip .vcnt{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;margin-left:1px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-family:"DM Sans","Pretendard Variable",sans-serif;font-size:10.5px;font-weight:800;line-height:1;box-sizing:border-box}
+.vchip.on .vcnt{background:var(--accent-text);color:var(--accent)}
+.vsum{margin-top:8px;font-size:12px;font-weight:700;color:var(--text2);line-height:1.4;letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:break-word}
+.vsum .vsum-none{color:var(--text2);font-weight:600}
+.vsum .vsum-both{color:var(--accent);font-weight:800}
+.vsum b{color:var(--text);font-weight:800}
 .adgr{flex-direction:column;align-items:stretch;gap:2px}
 .adgr-main{display:flex;align-items:center;gap:7px;min-width:0}
 .adgr-vote{display:flex;align-items:center;gap:6px;min-width:0;padding:0 0 6px 38px}
@@ -2054,7 +2089,23 @@ html[data-theme="dark"] .rtchip.on{background:rgba(245,158,11,.20);color:#FDE68A
 .adgr-vote .voth b{color:var(--text);font-weight:800}
 
 .trmaphd h3{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bralt-l span small{font-size:11px;font-weight:700;color:var(--text2)}
+.bralt .brsum small{font-size:13px;font-weight:700;color:var(--text2)}
+/* v12.15 — 빠른 액션 시트(\.act) · 구글 장소 추가 시트(\.rsadd) Grab 버튼도 연두색 + 영문 Grab 워드마크만 */
+.act.grabact{justify-content:center;gap:0;margin:2px 0;border:1px solid var(--grab-line);border-radius:12px;background:var(--grab-bg);color:var(--grab-ink);text-decoration:none}
+.act.grabact:active{filter:brightness(.96)}
+.act.grabact .gr-wm{display:block;width:46px;height:26.3px}
+.rsadd.grabact{border:1px solid var(--grab-line);background:var(--grab-bg);color:var(--grab-ink)}
+.rsadd.grabact:active{filter:brightness(.96)}
+.rsadd.grabact .gr-wm{display:block;width:32px;height:18.3px}
+/* v12.15 #67202 — 이동 줄 높이 여유(31px 알약) · + 끼워넣기 작고 연하게 */
+.tmove{height:auto;min-height:32px;padding-top:1px;padding-bottom:1px}
+.tmv-ins{height:24px;padding:0 8px;background:transparent;border:1px solid var(--line2);color:var(--text2);font-size:11.5px;font-weight:700}
+.tmv-ins:active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+/* v12.15 #67107 — 바텀시트 아래로 스와이프 중 */
+.sheet.sh-drag{transition:none!important}
+/* v12.15 — 상단 핸들·헤더는 세로 당김 전용(가로 스와이프·스크롤 충돌 0) */
+.shgrab{touch-action:none}
+.shslot-top{touch-action:pan-x}
 </style>
 </head>
 <body>
@@ -3374,7 +3425,7 @@ function geoCardHTML(r, km) {
   h += '<div class="geoc-foot">' + ((Number(r.rate) > 0 && mapU)
     ? ('<a class="geoc-rate" href="' + esc(mapU) + '" target="_blank" rel="noopener" data-grate="1" aria-label="' + esc(r.name + ' 구글 평점 · 구글 지도 열기') + '">' + rateIn + '</a>')
     : ('<span class="geoc-rate">' + rateIn + '</span>')) +
-    '<a class="geoc-grab" href="' + esc(grabURL(r)) + '" target="_blank" rel="noopener" aria-label="' + esc(r.name + ' Grab 호출') + '">Grab 호출</a></div>';
+    '<a class="geoc-grab" href="' + esc(grabURL(r)) + '" target="_blank" rel="noopener" aria-label="' + esc(r.name + ' Grab') + '">' + GRAB_WM_SVG + '</a></div>';
   h += '</div>';
   return h;
 }
@@ -4034,7 +4085,7 @@ function showMapPick(key, o) {
     '<div class="mpick-bd"><b class="mpick-nm">' + esc(name) + '</b>' +
     '<div class="mpick-meta">' + esc(meta) + '</div>' +
     '<div class="mpick-acts"><a class="mpick-btn gmap" href="' + esc(mapU) + '" target="_blank" rel="noopener noreferrer">구글 지도 ↗</a>' +
-    (grabU ? '<a class="mpick-btn grab" href="' + esc(grabU) + '" target="_blank" rel="noopener noreferrer">Grab 호출</a>' : '') + '</div></div>' +
+    (grabU ? '<a class="mpick-btn grab" href="' + esc(grabU) + '" target="_blank" rel="noopener noreferrer" aria-label="Grab">' + GRAB_WM_SVG + '</a>' : '') + '</div></div>' +
     '<button type="button" class="mpick-x" data-act="mappickclose" aria-label="닫기">✕</button></div>';
   box.classList.add('on');
   var mbox = document.getElementById('mapbox'); if (mbox) mbox.classList.add('mpick-on');
@@ -4074,8 +4125,9 @@ var SLOT_DEF = {
   fixed: { n: '고정', ic: '📌' }
 };
 var SW_TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.9 12.2a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/><path d="M10 11v5.5M14 11v5.5"/></svg>';
-/* v12.4: 스와이프 그랩 원형 버튼용 흰색 Grab 워드마크(인라인 SVG · 외부 요청 0) */
-var SW_GRAB_SVG = '<svg class="sw-grabwm" viewBox="0 0 46 18" aria-hidden="true" focusable="false"><text x="23" y="14.4" text-anchor="middle" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="16.5" font-weight="800" letter-spacing="-0.6" fill="#ffffff">Grab</text></svg>';
+/* v12.15 #66888 — 모든 Grab 버튼 공통: bangkok-plan 스와이프 원형의 공식 Grab 워드마크 SVG 그대로 (viewBox 3.9 0 41.9 24 · DM Sans 800 italic · fill=currentColor 로 테마색 적용) */
+var GRAB_WM_SVG = '<svg class="gr-wm" viewBox="3.9 0 41.9 24" aria-hidden="true" focusable="false"><text x="24" y="17.5" text-anchor="middle" font-family="DM Sans, Pretendard, -apple-system, sans-serif" font-size="17.5" font-weight="800" font-style="italic" letter-spacing="-.7" fill="currentColor">Grab</text></svg>';
+var SW_GRAB_SVG = GRAB_WM_SVG;
 /* v12.3: 일정 카드 왼쪽 스와이프 트레이 — 지도(Google G)·그랩·삭제(고정 일정은 삭제 없이 지도·그랩만) */
 function swTrayHTML(d, e) {
   var o = (e && e.o) || {}, p = placeOfEntry(o);
@@ -4086,7 +4138,7 @@ function swTrayHTML(d, e) {
   var nm = o.name || '';
   var h = '';
   if (mapU) h += '<a class="sw-act map" href="' + esc(mapU) + '" target="_blank" rel="noopener" data-swact="map" aria-label="' + esc(nm + ' 구글 지도 열기') + '">' + G_GICON + '<span>지도</span></a>';
-  if (grabU) h += '<a class="sw-act grab" href="' + esc(grabU) + '" target="_blank" rel="noopener" data-swact="grab" aria-label="' + esc(nm + '까지 Grab 호출') + '">' + SW_GRAB_SVG + '<span>그랩 호출</span></a>';
+  if (grabU) h += '<a class="sw-act grab" href="' + esc(grabU) + '" target="_blank" rel="noopener" data-swact="grab" aria-label="' + esc(nm + '까지 Grab') + '">' + SW_GRAB_SVG + '</a>';
   if (!e.fix) h += '<button type="button" class="sw-act del" data-act="swdel" data-swact="del" data-k="' + esc(e.k) + '" data-day="' + d.n + '" aria-label="' + esc(nm + ' 삭제') + '">' + SW_TRASH_SVG + '<span>삭제</span></button>';
   return h ? ('<div class="sw-tray">' + h + '</div>') : '';
 }
@@ -4267,11 +4319,11 @@ function schedMoveRow(d, prevE, curE, addLabel) {
   var nm = (curE.o && curE.o.name) || '';
   var lab = addLabel || '+ 끼워넣기';
   var h = '<div class="tmove' + (isDep ? ' tmove-dep' : '') + '" data-day="' + d.n + '" data-before="' + esc(curE.k) + '">';
-  /* v12.13: 카드 사이 이동 줄 왼쪽에 이모지 없는 BTS / MRT pill (최단 경로 첫 승차 시스템 기준 · 직전 카드→이 카드) */
-  if (!isDep) h += trGoBtnHTML(d, prevE, curE);
   /* v12.4: 이동 연결 줄에서 Grab 호출 링크·텍스트 제거 — 이동 시간 + 끼워넣기만(호출은 스와이프 원형 버튼·상세 시트에 유지) */
   h += '<span class="tmv-grab static"><span class="rsmovetxt">' + esc(txt) + '</span></span>';
   if (!isDep) h += '<button type="button" class="tmv-ins" data-act="insopen" data-k="' + esc(prevE.k) + '" data-before="' + esc(curE.k) + '" data-day="' + d.n + '" aria-label="' + esc(((prevE.o && prevE.o.name) || '') + ' ↔ ' + nm + ' 사이에 끼워넣기') + '">' + esc(lab) + '</button>';
+  /* v12.15 #67209: `최적 교통 확인` 핑크 아웃라인 알약은 연결 줄 오른쪽 끝 */
+  if (!isDep) h += trGoBtnHTML(d, prevE, curE);
   h += '</div>';
   return h;
 }
@@ -4329,7 +4381,7 @@ function schedHTML() {
       rw += '<div class="tbody">';
       rw += '<div class="tname">' + esc(entryName(o)) + '</div>';
       rw += '<div class="tmeta">' + (ck && ck !== 'etc' ? '<span class="pillc cat">' + catLabel(ck) + '</span>' : '') + (e.alt ? '<span class="pillc opt">옵션</span>' : '') + (cand ? '<span class="pillc cand">후보</span>' : '') +
-        (areaTxt ? '<span>' + esc(areaTxt) + '</span>' : '') + (p && p.vint ? '<span class="pillc opt">빈티지·편집샵</span>' : '') + voteMiniHTML(p ? p.key : pkn(o.name)) + '</div>';
+        (areaTxt ? '<span>' + esc(areaTxt) + '</span>' : '') + (p && p.vint ? '<span class="pillc opt">빈티지·편집샵</span>' : '') + (e.fix ? '' : voteMiniHTML(p ? p.key : pkn(o.name))) + '</div>';
       rw += '<div class="tcost">' + priceStr + '</div>' + a60HTML(p);
       if (!e.fix) {
         rw += '<div class="tacts">' +
@@ -4407,7 +4459,7 @@ function todayHTML() {
     h += '<div class="tthumb">' + thumb + '</div>';
     h += '<div class="tbody"><div class="tname">' + esc(entryName(o)) + '</div>';
     h += '<div class="tmeta">' + (ck && ck !== 'etc' ? '<span class="pillc cat">' + catLabel(ck) + '</span>' : '') +
-      (areaTxt ? '<span>' + esc(areaTxt) + '</span>' : '') + (p && p.vint ? '<span class="pillc opt">빈티지·편집샵</span>' : '') + voteMiniHTML(p ? p.key : pkn(o.name)) +
+      (areaTxt ? '<span>' + esc(areaTxt) + '</span>' : '') + (p && p.vint ? '<span class="pillc opt">빈티지·편집샵</span>' : '') + (e.fix ? '' : voteMiniHTML(p ? p.key : pkn(o.name))) +
       (b.isOpt ? '<button type="button" class="pillc opt jgrp" data-act="jumpgrp" data-day="' + d.n + '" data-slot="' + esc(b.key) + '" data-firstk="' + esc(b.items[0].k) + '" aria-label="' + esc(b.def.n + ' ' + b.items.length + '개 중 선택 · 동선 짜기에서 후보 보기') + '">' + b.items.length + '개 중 선택</button>' : '') + '</div>';
     h += '<div class="tcost">' + priceStr + '</div>' + a60HTML(p) + '</div>';
     h += '</div>' + (swTray ? '</div>' : '');
@@ -5633,7 +5685,7 @@ function homeReturnHTML(e, d) {
     '<div class="hrc-top"><span class="hrc-ttl">🏠 숙소로 귀가 (CJ ELAND)</span>' +
     '<a class="hrc-map" href="' + esc(HOME_RETURN.map) + '" target="_blank" rel="noopener" data-hretmap="1" aria-label="CJ ELAND 구글 지도에서 열기">지도 <span aria-hidden="true">↗</span></a></div>' +
     '<div class="hrc-meta">' + meta + '</div>' +
-    '<a class="hrc-grab" href="' + esc(grabURL(HOME_RETURN)) + '" target="_blank" rel="noopener" data-grab="1" data-from="' + esc(String(o.name || '')) + '" data-to="CJ ELAND (통로)" aria-label="CJ ELAND 숙소로 귀가 Grab 호출">Grab 호출</a>' +
+    '<a class="hrc-grab" href="' + esc(grabURL(HOME_RETURN)) + '" target="_blank" rel="noopener" data-grab="1" data-from="' + esc(String(o.name || '')) + '" data-to="CJ ELAND (통로)" aria-label="CJ ELAND 숙소로 귀가 Grab">' + GRAB_WM_SVG + '</a>' +
     '</div>';
 }
 function wheretoHTML() {
@@ -6785,7 +6837,7 @@ function renderDetail() {
   h += '<div class="dlinks">';
   if (p.map) h += '<a class="btn gmap" href="' + esc(p.map) + '" target="_blank" rel="noopener" data-gmap="1">' + G_GICON + '구글 지도</a>';
   h += '<button type="button" class="btn sharebtn" data-act="dshare" data-k="' + esc(p.key) + '" aria-label="' + esc(p.name + ' 의견 묻기') + '">💬 의견 묻기</button>';
-  h += '<a class="btn primary" href="' + esc(grabURL(p)) + '" target="_blank" rel="noopener" data-grab="1">Grab 호출</a>';
+  h += '<a class="btn grab" href="' + esc(grabURL(p)) + '" target="_blank" rel="noopener" data-grab="1" aria-label="' + esc(p.name + ' Grab') + '">' + GRAB_WM_SVG + '</a>';
   /* v12.9: 연락처(LINE·메일·전화) 1개 이상 → `💬 예약 문의` 자동 문구 시트 버튼 1개 (기존 LINE 직접 버튼 대체) */
   if (bkHasChannels(p)) h += '<button type="button" class="btn bkopen' + ((p.line && (p.line.id || p.line.u)) ? ' lineb' : '') + '" data-act="bookopen" data-k="' + esc(p.key) + '" aria-label="' + esc(p.name + ' 예약 문의') + '">💬 예약 문의</button>';
   if (p.book) h += '<a class="btn' + ((/line\.me|lin\.ee/i.test(p.book) || /LINE/i.test(String(p.bookL || ''))) ? ' lineb' : '') + '" href="' + esc(p.book) + '" target="_blank" rel="noopener"' + (/LINE/i.test(String(p.bookL || '')) ? ' data-line="2"' : '') + '>' + esc(p.bookL || '예약 ↗') + '</a>';
@@ -7068,7 +7120,7 @@ function openQuick(key) {
   h += '<div class="acts">';
   h += '<button type="button" class="act" data-act="qadd" data-k="' + esc(key) + '"><span class="ai">＋</span>일정에 추가</button>';
   h += '<button type="button" class="act" data-act="qcand" data-k="' + esc(key) + '"><span class="ai">🎯</span>' + (cand ? '후보 해제' : '후보 지정') + '</button>';
-  h += '<a class="act" href="' + esc(grabURL(p)) + '" target="_blank" rel="noopener"><span class="ai">🚕</span>Grab 호출</a>';
+  h += '<a class="act grabact" href="' + esc(grabURL(p)) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name + ' Grab') + '">' + GRAB_WM_SVG + '</a>';
   if (p.map) h += '<a class="act" href="' + esc(p.map) + '" target="_blank" rel="noopener"><span class="ai">🗺️</span>구글 지도 ↗</a>';
   if (p.line && p.line.u) h += '<a class="act lineb" href="' + esc(p.line.u) + '" target="_blank" rel="noopener"><span class="ai">💬</span>LINE' + (p.line.id ? ' · ' + esc(p.line.id) : '') + '</a>';
   h += '<button type="button" class="act" data-act="qdetail" data-k="' + esc(key) + '"><span class="ai">ℹ️</span>자세히 보기</button>';
@@ -7123,10 +7175,8 @@ function movBodyHTML() {
   var nm = String((tgt && (tgt.o.name || '')) || '일정');
   var title = selN >= 2 ? (selN + '곳 · 순서 바꾸기') : (nm + ' · 순서 바꾸기');
   var stepLbl = selN >= 2 ? (selN + '곳 함께 ') : '';
-  var h = '<div class="jsh-steprow" id="jshStep">' +
-    '<button type="button" class="jsh-step" data-act="movstep" data-dir="-1" aria-label="' + esc(stepLbl + '한 칸 위로 옮기기') + '"' + (canUp ? '' : ' disabled aria-disabled="true"') + '>▲</button>' +
-    '<button type="button" class="jsh-step" data-act="movstep" data-dir="1" aria-label="' + esc(stepLbl + '한 칸 아래로 옮기기') + '"' + (canDn ? '' : ' disabled aria-disabled="true"') + '>▼</button></div>';
-  h += '<div class="jsh-list">';
+  /* v12.15 #67272 — ▲▼ 행은 하단 푸터([완료] 바로 위)로 이동 · 본문은 목록만 */
+  var h = '<div class="jsh-list">';
   MOV.order.forEach(function (k, si) {
     var e = byKey[k]; if (!e) return;
     var isSel = MOV.sel.indexOf(k) >= 0;
@@ -7144,7 +7194,10 @@ function movBodyHTML() {
   return {
     head: '<div class="sh-head jsh-hd"><h3>' + esc(title) + '</h3><button type="button" class="sh-x" data-act="closesheet" aria-label="닫기">×</button></div>',
     body: h,
-    foot: '<div class="insbar jsh-foot"><button type="button" class="jsh-done" data-act="movdone">완료</button></div>'
+    foot: '<div class="insbar jsh-foot"><div class="jsh-steprow" id="jshStep">' +
+      '<button type="button" class="jsh-step" data-act="movstep" data-dir="-1" aria-label="' + esc(stepLbl + '한 칸 위로 옮기기') + '"' + (canUp ? '' : ' disabled aria-disabled="true"') + '>▲</button>' +
+      '<button type="button" class="jsh-step" data-act="movstep" data-dir="1" aria-label="' + esc(stepLbl + '한 칸 아래로 옮기기') + '"' + (canDn ? '' : ' disabled aria-disabled="true"') + '>▼</button></div>' +
+      '<button type="button" class="jsh-done" data-act="movdone">완료</button></div>'
   };
 }
 function renderMoveSheet(keepK) {
@@ -7544,7 +7597,7 @@ function googleCardHTML(pl, i) {
   if (GS.ctx && GS.ctx.kind === 'insert') h += '<button type="button" class="rsadd next" data-act="gsins" data-idx="' + i + '">+ 끼워넣기</button>';
   if (GS.ctx && GS.ctx.kind === 'swap') h += '<button type="button" class="rsadd next" data-act="gsswap" data-idx="' + i + '">이걸로 교체</button>';
   h += '<a class="rsadd ghost" href="' + esc(p.map) + '" target="_blank" rel="noopener noreferrer">구글 지도 ↗</a>';
-  h += '<a class="rsadd ghost" href="' + esc(grabURL(p)) + '" target="_blank" rel="noopener noreferrer">Grab 호출</a>';
+  h += '<a class="rsadd grabact" href="' + esc(grabURL(p)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name + ' Grab') + '">' + GRAB_WM_SVG + '</a>';
   h += '</div></div></div>';
   if (GS.pickOpen && GS.pickFor === i) h += googleDayPickHTML(i);
   h += '</div>';
@@ -8187,7 +8240,7 @@ function trGoBtnHTML(d, prevE, curE) {
   var b = brBestCalc(aLL, bLL);
   if (!b || (!b.trip && !b.direct)) return '';
   /* #66545/#66559 — [BTS/MRT] + [Grab] → `🛵 최적 교통` 칩 1개 (탭 → 최단 루트·요금 시트 · 거리 km 는 이동 줄 텍스트에 유지) */
-  return '<button type="button" class="trgo trgo-opt" data-act="trgo" data-day="' + d.n + '" data-prev="' + esc(prevE.k) + '" data-k="' + esc(curE.k) + '" aria-label="' + esc('최적 교통 · 최단 루트·요금 보기 · ' + ((prevE.o && prevE.o.name) || '') + ' → ' + ((curE.o && curE.o.name) || '')) + '">🛵 최적 교통</button>';
+  return '<button type="button" class="trgo trgo-opt" data-act="trgo" data-day="' + d.n + '" data-prev="' + esc(prevE.k) + '" data-k="' + esc(curE.k) + '" aria-label="' + esc('최적 교통 확인 · 최단 루트·요금 보기 · ' + ((prevE.o && prevE.o.name) || '') + ' → ' + ((curE.o && curE.o.name) || '')) + '">최적 교통 확인</button>';
 }
 function brDriveURL(c) {
   return 'https://www.google.com/maps/dir/?api=1&origin=' + Number(c.aLL[0]).toFixed(6) + ',' + Number(c.aLL[1]).toFixed(6) +
@@ -8197,11 +8250,11 @@ function brDriveURL(c) {
 function brSumHTML(min, fare, prefix) {
   return '<div class="brsum"><span class="bs-t">약 <b>' + min + '분</b> · <em>' + (prefix || '') + '฿' + fmtN(fare) + '</em></span> <small>(' + fmtWon(fare) + ')</small></div>';
 }
-/* v12.14 #66774 — Grab 직행 버튼 줄: Grab 호출 | 실시간 교통(구글 지도 driving · 새 창) */
+/* v12.15 #66888/#66925 — Grab 직행 버튼 줄: 왼쪽 연두색 [Grab] | 오른쪽 [G 실시간 교통 ↗](구글 지도 driving · 새 창) */
 function brDirectBtnsHTML(c) {
   return '<div class="brbtnrow">' +
-    '<a class="brgrab brgrab-full" href="' + esc(brGrabDirect(c)) + '" target="_blank" rel="noopener" data-brgrab="direct" aria-label="' + esc(c.bName + '까지 Grab 직행 호출') + '">Grab 호출</a>' +
-    '<a class="brgrab brgrab-full brgmap" href="' + esc(brDriveURL(c)) + '" target="_blank" rel="noopener" data-brdrive="1" aria-label="' + esc(c.bName + '까지 실시간 교통 · 구글 지도 길찾기') + '">실시간 교통 ↗</a></div>';
+    '<a class="brgrab brgrab-full" href="' + esc(brGrabDirect(c)) + '" target="_blank" rel="noopener" data-brgrab="direct" aria-label="' + esc(c.bName + '까지 Grab') + '">' + GRAB_WM_SVG + '</a>' +
+    '<a class="brgrab brgrab-full brgmap" href="' + esc(brDriveURL(c)) + '" target="_blank" rel="noopener" data-brdrive="1" aria-label="' + esc(c.bName + '까지 실시간 교통 · 구글 지도 길찾기') + '"><span class="ggb" aria-hidden="true">' + G_GICON + '</span>실시간 교통 ↗</a></div>';
 }
 function brGrabA(c, st) { return grabURLFrom(c.aLL, { name: st.en, ll: st.ll }, pickupLabelFor(c.aLL)); }
 function brGrabB(c, st) { return grabURLFrom(st.ll, { name: c.bName, ll: c.bLL }, ''); }
@@ -8226,23 +8279,23 @@ function trRouteBodyHTML() {
     '<button type="button" class="trswap" data-act="trctxswap" aria-label="출발·도착 바꾸기">⇄</button>' +
     '<div class="trpin to"><span class="trp-k"><i></i>도착</span><span class="trp-v">' + esc(c.bName) + '</span></div></div>';
   opts.forEach(function (o, idx) {
-    var feat = idx === 0, badge = feat ? ' <span class="brbadge" data-brbadge="' + o.k + '">⚡ 최단</span>' : '';
+    var feat = idx === 0, badge = feat ? '<span class="brreco" data-brreco="1">추천</span><span class="brbadge" data-brbadge="' + o.k + '">⚡ 최단</span>' : '';
     if (o.k === 'combo') {
       var t = b.trip, r = t.route, xf = brXfText(r);
       if (feat) {
         h += '<div class="brcard brfeat" data-brcard="1" data-brk="combo" data-ast="' + esc(t.a.code) + '" data-bst="' + esc(t.b.code) + '">' +
           '<div class="brhead">' + badge + '<span class="brttl">Grab + 🚇 전철</span></div>' +
           '<div class="brleg"><span class="bric" aria-hidden="true">🛵</span><span class="brt">출발→<b>' + esc(t.a.en) + '</b> ' + t.m1 + '분 <em>~฿' + fmtN(t.x1) + '</em></span>' +
-            '<a class="brgrab" href="' + esc(brGrabA(c, t.a)) + '" target="_blank" rel="noopener" data-brgrab="a" aria-label="' + esc(t.a.en + '역까지 Grab 호출') + '">Grab 호출</a></div>' +
+            '<a class="brgrab" href="' + esc(brGrabA(c, t.a)) + '" target="_blank" rel="noopener" data-brgrab="a" aria-label="' + esc(t.a.en + '역까지 Grab') + '">' + GRAB_WM_SVG + '</a></div>' +
           '<div class="brleg"><span class="bric" aria-hidden="true">🚇</span><span class="brt"><b>' + esc(t.a.en) + '</b>→<b>' + esc(t.b.en) + '</b> ' + r.mins + '분 <em>฿' + fmtN(r.total) + '</em> <small>· ' + r.stops + '정거장' + (xf ? ' · 환승 ' + esc(xf) : '') + '</small></span></div>' +
           '<div class="brleg"><span class="bric" aria-hidden="true">🛵</span><span class="brt"><b>' + esc(t.b.en) + '</b>→도착 ' + t.m3 + '분 <em>~฿' + fmtN(t.x3) + '</em></span>' +
-            '<a class="brgrab" href="' + esc(brGrabB(c, t.b)) + '" target="_blank" rel="noopener" data-brgrab="b" aria-label="도착지까지 Grab 호출">Grab 호출</a></div>' +
+            '<a class="brgrab" href="' + esc(brGrabB(c, t.b)) + '" target="_blank" rel="noopener" data-brgrab="b" aria-label="도착지까지 Grab">' + GRAB_WM_SVG + '</a></div>' +
           '<div class="brtotal">' + brSumHTML(t.totalMin, t.totalFare, '') + '</div>' +
           '</div>';
       } else {
         h += '<div class="bralt" data-brcombo="1" data-brk="combo"><div class="bralt-l"><b>Grab + 🚇 전철</b>' + brSumHTML(t.totalMin, t.totalFare, '') + '<div class="brdet">' + esc(t.a.en) + '→' + esc(t.b.en) + ' · ' + r.stops + '정거장</div></div>' +
-          '<span class="bralt-btns"><a class="brgrab" href="' + esc(brGrabA(c, t.a)) + '" target="_blank" rel="noopener" data-brgrab="a" aria-label="' + esc(t.a.en + '역까지 Grab 호출') + '">출발→역</a>' +
-          '<a class="brgrab" href="' + esc(brGrabB(c, t.b)) + '" target="_blank" rel="noopener" data-brgrab="b" aria-label="도착지까지 Grab 호출">역→도착</a></span></div>';
+          '<span class="bralt-btns"><a class="brgrab" href="' + esc(brGrabA(c, t.a)) + '" target="_blank" rel="noopener" data-brgrab="a" aria-label="' + esc(t.a.en + '역까지 Grab') + '">출발→역' + GRAB_WM_SVG + '</a>' +
+          '<a class="brgrab" href="' + esc(brGrabB(c, t.b)) + '" target="_blank" rel="noopener" data-brgrab="b" aria-label="도착지까지 Grab">역→도착' + GRAB_WM_SVG + '</a></span></div>';
       }
     } else if (o.k === 'direct') {
       var dd = b.direct;
@@ -8595,6 +8648,7 @@ document.addEventListener('click', function (ev) {
   if (act === 'trmapview') { trMapView(); return; }
   if (act === 'trrouteback') { trRouteBack(); return; }
   if (act === 'vote') { ev.stopPropagation(); voteTap(k, el.getAttribute('data-v') || ''); return; }
+  if (act === 'votepill') { ev.stopPropagation(); openDetail(k); setTimeout(voteScrollBox, 90); return; }
   if (act === 'votewho') { voteWhoSet(el.getAttribute('data-v')); return; }
   if (act === 'routedaypick') { openRouteDaySheet(); return; }
   if (act === 'routeday') { UI.day = Number(el.getAttribute('data-day')) || UI.day; saveUI(); closeSheet(); renderAll(); return; }
@@ -8889,6 +8943,106 @@ document.getElementById('backdrop2').addEventListener('click', function () {
   if (sheet2El.classList.contains('on')) { closeSheet2(); DET = { key: '', pick: 0, pickOpen: false, stacked: false }; }
 });
 
+/* ===== v12.15 #67107 — 바텀시트 아래로 스와이프해서 닫기 (네이티브 iOS 감각) =====
+   · 잡는 영역: 상단 핸들(.shgrab) + 헤더(.shslot-top) + 사진(.gal — 세로 이동이 가로보다 클 때만!) + 본문(.shbody, scrollTop<=0 에서 아래로 당길 때)
+   · 방향 잠금 |dy|>|dx| && dy>8 · 손가락 따라 translateY(dy) + 배경 scrim opacity 서서히 감소
+   · 닫힘: dy>70px 또는 빠른 휙(vy>0.35 px/ms && dy>32px) → .18s 부드럽게 닫기 · 그 외 스프링처럼 translateY(0) 복귀
+   · 기존 [✕]·배경 탭·내부 스크롤·사진 가로 스와이프(.gal) 그대로 유지 */
+var SHD = { el: null, bd: null, id: null, x0: 0, y0: 0, dy: 0, t0: 0, py: 0, pt: 0, vy: 0, locked: false, dead: false, swallow: false, closing: false };
+function shdBodyOf(el) { return el === sheet2El ? sheetBody2 : sheetBody; }
+function shdBackdropOf(el) { return el === sheet2El ? backdrop2El : backdropEl; }
+function shdAreaOf(el, t) {
+  if (!el || !el.classList.contains('on') || !t || !t.closest) return '';
+  if (t.closest('input,textarea,select,.rtmap,.trsvg,.mapbox,.leaflet-container')) return '';
+  if (t.closest('.shgrab,.shslot-top,.dhead')) return 'top';
+  if (t.closest('.gal')) return 'gal';
+  var b = shdBodyOf(el);
+  if (t.closest('.shbody') && b && b.scrollTop <= 0) return 'body';
+  return '';
+}
+function shdStart(el, ev) {
+  if (SHD.el || SHD.closing) return;
+  if (!ev.touches || ev.touches.length !== 1) return;
+  var tp = ev.touches[0];
+  if (!shdAreaOf(el, ev.target)) return;
+  SHD.el = el; SHD.bd = shdBackdropOf(el); SHD.id = tp.identifier;
+  SHD.x0 = tp.clientX; SHD.y0 = tp.clientY; SHD.dy = 0;
+  SHD.t0 = ev.timeStamp || Date.now(); SHD.py = tp.clientY; SHD.pt = SHD.t0; SHD.vy = 0;
+  SHD.locked = false; SHD.dead = false;
+}
+function shdMove(ev) {
+  if (!SHD.el) return;
+  var tp = null, i;
+  for (i = 0; i < ev.touches.length; i++) if (ev.touches[i].identifier === SHD.id) tp = ev.touches[i];
+  if (!tp) return;
+  var dx = tp.clientX - SHD.x0, dy = tp.clientY - SHD.y0;
+  var now = ev.timeStamp || Date.now();
+  if (!SHD.locked) {
+    if (SHD.dead) return;
+    if (dy > 8 && Math.abs(dy) > Math.abs(dx)) {
+      SHD.locked = true; SHD.el.classList.add('sh-drag');
+      SHD.el.style.transition = 'none';
+    } else if ((Math.abs(dx) > 8 && Math.abs(dx) >= Math.abs(dy)) || dy < -8) {
+      SHD.dead = true; return;   /* 사진 가로 스와이프 · 위로 스크롤에 양보 */
+    } else return;
+  }
+  if (ev.cancelable) ev.preventDefault();
+  if (dy < 0) dy = 0;
+  SHD.dy = dy;
+  SHD.el.style.transform = 'translateY(' + dy + 'px)';
+  if (SHD.bd) SHD.bd.style.opacity = String(Math.max(0, 1 - dy / 260));
+  var dtm = now - SHD.pt;
+  if (dtm > 0) {
+    var v = (tp.clientY - SHD.py) / dtm;
+    SHD.vy = SHD.vy ? (SHD.vy * 0.35 + v * 0.65) : v;
+    SHD.py = tp.clientY; SHD.pt = now;
+  }
+}
+function shdEnd() {
+  if (!SHD.el) return;
+  var el = SHD.el, bd = SHD.bd, locked = SHD.locked, dy = SHD.dy, vy = SHD.vy;
+  SHD.el = null; SHD.bd = null; SHD.id = null;
+  if (!locked) return;
+  SHD.swallow = true;
+  setTimeout(function () { SHD.swallow = false; }, 420);
+  var close = (dy > 70) || (vy > 0.35 && dy > 32);
+  if (close) {
+    SHD.closing = true;
+    el.style.transition = 'transform .18s cubic-bezier(.2,.8,.2,1)';
+    el.style.transform = 'translateY(106%)';
+    if (bd) bd.style.opacity = '0';
+    setTimeout(function () {
+      el.style.transition = ''; el.style.transform = ''; el.classList.remove('sh-drag');
+      if (bd) bd.style.opacity = '';
+      SHD.closing = false;
+      if (el === sheet2El) { if (sheet2El.classList.contains('on')) { closeSheet2(); DET = { key: '', pick: 0, pickOpen: false, stacked: false }; } }
+      else if (sheetEl.classList.contains('on')) closeSheet();
+    }, 180);
+  } else {
+    el.style.transition = 'transform .22s cubic-bezier(.2,.8,.2,1)';
+    el.style.transform = 'translateY(0)';
+    if (bd) bd.style.opacity = '';
+    setTimeout(function () {
+      el.style.transition = ''; el.style.transform = ''; el.classList.remove('sh-drag');
+    }, 240);
+  }
+}
+(function () {
+  [sheetEl, sheet2El].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener('touchstart', function (ev) { shdStart(el, ev); }, { passive: true });
+    el.addEventListener('touchmove', shdMove, { passive: false });
+    el.addEventListener('touchend', shdEnd, { passive: true });
+    el.addEventListener('touchcancel', shdEnd, { passive: true });
+  });
+  /* 스와이프로 닫은/복귀한 뒤 따라오는 클릭 차단 (안쪽 버튼 오작동 0) */
+  document.addEventListener('click', function (ev) {
+    if (!SHD.swallow) return;
+    SHD.swallow = false;
+    ev.stopPropagation(); ev.preventDefault();
+  }, true);
+})();
+
 function applyThemeChrome() {
   var dark = document.documentElement.getAttribute('data-theme') !== 'light';
   var pal = document.documentElement.getAttribute('data-palette') || 'pink';
@@ -8964,11 +9118,13 @@ var VOTE_CHIPS = [['up', '👍', '가고 싶음'], ['mid', '🤔', '고민'], ['
 function voteEntry(key) { var v = VOTE && VOTE.map ? VOTE.map[key] : null; return (v && typeof v === 'object') ? v : null; }
 function voteOf(key, who) { var v = voteEntry(key); return v ? String(v[who] || '') : ''; }
 function votePartner(who) { return who === 'd' ? 'j' : 'd'; }
+function voteCount(key, opt) { var v = voteEntry(key), n = 0; if (v) { if (v.j === opt) n++; if (v.d === opt) n++; } return n; }
 function voteChipsInner(key) {
   var me = voteOf(key, VOTE.who);
   var h = '';
   VOTE_CHIPS.forEach(function (c) {
-    h += '<button type="button" class="vchip' + (me === c[0] ? ' on' : '') + '" data-act="vote" data-k="' + esc(key) + '" data-v="' + c[0] + '" aria-pressed="' + (me === c[0] ? 'true' : 'false') + '" aria-label="' + esc(c[2]) + '">' + c[1] + ' ' + c[2] + '</button>';
+    var n = voteCount(key, c[0]);
+    h += '<button type="button" class="vchip' + (me === c[0] ? ' on' : '') + '" data-act="vote" data-k="' + esc(key) + '" data-v="' + c[0] + '" aria-pressed="' + (me === c[0] ? 'true' : 'false') + '" aria-label="' + esc(c[2]) + '">' + c[1] + ' ' + c[2] + (n ? ' <b class="vcnt" data-vcnt="' + n + '">' + n + '</b>' : '') + '</button>';
   });
   return h;
 }
@@ -8977,13 +9133,21 @@ function voteOtherText(key) {
   if (!v) return '';
   return '<b>' + VOTE_LAB[p] + '</b> ' + (VOTE_ICON[v] || '') + ' ' + (VOTE_TXT[v] || '');
 }
+/* v12.15 #67237 — 둘이 투표 결과 1줄 요약 (없음 / 한 명 / 둘 다 같음 / 서로 다름) */
+function voteSumInner(key) {
+  var j = voteOf(key, 'j'), d = voteOf(key, 'd');
+  if (!j && !d) return '<span class="vsum-none" data-vsum="none">아직 투표 없음</span>';
+  if (j && d && j === d) return '<span class="vsum-both" data-vsum="both">둘 다 ' + (VOTE_ICON[j] || '') + ' ' + (VOTE_TXT[j] || '') + '!</span>';
+  if (j && d) return '<span class="vsum-diff" data-vsum="diff"><b>지현</b> ' + (VOTE_ICON[j] || '') + ' · <b>도빙이</b> ' + (VOTE_ICON[d] || '') + '</span>';
+  var who = j ? 'j' : 'd', other = j ? 'd' : 'j', v = j || d;
+  return '<span class="vsum-one" data-vsum="one"><b>' + VOTE_LAB[who] + '</b> ' + (VOTE_ICON[v] || '') + ' ' + (VOTE_TXT[v] || '') + ' · ' + VOTE_LAB[other] + ' 미투표</span>';
+}
 function voteBlockInner(key) {
   var h = '<div class="vblk-hd"><span class="vblk-t">둘이 투표</span><span class="vwho">나: ' +
     '<button type="button" class="' + (VOTE.who === 'j' ? 'on' : '') + '" data-act="votewho" data-v="j" aria-pressed="' + (VOTE.who === 'j' ? 'true' : 'false') + '">지현</button>' +
     '<button type="button" class="' + (VOTE.who === 'd' ? 'on' : '') + '" data-act="votewho" data-v="d" aria-pressed="' + (VOTE.who === 'd' ? 'true' : 'false') + '">도빙이</button></span></div>';
   h += '<div class="vchips">' + voteChipsInner(key) + '</div>';
-  var ot = voteOtherText(key);
-  if (ot) h += '<div class="vother">' + ot + '</div>';
+  h += '<div class="vsum" data-vsumline="1">' + voteSumInner(key) + '</div>';
   return h;
 }
 function voteBlockHTML(key) { return '<div class="vblk" data-vkey="' + esc(key) + '" data-vkind="blk">' + voteBlockInner(key) + '</div>'; }
@@ -8991,19 +9155,25 @@ function voteStripInner(key) {
   var ot = voteOtherText(key);
   return '<div class="vchips">' + voteChipsInner(key) + '</div>' + (ot ? '<span class="voth">' + ot + '</span>' : '');
 }
+/* v12.15 #67252 — 카드 위 단일 투표 pill 텍스트: 0표 '', 1표 '👍 지현' / '🤔 도빙이' / '👍 둘 다' / '지현 👍 · 도빙이 🤔' */
 function voteMiniInner(key) {
   var j = voteOf(key, 'j'), d = voteOf(key, 'd');
   if (!j && !d) return '';
-  if (j && d && j === d) return (VOTE_ICON[j] || '') + '2';
-  var parts = [];
-  if (j) parts.push(VOTE_LAB.j + (VOTE_ICON[j] || ''));
-  if (d) parts.push(VOTE_LAB.d + (VOTE_ICON[d] || ''));
-  return parts.join(' ');
+  if (j && d && j === d) return (VOTE_ICON[j] || '') + ' 둘 다';
+  if (j && d) return VOTE_LAB.j + ' ' + (VOTE_ICON[j] || '') + ' · ' + VOTE_LAB.d + ' ' + (VOTE_ICON[d] || '');
+  return (VOTE_ICON[j || d] || '') + ' ' + VOTE_LAB[j ? 'j' : 'd'];
 }
 function voteMiniHTML(key) {
   var t = voteMiniInner(key);
-  if (!t) return '';
-  return '<span class="vmini" data-vkey="' + esc(key) + '" data-vkind="mini">' + esc(t) + '</span>';
+  return '<button type="button" class="vmini' + (t ? ' has' : '') + '" data-act="votepill" data-k="' + esc(key) + '" data-vkey="' + esc(key) + '" data-vkind="mini" aria-label="' + esc(t ? ('투표 결과 ' + t + ' · 탭해서 수정·해제') : '투표하기') + '">' + esc(t || '투표') + '</button>';
+}
+/* 카드 투표 pill → 상세 시트 투표 박스가 보이게 바로 스크롤 */
+function voteScrollBox() {
+  try {
+    var vb = sheetBody.querySelector('.vblk'); if (!vb) return;
+    var top = vb.getBoundingClientRect().top, bt = sheetBody.getBoundingClientRect().top;
+    sheetBody.scrollTop = Math.max(0, sheetBody.scrollTop + (top - bt) - 58);
+  } catch (e) {}
 }
 function voteRefresh(key) {
   try {
@@ -9012,7 +9182,7 @@ function voteRefresh(key) {
       var el = els[i];
       if (el.getAttribute('data-vkey') !== key) continue;
       var kind = el.getAttribute('data-vkind');
-      if (kind === 'mini') { el.innerHTML = esc(voteMiniInner(key)); }
+      if (kind === 'mini') { var vt = voteMiniInner(key); el.innerHTML = esc(vt || '투표'); el.classList.toggle('has', !!vt); }
       else if (kind === 'strip') el.innerHTML = voteStripInner(key);
       else el.innerHTML = voteBlockInner(key);
     }
