@@ -1,5 +1,5 @@
 /**
- * 방콕 정산 동기화  v1.5.1
+ * 방콕 정산 동기화  v1.5.2
  * 방콕 6박 7일(12/26~1/1) 지현·동생 2인 정산용 독립 시트 + 웹 앱 API
  * 시트: 방콕 정산 데이터  (탭: 정산내역, 설정, 일정상태)
  * v1.1.0: split 'settle'(정산 송금) 저장 지원 — 앱은 하위 호환을 위해 split 'mine' + 제목 '[정산송금]' 접두어로도 보낸다.
@@ -20,6 +20,12 @@
  *   · GET  action=votes_get → { ok:true, version, updated_at, votes:{ "<key>": { j:"up", d:"mid", _name?, _ts } } }
  *   · POST/GET action=vote_set (key, who='j'|'d'|[a-z0-9_-]{1,16}, vote='up'|'mid'|'no', name?) → { ok:true, version, key, who, vote, entry, updated_at }
  *        vote='' 이면 해당 (key, who) 행 삭제(해제). entry는 그 key의 남은 투표(없으면 null).
+ * v1.5.2: 실시간 교통 소요 시간 — Google Routes API(computeRoutes · TRAFFIC_AWARE) 프록시 `route_live`
+ *   · 키: ScriptProperties `ROUTES_API_KEY`(있으면) → 없으면 Places와 같은 `PLACES_API_KEY`(Places API (New)+Routes API 허용)
+ *   · GET  action=route_live&olat=&olng=&dlat=&dlng=[&mode=DRIVE|TWO_WHEELER][&pairs=olat,olng,dlat,dlng;...]
+ *        → { ok:true, version:"1.5.2", mode, cached, duration_min, static_min, distance_km, delay_min, traffic }
+ *        pairs(최대 4구간)면 구간별 `pairs:[{ok,cached,duration_min,static_min,distance_km,delay_min,traffic}]` + 합계 필드
+ *   · traffic: delay_min(duration_min - static_min) ≥10 heavy · ≥4 moderate · 그 외 light · 캐시 300초(좌표 소수 3자리 ~100m)
  */
 var SHEET_ID = '1ALhO-ImiopqpizDNyfgBQJYMEXwVOBnlLDrBJWqqK9E';
 var TAB_ITEMS = '정산내역';
@@ -30,7 +36,7 @@ var VOTE_HEADER = ['key', 'who', 'vote', 'name', 'updated_at'];
 var VOTE_VALUES = ['up', 'mid', 'no'];
 var VOTE_WHO_RE = /^[a-z0-9_-]{1,16}$/;
 var HEADER = ['id', 'ts', 'day', 'payer', 'title', 'currency', 'amount', 'krw', 'split', 'source', 'raw'];
-var VERSION = '1.5.1';
+var VERSION = '1.5.2';
 var PLAN_SCHEMA = 1;
 var PLAN_FIELDS = ['off', 'moves', 'adds', 'orders', 'alts', 'timeOverrides', 'dayTitles', 'variants', 'custom', 'corrAdds'];
 var TZ = 'Asia/Seoul';
@@ -156,6 +162,7 @@ function handle_(e, isGet) {
   if (actEarly === 'places_search') return out_(placesSearch_(pEarly));
   if (actEarly === 'places_nearby') return out_(placesNearby_(pEarly));
   if (actEarly === 'places_photo') return out_(placesPhoto_(pEarly));
+  if (actEarly === 'route_live') return out_(routeLive_(pEarly));
   var lock = LockService.getScriptLock();
   try {
     lock.waitLock(20000);
@@ -954,6 +961,188 @@ function placesPhoto_(p) {
     return { ok: false, error: 'quota_exceeded', version: VERSION };
   }
   return { ok: false, error: 'photo_failed', status: code, version: VERSION };
+}
+
+/* --------------------------------------------------- 실시간 교통 소요 시간 — Google Routes API (v1.5.2)
+   · 키: ScriptProperties `ROUTES_API_KEY`(있으면) → 없으면 Places와 같은 `PLACES_API_KEY`(Places API (New)+Routes API 허용 키)
+   · TRAFFIC_AWARE(실시간 교통 · Compute Routes Pro SKU) · FieldMask 최소(duration, staticDuration, distanceMeters)
+   · 캐시: CacheService 300초(5분), 좌표 소수 3자리(~100m) 반올림 키 → 같은 구간은 외부 API 0회
+   · traffic: delay_min = duration_min - static_min · ≥10 heavy · ≥4 moderate · 그 외 light
+   · 시트를 열지 않고 스크립트 잠금 없이 처리(외부 API 대기 중 다른 동기화를 막지 않게). 키·원문 오류 메시지는 응답에 넣지 않는다. */
+var ROUTES_URL = 'https://routes.googleapis.com/directions/v2:computeRoutes';
+var ROUTES_FIELDS = 'routes.duration,routes.staticDuration,routes.distanceMeters';
+var ROUTES_TTL = 300;
+var ROUTES_MODES = ['DRIVE', 'TWO_WHEELER'];
+var ROUTES_MAX_PAIRS = 4;
+var ROUTES_BOX = { minLat: 12.5, maxLat: 15.0, minLng: 99.5, maxLng: 101.8 };   // 방콕·인근(파타야·아유타야·나콘빠톰 포함)
+
+function routesKey_() {
+  try {
+    var rk = PropertiesService.getScriptProperties().getProperty('ROUTES_API_KEY');
+    if (rk) return String(rk);
+  } catch (e) {}
+  return placesKey_();
+}
+function routeNum_(v) {
+  if (v === '' || v === null || v === undefined) return NaN;
+  var n = Number(String(v).trim());
+  return isFinite(n) ? n : NaN;
+}
+function routePoint_(latV, lngV) {
+  var lat = routeNum_(latV), lng = routeNum_(lngV);
+  if (!isFinite(lat) || !isFinite(lng)) return null;
+  if (lat < ROUTES_BOX.minLat || lat > ROUTES_BOX.maxLat) return null;
+  if (lng < ROUTES_BOX.minLng || lng > ROUTES_BOX.maxLng) return null;
+  return { lat: lat, lng: lng };
+}
+function routeTraffic_(delayMin) {
+  if (delayMin >= 10) return 'heavy';
+  if (delayMin >= 4) return 'moderate';
+  return 'light';
+}
+function routeSec_(v) {
+  var s = String(v == null ? '' : v).trim();
+  var m = /^(\d+(?:\.\d+)?)s$/.exec(s);
+  if (m) return Number(m[1]);
+  var n = Number(s.replace(/s$/, ''));
+  return isFinite(n) ? n : NaN;
+}
+/* pairs=olat,olng,dlat,dlng;olat,olng,dlat,dlng (최대 4구간) — 배열로 와도 허용 */
+function routeParsePairs_(raw) {
+  var s = (raw && Object.prototype.toString.call(raw) === '[object Array]') ? raw.join(';') : String(raw == null ? '' : raw);
+  s = s.trim();
+  if (!s) return { error: 'bad_pairs' };
+  var parts = s.split(';'), out = [];
+  for (var i = 0; i < parts.length; i++) {
+    var t = parts[i].trim();
+    if (!t) continue;
+    var f = t.split(',');
+    if (f.length !== 4) return { error: 'bad_pairs' };
+    var o = routePoint_(f[0], f[1]), d = routePoint_(f[2], f[3]);
+    if (!o || !d) return { error: 'bad_coords' };
+    out.push({ o: o, d: d });
+  }
+  if (!out.length) return { error: 'bad_pairs' };
+  if (out.length > ROUTES_MAX_PAIRS) return { error: 'too_many_pairs' };
+  return { pairs: out };
+}
+function routeCacheKey_(mode, o, d) {
+  var f3 = function (n) { return n.toFixed(3); };
+  return 'rl_' + mode.charAt(0) + '_' + placesHash_(f3(o.lat) + ',' + f3(o.lng) + '>' + f3(d.lat) + ',' + f3(d.lng));
+}
+function routeFetchPair_(mode, o, d, key) {
+  var body = {
+    origin: { location: { latLng: { latitude: o.lat, longitude: o.lng } } },
+    destination: { location: { latLng: { latitude: d.lat, longitude: d.lng } } },
+    travelMode: mode,
+    routingPreference: 'TRAFFIC_AWARE',
+    units: 'METRIC'
+  };
+  var res;
+  try {
+    res = UrlFetchApp.fetch(ROUTES_URL, {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': ROUTES_FIELDS },
+      payload: JSON.stringify(body),
+      muteHttpExceptions: true
+    });
+  } catch (err) {
+    return { ok: false, error: 'fetch_failed' };
+  }
+  var code = Number(res.getResponseCode()) || 0;
+  var txt = res.getContentText();
+  var json = null;
+  try { json = JSON.parse(txt); } catch (e) {}
+  if (code !== 200) {
+    var st = (json && json.error && json.error.status) ? String(json.error.status) : '';
+    var msg = (json && json.error && json.error.message) ? String(json.error.message) : '';
+    if (code === 429 || st === 'RESOURCE_EXHAUSTED' || /quota|exceeded/i.test(msg + ' ' + st)) return { ok: false, error: 'quota_exceeded' };
+    if (code === 403 || st === 'PERMISSION_DENIED') return { ok: false, error: 'routes_denied', status: code };
+    return { ok: false, error: 'routes_failed', status: code };
+  }
+  var r = (json && json.routes && json.routes.length) ? json.routes[0] : null;
+  if (!r) return { ok: false, error: 'no_route' };
+  var durS = routeSec_(r.duration), staS = routeSec_(r.staticDuration), distM = Number(r.distanceMeters);
+  if (!isFinite(durS) || durS <= 0) return { ok: false, error: 'no_route' };
+  var durMin = Math.round(durS / 60);
+  var staMin = (isFinite(staS) && staS > 0) ? Math.round(staS / 60) : durMin;
+  if (staMin > durMin) staMin = durMin;
+  var delayMin = durMin - staMin;
+  return {
+    ok: true,
+    duration_min: durMin,
+    static_min: staMin,
+    distance_km: (isFinite(distM) && distM > 0) ? Math.round(distM / 100) / 10 : 0,
+    delay_min: delayMin,
+    traffic: routeTraffic_(delayMin)
+  };
+}
+function routeLive_(p) {
+  var mode = String((p && p.mode) || 'DRIVE').trim().toUpperCase();
+  if (ROUTES_MODES.indexOf(mode) < 0) return { ok: false, error: 'bad_mode', version: VERSION };
+  var listRes;
+  if (p && p.pairs !== undefined && String(p.pairs).trim() !== '') {
+    var pr = routeParsePairs_(p.pairs);
+    if (pr.error) return { ok: false, error: pr.error, version: VERSION };
+    listRes = pr.pairs;
+  } else {
+    var o = routePoint_(p && p.olat, p && p.olng);
+    var d = routePoint_(p && p.dlat, p && p.dlng);
+    if (!o || !d) return { ok: false, error: 'bad_coords', version: VERSION };
+    listRes = [{ o: o, d: d }];
+  }
+  var key = routesKey_();
+  if (!key) return { ok: false, error: 'no_key', version: VERSION };
+  var cache = CacheService.getScriptCache();
+  var items = [], allCached = true;
+  var sumDur = 0, sumSta = 0, sumDist = 0;
+  for (var i = 0; i < listRes.length; i++) {
+    var oo = listRes[i].o, dd = listRes[i].d;
+    var ck = routeCacheKey_(mode, oo, dd);
+    var hit = null;
+    try { hit = cache.get(ck); } catch (e) {}
+    var item = null;
+    if (hit) {
+      try {
+        var hj = JSON.parse(hit);
+        if (hj && hj.ok === true) { hj.cached = true; item = hj; }
+      } catch (e2) {}
+    }
+    if (!item) {
+      var got = routeFetchPair_(mode, oo, dd, key);
+      if (!got.ok) {
+        var errOut = { ok: false, error: got.error, version: VERSION };
+        if (got.status) errOut.status = got.status;
+        if (listRes.length > 1) errOut.index = i;
+        return errOut;
+      }
+      item = got;
+      item.cached = false;
+      try { cache.put(ck, JSON.stringify(item), ROUTES_TTL); } catch (e3) {}
+    }
+    if (!item.cached) allCached = false;
+    sumDur += item.duration_min;
+    sumSta += item.static_min;
+    sumDist += item.distance_km;
+    items.push(item);
+  }
+  if (items.length === 1) {
+    var one = items[0];
+    return {
+      ok: true, version: VERSION, mode: mode, cached: allCached,
+      duration_min: one.duration_min, static_min: one.static_min,
+      distance_km: one.distance_km, delay_min: one.delay_min, traffic: one.traffic
+    };
+  }
+  var delayTotal = sumDur - sumSta;
+  return {
+    ok: true, version: VERSION, mode: mode, cached: allCached,
+    pairs: items,
+    duration_min: sumDur, static_min: sumSta,
+    distance_km: Math.round(sumDist * 10) / 10, delay_min: delayTotal,
+    traffic: routeTraffic_(delayTotal)
+  };
 }
 
 /* --------------------------------------------------------------- helpers */
