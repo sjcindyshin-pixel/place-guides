@@ -918,7 +918,7 @@ html[data-theme="light"] .grab-fab{background:rgba(255,255,255,.84);border-color
 html.sheet-open .grab-fab{opacity:0;visibility:hidden;pointer-events:none}
 /* v12.23 (2026-12-30) #70725 — 쌍둥이 원형 1탭 이동 버튼(왼쪽): 공식 4색 Google G(위) + 미니 전철(#1a73e8 · 아래) — 지금 내 위치 출발 · 대중교통(transit) · 목적지 빈칸 */
 .gmap-fab{position:fixed;right:78px;bottom:calc(10px + var(--sab) + 64px + 14px);z-index:52;width:54px;height:54px;border-radius:50%;background:rgba(24,20,23,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#F08FB0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.25px solid rgba(224,109,147,.72);box-shadow:0 6px 20px rgba(0,0,0,.38);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s,visibility .15s,transform .12s}
-.gmap-fab > svg:first-child{display:block;width:27px;height:27px;color:currentColor}   /* v12.28 — 단색 로즈 핑크 G 마크 단독 중앙 */
+.gmap-fab > svg:first-child{display:block;width:27px;height:27px;color:currentColor}   /* v12.32 — 4색 공식 Google G (v12.28 단색에서 복원) · 크기 27px 유지 */
 .gmap-fab:active{transform:scale(.94);filter:brightness(1.08)}
 html[data-theme="light"] .gmap-fab{background:rgba(255,255,255,.84);border-color:rgba(224,109,147,.65);color:#C94E78;box-shadow:0 6px 18px rgba(224,109,147,.14)}
 html.sheet-open .gmap-fab{opacity:0;visibility:hidden;pointer-events:none}
@@ -988,6 +988,14 @@ html[data-theme="light"] .sh-x:active{background:#E1E4EA}
 .gpin b{font-weight:800;color:var(--accent)}
 html[data-theme="light"] .gpin{background:rgba(184,75,112,.07);border-color:rgba(184,75,112,.18)}
 .dlinks.dlinks2{margin-top:8px}
+/* ===== v12.32 (2026-12-31) — 상세 시트 동그란 LINE 원형 버튼: [공유][공식 예약][LINE] 한 줄(세로 높이 추가 0px) ===== */
+.dlinks.hasline{display:flex;align-items:center;gap:8px}
+.dlinks.hasline .btn{flex:1 1 0;width:auto;min-width:0}
+.dlinks.hasline .btn.full{grid-column:auto}
+.linecirc{flex:0 0 46px;width:46px;height:46px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(6,199,85,.09);border:1.25px solid rgba(6,199,85,.68);color:#06C755;text-decoration:none;box-sizing:border-box;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .15s}
+.linecirc svg{display:block;width:26px;height:26px}
+.linecirc:active{background:rgba(6,199,85,.20);transform:scale(.95)}
+html[data-theme="light"] .linecirc{background:rgba(6,199,85,.08);border-color:rgba(6,199,85,.62)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:42px;padding:0 14px;border-radius:12px;background:var(--chip);color:var(--text);font-size:13.5px;font-weight:700;white-space:nowrap}
 .btn.primary{background:var(--accent);color:var(--accent-text)}
 .btn.grab{background:var(--grab-bg);color:var(--grab-ink);border:1px solid var(--grab-line);font-weight:800}
@@ -8072,6 +8080,25 @@ function dayPickerHTML(p, kind) {
 }
 /* ===== v12.25 #71356/#71378 — 상세 시트: 둘이 투표 박스 → 🚇 최단 루트 배너 · 의견 묻기/예약 문의 → ↗ 공유 ===== */
 var SHARE_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3.5"/><path d="M7.5 8L12 3.5 16.5 8"/><path d="M5.5 12.5v5.5a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-5.5"/></svg>';
+/* ===== v12.32 (2026-12-31) — 상세 시트 동그란 LINE 원형 버튼 =====
+   · 대상: D.places 중 p.line(p.line.u 또는 p.line.id) 보유 장소 — 단, p.book 이 이미 LINE 링크(line.me/lin.ee/LINE 라벨)면 중복 제외
+   · 링크: p.line.u 그대로 · 없으면 https://line.me/R/ti/p/<id> · 원클릭 새 탭(target=_blank rel=noopener) */
+var LINE_CIRC_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#06C755" d="M9 4.5h14A6.5 6.5 0 0 1 29.5 11v5.5a6.5 6.5 0 0 1-6.5 6.5H14.6l-4.9 4.1c-.6.5-1.5.1-1.5-.7v-3.6C5.1 21.7 2.5 19.3 2.5 16.5V11A6.5 6.5 0 0 1 9 4.5z"/><text x="16" y="18.5" text-anchor="middle" font-family="DM Sans, Pretendard, Arial, sans-serif" font-size="9.2" font-weight="800" letter-spacing="-.02em" fill="#FFFFFF">LINE</text></svg>';
+function lineCircURL(p) {
+  if (!p || !p.line) return '';
+  if (p.line.u) return String(p.line.u);
+  if (p.line.id) return 'https://line.me/R/ti/p/' + String(p.line.id);
+  return '';
+}
+function lineCircShow(p) {
+  if (!lineCircURL(p)) return false;
+  var b = String(p.book || '');
+  if (/line\.me|lin\.ee/i.test(b) || /LINE/i.test(String(p.bookL || ''))) return false;   /* 이미 큰 [LINE 예약] 버튼이 있는 장소는 중복 제외 */
+  return true;
+}
+function lineCircId(p) { return String((p && p.line && (p.line.id || '')) || '').trim(); }
+function lineCircAria(p) { var id = lineCircId(p); return 'LINE 예약' + (id ? ' (' + id + ')' : ''); }
+function lineCircTitle(p) { var id = lineCircId(p); return id ? ('LINE ' + id) : ('LINE — ' + (p.name || '')); }
 function trDetailRouteBannerHTML(p) {
   if (!p || !p.ll) return '';
   return '<button type="button" class="droute" data-act="detroute" data-k="' + esc(p.key) + '" aria-label="' + esc('내 위치에서 ' + p.name + '까지 최단 루트·요금 보기') + '"><span class="dr-ic" aria-hidden="true">🚇</span><span class="dr-t">내 위치 → 여기 최단 루트 보기</span><span class="dr-arr" aria-hidden="true">›</span></button>';
@@ -8117,7 +8144,8 @@ function trShareDetail(p) {
 }
 /* v12.2: 상세 시트 '구글 지도' 버튼용 컬러 Google G 아이콘(인라인 SVG · 외부 요청 없음) */
 var G_GICON = '<svg viewBox="0 0 48 48" width="16" height="16" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
-var GMAP_FAB_SVG = '<svg viewBox="0 0 48 48" width="27" height="27" aria-hidden="true" focusable="false" style="display:block"><path fill="currentColor" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="currentColor" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="currentColor" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="currentColor" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';   /* v12.28 — #gmapFab 단색 로즈 핑크 G 마크 (fill=currentColor · 다른 4색 G_GICON 사용처는 그대로) */
+/* v12.32 — #gmapFab G 마크: v12.28 단색(currentColor) → 원래 공식 4색 Google G(G_GICON 과 같은 #EA4335/#4285F4/#FBBC05/#34A853)로 복원 · 유리 배경·핑크 테두리·54px·위치는 그대로 */
+var GMAP_FAB_SVG = '<svg viewBox="0 0 48 48" width="27" height="27" aria-hidden="true" focusable="false" style="display:block"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
 function renderDetail() {
   var p = BY[DET.key]; if (!p) return;
@@ -8162,9 +8190,13 @@ function renderDetail() {
   h += '<a class="btn grab" href="' + esc(grabURL(p)) + '" target="_blank" rel="noopener" data-grab="1" aria-label="' + esc(p.name + ' Grab') + '">' + GRAB_WM_SVG + '</a>';
   /* v12.31 — [구글 지도][Grab] 바로 아래 `Grab 찍힘`(도착 건물명·층) 캡션 → 아래 버튼 줄은 .dlinks2 */
   var gpinH = grabPinHintHTML(p);
-  if (gpinH) h += '</div>' + gpinH + '<div class="dlinks dlinks2">';
-  h += '<button type="button" class="btn sharebtn' + (p.book ? '' : ' full') + '" data-act="detshare" data-k="' + esc(p.key) + '" aria-label="' + esc(p.name + ' 공유') + '">' + SHARE_ICON_SVG + '공유</button>';
+  /* v12.32 — p.line 보유 장소(이미 LINE 큰 버튼이 있으면 제외): [공유][공식 예약][동그란 LINE] 한 줄 · 세로 높이 추가 0px */
+  var lcU = lineCircURL(p), lcOn = lineCircShow(p);
+  if (gpinH) h += '</div>' + gpinH + '<div class="dlinks dlinks2' + (lcOn ? ' hasline' : '') + '">';
+  else if (lcOn) h += '</div><div class="dlinks dlinks2 hasline">';
+  h += '<button type="button" class="btn sharebtn' + ((p.book || lcOn) ? '' : ' full') + '" data-act="detshare" data-k="' + esc(p.key) + '" aria-label="' + esc(p.name + ' 공유') + '">' + SHARE_ICON_SVG + '공유</button>';
   if (p.book) h += '<a class="btn bookbtn' + ((/line\.me|lin\.ee/i.test(p.book) || /LINE/i.test(String(p.bookL || ''))) ? ' lineb' : '') + '" href="' + esc(p.book) + '" target="_blank" rel="noopener"' + (/LINE/i.test(String(p.bookL || '')) ? ' data-line="2"' : '') + '>' + esc(p.bookL || '홈페이지') + '</a>';
+  if (lcOn) h += '<a class="linecirc" href="' + esc(lcU) + '" target="_blank" rel="noopener" data-linecirc="1" aria-label="' + esc(lineCircAria(p)) + '" title="' + esc(lineCircTitle(p)) + '">' + LINE_CIRC_SVG + '</a>';
   h += '</div>';
   if (DET.stacked) {
     h += '<div class="dacts"><button type="button" class="btn primary" data-act="swapdo" data-day="' + SWAP.day + '" data-k="' + esc(SWAP.k) + '" data-key2="' + esc(p.key) + '">이걸로 바꾸기</button>' +
@@ -11287,7 +11319,7 @@ window.KARROT = {
   confMin: confMin, dayFloor: dayFloor, scheduleList: scheduleList, corrScheduleList: corrScheduleList, ovRaw: ovRaw,
   routeNext: routeNext, ROUTE_PICK: ROUTE_PICK, applyOrder: applyOrder, eOrderMin: eOrderMin, scrollTop0: scrollTop0,
   HOODS: HOODS, HOOD_BY: HOOD_BY, buildHoodCourse: buildHoodCourse, curHood: curHood, curHoodSel: curHoodSel, hoodSel: hoodSel, hoodNext: hoodNext,
-  grabURLFrom: grabURLFrom, grabFabURL: grabFabURL, grabFabSync: grabFabSync, gmapFabURL: gmapFabURL, gmapFabSync: gmapFabSync, gmapOriginFor: gmapOriginFor, nearestNamedOrigin: nearestNamedOrigin, gmapPhotonLabel: gmapPhotonLabel, get GMAP_RG() { return GMAP_RG; }, GMAP_ORIGIN_LANDMARKS: GMAP_ORIGIN_LANDMARKS, grabModeOpen: grabModeOpen, grabModeClose: grabModeClose, grabModeSet: grabModeSet, grabModeBodyHTML: grabModeBodyHTML, get GRAB_MODE() { return GRAB_MODE; }, get HIDDEN() { return HIDDEN; }, listDelPlace: listDelPlace, copyPlaceName: copyPlaceName, gdApply: gdApply, get GD() { return GD; }, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, insMoveBetween: insMoveBetween, insResultsHTML: insResultsHTML, insHereRowHTML: insHereRowHTML, insHayOf: insHayOf, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
+  lineCircURL: lineCircURL, lineCircShow: lineCircShow, grabURLFrom: grabURLFrom, grabFabURL: grabFabURL, grabFabSync: grabFabSync, gmapFabURL: gmapFabURL, gmapFabSync: gmapFabSync, gmapOriginFor: gmapOriginFor, nearestNamedOrigin: nearestNamedOrigin, gmapPhotonLabel: gmapPhotonLabel, get GMAP_RG() { return GMAP_RG; }, GMAP_ORIGIN_LANDMARKS: GMAP_ORIGIN_LANDMARKS, grabModeOpen: grabModeOpen, grabModeClose: grabModeClose, grabModeSet: grabModeSet, grabModeBodyHTML: grabModeBodyHTML, get GRAB_MODE() { return GRAB_MODE; }, get HIDDEN() { return HIDDEN; }, listDelPlace: listDelPlace, copyPlaceName: copyPlaceName, gdApply: gdApply, get GD() { return GD; }, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, insMoveBetween: insMoveBetween, insResultsHTML: insResultsHTML, insHereRowHTML: insHereRowHTML, insHayOf: insHayOf, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
   adgSearch: adgSearch, adgAdd: adgAdd, trSharePlace: trSharePlace, trShareGoogle: trShareGoogle, trShareBuild: trShareBuild, get ADG() { return ADG; }, get ADD() { return ADD; }, renderAddSheet: renderAddSheet, renderDetail: renderDetail, openDetail: openDetail,
   trOpen: trOpen, trPick: trPick, trRoute: trRoute, trStops: trStops, trFareSeg: trFareSeg, trNearest: trNearest, trDirURL: trDirURL, trDefView: trDefView, trZoomAt: trZoomAt, TR_ST: TR_ST, TR_XF: TR_XF, TR_LBL: TR_LBL, get TR() { return TR; }, trSyncAll: trSyncAll, trFootHTML: trFootHTML, trName: trName,
   firstMealInfo: firstMealInfo, BTS_ST: BTS_ST, CHAO_PHR: CHAO_PHR, btsNear: btsNear, btsRiverSide: btsRiverSide, btsURL: btsURL,
