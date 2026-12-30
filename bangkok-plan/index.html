@@ -2217,6 +2217,7 @@ body[data-rtfab="1"] footer{padding-bottom:calc(120px + env(safe-area-inset-bott
    2026-12-30 v8.39 — #70834 🎨 요약 모드 카테고리 구분 헤더(.cmp-h) 가시성 강화: 연한 코랄 띠 배경 #FFF0EB · 위·아래 1px #f2d3c9 · 왼쪽 3.5px #e86f5a 포인트 바 · 위 여백 margin-top 9px · 헤더 높이 44px 통일 · 글자 13.5px/800/#2a1712 · 아이콘 14.5px · `N개 중 고르기` 12px #b03a22 · 🟢 #pkGmapFab 파란 전철 SVG 삭제 → 4색 G 마크 27px 단독 정중앙 · #pkGrabFab 흰 스쿠터 SVG 삭제 → 흰 Grab 워드마크 41px 단독 정중앙 · href·위치·크기·동작 그대로 · bangkok-plan/index.html 단독
    2026-12-30 v8.40 — 5일차(12/30) BAY Aree(d5-bay-aree · 카페·칵테일바 · 17:04 · ฿504 (₩19,656) · 신한체크 · visited · solo · ★4.3 (637) · 매일 10:00–24:00 · +66 94 648 8266 · 111 Phahonyothin Soi 7 · cid 15347997790372003131 · ll 13.7823433,100.5430922 · 아리) 방문 카드 1순위로 새로 넣음 · Ban Khaek Fried Pork(d5-ban-khaek) 실제 체류 13:36~14:53 · 나나 커피 로스터 아리(ca:5:나나커피로스터아리) 실제 도착 15:21 (CORR_ACTUAL · visited) · MIG_VER 32(MIG_ON d5-bay-aree · timeOv 최소 정리 · orders[5] 나나 다음 자리에 d5-bay-aree 만 끼워 넣기 · 기존 순서·off·moves 그대로) · bangkok-plan/index.html 단독
    2026-12-30 v8.41 — 5일차(12/30) The Cheesecake Factory (센트럴월드)(d5-cheesecake-factory · 18:41~19:48 · ฿871 (₩33,960) · 개인 · visited · solo · ★4.4 (2,158) · 월–금 11:00–22:00 · 토–일 10:00–22:00 · centralwOrld 1층 Unit B131 · cid 4917475677546994481 · ll 13.7475976,100.5400274 · 시암 · 사진 cheesecake_factory_1.jpg) 방문 카드 1순위로 새로 넣음 · BAY Aree(d5-bay-aree) 실제 체류 17:04~18:09 (DATA · CORR_ACTUAL · visited) · MIG_VER 33(MIG_ON d5-cheesecake-factory · timeOv 최소 정리 · orders[5] BAY Aree 바로 다음 자리에 d5-cheesecake-factory 만 끼워 넣기 · 기존 순서·off·moves 그대로) · bangkok-plan/index.html 단독
+   2026-12-30 v8.42 — 5일차(12/30) Health Land Spa & Massage Asoke (헬스랜드 아속) 실제 방문 — 5일차 골라넣기 카드(ca:5:healthlandspa&massageasoke(헬스랜드아속))를 CORR_ACTUAL 날짜 키 '5|…'로 갱신(새 카드 0 · 2일차 예정 d2-healthland_asok·3일차 기록 20:16~22:42 그대로 · orders[5] 그대로) · 실제 체류 19:56~22:41 · visited · 실제 결제 타이마사지 2시간 2인 ฿1,400(공동 1/2 · 비용 ฿700 → 2인 ฿1,400) · 핸드워시 3개 ฿1,130(개인) · 테라피스트 쿤빠니 팁 ฿200(현금) · MIG_VER 34(새로 켤/끌 항목 0 · timeOv 정리만) · bangkok-plan/index.html 단독
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -3315,8 +3316,11 @@ DAYS.forEach(d => d.items.forEach(i => { if (i.star !== 1) DEFAULT_OFF.push(i.id
    timeOv 'd5-bay-aree / d5-ban-khaek / 나나커피로스터아리' 정리만
    · v33(2026-12-30): 5일차 The Cheesecake Factory (센트럴월드)(d5-cheesecake-factory · 18:41~19:48 · ฿871 · visited) 1순위로 새로 넣음(MIG_ON) ·
    BAY Aree 실제 체류 17:04~18:09(CORR_ACTUAL) · orders[5] 가 있으면 'BAY Aree'(d5-bay-aree) 바로 다음 자리에 d5-cheesecake-factory 를 끼워 넣는다(pkEnsureCheesecakeD5Order · 기존 순서 그대로) ·
-   timeOv 'd5-cheesecake-factory / d5-bay-aree' 정리만 */
-const MIG_VER = 33;
+   timeOv 'd5-cheesecake-factory / d5-bay-aree' 정리만
+   · v34(2026-12-30): 새로 켤 항목 없음 — 5일차 Health Land Spa & Massage Asoke(ca:5:healthlandspa&massageasoke(헬스랜드아속)) 실제 체류 19:56~22:41 ·
+   실제 결제(타이마사지 2시간 2인 ฿1,400 공동 1/2 · 핸드워시 3개 ฿1,130 개인 · 테라피스트 쿤빠니 팁 ฿200 현금)를 CORR_ACTUAL(날짜 키 '5|…')로 반영만 한다 ·
+   이미 5일차 카드가 있어 새 카드 0 · orders[5]·off·moves 그대로 · timeOv 정리만 */
+const MIG_VER = 34;
 const MIG_OFF = [{ v: 1, id: 'd1-healthy' }, { v: 2, id: 'd1-sabai' },
                  { v: 3, id: 'd1-cafe-amazon-bigc-rama4' }, { v: 3, id: 'd1-cafe-amazon-rama4-3366' },
                  { v: 4, id: 'd1-cafe-amazon-thonglo' }, { v: 5, id: 'd1-bigc-ekkamai' },
@@ -3354,7 +3358,8 @@ const MIG_OFF = [{ v: 1, id: 'd1-healthy' }, { v: 2, id: 'd1-sabai' },
    · v30(2026-12-30): 5일차 감성 카페·무텃 7곳(d5-craftsman·d5-cloud-phranakhon·d5-watarun-fried-pork·d5-ban-khaek) 1순위로 새로 넣음
    · v31(2026-12-30): 새로 켤 항목 없음 — 5일차 실제 방문 시각(CORR_ACTUAL)·timeOv 정리만
    · v32(2026-12-30): 5일차 BAY Aree(d5-bay-aree) 1순위로 새로 넣음
-   · v33(2026-12-30): 5일차 The Cheesecake Factory (센트럴월드)(d5-cheesecake-factory) 1순위로 새로 넣음 */
+   · v33(2026-12-30): 5일차 The Cheesecake Factory (센트럴월드)(d5-cheesecake-factory) 1순위로 새로 넣음
+   · v34(2026-12-30): 새로 켤 항목 없음 — 5일차 Health Land Asoke 실제 방문(CORR_ACTUAL·timeOv 정리만) */
 const MIG_ON = [{ v: 7, id: 'd2-healthland_asok' }, { v: 8, id: 'd5-bubble' }, { v: 9, id: 'd2-amazon-exp-ari' }, { v: 10, id: 'd2-samzap' },
                 { v: 11, id: 'd1-bigc-ekkamai' }, { v: 11, id: 'd2-massage-phromphong' }, { v: 11, id: 'd2-villamarket' },
                 { v: 11, id: 'd2-amazon-s23' }, { v: 11, id: 'd2-blackcanyon' }, { v: 12, id: 'd2-home' }, { v: 14, id: 'd2-manjai' },
@@ -3601,6 +3606,11 @@ try {
      예전 저장에 이 카드들의 손 시각(timeOv)이 걸려 있으면 지운다(off·moves·기존 orders 순서는 그대로) */
   if ((raw.mig || 0) < 33) {
     Object.keys(state.timeOv).forEach(k => { if (/d5-cheesecake-factory|d5-bay-aree|bay[-_\s]*aree|bayaree|a:a:d6-cheesecake:5/i.test(k)) delete state.timeOv[k]; });
+  }
+  /* 🔁 v34(2026-12-30): 5일차 Health Land Spa & Massage Asoke(ca:5:healthlandspa&massageasoke(헬스랜드아속) · 19:56~22:41 · visited · 실제 결제)가 그대로 보이게
+     예전 저장에 이 카드의 손 시각(timeOv)이 걸려 있으면 지운다(다른 날 헬스랜드 카드·off·moves·orders 는 그대로) */
+  if ((raw.mig || 0) < 34) {
+    Object.keys(state.timeOv).forEach(k => { if (/healthlandspa&massageasoke|헬스랜드\s*아속|healthland[-_\s]*asoke/i.test(k) && !/^i:d[127]-healthland/i.test(k)) delete state.timeOv[k]; });
   }
   pkEnsureBayAreeOrder();
   pkEnsureCheesecakeD5Order();
@@ -5825,7 +5835,7 @@ function visitedBadge(e) { return ''; }
 /* 📝 방문 메모 — 꼭 필요한 한 가지만 짧게: `팁 각 ฿100` (결제자 인라인 표시는 넣지 않는다) */
 function visitNoteShort(o) {
   const n = String((o && o.visited && o.note) || '').trim();
-  if (!n) return '';
+  if (!n || (o && o.noVnote)) return '';   /* v8.42 — 결제 내역 줄(corrmenu)에 팁이 이미 있어 중복인 카드 */
   const tip = n.match(/팁\s*(?:각\s*)?฿[\d,]+/);
   return tip ? tip[0].replace(/\s+/g, ' ') : '';
 }
@@ -6532,12 +6542,23 @@ const CORR_ACTUAL = {
   'q:bayaree': { t: '17:04~18:09', visited: true },
   /* v8.41 · 2026-12-30(5일차) The Cheesecake Factory (센트럴월드) — 실제 체류 18:41~19:48 (d5-cheesecake-factory 카드 · 골라넣기 이름 키도 같은 시각) */
   'thecheesecakefactory(센트럴월드)': { t: '18:41~19:48', visited: true },
-  'q:thecheesecakefactory(센트럴월드)': { t: '18:41~19:48', visited: true }
+  'q:thecheesecakefactory(센트럴월드)': { t: '18:41~19:48', visited: true },
+  /* v8.42 · 2026-12-30(5일차) Health Land Spa & Massage Asoke (헬스랜드 아속) — 5일차 골라넣기 카드(ca:5:healthlandspa&massageasoke(헬스랜드아속))에만 적용(날짜 붙인 키 '5|…').
+     실제 체류 19:56~22:41 (19:56 도착 · 22:41 출발) · 방문 확정(visited) ·
+     실제 결제: 타이마사지 2시간 2인 ฿1,400(공동 1/2 · 내 ฿700) · 핸드워시 3개 ฿1,130(개인) · 테라피스트 쿤빠니 팁 ฿200(현금)
+     · 2일차 예정 카드(d2-healthland_asok)와 3일차 기록(20:16~22:42)은 그대로 · 이동 경로·Booking ID 는 넣지 않는다 */
+  '5|healthlandspa&massageasoke(헬스랜드아속)': {
+    t: '19:56~22:41', visited: true, cost: 700, noCourse: true, noVnote: true,
+    basis: '타이마사지 2시간 2인 ฿1,400 · 공동 1/2 · 핸드워시 3개 ฿1,130 · 개인 · 테라피스트 쿤빠니 팁 ฿200 · 현금',
+    note: '타이마사지 2시간 2인 ฿1,400 · 공동 1/2 · 핸드워시 3개 ฿1,130 · 개인 · 테라피스트 쿤빠니 팁 ฿200 · 현금',
+    menu: '타이마사지 2시간 2인 ฿1,400 · 공동 1/2 · 핸드워시 3개 ฿1,130 · 개인 · 테라피스트 쿤빠니 팁 ฿200 · 현금'
+  }
 };
 function corrActualOf(a) {
   if (!a) return null;
   const k = String(a.key || '');
-  return CORR_ACTUAL[k] || CORR_ACTUAL[pkn(k)] || null;
+  /* v8.42 — 같은 장소를 여러 날 다녀온 경우: '일차|키' 가 있으면 그 날짜에만 그 값을 쓴다(없으면 예전처럼 키만) */
+  return CORR_ACTUAL[String(a.day || '') + '|' + k] || CORR_ACTUAL[String(a.day || '') + '|' + pkn(k)] || CORR_ACTUAL[k] || CORR_ACTUAL[pkn(k)] || null;
 }
 function corrSource(a) {
   return {
@@ -6619,7 +6640,18 @@ function corrItem(a) {
   base.t = '99:99';
   /* ✅ v8.9.4 — 3일차 실제 다녀온 골라넣기 카드: DATA(CORR_ACTUAL)의 실제 체류 시각·다녀옴을 그대로 싣는다 */
   const av = corrActualOf(a);
-  if (av) { if (av.t) base.t = av.t; if (av.visited) base.visited = true; }
+  if (av) {
+    if (av.t) base.t = av.t;
+    if (av.visited) base.visited = true;
+    /* v8.42 — 실제 결제 내역이 확인된 골라넣기 카드: 예정 카드(pid)의 코스·비용을 그대로 쓰지 않고 실제 값으로 바꾼다 */
+    if (av.cost != null) base.cost = Number(av.cost) || 0;
+    if (av.solo != null) base.solo = !!av.solo;
+    if (av.basis != null) base.basis = av.basis;
+    if (av.note != null) base.note = av.note;
+    if (av.menu != null) base.menu = av.menu;
+    if (av.noVnote) base.noVnote = true;
+    if (av.noCourse) delete base.courses;
+  }
   base.dur = (Number(a.dur) > 0) ? Number(a.dur) : corrDurFor(base.catk);
   delete base.fixedTime;
   if (a.cost != null && isFinite(Number(a.cost))) base.cost = Number(a.cost);
