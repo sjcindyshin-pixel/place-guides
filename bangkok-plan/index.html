@@ -2117,19 +2117,17 @@ a.rb.areamap:active{background:#cfe0ff;transform:scale(.97)}
 body[data-rtfab="1"] .rtfab{display:inline-flex}
 body[data-rtfab="1"] footer{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 /* 🟢 v8.37 (#70264) — 오른쪽 아래 연두색 원형 Grab 1탭 버튼: 🗺️ 동선 확인 바로 위 10px(18px+46px+10px=74px) · 같은 z-index 60(시트 90 아래) · 누르면 Grab 목적지만 입력 */
-.grabfab{display:none;position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:999px;background:#2FD366;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;box-shadow:0 10px 22px -8px rgba(20,140,70,.65),0 2px 6px rgba(31,36,48,.14);cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.grabfab{display:none;position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:999px;background:#2FD366;color:#fff;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 22px -8px rgba(20,140,70,.65),0 2px 6px rgba(31,36,48,.14);cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
 .grabfab:active{background:#25b957;transform:scale(.96)}
-/* 🟢 v8.38 (#70643·#70681·#70702) — Grab 버튼 안쪽 세로 2단: 위 흰 Grab 워드마크(35px) · 아래 2px 간격 흰 미니 스쿠터(오토바이) 아이콘(20px) · 원 정중앙 정렬 */
+/* 🟢 v8.39 (#70834) — Grab 버튼 안: 흰 Grab 워드마크만 41px 정중앙 (v8.38 흰 미니 스쿠터 SVG 삭제) */
 .grabfab svg{display:block;height:auto;color:#fff}
-.grabfab svg.grmk{width:35px}
-.grabfab svg.grsc{width:20px}
+.grabfab svg.grmk{width:41px}
 body[data-rtfab="1"] .grabfab{display:flex}
-/* 🟢 v8.38 (#70725) — Grab 바로 왼쪽 10px(right:80px = 16+54+10) Google 지도 대중교통 1탭 버튼: 흰 원 54×54 · 4색 G + 파란 미니 전철 · 같은 bottom 74px · z-index 60(시트 90 아래) */
-.gmapfab{display:none;position:fixed;right:80px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:999px;background:#fff;border:1.5px solid rgba(60,64,67,.16);color:#1a73e8;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.14);cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+/* 🟢 v8.38 (#70725) · v8.39 (#70834) — Grab 바로 왼쪽 10px(right:80px = 16+54+10) Google 지도 대중교통 1탭 버튼: 흰 원 54×54 · 4색 G 마크 27px 단독 정중앙 · 같은 bottom 74px · z-index 60(시트 90 아래) */
+.gmapfab{display:none;position:fixed;right:80px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:999px;background:#fff;border:1.5px solid rgba(60,64,67,.16);color:#1a73e8;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.14);cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
 .gmapfab:active{background:#f1f3f4;transform:scale(.96)}
 .gmapfab svg{display:block;height:auto}
-.gmapfab svg.gg{width:20px}
-.gmapfab svg.gtr{width:15px}
+.gmapfab svg.gg{width:27px}
 body[data-rtfab="1"] .gmapfab{display:flex}
 body[data-rtfab="1"] footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .sheet.rtsheet .in{max-height:90vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
@@ -2216,6 +2214,7 @@ body[data-rtfab="1"] footer{padding-bottom:calc(120px + env(safe-area-inset-bott
    2026-12-30 v8.36 — #69979 📝 요약 모드 → bangkok-karrot v12.20 `오늘의 일정` 컴팩트 3줄 풀블리드 통일(시각 시작/~종료 · 원형 번호 · 둥근 썸네일 56px · ① 이름+★ ② 지역·역·영업시간 ③ ฿금액(₩) · 1px 얇은 구분선 · 이동 칩 연핑크/테라코타 둥근 칩 [↓ 🛵 4분 · 710m ›] · 카드 앞 배치 · 탭 → v8.35 최단 루트·요금 시트 · prevGroup 출발지 규칙 유지) · #70012 투표는 옵션 2개+ 묶음 헤더 오른쪽 [★ 투표]/[투표 완료] 1개만(단독 항목 0) · 기존 .cmp-h 카테고리 헤더·후보 접기·스와이프·번호 순서 변경·상세 시트 그대로 · #69998 화면 틀 고정(viewport maximum-scale=1 · user-scalable=no · html/body width/max-width 100% · overflow-x clip · overscroll-behavior-x none · touch-action pan-y · 가로 스크롤 영역 pan-x pan-y) · 일반 모드 무변경 · 일정 저장 POST 0 · #70084 일차 버튼 그리드 접기/펼치기(기본 접힘 1줄 바 `📅 N일차 · 날짜` + `[일차 ▾]` · 펼침 `[접기 ▴]` + 기존 2줄 그리드 · 일차 탭 누르면 자동 접기 · localStorage bkk_plan_tabs_open · 100/130/145% 잘림 0) — bangkok-plan/index.html 단독
    2026-12-30 v8.37 — #70229 🐛 slotMapOfDay 아침·오후 카페 오분류 수정: '첫 식사' 기준에 방문 완료(visited) 식사 포함 — 5일차 Ban Khaek 13:36 점심이 빠져 Cloud Phranakhon 11:54 가 오후 카페, 나나 15:05·Café Amazon 15:40 이 아침 카페로 묶이던 문제 → Cloud·Craftsman 아침 카페 / Ban Khaek 점심 / 나나·Amazon 오후 카페 · #70264 🟢 우측 하단 연두색 원형 Grab 1탭 버튼(#pkGrabFab · 🗺️ 동선 확인 바로 위 10px · 54px 원 · #2FD366 + 흰 Grab 워드마크 · 동기 href `grab://open?pickUpLatitude=..&pickUpLongitude=..&screenType=BOOKING`(좌표 없으면 `grab://open?screenType=BOOKING`) · 목적지만 입력 · GO.geo 갱신 때마다 href 갱신) · #70419 📋 요약 카드 1줄 별점 오른쪽 은은한 이름 복사 아이콘(13px · opacity .45 · 높이 0 · 줄바꿈 0 · 탭 → 원문 상호 클립보드 복사 + `복사됨 · {name}` 토스트 · clipboard.writeText + execCommand 폴백) · #70384/#70450 Tuengnua(d1-tuengnua) → 사톤 본점: name `Tuengnua.Tuengtua (사톤 본점)` · cname `Tuengnua.Tuengtua` · map cid 11004738137023894680 · ll 13.7194698,100.5523636 · 사톤 · rg/tz siam · ★4.5 (432) · 매일 17:00–01:00 · 주소·전화 +66 65 665 5654 · why 정리 · PK_DNAME·PK_SUB_KEYS·PK_PHOTO·BOOK_X 키 갱신 · bangkok-plan/index.html 단독
    2026-12-30 v8.38 — #70643·#70681·#70702 🟢 우측 하단 연두색 원형 Grab 버튼(#pkGrabFab) 안쪽을 세로 2단으로: 위 흰 Grab 워드마크 35px · 아래 2px 간격 흰 미니 스쿠터(오토바이) SVG 아이콘 20px(24×20 viewBox · stroke 1.8 · 바퀴 2개·시트·발판·핸들바) · flex-direction:column·align-items:center·justify-content:center·gap:2px · #70725 🗺️ 바로 왼쪽 10px(right:80px)에 Google 지도 대중교통 1탭 버튼(#pkGmapFab · 54×54 흰 원 · border 1.5px rgba(60,64,67,.16) · 4색 G 20px + 파란 미니 전철 15px · href `https://www.google.com/maps/dir/?api=1&origin=lat,lng&travelmode=transit`(좌표 없으면 origin 생략 → 구글 지도가 기기 현재 위치 사용 · 목적지만 입력) · target=_blank rel=noopener · goShareGeo·goClear·render에서 Grab과 함께 동기 갱신 · z-index 60) · 크기 54×54·위치·#2FD366·href·동작 그대로 · bangkok-plan/index.html 단독
+   2026-12-30 v8.39 — #70834 🎨 요약 모드 카테고리 구분 헤더(.cmp-h) 가시성 강화: 연한 코랄 띠 배경 #FFF0EB · 위·아래 1px #f2d3c9 · 왼쪽 3.5px #e86f5a 포인트 바 · 위 여백 margin-top 9px · 헤더 높이 44px 통일 · 글자 13.5px/800/#2a1712 · 아이콘 14.5px · `N개 중 고르기` 12px #b03a22 · 🟢 #pkGmapFab 파란 전철 SVG 삭제 → 4색 G 마크 27px 단독 정중앙 · #pkGrabFab 흰 스쿠터 SVG 삭제 → 흰 Grab 워드마크 41px 단독 정중앙 · href·위치·크기·동작 그대로 · bangkok-plan/index.html 단독
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -2809,15 +2808,16 @@ body[data-cmpon="1"] #view > .dh{margin:0 14px 4px}
 body[data-cmpon="1"] #view > .sl{margin:6px 14px 5px}
 body[data-cmpon="1"] #view > .geoask{width:auto;margin:0 12px 7px}
 body[data-cmpon="1"] #view > .note{margin:0 14px}
-/* 슬롯(카테고리) 1줄 구분 헤더 — 얇은 선 + 아이콘·이름 · 2개+ 이면 `· N개 중 고르기` + 헤더 오른쪽 투표 1개 */
+/* 슬롯(카테고리) 1줄 구분 헤더 — 🎨 v8.39 (#70834) 연한 코랄 띠 + 위·아래 1px 구분선 + 왼쪽 3.5px 포인트 바 + 13.5px 진한 글씨 + 위 여백 9px
+   · 아이콘·이름 · 2개+ 이면 `· N개 중 고르기` + 헤더 오른쪽 투표 1개 (구조·기능 그대로) */
 body[data-cmpon="1"] #view .cmpgrp{display:block;margin:0;padding:0;min-width:0}
-body[data-cmpon="1"] #view .cmp-h{display:flex;align-items:center;gap:5px;margin:0;padding:7px 14px 6px;border-top:1px solid #eeddd7;background:transparent;
- font-size:calc(12px*min(var(--fs),1.12));font-weight:800;color:#94604f;letter-spacing:-.2px;line-height:1.25;min-width:0}
-body[data-cmpon="1"] #view .cmpgrp:first-of-type .cmp-h{border-top:0}
-body[data-cmpon="1"] #view .cmp-h .cmp-ic{flex:none;font-size:calc(12.5px*min(var(--fs),1.1))}
-body[data-cmpon="1"] #view .cmp-h .cmp-lb{flex:none;font-weight:800;color:#7d5a4e}
-body[data-cmpon="1"] #view .cmp-h .cmp-pick{flex:none;color:#c4533d;font-weight:800;font-size:calc(11px*min(var(--fs),1.08))}
-body[data-cmpon="1"] #view .cmp-h .cmp-pick::before{content:"· ";color:#cdb8b0;font-weight:800}
+body[data-cmpon="1"] #view .cmp-h{display:flex;align-items:center;gap:6px;margin:9px 0 0;padding:8px 14px 8px 12px;border-top:1px solid #f2d3c9;border-bottom:1px solid #f2d3c9;border-left:3.5px solid #e86f5a;background:#FFF0EB;
+ font-size:calc(13.5px*min(var(--fs),1.12));font-weight:800;color:#2a1712;letter-spacing:-.2px;line-height:1.25;min-width:0;min-height:44px;box-sizing:border-box}
+body[data-cmpon="1"] #view .cmpgrp:first-of-type .cmp-h{margin-top:0}
+body[data-cmpon="1"] #view .cmp-h .cmp-ic{flex:none;font-size:calc(14.5px*min(var(--fs),1.1))}
+body[data-cmpon="1"] #view .cmp-h .cmp-lb{flex:none;font-weight:800;color:#2a1712}
+body[data-cmpon="1"] #view .cmp-h .cmp-pick{flex:none;color:#b03a22;font-weight:800;font-size:calc(12px*min(var(--fs),1.08))}
+body[data-cmpon="1"] #view .cmp-h .cmp-pick::before{content:"· ";color:#c09384;font-weight:800}
 body[data-cmpon="1"] #view .cmp-h .vmin{margin-left:auto;flex:0 0 auto;margin-top:0;margin-bottom:0}
 body[data-cmpon="1"] #view .cmp-h .vpoll.star{height:26px;padding:0 8px;gap:3px;font-size:calc(11px*min(var(--fs),1.08));border-radius:9px}
 body[data-cmpon="1"] #view .cmp-h .vpoll.star .vp-st{width:calc(11px*min(var(--fs),1.1));height:calc(11px*min(var(--fs),1.1))}
@@ -3067,9 +3067,9 @@ try{if(localStorage.getItem('bkk_plan_tabs_open')==='1')document.documentElement
 <!-- 🗺️ v8.26 — 오른쪽 하단 플로팅 `동선 확인` 버튼(내 일정 · 단일 일차에서만) + N일차 동선 지도 시트 -->
 <button type="button" class="rtfab" id="rtFab" data-rtopen="1" aria-haspopup="dialog" aria-label="이날 동선 확인 지도 열기">🗺️ 동선 확인</button>
 <!-- 🟢 v8.37 (#70264) — 오른쪽 아래 연두색 원형 Grab 1탭 버튼(🗺️ 동선 확인 바로 위 10px) · 동기 href: 내 위치 좌표(pickUp) 넣고 목적지만 입력(dropOff 생략) · 좌표 없으면 Grab 실시간 GPS -->
-<!-- 🟢 v8.38 (#70643·#70681·#70702) — Grab 버튼 안쪽 세로 2단(위 Grab 워드마크 · 아래 흰 미니 스쿠터) · #70725 바로 왼쪽 10px에 Google 지도 대중교통 버튼 -->
+<!-- 🟢 v8.39 (#70834) — Grab 버튼 흰 Grab 워드마크 단독 · #70725 바로 왼쪽 10px에 Google 지도 대중교통 버튼 -->
 <a class="grabfab" id="pkGrabFab" href="grab://open?screenType=BOOKING" aria-label="Grab 열기 · 지금 내 위치에서 목적지만 입력"></a>
-<!-- 🟢 v8.38 (#70725) — Google 지도 대중교통 1탭 버튼(Grab 바로 왼쪽 10px) · 동기 href: 출발=GO.geo 좌표(없으면 생략 → 기기 현재 위치) · 목적지만 입력(destination 생략) · 새 탭 -->
+<!-- 🟢 v8.38 (#70725) — Google 지도 대중교통 1탭 버튼(Grab 바로 왼쪽 10px) · 🟢 v8.39 (#70834) 4색 G 마크 단독 · 동기 href: 출발=GO.geo 좌표(없으면 생략 → 기기 현재 위치) · 목적지만 입력(destination 생략) · 새 탭 -->
 <a class="gmapfab" id="pkGmapFab" href="https://www.google.com/maps/dir/?api=1&travelmode=transit" target="_blank" rel="noopener" aria-label="Google 지도 대중교통 길찾기 · 지금 내 위치에서 목적지만 입력"></a>
 <div class="sheet rtsheet" id="rtSheet" data-noswipe role="dialog" aria-modal="true" aria-labelledby="rtTitle">
   <div class="in">
@@ -7717,12 +7717,10 @@ function pkGrabFabRefresh() {
   const h = pkGrabFabHref();
   if (a.getAttribute('href') !== h) a.setAttribute('href', h);
 }
-/* 🟢 v8.38 (#70681·#70702) — Grab 버튼 아래 흰 미니 스쿠터(오토바이) — stroke 1.8 currentColor · 24×20 viewBox(20px 폭 → 16.7px 높이) · 바퀴 2개 + 시트·발판·핸들바 실루엣 */
-const GRAB_SC_SVG = '<svg class="grsc" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.4" cy="15.4" r="2.6"/><circle cx="18.8" cy="15.4" r="2.6"/><path d="M4 9.8H10.4Q11.5 9.8 11.9 10.9L12.8 14.2H16.2"/><path d="M16.2 14.2 17 6.2M15.2 6.2H18.8"/><path d="M5.4 15.4h.01M18.8 15.4h.01"/></svg>';
 function pkGrabFabInit() {
   const a = document.getElementById('pkGrabFab');
   if (!a) return;
-  a.innerHTML = grabMarkSVG() + GRAB_SC_SVG;
+  a.innerHTML = grabMarkSVG();   /* 🟢 v8.39 (#70834) — 흰 Grab 워드마크만 단독(스쿠터 삭제) */
   pkGrabFabRefresh();
 }
 /* 🟢 v8.38 (#70725) — Grab 왼쪽 Google 지도 대중교통 1탭 버튼: 지금 내 위치(GO.geo)를 출발지(origin)로 넣고 목적지만 입력하도록 구글 지도 대중교통 길찾기(Universal URL)를 동기 href 로 연다.
@@ -7741,12 +7739,10 @@ function pkGmapFabRefresh() {
   const h = pkGmapFabHref();
   if (a.getAttribute('href') !== h) a.setAttribute('href', h);
 }
-/* 🟢 v8.38 (#70725) — 지도 버튼 아래 파란 미니 전철(대중교통) — stroke 1.8 currentColor(#1a73e8) · 20×20 viewBox · 15px 폭 · 창·전조등 2개·바퀴 다리·레일 */
-const GMAP_TR_SVG = '<svg class="gtr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.4" y="2.4" width="13.2" height="11.6" rx="3.4"/><path d="M3.4 7.8h13.2"/><path d="M6.9 10.6h.01M13.1 10.6h.01"/><path d="M6.5 14.2l-1.2 3.2M13.5 14.2l1.2 3.2"/><path d="M7.2 17.6h5.6"/></svg>';
 function pkGmapFabInit() {
   const a = document.getElementById('pkGmapFab');
   if (!a) return;
-  a.innerHTML = GOOG_G_SVG + GMAP_TR_SVG;
+  a.innerHTML = GOOG_G_SVG;   /* 🟢 v8.39 (#70834) — 4색 G 마크만 단독(전철 삭제) */
   pkGmapFabRefresh();
 }
 function goShareGeo(ll, at, keepZone) {
