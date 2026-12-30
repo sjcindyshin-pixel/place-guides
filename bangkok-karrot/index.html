@@ -1596,7 +1596,7 @@ button.tnum:active{transform:scale(.92)}
 .gsbts{display:flex;align-items:center;gap:6px;width:100%;min-height:38px;margin:0 0 8px;padding:0 12px;border-radius:12px;background:var(--chip);color:var(--text);font-size:13.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;text-decoration:none;box-sizing:border-box}
 .gsbts:active{background:var(--surf2)}
 .gsbts .gsbts-i{flex:none;font-size:15px;line-height:1}
-.gsbts .gsbts-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gsbts .gsbts-t{flex:0 0 auto;white-space:nowrap}  /* v12.19 #68946 — 주변 검색 시트도 역명 풀네임 (접두 제거 · 말줄임 없음) */
 .gsbts .gsbts-t b{font-weight:900;color:var(--text)}
 .gsbts .gsbts-d{flex:none;font-family:"DM Sans","Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent)}
 .gsbts .gsbts-a{flex:none;color:var(--accent);font-weight:900}
@@ -2246,6 +2246,17 @@ html[data-theme="light"] .vmini.star{background:#fff;border-color:#E06D93;color:
 .taddrow{display:flex;justify-content:center;padding:10px 16px 4px}
 .taddbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:38px;padding:0 18px;border-radius:12px;border:1.5px dashed var(--line2);background:transparent;color:var(--text2);font:inherit;font-size:13px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .taddbtn:active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+/* ===== v12.19 #69066 — 오늘의 일정 위 상단 액션 바: 📍 내 주변 300m · 500m + 🗺️ 동선 확인 ===== */
+.topacts{display:flex;flex-wrap:wrap;align-items:center;gap:5px 5px;padding:2px 16px 4px}
+.topgeo{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:36px;padding:0 10px;border-radius:12px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);font:inherit;font-size:13px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.topgeo b{font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+.topgeo .tp-ic{flex:none;font-size:12.5px;line-height:1}
+.topgeo:active{filter:brightness(1.05)}
+.topmap{flex:none;display:inline-flex;align-items:center;gap:3px;height:36px;padding:0 11px;border-radius:12px;background:var(--chip);color:var(--chip-tx);font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.topmap:active{background:var(--accent-soft);color:var(--accent)}
+/* v12.19 #69017 — 오늘의 일정 미확정 후보 카드: 3줄 오른쪽 [확정] 버튼 (줄 높이 Δ0) */
+.todayrow .tline3 .tpick{margin-left:auto;flex:none;height:22px;padding:0 9px;border-radius:8px;font-size:11.5px;font-weight:800;line-height:1}
+.todayrow .tline3 .tpick:active{background:var(--accent);color:var(--accent-text)}
 </style>
 </head>
 <body>
@@ -2269,7 +2280,6 @@ html[data-theme="light"] .vmini.star{background:#fff;border-color:#E06D93;color:
 </div>
 <div class="pills" id="pills"></div>
 <main id="view"></main>
-<button type="button" class="fab" id="fab" aria-label="주변 검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>주변 검색</button>
 <nav class="nav" id="nav" aria-label="하단 메뉴"></nav>
 <div class="backdrop" id="backdrop"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="상세">
@@ -3404,8 +3414,10 @@ var UI = { tab: 'route', cat: 'all', exAmazon: false, exMall: false, openOnly: f
 try {
   var _u = JSON.parse(localStorage.getItem(UI_KEY) || '{}');
   if (_u && typeof _u === 'object') {
-    if (_u.tab === 'home') _u.tab = 'route';
-    if (['route', 'sched', 'map', 'translate', 'settle'].indexOf(_u.tab) >= 0) UI.tab = _u.tab;
+    /* v12.19 #69046 — 동선 짜기 탭 제거: 기존 sched/today 값은 오늘의 일정(route)으로 안전 폴백 */
+    if (_u.tab === 'home' || _u.tab === 'today' || _u.tab === 'sched') { if (_u.tab === 'sched') { _u.cat = 'all'; _u.zones = []; } _u.tab = 'route'; }
+    if (['route', 'map', 'translate', 'settle'].indexOf(_u.tab) >= 0) UI.tab = _u.tab;
+    try { var _ht = String(location.hash || '').replace(/^#\/?/, '').toLowerCase(); if (_ht === 'sched' || _ht === 'today') UI.tab = 'route'; } catch (e) {}
     if (CAT_MATCH[_u.cat]) UI.cat = _u.cat;
     UI.exAmazon = _u.exAmazon === true; UI.exMall = _u.exMall === true; UI.openOnly = _u.openOnly === true;
     if (Array.isArray(_u.zones)) UI.zones = _u.zones.filter(function (k) { return !!BAY_BY[k]; });
@@ -3681,10 +3693,11 @@ function geoDayLabel(dn) { return dn + '일차' + (dn === todayDay() ? '(오늘)
 function geoBtsHTML() {
   var ll = GEOADD.ll, x = nearestTransit(ll);   /* v12.17 #68149 — BTS + MRT + ARL 전체 */
   if (!x || x.km > 25) return '';
-  var dt = fmtDistObj(x.km), nm = x.sysLab + ' ' + x.ko;
+  /* v12.19 #68946 — `가까운 역 · ` 접두 제거 + 역명 풀네임(약칭 테이블 · 말줄임 없음) → `🚇 MRT 사남차이 1.4km Ⓖ ↗` */
+  var dt = fmtDistObj(x.km), nm = x.sysLab + ' ' + (typeof STN_KO_SHORT !== 'undefined' && STN_KO_SHORT[x.ko] ? STN_KO_SHORT[x.ko] : x.ko);
   return '<div class="btsrow gsbtsrow"><a class="gsbts" data-gebts="1" href="' + esc(stationWalkURL(ll, x)) + '" target="_blank" rel="noopener" aria-label="' + esc('가장 가까운 역 ' + nm + ' · ' + dt.d + ' · 구글 지도 도보 길찾기') + '">' +
     '<span class="gsbts-i" aria-hidden="true">🚇</span>' +
-    '<span class="gsbts-t">가까운 역 · <b>' + esc(nm) + '</b></span>' +
+    '<span class="gsbts-t"><b>' + esc(nm) + '</b></span>' +
     '<span class="gsbts-d">' + esc(dt.d) + '</span>' +
     '<span class="gsbts-g" aria-hidden="true">' + G_GICON + '</span>' +
     '<span class="gsbts-a" aria-hidden="true">↗</span></a>' +
@@ -3853,10 +3866,10 @@ function geoAddNear() {
   closeSheet();
   UI.day = day; saveUI();
   addPlaceToDay(p, day);
-  if (UI.tab !== 'sched') { UI.tab = 'sched'; saveUI(); }
+  if (UI.tab !== 'route') { UI.tab = 'route'; UI.searchOpen = false; saveUI(); }   /* v12.19 #69046 — 추가 후 오늘의 일정으로 */
   renderAll();
 }
-/* [다른 이름 직접 입력] → 기존 #fab 이 열던 추가/검색 시트 그대로 */
+/* [다른 이름 직접 입력] → 기존 추가/검색 시트 그대로 */
 function geoManual() { ADD = { q: '', sel: '', day: 0 }; renderAddSheet(); }
 
 // ---------- filters ----------
@@ -3960,9 +3973,9 @@ var SVG = {
   translate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M5.4 5c.5 2.3 2.2 4.3 4.8 5.4M10.6 5c-.7 2.8-2.6 5-6.4 6.2"/><path d="M13 20l3.9-9.6L20.8 20"/><path d="M14.5 16.6h4.8"/></svg>',
   settle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 7V5h8v2"/><path d="M9 12h6M9 15h4"/></svg>'
 };
+/* v12.19 #69017/#69046 — 4탭 통합: 동선 짜기 탭 제거 → 오늘의 일정 · 카페 찾기 · 번역 · 정산 */
 var NAV = [
   { k: 'route', n: '오늘의 일정', svg: SVG.sched },
-  { k: 'sched', n: '동선 짜기', svg: SVG.route },
   { k: 'map', n: '카페 찾기', svg: SVG.map },
   { k: 'translate', n: '번역', svg: SVG.translate },
   { k: 'settle', n: '정산', svg: SVG.settle }
@@ -3971,7 +3984,7 @@ var NAV = [
 function zoneLabel() {
   /* v9: 일정 탭 = 지역 필터(UI.zones) · 카페 찾기 = CF.zones · 오늘의 일정·정산은 항상 내 위치 기준 */
   if (UI.tab === 'translate') return '한 ↔ 태 번역';
-  var zs = (UI.tab === 'sched') ? UI.zones : (UI.tab === 'map' ? CF.zones : []);
+  var zs = (UI.tab === 'route') ? UI.zones : (UI.tab === 'map' ? CF.zones : []);
   if (!zs.length) return '내 위치 · ' + nearestBayName(anchorLL());
   if (zs.length === 1) return '필터 · ' + bayName(zs[0]);
   return '필터 · ' + bayName(zs[0]) + ' 외 ' + (zs.length - 1) + '곳';
@@ -3987,7 +4000,7 @@ function renderHeader() {
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5z"/></svg>';
   document.getElementById('themeBtn').setAttribute('aria-label', th === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
 }
-function schedSearchOn() { return UI.tab === 'sched' && (!!UI.searchOpen || !!String(UI.q || '').trim() || UI.cat !== 'all' || UI.zones.length > 0); }
+function schedSearchOn() { return UI.tab === 'route' && (!!UI.searchOpen || !!String(UI.q || '').trim() || UI.cat !== 'all' || UI.zones.length > 0); }
 function renderPills() {
   var box = document.getElementById('pills');
   if (!schedSearchOn()) { box.classList.add('hidden'); return; }
@@ -4008,10 +4021,7 @@ function renderNav() {
   document.getElementById('nav').innerHTML = NAV.map(function (n) {
     return '<button type="button" class="nbtn' + (UI.tab === n.k ? ' on' : '') + '" data-act="tab" data-tab="' + n.k + '" aria-label="' + n.n + '" aria-current="' + (UI.tab === n.k ? 'page' : 'false') + '">' + n.svg + '<span>' + n.n + '</span></button>';
   }).join('');
-  /* v12.7: 동선 짜기 탭 오른쪽 아래 pill = `주변 검색` — 누르면 📍 지금 내 위치 일정에 넣기 시트 */
-  var fab = document.getElementById('fab');
-  if (UI.tab === 'sched' && !schedSearchOn()) fab.classList.remove('hidden'); else fab.classList.add('hidden');
-  document.getElementById('view').classList.toggle('tab-sched', UI.tab === 'sched');
+  /* v12.19 #69066 — 플로팅 `주변 검색` 버튼 제거 → 오늘의 일정 상단 액션 바(`📍 내 주변 300m · 500m`)로 통합 */
   var srch = document.getElementById('srch');
   srch.classList.toggle('on', !!UI.searchOpen);
 }
@@ -4622,8 +4632,8 @@ function schedMoveRow(d, prevE, curE, mode) {
   var h = '<div class="tmove tmove-go ' + (today ? 'tmove-today' : 'tmove-sched') + (isDep ? ' tmove-dep' : '') + '" data-day="' + d.n + '" data-before="' + esc(curE.k) + '">';
   /* v12.17 #68080 A안 — 이동 줄 전체가 원클릭 탭 영역: 탭 → 최단 루트·요금 시트 (↓ 🛵 27분 · 8.5km ›) */
   h += '<button type="button" class="tmv-go" data-act="trgo" data-day="' + d.n + '" data-prev="' + esc(prevE ? prevE.k : '') + '" data-k="' + esc(curE.k) + '" data-noswipe="1" aria-label="' + esc('최단 루트·요금 보기 · ' + prevNm + ' → ' + nm) + '"><span class="rsmovetxt">' + esc(txt) + '</span><span class="tmv-arr" aria-hidden="true">›</span></button>';
-  /* 동선 짜기 탭은 편집용 `+ 끼워넣기` 유지 · 오늘의 일정 A안은 이동 줄 버튼 제거 */
-  if (!today && !isDep) h += '<button type="button" class="tmv-ins" data-act="insopen" data-k="' + esc(prevE.k) + '" data-before="' + esc(curE.k) + '" data-day="' + d.n + '" aria-label="' + esc(((prevE.o && prevE.o.name) || '') + ' ↔ ' + nm + ' 사이에 끼워넣기') + '">+ 끼워넣기</button>';
+  /* v12.19 #69046 — 오늘의 일정 카드 사이 이동 줄 오른쪽 끝에도 작은 `+ 끼워넣기` (줄 높이 Δ0 · 첫 출발 줄 제외) */
+  if (!isDep) h += '<button type="button" class="tmv-ins" data-act="insopen" data-k="' + esc(prevE.k) + '" data-before="' + esc(curE.k) + '" data-day="' + d.n + '" aria-label="' + esc(((prevE.o && prevE.o.name) || '') + ' ↔ ' + nm + ' 사이에 끼워넣기') + '">+ 끼워넣기</button>';
   h += '</div>';
   return h;
 }
@@ -4756,18 +4766,29 @@ function schedHTML() {
   return h;
 }
 /* ===== v9 1번 탭: 오늘의 일정 — 확정 일정이 순서대로, 카드 사이 거리 + Grab 호출 줄 + '+ 추가'(끼워넣기) ===== */
+/* v12.19 #69017 — 미확정(후보 2개+ · 아직 확정 안 됨) 묶음은 모든 후보를 오늘의 일정에 나란히 노출.
+   확정된 묶음은 선택된 1곳만 남기고, 단독 일정은 그대로. */
 function todayPicks(d) {
   var built = buildDaySlots(d);
   var out = [];
   built.blocks.forEach(function (b) {
     if (b.isOpt) {
-      var ch = null;
-      if (b.pick) b.items.forEach(function (e) { if (e.k === b.pick) ch = e; });
-      if (!ch) ch = b.items[0];
-      out.push({ e: ch, b: b });
+      if (b.pick) {
+        var ch = null;
+        b.items.forEach(function (e) { if (e.k === b.pick) ch = e; });
+        if (ch) { out.push({ e: ch, b: b, picked: true }); return; }
+      }
+      b.items.forEach(function (e) { out.push({ e: e, b: b, undecided: true }); });
     } else b.items.forEach(function (e) { out.push({ e: e, b: b }); });
   });
   return { blocks: built.blocks, list: out, all: built.list };
+}
+/* v12.19 #69066 — 오늘의 일정 위 상단 액션 바: `📍 내 주변 300m · 500m`(주변 검색 시트) + `🗺️ 동선 확인`(동선 지도 시트) */
+function todayTopBarHTML(d) {
+  return '<div class="topacts">' +
+    '<button type="button" class="topgeo" data-act="geostart" aria-label="내 주변 300m · 500m 주변 검색 · 저장 장소 찾기"><span class="tp-ic" aria-hidden="true">📍</span> 내 주변 <b>300m · 500m</b></button>' +
+    '<button type="button" class="topmap" data-act="routemap" data-day="' + d.n + '" aria-label="' + esc(dayTitle(d)) + ' 동선 확인 지도 열기"><span aria-hidden="true">🗺️</span> 동선 확인</button>' +
+    '</div>';
 }
 /* v12.17 #68149 — 가장 가까운 역(BTS 60 + MRT Blue 38 + ARL 8 · TR_ST 전체) */
 function nearestTransit(ll) {
@@ -4797,8 +4818,9 @@ function todayLine2HTML(o, p, areaTxt, ck, ll) {
   if (!lead.length && !hrs) return '';
   return '<div class="tline2">' + (lead.length ? '<span class="tarea">' + esc(lead.join(' · ')) + '</span>' : '') + (lead.length && hrs ? '<span class="tsep"> · </span>' : '') + (hrs ? '<span class="thrs">' + esc(hrs) + '</span>' : '') + '</div>';
 }
-/* v12.17 #68080 A안 — 3줄: `฿120 (₩4,680)` 굵게 + (후보 2개+) 오른쪽 링크 텍스트 `2개 중 선택 ›` */
-function todayLine3HTML(o, p, cst, b, d) {
+/* v12.17 #68080 A안 — 3줄: `฿120 (₩4,680)` 굵게 + 오른쪽 링크/버튼.
+   v12.19 #69017 — 미확정 후보 카드: 작은 [확정] 1개 · 확정된 카드: 기존 `N개 중 선택 ›`(탭 → 후보 전체 다시 펼침 = 재변경) */
+function todayLine3HTML(o, p, cst, b, d, x) {
   var pr = '';
   if (cst > 0) pr = '<span class="tpr">฿' + fmtN(cst) + '</span><span class="twon">(' + fmtWon(cst) + ')</span>';
   else {
@@ -4807,7 +4829,11 @@ function todayLine3HTML(o, p, cst, b, d) {
   }
   var jl = '';
   if (b && b.isOpt && b.items && b.items.length >= 2) {
-    jl = '<button type="button" class="tjump" data-act="jumpgrp" data-day="' + d.n + '" data-slot="' + esc(b.key) + '" data-firstk="' + esc(b.items[0].k) + '" aria-label="' + esc(b.def.n + ' ' + b.items.length + '개 중 선택 · 동선 짜기에서 후보 보기') + '">' + b.items.length + '개 중 선택 ›</button>';
+    if (x && x.undecided) {
+      jl = '<button type="button" class="tact pick tpick" data-act="slotpick" data-slot="' + esc(b.key) + '" data-pk="' + esc(b.pickKey) + '" data-k="' + esc(x.e ? x.e.k : '') + '" data-day="' + d.n + '" aria-pressed="false" aria-label="' + esc(entryName(o) + ' · ' + b.def.n + ' 확정') + '">' + '확정</button>';
+    } else if (x && x.picked) {
+      jl = '<button type="button" class="tjump" data-act="slotreopen" data-day="' + d.n + '" data-slot="' + esc(b.key) + '" data-pk="' + esc(b.pickKey) + '" aria-label="' + esc(b.def.n + ' ' + b.items.length + '개 중 선택 · 후보 다시 보기') + '">' + b.items.length + '개 중 선택 ›</button>';
+    }
   }
   var a60 = a60HTML(p);
   if (!pr && !jl && !a60) return '';
@@ -4818,7 +4844,8 @@ function todayHTML() {
   var d = DAYBY[day]; if (!d) d = DAYBY[1];
   var pk = todayPicks(d);
   var isToday = d.n === todayDay();
-  var h = '<div class="rhead2"><h2>오늘의 일정</h2><span class="rsub2">' + d.n + '일차' + (isToday ? ' · 오늘' : '') + ' · ' + pk.list.length + '곳</span></div>';
+  var h = todayTopBarHTML(d);   /* v12.19 #69066 — 오늘의 일정 위 상단 액션 바 */
+  h += '<div class="rhead2"><h2>오늘의 일정</h2><span class="rsub2">' + d.n + '일차' + (isToday ? ' · 오늘' : '') + ' · ' + pk.list.length + '곳</span></div>';
   h += dayBarHTML(d);
   h += btsBtnHTML();
   h += '<div class="dayhead"><h2>' + esc(dayTitle(d)) + '</h2><span class="dsum dm">' + pk.list.length + '곳</span></div>';
@@ -4840,7 +4867,7 @@ function todayHTML() {
     var cst = Number(o.cost) || (p ? (priceAmt(p) || 0) : 0);
     var priceStr = cardCostHTML(o, p, cst);
     var numTxt = e.alt ? '·' : (e.slotNum == null ? '' : String(e.slotNum));
-    var cls = 'trow todayrow' + (e.fix ? ' fix fixrow' : '');
+    var cls = 'trow todayrow' + (e.fix ? ' fix fixrow' : '') + (x.undecided ? ' optcand' : '');   /* v12.19 #69017 — 확정 카드도 기존 A안 3줄 그대로(강조 배경 없음) */
     var swTray = swTrayHTML(d, e);
     h += (swTray ? ('<div class="sw' + (e.fix ? ' sw-fix' : '') + '" data-sw="' + esc(e.k) + '">' + swTray) : '') +
       '<div class="' + cls + '" role="listitem" data-act="' + (e.fix ? 'fixrow' : 'schedrow') + '" data-k="' + esc(e.k) + '" data-day="' + d.n + '">';
@@ -4850,12 +4877,12 @@ function todayHTML() {
     /* v12.17 #68080 A안 — 당근 오리지널 3줄: ① 이름 + ★ ② 지역 · 역명 · 영업시간(회색 평문 1줄) ③ ฿가격 (₩) + N개 중 선택 › */
     h += '<div class="tbody"><div class="tname"><span class="tnm">' + esc(entryName(o)) + '</span>' + cardRateHTML(o, p) + '</div>';
     h += todayLine2HTML(o, p, areaTxt, ck, entryLL(e) || (p && p.ll) || o.ll);
-    h += todayLine3HTML(o, p, cst, b, d);
+    h += todayLine3HTML(o, p, cst, b, d, x);
     h += '</div>';
     if (!e.fix) h += '<div class="tright">' + voteMiniHTML(p ? p.key : pkn(o.name)) + '</div>';
     h += '</div>' + (swTray ? '</div>' : '');
   });
-  if (!pk.list.length) h += '<div class="empty">이 날은 비어 있어요 · 동선 짜기에서 장소를 추가해 보세요</div>';
+  if (!pk.list.length) h += '<div class="empty">이 날은 비어 있어요 · ＋ 일정 추가로 장소를 넣어 보세요</div>';
   h += '</div>';
   /* v12.17 #68080 A안 — 이동 줄의 [+ 추가] 제거 → 리스트 맨 아래 `＋ 일정 추가` 1개 (끼워넣기 기능 유지) */
   var addAfterK = pk.list.length ? pk.list[pk.list.length - 1].e.k : '';
@@ -4869,7 +4896,7 @@ function schedSearchHTML() {
   var q = String(UI.q || '').trim();
   var list = visiblePlaces();
   var h = '<div class="shead"><h2>' + (q ? ('“' + esc(q) + '” 검색') : '일정에 추가할 곳') + '</h2>' +
-    '<button type="button" class="sclose" data-act="searchclose">← 동선 짜기</button></div>';
+    '<button type="button" class="sclose" data-act="searchclose">← 오늘의 일정</button></div>';
   h += '<div class="chips cf-chips szchips"><span class="clab">지역</span>' +
     '<button type="button" class="pill' + (!UI.zones.length ? ' on' : '') + '" data-act="szclear" aria-pressed="' + (!UI.zones.length) + '">전체</button>' +
     BAYS.map(function (b) {
@@ -8081,16 +8108,28 @@ function renderView() {
   var v = document.getElementById('view');
   /* v12: 카페 찾기 탭을 떠날 때 Leaflet 인스턴스 정리 (분리된 지도가 타일을 계속 부르지 않게) */
   if (UI.tab !== 'map' && MAP.map) { try { MAP.map.remove(); } catch (e) {} MAP.map = null; MAP.tile = null; MAP.layer = null; MAP.tiles = []; }
-  if (UI.tab === 'route') v.innerHTML = todayHTML();
-  else if (UI.tab === 'sched') v.innerHTML = schedSearchOn() ? schedSearchHTML() : schedHTML();
+  /* v12.19 #69046 — 동선 짜기 탭 제거: 오늘의 일정 탭 안에서 검색이 열리면 검색·추천 뷰(schedSearchHTML)를 표시 */
+  if (UI.tab === 'route') { v.innerHTML = schedSearchOn() ? schedSearchHTML() : todayHTML(); if (!schedSearchOn()) centerDayChip(); }
   else if (UI.tab === 'map') { v.innerHTML = mapHTML(); afterMapRender(); }
   else if (UI.tab === 'translate') { v.innerHTML = translateHTML(); trAfterRender(); }
   else if (UI.tab === 'settle') { v.innerHTML = settleHTML(); splitLoad(false); }
   else v.innerHTML = settleHTML();
 }
+/* v12.19 #69046 — 일차 탭 칩: 활성 일차(예: 5일차)가 오른쪽 끝에 걸리지 않도록 가로 스크롤 중앙 정렬 */
+function centerDayChip() {
+  try {
+    var bar = document.querySelector('#view .daybar'); if (!bar) return;
+    var on = bar.querySelector('.dpill.on'); if (!on) return;
+    var br = bar.getBoundingClientRect(), or = on.getBoundingClientRect();
+    if (!br.width) return;
+    var want = bar.scrollLeft + (or.left + or.width / 2) - (br.left + br.width / 2);
+    var max = Math.max(0, bar.scrollWidth - bar.clientWidth);
+    bar.scrollLeft = Math.max(0, Math.min(max, want));
+  } catch (e) {}
+}
 function renderAll() {
   renderHeader(); renderPills(); renderNav(); renderView();
-  try { if (UI.tab === 'sched' && UI.searchOpen && document.getElementById('qIn')) document.getElementById('qIn').value = UI.q; } catch (e) {}
+  try { if (UI.tab === 'route' && UI.searchOpen && document.getElementById('qIn')) document.getElementById('qIn').value = UI.q; } catch (e) {}
 }
 function scrollTop0() {
   try { window.scrollTo(0, 0); } catch (e) {}
@@ -8102,6 +8141,7 @@ function scrollTopSoon() {
   setTimeout(scrollTop0, 70);
 }
 function switchTab(tab) {
+  if (tab === 'sched' || tab === 'today') tab = 'route';   /* v12.19 #69046 — 제거된 동선 짜기/옛 today 값은 오늘의 일정으로 안전 폴백 */
   UI.tab = tab; UI.searchOpen = false; UI.q = ''; UI.cat = 'all'; UI.zones = [];
   try { var qi0 = document.getElementById('qIn'); if (qi0) qi0.value = ''; } catch (e) {}
   saveUI();
@@ -9216,30 +9256,24 @@ document.addEventListener('click', function (ev) {
   var day = Number(el.getAttribute('data-day')) || 0;
   if (act === 'tab') { switchTab(el.getAttribute('data-tab')); return; }
   /* v9.1 — 오늘의 일정 `N개 중 선택` → 일정 탭 같은 날짜로 전환 + 해당 묶음(섹션 라벨·첫 카드)으로 스크롤 + 1.2초 로즈 핑크 하이라이트 */
-  if (act === 'jumpgrp') {
+  /* v12.19 #69017 — 묶음 토글(`N개 중 선택 ›`) → 확정 해제 후 오늘의 일정에서 후보 전체 다시 펼침 (동선 짜기 탭 제거) */
+  if (act === 'jumpgrp' || act === 'slotreopen') {
     ev.stopPropagation();
     var jd = Number(el.getAttribute('data-day')) || UI.day;
     var jfk = el.getAttribute('data-firstk') || '';
     var jslot = el.getAttribute('data-slot') || '';
-    UI.tab = 'sched'; UI.searchOpen = false; UI.q = ''; UI.cat = 'all'; UI.zones = [];
-    UI.day = jd; saveUI();
-    scrollTop0(); renderAll();
+    var jpk = el.getAttribute('data-pk') || (jslot ? slotPickKey(jd, jslot) : '');
+    UI.tab = 'route'; UI.searchOpen = false; UI.q = ''; UI.cat = 'all'; UI.zones = [];
+    UI.day = jd;
+    if (jpk && SLOT_PICKS[jpk]) { delete SLOT_PICKS[jpk]; saveSlotPicks(); }
+    saveUI();
+    renderAll();
     setTimeout(function () {
       var tgt = null, ji;
       if (jfk) { var trs = document.querySelectorAll('#view .trow[data-k]'); for (ji = 0; ji < trs.length; ji++) { if (trs[ji].getAttribute('data-k') === jfk) { tgt = trs[ji]; break; } } }
-      if (!tgt && jslot) { var lbs = document.querySelectorAll('#view .slotlbl'); for (ji = 0; ji < lbs.length; ji++) { if (lbs[ji].getAttribute('data-slot') === jslot) { tgt = lbs[ji]; break; } } }
       if (!tgt) return;
-      var wrp = (tgt.closest && tgt.closest('.sw')) || tgt;
-      var lbl = null; var all = document.querySelectorAll('#view .slotlbl');
-      for (ji = 0; ji < all.length; ji++) { if (all[ji].compareDocumentPosition(wrp) & 4) lbl = all[ji]; else break; }
-      var sc = lbl || tgt;
-      try { sc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e0) { try { sc.scrollIntoView(); } catch (e1) {} }
-      if (lbl) lbl.classList.add('grp-jump');
-      if (wrp && wrp.classList) wrp.classList.add('grp-jump');
-      setTimeout(function () {
-        if (lbl) lbl.classList.remove('grp-jump');
-        if (wrp && wrp.classList) wrp.classList.remove('grp-jump');
-      }, 1200);
+      try { tgt.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e0) {}
+      try { tgt.classList.add('grp-jump'); setTimeout(function () { tgt.classList.remove('grp-jump'); }, 1200); } catch (e1) {}
     }, 60);
     return;
   }
@@ -9269,6 +9303,7 @@ document.addEventListener('click', function (ev) {
   if (act === 'routeday') { UI.day = Number(el.getAttribute('data-day')) || UI.day; saveUI(); closeSheet(); renderAll(); return; }
   if (act === 'insopen') { INS = { day: day || UI.day, after: k, before: el.getAttribute('data-before') || '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur' }; renderInsertSheet(); return; }
   /* v12.7 — 📍 지금 내 위치 일정에 넣기 시트 */
+  if (act === 'geostart') { geoAddStart(); return; }   /* v12.19 #69066 — 상단 `📍 내 주변 300m · 500m` 탭 → 주변 검색 시트 */
   if (act === 'geonear') { geoSelect(k); return; }
   if (act === 'georad') { geoSetRad(Number(el.getAttribute('data-rad')) || 0.5); return; }
   if (act === 'geoaddnear') { geoAddNear(); return; }
@@ -9329,7 +9364,7 @@ document.addEventListener('click', function (ev) {
   if (act === 'detcancel') { DET.pickOpen = false; DET.pick = 0; renderDetail(); return; }
   if (act === 'detdone') {
     if (!DET.pick) return; var pp = BY[DET.key]; if (!pp) return;
-    var dd = DET.pick; addPlaceToDay(pp, dd); closeSheet(); UI.day = dd; if (UI.tab === 'sched') renderAll(); return;
+    var dd = DET.pick; addPlaceToDay(pp, dd); closeSheet(); UI.day = dd; if (UI.tab === 'route') renderAll(); return;
   }
   if (act === 'detcand') { var pc = BY[DET.key]; if (pc) { toggleCandPlace(pc); renderDetail(); renderView(); } return; }
   if (act === 'qadd') { var qk = k; closeSheet(); openDetail(qk, true); return; }
@@ -9385,8 +9420,8 @@ document.addEventListener('click', function (ev) {
       if (hi >= 0) UI.hoods.splice(hi, 1); else UI.hoods.push(hk);
     }
     UI.hood = UI.hoods[0] || '';
-    var wasSched = (UI.tab === 'sched');
-    if (!wasSched) { UI.tab = 'sched'; UI.searchOpen = true; scrollTop0(); }
+    var wasSched = (UI.tab === 'route' && schedSearchOn());
+    if (!wasSched) { UI.tab = 'route'; UI.searchOpen = true; scrollTop0(); }
     if (!UI.searchOpen && !+String(UI.q || '').trim() && UI.cat === 'all' && !UI.zones.length) UI.searchOpen = true;
     saveUI(); renderAll(); if (!wasSched) scrollTopSoon(); return;
   }
@@ -9438,7 +9473,7 @@ document.addEventListener('click', function (ev) {
   if (act === 'addres') { ADD.sel = k; ADD.day = 0; renderAddSheet(); return; }
   if (act === 'addday') { ADD.day = Number(el.getAttribute('data-day')) || 0; renderAddSheet(); return; }
   if (act === 'addcancel') { ADD.sel = ''; ADD.day = 0; renderAddSheet(); return; }
-  if (act === 'adddone') { var ap = BY[ADD.sel]; if (ap && ADD.day) { var ad = ADD.day; addPlaceToDay(ap, ad); closeSheet(); UI.day = ad; if (UI.tab === 'sched') renderAll(); } return; }
+  if (act === 'adddone') { var ap = BY[ADD.sel]; if (ap && ADD.day) { var ad = ADD.day; addPlaceToDay(ap, ad); closeSheet(); UI.day = ad; if (UI.tab === 'route') renderAll(); } return; }
   /* v11: 정산 탭 — 추가 시트 · 상세(분배 전환/삭제) 시트 · 새로고침 */
   if (act === 'staddopen') { stOpenAdd(); return; }
   if (act === 'stcur') { stGrabAdd(); ST_ADD.cur = el.getAttribute('data-cur') === 'KRW' ? 'KRW' : 'THB'; renderStAdd(); return; }
@@ -9688,7 +9723,7 @@ document.getElementById('themeBtn').addEventListener('click', function () {
 });
 function openSearch() {
   closeSheet();
-  if (UI.tab !== 'sched') { UI.tab = 'sched'; UI.searchOpen = true; saveUI(); renderAll(); }
+  if (UI.tab !== 'route') { UI.tab = 'route'; UI.searchOpen = true; saveUI(); renderAll(); }
   UI.searchOpen = true; renderNav(); renderPills();
   var inp = document.getElementById('qIn');
   if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
@@ -9703,10 +9738,9 @@ document.getElementById('searchBtn').addEventListener('click', function () {
   if (schedSearchOn()) closeSchedSearch();
   else openSearch();
 });
-document.getElementById('qIn').addEventListener('input', function (ev) { UI.q = ev.target.value; UI.searchOpen = true; if (UI.tab !== 'sched') { UI.tab = 'sched'; saveUI(); } renderNav(); renderPills(); renderView(); });
+document.getElementById('qIn').addEventListener('input', function (ev) { UI.q = ev.target.value; UI.searchOpen = true; if (UI.tab !== 'route') { UI.tab = 'route'; saveUI(); } renderNav(); renderPills(); renderView(); });
 document.getElementById('qX').addEventListener('click', function () { closeSchedSearch(); });
 document.getElementById('locBtn').addEventListener('click', function () { if (UI.tab === 'translate') return; openAreaPicker(); });
-document.getElementById('fab').addEventListener('click', function () { geoAddStart(); });
 
 window.addEventListener('scroll', function () {
   var box = document.getElementById('pills');
