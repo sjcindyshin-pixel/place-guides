@@ -1563,13 +1563,13 @@ button.tnum:active{transform:scale(.92)}
 .drow.da60 .k{width:66px}
 .da60no{display:inline;font-size:13.5px;color:var(--text);font-weight:600}
 /* ===== v12.6: 가장 가까운 BTS 역 1줄 구글 지도 버튼 (오늘의 일정 상단) — 같은 강변 역 우선 · v8.18 동일 데이터·로직 ===== */
-.btsbtn{display:flex;align-items:center;gap:6px;width:calc(100% - 32px);min-height:38px;margin:0 16px 10px;padding:0 12px;border-radius:12px;background:var(--chip);color:var(--text);font-size:13px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;text-decoration:none;box-sizing:border-box}
+.btsbtn{display:flex;align-items:center;gap:3px;width:calc(100% - 32px);min-height:38px;margin:0 16px 10px;padding:0 7px;border-radius:12px;background:var(--chip);color:var(--text);font-size:13px;font-weight:800;letter-spacing:-0.03em;line-height:1.2;text-decoration:none;box-sizing:border-box}
 .btsbtn:active{background:var(--surf2)}
-.btsbtn .btsbi{flex:none;font-size:15px;line-height:1}
-.btsbtn .btsbt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btsbtn .btsbi{flex:none;font-size:12px;line-height:1}
+.btsbtn .btsbt{flex:0 0 auto;white-space:nowrap}  /* v12.18 #68946 — 역 이름 풀네임 · 말줄임(text-overflow) 없음 */
 .btsbtn .btsbt b{font-weight:900;color:var(--text)}
-.btsbtn .btsbd{flex:none;font-family:"DM Sans","Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent)}
-.btsbtn .btsba{flex:none;color:var(--accent);font-weight:900}
+.btsbtn .btsbd{flex:none;font-family:"DM Sans","Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent);font-size:11.5px}
+.btsbtn .btsba{flex:none;color:var(--accent);font-weight:900;font-size:12px}
 /* ===== v12.7: 동선 짜기 글씨 + (상자 높이·줄바꿈 유지 · line-height 로 보정) ===== */
 .tst{font-size:13.5px;line-height:1.3}
 .tst.yik{font-size:12.5px;letter-spacing:-.02em}
@@ -1878,11 +1878,11 @@ html[data-theme="light"]{--tr-arl:#C8102E;--tr-tx:#14161a;--tr-xf:#9aa1ac}
 .trr3{font-size:12.5px;font-weight:700;color:var(--text2);letter-spacing:-0.01em;line-height:1.3;word-break:keep-all;overflow-wrap:break-word}
 .trr3 b{color:var(--text);font-weight:800}
 /* 진입 버튼: 오늘의 일정·주변 검색 시트의 `가까운 BTS` 1줄 옆 */
-.btsrow{display:flex;gap:6px;align-items:stretch;margin:0 16px 10px}
+.btsrow{display:flex;flex-wrap:wrap;gap:5px 4px;align-items:stretch;margin:0 16px 10px}  /* v12.18 #68946 — 폰트 확대(145%)에서도 역명 풀네임 무잘림: 안 맞으면 [최단 루트]만 다음 줄로 */
 .btsrow .btsbtn{margin:0;width:auto;flex:1 1 auto;min-width:0}
 .btsrow.gsbtsrow{margin:0 0 8px}
 .btsrow.gsbtsrow .gsbts{margin:0;width:auto;flex:1 1 auto;min-width:0}
-.trpill{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:38px;padding:0 11px;border-radius:12px;background:var(--accent-soft);color:var(--text);border:1px solid var(--accent);font-size:13px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;box-sizing:border-box}
+.trpill{flex:none;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:2px;height:38px;padding:0 7px;border-radius:12px;background:var(--accent-soft);color:var(--text);border:1px solid var(--accent);font-size:12.5px;font-weight:800;letter-spacing:-0.03em;white-space:nowrap;box-sizing:border-box}
 .trpill:active{filter:brightness(1.08)}
 .trpill.full{width:calc(100% - 32px);margin:0 16px 10px;height:40px;font-size:13.5px}
 .trpill.gs{width:100%;margin:0;height:38px}
@@ -2203,7 +2203,7 @@ html[data-theme="light"] .vmini.star{background:#fff;border-color:#E06D93;color:
 .hrc-map{gap:3px}
 .hrc-map .ggb{width:15px;height:15px}
 .hrc-map .ggb svg{width:10px;height:10px}
-.btsbtn .btsg,.gsbts .gsbts-g{flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.07)}
+.btsbtn .btsg,.gsbts .gsbts-g{flex:none;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.07)}
 .btsbtn .btsg svg,.gsbts .gsbts-g svg{display:block;width:12px;height:12px}
 /* 스와이프 트레이 지도 버튼 — 흰 원형 위 4색 G */
 .sw-act.map svg{width:24px;height:24px;padding:4px;border-radius:50%;background:#fff;box-sizing:border-box}
@@ -2221,7 +2221,7 @@ html[data-theme="light"] .vmini.star{background:#fff;border-color:#E06D93;color:
 .todayrow .tname .trate{flex:none}
 .todayrow .tline2{display:flex;align-items:baseline;min-width:0;font-size:12px;font-weight:600;color:var(--text2);letter-spacing:-0.015em;line-height:1.25;white-space:nowrap;overflow:hidden}
 .todayrow .tline2 .tarea{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:1000}
-.todayrow .tline2 .thrs{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums;flex-shrink:1}
+.todayrow .tline2 .thrs{flex:0 0 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}  /* v12.18 #68463 — 영업시간은 줄지 않음(왼쪽 지역·역명이 먼저 줄어듦 · 100/130% 실기기 폰트에서도 08:00–22:00 · 월–토 05:00–16:00 온전) */
 .todayrow .tline2 .tsep{flex:none;white-space:pre;opacity:.75}
 .todayrow .tline3{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:4px;row-gap:0;min-width:0;line-height:1.2}
 .todayrow .tline3 .tpr{font-family:"DM Sans","Pretendard Variable",sans-serif;font-size:14px;font-weight:800;color:var(--accent);letter-spacing:-0.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -2564,13 +2564,20 @@ function orderKeyCanon(k) {
 }
 function normalizePlan(raw) {
   var next = { off: DEFAULT_OFF.slice(), moves: {}, adds: [], orders: {}, alts: {}, cands: {}, timeOv: {}, dayTitles: {}, variants: {}, custom: [], corrAdds: [] };
-  if (Array.isArray(raw.off)) next.off = raw.off.filter(function (x) { return typeof x === 'string' && BYID[x]; });
+  /* v12.18 #69072/#69104 — off·adds 도 5일차 양방향 alias(d5Canon) 적용: bangkok-plan ID('d5-jehjong-mootod'·'d5-old-daisy'·'d5-vivi-coffee')로 저장된 off/추가도 karrot 카드 ID로 정확히 숨김·매핑 (중복 제거 · BYID 필터) */
+  if (Array.isArray(raw.off)) {
+    var seenOff = {}, offArr = [];
+    raw.off.forEach(function (x) { if (typeof x !== 'string' || !x) return; var kx = d5Canon(x); if (!kx || !BYID[kx] || seenOff[kx]) return; seenOff[kx] = 1; offArr.push(kx); });
+    next.off = offArr;
+  }
   if (raw.moves && typeof raw.moves === 'object' && !Array.isArray(raw.moves)) Object.keys(raw.moves).forEach(function (k0) { var k = d5Canon(k0), dn = Number(raw.moves[k0]); if (BYID[k] && DAYBY[dn] && dn !== BYID[k].homeDay) next.moves[k] = dn; });
   if (Array.isArray(raw.adds)) raw.adds.forEach(function (a) {
-    if (!a || !BYID[a.src] || !DAYBY[Number(a.day)]) return;
+    if (!a || typeof a.src !== 'string') return;
+    var srcc = d5Canon(a.src);
+    if (!srcc || !BYID[srcc] || !DAYBY[Number(a.day)]) return;
     var ad = Number(a.day);
-    if (next.adds.some(function (x) { return x.src === a.src && x.day === ad; })) return;
-    next.adds.push({ id: 'a:' + a.src + ':' + ad, src: a.src, day: ad });
+    if (next.adds.some(function (x) { return x.src === srcc && x.day === ad; })) return;
+    next.adds.push({ id: 'a:' + srcc + ':' + ad, src: srcc, day: ad });
   });
   if (raw.orders && typeof raw.orders === 'object' && !Array.isArray(raw.orders)) Object.keys(raw.orders).forEach(function (k) {
     var dn = Number(k); if (!DAYBY[dn] || !Array.isArray(raw.orders[k])) return;
@@ -3595,11 +3602,11 @@ function stationWalkURL(ll, x) {
 function btsBtnHTML() {
   var ll = anchorLL(), x = nearestTransit(ll);   /* BTS + MRT Blue + ARL 전체 중 가장 가까운 역 */
   if (!x || x.km > 25) return '';   /* 방콕 도시권 밖(예: 서울)에서는 숨김 */
-  var dt = fmtDistObj(x.km), nm = x.sysLab + ' ' + x.ko;
+  var dt = fmtDistObj(x.km), nm = x.sysLab + ' ' + (typeof STN_KO_SHORT !== 'undefined' && STN_KO_SHORT[x.ko] ? STN_KO_SHORT[x.ko] : x.ko);   /* v12.18 #68946 — 긴 역명 약칭(퀸시리킷 컨벤션센터 → 퀸시리킷)으로 풀네임 무잘림 */
   /* v12.12: 옆에 🚇 노선도·요금 1줄 알약 버튼 */
   return '<div class="btsrow"><a class="btsbtn" data-bts="1" href="' + esc(stationWalkURL(ll, x)) + '" target="_blank" rel="noopener" aria-label="' + esc('가장 가까운 역 ' + nm + ' · ' + dt.d + ' · 구글 지도 도보 길찾기') + '">' +
     '<span class="btsbi" aria-hidden="true">🚇</span>' +
-    '<span class="btsbt">가까운 역 · <b>' + esc(nm) + '</b></span>' +
+    '<span class="btsbt"><b>' + esc(nm) + '</b></span>' +   /* v12.18 #68946 — `가까운 역 · ` 접두 제거(🚇이 의미 대신) → 역 이름 풀네임 노출 */
     '<span class="btsbd">' + esc(dt.d) + '</span>' +
     '<span class="btsg" aria-hidden="true">' + G_GICON + '</span>' +
     '<span class="btsba" aria-hidden="true">↗</span></a>' +
