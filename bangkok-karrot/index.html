@@ -1896,13 +1896,23 @@ html[data-theme="light"]{--tr-arl:#C8102E;--tr-tx:#14161a;--tr-xf:#9aa1ac}
 
 /* v12.13 #66545/#66559 — `🛵 최적 교통` 통합 칩 · 최단 루트 정렬 카드 */
 .tmove .trgo-opt { font-family: "Pretendard Variable", Pretendard, "DM Sans", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: -0.02em; height: 23px; padding: 0 8px; gap: 2px }
-.bralt[data-brk="combo"] .bralt-l span b { font-family: "DM Sans", "Pretendard Variable", sans-serif; font-weight: 800; color: var(--text) }
 .bralt-btns { flex: none; display: flex; flex-direction: column; gap: 4px; align-items: stretch }
 .bralt-btns .brgrab { height: 26px; padding: 0 8px; font-size: 10.5px; white-space: nowrap }
 .brcard.brfeat .brttl { font-size: 14.5px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; line-height: 1.25 }
-.brtotal.nobd { border-top: 0; padding-top: 0; margin-top: 0 }
 .brgrab.brgrab-full { display: flex; width: 100%; height: 38px; border-radius: 11px; font-size: 13px; font-weight: 800; margin-top: 1px }
-.brcard[data-brdirect] .brtotal .bk { font-size: 13px; color: var(--text) }
+/* v12.14 #66774 — Grab 직행·Grab+전철·전철+도보 합계 줄을 한 모양으로: 큼직한 강조색 `약 N분 · ~฿X` + 회색 `(₩Y)` */
+.brsum { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 5px; min-width: 0; font-family: "DM Sans", "Pretendard Variable", sans-serif; font-size: 17px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums }
+.brsum .bs-t { white-space: nowrap }
+.brsum b, .brsum em { font-weight: 800 }
+.brsum em { font-style: normal }
+.brsum small { font-size: 12px; font-weight: 700; color: var(--text2); white-space: nowrap }
+.brdet { margin-top: 1px; font-size: 11.5px; font-weight: 700; color: var(--text2); letter-spacing: -0.01em; line-height: 1.35; word-break: keep-all; overflow-wrap: break-word }
+/* v12.14 #66774 — Grab 직행 버튼 줄 2등분: Grab 호출 | 실시간 교통(구글 지도 driving) */
+.brbtnrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-width: 0; margin-top: 1px }
+.brbtnrow .brgrab.brgrab-full { width: 100%; height: 38px; border-radius: 11px; font-size: 13px; font-weight: 800; margin-top: 0; padding: 0 8px }
+.brbtnrow .brgmap { background: var(--accent); color: var(--accent-text) }
+.brbtnrow .brgmap:active { filter: brightness(1.08) }
+.bralt[data-brk="direct"] { flex-direction: column; align-items: stretch; gap: 8px }
 
 /* =====================================================================
    v12.13 — 순서 바꾸기 초심플 시트 · 동선 확인 지도(+동선 최적화) · 숙소로 귀가
@@ -1957,6 +1967,9 @@ html[data-theme="dark"] .jsh-row.sel .jsh-cat{background:rgba(245,158,11,.28);co
 .rtsum b{font-family:"DM Sans","Pretendard Variable",sans-serif;color:var(--accent);font-variant-numeric:tabular-nums}
 .rtoptline{margin:6px 0 0;padding:8px 10px;border-radius:12px;background:var(--accent-soft);color:var(--text);font-size:12.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.4;word-break:keep-all;overflow-wrap:break-word}
 .rtoptline b{font-family:"DM Sans","Pretendard Variable",sans-serif;color:var(--accent);font-variant-numeric:tabular-nums}
+/* v12.14 #66805 — ✨ 동선 최적화 확인 카드 (바꿀 순서 없음 · 이미 최적 순서) */
+.rtokmsg{margin:8px 0 0;padding:11px 12px;border-radius:13px;background:var(--accent-soft);border:1.5px solid var(--accent);color:var(--text);font-size:13.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.4;word-break:keep-all;overflow-wrap:break-word;min-width:0}
+.rtokmsg b{font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
 .rtlist{display:flex;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:8px 0 4px;min-width:0;scrollbar-width:none}
 .rtlist::-webkit-scrollbar{display:none}
 .rtchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:34px;max-width:176px;padding:0 10px 0 4px;border-radius:999px;border:1px solid var(--line2);background:var(--surf);color:var(--text);font:inherit;font-size:12px;font-weight:800;letter-spacing:-0.01em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
@@ -2009,7 +2022,7 @@ html[data-theme="dark"] .rtchip.on{background:rgba(245,158,11,.20);color:#FDE68A
 .brtotal .bv small{font-size:12px;font-weight:700;color:var(--text2)}
 .bralt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 12px;border-radius:14px;background:var(--surf);border:1px solid var(--line);min-width:0;margin-top:7px}
 .bralt-l{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
-.bralt-l b{font-size:12.5px;font-weight:800;color:var(--text);letter-spacing:-0.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bralt-l > b{font-size:12.5px;font-weight:800;color:var(--text);letter-spacing:-0.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bralt-l span{font-size:12.5px;font-weight:700;color:var(--text2);letter-spacing:-0.01em;line-height:1.3;word-break:keep-all}
 .bralt-l span em{font-style:normal;font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
 .braltwalk{padding:4px 4px 0;font-size:11.5px;font-weight:700;color:var(--text2);line-height:1.35;word-break:keep-all;overflow-wrap:break-word}
@@ -4451,7 +4464,7 @@ function routeMapPoints(day) {
    ==================================================================== */
 var RT_TILE_URL = 'https://tile.openstreetmap.org/';
 var RT_HOME = [13.7157644, 100.5763371];
-var RT = { on: false, day: 0, curStops: [], stops: [], z: 12, clat: 13.74, clng: 100.55, W: 340, H: 300, sel: -1, drag: null, dragged: false, opt: null, orig: null, sameMsg: false };
+var RT = { on: false, day: 0, curStops: [], stops: [], z: 12, clat: 13.74, clng: 100.55, W: 340, H: 300, sel: -1, drag: null, dragged: false, opt: null, orig: null, msgK: '' };
 function rtWorld(lat, lng, z) {
   var s = 256 * Math.pow(2, z), la = lat * Math.PI / 180;
   return { x: (lng + 180) / 360 * s, y: (1 - Math.log(Math.tan(la) + 1 / Math.cos(la)) / Math.PI) / 2 * s };
@@ -4691,11 +4704,6 @@ function rtSummaryDraw() {
   if (!n) { e.innerHTML = ''; if (dEl) dEl.innerHTML = ''; return; }
   var base = RT.diag0;
   if (dEl) dEl.classList.remove('pv');
-  if (RT.sameMsg) {
-    e.innerHTML = '✨ <b id="rtOptCmp">이미 최적 순서예요!</b>';
-    if (dEl) dEl.innerHTML = '동선 점수 <b>' + (base ? base.score : 5) + '/5</b> · 먼 지역을 왔다 갔다 하지 않는 깔끔한 동선이에요.';
-    return;
-  }
   if (RT.opt) {
     var o = RT.opt;
     var s1 = rtScoreOf(o.seq, o.curKm, o.optKm);
@@ -4752,9 +4760,21 @@ function rtGmapURL() {
   if (mid.length) url += '&waypoints=' + encodeURIComponent(mid.map(cf).join('|'));
   return url + '&travelmode=driving';
 }
+function rtMsgText() {   /* v12.14 #66805 — 확인 카드 문구 */
+  if (RT.msgK === 'none') return '✅ 이미 다녀온·고정 일정뿐이라 바꿀 순서가 없어요.';
+  if (RT.msgK === 'same') return '✅ 동선 점수 <b>' + ((RT.diag0 && RT.diag0.score) || 5) + '/5</b> · 이미 가장 최적화된 동선이에요!';
+  return '';
+}
+function rtMsgDraw() {
+  var e = document.getElementById('rtMsg'); if (!e) return;
+  var t = rtMsgText();
+  e.innerHTML = t ? '<div class="rtokmsg" id="rtOkMsg" role="status">' + t + '</div>' : '';
+  var dEl = document.getElementById('rtDiag');
+  if (dEl) dEl.hidden = !!t;   /* 확인 카드가 진단 줄을 대신한다 */
+}
 function rtActsDraw() {
   var e = document.getElementById('rtActs'); if (!e) return;
-  if (RT.sameMsg) {
+  if (RT.msgK) {
     e.innerHTML = '<button type="button" class="rtoptbtn ghost" data-act="rtoptcancel">확인</button>';
     return;
   }
@@ -4768,7 +4788,7 @@ function rtActsDraw() {
   e.innerHTML = '<button type="button" class="rtoptbtn" data-act="rtoptgo">✨ 동선 최적화</button>' +
     (g ? '<a class="rtgm" id="rtGmap" href="' + esc(g) + '" target="_blank" rel="noopener" data-rtgmap="1" aria-label="구글 지도 전체 경로 열기">구글 지도 전체 경로 ↗</a>' : '');
 }
-function rtRefresh() { rtSummaryDraw(); rtListDraw(); rtActsDraw(); rtDraw(); }
+function rtRefresh() { rtSummaryDraw(); rtListDraw(); rtMsgDraw(); rtActsDraw(); rtDraw(); }
 function rtSelect(i) {
   i = Number(i);
   if (!(i >= 0 && i < RT.stops.length)) return;
@@ -4785,7 +4805,7 @@ function rtZoom(dir) {
   RT.z = Math.max(9, Math.min(17.2, RT.z + (dir > 0 ? 1 : -1)));
   rtDraw();
 }
-function rtClose() { RT.on = false; RT.drag = null; RT.opt = null; RT.orig = null; RT.sameMsg = false; }
+function rtClose() { RT.on = false; RT.drag = null; RT.opt = null; RT.orig = null; RT.msgK = ''; }
 function rtBindMap(el) {
   if (!el) return;
   el.addEventListener('pointerdown', function (ev) {
@@ -4817,12 +4837,13 @@ function rtSheetHTML() {
   h += '<div class="rtsum" id="rtSum"></div>';
   h += '<div class="rtdiag" id="rtDiag"></div>';
   h += '<div class="rtlist" id="rtList"></div>';
+  h += '<div id="rtMsg"></div>';
   h += '<div class="rtfootrow" id="rtActs"></div>';
   return h;
 }
 function rtOpen(day) {
   var d = DAYBY[Number(day)] || DAYBY[UI.day]; if (!d) return;
-  RT.on = true; RT.day = d.n; RT.sel = -1; RT.drag = null; RT.dragged = false; RT.opt = null; RT.orig = null; RT.sameMsg = false;
+  RT.on = true; RT.day = d.n; RT.sel = -1; RT.drag = null; RT.dragged = false; RT.opt = null; RT.orig = null; RT.msgK = '';
   RT.curStops = rtStopsOf(d); RT.stops = rtCopyStops(RT.curStops);
   RT.diag0 = rtDiagBase(RT.stops);
   setSheet(rtSheetHTML());
@@ -4831,7 +4852,7 @@ function rtOpen(day) {
   rtBindMap(el);
   if (!RT.stops.length) {
     el.innerHTML = '<div class="rtempty">좌표가 있는 일정 카드가 없어요</div>';
-    rtSummaryDraw(); rtOptDraw(); rtListDraw(); rtActsDraw(); return;
+    rtRefresh(); return;
   }
   var f = rtFit(RT.stops, RT.W, RT.H);
   RT.z = f.z; RT.clat = f.clat; RT.clng = f.clng;
@@ -4839,7 +4860,7 @@ function rtOpen(day) {
 }
 function rtReload() {
   var d = DAYBY[RT.day]; if (!d || !RT.on) return;
-  RT.curStops = rtStopsOf(d); RT.stops = rtCopyStops(RT.curStops); RT.sel = -1; RT.opt = null; RT.orig = null; RT.sameMsg = false;
+  RT.curStops = rtStopsOf(d); RT.stops = rtCopyStops(RT.curStops); RT.sel = -1; RT.opt = null; RT.orig = null; RT.msgK = '';
   RT.diag0 = rtDiagBase(RT.stops);
   if (RT.stops.length) { var f = rtFit(RT.stops, RT.W, RT.H); RT.z = f.z; RT.clat = f.clat; RT.clng = f.clng; }
   rtRefresh();
@@ -4956,10 +4977,12 @@ function rtOptCalc(stops) {
   return { seq: newStops, curKm: curKm, optKm: optKm, saveKm: saveKm, saveMin: saveMin, same: same };
 }
 function rtOptGo() {
-  if (!RT.on || !RT.stops || RT.stops.length < 3 || RT.opt || RT.sameMsg) return;
-  var calc = rtOptCalc(RT.stops);
-  if (!calc) { try { toast('최적화할 카드가 없어요'); } catch (e) {} return; }
-  if (calc.same) { RT.sameMsg = true; RT.opt = null; RT.orig = null; rtRefresh(); return; }   /* #66509: 이미 완전히 같은 순서일 때만 안내 */
+  if (!RT.on || RT.opt || RT.msgK) return;
+  var stops = RT.stops || [];
+  var calc = stops.length >= 3 ? rtOptCalc(stops) : null;
+  /* v12.14 #66805 — 무반응 0: 바꿀 순서가 없거나(고정·방문뿐·이동 가능 2곳 미만) 이미 최적이면 확인 카드 + [확인] */
+  if (!calc) { RT.msgK = 'none'; RT.opt = null; RT.orig = null; rtRefresh(); return; }
+  if (calc.same) { RT.msgK = 'same'; RT.opt = null; RT.orig = null; rtRefresh(); return; }
   RT.orig = RT.stops.slice();
   RT.opt = calc;
   RT.stops = calc.seq.map(function (s, i) { var c = {}; for (var k in s) c[k] = s[k]; c.n = i + 1; return c; });
@@ -4967,7 +4990,7 @@ function rtOptGo() {
   rtRefresh();
 }
 function rtOptCancel() {
-  RT.sameMsg = false;
+  RT.msgK = '';
   if (!RT.opt) { rtRefresh(); return; }
   RT.stops = RT.orig; RT.opt = null; RT.orig = null; RT.sel = -1;
   rtRefresh();
@@ -6635,7 +6658,7 @@ function unlockBodyScroll() {
 function openSheet() { sheetEl.classList.add('on'); backdropEl.classList.add('on'); lockBodyScroll(); }
 function openSheet2() { sheet2El.classList.add('on'); backdrop2El.classList.add('on'); lockBodyScroll(); }
 function closeSheet2() { sheet2El.classList.remove('on'); backdrop2El.classList.remove('on'); sheetBody2.innerHTML = ''; sheetHead2El.innerHTML = ''; sheetFoot2El.innerHTML = ''; sheet2El.classList.remove('has-foot'); if (!sheetEl.classList.contains('on')) unlockBodyScroll(); }
-function closeSheet() { closeSheet2(); sheetEl.classList.remove('on'); backdropEl.classList.remove('on'); DET = { key: '', pick: 0, pickOpen: false, stacked: false }; MOV = { day: 0, key: '', sel: [], order: [], on: false }; RT.on = false; RT.opt = null; RT.orig = null; RT.sameMsg = false; RT.drag = null; TR.ctx = null; TR.view = 'route'; SWAP = { day: 0, k: '' }; AREA = { mode: '', bay: null, place: null }; ADD = { q: '', sel: '', day: 0 }; INS = { day: 0, after: '', before: '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur' }; if (RMAP.map) { try { RMAP.map.remove(); } catch (e) {} RMAP.map = null; RMAP.tiles = []; RMAP.layer = null; } unlockBodyScroll(); if (VOTE.dirty) { VOTE.dirty = false; try { if ((UI.tab === 'sched' || UI.tab === 'route') && !sheetEl.classList.contains('on')) renderView(); } catch (e) {} } }
+function closeSheet() { closeSheet2(); sheetEl.classList.remove('on'); backdropEl.classList.remove('on'); DET = { key: '', pick: 0, pickOpen: false, stacked: false }; MOV = { day: 0, key: '', sel: [], order: [], on: false }; RT.on = false; RT.opt = null; RT.orig = null; RT.msgK = ''; RT.drag = null; TR.ctx = null; TR.view = 'route'; SWAP = { day: 0, k: '' }; AREA = { mode: '', bay: null, place: null }; ADD = { q: '', sel: '', day: 0 }; INS = { day: 0, after: '', before: '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur' }; if (RMAP.map) { try { RMAP.map.remove(); } catch (e) {} RMAP.map = null; RMAP.tiles = []; RMAP.layer = null; } unlockBodyScroll(); if (VOTE.dirty) { VOTE.dirty = false; try { if ((UI.tab === 'sched' || UI.tab === 'route') && !sheetEl.classList.contains('on')) renderView(); } catch (e) {} } }
 function setSheet(html) {
   if (sheet2El && sheet2El.classList.contains('on')) closeSheet2();
   /* v12.1: .sh-head(제목·닫기)와 .insbar(하단 고정 버튼)는 스크롤 영역 밖 flex:none 고정 슬롯으로 분리 */
@@ -8166,6 +8189,20 @@ function trGoBtnHTML(d, prevE, curE) {
   /* #66545/#66559 — [BTS/MRT] + [Grab] → `🛵 최적 교통` 칩 1개 (탭 → 최단 루트·요금 시트 · 거리 km 는 이동 줄 텍스트에 유지) */
   return '<button type="button" class="trgo trgo-opt" data-act="trgo" data-day="' + d.n + '" data-prev="' + esc(prevE.k) + '" data-k="' + esc(curE.k) + '" aria-label="' + esc('최적 교통 · 최단 루트·요금 보기 · ' + ((prevE.o && prevE.o.name) || '') + ' → ' + ((curE.o && curE.o.name) || '')) + '">🛵 최적 교통</button>';
 }
+function brDriveURL(c) {
+  return 'https://www.google.com/maps/dir/?api=1&origin=' + Number(c.aLL[0]).toFixed(6) + ',' + Number(c.aLL[1]).toFixed(6) +
+    '&destination=' + Number(c.bLL[0]).toFixed(6) + ',' + Number(c.bLL[1]).toFixed(6) + '&travelmode=driving';
+}
+/* v12.14 #66774 — 세 카드 공통 합계 줄: 약 N분 · ~฿X (강조색) + (₩Y) (회색) */
+function brSumHTML(min, fare, prefix) {
+  return '<div class="brsum"><span class="bs-t">약 <b>' + min + '분</b> · <em>' + (prefix || '') + '฿' + fmtN(fare) + '</em></span> <small>(' + fmtWon(fare) + ')</small></div>';
+}
+/* v12.14 #66774 — Grab 직행 버튼 줄: Grab 호출 | 실시간 교통(구글 지도 driving · 새 창) */
+function brDirectBtnsHTML(c) {
+  return '<div class="brbtnrow">' +
+    '<a class="brgrab brgrab-full" href="' + esc(brGrabDirect(c)) + '" target="_blank" rel="noopener" data-brgrab="direct" aria-label="' + esc(c.bName + '까지 Grab 직행 호출') + '">Grab 호출</a>' +
+    '<a class="brgrab brgrab-full brgmap" href="' + esc(brDriveURL(c)) + '" target="_blank" rel="noopener" data-brdrive="1" aria-label="' + esc(c.bName + '까지 실시간 교통 · 구글 지도 길찾기') + '">실시간 교통 ↗</a></div>';
+}
 function brGrabA(c, st) { return grabURLFrom(c.aLL, { name: st.en, ll: st.ll }, pickupLabelFor(c.aLL)); }
 function brGrabB(c, st) { return grabURLFrom(st.ll, { name: c.bName, ll: c.bLL }, ''); }
 function brGrabDirect(c) { return grabURLFrom(c.aLL, { name: c.bName, ll: c.bLL }, pickupLabelFor(c.aLL)); }
@@ -8200,10 +8237,10 @@ function trRouteBodyHTML() {
           '<div class="brleg"><span class="bric" aria-hidden="true">🚇</span><span class="brt"><b>' + esc(t.a.en) + '</b>→<b>' + esc(t.b.en) + '</b> ' + r.mins + '분 <em>฿' + fmtN(r.total) + '</em> <small>· ' + r.stops + '정거장' + (xf ? ' · 환승 ' + esc(xf) : '') + '</small></span></div>' +
           '<div class="brleg"><span class="bric" aria-hidden="true">🛵</span><span class="brt"><b>' + esc(t.b.en) + '</b>→도착 ' + t.m3 + '분 <em>~฿' + fmtN(t.x3) + '</em></span>' +
             '<a class="brgrab" href="' + esc(brGrabB(c, t.b)) + '" target="_blank" rel="noopener" data-brgrab="b" aria-label="도착지까지 Grab 호출">Grab 호출</a></div>' +
-          '<div class="brtotal"><span class="bk">총 ' + t.totalMin + '분</span><span class="bv">฿' + fmtN(t.totalFare) + ' <small>(' + fmtWon(t.totalFare) + ')</small></span></div>' +
+          '<div class="brtotal">' + brSumHTML(t.totalMin, t.totalFare, '') + '</div>' +
           '</div>';
       } else {
-        h += '<div class="bralt" data-brcombo="1" data-brk="combo"><div class="bralt-l"><b>Grab + 🚇 전철</b><span>약 <b>' + t.totalMin + '분</b> · <em>฿' + fmtN(t.totalFare) + '</em> <small>' + esc(t.a.en) + '→' + esc(t.b.en) + ' · ' + r.stops + '정거장</small></span></div>' +
+        h += '<div class="bralt" data-brcombo="1" data-brk="combo"><div class="bralt-l"><b>Grab + 🚇 전철</b>' + brSumHTML(t.totalMin, t.totalFare, '') + '<div class="brdet">' + esc(t.a.en) + '→' + esc(t.b.en) + ' · ' + r.stops + '정거장</div></div>' +
           '<span class="bralt-btns"><a class="brgrab" href="' + esc(brGrabA(c, t.a)) + '" target="_blank" rel="noopener" data-brgrab="a" aria-label="' + esc(t.a.en + '역까지 Grab 호출') + '">출발→역</a>' +
           '<a class="brgrab" href="' + esc(brGrabB(c, t.b)) + '" target="_blank" rel="noopener" data-brgrab="b" aria-label="도착지까지 Grab 호출">역→도착</a></span></div>';
       }
@@ -8212,11 +8249,9 @@ function trRouteBodyHTML() {
       if (feat) {
         h += '<div class="brcard brfeat" data-brdirect="1" data-brk="direct">' +
           '<div class="brhead">' + badge + '<span class="brttl">Grab 직행</span></div>' +
-          '<div class="brtotal nobd"><span class="bk">약 ' + dd.min + '분</span><span class="bv">~฿' + fmtN(dd.fare) + ' <small>(' + fmtWon(dd.fare) + ')</small></span></div>' +
-          '<a class="brgrab brgrab-full" href="' + esc(brGrabDirect(c)) + '" target="_blank" rel="noopener" data-brgrab="direct" aria-label="' + esc(c.bName + '까지 Grab 직행 호출') + '">Grab 호출</a></div>';
+          brSumHTML(dd.min, dd.fare, '~') + brDirectBtnsHTML(c) + '</div>';
       } else {
-        h += '<div class="bralt" data-brdirect="1" data-brk="direct"><div class="bralt-l"><b>Grab 직행</b><span>약 <b>' + dd.min + '분</b> · <em>~฿' + fmtN(dd.fare) + '</em> <small>(' + fmtWon(dd.fare) + ')</small></span></div>' +
-          '<a class="brgrab" href="' + esc(brGrabDirect(c)) + '" target="_blank" rel="noopener" data-brgrab="direct" aria-label="' + esc(c.bName + '까지 Grab 직행 호출') + '">Grab 호출</a></div>';
+        h += '<div class="bralt" data-brdirect="1" data-brk="direct"><div class="bralt-l"><b>Grab 직행</b>' + brSumHTML(dd.min, dd.fare, '~') + '</div>' + brDirectBtnsHTML(c) + '</div>';
       }
     } else if (o.k === 'walk') {
       var w = b.walk;
@@ -8226,9 +8261,9 @@ function trRouteBodyHTML() {
           '<div class="brleg"><span class="bric" aria-hidden="true">🚶</span><span class="brt">출발→<b>' + esc(w.a.en) + '</b> ' + w.w1 + '분 도보</span></div>' +
           '<div class="brleg"><span class="bric" aria-hidden="true">🚇</span><span class="brt"><b>' + esc(w.a.en) + '</b>→<b>' + esc(w.b.en) + '</b> ' + w.route.mins + '분 <em>฿' + fmtN(w.route.total) + '</em> <small>· ' + w.route.stops + '정거장</small></span></div>' +
           '<div class="brleg"><span class="bric" aria-hidden="true">🚶</span><span class="brt"><b>' + esc(w.b.en) + '</b>→도착 ' + w.w3 + '분 도보</span></div>' +
-          '<div class="brtotal"><span class="bk">약 ' + w.totalMin + '분</span><span class="bv">฿' + fmtN(w.fare) + ' <small>(' + fmtWon(w.fare) + ')</small></span></div></div>';
+          '<div class="brtotal">' + brSumHTML(w.totalMin, w.fare, '') + '</div></div>';
       } else {
-        h += '<div class="bralt" data-brwalk="1" data-brk="walk"><div class="bralt-l"><b>전철 + 도보</b><span>약 <b>' + w.totalMin + '분</b> · <em>฿' + fmtN(w.fare) + '</em> <small>' + w.w1 + '분 도보 → ' + esc(w.a.en) + ' → ' + esc(w.b.en) + ' → ' + w.w3 + '분 도보</small></span></div></div>';
+        h += '<div class="bralt" data-brwalk="1" data-brk="walk"><div class="bralt-l"><b>전철 + 도보</b>' + brSumHTML(w.totalMin, w.fare, '') + '<div class="brdet">' + w.w1 + '분 도보 → ' + esc(w.a.en) + ' → ' + esc(w.b.en) + ' → ' + w.w3 + '분 도보</div></div></div>';
       }
     }
   });
