@@ -2195,6 +2195,7 @@ body[data-rtfab="1"] footer{padding-bottom:calc(56px + env(safe-area-inset-botto
    2026-12-30 v8.33 — #67994 📝 요약(초컴팩트 1행) 카드도 왼쪽 스와이프 → 뒤에 카카오톡 스타일 원형 버튼 3개(Google G `지도` · Grab 워드마크 · 휴지통 `삭제`) — 일반 카드와 같은 `swTrayHTML`·트레이 CSS·CSW 스와이프·실행취소 토스트 재사용 · .cent.hassw(겉껍데기 투명) + .bd(흰 카드 본문 슬라이드) · 요약 카드 높이(≈63~70px)에 맞춘 트레이 원 정렬/축소(100/130/145% 무잘림) · 고정(fix) 카드는 일반 카드처럼 스와이프 없음 · ▲▼·투표 pill·번호 원·🛵 최적 교통 탭 충돌 0 · 한 번에 1개 카드만 열림 · bangkok-plan/index.html 단독 · #68030 최단 루트·요금 정리: `🗺️ 노선도 보기` 접힘 + 자동 핀이면 하단 고정 요약 바(`trFootHTML`) 숨김(펼침 또는 사용자가 역을 직접 핀했을 때만) · 구글 지도 길찾기 버튼 전수 4색 G 마크(`trr-gmap`·`rtgm` 주황 버튼은 흰 원형 바탕 위 G · `gob.gm`·`trg` 구글지도·`hrc-map` 지도 칩) · `🛵 Grab + 🚇 전철` 카드에도 `[G 지도 길찾기 ↗]`(`.trc-totrow`/`.trc-mapbtn` · 출발→도착 좌표 travelmode=transit · 130/145% full-width) · #68042 공식 Grab 두 줄 윤곽 워드마크 SVG(Wikimedia `Grab_Logo.svg` 400×142)로 앱 전체 Grab 마크 교체 · #68122 투표 버튼 세련화: 핑크 5각 별 폴리곤 제거 → `[여기로 결정!]` 과 같은 둥근 직사각형 테두리 pill(흰 바탕 · 1.5px #e27866 테두리 · 테라코타 글씨) + 노란 별(`#f5a623`) + `투표` — 일반 카드·요약 카드·묶음 헤더 전수(내가 투표하면 결과 pill 유지) · #68149 실시간 GPS 자동 갱신(`watchPosition` maximumAge 15000·timeout 12000·enableHighAccuracy false + visibilitychange/focus/pageshow + 45초 백그라운드 리프레시 · 80m 이상 이동 시만 `내 위치`·가까운 역·거리 재계산 · renderKeepScroll 로 스크롤 유지) · `가까운 역` 계산을 BTS+MRT Blue+ARL 전체(`TR_ST`)로 확장(라벨 `가까운 역 · MRT 왓망꿘`) · 카드 지역 칩에 가장 가까운 역 합침(`📍 올드타운 · 쌈욧` · 요약 카드는 지역 줄에 인라인 · 2.5km 안 · 새 칩·새 줄 0 · 높이 Δ 0px) · #68175/#68178 최단 루트 `역→도착 Grab` 등 모든 `trGrabHref` 에 pickUp 좌표·주소 추가(하차 역 `MRT Sam Yot Station` 고정 · direct/leg1 은 클릭 시점 최신 GPS 반영) · #68220 `pkV826Day5Ensure` no-op(주문 순서 자동 변경 차단) · #68229 최단 루트 `Grab 직행` 버튼 좌우 스왑(왼쪽 [G 실시간 교통 ↗] · 오른쪽 [Grab]) · #68475 스와이프 트레이 평상시 visibility:hidden · opacity:0 · pointer-events:none 검증(일반·요약 동일) · 카드 안 모든 버튼(`button`) 위에선 스와이프 드래그 시작 금지 가드 · #68520 카드 겉 [↻ 다른 추천] 버튼 제거(상세 시트 내부는 유지) · 내 투표 완료 버튼은 깔끔하게 `투표 완료`(일반·요약·묶음 헤더 · 탭하면 결과 확인·변경 시트) · #69072 서버/로컬 off·moves·alts·cands·timeOverrides 를 pkAliasId 로 정규화(+중복 제거) — karrot ID(`d5-jehjong`·`d5-olddaisy`·`d5-vivi`)가 byId 에 없어 버려지고 지운 곳이 되살아나던 버그 수정 · MIG_ON v30 에서 d5-old-daisy·d5-vivi-coffee·d5-jehjong-mootod 강제 켜기 제거
    2026-12-30 v8.31 — 🚦 최단 루트·요금 시트 실시간 교통(route_live v1.5.2 · Routes API TRAFFIC_AWARE DRIVE · 시트 열 때 최대 2요청 · 5분 Map 캐시 → 재오픈 0요청 · 직행 `실시간 40분` + 원활/보통/정체 배지 · 조합 각 Grab 구간 실시간 분+합계 갱신 · 실제 시간 기준 자동 재정렬 [추천]·⚡ 최단 · 실패는 조용히 정적 폴백) · #67412 시트 제목 20.5·출발→도착 15.5·[추천] 14·카드 제목 18·⚡ 최단 13·구간 14.5px 확대 · #67369 ★ 4.4 이름 옆 인라인(자리 없으면 다음 줄 맨 앞) · 2줄 `🕐 영업시간 · 2인 ฿240 (₩9,360)`(1인·고정은 그 기준대로) · 🔁 5일차 karrot↔plan ID 별칭 7쌍(읽기 전용 매핑) · corrAdds photo·place_id·rating·reviews 보존 · 🗳️ 요약 모드 카드·`N개 중 고르기` 묶음 헤더 투표(핑크 별 SVG `투표`/`투표 N/M` 틴트 pill · 묶음 투표 시트) · 내가 미투표면 항상 핑크 별 `투표` 배지(내가 투표하면 결과 pill · #67503·#67517) · bangkok-plan/index.html 단독
    2026-12-30 v8.34 — 5일차(12/30) 실제 방문 시각 2곳 반영: Cloud Phranakhon(d5-cloud-phranakhon) 실제 체류 11:54~13:07 · Ban Khaek Fried Pork (톤부리)(d5-ban-khaek) 실제 도착 13:36 (둘 다 visited · DATA + CORR_ACTUAL · 경로 문구·note 없음) · MIG_VER 31(timeOv 정리만 · 새로 켤/끌 항목 0 · off·moves·orders 그대로) · bangkok-plan/index.html 단독
+   2026-12-30 v8.35 — #69620 최단 루트·요금 시트 출발지 확인·변경: 맨 위 `출발 [이름] [변경]` / `도착 [이름]` 2줄 확인 바 → [변경] 탭 시 출발지 빠른 선택(📍 현재 위치 = 신선한 GPS 재측정 · 🏨 숙소 (CJ ELAND) · 🚇 노선도에서 역 고르기 · 📅 오늘 일정 칩 1탭) → 고르는 즉시 trRecommend→trAutoPin→trLiveStart→trRender · Grab 직행·leg1 링크·지도 링크가 바꾼 출발지(TR.pl.o) 기준 · #69676 GPS 미감지/10분+ 오래됨이면 시트 상단 인라인 `📍 내 위치를 못 잡았어요 — [다시 잡기] · [직접 선택]`(실패 시 안내 + 빠른 선택 펼침) · 앱 진입 시 위치 없음/오래됨이면 일정 맨 위 컴팩트 1줄 `📍 내 위치를 못 잡았어요 — 눌러서 확인/선택`(탭 → GPS 재측정, 실패 → 권역 선택 시트) · 전수 수정: ① 요약(컴팩트) 카드 🛵 최적 교통 출발지가 후보 묶음에서 직전 후보로 어긋나던 것을 일반 카드와 같은 prevGroup 규칙으로 ② localStorage TR.from/to/auto(수동 핀)가 다른 출발→도착 시트에 묻어와 하단 요금이 옛 역으로 나오던 것 — plKey 로 경로 바뀌면 자동 핀 재설정 · 현재 위치 출발 Grab 링크 pickUpAddress 제거 · bangkok-plan/index.html 단독
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -2357,6 +2358,35 @@ body[data-rtfab="1"] footer{padding-bottom:calc(56px + env(safe-area-inset-botto
 .trfoot:empty{display:none}   /* v8.33 (#68030) — 노선도 접힘 + 자동 핀이면 하단 고정 요약 바 숨김 */
 .trpl{margin:0 2px 7px;font-size:calc(13px*min(var(--fs),1.16));font-weight:700;color:#5b6472;line-height:1.35;overflow-wrap:anywhere;word-break:keep-all}
 .trpl b{font-weight:800;color:#14161a}
+/* 📍 v8.35 — 최단 루트·요금 시트 맨 위 출발지 확인·변경 바(2줄) · GPS 안내 · 출발지 빠른 선택 */
+.totop{display:flex;flex-direction:column;margin:0 0 7px;border:1px solid var(--line);border-radius:14px;background:#fafbfc;overflow:hidden;min-width:0}
+.torow{display:flex;align-items:center;gap:7px;width:100%;min-height:38px;padding:5px 10px;box-sizing:border-box;border:0;background:transparent;font:inherit;color:#14161a;text-align:left;min-width:0}
+.torow+.torow{border-top:1px solid #eef0f4}
+button.torow{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.torow:active{background:#f1f3f6}
+.torow .tok{flex:none;display:inline-flex;align-items:center;gap:4px;width:36px;font-size:calc(11px*min(var(--fs),1.12));font-weight:800;color:#6b7280;letter-spacing:-.01em}
+.torow .tok i{flex:none;width:7px;height:7px;border-radius:50%;background:#6b7280}
+.torow.from .tok i{background:#ff6f0f}.torow.to .tok i{background:#8b5cf6}
+.torow .tov{flex:1 1 auto;min-width:0;font-size:calc(13.5px*min(var(--fs),1.16));font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.torow .tobtn{flex:none;display:inline-flex;align-items:center;min-height:28px;padding:0 9px;border-radius:999px;border:1px solid #f2b48f;background:#fff3ec;color:#8f432c;font-size:calc(11.5px*min(var(--fs),1.12));font-weight:800;white-space:nowrap}
+.togpsw{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 0 7px;padding:6px 9px;border-radius:12px;background:#fff7e8;border:1px solid #f5dfb4;color:#8a5300;font-size:calc(12px*min(var(--fs),1.13));font-weight:800;line-height:1.25;min-width:0}
+.togpsw .tgw-t{flex:1 1 auto;min-width:0;word-break:keep-all}
+.togpsw .tgw-b{flex:none;min-height:30px;padding:0 9px;border-radius:9px;border:1px solid #ecc98f;background:#fff;color:#7a4a00;font:inherit;font-size:calc(11.5px*min(var(--fs),1.12));font-weight:800;white-space:nowrap;cursor:pointer}
+.togpsw .tgw-b:active{background:#fff1d6}
+.topick{margin:0 0 7px;padding:8px 9px 9px;border-radius:14px;border:1px solid var(--line);background:#fff;min-width:0}
+.topick-row{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.topick-row.tscroll{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:1px 0 3px}
+.topick-lab{margin:7px 2px 3px;font-size:calc(11px*min(var(--fs),1.1));font-weight:800;color:#6b7280}
+.topck{flex:none;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid #dfe4ec;background:#f7f8fa;color:#14161a;font:inherit;font-size:calc(12px*min(var(--fs),1.13));font-weight:800;letter-spacing:-.2px;white-space:nowrap;cursor:pointer}
+.topck:active{background:#eceef3}
+.topck.on{border-color:#e86f5a;background:#fff0eb;color:#c9482f}
+/* 📍 v8.35 — 앱 진입 시 내 위치 확인 1줄(위치 없음·오래됨일 때만 · 헤더 밖) */
+.geoask{display:flex;align-items:center;gap:6px;width:100%;min-height:36px;margin:0 0 8px;padding:0 11px;border-radius:12px;
+ border:1px solid #f5dfb4;background:#fff7e8;color:#8a5300;font:inherit;font-size:calc(12.5px*min(var(--fs),1.14));font-weight:800;
+ letter-spacing:-.2px;line-height:1.25;text-align:left;cursor:pointer;box-sizing:border-box}
+.geoask:active{background:#fff1d6}
+.geoask.busy{opacity:.7}
+.geoask .gask-ar{margin-left:auto;font-size:16px;font-weight:800;line-height:1;color:#c99a4a}
 .trc{border:1px solid var(--line);border-radius:14px;background:#fafbfc;padding:9px 11px 10px;margin:0 0 7px;min-width:0}
 .trc.best{background:#fff7f3;border-color:#f6c8b8}
 .trc-h{display:flex;align-items:center;gap:6px;min-width:0}
@@ -7766,6 +7796,23 @@ function onGpsChip() {
   if (GO.busy) { toast('위치 확인 중…'); return; }
   if (!goOrigin()) { goAcquire(); return; }
   openGoOriginSheet();
+}
+/* 📍 v8.35 (#69676) — 앱 진입 시 내 위치가 없거나 오래되면(5분+) 일정 맨 위 컴팩트 1줄 확인/선택 스텝
+   · 탭 → 신선한 GPS 재측정(goAcquire) → 성공 시 `📍 위치 확인됨` · 실패 시 위치 기준 시트(권역 선택)가 열린다 */
+function geoAskHTML() {
+  const o = goOrigin();
+  if (o && (o.kind === 'zone' || (o.kind === 'gps' && !pkGeoStale()))) return '';
+  const hasOld = !!(GO && Array.isArray(GO.geo) && GO.geo.length === 2 && isFinite(GO.geo[0]) && isFinite(GO.geo[1]));
+  const txt = GO.busy ? '📍 내 위치 확인 중…' : (hasOld ? '📍 내 위치가 오래됐어요 — 눌러서 새로 잡기' : '📍 내 위치를 못 잡았어요 — 눌러서 확인/선택');
+  return '<button type="button" class="geoask' + (GO.busy ? ' busy' : '') + '" data-geoask="1" aria-label="' + esc(txt) + '">' + esc(txt) + '<span class="gask-ar" aria-hidden="true">›</span></button>';
+}
+function onGeoAsk() {
+  if (GO.busy) { toast('위치 확인 중…'); return; }
+  const o = goOrigin();
+  if (o && o.kind === 'zone') { openGoOriginSheet(); return; }
+  if (o && o.kind === 'gps' && !pkGeoStale()) { openGoOriginSheet(); return; }
+  goAcquire();
+  try { if (PICKST.view === 'plan') renderKeepScroll(); else render(); } catch (e) {}
 }
 function goSetZone(zk) {
   const z = PK_ORIGINS.filter(function (x) { return x.k === zk && !x.me; })[0];
@@ -14608,7 +14655,7 @@ function render() {
     view.innerHTML = overviewHTML();
   } else {
     const d = DAYS.find(x => String(x.n) === String(state.tab)) || DAYS[0];
-    view.innerHTML = compactOn() ? dayHTMLCompact(d) : dayHTML(d);   /* 📝 v8.27 — 요약 ON 이면 초컴팩트 1행 카드 */
+    view.innerHTML = geoAskHTML() + (compactOn() ? dayHTMLCompact(d) : dayHTML(d));   /* 📝 v8.27 — 요약 ON 이면 초컴팩트 1행 카드 · 📍 v8.35 맨 위 내 위치 확인 1줄(위치 없음·오래됨일 때만) */
   }
   krwify(view);                                /* 💱 바트 옆에 원화 병기 */
   fitCompactStations();                        /* 🚉 v8.33 (#68149) — 요약 카드 지역 줄: 역 이름까지 다 들어갈 때만 보이고, 모자라면 지역명 그대로(잘림 0) */
@@ -15315,6 +15362,8 @@ document.addEventListener('click', e => {
   }
   const gpsc = e.target.closest ? e.target.closest('[data-gpschip]') : null;
   if (gpsc) { e.preventDefault(); e.stopPropagation(); onGpsChip(); return; }
+  const gask = e.target.closest ? e.target.closest('[data-geoask]') : null;
+  if (gask) { e.preventDefault(); e.stopPropagation(); onGeoAsk(); return; }
   const gogps = e.target.closest ? e.target.closest('[data-gogps]') : null;
   if (gogps) { e.preventDefault(); e.stopPropagation(); goAcquire(); return; }
   const goz = e.target.closest ? e.target.closest('[data-gozones]') : null;
@@ -16906,6 +16955,7 @@ function trGrabHref(lat, lng, label, pLat, pLng, pLabel) {
     const pla = Number(pLat), plo = Number(pLng);
     parts.push('pickUpLatitude=' + pla.toFixed(6), 'pickUpLongitude=' + plo.toFixed(6));
     let pl = pLabel ? String(pLabel).trim() : '';
+    if (/^(현재 위치|출발)$/.test(pl)) pl = '';      /* v8.35 — 현재 위치 출발이면 pickUpAddress 를 보내지 않는다(좌표만) */
     if (grabNearHotel([pla, plo])) pl = GRAB_HOTEL_ADDR;
     if (pl) parts.push('pickUpAddress=' + encodeURIComponent(pl));
   }
@@ -16942,21 +16992,30 @@ function trPillHTML(oll, dll, oname, dname, cls) {
   /* v8.28 (#66545) — BTS/MRT + Grab 2칩 → `🛵 최적 교통` 1칩 (탭 → 🚇 최단 루트·요금 시트) */
   return '<button type="button" class="godist trbts opttr' + (cls ? ' ' + cls : '') + '" data-tropen="1" data-tro="' +
     Number(oll[0]).toFixed(6) + ',' + Number(oll[1]).toFixed(6) + '" data-trd="' + Number(dll[0]).toFixed(6) + ',' + Number(dll[1]).toFixed(6) +
-    '" data-tron="' + esc(oname || '') + '" data-trdn="' + esc(dname || '') + '" aria-label="' +
+    '" data-tron="' + esc(oname || '') + '" data-trdn="' + esc(dname || '') + '" title="' +
+    esc('최단 루트·요금 · ' + (oname || '출발') + ' → ' + (dname || '도착')) + '" aria-label="' +
     esc('🛵 최적 교통 · 최단 루트·요금 보기: ' + (oname || '출발') + ' → ' + (dname || '도착')) + '">🛵 최적 교통</button>';
 }
 
 /* ---------- 노선도 SVG (v12.12 그대로 · 라이트 코랄 톤) ---------- */
 const TR_KEY = 'bangkok_plan_transit_v1';
-var TR = { from: '', to: '', auto: 1, mode: 'from', q: '', v: null, mapOpen: false, pl: null, rec: null, el: null, pointers: {}, drag: null, pinch: null, live: null };
-function trSave() { try { localStorage.setItem(TR_KEY, JSON.stringify({ from: TR.from, to: TR.to, auto: TR.auto ? 1 : 0 })); } catch (e) {} }
+var TR = { from: '', to: '', auto: 1, mode: 'from', q: '', v: null, mapOpen: false, pl: null, rec: null, el: null, pointers: {}, drag: null, pinch: null, live: null,
+  plKey: '', pickOpen: false, gpsBusy: false, gpsErr: '', day: 0, geoDirty: false };
+/* 🔑 v8.35 — 저장된 수동 핀(TR.from/to · auto=0)이 어느 출발→도착의 것인지 함께 기록 — 다른 카드의 시트를 열면 묻어 오지 않는다 */
+function trPlKeyOf(pl) {
+  if (!pl || !pl.o || !pl.d) return '';
+  return Number(pl.o.lat).toFixed(5) + ',' + Number(pl.o.lng).toFixed(5) + '>' + Number(pl.d.lat).toFixed(5) + ',' + Number(pl.d.lng).toFixed(5);
+}
+function trSave() { try { localStorage.setItem(TR_KEY, JSON.stringify({ from: TR.from, to: TR.to, auto: TR.auto ? 1 : 0, pl: TR.plKey || '' })); } catch (e) {} }
 function trLoad() {
+  TR.from = ''; TR.to = ''; TR.auto = 1; TR.plKey = '';
   try {
     const v = JSON.parse(localStorage.getItem(TR_KEY) || 'null');
     if (v && typeof v === 'object') {
       if (v.from && TRB.by[v.from] != null) TR.from = v.from;
       if (v.to && TRB.by[v.to] != null) TR.to = v.to;
       TR.auto = (v.auto === 0) ? 0 : 1;
+      if (typeof v.pl === 'string') TR.plKey = v.pl;
     }
   } catch (e) {}
 }
@@ -17414,13 +17473,119 @@ function trMapHTML() {
       '<div class="trqres" id="trQRes" hidden></div></div>' +
   '</div>';
 }
+/* ====================================================================
+   📍 v8.35 (#69620 · #69676) — 최단 루트·요금 시트 출발지 확인·변경
+   · 출발 / 도착 2줄 확인 바 — [변경] 탭 → 출발지 빠른 선택(📍 현재 위치 · 🏨 숙소 · 🚇 노선도 역 · 📅 오늘 일정 칩)
+   · 출발지가 내 위치(또는 GPS 없음 폴백 숙소)인데 신선한 GPS(10분)가 없으면 인라인 안내 `📍 내 위치를 못 잡았어요 — [다시 잡기] · [직접 선택]`
+   · 출발지 변경 즉시 trRecommend → trAutoPin → trLiveStart → trRender (Grab 링크·지도 링크도 TR.pl.o 기준으로 다시 그려진다)
+   ==================================================================== */
+const TR_GPS_FRESH_MS = 10 * 60 * 1000;
+function trGeoStamp() { return Math.max(Number(typeof GO !== 'undefined' && GO && GO.at) || 0, Number(typeof GEO_LIVE !== 'undefined' && GEO_LIVE && GEO_LIVE.lastAt) || 0); }
+function trGpsFresh() {
+  if (!(typeof GO !== 'undefined' && GO && Array.isArray(GO.geo) && GO.geo.length === 2 && isFinite(GO.geo[0]) && isFinite(GO.geo[1]))) return false;
+  const t = trGeoStamp();
+  return t > 0 && (Date.now() - t) <= TR_GPS_FRESH_MS;
+}
+function trOriginAutoGps() { return !!(TR.pl && TR.pl.o && /^(현재 위치|출발|숙소)$/.test(String(TR.pl.o.name || ''))); }
+function trSameOD() { return !!(TR.pl && TR.pl.o && TR.pl.d && kmBetween([TR.pl.o.lat, TR.pl.o.lng], [TR.pl.d.lat, TR.pl.d.lng]) <= 0.005); }
+function trOriginHTML() {
+  if (!TR.pl || !TR.pl.o || !TR.pl.d) return '';
+  const on = TR.pl.o.name || '출발', dn = TR.pl.d.name || '도착';
+  return '<div class="totop" data-nokrw>' +
+    '<button type="button" class="torow from" data-tropick="1" aria-expanded="' + (TR.pickOpen ? 'true' : 'false') + '" aria-label="' + esc('출발지 바꾸기 · 지금 출발: ' + on) + '">' +
+      '<span class="tok"><i></i>출발</span><span class="tov">' + esc(on) + '</span>' +
+      '<span class="tobtn">' + (TR.pickOpen ? '닫기 ▴' : '변경 ▾') + '</span></button>' +
+    '<div class="torow to"><span class="tok"><i></i>도착</span><span class="tov">' + esc(dn) + '</span></div>' +
+    '</div>';
+}
+function trGpsWarnHTML() {
+  if (!TR.pl) return '';
+  if (TR.gpsErr) {
+    return '<div class="togpsw" role="status"><span class="tgw-t">📍 ' + esc(TR.gpsErr) + '</span>' +
+      '<button type="button" class="tgw-b" data-trgpsretry="1">다시 잡기</button></div>';
+  }
+  if (!trOriginAutoGps() || trGpsFresh()) return '';
+  if (TR.gpsBusy) return '<div class="togpsw" role="status"><span class="tgw-t">📍 내 위치 확인 중…</span></div>';
+  const hasOld = !!(typeof GO !== 'undefined' && GO && Array.isArray(GO.geo) && GO.geo.length === 2 && isFinite(GO.geo[0]) && isFinite(GO.geo[1]));
+  return '<div class="togpsw" role="status"><span class="tgw-t">' + (hasOld ? '📍 내 위치가 오래됐어요' : '📍 내 위치를 못 잡았어요') + '</span>' +
+    '<button type="button" class="tgw-b" data-trgpsretry="1">다시 잡기</button>' +
+    '<button type="button" class="tgw-b" data-tropick="1">직접 선택</button></div>';
+}
+function trPickChipsHTML() {
+  if (!TR.pl) return '';
+  const o = TR.pl.o, d = TR.pl.d;
+  let top = '';
+  top += '<button type="button" class="topck' + (o.name === '현재 위치' ? ' on' : '') + '" data-trorig="gps">📍 현재 위치</button>';
+  top += '<button type="button" class="topck' + (o.name === '숙소 (CJ ELAND)' ? ' on' : '') + '" data-trorig="stay">🏨 숙소 (CJ ELAND)</button>';
+  top += '<button type="button" class="topck" data-trorig="stn">🚇 노선도에서 역 고르기</button>';
+  let dayChips = '';
+  const d0 = DAYBY[Number(TR.day)];
+  if (d0) {
+    entries(d0).forEach(function (e) {
+      if (e.alt) return;
+      const ll = llOf(e.o);
+      if (!ll || ll.length !== 2 || !isFinite(ll[0]) || !isFinite(ll[1])) return;
+      if (kmBetween(ll, [d.lat, d.lng]) <= 0.005) return;      /* 도착지 자신은 뺀다 */
+      const nm = String(e.o.name || '');
+      if (!nm) return;
+      dayChips += '<button type="button" class="topck' + (nm === o.name ? ' on' : '') + '" data-trorig="place" data-trorigll="' +
+        Number(ll[0]).toFixed(6) + ',' + Number(ll[1]).toFixed(6) + '" data-trorignm="' + esc(nm) + '">' + esc(pickDisplayName(nm)) + '</button>';
+    });
+  }
+  return '<div class="topick" data-nokrw>' +
+    '<div class="topick-row">' + top + '</div>' +
+    (dayChips ? '<div class="topick-lab">📅 오늘 일정 — 눌러서 출발지로</div><div class="topick-row tscroll">' + dayChips + '</div>' : '') +
+    '</div>';
+}
+function trSetOrigin(ll, name) {
+  if (!TR.pl || !ll) return;
+  TR.pl.o = { lat: Number(ll[0]), lng: Number(ll[1]), name: String(name || '출발') };
+  TR.rec = trRecommend([TR.pl.o.lat, TR.pl.o.lng], [TR.pl.d.lat, TR.pl.d.lng]);
+  TR.plKey = trPlKeyOf(TR.pl);
+  if (TR.rec) { trAutoPin(); TR.auto = 1; }
+  TR.pickOpen = false; TR.gpsErr = '';
+  trSave();
+  trLiveStart();
+  trRender();
+}
+function trGpsRetry() {
+  if (TR.gpsBusy) return;
+  if (!navigator.geolocation) { TR.gpsErr = '이 기기에서 위치를 쓸 수 없어요 — 아래에서 출발지를 골라 주세요'; TR.pickOpen = true; trRender(); return; }
+  TR.gpsBusy = true; TR.gpsErr = ''; TR.pickOpen = false;
+  trRender();
+  const ok = gpsRequest(function (ll) {
+    TR.gpsBusy = false; TR.gpsErr = ''; TR.geoDirty = true;
+    if (TR.pl) trSetOrigin(ll, '현재 위치'); else trRender();
+  }, function (err) {
+    TR.gpsBusy = false;
+    TR.gpsErr = (err && err.code === 1) ? '위치 권한이 꺼져 있어요 — 아래에서 출발지를 골라 주세요' : '위치를 못 찾았어요 — 아래에서 출발지를 골라 주세요';
+    TR.pickOpen = true;
+    trRender();
+  }, { timeout: 8000, maximumAge: 0 });
+  if (ok === false) { TR.gpsBusy = false; TR.gpsErr = '위치 확인 중이에요 — 잠시 뒤 다시'; trRender(); }
+}
+function trOriginPickAct(kind, el) {
+  if (!TR.pl) return;
+  if (kind === 'gps') { trGpsRetry(); return; }
+  if (kind === 'stay') { trSetOrigin(HOME_STAY.o.ll, '숙소 (CJ ELAND)'); return; }
+  if (kind === 'stn') { TR.pickOpen = false; TR.mapOpen = true; TR.v = trDefView(); trRender(); return; }
+  if (kind === 'place') {
+    const v = String(el.getAttribute('data-trorigll') || '').split(',');
+    const la = parseFloat(v[0]), lo = parseFloat(v[1]);
+    if (!isFinite(la) || !isFinite(lo)) return;
+    trSetOrigin([la, lo], el.getAttribute('data-trorignm') || '출발');
+  }
+}
 function trBodyHTML() {
   let h = '';
-  if (TR.pl && TR.rec && !TR.mapOpen) {
-    h += '<div class="trpl" data-nokrw>📍 <b>' + esc(TR.pl.o.name || '출발') + '</b> → <b>' + esc(TR.pl.d.name || '도착') + '</b></div>';
-    h += trRecHTML(TR.rec);
-  } else if (TR.pl && TR.rec && TR.mapOpen) {
-    h += '<div class="trpl" data-nokrw>📍 <b>' + esc(TR.pl.o.name || '출발') + '</b> → <b>' + esc(TR.pl.d.name || '도착') + '</b></div>';
+  if (TR.pl && TR.rec) {
+    h += trGpsWarnHTML();
+    h += trOriginHTML();
+    if (TR.pickOpen) h += trPickChipsHTML();
+    if (!TR.mapOpen) {
+      if (trSameOD()) h += '<div class="trhn">출발지와 도착지가 같아요 — 출발지를 다른 곳으로 바꿔 보세요</div>';
+      else h += trRecHTML(TR.rec);
+    }
   }
   h += '<button type="button" class="trmaptog" data-trmap="1" aria-expanded="' + (TR.mapOpen ? 'true' : 'false') + '">🗺️ 노선도 보기 ' + (TR.mapOpen ? '▴' : '▾') + '</button>';
   if (TR.mapOpen) h += trMapHTML();
@@ -17432,6 +17597,9 @@ function trRender() {
   if (!body || !foot) return;
   body.innerHTML = trBodyHTML();
   foot.innerHTML = trFootHTML();
+  /* v8.35 — 출발지 빠른 선택을 열면 지금 출발지가 고른 칩(오늘 일정 가로줄)이 보이게 그 줄만 살짝 스크롤 */
+  const onChip = document.querySelector('#trSheet .topick .tscroll .topck.on');
+  if (onChip) { const row = onChip.parentNode; try { row.scrollLeft = Math.max(0, onChip.offsetLeft - (row.clientWidth - onChip.offsetWidth) / 2); } catch (e) {} }
   if (TR.mapOpen) {
     TR.el = document.getElementById('trSvg');
     trApply(); trWire(); trSyncPins(); trSyncQ();
@@ -17562,7 +17730,8 @@ function openTrSheet(opts) {
   opts = opts || {};
   trBuild();
   trLoad();
-  TR.q = ''; TR.mapOpen = false; TR.pl = null; TR.rec = null;
+  TR.q = ''; TR.mapOpen = false; TR.pl = null; TR.rec = null; TR.pickOpen = false; TR.gpsBusy = false; TR.gpsErr = ''; TR.geoDirty = false;
+  TR.day = (PICKST.view === 'rec') ? Number(EFFST.day || state.tab) : ((state.tab !== 'all' && DAYBY[Number(state.tab)]) ? Number(state.tab) : todayDay());
   const hasPl = !!(opts.o && opts.d && opts.o.ll && opts.d.ll && opts.o.ll.length === 2 && opts.d.ll.length === 2 && isFinite(opts.o.ll[0]) && isFinite(opts.o.ll[1]) && isFinite(opts.d.ll[0]) && isFinite(opts.d.ll[1]));
   if (hasPl) {
     TR.pl = {
@@ -17570,7 +17739,10 @@ function openTrSheet(opts) {
       d: { lat: Number(opts.d.ll[0]), lng: Number(opts.d.ll[1]), name: String(opts.d.name || '도착') }
     };
     TR.rec = trRecommend([TR.pl.o.lat, TR.pl.o.lng], [TR.pl.d.lat, TR.pl.d.lng]);
-    if (TR.auto || !TR.from || !TR.to) { trAutoPin(); TR.auto = 1; trSave(); }
+    /* 📍 v8.35 — 저장된 수동 핀(TR.from/to · auto=0)이 다른 출발→도착의 것이면 버리고 이 경로 기준으로 다시 핀한다 */
+    const pk0 = trPlKeyOf(TR.pl), changed0 = (TR.plKey !== pk0);
+    TR.plKey = pk0;
+    if (TR.auto || !TR.from || !TR.to || changed0) { trAutoPin(); TR.auto = 1; trSave(); }
   }
   TR.mode = TR.from ? (TR.to ? 'from' : 'to') : 'from';
   TR.v = trDefView();
@@ -17578,42 +17750,59 @@ function openTrSheet(opts) {
   trSheetEl.classList.add('on');
   trRender();
 }
-function closeTrSheet() { if (trSheetEl) trSheetEl.classList.remove('on'); TR.pl = null; TR.rec = null; TR.live = null; }
+function closeTrSheet() {
+  if (trSheetEl) trSheetEl.classList.remove('on');
+  TR.pl = null; TR.rec = null; TR.live = null; TR.pickOpen = false; TR.gpsBusy = false; TR.gpsErr = '';
+  if (TR.geoDirty) { TR.geoDirty = false; try { if (PICKST.view === 'plan') renderKeepScroll(); else render(); } catch (e) {} }   /* 시트에서 새로 잡은 GPS 를 카드 칩에도 반영 */
+}
 function trSwapPins() {
   const a = TR.from; TR.from = TR.to; TR.to = a;
   if (TR.pl) {
     const o = TR.pl.o; TR.pl.o = TR.pl.d; TR.pl.d = o;
     TR.rec = trRecommend([TR.pl.o.lat, TR.pl.o.lng], [TR.pl.d.lat, TR.pl.d.lng]);
+    TR.plKey = trPlKeyOf(TR.pl);
     if (TR.rec) { trAutoPin(); TR.auto = 1; }
   }
   trSave();
   TR.mode = 'from';
+  TR.pickOpen = false;
   trLiveStart();
   trRender();
 }
 function trClearPins() {
   TR.from = ''; TR.to = ''; TR.mode = 'from'; TR.q = ''; TR.auto = 1;
-  TR.pl = null; TR.rec = null;
+  TR.pl = null; TR.rec = null; TR.plKey = ''; TR.pickOpen = false; TR.gpsErr = '';
   trSave();
   trLiveStart();
   trRender();
 }
-function trLocPin() {
-  const ll = trMyLL();
-  if (!ll) { toast('현재 위치를 알 수 없어요'); return; }
+function trLocPinApply(ll) {
+  if (!ll) { trRender(); toast('현재 위치를 알 수 없어요'); return; }
   const i = trNearest(ll[0], ll[1]);
-  if (i < 0) { toast('가까운 역을 찾지 못했어요'); return; }
+  if (i < 0) { trRender(); toast('가까운 역을 찾지 못했어요'); return; }
   TR.from = TR_ST[i][0];
   if (TR.to === TR.from) TR.to = '';
   if (!TR.to) TR.mode = 'to';
   if (TR.pl) {
-    TR.pl.o = { lat: ll[0], lng: ll[1], name: '현재 위치' };
+    TR.pl.o = { lat: Number(ll[0]), lng: Number(ll[1]), name: '현재 위치' };
     TR.rec = trRecommend([TR.pl.o.lat, TR.pl.o.lng], [TR.pl.d.lat, TR.pl.d.lng]);
+    TR.plKey = trPlKeyOf(TR.pl);
   }
   TR.auto = 0; trSave();
   trLiveStart();
   trRender();
   toast('📍 출발 · ' + trKo(TR.from));
+}
+function trLocPin() {
+  /* 📍 v8.35 — 저장된 GPS 가 10분 이상 오래됐으면 새로 측정을 먼저 시도한다(실패하면 기존 위치 폴백) */
+  if (!trGpsFresh() && navigator.geolocation && !TR.gpsBusy) {
+    TR.gpsBusy = true; TR.gpsErr = ''; trRender();
+    const ok = gpsRequest(function (ll) { TR.gpsBusy = false; TR.geoDirty = true; trLocPinApply(ll); },
+      function () { TR.gpsBusy = false; trLocPinApply(trMyLL()); }, { timeout: 8000, maximumAge: 0 });
+    if (ok) return;
+    TR.gpsBusy = false;
+  }
+  trLocPinApply(trMyLL());
 }
 document.addEventListener('click', function (e) {
   const tg = e.target; if (!tg || !tg.closest) return;
@@ -17635,6 +17824,12 @@ document.addEventListener('click', function (e) {
     return;
   }
   if (!tg.closest('#trSheet')) return;
+  const torig = tg.closest('[data-trorig]');
+  if (torig) { e.preventDefault(); trOriginPickAct(torig.getAttribute('data-trorig'), torig); return; }
+  const tgretry = tg.closest('[data-trgpsretry]');
+  if (tgretry) { e.preventDefault(); trGpsRetry(); return; }
+  const tpick0 = tg.closest('[data-tropick]');
+  if (tpick0) { e.preventDefault(); TR.pickOpen = !TR.pickOpen; trRenderKeepScroll(); return; }
   const tmap = tg.closest('[data-trmap]');
   if (tmap) { e.preventDefault(); TR.mapOpen = !TR.mapOpen; TR.v = trDefView(); trRender(); return; }
   const tmode = tg.closest('[data-trmode]');
@@ -18381,13 +18576,19 @@ function realLL(o) {
   return (o && Array.isArray(o.ll) && o.ll.length === 2 && isFinite(o.ll[0]) && isFinite(o.ll[1])) ? [Number(o.ll[0]), Number(o.ll[1])] : null;
 }
 const CMP_CAT_IC = { cafe: '☕', amazon: '🦜', thai: '🍽️', west: '🍽️', spa: '💆', bar: '🍸', shop: '🛍️', sight: '📍' };
-function compactMoveHTML(e, d) {
+function compactMoveHTML(e, d, ordOpt, prevGroup) {
   const o = (e && e.o) || {};
   const lb = realLL(o);
   if (!lb) return '';
-  const prev = e.prevFormal;
-  const pl = prev ? realLL(prev.o) : null;
-  let orgLL = pl, orgNm = pl ? String((prev.o && prev.o.name) || '') : '';
+  /* 📍 v8.35 — 일반 카드(goDistHTML)와 같은 출발지 규칙: 후보 묶음 카드는 묶음 직전 일정(prevGroup)에서, 아니면 직전 카드 → 없으면 locOrigin() */
+  const usePrev = !!(ordOpt && prevGroup && prevGroup.o && llOf(prevGroup.o));
+  let orgLL = null, orgNm = '';
+  if (usePrev) { orgLL = llOf(prevGroup.o); orgNm = String((prevGroup.o && prevGroup.o.name) || ''); }
+  else if (!ordOpt) {
+    const prev = e.prevFormal;
+    const pl = prev ? realLL(prev.o) : null;
+    if (pl) { orgLL = pl; orgNm = String((prev.o && prev.o.name) || ''); }
+  }
   if (!orgLL) { const lo = locOrigin(); orgLL = (lo && lo.ll) ? lo.ll : null; orgNm = (lo && lo.who) || ''; }
   if (!orgLL) return '';
   const km = kmBetween(orgLL, lb), dt = pkDistTxt(km), walk = km < 1;
@@ -18398,7 +18599,7 @@ function compactMoveHTML(e, d) {
   /* v8.28 (#66545) — 요약 카드 이동 줄도 [BTS/MRT] + [Grab] 2칩 → `🛵 최적 교통` 1칩 */
   return '<div class="cmv"><span class="cmv-a" aria-hidden="true">↓</span>' + (trp || gmv) + '</div>';
 }
-function compactEntryHTML(e, d, mv, num, pkOpt, ordOpt) {
+function compactEntryHTML(e, d, mv, num, pkOpt, ordOpt, prevGroup) {
   const o = e.o || {};
   if (e.fix) {
     const fnm = (o.icon ? o.icon + ' ' : '') + esc(o.name || '');
@@ -18431,7 +18632,7 @@ function compactEntryHTML(e, d, mv, num, pkOpt, ordOpt) {
       (csub ? '<div class="csubrow">' + csub + '</div>' : '') + '</div>' +
     '<span class="cmpmv" data-noswipe="1">' + mvPairHTML(e, d, mv, false, 'cmpv') + '</span>' +
     '</div>' +
-  '</div>' + compactMoveHTML(e, d);
+  '</div>' + compactMoveHTML(e, d, ordOpt, prevGroup);
 }
 function dayHTMLCompact(d) {
   const list = entries(d);
@@ -18461,7 +18662,7 @@ function dayHTMLCompact(d) {
       const nfo = NUM.get(e) || {};
       if (nfo.fold) return;
       const i = list.indexOf(e);
-      inner += compactEntryHTML(e, d, { up: i !== mvFirst, dn: i !== mvLast }, nfo.num || 0, { isPick: isPick, decide: DECN[nfo.num] || 0 }, nfo.cand || 0);
+      inner += compactEntryHTML(e, d, { up: i !== mvFirst, dn: i !== mvLast }, nfo.num || 0, { isPick: isPick, decide: DECN[nfo.num] || 0 }, nfo.cand || 0, nfo.prevGroup || null);
       const fold = FOLD.get(e);
       if (fold) inner += candFoldHTML(fold);
     });
