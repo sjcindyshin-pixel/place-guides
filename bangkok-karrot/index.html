@@ -981,6 +981,13 @@ html[data-theme="light"] .sh-x:active{background:#E1E4EA}
 .drow .k{flex:none;width:52px;color:var(--text2);font-weight:600;font-size:12.5px;padding-top:1px}
 .drow .v{flex:1;min-width:0;color:var(--text);word-break:keep-all;overflow-wrap:break-word}
 .dlinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+/* ===== v12.31 (2026-12-30) — 상세 시트 [구글 지도][Grab] 바로 아래 `Grab 찍힘` 1~2줄 캡션 ===== */
+.gpin{display:flex;align-items:flex-start;gap:4px;margin-top:8px;padding:7px 10px;border-radius:10px;background:rgba(224,109,147,.10);border:1px solid rgba(224,109,147,.20);color:var(--text2);font-size:12px;font-weight:600;line-height:1.4;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+.gpin .gpin-ic{flex:none;font-size:12px;line-height:1.4}
+.gpin .gpin-tx{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gpin b{font-weight:800;color:var(--accent)}
+html[data-theme="light"] .gpin{background:rgba(184,75,112,.07);border-color:rgba(184,75,112,.18)}
+.dlinks.dlinks2{margin-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:42px;padding:0 14px;border-radius:12px;background:var(--chip);color:var(--text);font-size:13.5px;font-weight:700;white-space:nowrap}
 .btn.primary{background:var(--accent);color:var(--accent-text)}
 .btn.grab{background:var(--grab-bg);color:var(--grab-ink);border:1px solid var(--grab-line);font-weight:800}
@@ -7584,8 +7591,18 @@ function grabLabel(p) {
   var out2 = grabCleanLabel(alt);
   return okLabel(out2) ? out2 : '';
 }
+var PICKUP_LAB_CACHE = { k: '', v: '' };
 function pickupLabelFor(ll) {
-  return (ll && hav(ll, HOTEL) * 1000 <= 250) ? 'CJ ELAND, Sukhumvit 36' : '';
+  if (!ll || ll.length !== 2 || !isFinite(ll[0]) || !isFinite(ll[1])) return '';
+  if (hav(ll, HOTEL) * 1000 <= 250) return 'CJ ELAND, Sukhumvit 36';   /* 기존 CJ ELAND 고정 규칙 유지 */
+  /* v12.31 — v12.30 검증 이름(랜드마크·역·D.places 영문/태국어 라벨·Photon 역지오코딩)을 pickUpAddress 에도 사용 (한글 제외 · 동기 · 생 좌표 금지) */
+  var k = Number(ll[0]).toFixed(4) + ',' + Number(ll[1]).toFixed(4) + '|' + (GMAP_RG && GMAP_RG.at ? GMAP_RG.at : 0);
+  if (PICKUP_LAB_CACHE.k === k) return PICKUP_LAB_CACHE.v;
+  var o = null; try { o = gmapOriginFor(ll); } catch (e) {}
+  var lab = (o && o.label) ? String(o.label) : '';
+  if (lab && grabHasHangul(lab)) lab = '';
+  PICKUP_LAB_CACHE = { k: k, v: lab };
+  return lab;
 }
 function pickupPoint() {
   var ll = anchorLL();
@@ -7661,21 +7678,21 @@ var GMAP_ORIGIN_PL = null;
 function gmapOriginCands() {
   if (GMAP_ORIGIN_PL) return GMAP_ORIGIN_PL;
   var a = [], i;
-  for (i = 0; i < GMAP_ORIGIN_LANDMARKS.length; i++) { var m = GMAP_ORIGIN_LANDMARKS[i]; a.push({ n: m.n, ll: m.ll, pid: '', kind: 'landmark' }); }
+  for (i = 0; i < GMAP_ORIGIN_LANDMARKS.length; i++) { var m = GMAP_ORIGIN_LANDMARKS[i]; a.push({ n: m.n, ll: m.ll, pid: '', kind: 'landmark', sk: m.n }); }
   if (typeof TR_ST !== 'undefined' && TR_ST) {
     for (i = 0; i < TR_ST.length; i++) {
       var st = TR_ST[i]; if (!st || st[5] == null || st[6] == null) continue;
       var sys = ['BTS', 'BTS', 'MRT', 'ARL'][st[1]] || 'BTS';
-      a.push({ n: sys + ' ' + st[3], ll: [st[5], st[6]], pid: st[7] || '', kind: 'station' });
+      a.push({ n: sys + ' ' + st[3], ll: [st[5], st[6]], pid: st[7] || '', kind: 'station', sk: sys + ' ' + st[3] });
     }
   }
-  if (typeof HOTEL !== 'undefined' && HOTEL) a.push({ n: 'CJ ELAND', ll: [HOTEL[0], HOTEL[1]], pid: '', kind: 'hotel' });
+  if (typeof HOTEL !== 'undefined' && HOTEL) a.push({ n: 'CJ ELAND', ll: [HOTEL[0], HOTEL[1]], pid: '', kind: 'hotel', sk: 'CJ ELAND' });
   var ps = (typeof D !== 'undefined' && D && D.places) ? D.places : [];
   for (i = 0; i < ps.length; i++) {
     var p = ps[i]; if (!p || !p.ll || p.ll.length !== 2) continue;
     var l = grabLabel(p);   /* 영문/태국어 라벨이 있는 검증 장소만 (한글 전용 상호는 역지오코딩으로) */
     if (!l) continue;
-    a.push({ n: l, ll: p.ll, pid: '', kind: 'place' });
+    a.push({ n: l, ll: p.ll, pid: '', kind: 'place', sk: (p.short || p.name || l), pk: p.key || '' });
   }
   GMAP_ORIGIN_PL = a;
   return a;
@@ -7690,7 +7707,7 @@ function nearestNamedOrigin(ll) {
     if (eff < bd) { bd = eff; best = c; }
   }
   if (!best) return null;
-  return { label: best.n, pid: best.pid, dist: hav(ll, best.ll), kind: best.kind };
+  return { label: best.n, pid: best.pid, dist: hav(ll, best.ll), kind: best.kind, short: best.sk || best.n, pkey: best.pk || '' };
 }
 /* Photon(OSM) 역지오코딩 — Nominatim 은 CORS 헤더가 없어 브라우저 fetch 불가 · Photon 은 ACAO * · 무료·키 불필요 */
 var GMAP_RG_KEY = 'karrot_gmap_rg_v1';
@@ -7772,11 +7789,188 @@ function gmapFabSync(ll) {
   if (el.getAttribute('aria-label') !== lab) el.setAttribute('aria-label', lab);
   if (el.getAttribute('title') !== lab) el.setAttribute('title', lab);
   if (ll && !o) { try { gmapOrigLookup(ll); } catch (e) {} }   /* 이름 없을 때만 미리 백그라운드 조회 → 완료되면 gmapFabSync 재호출 */
+  try { grabPinHintSync(); } catch (e) {}   /* v12.31 — 열린 상세 시트의 출발 힌트 갱신 */
 }
 function gmapFabInit() {
   var el = document.getElementById('gmapFab'); if (!el) return;
   if (!el.firstChild) el.innerHTML = GMAP_FAB_SVG;   /* v12.28 — 단색 로즈 핑크 G 마크 단독(27px) 중앙 */
   gmapFabSync();
+}
+/* ===== v12.31 (2026-12-30) — 상세 시트 `Grab 찍힘`(도착 건물명·층) 캡션 =====
+   · Grab 은 넘긴 좌표를 GrabMaps 의 가장 가까운 건물(로비) POI 이름으로 바꿔 보여 준다
+     (예: The Speakeasy → 호텔 뮤즈 방콕 M 갤러리 로비 입구 / Abandoned Mansion → Montraj Coach)
+   · 그래서 [구글 지도][Grab] 바로 아래에 `Grab 찍힘: 건물명 (한글) · 층` 을 1~2줄로 미리 보여 줘 직접 확인한다
+   · 출처: D.places feat·name·hours·price 텍스트 + v12.30 검증 랜드마크 좌표 반경 매칭으로 자동 추출한 66곳 + 공식/OSM 확인 호텔·몰 이름·층
+     (Hotel Muse 24·25층 · Montraj Coach B2층 · Marriott Sukhumvit 57 45·49층 · T-One 46/40층 · InterContinental 34층 ·
+      One City Centre 58–61층 · Central Park Offices 44층 · Carlton Hotel 34층 · The Empire 56층)
+   · 추측 건물명·층 0. 장소명 = 건물명인 몰·마트·공원 자체와 단독 로드숍은 미표시(중복 문구 금지)
+   · GPS 출발지가 이 장소와 다르면 v12.30 리졸버(gmapOriginFor) 결과를 `출발: X · 도착: Y 층` 으로 함께 표시
+   · 클릭 시점 비동기 없음 — 시트 렌더링 때 계산한 정적 HTML */
+var GRAB_PIN_B = {
+  "centralworld": ["centralwOrld", "센트럴월드"],
+  "siam-paragon": ["Siam Paragon", "시암 파라곤"],
+  "emquartier": ["EmQuartier", "엠쿼티어"],
+  "emsphere": ["EmSphere", "엠스피어"],
+  "terminal21": ["Terminal 21", "터미널 21"],
+  "one-bangkok": ["One Bangkok", "원 방콕"],
+  "iconsiam": ["ICONSIAM", "아이콘시암"],
+  "central-embassy": ["Central Embassy", "센트럴 엠바시"],
+  "central-park": ["Central Park Bangkok", "센트럴 파크"],
+  "mbk": ["MBK Center", "MBK"],
+  "asiatique": ["Asiatique The Riverfront", "아시아티크"],
+  "hotel-muse": ["Hotel Muse Bangkok", "호텔 뮤즈"],
+  "montraj": ["Montraj Coach", "몬트라지 코치 호텔"],
+  "marriott-sukhumvit": ["Bangkok Marriott Hotel Sukhumvit", "메리어트 수쿰빗"],
+  "t-one": ["T-One Building", "T-One 빌딩"],
+  "intercontinental": ["InterContinental Bangkok Sukhumvit", "인터콘티넨탈 수쿰빗"],
+  "one-city-centre": ["One City Centre", "원 시티 센터"],
+  "central-park-offices": ["Central Park Offices", "센트럴 파크 오피스"],
+  "carlton": ["Carlton Hotel Bangkok Sukhumvit", "칼튼 호텔 수쿰빗"],
+  "the-empire": ["The Empire", "더 엠파이어"],
+  "commons-thonglor": ["theCOMMONS Thonglor", "더 커먼스 통로"],
+  "commons-saladaeng": ["theCOMMONS Saladaeng", "더 커먼스 살라댕"],
+  "gateway-ekamai": ["Gateway Ekamai", "게이트웨이 에까마이"],
+  "central-ladprao": ["Central Ladprao", "센트럴 랏프라오"],
+  "bigc-extra-onnut": ["Big C Extra On Nut", "빅씨 엑스트라 온넛"],
+  "platinum": ["The Platinum Fashion Mall", "플래티넘 패션몰"],
+  "siam-square-one": ["Siam Square One", "시암 스퀘어 원"],
+  "interchange21": ["Interchange 21", "인터체인지 21"],
+  "one-pacific-place": ["One Pacific Place", "원 퍼시픽 플레이스"],
+  "fifty-fifth": ["Fifty Fifth Thonglor Building", "피프티피프스 통로 빌딩"],
+  "season-mall": ["The Season Mall", "더 시즌 몰"],
+  "samyan-mitrtown": ["Samyan Mitrtown", "삼얀 미트타운"],
+  "old-siam-plaza": ["Old Siam Plaza", "올드시암 플라자"],
+  "siam-society": ["Siam Society Building", "시암 소사이어티 빌딩"],
+  "praditmanutham111": ["111 Praditmanutham Building B", "프라디트마누탐 111 빌딩 B"],
+  "all-seasons": ["All Seasons Place", "올 시즌스 플레이스"],
+  "karmakamet-world": ["Karmakamet World", "카르마카멧 월드"],
+  "park-avenue": ["Park Avenue", "파크에비뉴"],
+  "cp-tower": ["CP Tower", "씨피타워"],
+  "novotel-20": ["Novotel Bangkok Sukhumvit 20", "노보텔 수쿰빗 20"],
+  "sofitel": ["Sofitel Bangkok Sukhumvit", "소피텔 수쿰빗"],
+  "karaarom": ["Karaarom Hotel", "카라롬 호텔"],
+  "asia-hotel": ["Asia Hotel Bangkok", "아시아 호텔"],
+  "rsu-tower": ["RSU Tower", "RSU 타워"],
+  "times-square": ["Times Square", "타임스퀘어"],
+  "bhiraj-sathorn": ["Bhiraj Tower at Sathorn", "비라지 타워 사톤"],
+  "bitec": ["BITEC", "비텍"],
+  "seenspace": ["Seenspace Thonglor", "신스페이스"],
+  "bdms-clinic": ["BDMS Wellness Clinic", "BDMS 웰니스클리닉"],
+  "arun-residence": ["Arun Residence", "아룬 레지던스"],
+  "or-tor-kor": ["Or Tor Kor Market", "오떠껄 시장"],
+  "sindhorn-village": ["Sindhorn Village", "신드혼 빌리지"]
+};
+/* 장소 key → [건물 id, 층(없으면 "")] — D.places 298곳 중 건물·호텔·몰 안에 들어간 66곳만 */
+var GRAB_PIN_MAP = {
+  "mkrestaurant(mk수끼)": ["emquartier", ""],
+  "shalobaeatery": ["karmakamet-world", ""],
+  "eszencemassage&spa": ["rsu-tower", "1층"],
+  "lukkaithongrestaurantinemquartier": ["emquartier", "6층"],
+  "karunthaiteatheemquartier": ["emquartier", ""],
+  "paperplaneproject": ["t-one", "40층"],
+  "sanctuarybangkok": ["intercontinental", "34층"],
+  "옥타브": ["marriott-sukhumvit", "45·49층"],
+  "signielmassage시그니엘마사지(에까마이)": ["park-avenue", "1층"],
+  "mareejicafe&casualdining": ["karaarom", ""],
+  "rootsatthecommons(통로)": ["commons-thonglor", "1층"],
+  "rootsatbhirajemquartier(엠쿼티어)": ["emquartier", "M층"],
+  "ombramoderntavern@seenspace": ["seenspace", ""],
+  "betterdayhealthymassage@novotelsukhumvit20": ["novotel-20", "9층"],
+  "abandonedmansion(bar/restaurant)bangkoklivemusicsukhumvit": ["montraj", "B2층"],
+  "mkrestaurant(mk수끼)터미널21": ["terminal21", "4층"],
+  "르두깐": ["the-empire", "56층"],
+  "piscari": ["one-bangkok", "23층"],
+  "rongsipochana": ["sindhorn-village", ""],
+  "dlishbkk": ["bdms-clinic", ""],
+  "akeenhouse-paragon": ["siam-paragon", ""],
+  "karunthaiteacentralworld": ["centralworld", "3층"],
+  "karunthaiteasiamparagon": ["siam-paragon", "G층"],
+  "risecoffee-centralpark": ["central-park", ""],
+  "akaraskyhanumanbangkok": ["one-city-centre", "58–61층"],
+  "thespeakeasyrooftopbarbangkok": ["hotel-muse", "24·25층"],
+  "ætherbkk": ["central-park-offices", "44층"],
+  "rootsatratchathewi(라차테위)": ["asia-hotel", "로비층"],
+  "rootsatsaladaeng(살라댕)": ["commons-saladaeng", "G층"],
+  "rootsatsathon(사톤)": ["bhiraj-sathorn", "1층"],
+  "nonnanellabylenzi": ["all-seasons", ""],
+  "더데크바이아룬레지던스": ["arun-residence", ""],
+  "hobsiconsiam": ["iconsiam", "6층"],
+  "fossilandflame": ["asiatique", ""],
+  "karunthaiteacentralladprao": ["central-ladprao", "2층"],
+  "rootsat111praditmanutham": ["praditmanutham111", "1층"],
+  "rootsatbitec(방나)": ["bitec", "G층"],
+  "myspa(아속)": ["times-square", "3층"],
+  "tichucarooftopbar(티추까)": ["t-one", "46층"],
+  "카페아마존피프티피프스통로4층": ["fifty-fifth", "4층"],
+  "카페아마존게이트웨이에까마이g층": ["gateway-ekamai", "G층"],
+  "카페아마존빅씨엑스트라온넛3층": ["bigc-extra-onnut", "3층"],
+  "카페아마존터미널21아속b1": ["terminal21", "B1"],
+  "카페아마존인터체인지21b1": ["interchange21", "B1"],
+  "카페아마존원퍼시픽플레이스g": ["one-pacific-place", "G층"],
+  "카페아마존시암스퀘어원2층": ["siam-square-one", "2층"],
+  "카페아마존센트럴월드오피스g": ["centralworld", "G층"],
+  "카페아마존mbk7층": ["mbk", "7층"],
+  "카페아마존플래티넘패션몰": ["platinum", ""],
+  "카페아마존씨피타워b1(실롬313)": ["cp-tower", "B1"],
+  "카페아마존원방콕b1(라마4)": ["one-bangkok", "B1"],
+  "카페아마존삼얀미트타운(24시간)": ["samyan-mitrtown", ""],
+  "카페아마존아이콘시암5층": ["iconsiam", "5층"],
+  "카페아마존올드시암플라자": ["old-siam-plaza", ""],
+  "카페아마존더시즌몰(파혼요틴219)": ["season-mall", ""],
+  "카페아마존오떠껄시장": ["or-tor-kor", ""],
+  "starbucksreserve@onebangkok": ["one-bangkok", "G층"],
+  "카르마카멧센트럴월드점": ["centralworld", "1층"],
+  "harnncentralworld": ["centralworld", ""],
+  "siwilaistore": ["central-embassy", "2층"],
+  "anotherstory": ["emsphere", "M층"],
+  "pañpuri(onebangkok)": ["one-bangkok", "G층"],
+  "blackcanyoncoffee(아속)": ["siam-society", ""],
+  "쿨링타워루프탑바(coolingtower)": ["carlton", "34층"],
+  "sofitelspawithl'occitane(록시땅스파)": ["sofitel", "9층"],
+  "thecheesecakefactory(센트럴월드)": ["centralworld", "1층"]
+};
+function grabPinFor(p) {
+  if (!p || !p.key) return null;
+  var it = GRAB_PIN_MAP[p.key]; if (!it) return null;
+  var b = GRAB_PIN_B[it[0]]; if (!b) return null;
+  return { id: it[0], en: b[0], ko: b[1] || '', floor: it[1] || '' };
+}
+function grabPinNorm(x) {
+  return String(x == null ? '' : x).toLowerCase().replace(/[\s()（）\[\]\-–—·.,/&'’]+/g, '');
+}
+/* 지금 GPS 출발지(v12.30 리졸버)가 이 장소와 다르면 짧은 출발지 이름 — 같으면 '' (출발 힌트 생략) */
+function grabPinPickupTxt(p, pin) {
+  var ll = fabGpsLL(); if (!ll) return '';
+  var o = null; try { o = gmapOriginFor(ll); } catch (e) {}
+  if (!o) return '';
+  var tx = String(o.short || o.label || '').trim();
+  if (!tx) return '';
+  if (o.pkey && p && p.key && o.pkey === p.key) return '';          /* 지금 이 장소에 있음 */
+  var n = grabPinNorm(tx), pn = grabPinNorm(p && (p.short || p.name)), bn = grabPinNorm(pin && pin.en), bk = grabPinNorm(pin && pin.ko);
+  if (n && (n === pn || n === bn || n === bk)) return '';         /* 출발지 = 장소명·건물명 */
+  return tx.length > 24 ? tx.slice(0, 23) + '…' : tx;
+}
+function grabPinHintHTML(p) {
+  var pin = grabPinFor(p); if (!pin) return '';
+  var pk = grabPinPickupTxt(p, pin);
+  var h = '<div class="gpin" id="grabPinHint" data-bld="' + esc(pin.en) + '" data-floor="' + esc(pin.floor) + '" data-pick="' + esc(pk) + '">';
+  h += '<span class="gpin-ic" aria-hidden="true">📍</span>';
+  if (pk) {
+    h += '<span class="gpin-tx">출발: <b>' + esc(pk) + '</b> · 도착: <b>' + esc(pin.ko || pin.en) + '</b>' + (pin.floor ? ' ' + esc(pin.floor) : '') + '</span>';
+  } else {
+    h += '<span class="gpin-tx">Grab 찍힘: <b>' + esc(pin.en) + '</b>' + ((pin.ko && pin.ko !== pin.en) ? ' (' + esc(pin.ko) + ')' : '') + (pin.floor ? ' · ' + esc(pin.floor) : '') + '</span>';
+  }
+  h += '</div>';
+  return h;
+}
+/* GPS·Photon 갱신으로 출발지가 바뀌면 열려 있는 상세 시트 캡션만 다시 그림 */
+function grabPinHintSync() {
+  var el = document.getElementById('grabPinHint'); if (!el) return;
+  var p = (typeof BY !== 'undefined' && BY && typeof DET !== 'undefined' && DET && DET.key) ? BY[DET.key] : null; if (!p) return;
+  var h = grabPinHintHTML(p); if (!h) { el.style.display = 'none'; return; }
+  var tpl = document.createElement('template'); tpl.innerHTML = h;
+  var ne = tpl.content.firstChild; if (!ne) return;
+  if (el.getAttribute('data-pick') !== ne.getAttribute('data-pick') || el.getAttribute('data-bld') !== ne.getAttribute('data-bld')) el.parentNode.replaceChild(ne, el);
 }
 function grabFabSync() {
   var el = document.getElementById('grabFab');
@@ -7966,6 +8160,9 @@ function renderDetail() {
   h += '<div class="dlinks">';
   if (p.map) h += '<a class="btn gmap" href="' + esc(p.map) + '" target="_blank" rel="noopener" data-gmap="1">' + G_GICON + '구글 지도</a>';
   h += '<a class="btn grab" href="' + esc(grabURL(p)) + '" target="_blank" rel="noopener" data-grab="1" aria-label="' + esc(p.name + ' Grab') + '">' + GRAB_WM_SVG + '</a>';
+  /* v12.31 — [구글 지도][Grab] 바로 아래 `Grab 찍힘`(도착 건물명·층) 캡션 → 아래 버튼 줄은 .dlinks2 */
+  var gpinH = grabPinHintHTML(p);
+  if (gpinH) h += '</div>' + gpinH + '<div class="dlinks dlinks2">';
   h += '<button type="button" class="btn sharebtn' + (p.book ? '' : ' full') + '" data-act="detshare" data-k="' + esc(p.key) + '" aria-label="' + esc(p.name + ' 공유') + '">' + SHARE_ICON_SVG + '공유</button>';
   if (p.book) h += '<a class="btn bookbtn' + ((/line\.me|lin\.ee/i.test(p.book) || /LINE/i.test(String(p.bookL || ''))) ? ' lineb' : '') + '" href="' + esc(p.book) + '" target="_blank" rel="noopener"' + (/LINE/i.test(String(p.bookL || '')) ? ' data-line="2"' : '') + '>' + esc(p.bookL || '홈페이지') + '</a>';
   h += '</div>';
@@ -11083,7 +11280,7 @@ window.KARROT = {
   moveEntryTo: moveEntryTo, stepEntry: stepEntry, addPlaceToDay: addPlaceToDay, removeEntry: removeEntry,
   toggleCandEntry: toggleCandEntry, toggleCandPlace: toggleCandPlace, UI: UI, closeSheet: closeSheet,
   openDetail: openDetail, openSwap: openSwap, openAreaPicker: openAreaPicker, openAreaPlace: openAreaPlace, openMoveSheet: openMoveSheet,
-  isAmazon: isAmazon, isMallCafe: isMallCafe, isOpenNow: isOpenNow, grabURL: grabURL, setTab: switchTab,
+  isAmazon: isAmazon, isMallCafe: isMallCafe, isOpenNow: isOpenNow, grabURL: grabURL, grabPinFor: grabPinFor, grabPinHintHTML: grabPinHintHTML, grabPinPickupTxt: grabPinPickupTxt, pickupLabelFor: pickupLabelFor, GRAB_PIN_B: GRAB_PIN_B, GRAB_PIN_MAP: GRAB_PIN_MAP, setTab: switchTab,
   DAYS: DAYS, DAYBY: DAYBY, BY: BY, isPlaceCand: isPlaceCand, daySum: daySum,
   dayTitle: dayTitle, dayRegionTitle: dayRegionTitle, buildDaySlots: buildDaySlots, slotOfEntry: slotOfEntry,
   mapURLFor: mapURLFor, tileURL: tileURL, tileLayersForTheme: tileLayersForTheme, routePoints: routePoints, MAP: MAP, SLOT_PICKS: SLOT_PICKS, hideMapPick: hideMapPick,
