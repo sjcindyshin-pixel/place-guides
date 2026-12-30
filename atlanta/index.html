@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FAF6F8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="애틀랜타 추억">
+<meta name="format-detection" content="telephone=no">
+<title>애틀랜타 추억 지도</title>
+<link rel="manifest" href="manifest.json?v=20261230a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261230a">
+<link rel="icon" href="icon.png?v=20261230a">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="leaflet.css?v=20261230a">
+<style>
+:root{
+  --fs:1;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --bg:#FAF6F8; --card:#FFFFFF; --ink:#1B1C22; --sub:#6E7480; --line:#EDE4E8; --line2:#E2D6DB;
+  --ac:#E06D93; --ac-ink:#A8345C; --ac-soft:#FCE4ED; --ac-bd:#F2B9CE;
+  --sl-soft:#EEF0F4; --sl-bd:#CFD5DE; --sl-ink:#5E6775;
+  --th:#F4ECEF; --sh:0 1px 2px rgba(40,20,30,.05), 0 6px 16px rgba(170,60,100,.07);
+  --bd:rgba(30,15,25,.42); --sheet:#FFFFFF; --mapbg:#EDE8EA;
+  --chip:#FFFFFF; --chip-ink:#454B57;
+  --t-xxs:calc(11px*var(--fs)); --t-xs:calc(12px*var(--fs)); --t-sm:calc(13px*var(--fs));
+  --t-md:calc(14px*var(--fs)); --t-base:calc(15px*var(--fs)); --t-lg:calc(17px*var(--fs));
+  --t-xl:calc(19px*var(--fs)); --t-2xl:calc(20px*var(--fs));
+}
+html[data-theme="dark"]{
+  --bg:#0F1115; --card:#181B21; --ink:#F2F3F5; --sub:#98A0AE; --line:#262A33; --line2:#333946;
+  --ac:#EE7FA4; --ac-ink:#FFA9C4; --ac-soft:#3B2231; --ac-bd:#6B3550;
+  --sl-soft:#232833; --sl-bd:#3A4150; --sl-ink:#B4BCC9;
+  --th:#1E222B; --sh:0 1px 2px rgba(0,0,0,.4), 0 6px 16px rgba(0,0,0,.35);
+  --bd:rgba(0,0,0,.62); --sheet:#171A20; --mapbg:#1B1D22;
+  --chip:#1B1F26; --chip-ink:#CBD0D8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;max-width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}
+html{overflow-x:clip;overscroll-behavior-x:none;-webkit-text-size-adjust:100%}
+body{
+  font-family:"DM Sans","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:var(--t-base);line-height:1.45;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;overscroll-behavior-x:none;
+}
+button{font-family:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit;touch-action:manipulation}
+a{color:inherit;text-decoration:none;touch-action:manipulation}
+img{display:block}
+.dm{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+
+#app{position:fixed;inset:0;display:flex;flex-direction:column;height:100dvh;max-width:100%}
+
+/* ── 헤더 ── */
+.hd{flex:none;display:flex;align-items:center;gap:6px;padding:calc(10px + var(--sat)) 12px 8px 14px;background:var(--bg);z-index:30}
+.ttl{display:flex;align-items:center;gap:4px;flex:1;min-width:0}
+.peach{font-size:var(--t-xl);flex:none;line-height:1}
+.hd h1{margin:0;font-size:var(--t-lg);font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hd-r{display:flex;gap:6px;flex:none}
+.ib{height:32px;min-width:32px;padding:0 9px;border:1px solid var(--line2);background:var(--card);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:3px;color:var(--ink);box-shadow:0 1px 2px rgba(40,20,30,.05);flex:none}
+.ib svg{width:16px;height:16px;display:block}
+.ib b{font-size:var(--t-xxs);color:var(--sub);font-weight:800}
+.fsb{font-size:var(--t-md);font-weight:800;line-height:1;padding-bottom:1px}
+
+/* ── 뷰 ── */
+main.views{flex:1;position:relative;min-height:0}
+.view{position:absolute;inset:0;display:none;flex-direction:column;min-height:0}
+.view.on{display:flex}
+#v-tl,#v-ls{touch-action:pan-y}
+
+/* ── 지도 ── */
+#v-map{background:var(--mapbg)}
+#map{position:absolute;inset:0;z-index:1;background:var(--mapbg)}
+.leaflet-container{font-family:"DM Sans","Pretendard Variable",Pretendard,sans-serif;background:var(--mapbg)}
+.mtop{position:absolute;top:0;left:0;right:0;z-index:600;padding:8px 10px 0;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.mtop .chips{pointer-events:auto}
+.chip{border:1px solid var(--line2);background:var(--chip);color:var(--chip-ink);border-radius:999px;padding:5px 11px;font-size:var(--t-xs);font-weight:700;line-height:1.25;white-space:nowrap;box-shadow:0 1px 2px rgba(40,20,30,.07)}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 2px 6px rgba(224,109,147,.35)}
+.chip.rg.on{background:var(--ac-soft);border-color:var(--ac-bd);color:var(--ac-ink);box-shadow:none}
+.attr{position:absolute;bottom:2px;right:6px;z-index:500;font-size:9.5px;color:#6b6b70;background:rgba(255,255,255,.72);padding:1px 5px;border-radius:4px;line-height:1.35}
+html[data-theme="dark"] .attr{background:rgba(18,20,26,.72);color:#9aa1ad}
+.attr a{color:inherit;text-decoration:underline}
+
+/* 핀 */
+.pinwrap{background:none;border:0}
+.pin{display:grid;place-items:center;width:100%;height:100%;padding:0;border-radius:50%;border:2.5px solid #fff;cursor:pointer;
+  background:linear-gradient(160deg,#F08BAD,#E06D93);box-shadow:0 2px 6px rgba(190,60,100,.45);transition:transform .12s ease}
+.pin.st-visited::after{content:"";width:34%;height:34%;border-radius:50%;background:#fff}
+.pin.st-saved{background:linear-gradient(160deg,#B7C0CD,#929CAC);border-width:2px;box-shadow:0 1px 4px rgba(40,50,70,.35)}
+.pin.st-reserved,.pin.st-weak{background:#FFE9F1;border:2px dashed var(--ac);box-shadow:0 1px 5px rgba(224,109,147,.3)}
+.pin.st-cancelled{background:#EFF0F3;border:2px dashed #A9B0BC;box-shadow:0 1px 4px rgba(60,70,90,.25)}
+html[data-theme="dark"] .pin.st-reserved,html[data-theme="dark"] .pin.st-weak{background:#43253a}
+html[data-theme="dark"] .pin.st-cancelled{background:#262b35;border-color:#5a6475}
+.pin.on{transform:scale(1.32);box-shadow:0 0 0 4px rgba(224,109,147,.22),0 3px 9px rgba(190,60,100,.5)}
+.cl{border-radius:50%;border:2.5px solid #fff;background:linear-gradient(160deg,#F08BAD,#E06D93);color:#fff;font-weight:800;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 3px 10px rgba(190,60,100,.45);padding:0;font-family:"DM Sans",sans-serif;line-height:1}
+.cl.sv{background:linear-gradient(160deg,#B2BBC9,#8C96A7);box-shadow:0 2px 7px rgba(40,50,70,.35)}
+
+/* 하단 미니 카드 */
+.mpick{position:absolute;left:10px;right:10px;bottom:22px;z-index:650;display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:8px;box-shadow:0 4px 12px rgba(30,15,25,.14),0 14px 32px rgba(170,60,100,.18)}
+.mp-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;color:inherit;padding:0}
+.mp-th{width:50px;height:50px;border-radius:12px;overflow:hidden;flex:none;background:var(--th);display:grid;place-items:center;font-size:24px}
+.mp-th img{width:100%;height:100%;object-fit:cover}
+.mp-bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mp-bd b{font-size:var(--t-base);font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-bd span{font-size:var(--t-xs);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-x{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sl-soft);color:var(--sub);font-size:var(--t-xs);display:grid;place-items:center}
+
+/* ── 검색·칩 상단 ── */
+.tl-top,.ls-top{flex:none;padding:8px 12px 9px;display:flex;flex-direction:column;gap:7px;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.srch{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line2);border-radius:13px;padding:0 11px;height:38px}
+.srch svg{width:16px;height:16px;flex:none;color:var(--sub)}
+.srch input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--t-md);height:100%}
+.srch input::placeholder{color:var(--sub);opacity:.8}
+.srch input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+
+/* ── 타임라인 ── */
+.tl-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding:10px 12px calc(14px + var(--sab))}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 12px 4px;margin-bottom:9px;box-shadow:var(--sh)}
+.dh{display:flex;align-items:center;gap:6px;padding:0 1px 6px}
+.dh b{font-size:var(--t-md);font-weight:800;letter-spacing:-.02em}
+.dh .dw{font-size:var(--t-xs);color:var(--sub);font-weight:700}
+.dh .dtag{margin-left:auto;font-style:normal;font-size:var(--t-xxs);font-weight:700;color:var(--sub);background:var(--sl-soft);border-radius:999px;padding:1px 7px}
+.ev{display:flex;align-items:flex-start;gap:4px;width:100%;text-align:left;padding:8px 1px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;letter-spacing:inherit;cursor:default}
+.ev.tap{cursor:pointer}
+.ev.tap:active{background:var(--ac-soft);border-radius:8px}
+.ev-ic{flex:none;width:20px;text-align:center;font-size:var(--t-sm);line-height:1.5}
+.ev-tm{flex:none;width:66px;font-size:var(--t-xxs);color:var(--sub);font-weight:600;padding-top:3px;line-height:1.35;text-align:right;padding-right:2px}
+.ev-tt{flex:1;min-width:0;font-size:var(--t-sm);line-height:1.5;overflow-wrap:anywhere;word-break:keep-all}
+.ev-tt i{display:block;font-style:normal;font-size:var(--t-xxs);color:var(--sub);margin-top:1px}
+.ev-ch{flex:none;color:var(--ac);font-size:var(--t-lg);line-height:1.1;padding-left:2px}
+
+/* ── 목록 ── */
+.ls-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding:10px 12px calc(14px + var(--sab))}
+.lc{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:8px;margin-bottom:8px;box-shadow:var(--sh);color:var(--ink);font:inherit;letter-spacing:inherit}
+.lc:active{transform:scale(.99)}
+.lc-th{width:56px;height:56px;border-radius:11px;overflow:hidden;flex:none;background:var(--th);display:grid;place-items:center;font-size:25px}
+.lc-th img{width:100%;height:100%;object-fit:cover}
+.lc-bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.lc-nm{font-size:var(--t-md);font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-meta{font-size:var(--t-xxs);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-dt{font-size:var(--t-xxs);color:var(--ac-ink);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-dt.sv{color:var(--sl-ink)}
+.lc-memo{font-size:var(--t-xxs);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+.lc-ch{flex:none;color:var(--ac);font-size:var(--t-xl);line-height:1}
+.empty{padding:36px 12px;text-align:center;color:var(--sub);font-size:var(--t-sm)}
+
+/* ── 하단 탭 ── */
+.nav{flex:none;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--sab);z-index:40}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 4px 6px;font-size:var(--t-xxs);font-weight:700;color:var(--sub);line-height:1.25}
+.tab em{font-style:normal;font-size:var(--t-lg);line-height:1.15;filter:grayscale(1) opacity(.55)}
+.tab.on{color:var(--ac-ink)}
+.tab.on em{filter:none}
+
+/* ── 상세 시트 ── */
+.bd{position:fixed;inset:0;background:var(--bd);opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}
+.bd.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;max-height:89dvh;background:var(--sheet);border-radius:22px 22px 0 0;z-index:80;
+  transform:translateY(104%);transition:transform .26s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(40,15,30,.22);overflow:hidden}
+.sheet.on{transform:translateY(0)}
+.grab{flex:none;display:flex;justify-content:center;padding:7px 0 3px}
+.grab i{width:38px;height:4.5px;border-radius:99px;background:var(--line2)}
+.shx{position:absolute;top:12px;right:12px;z-index:6;width:30px;height:30px;border-radius:50%;background:rgba(22,22,28,.5);color:#fff;font-size:13px;display:grid;place-items:center;backdrop-filter:blur(4px)}
+.shbody{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding-bottom:calc(14px + var(--sab))}
+.galwrap{position:relative;background:var(--th)}
+.gal{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}
+.gal::-webkit-scrollbar{display:none}
+.gi{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;height:clamp(170px, 30dvh, 240px);background:var(--th)}
+.gi img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none}
+.gal-n{position:absolute;top:10px;right:10px;background:rgba(22,22,28,.58);color:#fff;font-size:var(--t-xxs);font-weight:700;padding:2px 8px;border-radius:99px;letter-spacing:.02em}
+.gal-dots{position:absolute;left:0;right:0;bottom:9px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.gal-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 2px rgba(0,0,0,.45)}
+.gal-dots i.on{background:#fff;width:16px;border-radius:99px}
+.hero{height:clamp(110px, 19dvh, 150px);display:grid;place-items:center;font-size:52px;background:linear-gradient(150deg,var(--ac-soft),var(--th))}
+.sh-in{padding:13px 16px 2px}
+.sh-title{margin:0;font-size:var(--t-2xl);font-weight:800;letter-spacing:-.03em;line-height:1.25;overflow-wrap:anywhere;word-break:keep-all}
+.sh-meta{margin-top:2px;font-size:var(--t-sm);color:var(--sub);font-weight:600}
+.sh-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{font-size:var(--t-xxs);font-weight:800;padding:2px 8px;border-radius:99px;background:var(--ac-soft);color:var(--ac-ink);border:1px solid var(--ac-bd)}
+.tag.sv{background:var(--sl-soft);color:var(--sl-ink);border-color:var(--sl-bd)}
+.sh-dates{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:10px;font-size:var(--t-sm)}
+.sh-dates .lbl{color:var(--sub);font-weight:700;margin-right:1px;font-size:var(--t-xs)}
+.dchip{font-size:var(--t-xs);font-weight:800;background:var(--ac-soft);color:var(--ac-ink);padding:2px 8px;border-radius:8px}
+.dchip.sv{background:var(--sl-soft);color:var(--sl-ink)}
+.sh-rate{margin-top:8px;font-size:var(--t-sm);color:var(--sub);font-weight:600}
+.sh-rate b{color:#E39A2D;font-weight:800;letter-spacing:.02em}
+.sh-addr{margin-top:6px;font-size:var(--t-sm);color:var(--ink);opacity:.86;line-height:1.5;overflow-wrap:anywhere;word-break:keep-all}
+.memo{width:100%;margin-top:12px;border:1px solid var(--line2);background:var(--bg);border-radius:12px;padding:10px 12px;font:inherit;font-size:var(--t-md);color:var(--ink);outline:none;height:42px}
+.memo:focus{border-color:var(--ac)}
+.memo::placeholder{color:var(--sub);opacity:.75}
+.sh-acts{display:flex;gap:8px;padding:12px 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:14px;font:inherit;font-size:var(--t-md);font-weight:800;white-space:nowrap;padding:0 10px}
+.btn.pri{flex:1.6;background:var(--ac);color:#fff;box-shadow:0 4px 14px rgba(224,109,147,.35)}
+.btn.sec{flex:1;background:var(--chip);color:var(--ink);border:1px solid var(--line2)}
+.gico{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#4285F4;font-family:"DM Sans",sans-serif;font-weight:800;font-size:13px;line-height:1;flex:none}
+.pk{padding:4px 14px 6px}
+.pk-h{font-size:var(--t-md);font-weight:800;padding:2px 2px 10px}
+.pk .lc{margin-bottom:8px}
+
+.toast{position:fixed;left:50%;bottom:calc(84px + var(--sab));transform:translate(-50%,10px);background:rgba(24,24,30,.92);color:#fff;font-size:var(--t-sm);font-weight:600;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:120;max-width:86vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="hd">
+    <div class="ttl"><span class="peach" aria-hidden="true">🍑</span><h1>애틀랜타 추억 지도</h1></div>
+    <div class="hd-r">
+      <button type="button" class="ib" id="thBtn" aria-label="라이트·다크 모드 전환"></button>
+      <button type="button" class="ib fsb" id="fsBtn" aria-label="글자 크기 조절">가<b id="fsPct">100%</b></button>
+    </div>
+  </header>
+
+  <main class="views">
+    <section class="view on" id="v-map" aria-label="지도">
+      <div id="map"></div>
+      <div class="mtop">
+        <div class="chips" id="mFilter">
+          <button type="button" class="chip on" data-f="all">전체</button>
+          <button type="button" class="chip" data-f="visited">방문</button>
+          <button type="button" class="chip" data-f="saved">저장</button>
+        </div>
+        <div class="chips" id="mRegion">
+          <button type="button" class="chip rg on" data-r="atl">애틀랜타</button>
+          <button type="button" class="chip rg" data-r="north">북조지아</button>
+        </div>
+      </div>
+      <div class="mpick" id="mpick" hidden></div>
+      <div class="attr">Tiles &copy; <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a></div>
+    </section>
+
+    <section class="view" id="v-tl" aria-label="타임라인">
+      <div class="tl-top">
+        <div class="srch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+          <input id="tlQ" type="search" placeholder="장소·날짜·내용 검색" autocomplete="off" enterkeyhint="search" aria-label="타임라인 검색">
+        </div>
+        <div class="chips" id="tlChips">
+          <button type="button" class="chip on" data-c="all">전체</button>
+          <button type="button" class="chip" data-c="dal">달로네가 4/3~4</button>
+          <button type="button" class="chip" data-c="uber">우버 이동</button>
+          <button type="button" class="chip" data-c="shop">쇼핑</button>
+        </div>
+      </div>
+      <div class="tl-scroll" id="tlList"></div>
+    </section>
+
+    <section class="view" id="v-ls" aria-label="목록">
+      <div class="ls-top">
+        <div class="srch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+          <input id="lsQ" type="search" placeholder="장소·지역·주소 검색" autocomplete="off" enterkeyhint="search" aria-label="장소 검색">
+        </div>
+        <div class="chips" id="lsCats">
+          <button type="button" class="chip on" data-c="all">전체</button>
+          <button type="button" class="chip" data-c="cafe">카페·식당</button>
+          <button type="button" class="chip" data-c="shop">쇼핑·뷰티</button>
+          <button type="button" class="chip" data-c="stay">숙소</button>
+          <button type="button" class="chip" data-c="grocery">그로서리</button>
+          <button type="button" class="chip" data-c="etc">기타</button>
+        </div>
+        <div class="chips" id="lsRegs">
+          <button type="button" class="chip rg on" data-r="all">전체 지역</button>
+          <button type="button" class="chip rg" data-r="atl">애틀랜타</button>
+          <button type="button" class="chip rg" data-r="north">북조지아</button>
+        </div>
+      </div>
+      <div class="ls-scroll" id="lsList"></div>
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="하단 메뉴">
+    <button type="button" class="tab on" data-tab="map"><em aria-hidden="true">🗺️</em><span>지도</span></button>
+    <button type="button" class="tab" data-tab="tl"><em aria-hidden="true">📅</em><span>타임라인</span></button>
+    <button type="button" class="tab" data-tab="ls"><em aria-hidden="true">📍</em><span>목록</span></button>
+  </nav>
+</div>
+
+<div class="bd" id="bd"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="장소 상세">
+  <div class="grab"><i></i></div>
+  <button type="button" class="shx" id="shx" aria-label="닫기">✕</button>
+  <div class="shbody" id="shbody"></div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="ATL_DATA" type="application/json">{"cards":[{"id":"element-atlanta-buckhead","name":"Element Atlanta Buckhead","cat":"stay","catLabel":"호텔","area":"Buckhead","region":"atl","address":"3491 Piedmont Rd, Atlanta, GA 30305","lat":33.8494944,"lng":-84.3758306,"status":"visited","dates":["2/28 – 4/1","4/1 – 4/11"],"visitNote":"32박 + 10박","tags":[],"rating":4,"reviews":556,"mapUrl":"https://maps.google.com/?cid=7862620023320626163","photos":["photos/element-atlanta-buckhead_1.jpg","photos/element-atlanta-buckhead_2.jpg","photos/element-atlanta-buckhead_3.jpg"],"emoji":"🏨","saved":false,"ord":0},{"id":"atl-airport","name":"ATL 국제선 터미널","cat":"etc","catLabel":"공항","area":"ATL 공항","region":"atl","address":"International Terminal, Hartsfield-Jackson Atlanta International Airport (ATL), College Park, GA 30337","lat":33.64046,"lng":-84.418663,"status":"visited","dates":["2/28","4/11"],"visitNote":"","tags":[],"rating":null,"reviews":null,"mapUrl":"https://maps.google.com/?cid=10391857273903771321","photos":["photos/atl-airport_1.jpg","photos/atl-airport_2.jpg","photos/atl-airport_3.jpg"],"emoji":"✈️","saved":false,"ord":1},{"id":"whole-foods-buckhead","name":"Whole Foods Market","cat":"grocery","catLabel":"식료품점","area":"Buckhead","region":"atl","address":"77 W Paces Ferry Rd NW, Atlanta, GA 30305","lat":33.8407325,"lng":-84.3814773,"status":"visited","dates":["2/28"],"visitNote":"","tags":[],"rating":4.3,"reviews":1179,"mapUrl":"https://maps.google.com/?cid=4316374077267800975","photos":["photos/whole-foods-buckhead_1.jpg","photos/whole-foods-buckhead_2.jpg","photos/whole-foods-buckhead_3.jpg"],"emoji":"🛒","saved":true,"ord":2},{"id":"shake-shack-buckhead","name":"Shake Shack (Buckhead)","cat":"cafe","catLabel":"버거","area":"Buckhead","region":"atl","address":"3035 Peachtree Rd NE Ste A209, Atlanta, GA 30305","lat":33.837682,"lng":-84.38090129999999,"status":"visited","dates":["3/1","4/1"],"visitNote":"","tags":[],"rating":4.3,"reviews":2141,"mapUrl":"https://maps.google.com/?cid=7007271711338687014","photos":["photos/shake-shack-buckhead_1.jpg","photos/shake-shack-buckhead_2.jpg","photos/shake-shack-buckhead_3.jpg"],"emoji":"🍽️","saved":false,"ord":3},{"id":"373-18th-st-nw","name":"373 18th St NW","cat":"etc","catLabel":"우버 픽업","area":"Atlantic Station","region":"atl","address":"373 18th St NW, Atlanta, GA 30363","lat":33.792359,"lng":-84.3991913,"status":"visited","dates":["3/1"],"visitNote":"","tags":[],"rating":null,"reviews":null,"mapUrl":"https://maps.google.com/?q=373+18th+St+NW,+Atlanta,+GA+30363,+USA","photos":[],"emoji":"🚗","saved":false,"ord":4},{"id":"nike-dawsonville","name":"Nike Factory Store (Dawsonville)","cat":"shop","catLabel":"아울렛·운동복","area":"Dawsonville","region":"north","address":"800 GA-400 Ste 1010, Dawsonville, GA 30534","lat":34.3595415,"lng":-84.0486067,"status":"visited","dates":["3/14"],"visitNote":"","tags":[],"rating":4.4,"reviews":1189,"mapUrl":"https://maps.google.com/?cid=5189181283778084654","photos":["photos/nike-dawsonville_1.jpg","photos/nike-dawsonville_2.jpg","photos/nike-dawsonville_3.jpg"],"emoji":"👕","saved":false,"ord":5},{"id":"anthropologie-lenox","name":"Anthropologie — Lenox","cat":"shop","catLabel":"의류·잡화","area":"Buckhead","region":"atl","address":"3393 Peachtree Rd NE, Atlanta, GA 30326","lat":33.8477055,"lng":-84.3634076,"status":"visited","dates":["3/19","3/26"],"visitNote":"","tags":[],"rating":4.3,"reviews":131,"mapUrl":"https://maps.google.com/?cid=13214366134066763608","photos":["photos/anthropologie-lenox_1.jpg","photos/anthropologie-lenox_2.jpg","photos/anthropologie-lenox_3.jpg"],"emoji":"👕","saved":false,"ord":6},{"id":"polo-woodstock","name":"Polo Ralph Lauren Factory Store (Woodstock)","cat":"shop","catLabel":"아울렛","area":"Woodstock","region":"north","address":"915 Ridge Walk Pkwy, Woodstock, GA 30188","lat":34.121545,"lng":-84.5259705,"status":"visited","dates":["3/22"],"visitNote":"","tags":[],"rating":4.3,"reviews":644,"mapUrl":"https://maps.google.com/?cid=9924445051050375417","photos":["photos/polo-woodstock_1.jpg","photos/polo-woodstock_2.jpg","photos/polo-woodstock_3.jpg"],"emoji":"👕","saved":false,"ord":7},{"id":"bn-2794","name":"Barnes & Noble #2794","cat":"shop","catLabel":"서점","area":"Cumberland","region":"atl","address":"2952 Cobb Pkwy, Atlanta, GA 30339","lat":33.8799873,"lng":-84.4636292,"status":"visited","dates":["3/24","3/27"],"visitNote":"","tags":[],"rating":null,"reviews":null,"mapUrl":"https://www.google.com/maps/search/?api=1&query=2952%20Cobb%20Pkwy%2C%20Atlanta%2C%20GA%2030339","photos":[],"emoji":"📚","saved":false,"ord":8},{"id":"tj-maxx-buckhead","name":"T.J. Maxx — One Buckhead Loop","cat":"shop","catLabel":"잡화·백화점","area":"Buckhead","region":"atl","address":"1 Buckhead Loop NE, Atlanta, GA 30326","lat":33.8509842,"lng":-84.370721,"status":"visited","dates":["3/25","4/1","4/8","4/10"],"visitNote":"","tags":[],"rating":4.1,"reviews":867,"mapUrl":"https://maps.google.com/?cid=6083917519284085117","photos":["photos/tj-maxx-buckhead_1.jpg","photos/tj-maxx-buckhead_2.jpg","photos/tj-maxx-buckhead_3.jpg"],"emoji":"👕","saved":true,"ord":9},{"id":"cvs-northside","name":"CVS Pharmacy","cat":"etc","catLabel":"약국·편의","area":"Buckhead","region":"atl","address":"3401 Northside Pkwy NW, Atlanta, GA 30327","lat":33.8473071,"lng":-84.42789300000001,"status":"visited","dates":["3/27","4/5"],"visitNote":"","tags":[],"rating":2.9,"reviews":86,"mapUrl":"https://maps.google.com/?cid=12099356861714304255","photos":["photos/cvs-northside_1.jpg","photos/cvs-northside_2.jpg","photos/cvs-northside_3.jpg"],"emoji":"💊","saved":false,"ord":10},{"id":"tj-maxx-midtown","name":"T.J. Maxx — Midtown Place","cat":"shop","catLabel":"잡화·백화점","area":"Midtown","region":"atl","address":"650 Ponce De Leon Ave NE, Atlanta, GA 30308","lat":33.774664099999995,"lng":-84.3656919,"status":"visited","dates":["3/29"],"visitNote":"","tags":[],"rating":4.1,"reviews":1150,"mapUrl":"https://maps.google.com/?cid=13493354545839222253","photos":["photos/tj-maxx-midtown_1.jpg","photos/tj-maxx-midtown_2.jpg","photos/tj-maxx-midtown_3.jpg"],"emoji":"👕","saved":false,"ord":11},{"id":"emerald-peach-salon","name":"Emerald Peach Salon","cat":"shop","catLabel":"미용실","area":"Buckhead","region":"atl","address":"531 Pharr Rd NE, Atlanta, GA 30305","lat":33.8367968,"lng":-84.3707664,"status":"visited","dates":["4/1"],"visitNote":"","tags":[],"rating":4.8,"reviews":215,"mapUrl":"https://maps.google.com/?cid=11614203671310941603","photos":["photos/emerald-peach-salon_1.jpg","photos/emerald-peach-salon_2.jpg","photos/emerald-peach-salon_3.jpg"],"emoji":"💇","saved":false,"ord":12},{"id":"3475-piedmont","name":"3475 Piedmont Rd NE","cat":"etc","catLabel":"오피스 빌딩·배달지","area":"Buckhead","region":"atl","address":"3475 Piedmont Rd NE, Atlanta, GA 30305","lat":33.849950199999995,"lng":-84.37517729999999,"status":"visited","dates":["4/1"],"visitNote":"","tags":[],"rating":null,"reviews":null,"mapUrl":"https://maps.google.com/?cid=3761733886692098444","photos":[],"emoji":"🏢","saved":true,"ord":13},{"id":"apple-lenox","name":"Apple Store — Lenox Square","cat":"shop","catLabel":"전자기기","area":"Buckhead","region":"atl","address":"3393 Peachtree Rd NE, Atlanta, GA 30326","lat":33.847146099999996,"lng":-84.3629959,"status":"visited","dates":["4/2"],"visitNote":"","tags":[],"rating":3.7,"reviews":2529,"mapUrl":"https://maps.google.com/?cid=5747201139729983813","photos":["photos/apple-lenox_1.jpg","photos/apple-lenox_2.jpg","photos/apple-lenox_3.jpg"],"emoji":"📱","saved":false,"ord":14},{"id":"bloomingdales-outlet","name":"Bloomingdale's Outlet — Buckhead Station","cat":"shop","catLabel":"아울렛","area":"Buckhead","region":"atl","address":"3495 Buckhead Loop NE Suite 110A, Atlanta, GA 30326","lat":33.850744299999995,"lng":-84.3704695,"status":"visited","dates":["4/2","4/8"],"visitNote":"","tags":[],"rating":3.3,"reviews":52,"mapUrl":"https://maps.google.com/?cid=9461551689062299019","photos":["photos/bloomingdales-outlet_1.jpg","photos/bloomingdales-outlet_2.jpg","photos/bloomingdales-outlet_3.jpg"],"emoji":"👕","saved":false,"ord":15},{"id":"postcard-cabins-chattahoochee","name":"Postcard Cabins Chattahoochee","cat":"stay","catLabel":"캐빈","area":"Suches","region":"north","address":"286 Mossy Elm Ridge, Suches, GA 30572","lat":34.7198208,"lng":-84.0660645,"status":"visited","dates":["4/3 – 4/4"],"visitNote":"","tags":[],"rating":4.3,"reviews":228,"mapUrl":"https://maps.google.com/?cid=16592562327600702794","photos":["photos/postcard-cabins-chattahoochee_1.jpg","photos/postcard-cabins-chattahoochee_2.jpg","photos/postcard-cabins-chattahoochee_3.jpg"],"emoji":"🏨","saved":false,"ord":16},{"id":"suches-vacation-rentals","name":"Suches Vacation Rentals","cat":"stay","catLabel":"숙소 결제","area":"Suches","region":"north","address":"84 Catch A Trout Rd, Suches, GA 30572","lat":34.703142299999996,"lng":-84.0530955,"status":"visited","dates":["4/3","4/4"],"visitNote":"","tags":[],"rating":4.9,"reviews":378,"mapUrl":"https://maps.google.com/?cid=8996566657818663184","photos":["photos/suches-vacation-rentals_1.jpg","photos/suches-vacation-rentals_2.jpg","photos/suches-vacation-rentals_3.jpg"],"emoji":"🏨","saved":false,"ord":17},{"id":"reens-bratzeit","name":"Reens' Bratzeit & Biergarten","cat":"cafe","catLabel":"독일식당","area":"Dahlonega","region":"north","address":"77 Memorial Dr # A, Dahlonega, GA 30533","lat":34.533819300000005,"lng":-83.97852549999999,"status":"visited","dates":["4/4"],"visitNote":"","tags":[],"rating":4.7,"reviews":919,"mapUrl":"https://maps.google.com/?cid=16958367548813436322","photos":["photos/reens-bratzeit_1.jpg","photos/reens-bratzeit_2.jpg","photos/reens-bratzeit_3.jpg"],"emoji":"🍽️","saved":false,"ord":18},{"id":"dahlonega-social-coffee","name":"Dahlonega Social Coffee & Wine","cat":"cafe","catLabel":"카페·와인","area":"Dahlonega","region":"north","address":"16 N Park St, Dahlonega, GA 30533","lat":34.5330759,"lng":-83.9846803,"status":"visited","dates":["4/4"],"visitNote":"","tags":[],"rating":4.6,"reviews":205,"mapUrl":"https://maps.google.com/?cid=9320666333359982344","photos":["photos/dahlonega-social-coffee_1.jpg","photos/dahlonega-social-coffee_2.jpg","photos/dahlonega-social-coffee_3.jpg"],"emoji":"☕","saved":false,"ord":19},{"id":"polo-dawsonville","name":"Polo Ralph Lauren Factory Store (Dawsonville)","cat":"shop","catLabel":"아울렛","area":"Dawsonville","region":"north","address":"800 Highway 400 South, Dawsonville, GA 30534","lat":34.359154,"lng":-84.0463436,"status":"visited","dates":["4/4"],"visitNote":"","tags":[],"rating":4.3,"reviews":682,"mapUrl":"https://maps.google.com/?cid=10477561300371779702","photos":["photos/polo-dawsonville_1.jpg","photos/polo-dawsonville_2.jpg","photos/polo-dawsonville_3.jpg"],"emoji":"👕","saved":false,"ord":20},{"id":"the-humble-abode","name":"The Humble Abode","cat":"shop","catLabel":"소품","area":"Dahlonega","region":"north","address":"34 Public Square S, Dahlonega, GA 30533","lat":34.5323044,"lng":-83.9844215,"status":"visited","dates":["4/4"],"visitNote":"","tags":[],"rating":4.8,"reviews":16,"mapUrl":"https://maps.google.com/?cid=17611263934818460985","photos":["photos/the-humble-abode_1.jpg","photos/the-humble-abode_2.jpg","photos/the-humble-abode_3.jpg"],"emoji":"🛍️","saved":false,"ord":21},{"id":"black-bear-mercantile","name":"Black Bear Mercantile","cat":"shop","catLabel":"소품","area":"Dahlonega","region":"north","address":"10 S Chestatee St Ste D, Dahlonega, GA 30533","lat":34.532119,"lng":-83.98517319999999,"status":"visited","dates":["4/4"],"visitNote":"","tags":[],"rating":5,"reviews":8,"mapUrl":"https://maps.google.com/?cid=16838640729616267698","photos":["photos/black-bear-mercantile_1.jpg","photos/black-bear-mercantile_2.jpg","photos/black-bear-mercantile_3.jpg"],"emoji":"🛍️","saved":false,"ord":22},{"id":"crittercraft","name":"Crittercraft","cat":"shop","catLabel":"공예·소품","area":"Dahlonega","region":"north","address":null,"lat":null,"lng":null,"status":"visited","dates":["4/4"],"visitNote":"","tags":["주소 미확인"],"rating":null,"reviews":null,"mapUrl":"https://www.google.com/maps/search/?api=1&query=Crittercraft%2C%20Dahlonega%2C%20GA","photos":[],"emoji":"🛍️","saved":false,"ord":23},{"id":"macys-lenox","name":"Macy's — Lenox Square","cat":"shop","catLabel":"백화점","area":"Buckhead","region":"atl","address":"3393 Peachtree Rd NE Ste 8480, Atlanta, GA 30326","lat":33.8483726,"lng":-84.36241799999999,"status":"visited","dates":["4/7","4/8"],"visitNote":"","tags":[],"rating":4.3,"reviews":5589,"mapUrl":"https://maps.google.com/?cid=11539704838419890872","photos":["photos/macys-lenox_1.jpg","photos/macys-lenox_2.jpg","photos/macys-lenox_3.jpg"],"emoji":"👕","saved":false,"ord":24},{"id":"peach-coffee-roasters","name":"Peach Coffee Roasters","cat":"cafe","catLabel":"커피","area":"Buckhead","region":"atl","address":"3475 Piedmont Rd NE, Atlanta, GA 30305","lat":33.850606299999995,"lng":-84.3750687,"status":"visited","dates":["4/8","4/9","4/10"],"visitNote":"","tags":["지점 추정 · Prominence Tower"],"rating":4.6,"reviews":16,"mapUrl":"https://maps.google.com/?cid=12016925734941634243","photos":["photos/peach-coffee-roasters_1.jpg","photos/peach-coffee-roasters_2.jpg","photos/peach-coffee-roasters_3.jpg"],"emoji":"☕","saved":false,"ord":25},{"id":"c-ellets-steakhouse","name":"C. Ellet's Steakhouse","cat":"cafe","catLabel":"스테이크","area":"Cumberland","region":"atl","address":"2605 Circle 75 Pkwy Suite 400, Atlanta, GA 30339","lat":33.8893129,"lng":-84.46857120000001,"status":"cancelled","dates":["3/28"],"visitNote":"","tags":["예약 후 3/27 취소"],"rating":4.2,"reviews":1151,"mapUrl":"https://maps.google.com/?cid=1137292123914262570","photos":["photos/c-ellets-steakhouse_1.jpg","photos/c-ellets-steakhouse_2.jpg"],"emoji":"🍽️","saved":false,"ord":26},{"id":"houstons","name":"Houston's Restaurant","cat":"cafe","catLabel":"레스토랑","area":"Atlanta","region":"atl","address":null,"lat":null,"lng":null,"status":"weak","dates":["4/2"],"visitNote":"","tags":["약신호","지점 미확인"],"rating":null,"reviews":null,"mapUrl":"https://www.google.com/maps/search/?api=1&query=Houston%27s%20Restaurant%2C%20Atlanta%2C%20GA","photos":[],"emoji":"🍽️","saved":false,"ord":27},{"id":"the-chastain","name":"THE CHASTAIN","cat":"cafe","catLabel":"레스토랑","area":"Sandy Springs","region":"atl","address":"4320 Powers Ferry Rd NW, Atlanta, GA 30342","lat":33.8727778,"lng":-84.39638889999999,"status":"reserved","dates":["4/8 11:45"],"visitNote":"","tags":["예약만"],"rating":4.5,"reviews":842,"mapUrl":"https://maps.google.com/?cid=17175146260320376329","photos":["photos/the-chastain_1.jpg","photos/the-chastain_2.jpg"],"emoji":"🍽️","saved":false,"ord":28},{"id":"lenox-square","name":"Lenox Square","cat":"shop","catLabel":"쇼핑몰","area":"Buckhead","region":"atl","address":"3393 Peachtree Rd NE, Atlanta, GA 30326","lat":33.8482339,"lng":-84.3634094,"status":"saved","dates":["3/19","3/26","4/2","4/7","4/8"],"visitNote":"매장 방문 기록","tags":[],"rating":4.4,"reviews":20957,"mapUrl":"https://maps.google.com/?cid=1004265071320959420","photos":["photos/lenox-square_1.jpg","photos/lenox-square_2.jpg"],"emoji":"🏬","saved":true,"ord":29},{"id":"ponce-city-market","name":"Ponce City Market","cat":"shop","catLabel":"복합 쇼핑몰","area":"Old Fourth Ward","region":"atl","address":"675 Ponce De Leon Ave NE, Atlanta, GA 30308","lat":33.7719835,"lng":-84.36568249999999,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.6,"reviews":18050,"mapUrl":"https://maps.google.com/?cid=14460613837555701121","photos":["photos/ponce-city-market_1.jpg","photos/ponce-city-market_2.jpg"],"emoji":"🏬","saved":true,"ord":30},{"id":"yeppa-buckhead","name":"Yeppa & Co. — Buckhead","cat":"cafe","catLabel":"이탈리안","area":"Buckhead","region":"atl","address":"306 Buckhead Ave NE, Atlanta, GA 30305","lat":33.8383307,"lng":-84.37813709999999,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.8,"reviews":8121,"mapUrl":"https://maps.google.com/?cid=11709730602373136455","photos":["photos/yeppa-buckhead_1.jpg","photos/yeppa-buckhead_2.jpg"],"emoji":"🍽️","saved":true,"ord":31},{"id":"phipps-plaza","name":"Phipps Plaza","cat":"shop","catLabel":"쇼핑몰","area":"Buckhead","region":"atl","address":"3500 Peachtree Rd NE, Atlanta, GA 30326","lat":33.852544,"lng":-84.361986,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.5,"reviews":6160,"mapUrl":"https://maps.google.com/?cid=5365701152967767721","photos":["photos/phipps-plaza_1.jpg","photos/phipps-plaza_2.jpg"],"emoji":"🏬","saved":true,"ord":32},{"id":"hungry-af-downtown","name":"Hungry AF Downtown","cat":"cafe","catLabel":"음식점","area":"Downtown","region":"atl","address":"27 Piedmont Ave NE d1, Atlanta, GA 30303","lat":33.75530200000001,"lng":-84.38205300000001,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.7,"reviews":5758,"mapUrl":"https://maps.google.com/?cid=15258086801155751685","photos":["photos/hungry-af-downtown_1.jpg","photos/hungry-af-downtown_2.jpg"],"emoji":"🍽️","saved":true,"ord":33},{"id":"trader-joes","name":"Trader Joe's","cat":"grocery","catLabel":"식료품점","area":"Buckhead","region":"atl","address":"3183 Peachtree Rd, Atlanta, GA 30305","lat":33.8409526,"lng":-84.3749866,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.7,"reviews":2574,"mapUrl":"https://maps.google.com/?cid=11613470719510962353","photos":["photos/trader-joes_1.jpg","photos/trader-joes_2.jpg"],"emoji":"🛒","saved":true,"ord":34},{"id":"thumbs-up-diner","name":"Thumbs Up Diner","cat":"cafe","catLabel":"음식점","area":"Westside","region":"atl","address":"826 Marietta St NW, Atlanta, GA 30318","lat":33.7748306,"lng":-84.4066472,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.4,"reviews":2322,"mapUrl":"https://maps.google.com/?cid=12714442123335569947","photos":["photos/thumbs-up-diner_1.jpg","photos/thumbs-up-diner_2.jpg"],"emoji":"🍽️","saved":true,"ord":35},{"id":"publix-the-peach","name":"Publix Super Market at The Peach","cat":"grocery","catLabel":"슈퍼마켓","area":"Buckhead","region":"atl","address":"2900 Peachtree Rd NW, Atlanta, GA 30305","lat":33.8351082,"lng":-84.3838395,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.4,"reviews":1186,"mapUrl":"https://maps.google.com/?cid=18174865970854838495","photos":["photos/publix-the-peach_1.jpg","photos/publix-the-peach_2.jpg"],"emoji":"🛒","saved":true,"ord":36},{"id":"kroger","name":"Kroger","cat":"grocery","catLabel":"식료품점","area":"Brookhaven","region":"atl","address":"3871 Peachtree Rd NE, Brookhaven, GA 30319","lat":33.8563684,"lng":-84.344801,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.0,"reviews":776,"mapUrl":"https://maps.google.com/?cid=16124349519548085239","photos":["photos/kroger_1.jpg","photos/kroger_2.jpg"],"emoji":"🛒","saved":true,"ord":37},{"id":"dancing-goats-buckhead","name":"Dancing Goats (Buckhead)","cat":"cafe","catLabel":"커피숍","area":"Buckhead","region":"atl","address":"3167 Peachtree Rd, Atlanta, GA 30305","lat":33.8405807,"lng":-84.37580299999999,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.4,"reviews":459,"mapUrl":"https://maps.google.com/?cid=8470469892688996333","photos":["photos/dancing-goats-buckhead_1.jpg","photos/dancing-goats-buckhead_2.jpg"],"emoji":"☕","saved":true,"ord":38},{"id":"rosetta-bakery","name":"Rosetta Bakery","cat":"cafe","catLabel":"베이커리·카페","area":"Buckhead","region":"atl","address":"Two Buckhead Plaza, 3050 Peachtree Rd NW Suite A-120, Atlanta, GA 30305","lat":33.839348799999996,"lng":-84.38191119999999,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.5,"reviews":458,"mapUrl":"https://maps.google.com/?cid=16595931804760905131","photos":["photos/rosetta-bakery_1.jpg","photos/rosetta-bakery_2.jpg"],"emoji":"☕","saved":true,"ord":39},{"id":"petco-roswell","name":"Petco (Roswell Rd)","cat":"shop","catLabel":"반려동물","area":"Buckhead","region":"atl","address":"3756B Roswell Rd NE, Atlanta, GA 30342","lat":33.858025,"lng":-84.38276859999999,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.2,"reviews":422,"mapUrl":"https://maps.google.com/?cid=14587768935514990344","photos":["photos/petco-roswell_1.jpg","photos/petco-roswell_2.jpg"],"emoji":"🐾","saved":true,"ord":40},{"id":"necessary-purveyor","name":"Necessary Purveyor","cat":"cafe","catLabel":"음식점","area":"Inman Park","region":"atl","address":"639 Glen Iris Dr NE, Atlanta, GA 30308","lat":33.772430799999995,"lng":-84.3675124,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.3,"reviews":238,"mapUrl":"https://maps.google.com/?cid=13871099477178272621","photos":["photos/necessary-purveyor_1.jpg","photos/necessary-purveyor_2.jpg"],"emoji":"🍽️","saved":true,"ord":41},{"id":"harbor-coffee","name":"Harbor Coffee","cat":"cafe","catLabel":"커피숍","area":"Inman Park","region":"atl","address":"331 Elizabeth St NE Ste C, Atlanta, GA 30307","lat":33.763517,"lng":-84.3585298,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.7,"reviews":227,"mapUrl":"https://maps.google.com/?cid=12227078355275397045","photos":["photos/harbor-coffee_1.jpg","photos/harbor-coffee_2.jpg"],"emoji":"☕","saved":true,"ord":42},{"id":"petco-howell-mill","name":"Petco (Howell Mill)","cat":"shop","catLabel":"반려동물","area":"Westside","region":"atl","address":"2020 Howell Mill Rd NW Suite 3, Atlanta, GA 30318","lat":33.810432299999995,"lng":-84.4145341,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.4,"reviews":216,"mapUrl":"https://maps.google.com/?cid=6440843416616101717","photos":["photos/petco-howell-mill_1.jpg","photos/petco-howell-mill_2.jpg"],"emoji":"🐾","saved":true,"ord":43},{"id":"anthropologie-westside","name":"Anthropologie (Westside)","cat":"shop","catLabel":"의류·잡화","area":"Westside","region":"atl","address":"1207 Howell Mill Rd NW, Atlanta, GA 30318","lat":33.787582,"lng":-84.4113586,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.3,"reviews":134,"mapUrl":"https://maps.google.com/?cid=4479759912002504740","photos":["photos/anthropologie-westside_1.jpg","photos/anthropologie-westside_2.jpg"],"emoji":"👕","saved":true,"ord":44},{"id":"maeve-anthropologie","name":"Maeve by Anthropologie","cat":"shop","catLabel":"여성의류","area":"Buckhead","region":"atl","address":"3054 Bolling Way NE, Atlanta, GA 30305","lat":33.838425,"lng":-84.3800988,"status":"saved","dates":[],"visitNote":"","tags":[],"rating":4.9,"reviews":7,"mapUrl":"https://maps.google.com/?cid=15935911325190187138","photos":["photos/maeve-anthropologie_1.jpg","photos/maeve-anthropologie_2.jpg"],"emoji":"👕","saved":true,"ord":45}],"days":[{"date":"2026-02-22","lbl":"2월 22일","wd":"일","tag":"prep","ev":[{"t":"08:42","k":"prep","x":"Element Atlanta Buckhead 단체영업팀에 문의 메일 (자동 응답 수신)"}]},{"date":"2026-02-24","lbl":"2월 24일","wd":"화","tag":"prep","ev":[{"t":"00:31","k":"stay","x":"Element Atlanta Buckhead 1차 예약 확약 — 2/28 15:00 체크인 ~ 4/1 12:00 체크아웃, 32박","p":"element-atlanta-buckhead","s":"디럭스 · 조식·Wi-Fi 포함 · 주차 가능"}]},{"date":"2026-02-25","lbl":"2월 25일","wd":"수","tag":"prep","ev":[{"t":"","k":"flight","x":"항공권 발권 — 인천 → 애틀랜타 (2/28)","s":"귀국편은 3/30에 4/11로 변경"},{"t":"02:51","k":"stay","x":"Element Atlanta Buckhead 'Upgrade your stay' 체크인 안내","p":"element-atlanta-buckhead"}]},{"date":"2026-02-27","lbl":"2월 27일","wd":"금","tag":"prep","ev":[{"t":"","k":"flight","x":"델타 항공 체크인 안내 — 2/28 인천 → 애틀랜타"},{"t":"","k":"flight","x":"대한항공 웹·모바일 체크인 안내"},{"t":"22:30","k":"stay","x":"Element 체크인 안내 (모바일 키)","p":"element-atlanta-buckhead"}]},{"date":"2026-02-28","lbl":"2월 28일","wd":"토","tag":"","ev":[{"t":"","k":"flight","x":"인천 → 애틀랜타 도착","p":"atl-airport"},{"t":"18:09→19:13","k":"move","x":"UberX: ATL 국제선 터미널 → Element Atlanta Buckhead · 18.63마일, 1시간 3분"},{"t":"20:05→20:11","k":"move","x":"Uber(Way & Save): Element → Whole Foods Market · 1.79마일"},{"t":"20:11","k":"cafe","x":"Whole Foods Market (Buckhead) 방문","p":"whole-foods-buckhead"},{"t":"21:57→22:06","k":"move","x":"Uber(Way & Save): Whole Foods → Element · 2.16마일"}]},{"date":"2026-03-01","lbl":"3월 1일","wd":"일","tag":"","ev":[{"t":"17:22→18:03","k":"move","x":"UberX(Waymo): 373 18th St NW → Element · 10.54마일, 41분"},{"t":"18:51→19:01","k":"delivery","x":"Uber Eats — Shake Shack (Buckhead) 배달","p":"shake-shack-buckhead"}]},{"date":"2026-03-02","lbl":"3월 2일","wd":"월","tag":"","ev":[{"t":"~22:26","k":"online","x":"Amazon Fresh 주문 → 곧 취소"}]},{"date":"2026-03-05","lbl":"3월 5일","wd":"목","tag":"","ev":[{"t":"12:58","k":"online","x":"Amazon 배달 (호텔 메일룸) — 어댑터 등"}]},{"date":"2026-03-08","lbl":"3월 8일","wd":"일","tag":"","ev":[{"t":"00:01","k":"other","x":"교통 위반 딱지 결제 알림"}]},{"date":"2026-03-14","lbl":"3월 14일","wd":"토","tag":"","ev":[{"t":"19:59","k":"shop","x":"Nike Factory Store — Dawsonville 구매","p":"nike-dawsonville"}]},{"date":"2026-03-16","lbl":"3월 16일","wd":"월","tag":"","ev":[{"t":"22:43","k":"shop","x":"Anthropologie Lenox 온라인 주문 (매장 픽업)","p":"anthropologie-lenox"}]},{"date":"2026-03-18","lbl":"3월 18일","wd":"수","tag":"","ev":[{"t":"11:22","k":"shop","x":"Anthropologie Lenox 픽업 준비 완료","p":"anthropologie-lenox"}]},{"date":"2026-03-19","lbl":"3월 19일","wd":"목","tag":"","ev":[{"t":"19:51","k":"shop","x":"Anthropologie Lenox 픽업 완료 (1차)","p":"anthropologie-lenox"}]},{"date":"2026-03-22","lbl":"3월 22일","wd":"일","tag":"","ev":[{"t":"14:28","k":"shop","x":"Polo Ralph Lauren Factory Store — Woodstock 구매","p":"polo-woodstock"}]},{"date":"2026-03-24","lbl":"3월 24일","wd":"화","tag":"","ev":[{"t":"20:53","k":"shop","x":"Barnes & Noble #2794 구매","p":"bn-2794"},{"t":"23:22","k":"reserve","x":"OpenTable 예약 — C. Ellet's Steakhouse (3/28 18:00, 3인)","p":"c-ellets-steakhouse"}]},{"date":"2026-03-25","lbl":"3월 25일","wd":"수","tag":"","ev":[{"t":"11:57","k":"shop","x":"T.J. Maxx — One Buckhead Loop 구매","p":"tj-maxx-buckhead"}]},{"date":"2026-03-26","lbl":"3월 26일","wd":"목","tag":"","ev":[{"t":"09:37","k":"shop","x":"Anthropologie Lenox 픽업 준비 완료 (2차)","p":"anthropologie-lenox"},{"t":"18:56","k":"shop","x":"Anthropologie Lenox 픽업 완료 (2차)","p":"anthropologie-lenox"}]},{"date":"2026-03-27","lbl":"3월 27일","wd":"금","tag":"","ev":[{"t":"19:55","k":"reserve","x":"C. Ellet's Steakhouse 예약 취소 (방문 안 함)","p":"c-ellets-steakhouse"},{"t":"20:49","k":"shop","x":"Barnes & Noble #2794 구매 (2차)","p":"bn-2794"},{"t":"21:40","k":"shop","x":"CVS Pharmacy — 3401 Northside Pkwy 방문","p":"cvs-northside"}]},{"date":"2026-03-29","lbl":"3월 29일","wd":"일","tag":"","ev":[{"t":"20:33","k":"shop","x":"T.J. Maxx — Midtown Place 구매","p":"tj-maxx-midtown"}]},{"date":"2026-03-30","lbl":"3월 30일","wd":"월","tag":"","ev":[{"t":"06:39","k":"flight","x":"항공사 회신 — 귀국편 연기 문의 (예약 확인 필요)"},{"t":"22:38","k":"flight","x":"항공권 변경 완료 — 귀국편 4/11 애틀랜타 → 인천 (4/12 인천 도착)","s":"원래 4/1 애틀랜타 → 인천"}]},{"date":"2026-04-01","lbl":"4월 1일","wd":"수","tag":"","ev":[{"t":"12:00","k":"stay","x":"Element Atlanta Buckhead 1차 체크아웃 (32박)","p":"element-atlanta-buckhead"},{"t":"12:26","k":"stay","x":"Element Atlanta Buckhead 2차 예약 확약 — 4/1 15:00 ~ 4/11 12:00, 10박","p":"element-atlanta-buckhead"},{"t":"13:06","k":"shop","x":"T.J. Maxx — One Buckhead Loop 구매 (2차)","p":"tj-maxx-buckhead"},{"t":"14:23→14:39","k":"delivery","x":"Uber Eats — Shake Shack (Buckhead) 배달 (3475 Piedmont Rd NE)","p":"shake-shack-buckhead"},{"t":"19:09","k":"beauty","x":"Emerald Peach Salon — 헤어컷","p":"emerald-peach-salon"}]},{"date":"2026-04-02","lbl":"4월 2일","wd":"목","tag":"","ev":[{"t":"01:54","k":"shop","x":"Macy's — Lenox Square 온라인 주문 (매장 픽업)","p":"macys-lenox"},{"t":"12:19","k":"shop","x":"Apple Store — Lenox Square 구매","p":"apple-lenox"},{"t":"12:45","k":"shop","x":"Apple Store — Lenox Square 구매 (2차)","p":"apple-lenox"},{"t":"15:45","k":"weak","x":"Yelp 'Houston's Restaurant' 리뷰 요청 (방문 추정)","p":"houstons"},{"t":"20:23","k":"shop","x":"AppleCare+ 등록 영수증 (Lenox Square)","p":"apple-lenox"},{"t":"21:02","k":"shop","x":"Bloomingdale's Outlet — Buckhead Station 구매","p":"bloomingdales-outlet"}]},{"date":"2026-04-03","lbl":"4월 3일","wd":"금","tag":"","ev":[{"t":"00:02","k":"shop","x":"Macy's Lenox Square 주문 (2차)","p":"macys-lenox"},{"t":"13:02","k":"stay","x":"Postcard Cabins Chattahoochee 예약 확약 — 4/3 16:00 체크인 ~ 4/4 11:00 체크아웃, 1박","p":"postcard-cabins-chattahoochee"},{"t":"14:36","k":"stay","x":"Suches Vacation Rentals 결제 (현장)","p":"suches-vacation-rentals"},{"t":"16:48","k":"shop","x":"Macy's Lenox Square 픽업 준비 완료","p":"macys-lenox"}]},{"date":"2026-04-04","lbl":"4월 4일","wd":"토","tag":"","ev":[{"t":"11:00","k":"stay","x":"Postcard Cabins Chattahoochee 체크아웃","p":"postcard-cabins-chattahoochee"},{"t":"11:29","k":"stay","x":"Suches Vacation Rentals 결제 (2차)","p":"suches-vacation-rentals"},{"t":"12:08","k":"shop","x":"The Humble Abode 구매","p":"the-humble-abode"},{"t":"14:05","k":"eat","x":"Reens' Bratzeit & Biergarten 식사","p":"reens-bratzeit"},{"t":"14:31·14:37","k":"shop","x":"Black Bear Mercantile 구매 2건","p":"black-bear-mercantile"},{"t":"15:11","k":"cafe","x":"Dahlonega Social Coffee & Wine","p":"dahlonega-social-coffee"},{"t":"16:40","k":"shop","x":"Crittercraft 구매","p":"crittercraft"},{"t":"19:14","k":"shop","x":"Polo Ralph Lauren Factory Store — Dawsonville 구매","p":"polo-dawsonville"}]},{"date":"2026-04-05","lbl":"4월 5일","wd":"일","tag":"","ev":[{"t":"16:25~17:34","k":"online","x":"Michael Kors 온라인 주문 4건 (호텔 배송)"},{"t":"21:05","k":"shop","x":"CVS Pharmacy 매장 구매","p":"cvs-northside"},{"t":"23:18","k":"online","x":"MLB Shop 온라인 주문 — 애틀랜타 브레이브스 스웨트셔츠 (호텔 배송)"}]},{"date":"2026-04-06","lbl":"4월 6일","wd":"월","tag":"","ev":[{"t":"18:08","k":"shop","x":"Bloomingdale's Outlet 구매 설문 (4/2 방문 기록)","p":"bloomingdales-outlet"}]},{"date":"2026-04-07","lbl":"4월 7일","wd":"화","tag":"","ev":[{"t":"12:59","k":"reserve","x":"OpenTable 예약 — THE CHASTAIN, 4/8 11:45, 3인 (Old Oak Terrace 야외석)","p":"the-chastain"},{"t":"19:35","k":"shop","x":"Macy's Lenox Square 주문 픽업 완료","p":"macys-lenox"}]},{"date":"2026-04-08","lbl":"4월 8일","wd":"수","tag":"","ev":[{"t":"08:54","k":"cafe","x":"Peach Coffee Roasters 커피","p":"peach-coffee-roasters","s":"Prominence Tower 지점 추정"},{"t":"11:45","k":"eat","x":"THE CHASTAIN 점심 (예약 3인)","p":"the-chastain"},{"t":"19:01","k":"shop","x":"Macy's — Lenox Square MAC 구매","p":"macys-lenox"},{"t":"20:52·20:54","k":"shop","x":"T.J. Maxx — One Buckhead Loop 반품 1건 + 구매 1건","p":"tj-maxx-buckhead"},{"t":"20:56","k":"shop","x":"Bloomingdale's — Buckhead Station 반품","p":"bloomingdales-outlet"}]},{"date":"2026-04-09","lbl":"4월 9일","wd":"목","tag":"","ev":[{"t":"12:58","k":"cafe","x":"Peach Coffee Roasters 커피","p":"peach-coffee-roasters"}]},{"date":"2026-04-10","lbl":"4월 10일","wd":"금","tag":"","ev":[{"t":"","k":"flight","x":"델타 체크인 안내 — 4/11 애틀랜타 → 인천"},{"t":"09:59","k":"cafe","x":"Peach Coffee Roasters 커피","p":"peach-coffee-roasters"},{"t":"","k":"flight","x":"대한항공 웹·모바일 체크인 안내"},{"t":"13:51","k":"cafe","x":"Peach Coffee Roasters 커피 (2차)","p":"peach-coffee-roasters"},{"t":"20:18","k":"shop","x":"T.J. Maxx — One Buckhead Loop 구매","p":"tj-maxx-buckhead"}]},{"date":"2026-04-11","lbl":"4월 11일","wd":"토","tag":"","ev":[{"t":"06:42→07:19","k":"move","x":"UberXL: Element → ATL 국제선 터미널 · 26.32마일, 36분"},{"t":"","k":"flight","x":"애틀랜타 → 인천 출발 (4/12 인천 도착)","p":"atl-airport"},{"t":"12:00","k":"stay","x":"Element Atlanta Buckhead 체크아웃 (10박)","p":"element-atlanta-buckhead"}]},{"date":"2026-04-12","lbl":"4월 12일","wd":"일","tag":"","ev":[{"t":"","k":"flight","x":"인천 도착 — 애틀랜타 체류 종료"}]},{"date":"2026-04-17","lbl":"4월 17일","wd":"금","tag":"after","ev":[{"t":"14:54","k":"shop","x":"Polo Factory Store — Woodstock 'Send Sale' 교환 (원격 처리) — 방문 아님","p":"polo-woodstock"}]},{"date":"2026-04-22","lbl":"4월 22일","wd":"수","tag":"after","ev":[{"t":"02:30","k":"stay","x":"Element Atlanta Buckhead eFolio 수신","p":"element-atlanta-buckhead"}]},{"date":"2026-04-25~05-01","lbl":"4월 25일 ~ 5월 1일","wd":"","tag":"after","ev":[{"t":"","k":"stay","x":"Marriott Bonvoy 포인트 누락 문의 → 5/1 적립 완료 회신","p":"element-atlanta-buckhead"}]}]}</script>
+<script src="leaflet.js?v=20261230a"></script>
+<script>
+(function(){
+'use strict';
+var DATA = JSON.parse(document.getElementById('ATL_DATA').textContent);
+var CARDS = DATA.cards, DAYS = DATA.days;
+var BY = {}; CARDS.forEach(function(c){ BY[c.id] = c; });
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+var esc = function(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); };
+var KICON = {flight:'✈️', stay:'🏨', move:'🚗', delivery:'🛵', eat:'🍽️', cafe:'☕', shop:'🛍️', online:'📦', beauty:'💇', prep:'📝', reserve:'📅', weak:'💭', other:'📌'};
+
+var S = { tab:'map', mapFilter:'all', tlChip:'all', tlQ:'', lsCat:'all', lsReg:'all', lsQ:'', sel:null };
+
+/* ── 저장소: 메모 · 글자 크기 · 테마 ── */
+var MEMO_KEY = 'atlanta_memo_v1', FS_KEY = 'atlanta_font', TH_KEY = 'atlanta_theme';
+var MEMO = {};
+try { MEMO = JSON.parse(localStorage.getItem(MEMO_KEY) || '{}') || {}; } catch(e) { MEMO = {}; }
+function memoOf(id){ return MEMO[id] || ''; }
+function setMemo(id, v){
+  v = String(v == null ? '' : v).replace(/[\r\n]+/g, ' ').slice(0, 140);
+  if (v.trim()) MEMO[id] = v; else delete MEMO[id];
+  try { localStorage.setItem(MEMO_KEY, JSON.stringify(MEMO)); } catch(e) {}
+}
+
+var FS = [1, 1.3, 1.45], fsIdx = 0;
+try { var fv = parseFloat(localStorage.getItem(FS_KEY)); var fi = FS.indexOf(fv); if (fi >= 0) fsIdx = fi; } catch(e) {}
+function applyFont(){
+  var v = FS[fsIdx];
+  document.documentElement.style.setProperty('--fs', String(v));
+  var el = $('#fsPct'); if (el) el.textContent = Math.round(v * 100) + '%';
+}
+$('#fsBtn').addEventListener('click', function(){
+  fsIdx = (fsIdx + 1) % FS.length;
+  try { localStorage.setItem(FS_KEY, String(FS[fsIdx])); } catch(e) {}
+  applyFont();
+  setTimeout(function(){ if (map) { try { map.invalidateSize(); } catch(e) {} } }, 90);
+});
+
+var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"/></svg>';
+var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.6 8.6 0 1 1 9.4 4a6.9 6.9 0 0 0 10.6 10.6z"/></svg>';
+function isDark(){ return document.documentElement.getAttribute('data-theme') === 'dark'; }
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', t === 'dark' ? '#0F1115' : '#FAF6F8');
+  var b = $('#thBtn'); if (b) b.innerHTML = t === 'dark' ? SUN : MOON;
+  if (map) setTiles();
+}
+$('#thBtn').addEventListener('click', function(){
+  var t = isDark() ? 'light' : 'dark';
+  try { localStorage.setItem(TH_KEY, t); } catch(e) {}
+  applyTheme(t);
+});
+
+var toastT = null;
+function toast(msg){
+  var t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('on'); }, 1700);
+}
+
+/* ── 지도 ── */
+var map = null, tiles = [], markerLayer = null, pinT = null;
+var ATL_BB = null, NORTH_BB = null;
+function computeBounds(){
+  var a = [], n = [];
+  CARDS.forEach(function(c){ if (c.lat == null) return; (c.region === 'north' ? n : a).push([c.lat, c.lng]); });
+  ATL_BB = L.latLngBounds(a); NORTH_BB = L.latLngBounds(n);
+}
+function setTiles(){
+  if (!map) return;
+  tiles.forEach(function(t){ try { map.removeLayer(t); } catch(e) {} });
+  tiles = [];
+  var dark = isDark();
+  var root = 'https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+  var base = root + (dark ? 'World_Dark_Gray_Base' : 'World_Light_Gray_Base') + '/MapServer/tile/{z}/{y}/{x}';
+  var ref  = root + (dark ? 'World_Dark_Gray_Reference' : 'World_Light_Gray_Reference') + '/MapServer/tile/{z}/{y}/{x}';
+  [base, ref].forEach(function(u){
+    var ly = L.tileLayer(u, { maxZoom: 18, keepBuffer: 3 });
+    ly.addTo(map); tiles.push(ly);
+  });
+}
+function initMap(){
+  if (map) return;
+  computeBounds();
+  map = L.map('map', { zoomControl: false, attributionControl: false, minZoom: 4, maxZoom: 18, zoomSnap: 0.5 });
+  setTiles();
+  map.fitBounds(ATL_BB, { padding: [24, 24], animate: false });
+  map.on('zoomend moveend', schedulePins);
+  map.on('click', function(){ hidePick(); });
+  map.whenReady(function(){ renderPins(); });
+  setTimeout(function(){ try { map.invalidateSize(); renderPins(); } catch(e) {} }, 80);
+}
+function schedulePins(){ clearTimeout(pinT); pinT = setTimeout(renderPins, 40); }
+
+function kindVisible(c){
+  if (S.mapFilter === 'visited') return c.status === 'visited';
+  if (S.mapFilter === 'saved') return !!c.saved;
+  return true;
+}
+function pinSize(c){ return c.status === 'visited' ? 26 : (c.status === 'cancelled' ? 18 : 20); }
+
+function renderPins(){
+  if (!map) return;
+  if (markerLayer) { try { map.removeLayer(markerLayer); } catch(e) {} markerLayer = null; }
+  markerLayer = L.layerGroup().addTo(map);
+  var pts = CARDS.filter(function(c){ return c.lat != null && kindVisible(c); });
+  var z = map.getZoom(), G = 42, clusters = [];
+  pts.forEach(function(c){
+    var xy = map.project([c.lat, c.lng], z), best = null, bd = 1e9;
+    for (var i = 0; i < clusters.length; i++) {
+      var d = Math.hypot(clusters[i].px - xy.x, clusters[i].py - xy.y);
+      if (d < bd) { bd = d; best = clusters[i]; }
+    }
+    if (best && bd <= G) {
+      best.pts.push(c); best.n++;
+      best.px = best.px + (xy.x - best.px) / best.n;
+      best.py = best.py + (xy.y - best.py) / best.n;
+    } else {
+      clusters.push({ px: xy.x, py: xy.y, n: 1, pts: [c] });
+    }
+  });
+  clusters.forEach(function(b){
+    if (b.n === 1) { addPin(b.pts[0]); return; }
+    var cen = map.unproject(L.point(b.px, b.py), z);
+    var allSaved = b.pts.every(function(p){ return p.status === 'saved'; });
+    var sz = b.n >= 20 ? 46 : (b.n >= 8 ? 40 : 34);
+    var ic = L.divIcon({ className:'pinwrap',
+      html:'<button type="button" class="cl' + (allSaved ? ' sv' : '') + '" style="width:' + sz + 'px;height:' + sz + 'px;font-size:' + (sz >= 40 ? 13.5 : 12.5) + 'px" aria-label="' + b.n + '곳 · 눌러서 보기">' + b.n + '</button>',
+      iconSize:[sz, sz], iconAnchor:[sz/2, sz/2] });
+    var mk = L.marker(cen, { icon: ic, zIndexOffset: 100 }).addTo(markerLayer);
+    mk.on('click', function(ev){ if (ev && L.DomEvent) L.DomEvent.stopPropagation(ev); onCluster(b.pts); });
+  });
+}
+function addPin(c){
+  var sz = pinSize(c), sel = S.sel === c.id;
+  var ic = L.divIcon({ className:'pinwrap',
+    html:'<button type="button" class="pin st-' + c.status + (sel ? ' on' : '') + '" aria-label="' + esc(c.name) + '"></button>',
+    iconSize:[sz, sz], iconAnchor:[sz/2, sz/2] });
+  var mk = L.marker([c.lat, c.lng], { icon: ic, zIndexOffset: sel ? 500 : (c.status === 'visited' ? 300 : 200) }).addTo(markerLayer);
+  mk.on('click', function(ev){ if (ev && L.DomEvent) L.DomEvent.stopPropagation(ev); showPick(c.id); });
+}
+function onCluster(pts){
+  var z = map.getZoom(), z2 = Math.min(18, z + 2);
+  var minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+  pts.forEach(function(p){ var q = map.project([p.lat, p.lng], z2); if (q.x < minx) minx = q.x; if (q.x > maxx) maxx = q.x; if (q.y < miny) miny = q.y; if (q.y > maxy) maxy = q.y; });
+  if (z >= 16.5 || (maxx - minx < 26 && maxy - miny < 26)) { openPicker(pts); return; }
+  map.fitBounds(L.latLngBounds(pts.map(function(p){ return [p.lat, p.lng]; })), { padding:[60, 60], maxZoom: Math.min(17, z + 2) });
+}
+function pickMeta(c){
+  var bits = [c.catLabel];
+  if (c.status === 'visited' && c.dates.length) bits.push(c.dates.slice(0, 4).join(' · '));
+  else if (c.status === 'saved') bits.push('저장');
+  else if (c.tags && c.tags.length) bits.push(c.tags[0]);
+  if (c.rating) bits.push('★ ' + Number(c.rating).toFixed(1));
+  return bits.filter(Boolean).join(' · ');
+}
+function showPick(id){
+  var c = BY[id]; if (!c) return;
+  S.sel = id; renderPins();
+  var ph = c.photos && c.photos[0];
+  var el = $('#mpick');
+  el.innerHTML = '<button type="button" class="mp-main" data-open="' + c.id + '">' +
+      '<span class="mp-th">' + (ph ? '<img src="' + ph + '" alt="" loading="lazy">' : '<span aria-hidden="true">' + c.emoji + '</span>') + '</span>' +
+      '<span class="mp-bd"><b>' + esc(c.name) + '</b><span>' + esc(pickMeta(c)) + '</span></span>' +
+    '</button>' +
+    '<button type="button" class="mp-x" id="mpX" aria-label="닫기">✕</button>';
+  el.hidden = false;
+  var x = $('#mpX'); if (x) x.addEventListener('click', function(e){ e.stopPropagation(); hidePick(); });
+}
+function hidePick(){
+  var el = $('#mpick'); if (el) { el.hidden = true; el.innerHTML = ''; }
+  if (S.sel) { S.sel = null; renderPins(); }
+}
+
+/* ── 상세 시트 ── */
+var sheetId = null;
+function openSheet(id){
+  var c = BY[id]; if (!c) return;
+  sheetId = id;
+  var ph = c.photos || [];
+  var h = '';
+  if (ph.length) {
+    h += '<div class="galwrap"><div class="gal" id="gal">' + ph.map(function(p, i){
+      return '<div class="gi"><img src="' + p + '" alt="' + esc(c.name) + '" draggable="false"' + (i ? ' loading="lazy"' : '') + '></div>';
+    }).join('') + '</div>' +
+      (ph.length > 1 ? '<span class="gal-n" id="galN">1/' + ph.length + '</span><div class="gal-dots" id="galD">' + ph.map(function(_, i){ return '<i' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' : '') +
+      '</div>';
+  } else {
+    h += '<div class="hero" aria-hidden="true">' + c.emoji + '</div>';
+  }
+  h += '<div class="sh-in">';
+  h += '<h2 class="sh-title">' + esc(c.name) + '</h2>';
+  h += '<div class="sh-meta">' + esc([c.catLabel, c.area].filter(Boolean).join(' · ')) + '</div>';
+  var tags = [];
+  if (c.saved) tags.push('<span class="tag sv">구글 저장</span>');
+  (c.tags || []).forEach(function(t){ tags.push('<span class="tag">' + esc(t) + '</span>'); });
+  if (tags.length) h += '<div class="sh-tags">' + tags.join('') + '</div>';
+  if (c.dates && c.dates.length) {
+    var dlbl = c.status === 'saved' ? '방문 기록' : (c.status === 'reserved' ? '예약' : (c.status === 'cancelled' ? '취소' : (c.status === 'weak' ? '추정' : '방문')));
+    h += '<div class="sh-dates"><span class="lbl">' + dlbl + '</span>' +
+      c.dates.map(function(d){ return '<span class="dchip' + (c.status === 'saved' ? ' sv' : '') + '">' + esc(d) + '</span>'; }).join('') +
+      (c.visitNote ? '<span class="lbl" style="font-weight:600">' + esc(c.visitNote) + '</span>' : '') + '</div>';
+  }
+  if (c.rating) h += '<div class="sh-rate"><b>★ ' + Number(c.rating).toFixed(1) + '</b>' + (c.reviews ? ' (' + Number(c.reviews).toLocaleString('en-US') + ')' : '') + '</div>';
+  if (c.address) h += '<div class="sh-addr">' + esc(c.address) + '</div>';
+  h += '<input class="memo" id="memoIn" type="text" maxlength="140" placeholder="한 줄 메모 (나만 보기)" autocomplete="off" enterkeyhint="done" value="' + esc(memoOf(id)) + '">';
+  h += '<div class="sh-acts"><a class="btn pri" href="' + esc(c.mapUrl) + '" target="_blank" rel="noopener noreferrer"><span class="gico" aria-hidden="true">G</span>구글 지도 ↗</a>' +
+       '<button type="button" class="btn sec" id="shShare">↗ 공유</button></div>';
+  h += '</div>';
+  var body = $('#shbody'); body.innerHTML = h; body.scrollTop = 0;
+
+  var gal = document.getElementById('gal');
+  if (gal && ph.length > 1) {
+    var raf = null;
+    gal.addEventListener('scroll', function(){
+      if (raf) return;
+      raf = requestAnimationFrame(function(){
+        raf = null;
+        var i = Math.max(0, Math.min(ph.length - 1, Math.round(gal.scrollLeft / Math.max(1, gal.clientWidth))));
+        var n = document.getElementById('galN'); if (n) n.textContent = (i + 1) + '/' + ph.length;
+        var dots = document.getElementById('galD');
+        if (dots) Array.prototype.forEach.call(dots.children, function(d, k){ d.classList.toggle('on', k === i); });
+      });
+    }, { passive: true });
+  }
+  var mi = document.getElementById('memoIn');
+  if (mi) mi.addEventListener('input', function(){ setMemo(id, mi.value); });
+  var sh = document.getElementById('shShare');
+  if (sh) sh.addEventListener('click', function(){ shareCard(c); });
+  $('#bd').classList.add('on'); $('#sheet').classList.add('on');
+}
+function openPicker(pts){
+  var h = '<div class="pk"><div class="pk-h">겹친 핀 ' + pts.length + '곳</div>' + pts.map(function(c){
+    var ph = c.photos && c.photos[0];
+    return '<button type="button" class="lc pk-row" data-id="' + c.id + '">' +
+      '<span class="lc-th">' + (ph ? '<img src="' + ph + '" alt="" loading="lazy">' : '<span aria-hidden="true">' + c.emoji + '</span>') + '</span>' +
+      '<span class="lc-bd"><b class="lc-nm">' + esc(c.name) + '</b><span class="lc-meta">' + esc([c.catLabel, c.area].filter(Boolean).join(' · ')) + '</span></span>' +
+      '<span class="lc-ch" aria-hidden="true">›</span></button>';
+  }).join('') + '</div>';
+  var body = $('#shbody'); body.innerHTML = h; body.scrollTop = 0;
+  $('#bd').classList.add('on'); $('#sheet').classList.add('on');
+}
+function closeSheet(){
+  $('#bd').classList.remove('on'); $('#sheet').classList.remove('on'); sheetId = null;
+  if (S.tab === 'ls') {
+    var sc = $('#lsList'), st = sc.scrollTop;
+    renderList(); sc.scrollTop = st;
+  }
+}
+function shareCard(c){
+  var url = c.mapUrl || location.href;
+  var text = c.name + ' — 애틀랜타 추억 지도\n' + url;
+  function copy(){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ toast('복사했어요'); }, function(){ toast(text); });
+    } else { toast(text); }
+  }
+  if (navigator.share) {
+    navigator.share({ title: c.name, text: text }).catch(function(e){ if (e && e.name === 'AbortError') return; copy(); });
+  } else copy();
+}
+$('#bd').addEventListener('click', closeSheet);
+$('#shx').addEventListener('click', closeSheet);
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') { closeSheet(); hidePick(); }
+});
+
+/* ── 타임라인 ── */
+function evMatch(e){
+  var c = S.tlChip;
+  if (c === 'uber') return e.k === 'move' || e.k === 'delivery';
+  if (c === 'shop') return e.k === 'shop' || e.k === 'beauty';
+  return true;
+}
+function renderTimeline(){
+  var q = S.tlQ.trim().toLowerCase();
+  var out = '';
+  DAYS.forEach(function(d){
+    if (S.tlChip === 'dal' && !(d.date === '2026-04-03' || d.date === '2026-04-04')) return;
+    var evs = d.ev.filter(evMatch);
+    if (q) {
+      evs = evs.filter(function(e){
+        var c = e.p ? BY[e.p] : null;
+        var hay = (e.x + ' ' + (e.s || '') + ' ' + d.lbl + ' ' + d.wd + ' ' + (c ? (c.name + ' ' + c.catLabel + ' ' + (c.area || '') + ' ' + (c.address || '')) : '')).toLowerCase();
+        return hay.indexOf(q) >= 0;
+      });
+    }
+    if (!evs.length) return;
+    var h = '<div class="day"><div class="dh"><b>' + esc(d.lbl) + '</b>' + (d.wd ? '<span class="dw">' + d.wd + '</span>' : '') +
+      (d.tag ? '<em class="dtag">' + (d.tag === 'prep' ? '준비' : '귀국 후') + '</em>' : '') + '</div>';
+    evs.forEach(function(e){
+      var ic = KICON[e.k] || '📌';
+      var inner = '<span class="ev-ic" aria-hidden="true">' + ic + '</span>' +
+        '<span class="ev-tm dm">' + esc(e.t || '') + '</span>' +
+        '<span class="ev-tt">' + esc(e.x) + (e.s ? '<i>' + esc(e.s) + '</i>' : '') + '</span>';
+      if (e.p) h += '<button type="button" class="ev tap" data-pid="' + e.p + '">' + inner + '<span class="ev-ch" aria-hidden="true">›</span></button>';
+      else h += '<div class="ev">' + inner + '</div>';
+    });
+    h += '</div>';
+    out += h;
+  });
+  $('#tlList').innerHTML = out || '<div class="empty">검색 결과가 없어요</div>';
+}
+function setChip(group, btn){ $$('#' + group + ' .chip').forEach(function(b){ b.classList.toggle('on', b === btn); }); }
+$('#tlChips').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.chip') : null; if (!b) return;
+  S.tlChip = b.getAttribute('data-c'); setChip('tlChips', b); renderTimeline();
+});
+$('#tlQ').addEventListener('input', function(){ S.tlQ = this.value; renderTimeline(); });
+
+/* ── 목록 ── */
+function listDateLine(c){
+  if (c.dates && c.dates.length) {
+    var pre = c.status === 'saved' ? '방문 기록 ' : (c.status === 'reserved' ? '예약 ' : (c.status === 'cancelled' ? '취소 ' : '방문 '));
+    return pre + c.dates.join(' · ');
+  }
+  if (c.status === 'saved') return '구글 저장';
+  if (c.status === 'weak') return '약신호';
+  return '';
+}
+function renderList(){
+  var q = S.lsQ.trim().toLowerCase();
+  var list = CARDS.filter(function(c){
+    if (S.lsCat !== 'all' && c.cat !== S.lsCat) return false;
+    if (S.lsReg !== 'all' && c.region !== S.lsReg) return false;
+    if (q) {
+      var hay = (c.name + ' ' + c.catLabel + ' ' + (c.area || '') + ' ' + (c.address || '') + ' ' + (c.tags || []).join(' ')).toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  }).sort(function(a, b){ return a.ord - b.ord; });
+  var out = list.map(function(c){
+    var ph = c.photos && c.photos[0], mem = memoOf(c.id);
+    return '<button type="button" class="lc" data-id="' + c.id + '">' +
+      '<span class="lc-th">' + (ph ? '<img src="' + ph + '" alt="" loading="lazy" decoding="async">' : '<span aria-hidden="true">' + c.emoji + '</span>') + '</span>' +
+      '<span class="lc-bd"><b class="lc-nm">' + esc(c.name) + '</b>' +
+      '<span class="lc-meta">' + esc([c.catLabel, c.area, (c.rating ? ('★ ' + Number(c.rating).toFixed(1)) : '')].filter(Boolean).join(' · ')) + '</span>' +
+      '<span class="lc-dt' + (c.status === 'saved' ? ' sv' : '') + '">' + esc(listDateLine(c)) + '</span>' +
+      (mem ? '<span class="lc-memo">📝 ' + esc(mem) + '</span>' : '') +
+      '</span><span class="lc-ch" aria-hidden="true">›</span></button>';
+  }).join('');
+  $('#lsList').innerHTML = out || '<div class="empty">검색 결과가 없어요</div>';
+}
+$('#lsCats').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.chip') : null; if (!b) return;
+  S.lsCat = b.getAttribute('data-c'); setChip('lsCats', b); renderList();
+});
+$('#lsRegs').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.chip') : null; if (!b) return;
+  S.lsReg = b.getAttribute('data-r'); setChip('lsRegs', b); renderList();
+});
+$('#lsQ').addEventListener('input', function(){ S.lsQ = this.value; renderList(); });
+
+/* ── 지도 상단 칩 ── */
+$('#mFilter').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.chip') : null; if (!b) return;
+  S.mapFilter = b.getAttribute('data-f'); setChip('mFilter', b); hidePick(); renderPins();
+});
+$('#mRegion').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.chip') : null; if (!b) return;
+  if (!map) return;
+  setChip('mRegion', b);
+  map.fitBounds(b.getAttribute('data-r') === 'north' ? NORTH_BB : ATL_BB, { padding: [30, 30], animate: true });
+});
+
+/* ── 탭 ── */
+function setTab(t){
+  S.tab = t;
+  $$('.nav .tab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === t); });
+  $$('.view').forEach(function(v){ v.classList.toggle('on', v.id === 'v-' + t); });
+  if (t === 'map') {
+    if (!map) initMap();
+    else setTimeout(function(){ try { map.invalidateSize(); renderPins(); } catch(e) {} }, 50);
+  } else if (t === 'tl') { renderTimeline(); }
+  else if (t === 'ls') { renderList(); }
+}
+$$('.nav .tab').forEach(function(b){ b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); }); });
+
+/* ── 공용 클릭 위임 (시트 열기) ── */
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if (!t || !t.closest) return;
+  var op = t.closest('[data-open]');
+  if (op) { openSheet(op.getAttribute('data-open')); return; }
+  var row = t.closest('.lc[data-id], .ev.tap[data-pid]');
+  if (row) {
+    var pid = row.getAttribute('data-id') || row.getAttribute('data-pid');
+    if (pid && BY[pid]) openSheet(pid);
+  }
+});
+
+window.addEventListener('resize', function(){ if (map) setTimeout(function(){ try { map.invalidateSize(); } catch(e) {} }, 120); });
+
+/* ── 시작 ── */
+(function init(){
+  var t = null;
+  try { t = localStorage.getItem(TH_KEY); } catch(e) {}
+  if (t !== 'dark' && t !== 'light') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  applyTheme(t);
+  applyFont();
+  var h = (location.hash || '').replace('#', '');
+  setTab(h === 'tl' || h === 'ls' ? h : 'map');
+})();
+})();
+</script>
+</body>
+</html>
