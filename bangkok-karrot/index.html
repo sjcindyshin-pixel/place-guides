@@ -8568,7 +8568,9 @@ function routeLiveKick() {
     if (ch) { cur.combo = ch; cached = true; }
     else if (!RL_BUSY[ck2]) {
       RL_BUSY[ck2] = 1;
-      var pairs = [c.aLL[0], c.aLL[1], trip.a.ll[0], trip.a.ll[1], trip.b.ll[0], trip.b.ll[1], c.bLL[0], c.bLL[1]].map(function (n) { return Number(n).toFixed(6); }).join(',');
+      /* v12.16.2 — 서버 v1.5.2 pairs 형식: `출발,출발,역A,역A;역B,역B,도착,도착` (두 쌍을 `;`로 구분 · 콤마 8개만 보내면 bad_pairs) */
+      var pairs = [c.aLL[0], c.aLL[1], trip.a.ll[0], trip.a.ll[1]].map(function (n) { return Number(n).toFixed(6); }).join(',') + ';' +
+        [trip.b.ll[0], trip.b.ll[1], c.bLL[0], c.bLL[1]].map(function (n) { return Number(n).toFixed(6); }).join(',');
       var u2 = SPLIT_API + '?action=route_live&pairs=' + encodeURIComponent(pairs);
       fetch(u2, { cache: 'no-store', redirect: 'follow' }).then(function (r) { return r.text(); }).then(function (t) {
         RL_BUSY[ck2] = 0;
