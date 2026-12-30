@@ -2234,12 +2234,16 @@ html[data-theme="light"] .vmini.star{background:#fff;border-color:#E06D93;color:
 .todayrow .tright{align-self:flex-start;padding-top:0}
 .todayrow .vmini.star{height:27px;padding:0 9px 0 7px}
 /* 슬림 이동 줄 — 한 줄 전체가 원클릭 탭 영역 (최단 루트·요금) */
-.tmove.tmove-go{display:flex;align-items:center;gap:4px;height:30px;min-height:30px;padding:0 8px 0 50px;color:var(--text2);font-size:12.5px;font-weight:700;letter-spacing:-0.01em}
-.tmove.tmove-go .tmv-go{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;height:28px;padding:0 8px;margin:0;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-weight:700;letter-spacing:-0.01em;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tmove.tmove-go{display:flex;align-items:center;gap:4px;height:auto;min-height:30px;padding:1px 8px 1px 50px;color:var(--text2);font-size:12.5px;font-weight:700;letter-spacing:-0.01em}
+/* ===== v12.20 (2026-12-30) — 이동 줄 자체를 연핑크 칩으로 감싸 버튼임이 한눈에 보이게 [↓ 🛵 4분 · 710m ›] + 오른쪽 [+ 끼워넣기] ===== */
+.tmove.tmove-go .tmv-go{flex:0 1 auto;min-width:0;width:fit-content;max-width:100%;display:inline-flex;align-items:center;gap:5px;height:auto;min-height:26px;padding:4px 10px 4px 11px;margin:0 auto 0 0;border:1px solid rgba(224,109,147,.34);border-radius:999px;background:rgba(224,109,147,.16);color:inherit;font:inherit;font-weight:700;line-height:1.1;letter-spacing:-0.01em;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html[data-theme="light"] .tmove.tmove-go .tmv-go{background:rgba(224,109,147,.10);border-color:rgba(224,109,147,.34)}
 .tmove.tmove-go .tmv-go .rsmovetxt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tmove.tmove-go .tmv-go .tmv-arr{flex:none;margin-left:auto;padding-left:2px;font-size:15px;line-height:1;font-weight:700;color:var(--accent);opacity:.85}
-.tmove.tmove-go .tmv-go:active{background:var(--accent-soft)}
-@media (hover:hover){.tmove.tmove-go .tmv-go:hover{background:var(--accent-soft)}}
+.tmove.tmove-go .tmv-go .tmv-arr{flex:none;margin-left:0;padding-left:2px;font-size:15px;line-height:.9;font-weight:700;color:#E06D93;opacity:1}
+html[data-theme="light"] .tmove.tmove-go .tmv-go .tmv-arr{color:#C8507A}
+.tmove.tmove-go .tmv-go:active{background:rgba(224,109,147,.26);border-color:rgba(224,109,147,.56)}
+html[data-theme="light"] .tmove.tmove-go .tmv-go:active{background:rgba(224,109,147,.19);border-color:rgba(224,109,147,.52)}
+@media (hover:hover){.tmove.tmove-go .tmv-go:hover{background:rgba(224,109,147,.22);border-color:rgba(224,109,147,.46)}html[data-theme="light"] .tmove.tmove-go .tmv-go:hover{background:rgba(224,109,147,.14)}}
 .tmove.tmove-go.tmove-sched{padding-right:12px}
 .tmove.tmove-go .tmv-ins{flex:none;height:24px;padding:0 8px;border-radius:7px;font-size:11.5px}
 /* 리스트 맨 아래 + 일정 추가 */
@@ -2257,6 +2261,32 @@ html[data-theme="light"] .vmini.star{background:#fff;border-color:#E06D93;color:
 /* v12.19 #69017 — 오늘의 일정 미확정 후보 카드: 3줄 오른쪽 [확정] 버튼 (줄 높이 Δ0) */
 .todayrow .tline3 .tpick{margin-left:auto;flex:none;height:22px;padding:0 9px;border-radius:8px;font-size:11.5px;font-weight:800;line-height:1}
 .todayrow .tline3 .tpick:active{background:var(--accent);color:var(--accent-text)}
+/* ===== v12.20 (2026-12-30) #69676/#69620 — 최단 루트·요금 시트 출발지 1탭 확인·변경 바 + GPS 미감지 안내 ===== */
+.trroute .trctxbar .trpin.from.trp-btn{cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit;text-align:left}
+.trroute .trctxbar .trpin.from.trp-btn:active{background:var(--accent-soft);border-color:var(--accent)}
+.trroute .trctxbar .trpin.from.trp-open{border-color:var(--accent);background:var(--accent-soft)}
+.trroute .trctxbar .trpin.from.trp-open .trp-k{color:var(--accent)}
+.trpin .trp-chg{flex:none;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 6px;border-radius:999px;border:1px solid rgba(224,109,147,.42);background:rgba(224,109,147,.14);color:var(--accent);font-size:10.5px;font-weight:800;letter-spacing:-0.01em;line-height:1;white-space:nowrap;box-sizing:border-box}
+html[data-theme="light"] .trpin .trp-chg{background:rgba(224,109,147,.10);color:#B84B70}
+.torig-note{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:0 0 8px;padding:8px 10px;border-radius:12px;border:1px solid rgba(224,109,147,.42);background:rgba(224,109,147,.10);font-size:12.5px;font-weight:800;color:var(--text);line-height:1.3;letter-spacing:-0.01em;word-break:keep-all;min-width:0}
+.torig-note .ton-t{flex:0 1 auto;min-width:0}
+.torig-note .ton-t small{font-size:11px;font-weight:700;color:var(--text2)}
+.torig-note .ton-btns{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
+.torig-note button{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 11px;border-radius:999px;font:inherit;font-size:12px;font-weight:800;letter-spacing:-0.01em;line-height:1.1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.torig-note .ton-retry{border:1px solid var(--accent);background:var(--accent);color:var(--accent-text)}
+.torig-note .ton-retry:active{filter:brightness(1.08)}
+.torig-note .ton-retry[disabled]{opacity:.6}
+.torig-note .ton-pick{border:1px solid rgba(224,109,147,.42);background:transparent;color:var(--accent)}
+.torig-note .ton-pick:active{background:var(--accent-soft)}
+.torig-note .ton-sep{color:var(--text2);font-weight:800}
+.torig-panel{margin:0 0 8px;padding:9px 10px;border-radius:14px;border:1px solid rgba(224,109,147,.34);background:var(--surf);min-width:0}
+.torig-chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.torig-chip{display:inline-flex;align-items:center;gap:3px;min-height:30px;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--chip);color:var(--text);font:inherit;font-size:12px;font-weight:800;letter-spacing:-0.01em;line-height:1.15;white-space:nowrap;max-width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.torig-chip:active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.torig-chip.geo{border-color:rgba(224,109,147,.42)}
+.torig-chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.torig-msg{margin:0 0 8px;padding:6px 9px;border-radius:10px;border:1px solid rgba(224,109,147,.42);background:rgba(224,109,147,.10);font-size:11.5px;font-weight:700;color:var(--text);line-height:1.3;letter-spacing:-0.01em;word-break:keep-all}
+.torig-panel .torig-msg{margin:7px 0 0}
 </style>
 </head>
 <body>
@@ -7131,7 +7161,7 @@ function unlockBodyScroll() {
 function openSheet() { sheetEl.classList.add('on'); backdropEl.classList.add('on'); lockBodyScroll(); }
 function openSheet2() { sheet2El.classList.add('on'); backdrop2El.classList.add('on'); lockBodyScroll(); }
 function closeSheet2() { sheet2El.classList.remove('on'); backdrop2El.classList.remove('on'); sheetBody2.innerHTML = ''; sheetHead2El.innerHTML = ''; sheetFoot2El.innerHTML = ''; sheet2El.classList.remove('has-foot'); if (!sheetEl.classList.contains('on')) unlockBodyScroll(); }
-function closeSheet() { closeSheet2(); sheetEl.classList.remove('on'); backdropEl.classList.remove('on'); DET = { key: '', pick: 0, pickOpen: false, stacked: false }; MOV = { day: 0, key: '', sel: [], order: [], on: false }; RT.on = false; RT.opt = null; RT.orig = null; RT.msgK = ''; RT.drag = null; TR.ctx = null; TR.view = 'route'; SWAP = { day: 0, k: '' }; AREA = { mode: '', bay: null, place: null }; ADD = { q: '', sel: '', day: 0 }; INS = { day: 0, after: '', before: '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur' }; if (RMAP.map) { try { RMAP.map.remove(); } catch (e) {} RMAP.map = null; RMAP.tiles = []; RMAP.layer = null; } unlockBodyScroll(); if (VOTE.dirty) { VOTE.dirty = false; try { if ((UI.tab === 'sched' || UI.tab === 'route') && !sheetEl.classList.contains('on')) renderView(); } catch (e) {} } try { geoRefreshPending(); } catch (e) {} }
+function closeSheet() { closeSheet2(); sheetEl.classList.remove('on'); backdropEl.classList.remove('on'); DET = { key: '', pick: 0, pickOpen: false, stacked: false }; MOV = { day: 0, key: '', sel: [], order: [], on: false }; RT.on = false; RT.opt = null; RT.orig = null; RT.msgK = ''; RT.drag = null; TR.ctx = null; TR.view = 'route'; TRGO.open = false; TRGO.busy = false; TRGO.msg = ''; TRGO.err = false; TRGO.tok++; SWAP = { day: 0, k: '' }; AREA = { mode: '', bay: null, place: null }; ADD = { q: '', sel: '', day: 0 }; INS = { day: 0, after: '', before: '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur' }; if (RMAP.map) { try { RMAP.map.remove(); } catch (e) {} RMAP.map = null; RMAP.tiles = []; RMAP.layer = null; } unlockBodyScroll(); if (VOTE.dirty) { VOTE.dirty = false; try { if ((UI.tab === 'sched' || UI.tab === 'route') && !sheetEl.classList.contains('on')) renderView(); } catch (e) {} } try { geoRefreshPending(); } catch (e) {} }
 function setSheet(html) {
   if (sheet2El && sheet2El.classList.contains('on')) closeSheet2();
   /* v12.1: .sh-head(제목·닫기)와 .insbar(하단 고정 버튼)는 스크롤 영역 밖 flex:none 고정 슬롯으로 분리 */
@@ -8861,6 +8891,134 @@ function routeLiveApply() {
   sheetBody.scrollTop = st;
   try { brRowFit(); } catch (e) {}
 }
+/* ===== v12.20 #69676/#69620 — 최단 루트·요금 시트 출발지 1탭 확인·변경 + GPS 미감지 안내 =====
+   · 출발 핀(trpin from) = 버튼 → 펼침 패널: 📍 현재 위치(신선한 getCurrentPosition 재측정) · 오늘 일정 칩 · 🏨 숙소 (CJ ELAND)
+   · 출발지가 내 위치/현재 위치(aKind='geo')인데 GEO 없음 또는 10분 이상 경과면 인라인 안내 + 다시 잡기 · 아래서 직접 선택
+   · 출발지를 바꾸면 TR.ctx.aLL/aName을 바꾸고 routeLiveKick() 재호출 → brBestCalc · 실시간 추천 · Grab 핀 · 구글 지도 URL 전부 새 출발지 기준 */
+var TRGO = { open: false, busy: false, msg: '', err: false, tok: 0 };
+var TR_GPS_MAXAGE = 600000;   /* 10분 */
+function trGeoAgeMs() { return (GEO && GEO.at) ? Math.max(0, Date.now() - Number(GEO.at)) : Infinity; }
+function trGeoFresh() { return !!(GEO && Array.isArray(GEO.ll) && GEO.ll.length === 2 && trGeoAgeMs() <= TR_GPS_MAXAGE); }
+function trGeoAgeTxt() { var m = Math.floor(trGeoAgeMs() / 60000); return m >= 1 ? (m + '분 전 위치') : '방금 위치'; }
+function trOriginIsGeo() { return !!(TR.ctx && TR.ctx.aKind === 'geo'); }
+function trOriginNoteHTML() {
+  if (!trOriginIsGeo() || trGeoFresh()) return '';
+  var stale = !!(GEO && Array.isArray(GEO.ll) && GEO.ll.length === 2);
+  var busy = !!TRGO.busy;
+  return '<div class="torig-note" id="trOrigNote" role="status">' +
+    '<span class="ton-t">📍 내 위치를 못 잡았어요' + (stale ? ' <small>(' + trGeoAgeTxt() + ')</small>' : '') + ' —</span>' +
+    '<span class="ton-btns">' +
+    '<button type="button" class="ton-retry" data-act="trorigretry"' + (busy ? ' disabled' : '') + '>' + (busy ? '잡는 중…' : '다시 잡기') + '</button>' +
+    '<span class="ton-sep" aria-hidden="true">·</span>' +
+    '<button type="button" class="ton-pick" data-act="trorigin">아래서 직접 선택</button>' +
+    '</span></div>';
+}
+function trOriginChipsHTML(c) {
+  var d = DAYBY[UI.day] || DAYBY[1];
+  var pk = todayPicks(d);
+  var geoOn = (c.aKind === 'geo') && (trGeoFresh() || !!GEO);
+  var hotelOn = (c.aKind === 'hotel') || ((c.aKind === 'geo') && !GEO && hav(c.aLL, HOTEL) < 0.03);
+  var h = '<div class="torig-chips">';
+  h += '<button type="button" class="torig-chip geo' + (geoOn ? ' on' : '') + '" data-act="troriggeo" aria-pressed="' + geoOn + '">📍 현재 위치</button>';
+  var seen = {};
+  (pk.list || []).forEach(function (x) {
+    var e = x.e; if (!e || !e.o) return;
+    var ll = entryLL(e); if (!ll) return;
+    var nm = entryName(e.o); if (!nm || /숙소|체크인|체크아웃/.test(nm)) return;
+    if (seen[e.k]) return; seen[e.k] = 1;
+    var on = (c.aKind === 'place') && (hav(ll, c.aLL) < 0.03);
+    h += '<button type="button" class="torig-chip' + (on ? ' on' : '') + '" data-act="trorigplace" data-k="' + esc(e.k) + '" aria-pressed="' + on + '">' + esc(rtShortName(nm)) + '</button>';
+  });
+  h += '<button type="button" class="torig-chip hotel' + (hotelOn ? ' on' : '') + '" data-act="trorighotel" aria-pressed="' + hotelOn + '">🏨 숙소 (CJ ELAND)</button>';
+  h += '</div>';
+  if (TRGO.msg) h += '<div class="torig-msg' + (TRGO.err ? ' err' : '') + '" id="trOrigMsg" role="status">' + esc(TRGO.msg) + '</div>';
+  return h;
+}
+function trRouteRerender(keepScroll) {
+  var st = keepScroll && sheetBody ? (sheetBody.scrollTop || 0) : 0;
+  setSheet(trRouteSheetHTML());
+  if (keepScroll && sheetBody) sheetBody.scrollTop = st;
+  try { brRowFit(); } catch (e) {}
+}
+function trFreshGeoLl(cb) {
+  /* 1차: maximumAge:0 신선 재측정(실기기 GPS) → 2.2초 내 응답 없으면 2차: 최근 위치(≤15초) 허용 재측정으로 폴백 · 권한 거부 등 오류면 즉시 실패 */
+  var done = false, t2 = null, tAll = null, tried2 = false;
+  function fin(ok, ll) { if (done) return; done = true; clearTimeout(t2); clearTimeout(tAll); cb(ok, ll); }
+  function parse(pos) {
+    var ll = (pos && pos.coords) ? [Number(pos.coords.latitude), Number(pos.coords.longitude)] : null;
+    if (!ll || !isFinite(ll[0]) || !isFinite(ll[1]) || (ll[0] === 0 && ll[1] === 0) || hav(ll, HOTEL) > 80) return null;
+    return ll;
+  }
+  if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') { fin(false, null); return; }
+  function go(maxAge, fail, tmo) {
+    try {
+      navigator.geolocation.getCurrentPosition(function (pos) { var ll = parse(pos); if (ll) fin(true, ll); else fail(); },
+        function () { fail(); }, { enableHighAccuracy: false, timeout: tmo || 8000, maximumAge: maxAge });
+    } catch (e) { fail(); }
+  }
+  function second() {
+    if (done || tried2) return; tried2 = true;
+    go(15000, function () { fin(false, null); });
+  }
+  t2 = setTimeout(second, 2200);
+  tAll = setTimeout(function () { fin(false, null); }, 9000);
+  go(0, second, 2500);
+}
+function trSetOrigin(ll, name, kind) {
+  if (!TR.ctx || !ll) return;
+  TR.ctx.aLL = [Number(ll[0]), Number(ll[1])];
+  TR.ctx.aName = String(name || '출발');
+  TR.ctx.aKind = kind || 'other';
+  TR.live = null;
+  TRGO.open = false; TRGO.msg = ''; TRGO.err = false; TRGO.busy = false;
+  trRouteRerender(true);
+  routeLiveKick();
+}
+function trOriginToggle() {
+  if (!TR.ctx) return;
+  TRGO.open = !TRGO.open; TRGO.msg = ''; TRGO.err = false;
+  trRouteRerender(true);
+  if (TRGO.open) { var p = document.getElementById('trOrigPanel'); if (p && p.scrollIntoView) { try { p.scrollIntoView({ block: 'nearest' }); } catch (e) {} } }
+}
+function trOriginPlace(key) {
+  if (!TR.ctx || !key) return;
+  var d = DAYBY[UI.day] || DAYBY[1];
+  var e = null; entriesOf(d).forEach(function (x) { if (x.k === key) e = x; });
+  if (!e) return;
+  var ll = entryLL(e); if (!ll) return;
+  TRGO.tok++;   /* 진행 중인 GPS 콜백이 사용자가 고른 출발지를 덮어쓰지 않게 무효화 */
+  trSetOrigin(ll, entryName(e.o || {}), 'place');
+}
+function trOriginHotel() {
+  if (!TR.ctx) return;
+  TRGO.tok++;
+  trSetOrigin(HOTEL, '숙소 (CJ ELAND)', 'hotel');
+}
+function trOriginGeo(fromNotice) {
+  if (!TR.ctx) return;
+  if (TRGO.busy) return;
+  var ctx0 = TR.ctx, tok = ++TRGO.tok;
+  if (!fromNotice) TRGO.open = true;
+  TRGO.busy = true; TRGO.msg = ''; TRGO.err = false;
+  trRouteRerender(true);
+  trFreshGeoLl(function (ok, ll) {
+    if (tok !== TRGO.tok) return;
+    TRGO.busy = false;
+    if (!ok) {
+      TRGO.msg = '위치를 못 잡았어요 — 아래에서 출발지를 직접 골라 주세요';
+      TRGO.err = true;
+      TRGO.open = true;
+      trRouteRerender(true);
+      return;
+    }
+    try { GEO_WATCH.last = Date.now(); } catch (e) {}
+    GEO = { ll: ll, at: Date.now(), src: 'gps' };
+    try { localStorage.setItem(GEO_KEY, JSON.stringify(GEO)); } catch (e) {}
+    try { GEO_WATCH.pending = true; } catch (e) {}
+    if (TR.ctx === ctx0) trSetOrigin(ll, '현재 위치', 'geo');
+    else trRouteRerender(true);
+  });
+}
 function trRouteBodyHTML() {
   var c = TR.ctx;
   if (!c) return '<div class="trhn">출발·도착을 고르세요</div>';
@@ -8887,10 +9045,14 @@ function trRouteBodyHTML() {
   TR.brBestK = opts.length ? opts[0].k : '';
   TR.brLiveK = (lvD || lvC) ? TR.brOrder.slice() : null;
   var h = '<div class="trsheet trroute' + (lv ? ' has-live' : '') + '" id="trWrap">';
+  /* v12.20 #69676 — 출발 핀 자체가 1탭 확인·변경 버튼(`출발 [변경]` · 이름) → 펼침 시 오늘 일정 · 현재 위치 · 숙소 칩 */
   h += '<div class="trbar trctxbar" id="trCtxBar">' +
-    '<div class="trpin from"><span class="trp-k"><i></i>출발</span><span class="trp-v">' + esc(c.aName) + '</span></div>' +
+    '<button type="button" class="trpin from trp-btn' + (TRGO.open ? ' trp-open' : '') + '" id="trOrigBtn" data-act="trorigin" aria-expanded="' + (TRGO.open ? 'true' : 'false') + '" aria-label="' + esc('출발지 확인·변경 · 현재 출발 ' + c.aName) + '"><span class="trp-k"><i></i>출발<span class="trp-chg">변경</span></span><span class="trp-v">' + esc(c.aName) + '</span></button>' +
     '<button type="button" class="trswap" data-act="trctxswap" aria-label="출발·도착 바꾸기">⇄</button>' +
     '<div class="trpin to"><span class="trp-k"><i></i>도착</span><span class="trp-v">' + esc(c.bName) + '</span></div></div>';
+  h += trOriginNoteHTML();
+  if (TRGO.open) h += '<div class="torig-panel" id="trOrigPanel">' + trOriginChipsHTML(c) + '</div>';
+  else if (TRGO.msg) h += '<div class="torig-msg" id="trOrigMsg" role="status">' + esc(TRGO.msg) + '</div>';
   opts.forEach(function (o, idx) {
     var feat = idx === 0, badge = feat ? '<span class="brreco" data-brreco="1">추천</span><span class="brbadge" data-brbadge="' + o.k + '">⚡ 최단</span>' : '';
     if (o.k === 'walkdir') {
@@ -8974,17 +9136,20 @@ function trOpenBest(opts) {
   trBuild(); trLoad();
   opts = opts || {};
   if (!opts.aLL || !opts.bLL) return;
-  TR.ctx = { aLL: [Number(opts.aLL[0]), Number(opts.aLL[1])], bLL: [Number(opts.bLL[0]), Number(opts.bLL[1])], aName: String(opts.aName || '출발'), bName: String(opts.bName || '도착') };
+  var aK = opts.aKind || ((/내 위치|현재 위치|지금 내 위치/.test(String(opts.aName || ''))) ? 'geo' : 'other');
+  TR.ctx = { aLL: [Number(opts.aLL[0]), Number(opts.aLL[1])], bLL: [Number(opts.bLL[0]), Number(opts.bLL[1])], aName: String(opts.aName || '출발'), bName: String(opts.bName || '도착'), aKind: aK, bKind: String(opts.bKind || 'place') };
   TR.view = 'route'; TR.q = '';
   TR.live = null;
+  TRGO.open = false; TRGO.busy = false; TRGO.msg = ''; TRGO.err = false; TRGO.tok++;   /* v12.20 #69676 — 새 컨텍스트에서는 패널·진행 중 GPS 콜백 초기화 */
   setSheet(trRouteSheetHTML());
   routeLiveKick();
 }
 function trCtxSwap() {
   if (!TR.ctx) return;
   var c = TR.ctx;
-  TR.ctx = { aLL: c.bLL, bLL: c.aLL, aName: c.bName, bName: c.aName };
+  TR.ctx = { aLL: c.bLL, bLL: c.aLL, aName: c.bName, bName: c.aName, aKind: c.bKind || 'place', bKind: c.aKind || 'other' };
   TR.live = null;
+  TRGO.open = false; TRGO.busy = false; TRGO.msg = ''; TRGO.err = false; TRGO.tok++;
   setSheet(trRouteSheetHTML());
   routeLiveKick();
 }
@@ -9035,12 +9200,12 @@ function trTodayDest(d) {
 }
 function trOpenFromEntry() {
   if (sheetEl.classList.contains('on') && typeof GEOADD !== 'undefined' && GEOADD && GEOADD.ll && GEOADD.near) {
-    trOpenBest({ aLL: GEOADD.ll, bLL: GEOADD.near.ll, aName: '지금 내 위치', bName: geoShortName(GEOADD.near) });
+    trOpenBest({ aLL: GEOADD.ll, bLL: GEOADD.near.ll, aName: '지금 내 위치', bName: geoShortName(GEOADD.near), aKind: 'geo' });
     return;
   }
   var d = DAYBY[UI.day] || DAYBY[1];
   var e = trTodayDest(d);
-  if (e) trOpenBest({ aLL: anchorLL(), bLL: entryLL(e), aName: '내 위치', bName: entryName(e.o || {}) });
+  if (e) trOpenBest({ aLL: anchorLL(), bLL: entryLL(e), aName: '내 위치', bName: entryName(e.o || {}), aKind: 'geo' });
   else trMapSheetShow();
 }
 function trWire() {
@@ -9294,6 +9459,12 @@ document.addEventListener('click', function (ev) {
   if (act === 'rtoptapply') { rtOptApply(); return; }
   if (act === 'trgo') { ev.stopPropagation(); trGoFromRow(day, el.getAttribute('data-prev') || '', k); return; }
   if (act === 'trctxswap') { trCtxSwap(); return; }
+  /* v12.20 #69676 — 최단 루트·요금 출발지 1탭 확인·변경 */
+  if (act === 'trorigin') { ev.stopPropagation(); trOriginToggle(); return; }
+  if (act === 'troriggeo') { ev.stopPropagation(); trOriginGeo(false); return; }
+  if (act === 'trorigretry') { ev.stopPropagation(); trOriginGeo(true); return; }
+  if (act === 'trorigplace') { ev.stopPropagation(); trOriginPlace(k); return; }
+  if (act === 'trorighotel') { ev.stopPropagation(); trOriginHotel(); return; }
   if (act === 'trmapview') { trMapView(); return; }
   if (act === 'trrouteback') { trRouteBack(); return; }
   if (act === 'vote') { ev.stopPropagation(); voteTap(k, el.getAttribute('data-v') || ''); return; }
@@ -9917,7 +10088,8 @@ function trGoFromRow(day, prevK, curK) {
   /* v12.17 #68080 — 출발 줄(내 위치 → 첫 장소)은 prevK 없이 anchorLL() 에서 출발 */
   var aLL = pe ? entryLL(pe) : anchorLL(), bLL = entryLL(ce);
   if (!aLL || !bLL) return;
-  trOpenBest({ aLL: aLL, bLL: bLL, aName: pe ? entryName(pe.o || {}) : '내 위치', bName: entryName(ce.o || {}) });
+  /* v12.20 #69676/#69620 — aKind: 카드 사이 줄=직전 일정(place) · 첫 출발 줄=내 위치(geo) → 시트에서 출발지 확인·변경 */
+  trOpenBest({ aLL: aLL, bLL: bLL, aName: pe ? entryName(pe.o || {}) : '내 위치', bName: entryName(ce.o || {}), aKind: pe ? 'place' : 'geo' });
 }
 document.addEventListener('keydown', function (e) {
   if (e.key !== 'Escape') return;
@@ -9971,6 +10143,7 @@ window.KARROT = {
   movCommit: movCommit, movStep: movStep, movToggleRow: movToggleRow, get MOV() { return MOV; }, slotMapOfDay: slotMapOfDay, slotKindOf: slotKindOf,
   rtOpen: rtOpen, rtOptCalc: rtOptCalc, rtOptGo: rtOptGo, rtOptApply: rtOptApply, rtOptCancel: rtOptCancel, rtSelect: rtSelect, rtRefresh: rtRefresh, rtReload: rtReload, get RT() { return RT; }, homeReturnHTML: homeReturnHTML, HOME_RETURN: HOME_RETURN,
   trOpenBest: trOpenBest, trOpenFromEntry: trOpenFromEntry, trWalkMin: trWalkMin, trMapView: trMapView, trCtxSwap: trCtxSwap, trRouteBack: trRouteBack, brBestCalc: brBestCalc, brFareBand: brFareBand, brBikeFare: brBikeFare, brCandStations: brCandStations, trGoBtnHTML: trGoBtnHTML, trGoFromRow: trGoFromRow, routeLiveKick: routeLiveKick, routeLiveFor: routeLiveFor, get RL_CACHE() { return RL_CACHE; },
+  get TRGO() { return TRGO; }, trOriginToggle: trOriginToggle, trOriginGeo: trOriginGeo, trOriginPlace: trOriginPlace, trOriginHotel: trOriginHotel, trGeoFresh: trGeoFresh, trGeoAgeMs: trGeoAgeMs, get GEO() { return GEO; }, get GEO_WATCH() { return GEO_WATCH; },
   get VOTE() { return VOTE; }, voteTap: voteTap, voteLoad: voteLoad, voteWhoSet: voteWhoSet, voteSetMap: voteSetMapFromResp, voteMiniHTML: voteMiniHTML, voteBlockHTML: voteBlockHTML, D5_ALIAS_PAIRS: D5_ALIAS_PAIRS, orderKeysFor: orderKeysFor, voteMiniInner: voteMiniInner,
   TR: TR, SPLIT_RD: SPLIT_RD, splitSummary: splitSummary, trDoTranslate: trDoTranslate,
   get ST_DET() { return ST_DET; }, get ST_ADD() { return ST_ADD; }, ST_KFULL: ST_KFULL, ST_KLAB: ST_KLAB, stKind: stKind, stKrwOf: stKrwOf, stIsSettle: stIsSettle, stPlainTitle: stPlainTitle, stDayKeyOf: stDayKeyOf, stDayLabelOf: stDayLabelOf, splitLoad: splitLoad, stFetchList: stFetchList
