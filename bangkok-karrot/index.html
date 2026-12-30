@@ -2488,7 +2488,7 @@ html[data-theme="light"] .daybanner .dbarr{color:#C94E78}
 <nav class="nav" id="nav" aria-label="하단 메뉴"></nav>
 <a class="grab-fab" id="grabFab" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING" target="_blank" rel="noopener" data-gps="0" aria-label="Grab — 지금 내 위치에서 목적지 입력"></a>
 <button type="button" class="route-fab" id="routeFab" data-act="routefab" aria-label="최단 경로 — 가까운 역·최단 루트·요금·주변 장소 일정에 넣기"><span class="rf-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.6" cy="18.4" r="2.1"/><circle cx="18.4" cy="5.6" r="2.1"/><path d="M7.7 18.4h5.3a3.3 3.3 0 0 0 0-6.6h-2a3.3 3.3 0 0 1 0-6.6h5.3"/></svg></span><span class="rf-t">최단 경로</span></button>
-<a class="gmap-fab" id="gmapFab" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit" target="_blank" rel="noopener" data-gps="0" aria-label="구글 지도 대중교통 길찾기 — 지금 내 위치에서 목적지 입력"></a>
+<a class="gmap-fab" id="gmapFab" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit" target="_blank" rel="noopener" data-gps="0" data-origin="" data-origin-src="" aria-label="구글 대중교통 — 출발: 내 위치" title="구글 대중교통 — 출발: 내 위치"></a>
 <div class="backdrop" id="backdrop"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="상세">
   <div class="shgrab"><i></i></div>
@@ -7624,16 +7624,154 @@ var GMAP_FAB_URL0 = 'https://www.google.com/maps/dir/?api=1&travelmode=transit';
 function fabGpsLL() {
   return (GEO && Array.isArray(GEO.ll) && GEO.ll.length === 2 && isFinite(GEO.ll[0]) && isFinite(GEO.ll[1]) && (Date.now() - (GEO.at || 0)) < 3 * 3600 * 1000) ? GEO.ll : null;
 }
+/* ===== v12.30 (2026-12-30) — #gmapFab 출발지: 생 좌표 대신 '지금 있는 건물·역·장소 이름' =====
+   · 원인: origin=13.7408,100.5610 같은 숫자 좌표를 넘기면 Google Maps 가 무조건 `핀 고정 위치` 로 표시
+   · ① 반경 250m 안 검증된 이름: 주요 랜드마크(몰·건물·공원) → 내장 역 106곳(TR_ST 영문명+place_id) → 숙소 CJ ELAND → D.places 298곳(영문/태국어 grabLabel)
+   ·    큰 건물(랜드마크)은 50m 보정 — 250m 안이면 그 안의 상점보다 건물 이름을 먼저 사용 (예: 센트럴월드 안 → centralwOrld · BTS 아속 → BTS Asok)
+   · ② 250m 안 DB 이름이 없으면 OSM 기반 Photon 역지오코딩(무료·키 불필요·CORS)을 백그라운드에서 미리 1회 받아 캐시(localStorage karrot_gmap_rg_v1 · 100m 이동 시만 재조회)
+   · ③ 이름이 아직 없거나 실패하면 origin 파라미터를 빼서 Google 지도 자체 `내 위치` 로 폴백 — 생 숫자 좌표는 절대 넘기지 않음
+   · 클릭 시점 비동기 fetch 없음(iOS Safari 팝업 차단 방지) — href 는 항상 이미 준비된 동기 값 */
+var GMAP_ORIGIN_R = 0.25;      /* 이름 후보 반경 250m */
+var GMAP_ORIGIN_RG_R = 0.1;    /* 역지오코딩 캐시 유효 반경 100m */
+var GMAP_ORIGIN_LM_BONUS = 0.05;   /* 랜드마크(큰 건물) 50m 보정 */
+var GMAP_ORIGIN_LANDMARKS = [
+  /* OSM(Photon/Nominatim) 2026-12-30 조회·검증 — 큰 건물·몰·공원·공항 */
+  { n: 'centralwOrld', ll: [13.7466415, 100.5390822] },
+  { n: 'Siam Paragon', ll: [13.7467785, 100.5349540] },
+  { n: 'Siam Center', ll: [13.7463078, 100.5328034] },
+  { n: 'Siam Discovery', ll: [13.7466866, 100.5315293] },
+  { n: 'MBK Center', ll: [13.7447151, 100.5299165] },
+  { n: 'EmQuartier', ll: [13.7319633, 100.5696359] },
+  { n: 'EmSphere', ll: [13.7325129, 100.5660757] },
+  { n: 'Emporium', ll: [13.7301990, 100.5688922] },
+  { n: 'Terminal 21', ll: [13.7378687, 100.5604106] },
+  { n: 'One Bangkok', ll: [13.7270987, 100.5467662] },
+  { n: 'ICONSIAM', ll: [13.7268227, 100.5102940] },
+  { n: 'Central Chidlom', ll: [13.7444921, 100.5444199] },
+  { n: 'Central Embassy', ll: [13.7440099, 100.5466970] },
+  { n: 'Gaysorn Village', ll: [13.7450995, 100.5407263] },
+  { n: 'Central Park Bangkok', ll: [13.7283393, 100.5375660] },
+  { n: 'Chatuchak Weekend Market', ll: [13.8002651, 100.5511228] },
+  { n: 'Jim Thompson House', ll: [13.7492268, 100.5282811] },
+  { n: 'Lumphini Park', ll: [13.7306004, 100.5415377] },
+  { n: 'Asiatique The Riverfront', ll: [13.7041568, 100.5027137] },
+  { n: 'Suvarnabhumi Airport', ll: [13.6818767, 100.7485803] }
+];
+var GMAP_ORIGIN_PL = null;
+function gmapOriginCands() {
+  if (GMAP_ORIGIN_PL) return GMAP_ORIGIN_PL;
+  var a = [], i;
+  for (i = 0; i < GMAP_ORIGIN_LANDMARKS.length; i++) { var m = GMAP_ORIGIN_LANDMARKS[i]; a.push({ n: m.n, ll: m.ll, pid: '', kind: 'landmark' }); }
+  if (typeof TR_ST !== 'undefined' && TR_ST) {
+    for (i = 0; i < TR_ST.length; i++) {
+      var st = TR_ST[i]; if (!st || st[5] == null || st[6] == null) continue;
+      var sys = ['BTS', 'BTS', 'MRT', 'ARL'][st[1]] || 'BTS';
+      a.push({ n: sys + ' ' + st[3], ll: [st[5], st[6]], pid: st[7] || '', kind: 'station' });
+    }
+  }
+  if (typeof HOTEL !== 'undefined' && HOTEL) a.push({ n: 'CJ ELAND', ll: [HOTEL[0], HOTEL[1]], pid: '', kind: 'hotel' });
+  var ps = (typeof D !== 'undefined' && D && D.places) ? D.places : [];
+  for (i = 0; i < ps.length; i++) {
+    var p = ps[i]; if (!p || !p.ll || p.ll.length !== 2) continue;
+    var l = grabLabel(p);   /* 영문/태국어 라벨이 있는 검증 장소만 (한글 전용 상호는 역지오코딩으로) */
+    if (!l) continue;
+    a.push({ n: l, ll: p.ll, pid: '', kind: 'place' });
+  }
+  GMAP_ORIGIN_PL = a;
+  return a;
+}
+function nearestNamedOrigin(ll) {
+  if (!ll || ll.length !== 2 || !isFinite(ll[0]) || !isFinite(ll[1])) return null;
+  var a = gmapOriginCands(), best = null, bd = 1e9, i;
+  for (i = 0; i < a.length; i++) {
+    var c = a[i], d = hav(ll, c.ll);
+    if (d > GMAP_ORIGIN_R) continue;
+    var eff = d - (c.kind === 'landmark' ? GMAP_ORIGIN_LM_BONUS : 0);
+    if (eff < bd) { bd = eff; best = c; }
+  }
+  if (!best) return null;
+  return { label: best.n, pid: best.pid, dist: hav(ll, best.ll), kind: best.kind };
+}
+/* Photon(OSM) 역지오코딩 — Nominatim 은 CORS 헤더가 없어 브라우저 fetch 불가 · Photon 은 ACAO * · 무료·키 불필요 */
+var GMAP_RG_KEY = 'karrot_gmap_rg_v1';
+var GMAP_RG = null;
+try { var _rg0 = JSON.parse(localStorage.getItem(GMAP_RG_KEY) || 'null'); if (_rg0 && Array.isArray(_rg0.ll) && _rg0.ll.length === 2 && _rg0.label && (Date.now() - (_rg0.at || 0)) < 3 * 3600 * 1000) GMAP_RG = _rg0; } catch (e) {}
+var GMAP_RG_BUSY = false, GMAP_RG_BAD = { ll: null, at: 0 };
+function gmapRgCache(ll) {
+  return (GMAP_RG && GMAP_RG.label && GMAP_RG.ll && hav(ll, GMAP_RG.ll) <= GMAP_ORIGIN_RG_R) ? GMAP_RG : null;
+}
+function gmapPhotonLabel(j) {
+  try {
+    var f = j && j.features && j.features[0]; if (!f) return '';
+    var p = f.properties || {};
+    var name = String(p.name || '').replace(/\s+/g, ' ').trim();
+    var street = String(p.street || '').replace(/\s+/g, ' ').trim();
+    var locality = String(p.locality || '').replace(/\s+/g, ' ').trim();
+    var district = String(p.district || '').replace(/\s+/g, ' ').trim();
+    var hn = String(p.housenumber || '').trim();
+    var out = name;
+    if (!out && street) out = (hn ? hn + ' ' : '') + street;
+    if (!out && locality) out = locality;
+    if (!out && district) out = district;
+    return out;
+  } catch (e) { return ''; }
+}
+function gmapOrigLookup(ll) {
+  if (GMAP_RG_BUSY) return;
+  if (!ll || ll.length !== 2 || !isFinite(ll[0]) || !isFinite(ll[1])) return;
+  var now = Date.now();
+  if (GMAP_RG_BAD.ll && hav(ll, GMAP_RG_BAD.ll) <= GMAP_ORIGIN_RG_R && (now - GMAP_RG_BAD.at) < 60000) return;   /* 같은 자리 1분 내 재시도 방지 */
+  GMAP_RG_BUSY = true;
+  var pt = [Number(ll[0]), Number(ll[1])], ctl = null, tid = 0;
+  function fin(label) {
+    if (tid) { try { clearTimeout(tid); } catch (e) {} }
+    GMAP_RG_BUSY = false;
+    if (label) {
+      GMAP_RG = { ll: pt, label: label, at: Date.now() };
+      try { localStorage.setItem(GMAP_RG_KEY, JSON.stringify(GMAP_RG)); } catch (e) {}
+    } else {
+      GMAP_RG_BAD = { ll: pt, at: Date.now() };
+    }
+    try { gmapFabSync(); } catch (e) {}
+  }
+  try {
+    if (typeof AbortController === 'function') { ctl = new AbortController(); tid = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 7000); }
+    var u = 'https://photon.komoot.io/reverse?lat=' + encodeURIComponent(pt[0]) + '&lon=' + encodeURIComponent(pt[1]) + '&limit=1&lang=en';
+    fetch(u, { method: 'GET', headers: { 'Accept': 'application/json' }, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .then(function (j) { fin(gmapPhotonLabel(j)); })
+      .catch(function () { fin(''); });
+  } catch (e) { fin(''); }
+}
+function gmapOriginFor(ll) {
+  if (!ll || ll.length !== 2 || !isFinite(ll[0]) || !isFinite(ll[1])) return null;
+  var n = nearestNamedOrigin(ll);
+  if (n) return n;
+  var c = gmapRgCache(ll);
+  if (c) return { label: c.label, pid: '', dist: hav(ll, c.ll), kind: 'geo' };
+  return null;
+}
 function gmapFabURL(ll) {
-  if (ll && ll.length === 2 && isFinite(ll[0]) && isFinite(ll[1])) return 'https://www.google.com/maps/dir/?api=1&origin=' + Number(ll[0]).toFixed(6) + ',' + Number(ll[1]).toFixed(6) + '&travelmode=transit';
-  return GMAP_FAB_URL0;
+  var o = gmapOriginFor(ll);
+  if (o && o.label) {
+    var u = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(o.label + ', Bangkok');
+    if (o.pid) u += '&origin_place_id=' + encodeURIComponent(o.pid);
+    return u + '&travelmode=transit';
+  }
+  return GMAP_FAB_URL0;   /* 이름 없음 → origin 생략(Google 지도 '내 위치') — 생 좌표 절대 금지 */
 }
 function gmapFabSync(ll) {
   var el = document.getElementById('gmapFab'); if (!el) return;
   if (ll === undefined) ll = fabGpsLL();
-  var u = gmapFabURL(ll);
+  var o = gmapOriginFor(ll), u = gmapFabURL(ll);
   if (el.getAttribute('href') !== u) el.setAttribute('href', u);
   el.setAttribute('data-gps', ll ? '1' : '0');
+  el.setAttribute('data-origin', o && o.label ? o.label : '');
+  el.setAttribute('data-origin-src', o ? o.kind : '');
+  var lab = o && o.label ? ('구글 대중교통 — 출발: ' + o.label) : '구글 대중교통 — 출발: 내 위치';
+  if (el.getAttribute('aria-label') !== lab) el.setAttribute('aria-label', lab);
+  if (el.getAttribute('title') !== lab) el.setAttribute('title', lab);
+  if (ll && !o) { try { gmapOrigLookup(ll); } catch (e) {} }   /* 이름 없을 때만 미리 백그라운드 조회 → 완료되면 gmapFabSync 재호출 */
 }
 function gmapFabInit() {
   var el = document.getElementById('gmapFab'); if (!el) return;
@@ -10952,7 +11090,7 @@ window.KARROT = {
   confMin: confMin, dayFloor: dayFloor, scheduleList: scheduleList, corrScheduleList: corrScheduleList, ovRaw: ovRaw,
   routeNext: routeNext, ROUTE_PICK: ROUTE_PICK, applyOrder: applyOrder, eOrderMin: eOrderMin, scrollTop0: scrollTop0,
   HOODS: HOODS, HOOD_BY: HOOD_BY, buildHoodCourse: buildHoodCourse, curHood: curHood, curHoodSel: curHoodSel, hoodSel: hoodSel, hoodNext: hoodNext,
-  grabURLFrom: grabURLFrom, grabFabURL: grabFabURL, grabFabSync: grabFabSync, gmapFabURL: gmapFabURL, gmapFabSync: gmapFabSync, grabModeOpen: grabModeOpen, grabModeClose: grabModeClose, grabModeSet: grabModeSet, grabModeBodyHTML: grabModeBodyHTML, get GRAB_MODE() { return GRAB_MODE; }, get HIDDEN() { return HIDDEN; }, listDelPlace: listDelPlace, copyPlaceName: copyPlaceName, gdApply: gdApply, get GD() { return GD; }, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, insMoveBetween: insMoveBetween, insResultsHTML: insResultsHTML, insHereRowHTML: insHereRowHTML, insHayOf: insHayOf, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
+  grabURLFrom: grabURLFrom, grabFabURL: grabFabURL, grabFabSync: grabFabSync, gmapFabURL: gmapFabURL, gmapFabSync: gmapFabSync, gmapOriginFor: gmapOriginFor, nearestNamedOrigin: nearestNamedOrigin, gmapPhotonLabel: gmapPhotonLabel, get GMAP_RG() { return GMAP_RG; }, GMAP_ORIGIN_LANDMARKS: GMAP_ORIGIN_LANDMARKS, grabModeOpen: grabModeOpen, grabModeClose: grabModeClose, grabModeSet: grabModeSet, grabModeBodyHTML: grabModeBodyHTML, get GRAB_MODE() { return GRAB_MODE; }, get HIDDEN() { return HIDDEN; }, listDelPlace: listDelPlace, copyPlaceName: copyPlaceName, gdApply: gdApply, get GD() { return GD; }, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, insMoveBetween: insMoveBetween, insResultsHTML: insResultsHTML, insHereRowHTML: insHereRowHTML, insHayOf: insHayOf, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
   adgSearch: adgSearch, adgAdd: adgAdd, trSharePlace: trSharePlace, trShareGoogle: trShareGoogle, trShareBuild: trShareBuild, get ADG() { return ADG; }, get ADD() { return ADD; }, renderAddSheet: renderAddSheet, renderDetail: renderDetail, openDetail: openDetail,
   trOpen: trOpen, trPick: trPick, trRoute: trRoute, trStops: trStops, trFareSeg: trFareSeg, trNearest: trNearest, trDirURL: trDirURL, trDefView: trDefView, trZoomAt: trZoomAt, TR_ST: TR_ST, TR_XF: TR_XF, TR_LBL: TR_LBL, get TR() { return TR; }, trSyncAll: trSyncAll, trFootHTML: trFootHTML, trName: trName,
   firstMealInfo: firstMealInfo, BTS_ST: BTS_ST, CHAO_PHR: CHAO_PHR, btsNear: btsNear, btsRiverSide: btsRiverSide, btsURL: btsURL,
