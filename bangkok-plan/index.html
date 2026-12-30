@@ -2191,6 +2191,7 @@ body[data-rtfab="1"] footer{padding-bottom:calc(56px + env(safe-area-inset-botto
    2026-12-30 v8.28 — 🐛 효율 동선 권역 칩 가로 스크롤 유지(맨 앞 활성 칩으로 튀지 않게 · 방금 누른 칩이 화면 밖일 때만 최소 이동 · 새로 그려도 scrollLeft 복원 · #66474) · 🚇 최단 루트·요금 시트 실제 소요시간이 가장 짧은 옵션을 ⚡ 최단으로 맨 위 정렬(동률이면 더 싼 쪽 · #66505) · 🛵 BTS/MRT + Grab 2칩 → `🛵 최적 교통` 1칩 통합(내 일정·효율 동선·요약 카드 · 2.0km 유지 · #66545/#66559) · 상세 시트 1인 원화 중복 (₩4,680)(₩4,680) 제거 · ✨ 동선 최적화 순서가 바뀌면 거리 절감이 작아도 `이 순서로 적용` 항상 표시(같으면 닫기 · #66509) · 🗺️ 동선 확인 동선 점수 1~5 + 쉬운 문장 진단·변경 이유(km 숫자 0 · #66604/#66647) · bangkok-plan/index.html 단독
    2026-12-30 v8.29 — 🚇 최단 루트·요금 시트: Grab 직행 카드 소요 시간·요금 줄을 다른 두 카드와 같은 `.trc-total`(17px·800·테라코타 #b84733 · 원화 회색 #8a919e)로 통일 · Grab 직행의 [Grab 호출] 옆에 같은 스타일의 [실시간 교통 ↗] 버튼 2등분 나란히(flex:1 1 0 · Google Maps 자동차 길찾기 travelmode=driving · origin→destination 좌표 · 새 탭) · #66805 🗺️ 동선 확인 `✨ 동선 최적화` 클릭이 어떤 날이든 반드시 결과 카드 표시 — rtOptCalc null(4일차 등 방문·고정뿐) `✅ 이미 다녀온 일정이라 순서를 그대로 뒀어요.`(고정 포함 `✅ 다녀온·고정 일정뿐이라 바꿀 순서가 없어요.`) + [확인] · same `✅ 동선 점수 N/5 · 이미 가장 최적화된 동선이에요!` + [확인] · bangkok-plan/index.html 단독
    2026-12-30 v8.30 — ✨ 내 일정 카드 초심플 3줄(후보 카드 4줄): 번호 원 `(1)` 제목 맨 왼쪽·가게 이름 세로 중앙 정렬(후보도 같은 슬롯 번호 공유) · 2줄 `฿가격 (₩원화) · ★평점 · 영업시간` 한 줄(`예상비용`·`구글 평점`·`2인 기준`·`매일 ` 삭제) · 3줄 `[📍 지역] [km] [🛵 최적 교통]`(`직전 일정 기준` 삭제) · 4줄 액션 `[📞 문의]` 왼쪽 / `[↻ 다른 추천] [여기로 결정!]` 오른쪽 한 줄 · 자동 계산 예정 시각은 카드에서 삭제(다녀온·고정 실제 시각 `18:35~19:21`·`20:12~22:33`·`22:51`은 유지 · #66851) · `오늘 일정` 문구 제거·큰 `요약` 버튼(#66888) · 모든 Grab 버튼 연두색 #dcf8e4 + 영문 Grab 마크만(한글 그랩/호출 0) · 🚇 최단 루트·요금 시트 글씨 한 단계 확대(제목 15.5 · leg 13 · 합계 18.5 · 원화 12.75 · 카드 높이 Δ≤+4px) + 1순위 [추천] 배지 + 직행 카드 왼쪽 Grab/오른쪽 [G 실시간 교통 ↗](#66903·#66925) · 🗳️ 카드 투표 버튼 1개(`투표` 알약 → 탭 시 컴팩트 투표 시트 `나: 지현 ⇄`·👍🤔👎·실시간 결과 한 줄 → 결과 pill `👍 지현`/`👍 둘 다`/`지현 👍 · 도빙이 🤔`) + 상단 `나: 지현 ⇄` pill(#67043·#67051·#67237·#67252 · vote_set만 · plan_set POST 0) · 🔢 순서 바꾸기 시트 `[▲][▼]` 하단 고정 푸터([완료] 바로 위)·목록 flex:1 스크롤 · 📖 상세 시트 [×] 40px 고대비·핸들·아래로 스와이프 닫기(dy>70 또는 flick>0.35px/ms · #67272) · bangkok-plan/index.html 단독
+   2026-12-30 v8.31 — 🚦 최단 루트·요금 시트 실시간 교통(route_live v1.5.2 · Routes API TRAFFIC_AWARE DRIVE · 시트 열 때 최대 2요청 · 5분 Map 캐시 → 재오픈 0요청 · 직행 `실시간 40분` + 원활/보통/정체 배지 · 조합 각 Grab 구간 실시간 분+합계 갱신 · 실제 시간 기준 자동 재정렬 [추천]·⚡ 최단 · 실패는 조용히 정적 폴백) · #67412 시트 제목 20.5·출발→도착 15.5·[추천] 14·카드 제목 18·⚡ 최단 13·구간 14.5px 확대 · #67369 ★ 4.4 이름 옆 인라인(자리 없으면 다음 줄 맨 앞) · 2줄 `🕐 영업시간 · 2인 ฿240 (₩9,360)`(1인·고정은 그 기준대로) · 🔁 5일차 karrot↔plan ID 별칭 7쌍(읽기 전용 매핑) · corrAdds photo·place_id·rating·reviews 보존 · 🗳️ 요약 모드 카드·`N개 중 고르기` 묶음 헤더 투표(핑크 별 SVG `투표`/`투표 N/M` 틴트 pill · 묶음 투표 시트) · 내가 미투표면 항상 핑크 별 `투표` 배지(내가 투표하면 결과 pill · #67503·#67517) · bangkok-plan/index.html 단독
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -2643,6 +2644,56 @@ body[data-cmpon="1"] #view .cmv .trbts{font-size:calc(10.5px*min(var(--fs),1.05)
 .trc-total b{font-size:calc(18.5px*min(var(--fs),1.18))}
 .trc-total span{font-size:calc(12.75px*min(var(--fs),1.12))}
 .trc-gr{margin-top:5px;gap:6px}
+/* ================================================================
+   v8.31 (2026-12-30) — 🚦 실시간 교통(route_live) · ★ 이름 옆 별점 · 🕐 영업시간 먼저 · 2인 가격 · 5일차 ID 별칭 · 요약 모드 투표 · 핑크 별 투표 배지
+   ================================================================ */
+/* 🚦 실시간 교통 상태 배지 — 원활 #DCF8E4/#008A3C · 보통 #FEF3C7/#B45309 · 정체 #FEE2E2/#C2410C */
+.trc-tr{display:inline-flex;align-items:center;justify-content:center;margin-left:4px;padding:2px 8px;border-radius:8px;font-family:'Pretendard','DM Sans',sans-serif;font-size:calc(12.5px*min(var(--fs),1.12));font-weight:800;letter-spacing:-.2px;line-height:1.25;white-space:nowrap;vertical-align:1.5px;font-variant-numeric:tabular-nums}
+.trc-total .trc-tr{font-size:calc(12.5px*min(var(--fs),1.12));font-weight:800;color:#008A3C;margin-left:5px;letter-spacing:-.2px}
+.trc-tr.light{background:#DCF8E4;color:#008A3C}
+.trc-tr.mod{background:#FEF3C7;color:#B45309}
+.trc-tr.heavy{background:#FEE2E2;color:#C2410C}
+.trc-leg .trc-tr{font-size:calc(11.5px*min(var(--fs),1.1));padding:1px 7px;border-radius:7px;margin-left:4px;vertical-align:1px}
+.trc-wait{display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-size:calc(11.5px*min(var(--fs),1.1));font-weight:700;color:#8a919e;white-space:nowrap;vertical-align:1.5px}
+.trc-total .trc-wait{font-size:calc(11.5px*min(var(--fs),1.1));font-weight:700;color:#8a919e;margin-left:6px}
+.trc-wait i{flex:none;width:7px;height:7px;border-radius:50%;background:#e86f5a;animation:trWaitPulse 1s ease-in-out infinite}
+@keyframes trWaitPulse{0%,100%{opacity:.25}50%{opacity:1}}
+/* 📏 #67412 — 최단 루트·요금 시트 글씨 시원하게 확대 (keep-all 유지) */
+.trhead h3{font-size:calc(20.5px*min(var(--fs),1.18));font-weight:900;letter-spacing:-.4px}
+.trpl{font-size:calc(15.5px*min(var(--fs),1.16));font-weight:800;line-height:1.38}
+.trc-rec{height:auto;padding:4px 10px;font-size:calc(14px*min(var(--fs),1.12));font-weight:800;border-radius:6px;line-height:1.15}
+.trc-t{font-size:calc(18px*min(var(--fs),1.16));font-weight:900;line-height:1.28}
+.trc-b{height:auto;padding:3px 9px;font-size:calc(13px*min(var(--fs),1.1));font-weight:800;line-height:1.15}
+.trc-legs{gap:3px;margin-top:6px}
+.trc-leg{font-size:calc(14.5px*min(var(--fs),1.14));font-weight:700;line-height:1.45}
+.trc-total{font-size:calc(15.5px*min(var(--fs),1.16))}
+.trc-total b{font-size:calc(19.5px*min(var(--fs),1.18))}
+.trc-total span{font-size:calc(13px*min(var(--fs),1.12))}
+/* ⭐ #67369 — 이름 옆 작은 별점 `★ 4.4` (이름 글자 흐름 안에 인라인 · 자리가 없으면 다음 줄 맨 앞으로 자연 wrap) */
+.pnm .nm .nmr{display:inline;margin-left:5px;font-family:'DM Sans','Pretendard',sans-serif;font-size:calc(13px*var(--fs));font-weight:800;color:#5b4a45;letter-spacing:-.1px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums;text-decoration:none;vertical-align:1px}
+.pnm .nm .nmr i{font-style:normal;color:#e8a100;font-weight:900}
+.ent.alt .pnm .nm .nmr{color:#98a0ad}
+/* 🕐 v8.31 — 2줄: 🕐 영업시간 먼저 · 그다음 `2인 ฿240 (₩9,360)` */
+.pinfo .pi-hrs .pclk{flex:none;font-size:calc(13px*var(--fs));line-height:1;margin-right:1px}
+.pinfo .pi-cost .cwho{flex:none;font-size:calc(12px*var(--fs));font-weight:800;color:#b84733;letter-spacing:-.2px}
+.ent.alt .pinfo .pi-cost .cwho{color:#939ba7}
+/* 🗳️ v8.31 (#67503 · #67517) — 내가 아직 안 했으면 핑크 채움 별 SVG `투표` 배지 · 내가 투표했으면 차분한 결과 pill */
+.vpoll.star{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:42px;height:40px;min-width:42px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap;line-height:1}
+.vpoll.star .vs-star{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 3px rgba(219,90,136,.32))}
+.vpoll.star:active .vs-star{filter:drop-shadow(0 1px 2px rgba(219,90,136,.45)) brightness(.94)}
+/* 요약(컴팩트) 모드 카드 · 묶음 헤더 — 36×34 */
+.cent .csubrow .vmin.cmpvmin{margin-left:auto;flex:0 0 auto;padding-left:2px;height:auto}
+.cent .csubrow .vpoll.star,.cmp-h .vpoll.star{width:36px;height:34px;min-width:36px}
+.cmp-h .vmin{margin-left:auto;flex:0 0 auto;margin-top:-6px;margin-bottom:-6px}
+.cent .csubrow{overflow:visible}
+.cent .csubrow .vmin.cmpvmin{margin-top:-8px;margin-bottom:-8px}
+.cmp-h .vpoll.has{height:24px;min-width:0;padding:0 9px;font-size:calc(11.5px*min(var(--fs),1.1))}
+/* 🗳️ v8.31 (#67425) — 요약 모드 `N개 중 고르기` 묶음 투표 시트 */
+.sheet.gvsheet .in{max-height:78vh;overflow-y:auto;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+.gvrow{padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:#fafbfc;margin:0 0 7px;min-width:0}
+.gvrow .gvnm{font-size:calc(14.5px*min(var(--fs),1.16));font-weight:800;color:#14161a;letter-spacing:-.2px;line-height:1.3;margin:0 0 6px;word-break:keep-all;overflow-wrap:break-word}
+.gvrow .vtres{margin-top:6px}
+.gvrow .vtchips{gap:5px}
 </style>
 <script>
 /* 🔠 글자 크기 — 첫 화면을 그리기 전에 저장된 배율을 먼저 적용해 깜빡임을 막는다 */
@@ -2848,6 +2899,15 @@ try{var _fsN=parseFloat(localStorage.getItem('bangkok_plan_font'));if(_fsN>=0.8&
   </div>
 </div>
 
+<!-- 🗳️ v8.31 (#67425) — 요약 모드 `N개 중 고르기` 묶음 투표 시트 (후보별 👍🤔👎 한눈에) -->
+<div class="sheet vsheet gvsheet" id="grpVoteSheet" data-noswipe role="dialog" aria-modal="true" aria-labelledby="grpVoteTitle">
+  <div class="in">
+    <div class="vsh-hd"><h3 id="grpVoteTitle">🗳️ 투표</h3><button type="button" class="vsh-x" data-gvclose="1" aria-label="닫기">✕</button></div>
+    <div class="vsh-who"><button type="button" class="vtwho" data-vwho="1" aria-label="투표하는 사람 바꾸기">나: <b>지현</b> ⇄</button></div>
+    <div id="grpVoteList"></div>
+  </div>
+</div>
+
 <!-- 💬 v8.20 — LINE · 메일 · 전화 자동 예약 문의 시트 (openBookSheet) -->
 <div class="sheet bksheet" id="bookSheet" data-noswipe role="dialog" aria-modal="true" aria-labelledby="bkTitle">
   <div class="in" id="bookIn"></div>
@@ -2897,6 +2957,42 @@ DAYS.forEach(d => { DAYBY[d.n] = d; });
 const byId = {};
 DAYS.forEach(d => d.items.forEach(i => { i.homeDay = d.n; byId[i.id] = i; }));
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+/* 🔁 v8.31 — 5일차 ID 양방향 호환: bangkok-karrot ID ↔ bangkok-plan DATA ID (7쌍 · 서버 데이터 무수정 · 읽기 전용 매핑)
+   · karrot 이 쓴 orders["5"] 가 karrot id 로 들어와도 bangkok-plan 카드가 그 순서 그대로 그려지게 '읽을 때만' 바꿔 준다
+   · 반대 방향(plan id → karrot id)은 PK_ID_ALIAS_REV (다른 앱이 참고할 때) · 공백·대소문자·하이픈 무시 매칭 보조 테이블 포함 */
+const PK_ID_ALIAS = {
+  'd5-cloud': 'd5-cloud-phranakhon',
+  'd5-watarun': 'd5-watarun-fried-pork',
+  'd5-bankhaek': 'd5-ban-khaek',
+  'd5-jehjong': 'd5-jehjong-mootod',
+  'd5-olddaisy': 'd5-old-daisy',
+  'd5-vivi': 'd5-vivi-coffee',
+  'd5-craftsman-oldtown': 'd5-craftsman'
+};
+const PK_ID_ALIAS_REV = {};
+Object.keys(PK_ID_ALIAS).forEach(function (k) { PK_ID_ALIAS_REV[PK_ID_ALIAS[k]] = k; });
+function pkIdNorm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, ''); }
+const PK_ID_ALIAS_LOOSE = {};
+Object.keys(PK_ID_ALIAS).forEach(function (k) {
+  PK_ID_ALIAS_LOOSE[pkIdNorm(k)] = PK_ID_ALIAS[k];
+  PK_ID_ALIAS_LOOSE[pkIdNorm(PK_ID_ALIAS[k])] = PK_ID_ALIAS[k];
+});
+function pkAliasId(k) {
+  if (typeof k !== 'string' || !k) return k;
+  if (byId[k]) return k;
+  if (PK_ID_ALIAS[k]) return PK_ID_ALIAS[k];
+  return PK_ID_ALIAS_LOOSE[pkIdNorm(k)] || k;
+}
+function pkAliasOrder(arr) {
+  if (!Array.isArray(arr)) return arr;
+  const out = [];
+  arr.forEach(function (k) {
+    if (typeof k !== 'string' || !k) return;
+    const a = pkAliasId(k);
+    if (out.indexOf(a) < 0) out.push(a);
+  });
+  return out;
+}
 const pk = i => String(i && i.name != null ? i.name : '').replace(/\s+/g, ' ').trim();
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 /* 탭의 지역 줄 — 좁은 버튼 폭에 맞게 가운데점 좌우 공백을 없앤다(`프롬퐁·통로·에까마이`) */
@@ -3400,6 +3496,11 @@ function basisOf(o) { const c = courseOf(o); return (c && c.b) ? c.b : (o.basis 
    🧍 개인 단독(solo: true — 빌라마켓·Black Canyon·1일차 항목처럼 '내 것'만 쓴 돈)도 인원과 무관하게 ×1 */
 function paxMul(o) { return (o && (o.partySize === 1 || o.fixedCost || o.solo)) ? 1 : state.pax; }
 function costAt(o) { return costOf(o) * paxMul(o); }
+/* 🏷️ v8.31 (#67369) — 카드 2줄 가격 앞 실제 기준: 기본 `2인`(costAt = cost × 2) · 1인 예약(partySize 1)·개인(solo)·고정(fixedCost)은 그 기준대로 */
+function costWhoTxt(o) {
+  if (paxMul(o) === 1) return (o && o.fixedCost) ? '고정' : '1인';
+  return (state.pax || 2) + '인';
+}
 /* 💸 합계용 — '공동 소비분만 반영' 원칙: 개인 단독(solo) 항목은 이 날 합계·현지+교통에서 뺀다(카드에는 개인 금액을 그대로 표시) */
 function sumCost(o) { return (o && o.solo) ? 0 : costAt(o); }
 function vchipsHTML(o) {
@@ -3756,7 +3857,7 @@ function planSyncApply(s) {
     Object.keys(s.orders).forEach(function (k) {
       const dn = Number(k);
       if (!DAYBY[dn] || !Array.isArray(s.orders[k])) return;
-      const arr = s.orders[k].filter(function (x) { return typeof x === 'string' && x; }).slice(0, 80);
+      const arr = s.orders[k].filter(function (x) { return typeof x === 'string' && x; }).slice(0, 80);   /* 🔁 v8.31 — 서버 원본 그대로 보관 · 해석은 applyOrder 에서 pkAliasId 로 읽기 전용 */
       if (arr.length > 1) next.orders[dn] = arr;
     });
   }
@@ -3801,6 +3902,10 @@ function planSyncApply(s) {
     });
   }
   if (Array.isArray(s.corrAdds)) {
+    /* 🔁 v8.31 — 서버 corrAdds 에 photo·place_id·rating·reviews 가 빠져 있으면(다른 앱이 덮어쓴 경우)
+       이 기기에 남아 있는 로컬 값이 비어 있지 않을 때만 그대로 보존한다 (빈 값으로 덮어쓰지 않는다) */
+    const prevCorr = {};
+    (state.corrAdds || []).forEach(function (x) { if (x && x.id) prevCorr[x.id] = x; });
     s.corrAdds.forEach(function (a) {
       if (!a || !DAYBY[Number(a.day)] || typeof a.key !== 'string' || !a.key) return;
       const dn = Number(a.day);
@@ -3808,7 +3913,7 @@ function planSyncApply(s) {
       if (a.manual || String(a.key).indexOf('q:') === 0) {
         const ml = (Array.isArray(a.ll) && a.ll.length === 2 && isFinite(Number(a.ll[0])) && isFinite(Number(a.ll[1]))) ? [Number(a.ll[0]), Number(a.ll[1])] : null;
         const okk = ['thai', 'west', 'cafe', 'amazon', 'spa', 'bar', 'shop', 'sight'];
-        next.corrAdds.push({ id: 'ca:' + dn + ':' + a.key, day: dn, key: a.key, pid: null, catK: null, manual: 1,
+        const rec = { id: 'ca:' + dn + ':' + a.key, day: dn, key: a.key, pid: null, catK: null, manual: 1,
           afterKey: '', dur: Number(a.dur) || 60, name: String(a.name || '').trim(), cost: Number(a.cost) || 0,
           zone: a.zone || '직접 추가', visited: false,
           map: (typeof a.map === 'string' && /^https?:\/\//i.test(a.map)) ? a.map : '', ll: ml,
@@ -3818,7 +3923,18 @@ function planSyncApply(s) {
           rating: (isFinite(Number(a.rating)) && Number(a.rating) > 0 && Number(a.rating) <= 5) ? (Math.round(Number(a.rating) * 10) / 10) : undefined,
           reviews: (isFinite(Number(a.reviews)) && Number(a.reviews) > 0) ? Math.round(Number(a.reviews)) : undefined,
           photo: (typeof a.photo === 'string' && /^https:\/\//i.test(a.photo)) ? a.photo : undefined,
-          place_id: (typeof a.place_id === 'string' && /^[A-Za-z0-9_-]{1,120}$/.test(a.place_id)) ? a.place_id : undefined });
+          photo_name: (typeof a.photo_name === 'string' && /^places\/[A-Za-z0-9_-]+\/photos\/[A-Za-z0-9_-]+$/.test(a.photo_name)) ? a.photo_name : undefined,
+          place_id: (typeof a.place_id === 'string' && /^[A-Za-z0-9_-]{1,120}$/.test(a.place_id)) ? a.place_id : undefined };
+        const pv = prevCorr[rec.id];
+        if (pv) {
+          if (!rec.photo && typeof pv.photo === 'string' && /^https?:\/\//i.test(pv.photo)) rec.photo = pv.photo;
+          if (!rec.photo_name && typeof pv.photo_name === 'string' && /^places\/[A-Za-z0-9_-]+\/photos\/[A-Za-z0-9_-]+$/.test(pv.photo_name)) rec.photo_name = pv.photo_name;
+          if (!rec.place_id && typeof pv.place_id === 'string' && /^[A-Za-z0-9_-]{1,120}$/.test(pv.place_id)) rec.place_id = pv.place_id;
+          if (rec.rating == null && pv.rating != null && pv.rating !== '' && isFinite(Number(pv.rating)) && Number(pv.rating) > 0 && Number(pv.rating) <= 5) rec.rating = Math.round(Number(pv.rating) * 10) / 10;
+          if (!rec.reviews && pv.reviews && isFinite(Number(pv.reviews)) && Number(pv.reviews) > 0) rec.reviews = Math.round(Number(pv.reviews));
+          if (!rec.cost && pv.cost) rec.cost = Number(pv.cost) || 0;
+        }
+        next.corrAdds.push(rec);
         return;
       }
       const pid = (a.pid && byId[a.pid]) ? a.pid : null;
@@ -3865,7 +3981,7 @@ function pkV826Day5Ensure() {
       if (oi >= 0) { state.off.splice(oi, 1); ch++; }
     });
     const d = DAYBY[5];
-    const ord0 = (d && state.orders && Array.isArray(state.orders[5])) ? state.orders[5].slice() : null;
+    const ord0 = (d && state.orders && Array.isArray(state.orders[5])) ? state.orders[5].map(pkAliasId).slice() : null;
     if (d && ord0 && ord0.length > 1) {
       const curKind = {};
       entries(d).forEach(function (e) {
@@ -5175,8 +5291,9 @@ function eMin(e) {
 
 /* 사용자가 드래그로 정한 순서(state.orders)를 시간순 기본 목록에 덮어쓴다. */
 function applyOrder(d, list) {
-  const ord = state.orders[d.n];
-  if (!Array.isArray(ord) || ord.length < 2) return list;
+  const rawOrd = state.orders[d.n];
+  if (!Array.isArray(rawOrd) || rawOrd.length < 2) return list;
+  const ord = rawOrd.map(pkAliasId);   /* 🔁 v8.31 — karrot ID 가 들어와도 bangkok-plan 카드가 그 순서대로 (state.orders 는 그대로) */
   const pos = {};
   ord.forEach((k, i) => { if (pos[k] == null) pos[k] = i; });
   let last = -1;
@@ -5245,11 +5362,12 @@ function moveSelect(o, e, tday) {
 function infoHref(o){ return '../bangkok/?place=' + encodeURIComponent(pk(o)); }
 /* 🗺️ 일정 카드의 장소명 — 누르면 그 장소의 구글 지도(o.map)가 새 탭으로 열린다.
    지도 링크가 없는 카드(고정 항목·숙소 복귀 등)는 일반 글자 그대로 둔다. */
-function nmHTML(o){
+function nmHTML(o, extra){
   const t = esc(o.name);
-  if (!o.map) return '<div class="nm">' + t + '</div>';
+  const ex = extra || '';   /* ⭐ v8.31 (#67369) — 이름 옆 인라인 별점(`★ 4.4`)을 이름 글자 흐름 안에 붙인다 */
+  if (!o.map) return '<div class="nm">' + t + ex + '</div>';
   return '<a class="nm" href="' + esc(o.map) + '" target="_blank" rel="noopener" data-nmap="1" aria-label="' +
-    esc(o.name) + ' 구글 지도에서 열기"><span class="nt">' + t + '</span></a>';
+    esc(o.name) + ' 구글 지도에서 열기"><span class="nt">' + t + '</span>' + ex + '</a>';
 }
 /* 📖 전체 보기 줄의 장소명 — 같은 규칙(o.map 새 탭). 줄의 나머지를 누르면 상세가 열린다 */
 function ovNameHTML(e) {
@@ -5349,6 +5467,14 @@ function rateBriefHTML(o) {
   const n = parseFloat(m[1]);
   if (!isFinite(n) || n <= 0) return '';
   return '<span class="prate" aria-label="구글 평점 ' + n.toFixed(1) + '">★ ' + n.toFixed(1) + '</span>';
+}
+/* ⭐ v8.31 (#67369) — 이름 옆 인라인 별점 `★ 4.4` — 이름 글자 흐름 안에 붙어 자리가 없으면 다음 줄 맨 앞으로 자연 wrap (칸 높이 유지) */
+function rateNmHTML(o) {
+  const m = String((o && o.rate) || '').match(/(\d+(?:\.\d+)?)/);
+  if (!m) return '';
+  const n = parseFloat(m[1]);
+  if (!isFinite(n) || n <= 0) return '';
+  return '<span class="nmr" aria-label="구글 평점 ' + n.toFixed(1) + '"><i>★</i> ' + n.toFixed(1) + '</span>';
 }
 /* 🕒 v8.30 — 카드 2줄용 영업시간: `매일 ` 접두사만 떼고 요일 표기(월–토 05:00–16:00 · 월 10:00–17:00)는 짧게 그대로 */
 function hoursCardBrief(o) {
@@ -5502,17 +5628,16 @@ function entryHTML(e, d, mv, ord, ordOpt, prevGroup, dispNum, pkOpt) {
      · `예상비용` 배지 · `구글 평점` 문구 · `2인 기준` · `매일 ` 접두사는 군더더기라 뺀다 (#66835) */
   const infoItems = [];
   if (o.visited === true || e.alt) infoItems.push(tmHTML(e, d));
+  /* 🕐 v8.31 (#67369) — 2줄: `🕐 월–토 05:00–16:00 · 2인 ฿240 (₩9,360)` — 영업시간 먼저(시계 아이콘) → 실제 계산 기준 가격(2인/1인) */
+  const hrsTxt = hoursCardBrief(o);
+  if (hrsTxt) infoItems.push('<span class="pi-hrs"><span class="pclk" aria-hidden="true">🕐</span> ' + esc(hrsTxt) + '</span>');
   if (costOf(o)) {
-    infoItems.push('<span class="pi-cost" data-nokrw><b class="camt">' + thb(costAt(o)) + '</b><span class="ckrw">(₩' +
+    infoItems.push('<span class="pi-cost" data-nokrw><span class="cwho">' + esc(costWhoTxt(o)) + '</span><b class="camt">' + thb(costAt(o)) + '</b><span class="ckrw">(₩' +
       Math.round(costAt(o) * KRW).toLocaleString('en-US') + ')</span></span>');
   } else if (e.kind === 'corr' && /가격\s*미확인/.test(String(o.basis || ''))) {
     infoItems.push('<span class="pi-misc" data-nokrw>가격 미확인</span>');
   }
-  const rateH = rateBriefHTML(o);
-  if (rateH) infoItems.push(rateH);
   if (!gal) { const rc0 = roleChip(o, eTime(e), d.n, true); if (rc0) infoItems.push(rc0); }
-  const hrsTxt = hoursCardBrief(o);
-  if (hrsTxt) infoItems.push('<span class="pi-hrs">' + esc(hrsTxt) + '</span>');
   if (candOn0) infoItems.push('<span class="candb">후보</span>');
   if (e.alt) infoItems.push('<span class="altb">보류</span>');
   if (o.solo) infoItems.push('<span class="solo-tag">개인</span>');
@@ -5555,7 +5680,7 @@ function entryHTML(e, d, mv, ord, ordOpt, prevGroup, dispNum, pkOpt) {
     swTrayHTML(e, d) +
     '<div class="bd">' + visitedBadge(e) +
     (gal ? '<div class="pngal" data-noswipe="1">' + gal + '</div>' : '') +
-    '<div class="pnm"><div class="pnm-t"><div class="pnm-h">' + ordHTML + nmHTML(o) + bsBadge(o) + '</div></div>' + mvPair + '</div>' +
+    '<div class="pnm"><div class="pnm-t"><div class="pnm-h">' + ordHTML + nmHTML(o, rateNmHTML(o)) + bsBadge(o) + '</div></div>' + mvPair + '</div>' +
     infoRow + locRow +
     (e.kind === 'corr' && o.menu ? '<div class="corrmenu">' + esc(noFreeText(o.menu)) + '</div>' : '') +
     vchipsHTML(o) +
@@ -16644,7 +16769,7 @@ function trPillHTML(oll, dll, oname, dname, cls) {
 
 /* ---------- 노선도 SVG (v12.12 그대로 · 라이트 코랄 톤) ---------- */
 const TR_KEY = 'bangkok_plan_transit_v1';
-var TR = { from: '', to: '', auto: 1, mode: 'from', q: '', v: null, mapOpen: false, pl: null, rec: null, el: null, pointers: {}, drag: null, pinch: null };
+var TR = { from: '', to: '', auto: 1, mode: 'from', q: '', v: null, mapOpen: false, pl: null, rec: null, el: null, pointers: {}, drag: null, pinch: null, live: null };
 function trSave() { try { localStorage.setItem(TR_KEY, JSON.stringify({ from: TR.from, to: TR.to, auto: TR.auto ? 1 : 0 })); } catch (e) {} }
 function trLoad() {
   try {
@@ -16860,11 +16985,111 @@ function trXferTxt(r) {
   for (let x = 0; x < r.xfers.length; x++) xf.push(trName(TR_ST[r.xfers[x][0]][0]) + '↔' + trName(TR_ST[r.xfers[x][1]][0]));
   return xf.join(' · ');
 }
-function trRecOrder(rec) {   /* v8.28 — 소요시간 짧은 순 · 동률이면 더 싼 쪽 · 그래도 같으면 Grab+전철 → Grab 직행 → 전철+도보 */
+/* 🚦 v8.31 — 실시간 교통(route_live · Apps Script v1.5.2 · Google Routes API TRAFFIC_AWARE · DRIVE)
+   · 최단 루트·요금 시트를 열 때만 최대 2요청(직행 direct + Grab+전철 combo pairs 2구간) · TWO_WHEELER 금지
+   · 같은 좌표쌍은 5분 인메모리 Map 캐시(실패는 60초 캐시) → 재오픈 시 서버 호출 0 · 일 100회 상한 보호
+   · 열자마자 정적 추정으로 즉시 렌더 + `실시간 확인 중…` 점 → 응답 오면 숫자 교체 · 실제 시간 기준 자동 재정렬
+   · ok:false(busy·quota_exceeded·routes_denied·bad_coords)·네트워크 오류는 메시지 없이 정적 추정으로 조용히 폴백 */
+const TR_LIVE_TTL = 300000;
+const TR_LIVE_CACHE = new Map();
+let TR_LIVE_SEQ = 0;
+function trLiveLL(a, b) { return Number(a).toFixed(5) + ',' + Number(b).toFixed(5); }
+function trLiveKeyD(o, d) { return 'd|' + trLiveLL(o.lat, o.lng) + '>' + trLiveLL(d.lat, d.lng); }
+function trLiveKeyC(o, sa, sb, d) { return 'c|' + trLiveLL(o.lat, o.lng) + '>' + trLiveLL(sa[5], sa[6]) + '|' + trLiveLL(sb[5], sb[6]) + '>' + trLiveLL(d.lat, d.lng); }
+function trLiveCacheGet(k) {
+  const c = TR_LIVE_CACHE.get(k); if (!c) return null;
+  if (Date.now() - c.at > (c.fail ? 60000 : TR_LIVE_TTL)) { TR_LIVE_CACHE.delete(k); return null; }
+  return c;
+}
+function trLiveShape(res) {
+  if (!res || res.ok !== true) return null;
+  if (res.pairs != null) {
+    if (!Array.isArray(res.pairs) || res.pairs.length < 2) return null;
+    const p1 = res.pairs[0] || {}, p3 = res.pairs[1] || {};
+    if (p1.ok !== true || p3.ok !== true || !(Number(p1.duration_min) > 0) || !(Number(p3.duration_min) > 0)) return null;
+    return { m1: Math.round(Number(p1.duration_min)), d1: Math.max(0, Math.round(Number(p1.delay_min) || 0)), t1: String(p1.traffic || 'light'),
+             m3: Math.round(Number(p3.duration_min)), d3: Math.max(0, Math.round(Number(p3.delay_min) || 0)), t3: String(p3.traffic || 'light') };
+  }
+  if (!(Number(res.duration_min) > 0)) return null;
+  return { dur: Math.round(Number(res.duration_min)), delay: Math.max(0, Math.round(Number(res.delay_min) || 0)), traffic: String(res.traffic || 'light') };
+}
+function trLiveJSON(t) { try { return JSON.parse(String(t || '').trim()); } catch (e) { return null; } }
+function trLiveStart() {
+  const seq = ++TR_LIVE_SEQ;
+  const L = { direct: null, combo: null, pending: false, seq: seq };
+  TR.live = L;
+  const pl = TR.pl, rec = TR.rec;
+  if (!pl || !rec) return;
+  const o = pl.o, d = pl.d, c = rec.combo;
+  if (!o || !d) return;
+  const kd = trLiveKeyD(o, d);
+  const cd = trLiveCacheGet(kd);
+  if (cd && !cd.fail) L.direct = cd.val;
+  let kc = '', cc = null;
+  if (c && c.a && c.b) {
+    const sa = TR_ST[c.a.i], sb = TR_ST[c.b.i];
+    kc = trLiveKeyC(o, sa, sb, d);
+    cc = trLiveCacheGet(kc);
+    if (cc && !cc.fail) L.combo = cc.val;
+  }
+  const needD = !cd, needC = !!kc && !cc;
+  if (!needD && !needC) return;      /* 전부 캐시 히트 → 서버 호출 0 · 바로 실시간 표시 */
+  L.pending = true;
+  let left = (needD ? 1 : 0) + (needC ? 1 : 0);
+  function settle(key, kind, res) {
+    const val = trLiveShape(res);
+    if (val) TR_LIVE_CACHE.set(key, { at: Date.now(), val: val });
+    else TR_LIVE_CACHE.set(key, { at: Date.now(), fail: true });
+    if (TR.live && TR.live.seq === seq) {
+      TR.live[kind] = val || null;
+      left--;
+      if (left <= 0) TR.live.pending = false;
+      if (TR.rec === rec && trSheetEl && trSheetEl.classList.contains('on')) trRenderKeepScroll();
+    }
+  }
+  function get(url, key, kind) {
+    fetch(url, { cache: 'no-store', redirect: 'follow' })
+      .then(function (r) { return r.text(); })
+      .then(function (t) { settle(key, kind, trLiveJSON(t)); })
+      .catch(function () { settle(key, kind, null); });
+  }
+  if (needD) {
+    get(SPLIT_API + '?action=route_live&olat=' + Number(o.lat).toFixed(6) + '&olng=' + Number(o.lng).toFixed(6) +
+        '&dlat=' + Number(d.lat).toFixed(6) + '&dlng=' + Number(d.lng).toFixed(6), kd, 'direct');
+  }
+  if (needC) {
+    const sa = TR_ST[c.a.i], sb = TR_ST[c.b.i];
+    const pairs = [o.lat, o.lng, sa[5], sa[6]].map(function (v) { return Number(v).toFixed(6); }).join(',') + ';' +
+                  [sb[5], sb[6], d.lat, d.lng].map(function (v) { return Number(v).toFixed(6); }).join(',');
+    get(SPLIT_API + '?action=route_live&pairs=' + encodeURIComponent(pairs), kc, 'combo');
+  }
+}
+function trRenderKeepScroll() {
+  const b0 = document.getElementById('trBody');
+  const st = b0 ? b0.scrollTop : 0;
+  trRender();
+  const b1 = document.getElementById('trBody');
+  if (b1) b1.scrollTop = st;
+}
+function trLiveTrafficCls(t) { return t === 'heavy' ? 'heavy' : (t === 'moderate' ? 'mod' : 'light'); }
+function trLiveTrafficTxt(t, delay) {
+  if (t === 'heavy') return '정체 +' + Math.max(0, Math.round(Number(delay) || 0)) + '분';
+  if (t === 'moderate') return '보통 +' + Math.max(0, Math.round(Number(delay) || 0)) + '분';
+  return '원활';
+}
+function trLiveBadgeHTML(t, delay) {
+  return '<span class="trc-tr ' + trLiveTrafficCls(t) + '">' + trLiveTrafficTxt(t, delay) + '</span>';
+}
+function trLiveWaitHTML() {
+  return (TR.live && TR.live.pending) ? '<span class="trc-wait"><i></i>실시간 확인 중…</span>' : '';
+}
+function trRecOrder(rec) {   /* v8.28 — 소요시간 짧은 순 · 동률이면 더 싼 쪽 · 그래도 같으면 Grab+전철 → Grab 직행 → 전철+도보
+   🚦 v8.31 — 실시간 교통 응답이 있으면 실제 소요시간으로 다시 정렬 → 진짜 제일 빠른 카드가 맨 위 [추천] · ⚡ 최단 */
   if (!rec) return [];
+  const L = TR.live || {};
   const opt = [];
-  if (rec.combo) opt.push({ k: 'combo', m: rec.combo.totalMin, c: rec.combo.totalFare });
-  if (rec.direct) opt.push({ k: 'direct', m: rec.direct.m, c: rec.direct.x });
+  if (rec.combo) opt.push({ k: 'combo', m: (L.combo ? (L.combo.m1 + rec.combo.route.mins + L.combo.m3) : rec.combo.totalMin), c: rec.combo.totalFare });
+  if (rec.direct) opt.push({ k: 'direct', m: (L.direct ? L.direct.dur : rec.direct.m), c: rec.direct.x });
   if (rec.walk) opt.push({ k: 'walk', m: rec.walk.totalMin, c: rec.walk.route.total });
   const rank = { combo: 0, direct: 1, walk: 2 };
   opt.sort(function (a, b) { return (a.m - b.m) || (a.c - b.c) || (rank[a.k] - rank[b.k]); });
@@ -16873,9 +17098,12 @@ function trRecOrder(rec) {   /* v8.28 — 소요시간 짧은 순 · 동률이�
 function trRecHTML(rec) {
   if (!rec) return '';
   const o = TR.pl && TR.pl.o, d = TR.pl && TR.pl.d;
+  const L = TR.live || {};
+  const lc = L.combo || null, ld = L.direct || null;
   /* ⚡ v8.28 — 실제 소요시간(min)이 가장 짧은 옵션을 맨 위 1순위 카드로 + ⚡ 최단 배지 (동률이면 더 싼 쪽 · 같으면 Grab+전철)
      🟢 v8.30 (#66903) — 1순위 카드 제목 맨 앞에 [추천] 배지 · 글씨 한 단계 확대(높이는 그대로)
-     · Grab 버튼은 연두색 바탕 + 영문 Grab 마크만 · 직행 카드는 왼쪽 [Grab] / 오른쪽 [G 실시간 교통 ↗] (v8.29 자리 그대로 · #66925) */
+     · Grab 버튼은 연두색 바탕 + 영문 Grab 마크만 · 직행 카드는 왼쪽 [Grab] / 오른쪽 [G 실시간 교통 ↗] (v8.29 자리 그대로 · #66925)
+     🚦 v8.31 — 실시간 교통(route_live): 직행 `실시간 40분` + 원활/보통/정체 배지 · 조합 각 Grab 구간 실시간 분 + 합계 갱신 · 응답 전엔 `실시간 확인 중…` */
   const opt = trRecOrder(rec);
   const fastKey = opt.length ? opt[0].k : '';
   const recB = '<span class="trc-rec">추천</span>';
@@ -16887,15 +17115,17 @@ function trRecHTML(rec) {
       const c = rec.combo, r = c.route;
       const aKl = trKo(c.a.code), bKl = trKo(c.b.code), aEn = trName(c.a.code), bEn = trName(c.b.code);
       const aSt = TR_ST[c.a.i], xft = trXferTxt(r);
+      const m1 = lc ? lc.m1 : c.m1, m3 = lc ? lc.m3 : c.m3;
+      const totMin = lc ? (lc.m1 + r.mins + lc.m3) : c.totalMin;
       let midLeg = '🚇 <b>' + esc(aKl) + '</b>→<b>' + esc(bKl) + '</b> ' + r.mins + '분 <span class="tr-f">฿' + trFmtN(r.total) + '</span> · ' + r.stops + '정거장' + (xft ? ' · 환승 ' + esc(xft) : '');
       h += '<section class="trc' + (isBest ? ' best' : '') + '" data-trc="combo">' +
         '<div class="trc-h">' + (isBest ? recB : '') + '<span class="trc-t">🛵 Grab + 🚇 전철</span>' + (isBest ? fastB : '') + '</div>' +
         '<div class="trc-legs">' +
-          '<div class="trc-leg">🛵 출발→<b>' + esc(aKl) + '</b> ' + c.m1 + '분 <span class="tr-f">~฿' + c.x1 + '</span></div>' +
+          '<div class="trc-leg">🛵 출발→<b>' + esc(aKl) + '</b> ' + m1 + '분' + (lc ? trLiveBadgeHTML(lc.t1, lc.d1) : '') + ' <span class="tr-f">~฿' + c.x1 + '</span></div>' +
           '<div class="trc-leg">' + midLeg + '</div>' +
-          '<div class="trc-leg">🛵 <b>' + esc(bKl) + '</b>→도착 ' + c.m3 + '분 <span class="tr-f">~฿' + c.x3 + '</span></div>' +
+          '<div class="trc-leg">🛵 <b>' + esc(bKl) + '</b>→도착 ' + m3 + '분' + (lc ? trLiveBadgeHTML(lc.t3, lc.d3) : '') + ' <span class="tr-f">~฿' + c.x3 + '</span></div>' +
         '</div>' +
-        '<div class="trc-total"><b>' + c.totalMin + '분</b> · <b>฿' + trFmtN(c.totalFare) + '</b> <span>(' + trWon(c.totalFare) + ')</span></div>' +
+        '<div class="trc-total"><b>' + totMin + '분</b> · <b>฿' + trFmtN(c.totalFare) + '</b> <span>(' + trWon(c.totalFare) + ')</span>' + trLiveWaitHTML() + '</div>' +
         '<div class="trc-gr">' +
           '<a class="trc-grab" href="' + esc(trGrabHref(aSt[5], aSt[6], aEn)) + '" target="_blank" rel="noopener" data-trgrab="leg1" aria-label="출발 → ' + esc(aEn) + ' Grab"><span class="trc-seg">출발→역</span>' + grabMarkSVG() + '</a>' +
           '<a class="trc-grab" href="' + esc(trGrabHref(d.lat, d.lng, grabLabel(d.name) || d.name)) + '" target="_blank" rel="noopener" data-trgrab="leg2" aria-label="' + esc(bEn) + ' → 도착 Grab"><span class="trc-seg">역→도착</span>' + grabMarkSVG() + '</a>' +
@@ -16905,8 +17135,9 @@ function trRecHTML(rec) {
       const dd = rec.direct;
       h += '<section class="trc' + (isBest ? ' best' : '') + '" data-trc="direct">' +
         '<div class="trc-h">' + (isBest ? recB : '') + '<span class="trc-t">🛵 Grab 직행</span>' + (isBest ? fastB : '') + '</div>' +
-        /* v8.29 — 다른 두 카드와 같은 .trc-total 폰트(17px 800 테라코타 · 원화 회색)로 통일 */
-        '<div class="trc-total"><b>약 ' + dd.m + '분</b> · <b>~฿' + dd.x + '</b> <span>(' + trWon(dd.x) + ')</span></div>' +
+        /* v8.29 — 다른 두 카드와 같은 .trc-total 폰트(17px 800 테라코타 · 원화 회색)로 통일
+           🚦 v8.31 — 실시간 응답 오면 `실시간 40분` + 원활/보통/정체 배지 */
+        '<div class="trc-total"><b>' + (ld ? ('실시간 ' + ld.dur + '분') : ('약 ' + dd.m + '분')) + '</b>' + (ld ? trLiveBadgeHTML(ld.traffic, ld.delay) : '') + ' · <b>~฿' + dd.x + '</b> <span>(' + trWon(dd.x) + ')</span>' + trLiveWaitHTML() + '</div>' +
         '<div class="trc-gr">' +
           '<a class="trc-grab" href="' + esc(trGrabHref(d.lat, d.lng, grabLabel(d.name) || d.name)) + '" target="_blank" rel="noopener" data-trgrab="direct" aria-label="' + esc(d.name) + ' Grab">' + grabMarkSVG() + '</a>' +
           (trDriveHref() ? '<a class="trc-grab trc-live" href="' + esc(trDriveHref()) + '" target="_blank" rel="noopener" data-trlive="1" aria-label="' + esc(d.name) + ' 실시간 교통 구글 지도 길찾기">' + GOOG_G_SVG + '<span>실시간 교통 ↗</span></a>' : '') +
@@ -17088,10 +17319,11 @@ function openTrSheet(opts) {
   }
   TR.mode = TR.from ? (TR.to ? 'from' : 'to') : 'from';
   TR.v = trDefView();
+  trLiveStart();          /* 🚦 v8.31 — 실시간 교통(캐시 5분 · 열 때 최대 2요청) — 응답 전엔 정적 추정 + `실시간 확인 중…` */
   trSheetEl.classList.add('on');
   trRender();
 }
-function closeTrSheet() { if (trSheetEl) trSheetEl.classList.remove('on'); TR.pl = null; TR.rec = null; }
+function closeTrSheet() { if (trSheetEl) trSheetEl.classList.remove('on'); TR.pl = null; TR.rec = null; TR.live = null; }
 function trSwapPins() {
   const a = TR.from; TR.from = TR.to; TR.to = a;
   if (TR.pl) {
@@ -17101,12 +17333,14 @@ function trSwapPins() {
   }
   trSave();
   TR.mode = 'from';
+  trLiveStart();
   trRender();
 }
 function trClearPins() {
   TR.from = ''; TR.to = ''; TR.mode = 'from'; TR.q = ''; TR.auto = 1;
   TR.pl = null; TR.rec = null;
   trSave();
+  trLiveStart();
   trRender();
 }
 function trLocPin() {
@@ -17122,6 +17356,7 @@ function trLocPin() {
     TR.rec = trRecommend([TR.pl.o.lat, TR.pl.o.lng], [TR.pl.d.lat, TR.pl.d.lng]);
   }
   TR.auto = 0; trSave();
+  trLiveStart();
   trRender();
   toast('📍 출발 · ' + trKo(TR.from));
 }
@@ -17211,14 +17446,40 @@ function votePollAria(key) {
   const res = voteResultHTML(key);
   return res + ' · 눌러서 투표하기';
 }
+/* 🗳️ v8.31 (#67503 · #67517) — 둥글고 통통한 핑크 채움 5각 별 SVG 안에 흰 글씨 `투표` (줄바꿈 0 · flex-shrink 0)
+   표시 기준 = '전체 0표' 가 아니라 '현재 사용자(me) 미투표': !votes[key][me] → 항상 핑크 별 `투표` (상대가 먼저 했어도)
+   내가 투표했으면 → 차분한 틴트 결과 pill (`👍 지현` / `👍 도빙이` / `👍 둘 다` / `지현 👍 · 도빙이 🤔`) */
+const VOTE_STAR_SVG = '<svg class="vs-star" viewBox="0 0 42 40" aria-hidden="true" focusable="false">' +
+  '<path d="M21.0 3.2 L28.1 11.7 L38.3 15.8 L32.4 25.1 L31.7 36.1 L21.0 33.4 L10.3 36.1 L9.6 25.1 L3.7 15.8 L13.9 11.7 Z" fill="#DB5A88" stroke="#DB5A88" stroke-width="3" stroke-linejoin="round"/>' +
+  '<text x="21" y="24.4" text-anchor="middle" font-family="Pretendard, DM Sans, Apple SD Gothic Neo, sans-serif" font-size="9.3" font-weight="900" fill="#fff" letter-spacing="-.45">투표</text></svg>';
 function votePollBtnHTML(key) {
   if (!key) return '';
-  const t = votePollText(key), has = !!t, al = votePollAria(key);
-  return '<button type="button" class="vpoll' + (has ? ' has' : '') + '" data-vpoll="' + esc(key) + '" aria-haspopup="dialog" aria-label="' + esc(al) + '" title="' + esc(al) + '">' + esc(t || '투표') + '</button>';
+  const al = votePollAria(key);
+  const mine = voteOf(key, voteWho());
+  if (!mine) return '<button type="button" class="vpoll star" data-vpoll="' + esc(key) + '" aria-haspopup="dialog" aria-label="' + esc(al) + '" title="' + esc(al) + '">' + VOTE_STAR_SVG + '</button>';
+  const t = votePollText(key);
+  return '<button type="button" class="vpoll has" data-vpoll="' + esc(key) + '" aria-haspopup="dialog" aria-label="' + esc(al) + '" title="' + esc(al) + '">' + esc(t) + '</button>';
 }
 function votePollWrap(o) {
   const key = voteKeyOf(o); if (!key) return '';
   return '<span class="vmin" data-vpollwrap="' + esc(key) + '" data-noswipe="1">' + votePollBtnHTML(key) + '</span>';
+}
+/* 🗳️ v8.31 (#67425) — 요약 모드 `N개 중 고르기` 묶음 헤더 오른쪽 투표: 내가 아직 아무것도 안 했으면 핑크 별 · 했으면 `투표 N/M` 틴트 pill */
+function voteGroupKeysOf(el) {
+  const grp = el && el.closest ? el.closest('.cmpgrp') : null;
+  if (!grp) return [];
+  return Array.prototype.map.call(grp.querySelectorAll('[data-vpollwrap]'), function (x) { return x.getAttribute('data-vpollwrap') || ''; }).filter(Boolean);
+}
+function voteGroupBtnHTML(keys) {
+  keys = (keys || []).filter(Boolean);
+  if (!keys.length) return '';
+  const who = voteWho();
+  let mine = 0;
+  keys.forEach(function (k) { if (voteOf(k, who)) mine++; });
+  const nm = '묶음 투표 · ' + keys.length + '곳 중 고르기';
+  if (!mine) return '<button type="button" class="vpoll star vpoll-cmp" data-gvote="1" aria-haspopup="dialog" aria-label="' + esc(nm) + '" title="' + esc(nm) + '">' + VOTE_STAR_SVG + '</button>';
+  const t = '투표 ' + mine + '/' + keys.length;
+  return '<button type="button" class="vpoll has" data-gvote="1" aria-haspopup="dialog" aria-label="' + esc(nm + ' · ' + t) + '" title="' + esc(nm + ' · ' + t) + '">' + esc(t) + '</button>';
 }
 
 function voteChipsInnerHTML(key) {
@@ -17273,6 +17534,9 @@ function votesSyncDOM() {
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-vres]'), function (el) {   /* v8.30 — 상세 시트 투표 결과 1줄 */
     el.innerHTML = voteResultHTML(el.getAttribute('data-vres') || '');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-gvwrap]'), function (el) {   /* v8.31 — 요약 모드 묶음 헤더 투표 버튼 */
+    el.innerHTML = voteGroupBtnHTML(voteGroupKeysOf(el));
   });
 }
 function votesLoad() {
@@ -17352,18 +17616,53 @@ function openVoteSheet(key, name) {
   try { votesLoad(); } catch (e) {}
 }
 function closeVoteSheet() { if (voteSheetEl) voteSheetEl.classList.remove('on'); }
+/* 🗳️ v8.31 (#67425) — 요약 모드 묶음(`N개 중 고르기`) 투표 시트: 후보별 👍🤔👎 · 결과 한 줄을 한 화면에 */
+const grpVoteSheetEl = document.getElementById('grpVoteSheet');
+function openGrpVoteSheet(grpEl) {
+  if (!grpEl || !grpVoteSheetEl) return;
+  const items = [];
+  Array.prototype.forEach.call(grpEl.querySelectorAll('.cent'), function (c) {
+    const vw = c.querySelector('[data-vpollwrap]');
+    const k = vw ? (vw.getAttribute('data-vpollwrap') || '') : '';
+    if (!k) return;
+    const nmEl = c.querySelector('.cnm-t');
+    items.push({ key: k, name: nmEl ? nmEl.textContent.replace(/\s+/g, ' ').trim() : '' });
+  });
+  if (!items.length) return;
+  const ttl = document.getElementById('grpVoteTitle');
+  if (ttl) ttl.textContent = '🗳️ ' + items.length + '곳 중 고르기 · 투표';
+  const list = document.getElementById('grpVoteList');
+  if (list) list.innerHTML = items.map(function (it) {
+    return '<div class="gvrow" data-gvkey="' + esc(it.key) + '">' +
+      '<div class="gvnm">' + esc(it.name) + '</div>' +
+      '<div class="vtchips" data-vchips="' + esc(it.key) + '">' + voteChipsInnerHTML(it.key) + '</div>' +
+      '<div class="vtres" data-vres="' + esc(it.key) + '">' + esc(voteResultHTML(it.key)) + '</div>' +
+    '</div>';
+  }).join('');
+  grpVoteSheetEl.classList.add('on');
+  try { votesLoad(); } catch (e) {}
+}
+function closeGrpVoteSheet() { if (grpVoteSheetEl) grpVoteSheetEl.classList.remove('on'); }
 document.addEventListener('click', function (e) {
   const tg = e.target; if (!tg || !tg.closest) return;
   const vp = tg.closest('[data-vpoll]');
   if (vp) {
     e.preventDefault(); e.stopPropagation();
     const key = vp.getAttribute('data-vpoll') || '';
-    const card = vp.closest('.ent');
-    const nmEl = card ? card.querySelector('.pnm .nm') : null;
+    const card = vp.closest('.ent, .cent, .gvrow');
+    let nmEl = null;
+    if (card) nmEl = card.classList.contains('gvrow') ? card.querySelector('.gvnm') : card.querySelector('.pnm .nm .nt, .pnm .nm, .cnm-t');
     openVoteSheet(key, nmEl ? nmEl.innerText.replace(/\s+/g, ' ').trim() : '');
     return;
   }
+  const gv = tg.closest('[data-gvote]');
+  if (gv) {
+    e.preventDefault(); e.stopPropagation();
+    openGrpVoteSheet(gv.closest('.cmpgrp'));
+    return;
+  }
   if (tg.closest('[data-voteclose]') || (voteSheetEl && tg === voteSheetEl)) { closeVoteSheet(); }
+  if (tg.closest('[data-gvclose]') || (grpVoteSheetEl && tg === grpVoteSheetEl)) { closeGrpVoteSheet(); }
 }, false);
 
 /* 💬 의견 묻기 — iOS 공유 시트(navigator.share) → 미지원·거절 시 클립보드 복사 */
@@ -17848,7 +18147,9 @@ function compactEntryHTML(e, d, mv, num, pkOpt, ordOpt) {
   const ar = areaOf(o);
   const cst = costOf(o) ? costAt(o) : 0;
   const csub = (ar ? '<span class="csub">📍 ' + esc(ar) + '</span>' : '') +
-    (cst ? '<span class="csub ccost">' + thb(cst) + '</span>' : '');
+    (cst ? '<span class="csub ccost">' + thb(cst) + '</span>' : '') +
+    /* 🗳️ v8.31 (#67425 · #67517) — 요약 카드에도 투표 버튼 (0표·내 미투표 → 핑크 별 `투표` / 내가 투표 → 결과 pill) */
+    (voteKeyOf(o) ? '<span class="vmin cmpvmin" data-vpollwrap="' + esc(voteKeyOf(o)) + '" data-noswipe="1">' + votePollBtnHTML(voteKeyOf(o)) + '</span>' : '');
   const numTxt = num || 0;
   const ordHTML = numTxt ? '<button type="button" class="ordn' + ((ordOpt || isCand(e.k)) ? ' candnum' : '') + '" data-jump="' + esc(e.k) + '" data-jumpday="' + d.n +
     '" aria-label="순서 이동" aria-haspopup="dialog" title="탭해서 순서 바로 옮기기">' + numTxt + '</button>' : '';
@@ -17894,7 +18195,8 @@ function dayHTMLCompact(d) {
     });
     h += '<section class="slgrp cmpgrp' + (isPick ? ' pickgrp' : '') + '" data-slot="' + esc(b.key) + '">' +
       '<div class="cmp-h"><span class="cmp-ic" aria-hidden="true">' + b.def.ic + '</span><span class="cmp-lb">' + esc(b.def.n) + '</span>' +
-        (isPick ? '<span class="cmp-pick">' + b.items.length + '개 중 고르기</span>' : '') + '</div>' +
+        (isPick ? '<span class="cmp-pick">' + b.items.length + '개 중 고르기</span>' : '') +
+        (isPick ? '<span class="vmin" data-gvwrap="1" data-noswipe="1">' + voteGroupBtnHTML(vis.map(function (e) { return voteKeyOf(e.o); }).filter(Boolean)) + '</span>' : '') + '</div>' +
       '<div class="sgcards">' + inner + '</div></section>';
   });
   if (!actList.length) h += '<div class="note">일정이 비어 있어요 — 요약을 끄고 장소를 추가해 보세요</div>';
