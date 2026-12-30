@@ -2117,10 +2117,20 @@ a.rb.areamap:active{background:#cfe0ff;transform:scale(.97)}
 body[data-rtfab="1"] .rtfab{display:inline-flex}
 body[data-rtfab="1"] footer{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 /* 🟢 v8.37 (#70264) — 오른쪽 아래 연두색 원형 Grab 1탭 버튼: 🗺️ 동선 확인 바로 위 10px(18px+46px+10px=74px) · 같은 z-index 60(시트 90 아래) · 누르면 Grab 목적지만 입력 */
-.grabfab{display:none;position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:999px;background:#2FD366;color:#fff;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 22px -8px rgba(20,140,70,.65),0 2px 6px rgba(31,36,48,.14);cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.grabfab{display:none;position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:999px;background:#2FD366;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;box-shadow:0 10px 22px -8px rgba(20,140,70,.65),0 2px 6px rgba(31,36,48,.14);cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
 .grabfab:active{background:#25b957;transform:scale(.96)}
-.grabfab svg{display:block;width:40px;height:auto;color:#fff}
+/* 🟢 v8.38 (#70643·#70681·#70702) — Grab 버튼 안쪽 세로 2단: 위 흰 Grab 워드마크(35px) · 아래 2px 간격 흰 미니 스쿠터(오토바이) 아이콘(20px) · 원 정중앙 정렬 */
+.grabfab svg{display:block;height:auto;color:#fff}
+.grabfab svg.grmk{width:35px}
+.grabfab svg.grsc{width:20px}
 body[data-rtfab="1"] .grabfab{display:flex}
+/* 🟢 v8.38 (#70725) — Grab 바로 왼쪽 10px(right:80px = 16+54+10) Google 지도 대중교통 1탭 버튼: 흰 원 54×54 · 4색 G + 파란 미니 전철 · 같은 bottom 74px · z-index 60(시트 90 아래) */
+.gmapfab{display:none;position:fixed;right:80px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:999px;background:#fff;border:1.5px solid rgba(60,64,67,.16);color:#1a73e8;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.14);cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.gmapfab:active{background:#f1f3f4;transform:scale(.96)}
+.gmapfab svg{display:block;height:auto}
+.gmapfab svg.gg{width:20px}
+.gmapfab svg.gtr{width:15px}
+body[data-rtfab="1"] .gmapfab{display:flex}
 body[data-rtfab="1"] footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .sheet.rtsheet .in{max-height:90vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 .rthd{flex:none;display:flex;align-items:center;gap:8px;margin:0 0 8px;min-width:0}
@@ -2205,6 +2215,7 @@ body[data-rtfab="1"] footer{padding-bottom:calc(120px + env(safe-area-inset-bott
    2026-12-30 v8.35 — #69620 최단 루트·요금 시트 출발지 확인·변경: 맨 위 `출발 [이름] [변경]` / `도착 [이름]` 2줄 확인 바 → [변경] 탭 시 출발지 빠른 선택(📍 현재 위치 = 신선한 GPS 재측정 · 🏨 숙소 (CJ ELAND) · 🚇 노선도에서 역 고르기 · 📅 오늘 일정 칩 1탭) → 고르는 즉시 trRecommend→trAutoPin→trLiveStart→trRender · Grab 직행·leg1 링크·지도 링크가 바꾼 출발지(TR.pl.o) 기준 · #69676 GPS 미감지/10분+ 오래됨이면 시트 상단 인라인 `📍 내 위치를 못 잡았어요 — [다시 잡기] · [직접 선택]`(실패 시 안내 + 빠른 선택 펼침) · 앱 진입 시 위치 없음/오래됨이면 일정 맨 위 컴팩트 1줄 `📍 내 위치를 못 잡았어요 — 눌러서 확인/선택`(탭 → GPS 재측정, 실패 → 권역 선택 시트) · 전수 수정: ① 요약(컴팩트) 카드 🛵 최적 교통 출발지가 후보 묶음에서 직전 후보로 어긋나던 것을 일반 카드와 같은 prevGroup 규칙으로 ② localStorage TR.from/to/auto(수동 핀)가 다른 출발→도착 시트에 묻어와 하단 요금이 옛 역으로 나오던 것 — plKey 로 경로 바뀌면 자동 핀 재설정 · 현재 위치 출발 Grab 링크 pickUpAddress 제거 · bangkok-plan/index.html 단독
    2026-12-30 v8.36 — #69979 📝 요약 모드 → bangkok-karrot v12.20 `오늘의 일정` 컴팩트 3줄 풀블리드 통일(시각 시작/~종료 · 원형 번호 · 둥근 썸네일 56px · ① 이름+★ ② 지역·역·영업시간 ③ ฿금액(₩) · 1px 얇은 구분선 · 이동 칩 연핑크/테라코타 둥근 칩 [↓ 🛵 4분 · 710m ›] · 카드 앞 배치 · 탭 → v8.35 최단 루트·요금 시트 · prevGroup 출발지 규칙 유지) · #70012 투표는 옵션 2개+ 묶음 헤더 오른쪽 [★ 투표]/[투표 완료] 1개만(단독 항목 0) · 기존 .cmp-h 카테고리 헤더·후보 접기·스와이프·번호 순서 변경·상세 시트 그대로 · #69998 화면 틀 고정(viewport maximum-scale=1 · user-scalable=no · html/body width/max-width 100% · overflow-x clip · overscroll-behavior-x none · touch-action pan-y · 가로 스크롤 영역 pan-x pan-y) · 일반 모드 무변경 · 일정 저장 POST 0 · #70084 일차 버튼 그리드 접기/펼치기(기본 접힘 1줄 바 `📅 N일차 · 날짜` + `[일차 ▾]` · 펼침 `[접기 ▴]` + 기존 2줄 그리드 · 일차 탭 누르면 자동 접기 · localStorage bkk_plan_tabs_open · 100/130/145% 잘림 0) — bangkok-plan/index.html 단독
    2026-12-30 v8.37 — #70229 🐛 slotMapOfDay 아침·오후 카페 오분류 수정: '첫 식사' 기준에 방문 완료(visited) 식사 포함 — 5일차 Ban Khaek 13:36 점심이 빠져 Cloud Phranakhon 11:54 가 오후 카페, 나나 15:05·Café Amazon 15:40 이 아침 카페로 묶이던 문제 → Cloud·Craftsman 아침 카페 / Ban Khaek 점심 / 나나·Amazon 오후 카페 · #70264 🟢 우측 하단 연두색 원형 Grab 1탭 버튼(#pkGrabFab · 🗺️ 동선 확인 바로 위 10px · 54px 원 · #2FD366 + 흰 Grab 워드마크 · 동기 href `grab://open?pickUpLatitude=..&pickUpLongitude=..&screenType=BOOKING`(좌표 없으면 `grab://open?screenType=BOOKING`) · 목적지만 입력 · GO.geo 갱신 때마다 href 갱신) · #70419 📋 요약 카드 1줄 별점 오른쪽 은은한 이름 복사 아이콘(13px · opacity .45 · 높이 0 · 줄바꿈 0 · 탭 → 원문 상호 클립보드 복사 + `복사됨 · {name}` 토스트 · clipboard.writeText + execCommand 폴백) · #70384/#70450 Tuengnua(d1-tuengnua) → 사톤 본점: name `Tuengnua.Tuengtua (사톤 본점)` · cname `Tuengnua.Tuengtua` · map cid 11004738137023894680 · ll 13.7194698,100.5523636 · 사톤 · rg/tz siam · ★4.5 (432) · 매일 17:00–01:00 · 주소·전화 +66 65 665 5654 · why 정리 · PK_DNAME·PK_SUB_KEYS·PK_PHOTO·BOOK_X 키 갱신 · bangkok-plan/index.html 단독
+   2026-12-30 v8.38 — #70643·#70681·#70702 🟢 우측 하단 연두색 원형 Grab 버튼(#pkGrabFab) 안쪽을 세로 2단으로: 위 흰 Grab 워드마크 35px · 아래 2px 간격 흰 미니 스쿠터(오토바이) SVG 아이콘 20px(24×20 viewBox · stroke 1.8 · 바퀴 2개·시트·발판·핸들바) · flex-direction:column·align-items:center·justify-content:center·gap:2px · #70725 🗺️ 바로 왼쪽 10px(right:80px)에 Google 지도 대중교통 1탭 버튼(#pkGmapFab · 54×54 흰 원 · border 1.5px rgba(60,64,67,.16) · 4색 G 20px + 파란 미니 전철 15px · href `https://www.google.com/maps/dir/?api=1&origin=lat,lng&travelmode=transit`(좌표 없으면 origin 생략 → 구글 지도가 기기 현재 위치 사용 · 목적지만 입력) · target=_blank rel=noopener · goShareGeo·goClear·render에서 Grab과 함께 동기 갱신 · z-index 60) · 크기 54×54·위치·#2FD366·href·동작 그대로 · bangkok-plan/index.html 단독
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -3056,7 +3067,10 @@ try{if(localStorage.getItem('bkk_plan_tabs_open')==='1')document.documentElement
 <!-- 🗺️ v8.26 — 오른쪽 하단 플로팅 `동선 확인` 버튼(내 일정 · 단일 일차에서만) + N일차 동선 지도 시트 -->
 <button type="button" class="rtfab" id="rtFab" data-rtopen="1" aria-haspopup="dialog" aria-label="이날 동선 확인 지도 열기">🗺️ 동선 확인</button>
 <!-- 🟢 v8.37 (#70264) — 오른쪽 아래 연두색 원형 Grab 1탭 버튼(🗺️ 동선 확인 바로 위 10px) · 동기 href: 내 위치 좌표(pickUp) 넣고 목적지만 입력(dropOff 생략) · 좌표 없으면 Grab 실시간 GPS -->
+<!-- 🟢 v8.38 (#70643·#70681·#70702) — Grab 버튼 안쪽 세로 2단(위 Grab 워드마크 · 아래 흰 미니 스쿠터) · #70725 바로 왼쪽 10px에 Google 지도 대중교통 버튼 -->
 <a class="grabfab" id="pkGrabFab" href="grab://open?screenType=BOOKING" aria-label="Grab 열기 · 지금 내 위치에서 목적지만 입력"></a>
+<!-- 🟢 v8.38 (#70725) — Google 지도 대중교통 1탭 버튼(Grab 바로 왼쪽 10px) · 동기 href: 출발=GO.geo 좌표(없으면 생략 → 기기 현재 위치) · 목적지만 입력(destination 생략) · 새 탭 -->
+<a class="gmapfab" id="pkGmapFab" href="https://www.google.com/maps/dir/?api=1&travelmode=transit" target="_blank" rel="noopener" aria-label="Google 지도 대중교통 길찾기 · 지금 내 위치에서 목적지만 입력"></a>
 <div class="sheet rtsheet" id="rtSheet" data-noswipe role="dialog" aria-modal="true" aria-labelledby="rtTitle">
   <div class="in">
     <div class="rthd"><h3 id="rtTitle">🗺️ 동선 확인</h3><button type="button" class="rthx" data-rtclose="1" aria-label="닫기">×</button></div>
@@ -7703,11 +7717,37 @@ function pkGrabFabRefresh() {
   const h = pkGrabFabHref();
   if (a.getAttribute('href') !== h) a.setAttribute('href', h);
 }
+/* 🟢 v8.38 (#70681·#70702) — Grab 버튼 아래 흰 미니 스쿠터(오토바이) — stroke 1.8 currentColor · 24×20 viewBox(20px 폭 → 16.7px 높이) · 바퀴 2개 + 시트·발판·핸들바 실루엣 */
+const GRAB_SC_SVG = '<svg class="grsc" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.4" cy="15.4" r="2.6"/><circle cx="18.8" cy="15.4" r="2.6"/><path d="M4 9.8H10.4Q11.5 9.8 11.9 10.9L12.8 14.2H16.2"/><path d="M16.2 14.2 17 6.2M15.2 6.2H18.8"/><path d="M5.4 15.4h.01M18.8 15.4h.01"/></svg>';
 function pkGrabFabInit() {
   const a = document.getElementById('pkGrabFab');
   if (!a) return;
-  a.innerHTML = grabMarkSVG();
+  a.innerHTML = grabMarkSVG() + GRAB_SC_SVG;
   pkGrabFabRefresh();
+}
+/* 🟢 v8.38 (#70725) — Grab 왼쪽 Google 지도 대중교통 1탭 버튼: 지금 내 위치(GO.geo)를 출발지(origin)로 넣고 목적지만 입력하도록 구글 지도 대중교통 길찾기(Universal URL)를 동기 href 로 연다.
+   · 좌표 있음 → https://www.google.com/maps/dir/?api=1&origin=lat,lng&travelmode=transit (destination 생략 → 목적지만 입력)
+   · 좌표 없음 → https://www.google.com/maps/dir/?api=1&travelmode=transit (구글 지도가 기기 현재 위치를 출발지로 사용)
+   · 클릭 시 비동기 GPS·리다이렉트 없음 — href 자체가 항상 최신 GO.geo 를 가리킨다 (goShareGeo · goClear · render 에서 갱신) */
+function pkGmapFabHref() {
+  const g = (typeof GO !== 'undefined' && GO && Array.isArray(GO.geo) && GO.geo.length === 2 && isFinite(GO.geo[0]) && isFinite(GO.geo[1])) ? GO.geo : null;
+  const base = 'https://www.google.com/maps/dir/?api=1';
+  if (!g) return base + '&travelmode=transit';
+  return base + '&origin=' + Number(g[0]).toFixed(6) + ',' + Number(g[1]).toFixed(6) + '&travelmode=transit';
+}
+function pkGmapFabRefresh() {
+  const a = document.getElementById('pkGmapFab');
+  if (!a) return;
+  const h = pkGmapFabHref();
+  if (a.getAttribute('href') !== h) a.setAttribute('href', h);
+}
+/* 🟢 v8.38 (#70725) — 지도 버튼 아래 파란 미니 전철(대중교통) — stroke 1.8 currentColor(#1a73e8) · 20×20 viewBox · 15px 폭 · 창·전조등 2개·바퀴 다리·레일 */
+const GMAP_TR_SVG = '<svg class="gtr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.4" y="2.4" width="13.2" height="11.6" rx="3.4"/><path d="M3.4 7.8h13.2"/><path d="M6.9 10.6h.01M13.1 10.6h.01"/><path d="M6.5 14.2l-1.2 3.2M13.5 14.2l1.2 3.2"/><path d="M7.2 17.6h5.6"/></svg>';
+function pkGmapFabInit() {
+  const a = document.getElementById('pkGmapFab');
+  if (!a) return;
+  a.innerHTML = GOOG_G_SVG + GMAP_TR_SVG;
+  pkGmapFabRefresh();
 }
 function goShareGeo(ll, at, keepZone) {
   GO.geo = [Number(ll[0]), Number(ll[1])];
@@ -7717,6 +7757,7 @@ function goShareGeo(ll, at, keepZone) {
   PICKST.geo = GO.geo.slice();
   saveGo(); savePick();
   try { pkGrabFabRefresh(); } catch (e) {}   /* 🟢 v8.37 (#70264) — Grab 1탭 버튼 href 최신 좌표 */
+  try { pkGmapFabRefresh(); } catch (e) {}   /* 🟢 v8.38 (#70725) — Google 지도 대중교통 버튼 href 최신 좌표 */
 }
 /* 출발지 → 카드 좌표: 직선거리와 그랩 통상 소요·요금 추정 (기존 TRAVEL·FARES 모델 그대로) */
 const GO_PK2TRV = { stay: 'thonglor', ekamai: 'ekamai', phromphong: 'phromphong', asok: 'asok', siam: 'siam',
@@ -8011,6 +8052,7 @@ function goClear() {
   PICKST.geo = null; PICKST.useMe = false; savePick();
   saveGo();
   try { pkGrabFabRefresh(); } catch (e) {}   /* 🟢 v8.37 (#70264) — 좌표 없음 → grab://open?screenType=BOOKING */
+  try { pkGmapFabRefresh(); } catch (e) {}   /* 🟢 v8.38 (#70725) — 좌표 없음 → 구글 지도 대중교통(기기 현재 위치) */
   GO_ZONES_OPEN = false;
   closeGoOriginSheet();
   renderKeepScroll();
@@ -14817,6 +14859,7 @@ function render() {
   document.body.dataset.pv = PICKST.view;
   document.body.dataset.rtfab = (PICKST.view === 'plan' && state.tab !== 'all' && DAYBY[Number(state.tab)]) ? '1' : '';   /* 🗺️ v8.26 — 내 일정 · 단일 일차에서만 동선 확인 버튼 */
   pkGrabFabRefresh();   /* 🟢 v8.37 (#70264) — Grab 1탭 버튼 href = 현재 GO.geo 좌표(없으면 Grab 실시간 GPS) */
+  pkGmapFabRefresh();   /* 🟢 v8.38 (#70725) — Google 지도 대중교통 버튼 href = 현재 GO.geo 좌표(없으면 기기 현재 위치) */
   document.body.dataset.cmpon = (PICKST.view === 'plan' && state.tab !== 'all' && DAYBY[Number(state.tab)] && compactOn()) ? '1' : '';   /* 📝 v8.27 — 요약(초컴팩트) 모드 */
   document.body.dataset.pstep = PICKST.view === 'pick' ? String(PICKST.step || 'entry') : '';
   document.body.dataset.rsub = '';   /* 🧭 v8.6 효율 동선 — 탭 진입 화면 하나(하위 화면 없음 · 제목줄·탭 유지) */
@@ -18973,7 +19016,8 @@ if (SPOT) {
   if (SPOT.ct && (SPOT.ct === 'all' || CATS.some(c => c.k === SPOT.ct))) state.catT = selNorm(SPOT.ct, CATS.map(c => c.k));
   if (typeof SPOT.q === 'string') state.catQ = SPOT.q;
 }
-pkGrabFabInit();      /* 🟢 v8.37 (#70264) — Grab 1탭 버튼 워드마크 SVG · 초기 href */
+pkGrabFabInit();      /* 🟢 v8.37 (#70264) — Grab 1탭 버튼 워드마크 + v8.38 스쿠터 SVG · 초기 href */
+pkGmapFabInit();      /* 🟢 v8.38 (#70725) — Google 지도 대중교통 버튼 4색 G + 전철 SVG · 초기 href */
 render();
 splitSync();          /* 🤝 방콕 정산 수첩 공동 소비 — 캐시(위 splitLoadCache)로 먼저 그리고 라이브로 갱신 */
 planSyncPull(false);  /* 🔄 지현 ↔ 도빙이 실시간 일정 동기화 — 열 때 최신 상태 자동 수신 */
