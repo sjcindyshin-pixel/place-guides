@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="방콕 일정">
 <title>방콕 일정 — 통로 · 6박 7일</title>
-<link rel="manifest" href="manifest.json?v=20261229pink">
+<link rel="manifest" href="manifest.json?v=20261230cg2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261230cg2">
 <link rel="icon" href="icon.png?v=20261230cg2">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -911,10 +911,17 @@ main.tab-sched{padding-bottom:calc(196px + var(--sab))}
 .fab svg{width:16px;height:16px;flex:none}
 .fab:active{filter:brightness(1.1)}
 /* v12.22 #70264 — 우측 하단 연두색 원형 Grab 1탭 버튼 (탭바 바로 위 · 시트/모달 아래 · 시트 열리면 숨김) */
-.grab-fab{position:fixed;right:14px;bottom:calc(10px + var(--sab) + 64px + 14px);z-index:52;width:54px;height:54px;border-radius:50%;background:#2FD366;color:#fff;display:flex;align-items:center;justify-content:center;border:0;box-shadow:0 6px 18px rgba(0,177,79,.34),0 2px 6px rgba(0,0,0,.16);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s,visibility .15s,transform .12s}
+.grab-fab{position:fixed;right:14px;bottom:calc(10px + var(--sab) + 64px + 14px);z-index:52;width:54px;height:54px;border-radius:50%;background:#2FD366;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;box-shadow:0 6px 18px rgba(0,177,79,.34),0 2px 6px rgba(0,0,0,.16);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s,visibility .15s,transform .12s}
 .grab-fab .gr-wm{display:block;width:34px;height:12px;color:#fff}
+.grab-fab .gr-sc{display:block;width:19px;height:auto;color:#fff}
 .grab-fab:active{transform:scale(.94);filter:brightness(1.05)}
 html.sheet-open .grab-fab{opacity:0;visibility:hidden;pointer-events:none}
+/* v12.23 (2026-12-30) #70725 — 쌍둥이 원형 1탭 이동 버튼(왼쪽): 공식 4색 Google G(위) + 미니 전철(#1a73e8 · 아래) — 지금 내 위치 출발 · 대중교통(transit) · 목적지 빈칸 */
+.gmap-fab{position:fixed;right:78px;bottom:calc(10px + var(--sab) + 64px + 14px);z-index:52;width:54px;height:54px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid rgba(60,64,67,.16);box-shadow:0 3px 10px rgba(0,0,0,.14);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s,visibility .15s,transform .12s}
+.gmap-fab > svg:first-child{display:block;width:21px;height:21px}
+.gmap-fab .gm-tr{display:block;width:15px;height:15px}
+.gmap-fab:active{transform:scale(.94);filter:brightness(.97)}
+html.sheet-open .gmap-fab{opacity:0;visibility:hidden;pointer-events:none}
 
 /* sheet */
 .backdrop{position:fixed;inset:0;background:var(--bd);z-index:55;opacity:0;pointer-events:none;transition:opacity .18s}
@@ -2374,6 +2381,7 @@ html[data-theme="light"] .trpin .trp-chg{background:rgba(224,109,147,.10);color:
 <main id="view"></main>
 <nav class="nav" id="nav" aria-label="하단 메뉴"></nav>
 <a class="grab-fab" id="grabFab" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING" target="_blank" rel="noopener" data-gps="0" aria-label="Grab — 지금 내 위치에서 목적지 입력"></a>
+<a class="gmap-fab" id="gmapFab" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit" target="_blank" rel="noopener" data-gps="0" aria-label="구글 지도 대중교통 길찾기 — 지금 내 위치에서 목적지 입력"></a>
 <div class="backdrop" id="backdrop"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="상세">
   <div class="shgrab"><i></i></div>
@@ -7501,17 +7509,43 @@ function grabFabURL(ll) {
   parts.push('screenType=BOOKING');
   return 'https://grab.onelink.me/2695613898?af_dp=' + encodeURIComponent('grab://open?' + parts.join('&'));
 }
+/* v12.23 #70702 — Grab FAB 아래 흰 미니 스쿠터 실루엣(18~20px 폭) */
+var GRAB_SC_SVG = '<svg class="gr-sc" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M4.7 9.3a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zm0 1.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM19.4 9.3a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zm0 1.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM6.1 5.7h4.5c.8 0 1.5.6 1.7 1.4l.5 2.3h1.4v2h-2.2c-.5 0-.9-.3-1-.8l-.6-2.9H6.1zM8.4 10.9h7.8c.5 0 .9.4.9.9s-.4.9-.9.9H8.4zM16.2 4.1h1.8c.5 0 .9.4.9.9v5.8c0 .5-.4.9-.9.9s-.9-.4-.9-.9V6h-.9z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M16.6 4.3h4"/></svg>';
+/* v12.23 #70725 — Google 지도 FAB 아래 미니 전철(#1a73e8 블루톤 · 14~16px) */
+var GMAP_TR_SVG = '<svg class="gm-tr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1a73e8" fill-rule="evenodd" d="M12 2.4c-4.2 0-7.6.7-7.6 4.7v8.1c0 1.7 1.3 3.1 3 3.1l-1.5 1.6v.6h2.2l1.8-2.1h4.2l1.8 2.1h2.2v-.6l-1.5-1.6c1.7 0 3-1.4 3-3.1V7.1c0-4-3.4-4.7-7.6-4.7zM7.7 6.6h3.1v2H7.7zM13.2 6.6h3.1v2h-3.1zM8.1 10.1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM15.9 10.1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>';
+var GMAP_FAB_URL0 = 'https://www.google.com/maps/dir/?api=1&travelmode=transit';
+function fabGpsLL() {
+  return (GEO && Array.isArray(GEO.ll) && GEO.ll.length === 2 && isFinite(GEO.ll[0]) && isFinite(GEO.ll[1]) && (Date.now() - (GEO.at || 0)) < 3 * 3600 * 1000) ? GEO.ll : null;
+}
+function gmapFabURL(ll) {
+  if (ll && ll.length === 2 && isFinite(ll[0]) && isFinite(ll[1])) return 'https://www.google.com/maps/dir/?api=1&origin=' + Number(ll[0]).toFixed(6) + ',' + Number(ll[1]).toFixed(6) + '&travelmode=transit';
+  return GMAP_FAB_URL0;
+}
+function gmapFabSync(ll) {
+  var el = document.getElementById('gmapFab'); if (!el) return;
+  if (ll === undefined) ll = fabGpsLL();
+  var u = gmapFabURL(ll);
+  if (el.getAttribute('href') !== u) el.setAttribute('href', u);
+  el.setAttribute('data-gps', ll ? '1' : '0');
+}
+function gmapFabInit() {
+  var el = document.getElementById('gmapFab'); if (!el) return;
+  if (!el.firstChild) el.innerHTML = G_GICON + GMAP_TR_SVG;
+  gmapFabSync();
+}
 function grabFabSync() {
-  var el = document.getElementById('grabFab'); if (!el) return;
-  var ll = null;
-  if (GEO && Array.isArray(GEO.ll) && GEO.ll.length === 2 && isFinite(GEO.ll[0]) && isFinite(GEO.ll[1]) && (Date.now() - (GEO.at || 0)) < 3 * 3600 * 1000) ll = GEO.ll;
+  var el = document.getElementById('grabFab');
+  var ll = fabGpsLL();
+  try { gmapFabSync(ll); } catch (e) {}
+  if (!el) return;
   var u = grabFabURL(ll);
   if (el.getAttribute('href') !== u) el.setAttribute('href', u);
   el.setAttribute('data-gps', ll ? '1' : '0');
 }
 function grabFabInit() {
-  var el = document.getElementById('grabFab'); if (!el) return;
-  if (!el.firstChild) el.innerHTML = GRAB_WM_SVG;
+  var el = document.getElementById('grabFab');
+  if (el && !el.firstChild) el.innerHTML = GRAB_WM_SVG + GRAB_SC_SVG;
+  try { gmapFabInit(); } catch (e) {}
   grabFabSync();
 }
 function detailTags(p, cand) {
@@ -10523,7 +10557,7 @@ window.KARROT = {
   confMin: confMin, dayFloor: dayFloor, scheduleList: scheduleList, corrScheduleList: corrScheduleList, ovRaw: ovRaw,
   routeNext: routeNext, ROUTE_PICK: ROUTE_PICK, applyOrder: applyOrder, eOrderMin: eOrderMin, scrollTop0: scrollTop0,
   HOODS: HOODS, HOOD_BY: HOOD_BY, buildHoodCourse: buildHoodCourse, curHood: curHood, curHoodSel: curHoodSel, hoodSel: hoodSel, hoodNext: hoodNext,
-  grabURLFrom: grabURLFrom, grabFabURL: grabFabURL, grabFabSync: grabFabSync, get HIDDEN() { return HIDDEN; }, listDelPlace: listDelPlace, copyPlaceName: copyPlaceName, gdApply: gdApply, get GD() { return GD; }, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, insMoveBetween: insMoveBetween, insResultsHTML: insResultsHTML, insHereRowHTML: insHereRowHTML, insHayOf: insHayOf, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
+  grabURLFrom: grabURLFrom, grabFabURL: grabFabURL, grabFabSync: grabFabSync, gmapFabURL: gmapFabURL, gmapFabSync: gmapFabSync, get HIDDEN() { return HIDDEN; }, listDelPlace: listDelPlace, copyPlaceName: copyPlaceName, gdApply: gdApply, get GD() { return GD; }, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, insMoveBetween: insMoveBetween, insResultsHTML: insResultsHTML, insHereRowHTML: insHereRowHTML, insHayOf: insHayOf, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
   adgSearch: adgSearch, adgAdd: adgAdd, trSharePlace: trSharePlace, trShareGoogle: trShareGoogle, trShareBuild: trShareBuild, get ADG() { return ADG; }, get ADD() { return ADD; }, renderAddSheet: renderAddSheet, renderDetail: renderDetail, openDetail: openDetail,
   trOpen: trOpen, trPick: trPick, trRoute: trRoute, trStops: trStops, trFareSeg: trFareSeg, trNearest: trNearest, trDirURL: trDirURL, trDefView: trDefView, trZoomAt: trZoomAt, TR_ST: TR_ST, TR_XF: TR_XF, TR_LBL: TR_LBL, get TR() { return TR; }, trSyncAll: trSyncAll, trFootHTML: trFootHTML, trName: trName,
   firstMealInfo: firstMealInfo, BTS_ST: BTS_ST, CHAO_PHR: CHAO_PHR, btsNear: btsNear, btsRiverSide: btsRiverSide, btsURL: btsURL,
