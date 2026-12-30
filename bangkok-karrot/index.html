@@ -911,20 +911,24 @@ main.tab-sched{padding-bottom:calc(196px + var(--sab))}
 .fab svg{width:16px;height:16px;flex:none}
 .fab:active{filter:brightness(1.1)}
 /* v12.22 #70264 — 우측 하단 연두색 원형 Grab 1탭 버튼 (탭바 바로 위 · 시트/모달 아래 · 시트 열리면 숨김) */
-.grab-fab{position:fixed;right:14px;bottom:calc(10px + var(--sab) + 64px + 14px);z-index:52;width:54px;height:54px;border-radius:50%;background:#2FD366;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;box-shadow:0 6px 18px rgba(0,177,79,.34),0 2px 6px rgba(0,0,0,.16);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s,visibility .15s,transform .12s}
-.grab-fab .gr-wm{display:block;width:41px;height:14.5px;color:#fff}   /* v12.24 #70834 — 스쿠터 삭제 · 공식 Grab 워드마크 단독 중앙 */
-.grab-fab:active{transform:scale(.94);filter:brightness(1.05)}
+.grab-fab{position:fixed;right:14px;bottom:calc(10px + var(--sab) + 64px + 14px);z-index:52;width:54px;height:54px;border-radius:50%;background:rgba(24,20,23,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#F08FB0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.25px solid rgba(224,109,147,.72);box-shadow:0 6px 20px rgba(0,0,0,.38);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s,visibility .15s,transform .12s}
+.grab-fab .gr-wm{display:block;width:41px;height:14.5px;color:currentColor}   /* v12.28 — 모노 로즈 아웃라인: 유리+핑크 테두리·글씨 통일 */
+.grab-fab:active{transform:scale(.94);filter:brightness(1.08)}
+html[data-theme="light"] .grab-fab{background:rgba(255,255,255,.84);border-color:rgba(224,109,147,.65);color:#C94E78;box-shadow:0 6px 18px rgba(224,109,147,.14)}
 html.sheet-open .grab-fab{opacity:0;visibility:hidden;pointer-events:none}
 /* v12.23 (2026-12-30) #70725 — 쌍둥이 원형 1탭 이동 버튼(왼쪽): 공식 4색 Google G(위) + 미니 전철(#1a73e8 · 아래) — 지금 내 위치 출발 · 대중교통(transit) · 목적지 빈칸 */
-.gmap-fab{position:fixed;right:78px;bottom:calc(10px + var(--sab) + 64px + 14px);z-index:52;width:54px;height:54px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid rgba(60,64,67,.16);box-shadow:0 3px 10px rgba(0,0,0,.14);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s,visibility .15s,transform .12s}
-.gmap-fab > svg:first-child{display:block;width:27px;height:27px}   /* v12.24 #70834 — 전철 삭제 · 공식 4색 G 단독 중앙 */
-.gmap-fab:active{transform:scale(.94);filter:brightness(.97)}
+.gmap-fab{position:fixed;right:78px;bottom:calc(10px + var(--sab) + 64px + 14px);z-index:52;width:54px;height:54px;border-radius:50%;background:rgba(24,20,23,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#F08FB0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.25px solid rgba(224,109,147,.72);box-shadow:0 6px 20px rgba(0,0,0,.38);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s,visibility .15s,transform .12s}
+.gmap-fab > svg:first-child{display:block;width:27px;height:27px;color:currentColor}   /* v12.28 — 단색 로즈 핑크 G 마크 단독 중앙 */
+.gmap-fab:active{transform:scale(.94);filter:brightness(1.08)}
+html[data-theme="light"] .gmap-fab{background:rgba(255,255,255,.84);border-color:rgba(224,109,147,.65);color:#C94E78;box-shadow:0 6px 18px rgba(224,109,147,.14)}
 html.sheet-open .gmap-fab{opacity:0;visibility:hidden;pointer-events:none}
 /* v12.26 #71865 — 세 번째 버튼: 로즈 핑크 #E06D93 알약 `🚇 최단 경로` (옆 G·Grab 과 높이 54px 동일 · right 142 · 시트 열리면 숨김) */
-.route-fab{position:fixed;right:142px;bottom:calc(10px + var(--sab) + 64px + 14px);z-index:52;height:54px;padding:0 14px 0 12px;border-radius:999px;background:#E06D93;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;box-shadow:0 6px 18px rgba(224,109,147,.36),0 2px 6px rgba(0,0,0,.16);font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:13.5px;font-weight:800;letter-spacing:-0.02em;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;max-width:calc(100vw - 142px - 14px);overflow:hidden;transition:opacity .15s,visibility .15s,transform .12s}
-.route-fab .rf-ic{flex:none;font-size:15px;line-height:1}
+.route-fab{position:fixed;right:142px;bottom:calc(10px + var(--sab) + 64px + 14px);z-index:52;height:54px;padding:0 14px 0 11px;border-radius:999px;background:rgba(24,20,23,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#F08FB0;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1.25px solid rgba(224,109,147,.72);box-shadow:0 6px 20px rgba(0,0,0,.38);font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:13.5px;font-weight:800;letter-spacing:-0.02em;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;max-width:calc(100vw - 142px - 14px);overflow:hidden;transition:opacity .15s,visibility .15s,transform .12s}
+.route-fab .rf-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;line-height:1}
+.route-fab .rf-ic svg{display:block;width:15px;height:15px}
 .route-fab .rf-t{flex:none;white-space:nowrap}
-.route-fab:active{transform:scale(.96);filter:brightness(1.06)}
+.route-fab:active{transform:scale(.96);filter:brightness(1.08)}
+html[data-theme="light"] .route-fab{background:rgba(255,255,255,.84);border-color:rgba(224,109,147,.65);color:#C94E78;box-shadow:0 6px 18px rgba(224,109,147,.14)}
 html.sheet-open .route-fab{opacity:0;visibility:hidden;pointer-events:none}
 
 /* sheet */
@@ -2312,14 +2316,15 @@ html[data-theme="light"] .vmini.star{background:#fff;border-color:#E06D93;color:
 /* 슬림 이동 줄 — 한 줄 전체가 원클릭 탭 영역 (최단 루트·요금) */
 .tmove.tmove-go{display:flex;align-items:center;gap:4px;height:auto;min-height:30px;padding:1px 8px 1px 50px;color:var(--text2);font-size:12.5px;font-weight:700;letter-spacing:-0.01em}
 /* ===== v12.20 (2026-12-30) — 이동 줄 자체를 연핑크 칩으로 감싸 버튼임이 한눈에 보이게 [↓ 🛵 4분 · 710m ›] + 오른쪽 [+ 끼워넣기] ===== */
-.tmove.tmove-go .tmv-go{flex:0 1 auto;min-width:0;width:fit-content;max-width:100%;display:inline-flex;align-items:center;gap:5px;height:auto;min-height:26px;padding:4px 10px 4px 11px;margin:0 auto 0 0;border:1px solid rgba(224,109,147,.34);border-radius:999px;background:rgba(224,109,147,.16);color:inherit;font:inherit;font-weight:700;line-height:1.1;letter-spacing:-0.01em;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-html[data-theme="light"] .tmove.tmove-go .tmv-go{background:rgba(224,109,147,.10);border-color:rgba(224,109,147,.34)}
+/* v12.28 — 이동 줄(.tmv-go): 채움 pill 제거 → 슬림 1줄 텍스트 + 얇은 › (터치 영역 유지 · 로즈 톤 · active/hover 만 살짝 틴트) */
+.tmove.tmove-go .tmv-go{flex:0 1 auto;min-width:0;width:fit-content;max-width:100%;display:inline-flex;align-items:center;gap:4px;height:auto;min-height:26px;padding:3px 2px;margin:0 auto 0 0;border:0;border-radius:8px;background:transparent;color:#E58AA9;font:inherit;font-weight:700;line-height:1.1;letter-spacing:-0.01em;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html[data-theme="light"] .tmove.tmove-go .tmv-go{color:#B94B72;background:transparent}
 .tmove.tmove-go .tmv-go .rsmovetxt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tmove.tmove-go .tmv-go .tmv-arr{flex:none;margin-left:0;padding-left:2px;font-size:15px;line-height:.9;font-weight:700;color:#E06D93;opacity:1}
-html[data-theme="light"] .tmove.tmove-go .tmv-go .tmv-arr{color:#C8507A}
-.tmove.tmove-go .tmv-go:active{background:rgba(224,109,147,.26);border-color:rgba(224,109,147,.56)}
-html[data-theme="light"] .tmove.tmove-go .tmv-go:active{background:rgba(224,109,147,.19);border-color:rgba(224,109,147,.52)}
-@media (hover:hover){.tmove.tmove-go .tmv-go:hover{background:rgba(224,109,147,.22);border-color:rgba(224,109,147,.46)}html[data-theme="light"] .tmove.tmove-go .tmv-go:hover{background:rgba(224,109,147,.14)}}
+.tmove.tmove-go .tmv-go .tmv-arr{flex:none;margin-left:0;padding-left:2px;font-size:15px;line-height:.9;font-weight:700;color:#E58AA9;opacity:.9}
+html[data-theme="light"] .tmove.tmove-go .tmv-go .tmv-arr{color:#B94B72}
+.tmove.tmove-go .tmv-go:active{background:rgba(224,109,147,.14)}
+html[data-theme="light"] .tmove.tmove-go .tmv-go:active{background:rgba(224,109,147,.12)}
+@media (hover:hover){.tmove.tmove-go .tmv-go:hover{background:rgba(224,109,147,.10)}html[data-theme="light"] .tmove.tmove-go .tmv-go:hover{background:rgba(224,109,147,.08)}}
 .tmove.tmove-go.tmove-sched{padding-right:12px}
 .tmove.tmove-go .tmv-ins{flex:none;height:24px;padding:0 8px;border-radius:7px;font-size:11.5px}
 /* 리스트 맨 아래 + 일정 추가 */
@@ -2327,14 +2332,19 @@ html[data-theme="light"] .tmove.tmove-go .tmv-go:active{background:rgba(224,109,
 .taddbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:38px;padding:0 18px;border-radius:12px;border:1.5px dashed var(--line2);background:transparent;color:var(--text2);font:inherit;font-size:13px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .taddbtn:active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 /* v12.22 #70243 — 오른쪽 이동 줄 [+ 끼워넣기]를 맨 아래 [+ 일정 추가](.taddbtn) 점선 테두리 포맷으로 통일 (크기·높이·패딩·글자 크기는 기존 그대로) */
-.tmove.tmove-go .tmv-ins{border:1.5px dashed var(--line2);border-radius:12px;background:transparent;color:var(--text2);font-weight:800}
-.tmove.tmove-go .tmv-ins:active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.tmove.tmove-go .tmv-ins{border:1px solid rgba(224,109,147,.25);border-radius:999px;background:transparent;color:#E58AA9;font-weight:700;height:24px;padding:0 9px}
+html[data-theme="light"] .tmove.tmove-go .tmv-ins{color:#B94B72;border-color:rgba(224,109,147,.30)}
+.tmove.tmove-go .tmv-ins:active{background:rgba(224,109,147,.14);color:#E58AA9;border-color:rgba(224,109,147,.5)}
+html[data-theme="light"] .tmove.tmove-go .tmv-ins:active{color:#B94B72}
 /* ===== v12.26 (2026-12-30) #71865 — 상단 [📍 주변]·[＋ 내 위치] 버튼·중간 BTS 바 제거(하단 🚇 최단 경로 통합 시트로) · [🗺️ 동선]은 `오늘의 일정` 제목 행 오른쪽 작은 pill ===== */
 .rhead2.todayhd{justify-content:flex-start}
 .rhead2.todayhd h2{flex:0 0 auto}
 .rhead2.todayhd .rsub2{flex:0 1 auto;min-width:0;margin-left:auto;overflow:hidden;text-overflow:ellipsis}
-.rhead2 .topmap{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:30px;padding:0 10px;border-radius:999px;background:var(--chip);color:var(--chip-tx);font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-0.02em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
-.rhead2 .topmap:active{background:var(--accent-soft);color:var(--accent)}
+/* v12.28 — [동선] 심플 핑크 아웃라인 pill (앞 🗺️ 제거 · 높이 30 그대로) */
+.rhead2 .topmap{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(224,109,147,.48);background:transparent;color:#E989AA;font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-0.02em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+html[data-theme="light"] .rhead2 .topmap{color:#C94E78;border-color:rgba(224,109,147,.52)}
+.rhead2 .topmap:active{background:rgba(224,109,147,.16);color:#F08FB0}
+html[data-theme="light"] .rhead2 .topmap:active{color:#B3426A}
 /* v12.19 #69017 — 오늘의 일정 미확정 후보 카드: 3줄 오른쪽 [확정] 버튼 (줄 높이 Δ0) */
 .todayrow .tline3 .tpick{margin-left:auto;flex:none;height:22px;padding:0 9px;border-radius:8px;font-size:11.5px;font-weight:800;line-height:1}
 .todayrow .tline3 .tpick:active{background:var(--accent);color:var(--accent-text)}
@@ -2392,15 +2402,18 @@ html[data-theme="light"] .droute .dr-arr{color:#C8507A}
 .btn.sharebtn svg{flex:none;display:block;width:16px;height:16px}
 .dlinks .btn.full{grid-column:1 / -1}
 
-/* ===== v12.24 (2026-12-30) #70834 — 오늘의 일정·동선 짜기 카테고리 구분 헤더(.slotlbl) 확 구별: 로즈 핑크 띠 + 왼쪽 3.5px 바로 + 진한 글씨 ===== */
-.slotlbl{height:auto;min-height:31px;padding:6px 12px;margin-top:8px;background:rgba(224,109,147,.16);border-top:1px solid rgba(224,109,147,.26);border-bottom:1px solid rgba(224,109,147,.22);border-left:3.5px solid #E06D93;color:#FFFFFF;font-size:14px;font-weight:800;line-height:1.3}
-.slotlbl b{font-size:14px;font-weight:800;color:#FFFFFF}
-.slotlbl .sic{font-size:14px}
-.slotlbl .sl-pick{font-size:12.5px;font-weight:800;color:#F59AB8}
-html[data-theme="light"] .slotlbl{background:#FCEEF3;border-top:1px solid #F2D0DC;border-bottom:1px solid #F2D0DC;border-left:3.5px solid #E06D93;color:#2A1A21}
-html[data-theme="light"] .slotlbl b{color:#2A1A21}
-html[data-theme="light"] .slotlbl .sl-pick{color:#C84C76}
-html[data-theme="light"] .slotlbl.grp-jump{background:rgba(244,63,94,.20)}
+/* ===== v12.28 (2026-12-30) — 모노 로즈 아웃라인: 카테고리 헤더(.slotlbl) = 슬림 로즈 핑크 캡슐 배지 + 가는 가로 헤어라인 (이모지·상단/하단 띠·왼쪽 바 제거 / data-slot·내부 분류 로직 그대로) ===== */
+.slotlbl{display:flex;align-items:center;gap:0;width:100%;height:auto;min-height:0;padding:0 14px;margin-top:14px;margin-bottom:4px;background:transparent;border:0;color:#E989AA;font-size:12px;font-weight:700;line-height:1.3;letter-spacing:-0.01em;white-space:nowrap;overflow:visible}
+.slotlbl .sic{display:none}
+.slotlbl b{flex:none;display:inline-flex;align-items:center;font-size:12px;font-weight:700;line-height:1.3;color:#E989AA;padding:3px 10px;border-radius:999px;background:rgba(224,109,147,.12);border:1px solid rgba(224,109,147,.42);box-sizing:border-box}
+.slotlbl::after{content:'';flex:1 1 auto;min-width:8px;height:1px;margin-left:8px;background:rgba(224,109,147,.22)}
+.slotlbl .sl-pick{font-size:11.5px;font-weight:700;color:#E989AA}
+html[data-theme="light"] .slotlbl{color:#C94E78}
+html[data-theme="light"] .slotlbl b{color:#C94E78;background:rgba(224,109,147,.10);border-color:rgba(224,109,147,.42)}
+html[data-theme="light"] .slotlbl .sl-pick{color:#C94E78}
+.slotlbl.grp-jump{background:transparent;box-shadow:none}
+.slotlbl.grp-jump b{background:rgba(244,63,94,.22);border-color:#f43f5e;color:#FFFFFF}
+html[data-theme="light"] .slotlbl.grp-jump b{color:#B91C3C}
 
 /* ===== v12.26 (2026-12-30) #71865 — 🚇 최단 경로 통합 시트: ① 가까운 역 1줄 카드 · ③ 주변 장소 일정에 넣기 진입 1줄 ===== */
 .trnear{display:flex;align-items:center;gap:6px;width:100%;min-height:40px;margin:0 0 8px;padding:0 10px 0 12px;border-radius:12px;background:var(--chip);color:var(--text);font-size:13.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;text-decoration:none;box-sizing:border-box;min-width:0}
@@ -2464,7 +2477,7 @@ html[data-theme="light"] .gm-arr{color:#C8507A}
 <main id="view"></main>
 <nav class="nav" id="nav" aria-label="하단 메뉴"></nav>
 <a class="grab-fab" id="grabFab" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING" target="_blank" rel="noopener" data-gps="0" aria-label="Grab — 지금 내 위치에서 목적지 입력"></a>
-<button type="button" class="route-fab" id="routeFab" data-act="routefab" aria-label="최단 경로 — 가까운 역·최단 루트·요금·주변 장소 일정에 넣기"><span class="rf-ic" aria-hidden="true">🚇</span><span class="rf-t">최단 경로</span></button>
+<button type="button" class="route-fab" id="routeFab" data-act="routefab" aria-label="최단 경로 — 가까운 역·최단 루트·요금·주변 장소 일정에 넣기"><span class="rf-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.6" cy="18.4" r="2.1"/><circle cx="18.4" cy="5.6" r="2.1"/><path d="M7.7 18.4h5.3a3.3 3.3 0 0 0 0-6.6h-2a3.3 3.3 0 0 1 0-6.6h5.3"/></svg></span><span class="rf-t">최단 경로</span></button>
 <a class="gmap-fab" id="gmapFab" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit" target="_blank" rel="noopener" data-gps="0" aria-label="구글 지도 대중교통 길찾기 — 지금 내 위치에서 목적지 입력"></a>
 <div class="backdrop" id="backdrop"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="상세">
@@ -5057,7 +5070,7 @@ function todayPicks(d) {
 }
 /* v12.26 #71865 — 상단 액션 바 제거: [📍 주변]·[＋ 내 위치]는 하단 🚇 최단 경로 통합 시트로 합침 · [🗺️ 동선]만 `오늘의 일정` 제목 행 오른쪽 작은 pill */
 function todayTopBarHTML(d) {
-  return '<button type="button" class="topmap" data-act="routemap" data-day="' + d.n + '" aria-label="' + esc(dayTitle(d)) + ' 동선 확인 지도 열기"><span aria-hidden="true">🗺️</span> 동선</button>';
+  return '<button type="button" class="topmap" data-act="routemap" data-day="' + d.n + '" aria-label="' + esc(dayTitle(d)) + ' 동선 확인 지도 열기">동선</button>';
 }
 /* v12.17 #68149 — 가장 가까운 역(BTS 60 + MRT Blue 38 + ARL 8 · TR_ST 전체) */
 function nearestTransit(ll) {
@@ -7598,7 +7611,7 @@ function gmapFabSync(ll) {
 }
 function gmapFabInit() {
   var el = document.getElementById('gmapFab'); if (!el) return;
-  if (!el.firstChild) el.innerHTML = G_GICON;   /* v12.24 #70834 — 4색 G 마크 단독(27px) 중앙 */
+  if (!el.firstChild) el.innerHTML = GMAP_FAB_SVG;   /* v12.28 — 단색 로즈 핑크 G 마크 단독(27px) 중앙 */
   gmapFabSync();
 }
 function grabFabSync() {
@@ -7681,7 +7694,7 @@ function grabFabLongInit() {
   document.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest ? ev.target.closest('#grabModeSheet a[href]') : null; if (a) setTimeout(grabModeClose, 60); });
 }
 /* v12.26 #71865 — 🚇 최단 경로 알약 버튼 내용(아이콘 + 글자 · 54px 높이 · right 142) */
-var ROUTE_FAB_HTML = '<span class="rf-ic" aria-hidden="true">🚇</span><span class="rf-t">최단 경로</span>';
+var ROUTE_FAB_HTML = '<span class="rf-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.6" cy="18.4" r="2.1"/><circle cx="18.4" cy="5.6" r="2.1"/><path d="M7.7 18.4h5.3a3.3 3.3 0 0 0 0-6.6h-2a3.3 3.3 0 0 1 0-6.6h5.3"/></svg></span><span class="rf-t">최단 경로</span>';
 function routeFabInit() { var el = document.getElementById('routeFab'); if (el && !el.querySelector('.rf-t')) el.innerHTML = ROUTE_FAB_HTML; }
 function detailTags(p, cand) {
   var h = '<span class="pillc cat">' + catLabel(p.t) + (p.t === 'amazon' ? '' : '') + '</span>';
@@ -7746,6 +7759,8 @@ function trShareDetail(p) {
 }
 /* v12.2: 상세 시트 '구글 지도' 버튼용 컬러 Google G 아이콘(인라인 SVG · 외부 요청 없음) */
 var G_GICON = '<svg viewBox="0 0 48 48" width="16" height="16" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+var GMAP_FAB_SVG = '<svg viewBox="0 0 48 48" width="27" height="27" aria-hidden="true" focusable="false" style="display:block"><path fill="currentColor" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="currentColor" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="currentColor" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="currentColor" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';   /* v12.28 — #gmapFab 단색 로즈 핑크 G 마크 (fill=currentColor · 다른 4색 G_GICON 사용처는 그대로) */
+
 function renderDetail() {
   var p = BY[DET.key]; if (!p) return;
   var cand = isPlaceCand(p);
