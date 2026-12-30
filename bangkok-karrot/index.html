@@ -2360,6 +2360,22 @@ html[data-theme="light"] .tmove.tmove-go .tmv-ins:active{color:#B94B72}
 html[data-theme="light"] .rhead2 .topmap{color:#C94E78;border-color:rgba(224,109,147,.52)}
 .rhead2 .topmap:active{background:rgba(224,109,147,.16);color:#F08FB0}
 html[data-theme="light"] .rhead2 .topmap:active{color:#B3426A}
+/* ===== v12.33 (2026-12-31) — 오늘의 일정 상단 `[효율 동선]` pill 복원(구 효율 동선 1일 전체 코스) · [동선] 바로 왼쪽 1줄 =====
+   · 두 버튼 + 제목 + 날짜·곳수 1줄 유지(100/130/145% 잘림 0) · 로즈 핑크 아웃라인 v12.28 톤 그대로 · 높이 30 = 행 높이 Δ0 */
+.rhead2.todayhd{gap:4px;padding-right:12px}
+.rhead2.todayhd .rsub2{font-size:11.5px}
+.rhead2 .effroute{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:30px;padding:0 6px;border-radius:999px;border:1px solid rgba(224,109,147,.48);background:transparent;color:#E989AA;font:inherit;font-size:10.5px;font-weight:800;letter-spacing:-0.02em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+html[data-theme="light"] .rhead2 .effroute{color:#C94E78;border-color:rgba(224,109,147,.52)}
+.rhead2 .effroute:active{background:rgba(224,109,147,.16);color:#F08FB0}
+html[data-theme="light"] .rhead2 .effroute:active{color:#B3426A}
+.rhead2.todayhd .topmap{padding:0 8px;font-size:11px}
+/* 효율 동선 화면 상단 `← 일정` 돌아가기 pill + 그 행의 세그먼트(.seg) 컴팩트 */
+.rhead2.rvhead{gap:6px;padding-left:12px;padding-right:12px}
+.rhead2 .rvback{flex:none;display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 9px;border-radius:999px;border:1px solid rgba(224,109,147,.48);background:transparent;color:#E989AA;font:inherit;font-size:11.5px;font-weight:800;letter-spacing:-0.02em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+html[data-theme="light"] .rhead2 .rvback{color:#C94E78;border-color:rgba(224,109,147,.52)}
+.rhead2 .rvback:active{background:rgba(224,109,147,.16);color:#F08FB0}
+html[data-theme="light"] .rhead2 .rvback:active{color:#B3426A}
+.rhead2.rvhead .segb{padding:0 9px;font-size:12px}
 /* v12.19 #69017 — 오늘의 일정 미확정 후보 카드: 3줄 오른쪽 [확정] 버튼 (줄 높이 Δ0) */
 .todayrow .tline3 .tpick{margin-left:auto;flex:none;height:22px;padding:0 9px;border-radius:8px;font-size:11.5px;font-weight:800;line-height:1}
 .todayrow .tline3 .tpick:active{background:var(--accent);color:var(--accent-text)}
@@ -3677,7 +3693,7 @@ function addPlaceToDay(p, day, opt) {
 
 // ---------- UI state / theme / geo ----------
 var UI_KEY = 'karrot_ui_v1', THEME_KEY = 'karrot_theme', GEO_KEY = 'karrot_geo_v1';
-var UI = { tab: 'route', cat: 'all', exAmazon: false, exMall: false, openOnly: false, zones: [], vibes: [], q: '', day: todayDay(), routeMode: 'now', mapMode: 'all', searchOpen: false, hood: '', hoods: [] };
+var UI = { tab: 'route', cat: 'all', exAmazon: false, exMall: false, openOnly: false, zones: [], vibes: [], q: '', day: todayDay(), routeMode: 'now', mapMode: 'all', searchOpen: false, routeView: false, hood: '', hoods: [] };
 try {
   var _u = JSON.parse(localStorage.getItem(UI_KEY) || '{}');
   if (_u && typeof _u === 'object') {
@@ -5109,8 +5125,10 @@ function todayPicks(d) {
   return { blocks: built.blocks, list: out, all: built.list };
 }
 /* v12.26 #71865 — 상단 액션 바 제거: [📍 주변]·[＋ 내 위치]는 하단 🚇 최단 경로 통합 시트로 합침 · [🗺️ 동선]만 `오늘의 일정` 제목 행 오른쪽 작은 pill */
+/* v12.33 — [동선] 지도 pill 바로 왼쪽에 [효율 동선] pill(1일 전체 추천 코스 화면 열기) 복원 */
 function todayTopBarHTML(d) {
-  return '<button type="button" class="topmap" data-act="routemap" data-day="' + d.n + '" aria-label="' + esc(dayTitle(d)) + ' 동선 확인 지도 열기">동선</button>';
+  return '<button type="button" class="effroute" data-act="routeview" aria-label="효율 동선 · 하루 전체 추천 코스 열기">효율 동선</button>'
+    + '<button type="button" class="topmap" data-act="routemap" data-day="' + d.n + '" aria-label="' + esc(dayTitle(d)) + ' 동선 확인 지도 열기">동선</button>';
 }
 /* v12.17 #68149 — 가장 가까운 역(BTS 60 + MRT Blue 38 + ARL 8 · TR_ST 전체) */
 function nearestTransit(ll) {
@@ -6603,12 +6621,24 @@ function openRouteDaySheet() {
 function routeMoveLine(txt, cls) {
   return '<div class="' + cls + '"><span class="rsmovetxt">' + esc(txt) + '</span></div>';
 }
-function routeHTML() {
+/* ===== v12.33 — 효율 동선 화면(오늘의 일정 탭 안 · UI.routeView) : 하단 4탭 그대로 · 헤더 왼쪽 `← 일정` 돌아가기 pill ===== */
+function routeViewHTML() { return routeHTML(true); }
+function openRouteView() {
+  UI.tab = 'route'; UI.routeView = true;
+  UI.searchOpen = false; UI.q = ''; UI.cat = 'all'; UI.zones = [];
+  try { var qi0 = document.getElementById('qIn'); if (qi0) qi0.value = ''; } catch (e) {}
+  saveUI(); scrollTop0(); renderAll(); scrollTopSoon();
+}
+function closeRouteView() {
+  UI.routeView = false;
+  saveUI(); renderHeader(); renderPills(); renderNav(); renderView(); scrollTop0();
+}
+function routeHTML(back) {
   var hood = curHoodSel();
   var c = hood ? buildHoodCourse(hood) : buildCourse();
   var isToday = UI.day === todayDay();
   var title = hood ? (hood.n + ' 동선 추천') : '동선 추천';
-  var h = '<div class="rhead2"><h2' + (title.length > 9 ? ' class="h2-sm"' : '') + '>' + esc(title) + '</h2><div class="seg" role="tablist">' +
+  var h = '<div class="rhead2' + (back ? ' rvhead' : '') + '">' + (back ? '<button type="button" class="rvback" data-act="routeviewclose" aria-label="오늘의 일정으로 돌아가기">← 일정</button>' : '') + '<h2' + (title.length > 9 ? ' class="h2-sm"' : '') + '>' + esc(title) + '</h2><div class="seg" role="tablist">' +
     '<button type="button" class="segb' + (UI.routeMode === 'now' ? ' on' : '') + '" data-act="routemode" data-mode="now" aria-pressed="' + (UI.routeMode === 'now') + '">지금부터</button>' +
     '<button type="button" class="segb' + (UI.routeMode === 'all' ? ' on' : '') + '" data-act="routemode" data-mode="all" aria-pressed="' + (UI.routeMode === 'all') + '">하루 전체</button></div></div>';
   h += '<div class="rsub"><button type="button" class="rdaypick" data-act="routedaypick" aria-label="일차 선택 · ' + c.day + '일차">' + c.day + '일차' + (isToday ? ' (오늘)' : '') + ' <span aria-hidden="true">▾</span></button>' + (hood ? ' · ' + esc(hood.n) + ' 추천' : '') + ' · ' + c.stops.length + '곳 · 이동 ' + c.totalMin + '분</div>';
@@ -9053,7 +9083,12 @@ function renderView() {
   /* v12: 카페 찾기 탭을 떠날 때 Leaflet 인스턴스 정리 (분리된 지도가 타일을 계속 부르지 않게) */
   if (UI.tab !== 'map' && MAP.map) { try { MAP.map.remove(); } catch (e) {} MAP.map = null; MAP.tile = null; MAP.layer = null; MAP.tiles = []; }
   /* v12.19 #69046 — 동선 짜기 탭 제거: 오늘의 일정 탭 안에서 검색이 열리면 검색·추천 뷰(schedSearchHTML)를 표시 */
-  if (UI.tab === 'route') { v.innerHTML = schedSearchOn() ? schedSearchHTML() : todayHTML(); if (!schedSearchOn()) centerDayChip(); }
+  /* v12.33 — UI.routeView && 검색 아님 → 효율 동선 화면(routeViewHTML) · 그 외는 기존 그대로(검색 뷰 / 오늘의 일정) */
+  if (UI.tab === 'route') {
+    if (UI.routeView && !schedSearchOn()) v.innerHTML = routeViewHTML();
+    else v.innerHTML = schedSearchOn() ? schedSearchHTML() : todayHTML();
+    if (!schedSearchOn() && !UI.routeView) centerDayChip();
+  }
   else if (UI.tab === 'map') { v.innerHTML = mapHTML(); afterMapRender(); }
   else if (UI.tab === 'translate') { v.innerHTML = translateHTML(); trAfterRender(); }
   else if (UI.tab === 'settle') { v.innerHTML = settleHTML(); splitLoad(false); }
@@ -9086,7 +9121,7 @@ function scrollTopSoon() {
 }
 function switchTab(tab) {
   if (tab === 'sched' || tab === 'today') tab = 'route';   /* v12.19 #69046 — 제거된 동선 짜기/옛 today 값은 오늘의 일정으로 안전 폴백 */
-  UI.tab = tab; UI.searchOpen = false; UI.q = ''; UI.cat = 'all'; UI.zones = [];
+  UI.tab = tab; UI.searchOpen = false; UI.q = ''; UI.cat = 'all'; UI.zones = []; UI.routeView = false;   /* v12.33 — 탭 전환 시 효율 동선 화면 닫기 */
   try { var qi0 = document.getElementById('qIn'); if (qi0) qi0.value = ''; } catch (e) {}
   saveUI();
   scrollTop0();
@@ -10501,6 +10536,8 @@ document.addEventListener('click', function (ev) {
   if (act === 'szclear') { UI.zones = []; saveUI(); renderHeader(); renderView(); return; }
   if (act === 'searchclose') { closeSchedSearch(); return; }
   if (act === 'routemap') { rtOpen(day || UI.day); return; }
+  if (act === 'routeview') { openRouteView(); return; }   /* v12.33 — 오늘의 일정 상단 [효율 동선] pill */
+  if (act === 'routeviewclose') { closeRouteView(); return; }   /* v12.33 — 효율 동선 화면 `← 일정` 돌아가기 */
   /* v12.13 — 동선 확인 지도(동선 최적화) · 최단 루트 · 투표 */
   if (act === 'rtstop') { rtSelect(Number(el.getAttribute('data-i'))); return; }
   if (act === 'rtzoom') { rtZoom(Number(el.getAttribute('data-dir')) > 0 ? 1 : -1); return; }
@@ -10660,9 +10697,10 @@ document.addEventListener('click', function (ev) {
     }
     UI.hood = UI.hoods[0] || '';
     var wasSched = (UI.tab === 'route' && schedSearchOn());
-    if (!wasSched) { UI.tab = 'route'; UI.searchOpen = true; scrollTop0(); }
-    if (!UI.searchOpen && !+String(UI.q || '').trim() && UI.cat === 'all' && !UI.zones.length) UI.searchOpen = true;
-    saveUI(); renderAll(); if (!wasSched) scrollTopSoon(); return;
+    var inRV = (UI.tab === 'route' && UI.routeView && !wasSched);   /* v12.33 — 효율 동선 화면에서는 검색으로 넘어가지 않고 동네 코스만 전환 */
+    if (!wasSched && !inRV) { UI.tab = 'route'; UI.searchOpen = true; scrollTop0(); }
+    if (!inRV && !UI.searchOpen && !+String(UI.q || '').trim() && UI.cat === 'all' && !UI.zones.length) UI.searchOpen = true;
+    saveUI(); renderAll(); if (!wasSched && !inRV) scrollTopSoon(); return;
   }
   if (act === 'search') { openSearch(); return; }
   if (act === 'gsopen') {
@@ -11064,6 +11102,7 @@ document.getElementById('themeBtn').addEventListener('click', function () {
 });
 function openSearch() {
   closeSheet();
+  UI.routeView = false;   /* v12.33 — 검색을 열면 효율 동선 화면 닫기 */
   if (UI.tab !== 'route') { UI.tab = 'route'; UI.searchOpen = true; saveUI(); renderAll(); }
   UI.searchOpen = true; renderNav(); renderPills();
   var inp = document.getElementById('qIn');
@@ -11309,6 +11348,7 @@ document.addEventListener('keydown', function (e) {
 window.KARROT = {
   get state() { return state; },
   snap: snap, entriesOf: entriesOf, dayItems: dayItems, visiblePlaces: visiblePlaces, buildCourse: buildCourse,
+  routeHTML: routeHTML, routeViewHTML: routeViewHTML, openRouteView: openRouteView, closeRouteView: closeRouteView,
   moveEntryTo: moveEntryTo, stepEntry: stepEntry, addPlaceToDay: addPlaceToDay, removeEntry: removeEntry,
   toggleCandEntry: toggleCandEntry, toggleCandPlace: toggleCandPlace, UI: UI, closeSheet: closeSheet,
   openDetail: openDetail, openSwap: openSwap, openAreaPicker: openAreaPicker, openAreaPlace: openAreaPlace, openMoveSheet: openMoveSheet,
