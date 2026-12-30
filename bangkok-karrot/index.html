@@ -920,10 +920,11 @@ html.sheet-open .grab-fab{opacity:0;visibility:hidden;pointer-events:none}
 .gmap-fab > svg:first-child{display:block;width:27px;height:27px}   /* v12.24 #70834 — 전철 삭제 · 공식 4색 G 단독 중앙 */
 .gmap-fab:active{transform:scale(.94);filter:brightness(.97)}
 html.sheet-open .gmap-fab{opacity:0;visibility:hidden;pointer-events:none}
-/* v12.25 #71310 — 세 번째 원형 1탭 버튼: 로즈 핑크 #E06D93 🚇 최단 루트 (내 위치 출발 · 도착지 고르기 · 시트 열리면 숨김) */
-.route-fab{position:fixed;right:142px;bottom:calc(10px + var(--sab) + 64px + 14px);z-index:52;width:54px;height:54px;border-radius:50%;background:#E06D93;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;box-shadow:0 6px 18px rgba(224,109,147,.36),0 2px 6px rgba(0,0,0,.16);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0;transition:opacity .15s,visibility .15s,transform .12s}
-.route-fab > svg{display:block;width:28px;height:28px}
-.route-fab:active{transform:scale(.94);filter:brightness(1.06)}
+/* v12.26 #71865 — 세 번째 버튼: 로즈 핑크 #E06D93 알약 `🚇 최단 경로` (옆 G·Grab 과 높이 54px 동일 · right 142 · 시트 열리면 숨김) */
+.route-fab{position:fixed;right:142px;bottom:calc(10px + var(--sab) + 64px + 14px);z-index:52;height:54px;padding:0 14px 0 12px;border-radius:999px;background:#E06D93;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;box-shadow:0 6px 18px rgba(224,109,147,.36),0 2px 6px rgba(0,0,0,.16);font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:13.5px;font-weight:800;letter-spacing:-0.02em;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;max-width:calc(100vw - 142px - 14px);overflow:hidden;transition:opacity .15s,visibility .15s,transform .12s}
+.route-fab .rf-ic{flex:none;font-size:15px;line-height:1}
+.route-fab .rf-t{flex:none;white-space:nowrap}
+.route-fab:active{transform:scale(.96);filter:brightness(1.06)}
 html.sheet-open .route-fab{opacity:0;visibility:hidden;pointer-events:none}
 
 /* sheet */
@@ -2324,17 +2325,12 @@ html[data-theme="light"] .tmove.tmove-go .tmv-go:active{background:rgba(224,109,
 /* v12.22 #70243 — 오른쪽 이동 줄 [+ 끼워넣기]를 맨 아래 [+ 일정 추가](.taddbtn) 점선 테두리 포맷으로 통일 (크기·높이·패딩·글자 크기는 기존 그대로) */
 .tmove.tmove-go .tmv-ins{border:1.5px dashed var(--line2);border-radius:12px;background:transparent;color:var(--text2);font-weight:800}
 .tmove.tmove-go .tmv-ins:active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
-/* ===== v12.19 #69066 — 오늘의 일정 위 상단 액션 바: 📍 내 주변 300m · 500m + 🗺️ 동선 확인 ===== */
-/* v12.25 #71483 — 맨 위 1줄 3버튼: [📍 주변] · [+ 내 위치] · [🗺️ 동선] (줄바꿈 0 · 높이 36px 그대로) */
-.topacts{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;padding:2px 16px 4px}
-.topgeo{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:36px;padding:0 8px;border-radius:12px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);font:inherit;font-size:13px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
-.toploc{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:36px;padding:0 8px;border-radius:12px;background:var(--accent);color:var(--accent-text);border:1px solid var(--accent);font:inherit;font-size:13px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
-.toploc:active{filter:brightness(1.08)}
-.topgeo b{font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
-.topgeo .tp-ic{flex:none;font-size:12.5px;line-height:1}
-.topgeo:active{filter:brightness(1.05)}
-.topmap{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:36px;padding:0 8px;border-radius:12px;background:var(--chip);color:var(--chip-tx);font:inherit;font-size:13px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
-.topmap:active{background:var(--accent-soft);color:var(--accent)}
+/* ===== v12.26 (2026-12-30) #71865 — 상단 [📍 주변]·[＋ 내 위치] 버튼·중간 BTS 바 제거(하단 🚇 최단 경로 통합 시트로) · [🗺️ 동선]은 `오늘의 일정` 제목 행 오른쪽 작은 pill ===== */
+.rhead2.todayhd{justify-content:flex-start}
+.rhead2.todayhd h2{flex:0 0 auto}
+.rhead2.todayhd .rsub2{flex:0 1 auto;min-width:0;margin-left:auto;overflow:hidden;text-overflow:ellipsis}
+.rhead2 .topmap{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:30px;padding:0 10px;border-radius:999px;background:var(--chip);color:var(--chip-tx);font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-0.02em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.rhead2 .topmap:active{background:var(--accent-soft);color:var(--accent)}
 /* v12.19 #69017 — 오늘의 일정 미확정 후보 카드: 3줄 오른쪽 [확정] 버튼 (줄 높이 Δ0) */
 .todayrow .tline3 .tpick{margin-left:auto;flex:none;height:22px;padding:0 9px;border-radius:8px;font-size:11.5px;font-weight:800;line-height:1}
 .todayrow .tline3 .tpick:active{background:var(--accent);color:var(--accent-text)}
@@ -2401,6 +2397,44 @@ html[data-theme="light"] .slotlbl{background:#FCEEF3;border-top:1px solid #F2D0D
 html[data-theme="light"] .slotlbl b{color:#2A1A21}
 html[data-theme="light"] .slotlbl .sl-pick{color:#C84C76}
 html[data-theme="light"] .slotlbl.grp-jump{background:rgba(244,63,94,.20)}
+
+/* ===== v12.26 (2026-12-30) #71865 — 🚇 최단 경로 통합 시트: ① 가까운 역 1줄 카드 · ③ 주변 장소 일정에 넣기 진입 1줄 ===== */
+.trnear{display:flex;align-items:center;gap:6px;width:100%;min-height:40px;margin:0 0 8px;padding:0 10px 0 12px;border-radius:12px;background:var(--chip);color:var(--text);font-size:13.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;text-decoration:none;box-sizing:border-box;min-width:0}
+.trnear:active{background:var(--surf2)}
+.trnear .tn-ic{flex:none;font-size:15px;line-height:1}
+.trnear .tn-t{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trnear .tn-t b{font-weight:900;color:var(--text)}
+.trnear .tn-d{flex:none;font-family:"DM Sans","Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent);font-size:12.5px}
+.trnear .tn-go{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:3px;color:var(--accent);font-size:12px;font-weight:800;white-space:nowrap}
+.trnear .tn-go .ggb{width:16px;height:16px}
+.trnear .tn-go .ggb svg{width:12px;height:12px}
+.trnear .tn-arr{flex:none;color:var(--accent);font-weight:900;font-size:12px}
+.trgeo{display:flex;align-items:center;gap:6px;width:100%;min-height:42px;margin:0 0 10px;padding:7px 12px;border-radius:12px;border:1.5px solid rgba(224,109,147,.46);background:rgba(224,109,147,.14);color:var(--text);font:inherit;font-size:13px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;min-width:0}
+html[data-theme="light"] .trgeo{background:rgba(224,109,147,.10)}
+.trgeo .tg-ic{flex:none;font-size:14px;line-height:1}
+.trgeo .tg-t{flex:0 1 auto;min-width:0;word-break:keep-all;overflow-wrap:break-word}
+.trgeo .tg-t small{font-size:11px;font-weight:700;color:var(--text2);white-space:nowrap}
+.trgeo .tg-arr{flex:none;margin-left:auto;font-size:18px;font-weight:800;line-height:1;color:#E06D93}
+html[data-theme="light"] .trgeo .tg-arr{color:#C8507A}
+.trgeo:active{background:rgba(224,109,147,.26);border-color:var(--accent)}
+
+/* ===== v12.26 (2026-12-30) #71958 — #grabFab 1안: 평소 1탭 바로 · 길게 누르기(≈400ms) 미니 선택 시트(#grabModeSheet) · 평소 버튼 모양/크기/글씨 변경 0 ===== */
+#grabFab{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.backdrop.bd3{z-index:66}
+.gmsheet{position:fixed;left:0;right:0;bottom:0;z-index:68;background:var(--sheet-bg);border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .22s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow);padding:0 16px calc(14px + var(--sab));box-sizing:border-box}
+.gmsheet.on{transform:translateY(0)}
+.gmhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 8px}
+.gmhead h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.3}
+.gmbody{display:flex;flex-direction:column;gap:8px;min-width:0}
+.gm-item{display:flex;align-items:center;gap:8px;width:100%;min-height:54px;padding:9px 12px;border-radius:14px;border:1.5px solid var(--line2);background:var(--surf);color:var(--text);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;text-decoration:none}
+.gm-item.on{border-color:var(--accent);background:var(--accent-soft)}
+.gm-item:active{background:var(--accent-soft)}
+.gm-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gm-t{font-size:14.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;word-break:keep-all;overflow-wrap:break-word}
+.gm-s{font-size:12px;font-weight:700;color:var(--text2);line-height:1.25;word-break:keep-all;overflow-wrap:break-word}
+.gm-ck{flex:none;font-size:15px;font-weight:900;color:var(--accent);line-height:1}
+.gm-arr{flex:none;font-size:19px;font-weight:800;line-height:1;color:#E06D93}
+html[data-theme="light"] .gm-arr{color:#C8507A}
 </style>
 </head>
 <body>
@@ -2426,7 +2460,7 @@ html[data-theme="light"] .slotlbl.grp-jump{background:rgba(244,63,94,.20)}
 <main id="view"></main>
 <nav class="nav" id="nav" aria-label="하단 메뉴"></nav>
 <a class="grab-fab" id="grabFab" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING" target="_blank" rel="noopener" data-gps="0" aria-label="Grab — 지금 내 위치에서 목적지 입력"></a>
-<button type="button" class="route-fab" id="routeFab" data-act="routefab" aria-label="최단 루트·요금 — 지금 내 위치에서 목적지 고르기"></button>
+<button type="button" class="route-fab" id="routeFab" data-act="routefab" aria-label="최단 경로 — 가까운 역·최단 루트·요금·주변 장소 일정에 넣기"><span class="rf-ic" aria-hidden="true">🚇</span><span class="rf-t">최단 경로</span></button>
 <a class="gmap-fab" id="gmapFab" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit" target="_blank" rel="noopener" data-gps="0" aria-label="구글 지도 대중교통 길찾기 — 지금 내 위치에서 목적지 입력"></a>
 <div class="backdrop" id="backdrop"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="상세">
@@ -2441,6 +2475,12 @@ html[data-theme="light"] .slotlbl.grp-jump{background:rgba(244,63,94,.20)}
   <div class="shslot shslot-top" id="sheetHead2"></div>
   <div class="shbody" id="sheetBody2"></div>
   <div class="shslot shslot-bot" id="sheetFoot2"></div>
+</section>
+<div class="backdrop bd3" id="grabModeBd"></div>
+<section class="gmsheet" id="grabModeSheet" role="dialog" aria-modal="true" aria-label="Grab 빠른 선택">
+  <div class="shgrab"><i></i></div>
+  <div class="gmhead"><h3 id="gmTitle">Grab 빠른 선택</h3><button type="button" class="sh-x" data-act="gmclose" aria-label="닫기">✕</button></div>
+  <div class="gmbody" id="grabModeBody"></div>
 </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script id="leaflet-1904-js">/* Leaflet 1.9.4 — v12 인라인 (CDN 미의존 · 지도 드래그 보장) */
@@ -5011,14 +5051,9 @@ function todayPicks(d) {
   });
   return { blocks: built.blocks, list: out, all: built.list };
 }
-/* v12.19 #69066 — 오늘의 일정 위 상단 액션 바: `📍 내 주변 300m · 500m`(주변 검색 시트) + `🗺️ 동선 확인`(동선 지도 시트) */
+/* v12.26 #71865 — 상단 액션 바 제거: [📍 주변]·[＋ 내 위치]는 하단 🚇 최단 경로 통합 시트로 합침 · [🗺️ 동선]만 `오늘의 일정` 제목 행 오른쪽 작은 pill */
 function todayTopBarHTML(d) {
-  /* v12.25 #71483 — 1줄 3버튼(높이 36px 그대로): [📍 주변] · [+ 내 위치] · [🗺️ 동선] */
-  return '<div class="topacts">' +
-    '<button type="button" class="topgeo" data-act="geostart" aria-label="내 주변 300m · 500m · 1km · 2km · 5km 주변 검색 · 저장 장소 찾기"><span class="tp-ic" aria-hidden="true">📍</span>주변</button>' +
-    '<button type="button" class="toploc" data-act="geostart" aria-label="지금 내 위치 일정에 넣기 · 현재 GPS 기준 주변 장소를 오늘 일정에 1탭 추가"><span class="tp-ic" aria-hidden="true">＋</span>내 위치</button>' +
-    '<button type="button" class="topmap" data-act="routemap" data-day="' + d.n + '" aria-label="' + esc(dayTitle(d)) + ' 동선 확인 지도 열기"><span aria-hidden="true">🗺️</span> 동선</button>' +
-    '</div>';
+  return '<button type="button" class="topmap" data-act="routemap" data-day="' + d.n + '" aria-label="' + esc(dayTitle(d)) + ' 동선 확인 지도 열기"><span aria-hidden="true">🗺️</span> 동선</button>';
 }
 /* v12.17 #68149 — 가장 가까운 역(BTS 60 + MRT Blue 38 + ARL 8 · TR_ST 전체) */
 function nearestTransit(ll) {
@@ -5067,10 +5102,9 @@ function todayHTML() {
   var d = DAYBY[day]; if (!d) d = DAYBY[1];
   var pk = todayPicks(d);
   var isToday = d.n === todayDay();
-  var h = todayTopBarHTML(d);   /* v12.19 #69066 — 오늘의 일정 위 상단 액션 바 */
-  h += '<div class="rhead2"><h2>오늘의 일정</h2><span class="rsub2">' + d.n + '일차' + (isToday ? ' · 오늘' : '') + ' · ' + pk.list.length + '곳</span></div>';
+  /* v12.26 #71865 — 상단 [📍 주변]·[＋ 내 위치]·중간 BTS 바 제거 → 제목 행 오른쪽 [🗺️ 동선] pill 하나만 (세로 공간 확보) */
+  var h = '<div class="rhead2 todayhd"><h2>오늘의 일정</h2><span class="rsub2">' + d.n + '일차' + (isToday ? ' · 오늘' : '') + ' · ' + pk.list.length + '곳</span>' + todayTopBarHTML(d) + '</div>';
   h += dayBarHTML(d);
-  h += btsBtnHTML();
   h += '<div class="dayhead"><h2>' + esc(dayTitle(d)) + '</h2><span class="dsum dm">' + pk.list.length + '곳</span></div>';
   h += '<div class="tl todaylist" role="list">';
   var prevE = null, prevBlk = null;
@@ -7531,9 +7565,13 @@ function grabURLFrom(fromLL, p, fromLabel) {
 }
 function grabURL(p) { return grabURLFrom(null, p, pickupPoint().label); }
 /* v12.22 #70264 — 우측 하단 연두색 원형 Grab FAB: 지금 GPS 좌표를 href 에 동기 반영 (탭 시 비동기 콜백 없이 바로 열림 · dropOff 없음 → Grab 에서 목적지만 입력) */
+/* v12.26 #71958 — 길게 누르기로 고른 모드(localStorage karrot_grab_mode): 'auto' 기본 = 내 위치→목적지 직접 · 'blank' = 출발·도착 둘 다 직접 */
+var GRAB_MODE_KEY = 'karrot_grab_mode';
+var GRAB_MODE = 'auto';
+try { var _gmode = localStorage.getItem(GRAB_MODE_KEY); if (_gmode === 'blank' || _gmode === 'auto') GRAB_MODE = _gmode; } catch (e) {}
 function grabFabURL(ll) {
   var parts = [];
-  if (ll && ll.length === 2 && isFinite(ll[0]) && isFinite(ll[1])) parts.push('pickUpLatitude=' + ll[0], 'pickUpLongitude=' + ll[1]);
+  if (GRAB_MODE !== 'blank' && ll && ll.length === 2 && isFinite(ll[0]) && isFinite(ll[1])) parts.push('pickUpLatitude=' + ll[0], 'pickUpLongitude=' + ll[1]);
   parts.push('screenType=BOOKING');
   return 'https://grab.onelink.me/2695613898?af_dp=' + encodeURIComponent('grab://open?' + parts.join('&'));
 }
@@ -7567,17 +7605,80 @@ function grabFabSync() {
   var u = grabFabURL(ll);
   if (el.getAttribute('href') !== u) el.setAttribute('href', u);
   el.setAttribute('data-gps', ll ? '1' : '0');
+  el.setAttribute('data-gmode', GRAB_MODE);
+  el.setAttribute('aria-label', GRAB_MODE === 'blank' ? 'Grab — 출발·도착 직접 입력 · 길게 누르면 빠른 선택' : 'Grab — 지금 내 위치에서 목적지 입력 · 길게 누르면 빠른 선택');
 }
 function grabFabInit() {
   var el = document.getElementById('grabFab');
   if (el && !el.firstChild) el.innerHTML = GRAB_WM_SVG;   /* v12.24 #70834 — Grab 워드마크 단독(41px) 중앙 */
   try { gmapFabInit(); } catch (e) {}
   try { routeFabInit(); } catch (e) {}
+  try { grabFabLongInit(); } catch (e) {}
   grabFabSync();
 }
-/* v12.25 #71310 — 세 번째 원형 버튼: 흰 🚇 전철 아이콘 단독 (로즈 핑크 #E06D93 원 · 54×54 · right 142) */
-var ROUTE_FAB_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="14" rx="3.6"/><path d="M8.2 8.4h7.6"/><circle cx="9.1" cy="12.9" r="0.95" fill="currentColor" stroke="none"/><circle cx="14.9" cy="12.9" r="0.95" fill="currentColor" stroke="none"/><path d="M8.6 17l-2 3.6M15.4 17l2 3.6M7 20.6h10"/></svg>';
-function routeFabInit() { var el = document.getElementById('routeFab'); if (el && !el.firstChild) el.innerHTML = ROUTE_FAB_SVG; }
+/* ===== v12.26 #71958 — #grabFab 1안: 평소 1탭 바로(기존 <a href>) + 길게 누르기(≈400ms) 미니 선택 시트 #grabModeSheet ===== */
+var GRABLP = { t: null, x: 0, y: 0, fired: false, suppress: false };
+function grabModeSet(m) {
+  GRAB_MODE = (m === 'blank') ? 'blank' : 'auto';
+  try { localStorage.setItem(GRAB_MODE_KEY, GRAB_MODE); } catch (e) {}
+  grabFabSync();
+}
+function grabModeBodyHTML() {
+  var auto = GRAB_MODE !== 'blank';
+  var h = '';
+  h += '<button type="button" class="gm-item gm-mode' + (auto ? ' on' : '') + '" data-act="gmmode" data-v="auto" aria-pressed="' + auto + '"><span class="gm-tx"><span class="gm-t">내 위치 → 목적지 직접</span><span class="gm-s">기본 · 지금 위치에서 1탭 Grab 호출</span></span>' + (auto ? '<span class="gm-ck" aria-hidden="true">✓</span>' : '') + '</button>';
+  h += '<button type="button" class="gm-item gm-mode' + (!auto ? ' on' : '') + '" data-act="gmmode" data-v="blank" aria-pressed="' + (!auto) + '"><span class="gm-tx"><span class="gm-t">출발·도착 둘 다 직접</span><span class="gm-s">출발지·도착지 모두 직접 입력</span></span>' + (!auto ? '<span class="gm-ck" aria-hidden="true">✓</span>' : '') + '</button>';
+  h += '<a class="gm-item gm-link" id="gmHotel" href="' + esc(grabURL(HOME_RETURN)) + '" target="_blank" rel="noopener" aria-label="숙소 CJ ELAND 로 바로 Grab 호출"><span class="gm-tx"><span class="gm-t">숙소로 바로 (CJ ELAND)</span><span class="gm-s">지금 위치 → 숙소 Grab 호출</span></span><span class="gm-arr" aria-hidden="true">↗</span></a>';
+  h += '<button type="button" class="gm-item gm-link" id="gmToday" data-act="gmtoday"><span class="gm-tx"><span class="gm-t">오늘 일정 장소로 바로</span><span class="gm-s">도착지를 골라 최단 루트·Grab</span></span><span class="gm-arr" aria-hidden="true">›</span></button>';
+  return h;
+}
+function grabModeOpen() {
+  var sh = document.getElementById('grabModeSheet'), bd = document.getElementById('grabModeBd'), b = document.getElementById('grabModeBody');
+  if (!sh || !bd || !b) return;
+  b.innerHTML = grabModeBodyHTML();
+  sh.classList.add('on'); bd.classList.add('on');
+  try { lockBodyScroll(); } catch (e) {}
+}
+function grabModeClose() {
+  var sh = document.getElementById('grabModeSheet'), bd = document.getElementById('grabModeBd');
+  if (!sh) return;
+  sh.classList.remove('on'); if (bd) bd.classList.remove('on');
+  try { if (!sheetEl.classList.contains('on') && !(sheet2El && sheet2El.classList.contains('on'))) unlockBodyScroll(); } catch (e) {}
+}
+function grabFabLongInit() {
+  var el = document.getElementById('grabFab'); if (!el || el.dataset.lp === '1') return; el.dataset.lp = '1';
+  var bd = document.getElementById('grabModeBd');
+  if (bd && bd.dataset.lp !== '1') { bd.dataset.lp = '1'; bd.addEventListener('click', grabModeClose); }
+  function pt(ev) { return (ev && ev.touches && ev.touches[0]) ? ev.touches[0] : ev; }
+  function start(ev) {
+    if (ev && ev.button != null && ev.button !== 0) return;
+    var p = pt(ev) || {};
+    GRABLP.x = Number(p.clientX) || 0; GRABLP.y = Number(p.clientY) || 0; GRABLP.fired = false; GRABLP.suppress = false;
+    clearTimeout(GRABLP.t);
+    GRABLP.t = setTimeout(function () { GRABLP.t = null; GRABLP.fired = true; GRABLP.suppress = true; try { grabModeOpen(); } catch (e) {} }, 400);
+  }
+  function move(ev) {
+    if (!GRABLP.t) return;
+    var p = pt(ev) || {};
+    var dx = (Number(p.clientX) || 0) - GRABLP.x, dy = (Number(p.clientY) || 0) - GRABLP.y;
+    if ((dx * dx + dy * dy) > 100) { clearTimeout(GRABLP.t); GRABLP.t = null; }   /* 10px 이상 움직이면 길게 누르기 취소 */
+  }
+  function end() { if (GRABLP.t) { clearTimeout(GRABLP.t); GRABLP.t = null; } }
+  el.addEventListener('touchstart', start, { passive: true });
+  el.addEventListener('touchmove', move, { passive: true });
+  el.addEventListener('touchend', end, { passive: true });
+  el.addEventListener('touchcancel', end, { passive: true });
+  el.addEventListener('pointerdown', function (ev) { if (ev.pointerType === 'mouse') start(ev); }, { passive: true });
+  el.addEventListener('pointermove', function (ev) { if (ev.pointerType === 'mouse') move(ev); }, { passive: true });
+  el.addEventListener('pointerup', function (ev) { if (ev.pointerType === 'mouse') end(); }, { passive: true });
+  el.addEventListener('pointercancel', function (ev) { if (ev.pointerType === 'mouse') end(); }, { passive: true });
+  el.addEventListener('contextmenu', function (ev) { ev.preventDefault(); end(); });
+  el.addEventListener('click', function (ev) { if (GRABLP.suppress || GRABLP.fired) { ev.preventDefault(); ev.stopPropagation(); GRABLP.suppress = false; GRABLP.fired = false; } }, true);
+  document.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest ? ev.target.closest('#grabModeSheet a[href]') : null; if (a) setTimeout(grabModeClose, 60); });
+}
+/* v12.26 #71865 — 🚇 최단 경로 알약 버튼 내용(아이콘 + 글자 · 54px 높이 · right 142) */
+var ROUTE_FAB_HTML = '<span class="rf-ic" aria-hidden="true">🚇</span><span class="rf-t">최단 경로</span>';
+function routeFabInit() { var el = document.getElementById('routeFab'); if (el && !el.querySelector('.rf-t')) el.innerHTML = ROUTE_FAB_HTML; }
 function detailTags(p, cand) {
   var h = '<span class="pillc cat">' + catLabel(p.t) + (p.t === 'amazon' ? '' : '') + '</span>';
   (p.vibes || []).forEach(function (v) { if (VIBE_LAB[v]) h += '<span class="pillc opt">' + VIBE_LAB[v] + '</span>'; });
@@ -9511,16 +9612,36 @@ function trOpenRouteFab() {
   TRGD.open = true; TRGD.q = '';
   setSheet(trRouteSheetHTML());
 }
+/* v12.26 #71865 — 🚇 최단 경로 통합 시트 ①: 가까운 역 1줄 카드 (현재 출발지 좌표 기준 · 기존 nearestTransit / stationWalkURL 그대로) */
+function trNearHTML(c) {
+  var ll = (c && c.aLL) ? c.aLL : anchorLL();
+  var x = nearestTransit(ll);
+  if (!x || x.km > 25) return '';   /* 방콕 도시권 밖(예: 서울)에서는 숨김 */
+  var dt = fmtDistObj(x.km), nm = x.sysLab + ' ' + (typeof STN_KO_SHORT !== 'undefined' && STN_KO_SHORT[x.ko] ? STN_KO_SHORT[x.ko] : x.ko);
+  return '<a class="trnear" id="trNear" data-trnear="1" href="' + esc(stationWalkURL(ll, x)) + '" target="_blank" rel="noopener" aria-label="' + esc('가장 가까운 역 ' + nm + ' · ' + dt.d + ' · 구글 지도 도보 길찾기') + '">' +
+    '<span class="tn-ic" aria-hidden="true">🚇</span>' +
+    '<span class="tn-t"><b>' + esc(nm) + '</b></span>' +
+    '<span class="tn-d">' + esc(dt.d) + '</span>' +
+    '<span class="tn-go"><span class="ggb" aria-hidden="true">' + G_GICON + '</span>지도<span class="tn-arr" aria-hidden="true">↗</span></span></a>';
+}
+/* v12.26 #71865 — 통합 시트 ③: 지금 내 위치 주변 장소 일정에 넣기(300m~5km) 진입 1줄 → 기존 geoAddStart 시트 */
+function trGeoLinkHTML() {
+  return '<button type="button" class="trgeo" id="trGeoLink" data-act="geostart" aria-label="지금 내 위치 주변 장소 일정에 넣기 · 반경 300m · 500m · 1km · 2km · 5km">' +
+    '<span class="tg-ic" aria-hidden="true">📍</span>' +
+    '<span class="tg-t">지금 내 위치 · 주변 장소 일정에 넣기 <small>(300m~5km)</small></span>' +
+    '<span class="tg-arr" aria-hidden="true">›</span></button>';
+}
 function trRouteBodyHTML() {
   var c = TR.ctx;
   if (!c) return '<div class="trhn">출발·도착을 고르세요</div>';
   if (!c.bLL) {
     /* v12.25 #71319/#71310 — 도착지 미선택: 도착지 선택 패널만 펼친 상태(계산 전) */
     TR.br = null;
-    var h0 = '<div class="trsheet trroute" id="trWrap">' + trCtxBarHTML(c) + trOriginNoteHTML();
+    var h0 = '<div class="trsheet trroute" id="trWrap">' + trNearHTML(c) + trCtxBarHTML(c) + trOriginNoteHTML();
     if (TRGO.open) h0 += '<div class="torig-panel" id="trOrigPanel">' + trOriginChipsHTML(c) + '</div>';
     else if (TRGO.msg) h0 += '<div class="torig-msg" id="trOrigMsg" role="status">' + esc(TRGO.msg) + '</div>';
     if (TRGD.open) h0 += trDestPanelHTML(c);
+    h0 += trGeoLinkHTML();
     h0 += '</div>';
     return h0;
   }
@@ -9547,12 +9668,16 @@ function trRouteBodyHTML() {
   TR.brBestK = opts.length ? opts[0].k : '';
   TR.brLiveK = (lvD || lvC) ? TR.brOrder.slice() : null;
   var h = '<div class="trsheet trroute' + (lv ? ' has-live' : '') + '" id="trWrap">';
+  /* v12.26 #71865 — ① 가까운 역 1줄 카드(출발지 기준) */
+  h += trNearHTML(c);
   /* v12.20 #69676 — 출발 핀 자체가 1탭 확인·변경 버튼(`출발 [변경]` · 이름) → 펼침 시 오늘 일정 · 현재 위치 · 숙소 칩 */
   h += trCtxBarHTML(c);
   h += trOriginNoteHTML();
   if (TRGO.open) h += '<div class="torig-panel" id="trOrigPanel">' + trOriginChipsHTML(c) + '</div>';
   else if (TRGO.msg) h += '<div class="torig-msg" id="trOrigMsg" role="status">' + esc(TRGO.msg) + '</div>';
   if (TRGD.open) h += trDestPanelHTML(c);
+  /* v12.26 #71865 — ③ 주변 장소 일정에 넣기 진입 1줄 */
+  h += trGeoLinkHTML();
   opts.forEach(function (o, idx) {
     var feat = idx === 0, badge = feat ? '<span class="brreco" data-brreco="1">추천</span><span class="brbadge" data-brbadge="' + o.k + '">⚡ 최단</span>' : '';
     if (o.k === 'walkdir') {
@@ -9965,6 +10090,10 @@ document.addEventListener('click', function (ev) {
   if (act === 'trdestchip') { ev.stopPropagation(); trDestChip(k); return; }
   if (act === 'trdesthotel') { ev.stopPropagation(); trDestHotel(); return; }
   if (act === 'routefab') { ev.preventDefault(); ev.stopPropagation(); trOpenRouteFab(); return; }
+  /* v12.26 #71958 — #grabFab 길게 누르기 미니 시트 */
+  if (act === 'gmclose') { grabModeClose(); return; }
+  if (act === 'gmmode') { grabModeSet(el.getAttribute('data-v')); grabModeClose(); toast(GRAB_MODE === 'blank' ? 'Grab 기본 모드 · 출발·도착 둘 다 직접' : 'Grab 기본 모드 · 내 위치 → 목적지 직접'); return; }
+  if (act === 'gmtoday') { grabModeClose(); trOpenRouteFab(); return; }
   if (act === 'detroute') { ev.stopPropagation(); trOpenFromDetail(k); return; }
   if (act === 'detshare') { ev.stopPropagation(); trShareDetail(BY[k]); return; }
   /* v12.20 #69676 — 최단 루트·요금 출발지 1탭 확인·변경 */
@@ -10764,7 +10893,7 @@ window.KARROT = {
   confMin: confMin, dayFloor: dayFloor, scheduleList: scheduleList, corrScheduleList: corrScheduleList, ovRaw: ovRaw,
   routeNext: routeNext, ROUTE_PICK: ROUTE_PICK, applyOrder: applyOrder, eOrderMin: eOrderMin, scrollTop0: scrollTop0,
   HOODS: HOODS, HOOD_BY: HOOD_BY, buildHoodCourse: buildHoodCourse, curHood: curHood, curHoodSel: curHoodSel, hoodSel: hoodSel, hoodNext: hoodNext,
-  grabURLFrom: grabURLFrom, grabFabURL: grabFabURL, grabFabSync: grabFabSync, gmapFabURL: gmapFabURL, gmapFabSync: gmapFabSync, get HIDDEN() { return HIDDEN; }, listDelPlace: listDelPlace, copyPlaceName: copyPlaceName, gdApply: gdApply, get GD() { return GD; }, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, insMoveBetween: insMoveBetween, insResultsHTML: insResultsHTML, insHereRowHTML: insHereRowHTML, insHayOf: insHayOf, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
+  grabURLFrom: grabURLFrom, grabFabURL: grabFabURL, grabFabSync: grabFabSync, gmapFabURL: gmapFabURL, gmapFabSync: gmapFabSync, grabModeOpen: grabModeOpen, grabModeClose: grabModeClose, grabModeSet: grabModeSet, grabModeBodyHTML: grabModeBodyHTML, get GRAB_MODE() { return GRAB_MODE; }, get HIDDEN() { return HIDDEN; }, listDelPlace: listDelPlace, copyPlaceName: copyPlaceName, gdApply: gdApply, get GD() { return GD; }, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, insMoveBetween: insMoveBetween, insResultsHTML: insResultsHTML, insHereRowHTML: insHereRowHTML, insHayOf: insHayOf, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
   adgSearch: adgSearch, adgAdd: adgAdd, trSharePlace: trSharePlace, trShareGoogle: trShareGoogle, trShareBuild: trShareBuild, get ADG() { return ADG; }, get ADD() { return ADD; }, renderAddSheet: renderAddSheet, renderDetail: renderDetail, openDetail: openDetail,
   trOpen: trOpen, trPick: trPick, trRoute: trRoute, trStops: trStops, trFareSeg: trFareSeg, trNearest: trNearest, trDirURL: trDirURL, trDefView: trDefView, trZoomAt: trZoomAt, TR_ST: TR_ST, TR_XF: TR_XF, TR_LBL: TR_LBL, get TR() { return TR; }, trSyncAll: trSyncAll, trFootHTML: trFootHTML, trName: trName,
   firstMealInfo: firstMealInfo, BTS_ST: BTS_ST, CHAO_PHR: CHAO_PHR, btsNear: btsNear, btsRiverSide: btsRiverSide, btsURL: btsURL,
