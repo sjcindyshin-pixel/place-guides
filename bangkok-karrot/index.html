@@ -2725,6 +2725,17 @@ html[data-theme="light"] .gc-row.to{border-color:rgba(0,150,66,.42)}
 .trsvg .trbt.pt{fill:var(--tr-to)}
 /* 노선도 라벨 대비(할로 두께 ↑) */
 .trsvg .trt{stroke-width:104}
+/* ===== v12.42 (2026-12-31) — 🚇 교통 → 주변: 미리보기 카드 탭 = 장소정보 · 3km 반경 · 영업중 토글 · 카페 아마존 제외 ===== */
+#geoNearRad{gap:5px}
+#geoNearRad .gmchip{height:33px;padding:0 10px;font-size:13px}
+.gshead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 7px;min-width:0}
+.gshead .gssub{margin:0;flex:1 1 auto;min-width:0}
+.gopenchip{flex:none;height:31px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--chip-tx);font:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.gopenchip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-text);font-weight:900}
+.gopenchip:active{filter:brightness(1.06)}
+.geocard.geoc-tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.geocard.geoc-tap:active{background:var(--surf2);border-color:var(--accent)}
+.geoc-go{flex:none;align-self:center;margin-left:1px;font-size:17px;font-weight:800;line-height:1;color:var(--accent);opacity:.8}
 </style>
 </head>
 <body>
@@ -4209,8 +4220,8 @@ function btsBtnHTML() {
    · #fab(`주변 검색`) → 현재 위치(GPS · 없으면 anchorLL() 폴백) 기준 저장 장소를 반경 300m/500m/1km · 거리순 카테고리 섹션
    · 가까운 BTS 1줄 버튼 = v12.6 btsNear / btsURL 그대로 재사용 (25km 밖 숨김)
    · 고른 장소 [N일차(오늘)에 넣기] → addPlaceToDay(기존 저장 로직) · [다른 이름 직접 입력] → 기존 추가/검색 시트 */
-var GEOADD = { busy: false, ll: null, pool: null, near: null, km: 0, day: 0, rad: 0.5 };
-var GEO_RADII = [[0.3, '300m', 20], [0.5, '500m', 30], [1, '1km', 50], [2, '2km', 80], [5, '5km', 999]];   /* v12.22 #70296 — 5km 추가(5km 안 저장 장소 모두 표시) */
+var GEOADD = { busy: false, ll: null, pool: null, near: null, km: 0, day: 0, rad: 0.5, openOnly: false };   /* v12.42 — openOnly: 영업중만 보기(방콕 시간 기준 · 탭 전환·상세 복귀에도 유지) */
+var GEO_RADII = [[0.3, '300m', 20], [0.5, '500m', 30], [1, '1km', 50], [2, '2km', 80], [3, '3km', 999], [5, '5km', 999]];   /* v12.22 #70296 — 5km 추가 · v12.42 — 3km 추가(2km·5km 사이) */
 var GEO_NEAR_R = 0.5;
 var GEO_SECS = [
   { k: 'food', l: '🍽️ 식당', ts: ['thai', 'west'] },
@@ -4230,26 +4241,36 @@ function geoSectionOf(t) {
   for (var i = 0; i < GEO_SECS.length; i++) if (GEO_SECS[i].ts.indexOf(t) >= 0) return GEO_SECS[i].k;
   return 'etc';
 }
-/* 카탈로그(PL)에서 영업 중인 저장 장소 — 영구/임시 폐업 제외 · 거리 오름차순 */
+/* v12.42 — 교통 → 주변 전용 카페 아마존 제외(일정·검색·카탈로그 PL/BY 는 그대로 · 주변 pool 에서만 뺀다) */
+function geoIsAmazonNear(p) {
+  if (!p) return false;
+  if (p.t === 'amazon') return true;
+  var s = String(p.name || '') + ' ' + String(p.aka || '') + ' ' + String(p.short || '');
+  return /아마존|อเมซอน|\bamazon\b/i.test(s);   /* 카페 아마존 · Café/Cafe Amazon · 카페 아마존(태국어) — 'Amazonia' 같은 비-아마존 이름은 제외 */
+}
+/* 카탈로그(PL)에서 영업 중인 저장 장소 — 영구/임시 폐업·카페 아마존 제외 · 거리 오름차순 */
 function geoNearPlacesFrom(ll) {
   var arr = [];
   PL.forEach(function (p) {
     if (!p || !p.ll || p.bs === 'CLOSED_PERMANENTLY' || p.bs === 'CLOSED_TEMPORARILY') return;
+    if (geoIsAmazonNear(p)) return;   /* v12.42 — 주변 추천에서만 카페 아마존 제외 */
     arr.push({ r: p, km: hav(ll, p.ll) });
   });
   arr.sort(function (a, b) { return a.km - b.km; });
   return arr;
 }
+/* v12.42 — 영업중 토글: 방콕 시간(bkkNow) 기준 기존 isOpenNow 와 동일 판정(상세 시트 영업중 배지와 일치) */
+function geoPass(x) { return !GEOADD.openOnly || isOpenNow(x.r); }
 function geoRadCount(rad) {
   var row = geoRadRow(rad);
-  return (GEOADD.pool || []).filter(function (x) { return x.km <= row[0]; }).length;
+  return (GEOADD.pool || []).filter(function (x) { return x.km <= row[0] && geoPass(x); }).length;
 }
 /* 현재 반경 목록: 반경 안 거리순 → 반경별 상한 20 / 30 / 50 / 80곳 */
 function geoListShown() {
   var row = geoRadRow(GEOADD.rad);
-  return (GEOADD.pool || []).filter(function (x) { return x.km <= row[0]; }).slice(0, row[2]);
+  return (GEOADD.pool || []).filter(function (x) { return x.km <= row[0] && geoPass(x); }).slice(0, row[2]);
 }
-/* 반경을 줄였을 때 고른 장소가 밖으로 나가면 첫 항목 자동 선택 · 그 안이 0곳이면 선택 없음 */
+/* 반경을 줄였을 때·영업중 토글 때 고른 장소가 걸러지면 첫 항목 자동 선택 · 보일 곳이 0곳이면 선택 없음 */
 function geoFixNear() {
   var shown = geoListShown();
   if (!shown.length) { GEOADD.near = null; GEOADD.km = 0; return; }
@@ -4265,6 +4286,12 @@ function geoSelect(key) {
 }
 function geoSetRad(rad) {
   GEOADD.rad = geoRadRow(rad)[0];
+  geoFixNear();
+  geoSheetRender(true);
+}
+/* v12.42 — 영업중 토글(1탭) · v 없으면 반전 · 선택이 필터로 빠지면 geoFixNear 가 첫 영업중 항목 선택 */
+function geoOpenSet(v) {
+  GEOADD.openOnly = (v == null) ? !GEOADD.openOnly : !!v;
   geoFixNear();
   geoSheetRender(true);
 }
@@ -4304,9 +4331,10 @@ function geoCardHTML(r, km) {
   var area = r.area || (r.bay ? bayName(r.bay) : '');
   var mapU = geoMapURL(r);
   var ph = (r.photos && r.photos.length) ? '<img src="' + photoSrc(r.photos[0]) + '" alt="" loading="lazy" decoding="async">' : (catEmoji(r.t));
-  var h = '<div class="geocard" id="geoCard">';
+  /* v12.42 — 카드 본문 탭 = 장소정보(openDetail) · 사진(Google 배지)·평점·Grab 링크는 기존대로 각자 동작 */
+  var h = '<div class="geocard geoc-tap" id="geoCard" role="button" tabindex="0" data-act="geodetail" data-k="' + esc(r.key) + '" aria-label="' + esc(r.name + ' 장소정보 보기') + '">';
   h += '<div class="geoc-top"><a class="geoc-thumb" href="' + esc(mapU) + '" target="_blank" rel="noopener" data-gthumb="1" aria-label="' + esc(r.name + ' 구글 지도 열기') + '">' + ph + '<span class="geoc-gb" aria-hidden="true">' + G_GICON + '</span></a><div class="geoc-main">';
-  h += '<div class="geoc-l1"><span class="pillc cat">' + esc(catLabel(r.t)) + '</span><b class="geoc-name">' + esc(r.name) + '</b></div>';
+  h += '<div class="geoc-l1"><span class="pillc cat">' + esc(catLabel(r.t)) + '</span><b class="geoc-name">' + esc(r.name) + '</b><span class="geoc-go" aria-hidden="true">›</span></div>';
   h += '<div class="geoc-meta">' + (area ? esc(area) + ' · ' : '') + esc(dt.d) + ' · ' + esc(dt.t) + '</div>';
   h += '<div class="geoc-price' + (priceAmt(r) == null ? ' txt' : '') + '">' + geoPriceHTML(r) + '</div>';
   h += '<div class="geoc-hours">🕒 ' + esc(r.hours || '영업시간 미확인') + '</div>';
@@ -4329,15 +4357,16 @@ function geoRadChipsHTML() {
   h += '</div>';
   return h;
 }
-/* 이 반경에 저장 장소가 0곳 → 결과가 있는 가장 가까운 넓은 반경 한 줄 원클릭(300m→500m→1km→2km) · 2km도 0곳이면 안내 */
+/* 이 반경에 저장 장소가 0곳 → 결과가 있는 가장 가까운 넓은 반경 한 줄 원클릭(300m→500m→1km→2km→3km→5km) · 5km도 0곳이면 안내 */
 function geoEmptyLineHTML() {
-  var row = geoRadRow(GEOADD.rad);
+  var row = geoRadRow(GEOADD.rad), what = GEOADD.openOnly ? '지금 영업 중인 곳' : '저장된 장소';
   for (var i = 0; i < GEO_RADII.length; i++) {
     var rr = GEO_RADII[i];
     if (rr[0] > row[0] + 1e-9 && geoRadCount(rr[0]) > 0) {
-      return '<button type="button" class="gsemptyb" data-act="georad" data-rad="' + rr[0] + '">' + esc(row[1]) + ' 안에 저장된 장소 없음 — ' + esc(rr[1]) + '로 넓혀 보기</button>';
+      return '<button type="button" class="gsemptyb" data-act="georad" data-rad="' + rr[0] + '">' + esc(row[1]) + ' 안에 ' + what + ' 없음 — ' + esc(rr[1]) + '로 넓혀 보기</button>';
     }
   }
+  if (GEOADD.openOnly) return '<button type="button" class="gsemptyb" data-act="geoopen" data-v="0">지금 영업 중인 곳이 없어요 — 영업중 끄고 전체 보기</button>';   /* v12.42 — 영업중 ON 인데 아무것도 없을 때 1탭 해제 */
   return '<div class="gsempty">' + esc(row[1]) + ' 안에 저장된 장소가 없어요</div>';
 }
 function geoNearRowHTML(x, on) {
@@ -4372,9 +4401,14 @@ function geoSubHTML() {
   }
   return '<div class="gssub" data-nokrw>현재 위치 · <b>' + esc(radLab) + '</b> 내 ' + nAll + '곳</div>';
 }
+/* v12.42 — 요약 줄 왼쪽 + `영업중` 토글 오른쪽(한 줄 · 최소 요소) */
+function geoHeadRowHTML() {
+  return '<div class="gshead">' + geoSubHTML() +
+    '<button type="button" class="gopenchip' + (GEOADD.openOnly ? ' on' : '') + '" data-act="geoopen" aria-pressed="' + (GEOADD.openOnly ? 'true' : 'false') + '" aria-label="영업중인 곳만 보기' + (GEOADD.openOnly ? ' · 켜짐' : '') + '">영업중</button></div>';
+}
 function geoSheetBodyHTML() {
   var shown = geoListShown();
-  var h = geoSubHTML();
+  var h = geoHeadRowHTML();
   /* v12.41 — 가까운 역 1줄(🚇 … Ⓖ ↗ · 🚇 최단 루트)은 🚇 교통 통합 헤더의 공통 가까운 역 1줄 · 루트 탭으로 이동(중복 제거) */
   if (GEOADD.near) {
     h += geoCardHTML(GEOADD.near, GEOADD.km);
@@ -12557,6 +12591,8 @@ document.addEventListener('click', function (ev) {
   if (act === 'geostart') { geoAddStart(); return; }   /* v12.19 #69066 — 상단 `📍 내 주변 300m · 500m` 탭 → 주변 검색 시트 */
   if (act === 'geoday') { var gdn = Number(el.getAttribute('data-day')) || 0; if (!DAYBY[gdn]) return; GEOADD.day = gdn; geoSheetRender(true); return; }   /* v12.35 — 내 주변 장소: 넣을 일차 1~7일차 선택 */
   if (act === 'geonear') { geoSelect(k); return; }
+  if (act === 'geodetail') { ev.stopPropagation(); if (detPlace(k)) openDetail(k); return; }   /* v12.42 — 주변 미리보기 카드 → 장소정보 상세(같은 시트 · 닫으면 주변 탭 복귀) */
+  if (act === 'geoopen') { ev.stopPropagation(); var gov = el.getAttribute('data-v'); geoOpenSet(gov === null ? null : gov === '1'); return; }   /* v12.42 — 영업중 토글 */
   if (act === 'georad') { geoSetRad(Number(el.getAttribute('data-rad')) || 0.5); return; }
   if (act === 'geoaddnear') { geoAddNear(); return; }
   if (act === 'geomanual') { geoManual(); return; }
@@ -13488,7 +13524,7 @@ window.KARROT = {
   adgSearch: adgSearch, adgAdd: adgAdd, trSharePlace: trSharePlace, trShareGoogle: trShareGoogle, trShareBuild: trShareBuild, get ADG() { return ADG; }, get ADD() { return ADD; }, renderAddSheet: renderAddSheet, renderDetail: renderDetail, openDetail: openDetail,
   trOpen: trOpen, trPick: trPick, trRoute: trRoute, trStops: trStops, trFareSeg: trFareSeg, trNearest: trNearest, trDirURL: trDirURL, trDefView: trDefView, trZoomAt: trZoomAt, TR_ST: TR_ST, TR_XF: TR_XF, TR_LBL: TR_LBL, get TR() { return TR; }, trSyncAll: trSyncAll, trFootHTML: trFootHTML, trName: trName,
   firstMealInfo: firstMealInfo, BTS_ST: BTS_ST, CHAO_PHR: CHAO_PHR, btsNear: btsNear, btsRiverSide: btsRiverSide, btsURL: btsURL,
-  GEOADD: GEOADD, GEO_RADII: GEO_RADII, GEO_SECS: GEO_SECS, geoRadRow: geoRadRow, geoNearPlacesFrom: geoNearPlacesFrom, geoRadCount: geoRadCount, geoListShown: geoListShown, geoFixNear: geoFixNear, geoSelect: geoSelect, geoSetRad: geoSetRad, geoBtsHTML: geoBtsHTML, geoMapURL: geoMapURL, geoCardHTML: geoCardHTML, geoSheetBodyHTML: geoSheetBodyHTML, geoSheetFootHTML: geoSheetFootHTML, geoSheetRender: geoSheetRender, geoSheetOpen: geoSheetOpen, geoAddStart: geoAddStart, geoAddNear: geoAddNear, geoManual: geoManual, geoEmptyLineHTML: geoEmptyLineHTML, geoGroupedListHTML: geoGroupedListHTML, geoSectionOf: geoSectionOf, geoDayLabel: geoDayLabel,
+  GEOADD: GEOADD, GEO_RADII: GEO_RADII, GEO_SECS: GEO_SECS, geoRadRow: geoRadRow, geoNearPlacesFrom: geoNearPlacesFrom, geoRadCount: geoRadCount, geoListShown: geoListShown, geoFixNear: geoFixNear, geoSelect: geoSelect, geoSetRad: geoSetRad, geoBtsHTML: geoBtsHTML, geoMapURL: geoMapURL, geoCardHTML: geoCardHTML, geoSheetBodyHTML: geoSheetBodyHTML, geoHeadRowHTML: geoHeadRowHTML, geoOpenSet: geoOpenSet, geoIsAmazonNear: geoIsAmazonNear, geoPass: geoPass, geoSheetFootHTML: geoSheetFootHTML, geoSheetRender: geoSheetRender, geoSheetOpen: geoSheetOpen, geoAddStart: geoAddStart, geoAddNear: geoAddNear, geoManual: geoManual, geoEmptyLineHTML: geoEmptyLineHTML, geoGroupedListHTML: geoGroupedListHTML, geoSectionOf: geoSectionOf, geoDayLabel: geoDayLabel,
   openBookSheet: openBookSheet, bkHasChannels: bkHasChannels, bkMessage: bkMessage, get BOOK() { return BOOK; }, bkLineURL: bkLineURL, bkMailURL: bkMailURL, bkPhoneURL: bkPhoneURL, bkPhoneDigits: bkPhoneDigits, bkSubject: bkSubject, bkNearestHalf: bkNearestHalf, bkDateEN: bkDateEN, bkTime12: bkTime12, bkSelYMD: bkSelYMD, bkTodayYMD: bkTodayYMD, bkRefresh: bkRefresh,
   movCommit: movCommit, movStep: movStep, movToggleRow: movToggleRow, get MOV() { return MOV; }, slotMapOfDay: slotMapOfDay, slotKindOf: slotKindOf,
   rtOpen: rtOpen, rtOptCalc: rtOptCalc, rtOptGo: rtOptGo, rtOptApply: rtOptApply, rtOptCancel: rtOptCancel, rtSelect: rtSelect, rtRefresh: rtRefresh, rtReload: rtReload, get RT() { return RT; }, homeReturnHTML: homeReturnHTML, HOME_RETURN: HOME_RETURN,
