@@ -2410,6 +2410,16 @@ html[data-theme="light"] .trpin .trp-chg{background:rgba(224,109,147,.10);color:
 .tdest-row .td-m{flex:0 1 auto;min-width:0;margin-left:auto;font-size:11.5px;font-weight:700;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
 .tdest-empty{padding:4px 2px 6px;font-size:12px;font-weight:700;color:var(--text2);letter-spacing:-0.01em}
 .tdest-panel .torig-chips{margin-top:0}
+/* v12.55 — 교통 출발/도착 픽커: 검색 탭 필터·목록 UI를 그대로 재사용(반경·영업중·카테고리·지역 선택(지도)·아마존 제외·전체 목록) */
+.trpick-panel{padding:9px 10px 6px}
+.trpick-panel .tdest-search{margin-bottom:7px}
+.trpick-panel .torig-chips{margin:0 0 7px}
+.trpick-panel .gsrch{margin:0 0 6px}
+.trpick-panel .schsum{margin:0 2px 7px}
+.trpick-panel #trpCatWrap{margin:0 0 7px}
+.trpick-panel .schwrow{margin:0 0 5px}
+.trpick-list{min-width:0}
+.trpickrow .insrow{min-height:56px}
 /* v12.25 #71356 — 상세 시트 둘이 투표 박스 자리: 🚇 내 위치 → 여기 최단 루트 보기 배너 */
 .droute{display:flex;align-items:center;gap:6px;width:100%;min-height:48px;margin:2px 0 10px;padding:8px 12px;border-radius:14px;border:1.5px solid rgba(224,109,147,.46);background:rgba(224,109,147,.16);color:var(--text);font:inherit;font-size:14.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.25;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
 html[data-theme="light"] .droute{background:rgba(224,109,147,.10)}
@@ -2693,6 +2703,12 @@ html[data-theme="light"] .gc-row.to{border-color:rgba(0,150,66,.42)}
 .trhead-uni .trctxbar .trpin.from.trp-open,.trhead-uni .trctxbar .trpin.to.trp-open{border-color:var(--accent);background:var(--accent-soft)}
 .trhead-uni .trctxbar .trpin.from.trp-open .trp-k,.trhead-uni .trctxbar .trpin.to.trp-open .trp-k{color:var(--accent)}
 .trhead-uni .trbar{margin:0 0 6px}
+/* v12.55 — 노선도 탭 출발/도착 바: trp-v의 `empty` 클래스가 전역 .empty{padding:40px 20px}와 충돌해 라벨이 헤더로 튀던 버그 수정 + 44px 탭 타깃 · 배율에도 넘침/겹침 0 */
+.trhead-uni .trbar{gap:3px;align-items:stretch}
+.trhead-uni .trbar .trpin{height:auto;min-height:46px;padding:5px 8px;align-self:stretch}
+.trhead-uni .trbar .trpin .trp-v{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:break-word;line-height:1.18}
+.trhead-uni .trbar .trswap,.trhead-uni .trbar .trloc{width:44px;min-width:44px;height:auto;min-height:46px;align-self:stretch;padding:0}
+.trhead-uni .trbar .trcl{height:auto;min-height:46px;min-width:44px;align-self:stretch;padding:0 9px}
 .trhead-uni .torig-note{margin:0 0 6px}
 .trhead-uni .trnear{margin:0 0 6px;min-height:38px}
 .trseg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0;min-width:0}   /* v12.48 — 루트 | 노선도 2탭 균등 분할 */
@@ -2824,6 +2840,7 @@ html[data-theme="light"] .brriver .brr-t b{color:#C94E78}
 .schwrow .areapan{flex:0 0 100%;width:100%;box-sizing:border-box;margin:0}
 .schwrow .ins-course-btn{flex:1 1 0;width:auto;min-width:0;height:34px;margin:0;padding:0 10px;justify-content:center;font-size:12.5px;white-space:nowrap}
 .schwrow .ins-course-btn .ar{margin-left:2px;font-size:13px;line-height:1}
+.schwrow .examzchip{flex:0 1 auto;min-width:0;height:34px;padding:0 12px;font-size:12.5px;white-space:nowrap}   /* v12.55 — `아마존 제외` 토글(지역 선택 옆) */
 .sgbox{margin:8px 0 2px}
 .sgbox .aghd{margin:2px 2px 6px}
 .sgbox .rscard{margin:0 0 10px}
@@ -7207,7 +7224,10 @@ function insRedrawAll() {
 }
 /* ===== v12.34 (2026-12-31) — 검색 탭 상태 · 지역 복수 선택 · 자리 선택 · 다중 일정 추가 ===== */
 /* 검색 탭 전용 상태(UI.zones / CF.zones / INS와 완전히 분리) */
-var SCH = { q: '', cat: 'all', course: false, courseArea: 'cur', areas: [], areaOpen: false, areaTab: 'list', kinds: [], kindOpen: false, radius: 2, radOpen: false, cseed: 0, cstops: null, cswapN: {}, picks: [], mpick: false, day: 0, slot: 'end', rad: 5, openOnly: false };   /* v12.53 — areaTab: 지역 선택 피커의 목록|지도 탭 */   /* v12.37 — kinds(복수)·radius(2km 기본 · 주변 코스 전용)·cseed(다른 코스)·cstops(개별 교체) · v12.45 — rad: 검색 탭 반경(km · 0=전체 · 기본 5km) · openOnly: 영업중만 · cat: 카테고리 분류(food·cafe·shop·bar·spa·sight) */
+var SCH = { q: '', cat: 'all', course: false, courseArea: 'cur', areas: [], areaOpen: false, areaTab: 'list', kinds: [], kindOpen: false, radius: 2, radOpen: false, cseed: 0, cstops: null, cswapN: {}, picks: [], mpick: false, day: 0, slot: 'end', rad: 5, openOnly: false, exAmazon: true };   /* v12.55 — exAmazon: `아마존 제외` 토글(기본 ON) */
+/* v12.55 — 교통 출발/도착 픽커 전용 필터 상태(검색 탭과 같은 UI·필터 함수 재사용 · 기본 반경 전체=0) */
+var TRP = { q: '', rad: 0, cat: 'all', openOnly: false, exAmazon: true, areas: [], areaOpen: false, areaTab: 'list' };
+function trpReset() { TRP.q = ''; TRP.rad = 0; TRP.cat = 'all'; TRP.openOnly = false; TRP.exAmazon = true; TRP.areas = []; TRP.areaOpen = false; TRP.areaTab = 'list'; }   /* v12.53 — areaTab: 지역 선택 피커의 목록|지도 탭 */   /* v12.37 — kinds(복수)·radius(2km 기본 · 주변 코스 전용)·cseed(다른 코스)·cstops(개별 교체) · v12.45 — rad: 검색 탭 반경(km · 0=전체 · 기본 5km) · openOnly: 영업중만 · cat: 카테고리 분류(food·cafe·shop·bar·spa·sight) */
 var DP_SLOTS = [
   { k: 'am', n: '아침' }, { k: 'lunch', n: '점심' }, { k: 'pm', n: '오후' },
   { k: 'dinner', n: '저녁' }, { k: 'night', n: '밤' }, { k: 'end', n: '맨 뒤' }
@@ -7240,18 +7260,29 @@ function insAreaPillLabel(areas) {
   if (areas.length === 1) return '📍 ' + areas[0];
   return '📍 ' + areas[0] + ' 외 ' + (areas.length - 1) + '곳';
 }
+/* ===== v12.55 — ① 지역 지도 수쿰빗 8지역 기준점 = BTS 실제 역 좌표(통로 13.7243 → 에까마이 13.7195가 위→아래 대각 순서, 평균 좌표로 뒤집혔던 통로↔에까마이 위상 수정)
+   ② 교통 시트 `루트` 탭 → `길찾기` · ③ 교통 출발/도착 픽커에 검색 탭 필터·목록 UI 재사용(반경 전체 기본·영업중·카테고리·지역 선택(목록/지도)·아마존 제외·전체 목록 → 행 탭 즉시 선택)
+   ④ 노선도 탭 출발/도착 바: trp-v의 `empty` 클래스가 전역 .empty{padding:40px 20px}와 충돌해 라벨이 헤더로 튀던 버그 수정(`trp-empty`) + 44px 탭 타깃
+   ⑤ 검색 탭(·교통 픽커) `아마존 제외` 토글 칩(기본 ON · 끄면 카페 아마존 표시) ===== */
 /* ===== v12.54 — `지역 선택 → 지도`: 실제 위·경도 좌표에 정렬한 약식 방콕 지역 지도(외부 타일·API 0) =====
    · 도심 = 실제 바운딩박스(lat 13.695~13.812 · lng 100.443~100.616) 안의 지역 26곳. 각 지역의 실제 평균 위·경도를
      선형 투영한 자리에서 시작해, 캡슐 겹침만 최소한으로 밀어내는 반복 완화(relaxation)로 자리를 잡는다.
      하드 규칙 셋을 어떤 경우에도 어기지 않는다:
        ① 짜오프라야 강 중심선(CHAO_PHR) 기준 실제 서안(W)/동안(E) — 캡슐 전체가 자기 편에만 머문다(반대편으로 못 넘김)
        ② BTS 수쿰빗 라인 순서: 시암 → 치들롬 → 나나 → 아속 → 프롬퐁 → 통로 → 에까마이 → 온넛 의 x가 단조 증가
-       ③ 위도 순서: 위도가 높은(북쪽) 지역일수록 y가 위 — 26곳 y가 위도 내림차순으로 단조 증가
+       ③ 위도 순서: 위도가 높은(북쪽) 지역일수록 y가 위 — 26곳 y가 위도 내림차순으로 단조 증가(v12.55 — 수쿰빗 8지역은 AREA_MAP_CHAIN_ST 실제 역 좌표 기준)
    · 배경 SVG: 실제 강 중심선(CHAO_PHR)을 부드러운 하늘색 리본으로, 실제 역 좌표(BTS_ST)로 수쿰빗·실롬 라인을 그린다(장식 · pointer-events none).
    · 바운딩박스 밖 외곽 지역은 지도 아래 `외곽 지역` 줄에 방향 화살표를 붙여 나열.
    · 지도 글씨는 앱 배율과 무관하게 고정(.amap .amcap{font-size:12px !important}) — 배율과 무관하게 겹침 0 */
 var AREA_MAP_GEO = { lat0: 13.695, lat1: 13.812, lng0: 100.443, lng1: 100.616, H: 580, pad: 6, padT: 6, padB: 6, capH: 30, gap: 4.4, rivW: 13, chainGap: 3 };
 var AREA_MAP_CHAIN = ['시암', '치들롬', '나나', '아속', '프롬퐁', '통로', '에까마이', '온넛'];
+/* v12.55 — 수쿰빗 라인 8지역의 배치 기준점 = BTS_ST 실제 역 좌표. 평균 좌표(식당·카페 분포)로는 에까마이(13.7274)가 통로(13.7265)보다
+   북쪽으로 계산돼 실제 노선(통로 13.7243 → 에까마이 13.7195)과 위상이 뒤집혔다. 역 좌표를 쓰면 x·y 모두 시암→온넛 대각 순서가 실제와 일치. */
+var AREA_MAP_CHAIN_ST = {
+  '시암': [13.745606, 100.534119], '치들롬': [13.744094, 100.543065], '나나': [13.740523, 100.555434], '아속': [13.736731, 100.560534],
+  '프롬퐁': [13.730448, 100.569768], '통로': [13.724286, 100.57843], '에까마이': [13.719517, 100.585107], '온넛': [13.705655, 100.601003]
+};
+function areaMapRefLL(a) { var c = AREA_MAP_CHAIN_ST[a.k]; return c ? { lat: c[0], lng: c[1] } : { lat: a.lat, lng: a.lng }; }
 /* 외곽 지역 방향 화살표(실제 좌표 기준 수동 표기) — 표에 없으면 바운딩박스 대비 방향으로 자동 계산 */
 var AREA_MAP_OUT_ARROW = { '나콘빠톰': ['←', '서쪽'], '방켄': ['↗', '북동쪽'], '방찬': ['→', '동쪽'], '람캄행': ['→', '동쪽'], '쑤안루앙': ['↘', '동남쪽'] };
 var AREA_MAP_STATS = null;
@@ -7416,22 +7447,24 @@ function areaMapSvgInner(W, H) {
   for (i = 0; i < skDots.length; i++) s += '<circle cx="' + skDots[i][0].toFixed(1) + '" cy="' + skDots[i][1].toFixed(1) + '" r="2.8" fill="var(--am-dot)" stroke="var(--am-bts)" stroke-width="1.5"/>';
   return s;
 }
-function areaMapHTML(areas) {
+function areaMapHTML(areas, scope) {
   areas = areas || [];
+  scope = (scope === 'trp') ? 'trp' : 'sch';
+  var pre = (scope === 'sch') ? '' : scope;   /* v12.55 — 검색 탭 지도는 기존 id 그대로, 교통 픽커 지도는 trp 접두사 */
   var stats = areaMapStats();
   var outer = stats.filter(function (a) { return a.out; });
-  var h = '<div class="amap" id="areaMap" role="group" aria-label="방콕 지역 약식 지도 — 지역을 누르면 바로 걸러져요">';
-  h += '<div class="amap-map" id="areaMapMap">';
+  var h = '<div class="amap" id="' + pre + 'areaMap" data-ascope="' + scope + '" role="group" aria-label="방콕 지역 약식 지도 — 지역을 누르면 바로 걸러져요">';
+  h += '<div class="amap-map" id="' + pre + 'areaMapMap">';
   h += '<svg class="amap-svg" viewBox="0 0 328 580" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>';
-  h += '<div class="amap-caps" id="areaMapCaps"></div>';
-  h += '<button type="button" class="amcap amnone amap-all' + (!areas.length ? ' on' : '') + '" id="areaMapAll" data-act="areamapclear" aria-pressed="' + (!areas.length) + '">전체</button>';
+  h += '<div class="amap-caps" id="' + pre + 'areaMapCaps"></div>';
+  h += '<button type="button" class="amcap amnone amap-all' + (!areas.length ? ' on' : '') + '" id="' + pre + 'areaMapAll" data-act="areamapclear" data-scope="' + scope + '" aria-pressed="' + (!areas.length) + '">전체</button>';
   h += '</div>';
   if (outer.length) {
-    h += '<div class="amap-out" id="areaMapOut"><div class="amap-out-t">외곽 지역</div><div class="amap-out-row">';
+    h += '<div class="amap-out" id="' + pre + 'areaMapOut"><div class="amap-out-t">외곽 지역</div><div class="amap-out-row">';
     outer.forEach(function (a) {
       var on = areas.indexOf(a.k) >= 0;
       var ar = AREA_MAP_OUT_ARROW[a.k] || areaMapOutArrow(a);
-      h += '<button type="button" class="amcap amout' + (on ? ' on' : '') + '" data-act="areamapchip" data-scope="sch" data-area="' + esc(a.k) + '" aria-pressed="' + on + '" aria-label="' + esc(a.k + ' 지역 · ' + ar[1] + ' 방향' + (on ? ' · 선택됨' : '')) + '"><span class="amarr" aria-hidden="true">' + ar[0] + '</span>' + esc(a.n) + '</button>';
+      h += '<button type="button" class="amcap amout' + (on ? ' on' : '') + '" data-act="areamapchip" data-scope="' + scope + '" data-area="' + esc(a.k) + '" aria-pressed="' + on + '" aria-label="' + esc(a.k + ' 지역 · ' + ar[1] + ' 방향' + (on ? ' · 선택됨' : '')) + '"><span class="amarr" aria-hidden="true">' + ar[0] + '</span>' + esc(a.n) + '</button>';
     });
     h += '</div></div>';
   }
@@ -7440,28 +7473,30 @@ function areaMapHTML(areas) {
   return h;
 }
 /* ── 실제 DOM 캡슐 폭을 재서 배치(겹침 0) + SVG 다시 그림 ── */
-function areaMapPaint() {
+function areaMapPaint(scope) {
   try {
-    var m = document.getElementById('areaMap'); if (!m) return false;
+    scope = (scope === 'trp') ? 'trp' : 'sch';
+    var m = document.getElementById((scope === 'sch' ? '' : scope) + 'areaMap'); if (!m) return false;
     var mp = m.querySelector('.amap-map'), caps = m.querySelector('.amap-caps'), svg = m.querySelector('svg.amap-svg');
     if (!mp || !caps || !svg) return false;
     var W = Math.round(mp.clientWidth); if (W < 160) return false;
     var G = AREA_MAP_GEO, H = G.H;
     mp.style.height = H + 'px';
-    var sel = SCH.areas || [];
+    var sel = areaStateOf(scope).areas || [];
     var stats = areaMapStats().filter(function (a) { return !a.out; });
-    stats.sort(function (a, b) { return (b.lat - a.lat) || (a.lng - b.lng); });
+    stats.sort(function (a, b) { var ra = areaMapRefLL(a), rb = areaMapRefLL(b); return (rb.lat - ra.lat) || (ra.lng - rb.lng); });
     var html = '';
     stats.forEach(function (a) {
       var on = sel.indexOf(a.k) >= 0;
-      html += '<span class="amunit" data-k="' + esc(a.k) + '"><button type="button" class="amcap' + (on ? ' on' : '') + '" data-act="areamapchip" data-scope="sch" data-area="' + esc(a.k) + '" aria-pressed="' + on + '" aria-label="' + esc(a.n + ' 지역' + (on ? ' · 선택됨' : '')) + '">' + esc(a.n) + '</button>' + (a.k === '통로' ? '<span class="amhotel" aria-hidden="true">🏨 숙소</span>' : '') + '</span>';
+      html += '<span class="amunit" data-k="' + esc(a.k) + '"><button type="button" class="amcap' + (on ? ' on' : '') + '" data-act="areamapchip" data-scope="' + scope + '" data-area="' + esc(a.k) + '" aria-pressed="' + on + '" aria-label="' + esc(a.n + ' 지역' + (on ? ' · 선택됨' : '')) + '">' + esc(a.n) + '</button>' + (a.k === '통로' ? '<span class="amhotel" aria-hidden="true">🏨 숙소</span>' : '') + '</span>';
     });
     caps.innerHTML = html;
     var units = [].slice.call(caps.children), items = [], i;
     for (i = 0; i < stats.length; i++) {
       var r = units[i].getBoundingClientRect();
       /* 🏨 숙소 배지는 통로 캡슐에 position:absolute로 달린 주석 — 캡슐 배치·겹침 계산에는 캡슐 폭만 쓴다 */
-      items.push({ k: stats[i].k, lat: stats[i].lat, lng: stats[i].lng, side: stats[i].side, w: r.width, el: units[i] });
+      var rl = areaMapRefLL(stats[i]);   /* v12.55 — 수쿰빗 8지역은 실제 BTS 역 좌표로 시드·정렬 */
+      items.push({ k: stats[i].k, lat: rl.lat, lng: rl.lng, side: stats[i].side, w: r.width, el: units[i] });
     }
     var pos = areaMapSolve(W, H, items);
     for (i = 0; i < items.length; i++) {
@@ -7489,7 +7524,7 @@ function areaMapPlaceHotel(m, mp, W, H) {
   var caps = [].slice.call(m.querySelectorAll('.ap-caps .amcap, .amap-caps .amcap'));
   var mrr = mp.getBoundingClientRect();
   var others = caps.filter(function (c) { return c !== btn; }).map(function (c) { var r = c.getBoundingClientRect(); return { l: r.left - mrr.left, r: r.right - mrr.left, t: r.top - mrr.top, b: r.bottom - mrr.top }; });
-  var all = m.querySelector('#areaMapAll'); if (all) { var ar = all.getBoundingClientRect(); others.push({ l: ar.left - mrr.left, r: ar.right - mrr.left, t: ar.top - mrr.top, b: ar.bottom - mrr.top }); }
+  var all = m.querySelector('.amap-all'); if (all) { var ar = all.getBoundingClientRect(); others.push({ l: ar.left - mrr.left, r: ar.right - mrr.left, t: ar.top - mrr.top, b: ar.bottom - mrr.top }); }
   var cands = [
     { cls: 'amhotel-l', left: x0 - 4 - bw, top: y0 + (h - bh) / 2 },
     { cls: 'amhotel-r', left: x0 + w + 4, top: y0 + (h - bh) / 2 },
@@ -7512,29 +7547,32 @@ function areaMapPlaceHotel(m, mp, W, H) {
   hb.style.left = (pick.left - x0).toFixed(2) + 'px';
   hb.style.top = (pick.top - y0).toFixed(2) + 'px';
 }
-function areaMapReflow() {
-  if (!document.getElementById('areaMap')) return;
-  areaMapPaint();
-  setTimeout(areaMapPaint, 120);
-  setTimeout(areaMapPaint, 420);
-  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { areaMapPaint(); }); } catch (e) {}
+function areaMapReflow(scope) {
+  var list = scope ? [scope] : ['sch', 'trp'];
+  list.forEach(function (sc) {
+    sc = (sc === 'trp') ? 'trp' : 'sch';
+    if (!document.getElementById((sc === 'sch' ? '' : sc) + 'areaMap')) return;
+    areaMapPaint(sc);
+    setTimeout(function () { areaMapPaint(sc); }, 120);
+    setTimeout(function () { areaMapPaint(sc); }, 420);
+    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { areaMapPaint(sc); }); } catch (e) {}
+  });
 }
 if (!window.__areaMapResizeBound) {
   window.__areaMapResizeBound = 1;
   window.addEventListener('resize', function () {
-    if (!document.getElementById('areaMap')) return;
     clearTimeout(AREA_MAP_RESIZE_T);
-    AREA_MAP_RESIZE_T = setTimeout(function () { areaMapPaint(); }, 120);
+    AREA_MAP_RESIZE_T = setTimeout(function () { areaMapReflow(); }, 120);
   });
 }
 function insAreaBlockHTML(S, scope) {
   var areas = S.areas || [];
   var h = '<button type="button" class="areapill' + (areas.length ? ' on' : '') + '" id="areaPill_' + scope + '" data-act="areatog" data-scope="' + scope + '" aria-expanded="' + (!!S.areaOpen) + '" aria-label="' + esc('지역 선택 · ' + insAreaPillLabel(areas)) + '"><span class="apl">' + esc(insAreaPillLabel(areas)) + '</span><span class="ar" aria-hidden="true">' + (S.areaOpen ? '▴' : '▾') + '</span></button>';
-  if (scope === 'sch') {
+  if (scope === 'sch' || scope === 'trp') {
     var atab = (S.areaTab === 'map') ? 'map' : 'list';
     h += '<div class="areapan" id="areaPan_' + scope + '" data-scope="' + scope + '"' + (S.areaOpen ? '' : ' hidden') + '>';
-    h += '<div class="areatabs" role="tablist" aria-label="지역 선택 보기"><button type="button" class="areatab' + (atab === 'list' ? ' on' : '') + '" role="tab" aria-selected="' + (atab === 'list') + '" data-act="areatab" data-v="list">목록</button><button type="button" class="areatab' + (atab === 'map' ? ' on' : '') + '" role="tab" aria-selected="' + (atab === 'map') + '" data-act="areatab" data-v="map">지도</button></div>';
-    if (atab === 'map') { h += areaMapHTML(areas); h += '</div>'; return h; }
+    h += '<div class="areatabs" role="tablist" aria-label="지역 선택 보기"><button type="button" class="areatab' + (atab === 'list' ? ' on' : '') + '" role="tab" aria-selected="' + (atab === 'list') + '" data-act="areatab" data-scope="' + scope + '" data-v="list">목록</button><button type="button" class="areatab' + (atab === 'map' ? ' on' : '') + '" role="tab" aria-selected="' + (atab === 'map') + '" data-act="areatab" data-scope="' + scope + '" data-v="map">지도</button></div>';
+    if (atab === 'map') { h += areaMapHTML(areas, scope); h += '</div>'; return h; }
   } else h += '<div class="areapan" id="areaPan_' + scope + '" data-scope="' + scope + '"' + (S.areaOpen ? '' : ' hidden') + '>';
   h += '<div class="areap-chips">';
   h += '<button type="button" class="pill' + (!areas.length ? ' on' : '') + '" data-act="areachip" data-scope="' + scope + '" data-area="" aria-pressed="' + (!areas.length) + '">전체</button>';
@@ -7546,12 +7584,12 @@ function insAreaBlockHTML(S, scope) {
   return h;
 }
 function areaWrapPaint(scope) {
-  var S = scope === 'sch' ? SCH : INS;
+  var S = areaStateOf(scope);
   var w = document.getElementById('areaWrap_' + scope);
   if (w) w.innerHTML = insAreaBlockHTML(S, scope);
-  if (scope === 'sch' && S.areaOpen && S.areaTab === 'map') areaMapReflow();   /* v12.54 — 실제 좌표 지도: DOM 폭을 재서 캡슐 배치 */
+  if ((scope === 'sch' || scope === 'trp') && S.areaOpen && S.areaTab === 'map') areaMapReflow(scope);   /* v12.54·v12.55 — 실제 좌표 지도: DOM 폭을 재서 캡슐 배치 */
 }
-function areaStateOf(scope) { return scope === 'sch' ? SCH : INS; }
+function areaStateOf(scope) { return scope === 'sch' ? SCH : (scope === 'trp' ? TRP : INS); }
 /* ---- v12.37 검색 탭 종류(복수 선택) — 실제 장소 DB(p.t)의 카테고리를 자동 추출 ---- */
 var SCH_KINDS = null;
 function schKindOf(p) { return catLabel(p && p.t); }
@@ -7586,7 +7624,7 @@ function kindWrapPaint() { var w = document.getElementById('kindWrap_sch'); if (
 
 function areaChanged(scope) {
   areaWrapPaint(scope);
-  if (scope === 'sch') schRedrawList(); else insRedrawList();
+  if (scope === 'sch') schRedrawList(); else if (scope === 'trp') trpRedrawList(); else insRedrawList();
 }
 /* ---- 다중 선택 바: [N일차 · 자리 ▾] + 1줄 미리보기 + [선택 N곳 일정 추가] ---- */
 function mStateOf(scope) { return scope === 'sch' ? SCH : INS; }
@@ -7787,39 +7825,43 @@ function schPickToggle(k) {
 function schHayOf(p) {
   return insHayOf(p) + ' ' + [p.key || '', p.bay || '', p.zone || '', p.rateTxt || '', p.cn || '', p.bookL || ''].join(' ').toLowerCase();
 }
-/* ===== v12.45 — 검색 탭도 홈 `주변` 과 같은 필터: 반경(기본 5km·전체=무제한) + 카테고리 분류 + 영업중 + 카페 아마존 숨김 ===== */
-function schRadOf() { var r = Number(SCH.rad); return (r > 0 && isFinite(r)) ? r : 0; }
-function schRadLabOf() { var r = schRadOf(); for (var i = 0; i < INS_RADII.length; i++) if (Math.abs(INS_RADII[i][0] - r) < 1e-6) return INS_RADII[i][1]; return '5km'; }
-/* v12.45 — 반경 필터(300m~5km)가 켜져 있으면 카페 아마존은 기본 숨김 · 검색어에 아마존/Amazon 이나 `전체` 반경이면 표시 */
-function schAmazonHide(p) {
+/* ===== v12.45 — 검색 탭도 홈 `주변` 과 같은 필터: 반경(기본 5km·전체=무제한) + 카테고리 분류 + 영업중 + 카페 아마존 제외 ===== */
+function placeRadOf(S) { var r = Number(S.rad); return (r > 0 && isFinite(r)) ? r : 0; }
+function placeRadLabOf(S) { var r = placeRadOf(S); for (var i = 0; i < INS_RADII.length; i++) if (Math.abs(INS_RADII[i][0] - r) < 1e-6) return INS_RADII[i][1]; return '5km'; }
+function schRadOf() { return placeRadOf(SCH); }
+function schRadLabOf() { return placeRadLabOf(SCH); }
+/* v12.55 — `아마존 제외` 토글(S.exAmazon · 기본 ON): ON이면 카페 아마존 전 지점을 숨긴다(반경 전체여도 동일 · 검색어에 아마존/amazon이 있으면 항상 표시) · OFF면 반경 안에서도 표시 */
+function placeAmazonHide(S, p) {
   if (!p || !isAmazon(p)) return false;
-  if (!schRadOf()) return false;
-  if (/아마존|amazon/i.test(String(SCH.q || ''))) return false;
+  if (S.exAmazon === false) return false;
+  if (/아마존|amazon/i.test(String(S.q || ''))) return false;
   return true;
 }
+function schAmazonHide(p) { return placeAmazonHide(SCH, p); }
+/* v12.55 — 검색 탭·교통 픽커 공용 목록 필터(검색어·종류·카테고리·지역·반경·아마존 제외·영업중) + 거리순 정렬 */
+function placeFilterList(S, an) {
+  var q = String(S.q || '').trim().toLowerCase();
+  var r = placeRadOf(S);
+  var arr = PL.filter(function (p) {
+    if (!p.ll) return false;
+    if (S.kinds && S.kinds.length && !schKindPass(p, S.kinds)) return false;
+    if (S.cat && S.cat !== 'all' && geoSectionOf(p && p.t) !== S.cat) return false;
+    if (!insAreaPass(p, S.areas)) return false;
+    if (q && schHayOf(p).indexOf(q) < 0) return false;
+    if (r > 0 && distKm(an, p.ll) > r) return false;
+    if (placeAmazonHide(S, p)) return false;
+    if (S.openOnly && !isOpenNow(p)) return false;
+    return true;
+  });
+  arr.sort(function (x, y) { return (distKm(an, x.ll) - distKm(an, y.ll)) || ((y.rate || 0) - (x.rate || 0)); });
+  return arr;
+}
+function schFilterList() { return placeFilterList(SCH, anchorLL()); }
 /* v12.45 — 카테고리 분류 칩(식당·카페·쇼핑·바·마사지·구경) = geoSectionOf(p.t) */
 function schCatPass(p) {
   var c = SCH.cat || 'all';
   if (c === 'all') return true;
   return geoSectionOf(p && p.t) === c;
-}
-function schFilterList() {
-  var q = schQ();
-  var an = anchorLL();
-  var r = schRadOf();
-  var arr = PL.filter(function (p) {
-    if (!p.ll) return false;
-    if (!schKindPass(p, SCH.kinds)) return false;   /* v12.37 — 종류(복수) AND 지역 AND 검색어 (v12.45 — 칩으로 대체, 상태 빈 배열) */
-    if (!schCatPass(p)) return false;               /* v12.45 — 카테고리 분류 칩 */
-    if (!insAreaPass(p, SCH.areas)) return false;
-    if (q && schHayOf(p).indexOf(q) < 0) return false;
-    if (r > 0 && distKm(an, p.ll) > r) return false;   /* v12.45 — 반경(기본 5km · 전체=무제한) */
-    if (schAmazonHide(p)) return false;               /* v12.45 — 반경 필터 중 카페 아마존 기본 숨김 */
-    if (SCH.openOnly && !isOpenNow(p)) return false;   /* v12.45 — 영업중 토글(방콕 시간 기준) */
-    return true;
-  });
-  arr.sort(function (x, y) { return (distKm(an, x.ll) - distKm(an, y.ll)) || ((y.rate || 0) - (x.rate || 0)); });
-  return arr;
 }
 function schRowHTML(p, km) {
   var dt = fmtDistObj(km);   /* 거리 숫자만 표시(도보 분 없음) */
@@ -7835,51 +7877,56 @@ function schRowHTML(p, km) {
 }
 /* v12.37 — 내 위치가 있으면 '거리순'(내 위치 기준 가까운 순 정렬) · 위치가 없으면 숙소 기준 거리순으로 사실대로 표기 */
 function schSortWord() { return (GEO && GEO.ll) ? '거리순' : '숙소 기준 거리순'; }
-function schCountText() {
-  var r = schRadOf();
-  return '📍 ' + (r > 0 ? (schRadLabOf() + ' 내') : '전체') + ' · ' + schFilterList().length + '곳';   /* v12.45 — 홈 주변·일정 추가와 같은 요약 형식 */
+function placeCountText(S, an) {
+  var r = placeRadOf(S);
+  return '📍 ' + (r > 0 ? (placeRadLabOf(S) + ' 내') : '전체') + ' · ' + placeFilterList(S, an || anchorLL()).length + '곳';   /* v12.45 — 홈 주변·일정 추가와 같은 요약 형식 */
 }
-function schCountHTML() {
-  return esc(schCountText()) + '<span class="schord"> · ' + esc(schSortWord()) + '</span>';
+function placeCountHTML(S, an) {
+  return esc(placeCountText(S, an)) + '<span class="schord"> · ' + esc(schSortWord()) + '</span>';
 }
-/* ===== v12.45 — 검색 탭 반경 칩 1줄(가로 스크롤) · 카테고리 분류 칩 1줄 ===== */
-function schRadChipsHTML() {
-  var cur = schRadOf();
-  var h = '<div class="gmchips gsrch" id="schRad" role="group" aria-label="반경">';
+function schCountText() { return placeCountText(SCH, anchorLL()); }
+function schCountHTML() { return placeCountHTML(SCH, anchorLL()); }
+/* ===== v12.45 — 검색 탭 반경 칩 1줄(가로 스크롤) · 카테고리 분류 칩 1줄 (v12.55 — 교통 픽커 공용) ===== */
+function placeRadChipsHTML(S, id, act) {
+  var cur = placeRadOf(S);
+  var h = '<div class="gmchips gsrch" id="' + id + '" role="group" aria-label="반경">';
   INS_RADII.forEach(function (rr) {
     var on = Math.abs(rr[0] - cur) < 1e-6;
-    h += '<button type="button" class="gmchip' + (on ? ' on' : '') + '" data-act="schrad" data-rad="' + rr[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="반경 ' + rr[1] + (on ? ' 선택됨' : '') + '">' + rr[1] + '</button>';
+    h += '<button type="button" class="gmchip' + (on ? ' on' : '') + '" data-act="' + act + '" data-rad="' + rr[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="반경 ' + rr[1] + (on ? ' 선택됨' : '') + '">' + rr[1] + '</button>';
   });
   return h + '</div>';
 }
-/* 카테고리별 개수 — 반경·영업중·검색어·지역·아마존 숨김 적용, 카테고리 필터만 빼고 센다(홈 주변과 동일) */
-function schCatCounts() {
-  var q = schQ(), an = anchorLL(), r = schRadOf(), m = {};
+function schRadChipsHTML() { return placeRadChipsHTML(SCH, 'schRad', 'schrad'); }
+/* 카테고리별 개수 — 반경·영업중·검색어·지역·아마존 제외 적용, 카테고리 필터만 빼고 센다(홈 주변과 동일) */
+function placeCatCounts(S, an) {
+  var q = String(S.q || '').trim().toLowerCase(), r = placeRadOf(S), m = {};
   PL.forEach(function (p) {
     if (!p.ll) return;
-    if (!insAreaPass(p, SCH.areas)) return;
+    if (!insAreaPass(p, S.areas)) return;
     if (q && schHayOf(p).indexOf(q) < 0) return;
     if (r > 0 && distKm(an, p.ll) > r) return;
-    if (schAmazonHide(p)) return;
-    if (SCH.openOnly && !isOpenNow(p)) return;
+    if (placeAmazonHide(S, p)) return;
+    if (S.openOnly && !isOpenNow(p)) return;
     var k = geoSectionOf(p.t); m[k] = (m[k] || 0) + 1;
   });
   return m;
 }
-function schCatChipsHTML() {
-  var m = schCatCounts(), tot = 0; for (var kk in m) tot += m[kk];
+function schCatCounts() { return placeCatCounts(SCH, anchorLL()); }
+function placeCatChipsHTML(S, id, act) {
+  var m = placeCatCounts(S, anchorLL()), tot = 0; for (var kk in m) tot += m[kk];
   if (!tot) return '';
-  var cur = SCH.cat || 'all';
-  var h = '<div class="gmchips gsrch" id="schCat" role="group" aria-label="카테고리">';
+  var cur = S.cat || 'all';
+  var h = '<div class="gmchips gsrch" id="' + id + '" role="group" aria-label="카테고리">';
   var allOn = cur === 'all';
-  h += '<button type="button" class="gmchip' + (allOn ? ' on' : '') + '" data-act="schcat" data-cat="all" aria-pressed="' + (allOn ? 'true' : 'false') + '" aria-label="전체 카테고리' + (allOn ? ' · 선택됨' : '') + '">전체</button>';
+  h += '<button type="button" class="gmchip' + (allOn ? ' on' : '') + '" data-act="' + act + '" data-cat="all" aria-pressed="' + (allOn ? 'true' : 'false') + '" aria-label="전체 카테고리' + (allOn ? ' · 선택됨' : '') + '">전체</button>';
   GEO_SECS.forEach(function (sec) {
     var n = m[sec.k] || 0; if (!n) return;
     var on = cur === sec.k;
-    h += '<button type="button" class="gmchip' + (on ? ' on' : '') + '" data-act="schcat" data-cat="' + sec.k + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(sec.l + ' ' + n + '곳' + (on ? ' · 선택됨' : '')) + '">' + esc(sec.l) + ' · ' + n + '</button>';
+    h += '<button type="button" class="gmchip' + (on ? ' on' : '') + '" data-act="' + act + '" data-cat="' + sec.k + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(sec.l + ' ' + n + '곳' + (on ? ' · 선택됨' : '')) + '">' + esc(sec.l) + ' · ' + n + '</button>';
   });
   return h + '</div>';
 }
+function schCatChipsHTML() { return placeCatChipsHTML(SCH, 'schCat', 'schcat'); }
 /* 반경·카테고리·영업중 상태를 칩·요약 줄에 반영(뷰 전체 재렌더 없이) */
 function schPaintFilters() {
   var rw = document.getElementById('schRad');
@@ -7905,6 +7952,8 @@ function schPaintFilters() {
   }
   var oc2 = document.getElementById('schOpenChip');
   if (oc2) { oc2.classList.toggle('on', !!SCH.openOnly); oc2.setAttribute('aria-pressed', SCH.openOnly ? 'true' : 'false'); oc2.setAttribute('aria-label', '영업중인 곳만 보기' + (SCH.openOnly ? ' · 켜짐' : '')); }
+  var ex2 = document.getElementById('schExAmz');
+  if (ex2) { var exOn = SCH.exAmazon !== false; ex2.classList.toggle('on', exOn); ex2.setAttribute('aria-pressed', exOn ? 'true' : 'false'); ex2.setAttribute('aria-label', '아마존 제외' + (exOn ? ' · 켜짐' : ' · 꺼짐')); }
   var c = document.getElementById('schCount'); if (c) c.innerHTML = schCountHTML();
 }
 /* ===== v12.45 — 검색 탭 Google 실시간 자동 검색 =====
@@ -8065,7 +8114,8 @@ function searchTabHTML() {
     h += '<div class="schsum"><div class="gssub" id="schCount">' + schCountHTML() + '</div>' +
       '<button type="button" class="gopenchip' + (SCH.openOnly ? ' on' : '') + '" id="schOpenChip" data-act="schopenonly" aria-pressed="' + (SCH.openOnly ? 'true' : 'false') + '" aria-label="영업중인 곳만 보기' + (SCH.openOnly ? ' · 켜짐' : '') + '">영업중</button></div>';
     h += '<div id="schCatWrap">' + schCatChipsHTML() + '</div>';   /* v12.45 — 카테고리 분류 칩 1줄 */
-    h += '<div class="schwrow" id="schFilters"><div class="areawrap" id="areaWrap_sch">' + insAreaBlockHTML(SCH, 'sch') + '</div></div>';   /* v12.53 #79212 — 주변 코스 추천 배너 삭제 */
+    h += '<div class="schwrow" id="schFilters"><div class="areawrap" id="areaWrap_sch">' + insAreaBlockHTML(SCH, 'sch') + '</div>' +
+      '<button type="button" class="gopenchip examzchip' + (SCH.exAmazon !== false ? ' on' : '') + '" id="schExAmz" data-act="schexamazon" aria-pressed="' + (SCH.exAmazon !== false) + '" aria-label="아마존 제외' + (SCH.exAmazon !== false ? ' · 켜짐' : ' · 꺼짐') + '">아마존 제외</button></div>';   /* v12.53 #79212 — 주변 코스 추천 배너 삭제 · v12.55 `아마존 제외` 토글 */
     h += '<div class="acts" id="schList">' + schResultsHTML() + '</div>';
   }
   h += '</div>';
@@ -12752,7 +12802,7 @@ function trPinHTML(which) {
   var k = which === 'from' ? '출발' : '도착';
   var val = code ? esc(trName(code)) : (which === 'from' ? '출발역 선택' : '도착역 선택');
   return '<button type="button" class="trpin ' + which + (on ? ' on' : '') + '" data-act="trmode" data-v="' + which + '" aria-pressed="' + on + '" aria-label="' + k + '역 ' + (code ? esc(trName(code)) : '선택') + '">' +
-    '<span class="trp-k"><i></i>' + k + '</span><span class="trp-v' + (code ? '' : ' empty') + '">' + val + '</span></button>';
+    '<span class="trp-k"><i></i>' + k + '</span><span class="trp-v' + (code ? '' : ' trp-empty') + '">' + val + '</span></button>';   /* v12.55 — `empty`는 전역 .empty{padding:40px 20px}와 충돌 → `trp-empty` */
 }
 function trBarHTML() {
   return trPinHTML('from') +
@@ -12853,10 +12903,10 @@ function trQResultsHTML() {
    · 노선도 = 기존 BTS·MRT·ARL 노선도(역 검색·출/도 핀·확대/축소/맞춤·범례·하단 총 요금 + 구글 지도 길찾기)
    · 주변 = 기존 📍 내 주변 장소(300m~5km·카테고리 섹션·1~7일차 추가 칩)
    · 탭 전환에도 상태 유지(TR.from/to/v/q · GEOADD.rad/day/near · TR.ctx/패널) */
-/* v12.48 — [주변] 탭 삭제: 루트 | 노선도 2탭만 · 과거 TR.tab='nearby' 값은 안전하게 'route' 로 폴백 */
+/* v12.48 — [주변] 탭 삭제: 루트 | 노선도 2탭만 · 과거 TR.tab='nearby' 값은 안전하게 'route' 로 폴백 · v12.55 — 탭 이름 `루트` → `길찾기` */
 function trTabOf() { var t = (TR.tab === 'map') ? 'map' : 'route'; TR.tab = t; return t; }
 function trTabsHTML() {
-  var t = trTabOf(), tabs = [['route', '루트'], ['map', '노선도']], h = '<div class="trseg2" role="tablist" aria-label="교통 메뉴">';
+  var t = trTabOf(), tabs = [['route', '길찾기'], ['map', '노선도']], h = '<div class="trseg2" role="tablist" aria-label="교통 메뉴">';
   for (var i = 0; i < tabs.length; i++) {
     var on = tabs[i][0] === t;
     h += '<button type="button" role="tab" class="trtab' + (on ? ' on' : '') + '" data-act="trtab" data-tab="' + tabs[i][0] + '" aria-selected="' + (on ? 'true' : 'false') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + tabs[i][1] + '</button>';
@@ -12910,6 +12960,7 @@ function trUniRender(keepScroll) {
     trMapTextLock(false);
   }
   if (keepScroll && sheetBody) sheetBody.scrollTop = st;
+  if (document.getElementById('trpareaMap')) areaMapReflow('trp');   /* v12.55 — 교통 픽커 지역 선택 지도 재배치 */
   shView('traffic', function () { trUniRender(true); });
   try { brRowFit(); } catch (e) {}
 }
@@ -12943,6 +12994,7 @@ function trTabGo(tab) {
     TR.view = 'route'; TR.q = ''; TR.live = null; TR.br = null;
     TRGO.open = false; TRGO.busy = false; TRGO.msg = ''; TRGO.err = false; TRGO.tok++;
     TRGD.open = true; TRGD.q = '';
+    trpReset();
   }
   trUniRender(false);
   if (TR.ctx) routeLiveKick();
@@ -13375,7 +13427,7 @@ function routeLiveKick() {
 }
 function routeLiveApply() {
   if (!sheetEl || !sheetEl.classList.contains('on') || !TR.ctx || TR.view !== 'route' || TR.tab !== 'route') return;
-  if (TRGD.open) return;   /* v12.25 #71319 — 도착지 검색 패널 입력 중에는 실시간 응답이 패널을 다시 그리지 않게 */
+  if (TRGD.open || TRGO.open) return;   /* v12.25 #71319 — 픽커 입력 중에는 실시간 응답이 패널을 다시 그리지 않게(v12.55 출발 픽커 포함) */
   /* v12.41 — 🚇 교통 통합 시트 전체(헤더+루트 바디)를 스크롤 유지한 채 다시 그림 */
   trUniRender(true);
 }
@@ -13459,13 +13511,16 @@ function trSetOrigin(ll, name, kind) {
   TR.ctx.aKind = kind || 'other';
   TR.live = null;
   TRGO.open = false; TRGO.msg = ''; TRGO.err = false; TRGO.busy = false;
-  TRGD.open = false; TRGD.q = '';   /* v12.25 #71319 — 출발 변경 시 도착 패널 닫기 */
+  /* v12.25 #71319 — 출발 변경 시 도착 패널 닫기 · v12.55 — 도착이 아직 없으면 바로 도착 픽커를 이어서 연다 */
+  TRGD.open = !TR.ctx.bLL; TRGD.q = '';
+  if (TRGD.open) trpReset();
   trRouteRerender(true);
   routeLiveKick();
 }
 function trOriginToggle() {
   if (!TR.ctx) return;
   TRGO.open = !TRGO.open; TRGO.msg = ''; TRGO.err = false; TRGD.open = false; TRGD.q = '';
+  if (TRGO.open) trpReset();   /* v12.55 — 검색형 출발 픽커 새로 열기: 필터 기본값(전체) */
   trRouteRerender(true);
   if (TRGO.open) { var p = document.getElementById('trOrigPanel'); if (p && p.scrollIntoView) { try { p.scrollIntoView({ block: 'nearest' }); } catch (e) {} } }
 }
@@ -13542,33 +13597,102 @@ function trDestResHTML(q) {
   });
   return h;
 }
-function trDestPanelHTML(c) {
+/* ===== v12.55 — 교통 출발/도착 픽커: 검색 탭 필터·목록 UI 그대로 재사용(검색어·반경·영업중·카테고리·지역 선택(목록/지도)·아마존 제외·전체 목록) =====
+   · 행 탭 = 즉시 도착지(또는 출발지) 선택 → 길찾기 결과 카드 갱신 · 🏨 숙소 (CJ ELAND) 칩은 항상 맨 앞 */
+function trPickWhich() { return TRGO.open ? 'from' : 'to'; }
+function trPickRowHTML(p, km, which) {
+  var dt = fmtDistObj(km);
+  var th = (p.photos && p.photos.length) ? '<img src="' + photoSrc(p.photos[0]) + '" alt="" loading="lazy" decoding="async">' : catEmoji(p.t);
+  var meta = catLabel(p.t) + (p.area ? ' · ' + p.area : '') + (km == null ? '' : ' · ' + dt.d) + (p.rate ? ' · ★' + Number(p.rate).toFixed(1) : '');
+  return '<div class="schrow trpickrow" data-k="' + esc(p.key) + '">' +
+    '<button type="button" class="insrow schopen trplacepick" data-act="trplacepick" data-w="' + which + '" data-k="' + esc(p.key) + '" aria-label="' + esc((which === 'from' ? '출발지' : '도착지') + '로 선택 · ' + p.name) + '">' +
+      '<span class="ith">' + th + '</span>' +
+      '<span class="ibd"><span class="inm">' + esc(p.name) + '</span><span class="imt">' + esc(meta) + '</span>' + a60HTML(p, 'ia60') + '</span>' +
+    '</button></div>';
+}
+function trPickListHTML(which) {
+  var an = anchorLL();
+  var list = placeFilterList(TRP, an);
+  if (!list.length) {
+    var h = '<div class="empty">' + (String(TRP.q || '').trim() ? ('저장된 곳에서 \'' + esc(String(TRP.q).trim()) + '\' 결과가 없어요') : '조건에 맞는 곳이 없어요');
+    if (placeRadOf(TRP) > 0) h += '<br><button type="button" class="areareset" data-act="trprad" data-rad="0">전체 반경 보기</button>';
+    if ((TRP.areas || []).length) h += '<br><button type="button" class="areareset" data-act="areareset" data-scope="trp">지역 필터 초기화</button>';
+    h += '</div>';
+    return h;
+  }
+  return list.map(function (p) { return trPickRowHTML(p, distKm(an, p.ll), which); }).join('');
+}
+function trPickPanelHTML(which, c) {
   var d = DAYBY[UI.day] || DAYBY[1];
   var pk = todayPicks(d);
-  var hasTo = !!c.bLL;
-  var hotelOn = hasTo && (c.bKind === 'hotel' || ((c.bKind === 'geo') && !GEO && hav(c.bLL, HOTEL) < 0.03));
-  var h = '<div class="torig-panel tdest-panel" id="trDestPanel">' +
-    '<div class="tdest-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>' +
-    '<input id="trDestQ" type="search" value="' + esc(TRGD.q || '') + '" placeholder="도착지 검색 · 장소·지역·태국어" autocomplete="off" enterkeyhint="search" aria-label="도착지 검색 · 저장 장소 297곳"></div>' +
-    '<div class="tdest-res" id="trDestRes">' + trDestResHTML(TRGD.q) + '</div>' +
-    '<div class="torig-chips">';
+  var isFrom = (which === 'from');
+  var hasTo = !!(c && c.bLL);
+  var hotelOn = isFrom ? ((c.aKind === 'hotel') || ((c.aKind === 'geo') && !GEO && hav(c.aLL, HOTEL) < 0.03))
+                       : (hasTo && (c.bKind === 'hotel' || ((c.bKind === 'geo') && !GEO && hav(c.bLL, HOTEL) < 0.03)));
+  var h = '<div class="torig-panel tdest-panel trpick-panel" id="' + (isFrom ? 'trOrigPanel' : 'trDestPanel') + '" data-pick="' + which + '">';
+  h += '<div class="tdest-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>' +
+    '<input id="trPickQ" type="search" value="' + esc(TRP.q || '') + '" placeholder="' + (isFrom ? '출발지' : '도착지') + ' 검색 · 장소·동네·메뉴·키워드" autocomplete="off" enterkeyhint="search" aria-label="' + (isFrom ? '출발지' : '도착지') + ' 검색"></div>';
+  h += '<div class="torig-chips trp-quick">';
+  h += '<button type="button" class="torig-chip hotel' + (hotelOn ? ' on' : '') + '" data-act="' + (isFrom ? 'trorighotel' : 'trdesthotel') + '" aria-pressed="' + hotelOn + '">🏨 숙소 (CJ ELAND)</button>';
+  if (isFrom) {
+    var geoOn = (c.aKind === 'geo') && (trGeoFresh() || !!GEO);
+    h += '<button type="button" class="torig-chip geo' + (geoOn ? ' on' : '') + '" data-act="troriggeo" aria-pressed="' + geoOn + '">📍 현재 위치</button>';
+  }
   var seen = {};
   (pk.list || []).forEach(function (x) {
     var e = x.e; if (!e || !e.o) return;
     var ll = entryLL(e); if (!ll) return;
     var nm = entryName(e.o); if (!nm || /숙소|체크인|체크아웃/.test(nm)) return;
     if (seen[e.k]) return; seen[e.k] = 1;
-    var on = hasTo && c.bKind === 'place' && hav(ll, c.bLL) < 0.03;
-    h += '<button type="button" class="torig-chip' + (on ? ' on' : '') + '" data-act="trdestchip" data-k="' + esc(e.k) + '" aria-pressed="' + on + '">' + esc(rtShortName(nm)) + '</button>';
+    var on = isFrom ? (c.aKind === 'place' && hav(ll, c.aLL) < 0.03) : (hasTo && c.bKind === 'place' && hav(ll, c.bLL) < 0.03);
+    h += '<button type="button" class="torig-chip' + (on ? ' on' : '') + '" data-act="' + (isFrom ? 'trorigplace' : 'trdestchip') + '" data-k="' + esc(e.k) + '" aria-pressed="' + on + '">' + esc(rtShortName(nm)) + '</button>';
   });
-  h += '<button type="button" class="torig-chip hotel' + (hotelOn ? ' on' : '') + '" data-act="trdesthotel" aria-pressed="' + hotelOn + '">🏨 숙소 (CJ ELAND)</button>';
-  h += '</div></div>';
+  h += '</div>';
+  h += placeRadChipsHTML(TRP, 'trpRad', 'trprad');
+  h += '<div class="schsum"><div class="gssub" id="trpCount">' + placeCountHTML(TRP, anchorLL()) + '</div>' +
+    '<button type="button" class="gopenchip' + (TRP.openOnly ? ' on' : '') + '" id="trpOpenChip" data-act="trpopenonly" aria-pressed="' + (TRP.openOnly ? 'true' : 'false') + '" aria-label="영업중인 곳만 보기' + (TRP.openOnly ? ' · 켜짐' : '') + '">영업중</button></div>';
+  h += '<div id="trpCatWrap">' + placeCatChipsHTML(TRP, 'trpCat', 'trpcat') + '</div>';
+  h += '<div class="schwrow trp-arearow"><div class="areawrap" id="areaWrap_trp">' + insAreaBlockHTML(TRP, 'trp') + '</div>' +
+    '<button type="button" class="gopenchip examzchip' + (TRP.exAmazon !== false ? ' on' : '') + '" id="trpExAmz" data-act="trpexamazon" aria-pressed="' + (TRP.exAmazon !== false) + '" aria-label="아마존 제외' + (TRP.exAmazon !== false ? ' · 켜짐' : ' · 꺼짐') + '">아마존 제외</button></div>';
+  h += '<div class="acts trpick-list" id="trpList">' + trPickListHTML(which) + '</div>';
+  if (isFrom && TRGO.msg) h += '<div class="torig-msg' + (TRGO.err ? ' err' : '') + '" id="trOrigMsg" role="status">' + esc(TRGO.msg) + '</div>';
+  h += '</div>';
   return h;
 }
+function trpRedrawList() {
+  var which = trPickWhich();
+  if (TRP.cat && TRP.cat !== 'all' && !placeCatCounts(TRP, anchorLL())[TRP.cat]) TRP.cat = 'all';
+  var l = document.getElementById('trpList');
+  if (l) l.innerHTML = trPickListHTML(which);
+  var rw = document.getElementById('trpRad');
+  if (rw) {
+    var cur = placeRadOf(TRP), bs = rw.querySelectorAll('.gmchip');
+    for (var i = 0; i < bs.length; i++) {
+      var on = Math.abs(Number(bs[i].getAttribute('data-rad')) - cur) < 1e-6;
+      bs[i].classList.toggle('on', on); bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      bs[i].setAttribute('aria-label', '반경 ' + bs[i].innerText.trim() + (on ? ' 선택됨' : ''));
+    }
+  }
+  var cw = document.getElementById('trpCatWrap');
+  if (cw) cw.innerHTML = placeCatChipsHTML(TRP, 'trpCat', 'trpcat');
+  var oc = document.getElementById('trpOpenChip');
+  if (oc) { oc.classList.toggle('on', !!TRP.openOnly); oc.setAttribute('aria-pressed', TRP.openOnly ? 'true' : 'false'); oc.setAttribute('aria-label', '영업중인 곳만 보기' + (TRP.openOnly ? ' · 켜짐' : '')); }
+  var cnt = document.getElementById('trpCount'); if (cnt) cnt.innerHTML = placeCountHTML(TRP, anchorLL());
+  var ex = document.getElementById('trpExAmz');
+  if (ex) { var onE = TRP.exAmazon !== false; ex.classList.toggle('on', onE); ex.setAttribute('aria-pressed', onE ? 'true' : 'false'); ex.setAttribute('aria-label', '아마존 제외' + (onE ? ' · 켜짐' : ' · 꺼짐')); }
+}
+function trPickPlace(key, which) {
+  if (!TR.ctx || !key) return;
+  var p = BY[key]; if (!p || !p.ll) return;
+  if (which === 'from') { TRGO.tok++; trSetOrigin(p.ll, entryName({ name: p.name }), 'place'); }
+  else trDestPlace(key);
+}
+function trDestPanelHTML(c) { return trPickPanelHTML('to', c); }   /* v12.55 — 검색형 픽커 */
 function trDestToggle() {
   if (!TR.ctx) return;
   TRGD.open = !TRGD.open; TRGD.q = '';
   TRGO.open = false; TRGO.msg = ''; TRGO.err = false;
+  if (TRGD.open) trpReset();   /* v12.55 — 검색형 도착 픽커 새로 열기: 필터 기본값(전체) */
   trRouteRerender(true);
   if (TRGD.open) { var p = document.getElementById('trDestPanel'); if (p && p.scrollIntoView) { try { p.scrollIntoView({ block: 'nearest' }); } catch (e) {} } }
 }
@@ -13608,6 +13732,7 @@ function trOpenRouteFab() {
   TR.view = 'route'; TR.q = ''; TR.live = null; TR.br = null;
   TRGO.open = false; TRGO.busy = false; TRGO.msg = ''; TRGO.err = false; TRGO.tok++;
   TRGD.open = true; TRGD.q = '';
+  trpReset();   /* v12.55 — 검색형 도착 픽커 기본 필터(전체) */
   trRouteRerender(false);
 }
 /* v12.26 #71865 — 🚇 최단 경로 통합 시트 ①: 가까운 역 1줄 카드 (현재 출발지 좌표 기준 · 기존 nearestTransit / stationWalkURL 그대로) */
@@ -13637,9 +13762,9 @@ function trRouteBodyHTML() {
     TR.br = null;
     /* v12.41 — 가까운 역 1줄·출발↔도착 바·내 주변 장소 행은 🚇 교통 통합 헤더/탭으로 이동(중복 제거) */
     var h0 = '<div class="trsheet trroute" id="trWrap" data-tab="route">';
-    if (TRGO.open) h0 += '<div class="torig-panel" id="trOrigPanel">' + trOriginChipsHTML(c) + '</div>';
+    if (TRGO.open) h0 += trPickPanelHTML('from', c);
     else if (TRGO.msg) h0 += '<div class="torig-msg" id="trOrigMsg" role="status">' + esc(TRGO.msg) + '</div>';
-    if (TRGD.open) h0 += trDestPanelHTML(c);
+    if (TRGD.open) h0 += trPickPanelHTML('to', c);
     h0 += '</div>';
     return h0;
   }
@@ -13667,9 +13792,9 @@ function trRouteBodyHTML() {
   TR.brLiveK = (lvD || lvC) ? TR.brOrder.slice() : null;
   var h = '<div class="trsheet trroute' + (lv ? ' has-live' : '') + '" id="trWrap" data-tab="route">';
   /* v12.41 — 가까운 역 1줄·출발↔도착 바·GPS 안내는 🚇 교통 통합 헤더로, 내 주변 장소는 상단 `주변` 탭으로 이동(중복 제거) */
-  if (TRGO.open) h += '<div class="torig-panel" id="trOrigPanel">' + trOriginChipsHTML(c) + '</div>';
+  if (TRGO.open) h += trPickPanelHTML('from', c);
   else if (TRGO.msg) h += '<div class="torig-msg" id="trOrigMsg" role="status">' + esc(TRGO.msg) + '</div>';
-  if (TRGD.open) h += trDestPanelHTML(c);
+  if (TRGD.open) h += trPickPanelHTML('to', c);
   /* v12.44 — 강 건너: 직선 도보(약 500m · 도보 7분)는 불가능 → 페리/다리 우회 안내 + 구글 도보 길찾기(실제 노선) */
   if (b.cross) {
     h += '<div class="brriver" id="brRiver" data-brriver="1" role="note"><span class="brr-ic" aria-hidden="true">🌊</span><span class="brr-t"><b>강 건너</b> · 페리/다리 우회 필요 · 직선 ' + esc(fmtDistObj(hav(c.aLL, c.bLL)).d) + '</span>' + brGmapBtn(c, 'walking', '구글 도보 ↗') + '</div>';
@@ -14089,6 +14214,12 @@ document.addEventListener('click', function (ev) {
   if (act === 'gcftext') { ev.stopPropagation(); gcfSetText(GRABCF.st && GRABCF.st.panel === 'to' ? 'to' : 'from'); return; }
   if (act === 'gcfswap') { ev.stopPropagation(); gcfSwap(); return; }
   /* v12.25 #71319/#71310/#71356/#71378 — 도착지 1탭 변경 · 🚇 FAB · 상세 시트 최단 루트 배너 · 공유 */
+  /* v12.55 — 교통 출발/도착 픽커 필터(검색 탭 UI 재사용) */
+  if (act === 'trprad') { var tpr = Number(el.getAttribute('data-rad')) || 0; TRP.rad = tpr; trpRedrawList(); return; }
+  if (act === 'trpcat') { var tpc = el.getAttribute('data-cat') || 'all'; TRP.cat = (tpc !== 'all' && tpc === TRP.cat) ? 'all' : tpc; trpRedrawList(); return; }
+  if (act === 'trpopenonly') { var tpo = el.getAttribute('data-v'); TRP.openOnly = (tpo === null) ? !TRP.openOnly : tpo === '1'; trpRedrawList(); return; }
+  if (act === 'trpexamazon') { TRP.exAmazon = !(TRP.exAmazon !== false); trpRedrawList(); return; }
+  if (act === 'trplacepick') { ev.stopPropagation(); trPickPlace(k, el.getAttribute('data-w')); return; }
   if (act === 'trdest') { ev.stopPropagation(); trDestToggle(); return; }
   if (act === 'trdestpick') { ev.stopPropagation(); trDestPlace(k); return; }
   if (act === 'trdestchip') { ev.stopPropagation(); trDestChip(k); return; }
@@ -14267,6 +14398,7 @@ document.addEventListener('click', function (ev) {
   if (act === 'schrad') { SCH.rad = Number(el.getAttribute('data-rad')) || 0; schRedrawList(); return; }
   if (act === 'schcat') { var sc1 = el.getAttribute('data-cat') || 'all'; SCH.cat = (sc1 !== 'all' && sc1 === SCH.cat) ? 'all' : sc1; schRedrawList(); return; }
   if (act === 'schopenonly') { var sov = el.getAttribute('data-v'); SCH.openOnly = (sov === null) ? !SCH.openOnly : sov === '1'; schRedrawList(); return; }
+  if (act === 'schexamazon') { SCH.exAmazon = !(SCH.exAmazon !== false); schRedrawList(); return; }   /* v12.55 — `아마존 제외` 토글 */
   if (act === 'sggopen') { ev.stopPropagation(); var sgi = Number(el.getAttribute('data-idx')); var sgp = GS.places[sgi]; if (sgp) { var sgo = ensureGooglePlace(sgp); openDetail(sgo.key); } return; }
   if (act === 'sggingopen') { ev.stopPropagation(); var igi = Number(el.getAttribute('data-idx')); var igp = GS.places[igi]; if (igp) { var igo = ensureGooglePlace(igp); openInsertDetail(igo.key); } return; }   /* v12.53 #79185 — 일정 추가 구글 결과 카드 → 통일 상세 */
   if (act === 'schpick') {
@@ -14306,10 +14438,10 @@ document.addEventListener('click', function (ev) {
     if (SCH.course && SCH.picks.length === 0) { var scd0 = insCourseData(SCH); if (!scd0.stops.length) return; SCH.picks = scd0.stops.map(function (s) { return s.p.key; }); }   /* v12.37 — 코스 전체 추가 */
     dpMultiInsert(SCH.picks.slice(), mDayOf('sch'), mSlotOf('sch'), 'sch'); return;
   }
-  if (act === 'areatog') { let as1 = el.getAttribute('data-scope') || 'ins'; let AS1 = areaStateOf(as1); AS1.areaOpen = !AS1.areaOpen; if (as1 === 'sch' && AS1.areaOpen) { SCH.kindOpen = false; SCH.areaTab = 'list'; } areaWrapPaint(as1); if (as1 === 'sch') kindWrapPaint(); return; }
-  if (act === 'areatab') { SCH.areaTab = el.getAttribute('data-v') === 'map' ? 'map' : 'list'; areaWrapPaint('sch'); return; }   /* v12.53 #79212 — 지역 선택 목록|지도 탭 */
-  if (act === 'areamapchip') { var amk = el.getAttribute('data-area') || ''; SCH.areas = amk ? [amk] : []; SCH.areaOpen = false; SCH.areaTab = 'list'; areaChanged('sch'); return; }   /* v12.53 — 지도 캡슐 탭 → 즉시 지역 필터 + 피커 닫힘 */
-  if (act === 'areamapclear') { SCH.areas = []; SCH.areaOpen = false; SCH.areaTab = 'list'; areaChanged('sch'); return; }
+  if (act === 'areatog') { let as1 = el.getAttribute('data-scope') || 'ins'; let AS1 = areaStateOf(as1); AS1.areaOpen = !AS1.areaOpen; if ((as1 === 'sch' || as1 === 'trp') && AS1.areaOpen) { AS1.areaTab = 'list'; if (as1 === 'sch') SCH.kindOpen = false; } areaWrapPaint(as1); if (as1 === 'sch') kindWrapPaint(); return; }
+  if (act === 'areatab') { var ats1 = el.getAttribute('data-scope') || 'sch'; var ATS1 = areaStateOf(ats1); ATS1.areaTab = el.getAttribute('data-v') === 'map' ? 'map' : 'list'; areaWrapPaint(ats1); return; }   /* v12.53 #79212 — 지역 선택 목록|지도 탭 (v12.55 — 교통 픽커 trp 포함) */
+  if (act === 'areamapchip') { var ams1 = el.getAttribute('data-scope') || 'sch'; var ASM1 = areaStateOf(ams1); var amk = el.getAttribute('data-area') || ''; ASM1.areas = amk ? [amk] : []; ASM1.areaOpen = false; ASM1.areaTab = 'list'; areaChanged(ams1); return; }   /* v12.53 — 지도 캡슐 탭 → 즉시 지역 필터 + 피커 닫힘 */
+  if (act === 'areamapclear') { var ams2 = el.getAttribute('data-scope') || 'sch'; var ASC1 = areaStateOf(ams2); ASC1.areas = []; ASC1.areaOpen = false; ASC1.areaTab = 'list'; areaChanged(ams2); return; }
   if (act === 'areachip') {
     let as2 = el.getAttribute('data-scope') || 'ins'; let AS2 = areaStateOf(as2); let ak2 = el.getAttribute('data-area') || '';
     if (!ak2) AS2.areas = [];
@@ -15062,13 +15194,12 @@ function trGoFromRow(day, prevK, curK) {
   /* v12.20 #69676/#69620 — aKind: 카드 사이 줄=직전 일정(place) · 첫 출발 줄=내 위치(geo) → 시트에서 출발지 확인·변경 */
   trOpenBest({ aLL: aLL, bLL: bLL, aName: pe ? entryName(pe.o || {}) : '내 위치', bName: entryName(ce.o || {}), aKind: pe ? 'place' : 'geo' });
 }
-/* v12.25 #71319 — ● 도착 검색창 실시간 필터(297곳) · Enter 첫 결과 선택 */
+/* v12.25 #71319 — ● 도착 검색창 실시간 필터(297곳) · Enter 첫 결과 선택 · v12.55 — 검색형 픽커(trPickQ: 도착/출발 공용) 전체 목록 필터 */
 document.addEventListener('input', function (ev) {
   var t = ev.target;
-  if (!t || t.id !== 'trDestQ') return;
-  TRGD.q = t.value || '';
-  var res = document.getElementById('trDestRes');
-  if (res) res.innerHTML = trDestResHTML(TRGD.q);
+  if (!t || t.id !== 'trPickQ') return;
+  TRP.q = t.value || '';
+  trpRedrawList();
 });
 /* v12.50 — Grab 목적지 확인 출발/도착 검색창 실시간 필터 (장소 + 내장 역 + 랜드마크) */
 document.addEventListener('input', function (ev) {
@@ -15080,10 +15211,10 @@ document.addEventListener('input', function (ev) {
   if (res) res.innerHTML = gcfResHTML(st);
 });
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Enter' && e.target && e.target.id === 'trDestQ') {
+  if (e.key === 'Enter' && e.target && e.target.id === 'trPickQ') {
     e.preventDefault();
-    var f0 = document.querySelector('#trDestRes .tdest-row');
-    if (f0) trDestPlace(f0.getAttribute('data-k'));
+    var f0 = document.querySelector('#trpList .trplacepick');
+    if (f0) trPickPlace(f0.getAttribute('data-k'), f0.getAttribute('data-w'));
     return;
   }
   if (e.key === 'Enter' && e.target && e.target.id === 'gcfQ') {
