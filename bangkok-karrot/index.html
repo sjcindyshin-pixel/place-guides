@@ -2576,6 +2576,15 @@ html[data-theme="light"] .jmpnum{color:#C94E78}
 .aghd .gg{flex:none;width:18px;height:18px;border-radius:50%;background:#fff;color:#4285f4;border:1px solid var(--line);font-family:"DM Sans",sans-serif;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
 .agfb{display:inline-flex;align-items:center;height:30px;padding:0 12px;margin:4px 0;border-radius:999px;border:1px solid rgba(224,109,147,.55);background:transparent;color:#E989AA;font-family:inherit;font-size:12.5px;font-weight:800;white-space:nowrap}
 html[data-theme="light"] .agfb{color:#C94E78}
+
+/* ===== v12.36 (2026-12-31) — 상단 일차 화살표(‹ ›) + 좌우 스와이프 날짜 이동 ===== */
+.daybrow{display:flex;align-items:center;width:100%;padding:0 6px;box-sizing:border-box;touch-action:pan-y}
+.daybrow .daybanner{flex:1 1 auto;width:auto;min-width:0;padding-left:2px;padding-right:2px;gap:6px}
+.dayarrow{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;min-width:36px;padding:0 0 2px;margin:0;border:0;border-radius:50%;background:transparent;color:#E989AA;font:inherit;font-size:24px;font-weight:600;line-height:1;letter-spacing:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html[data-theme="light"] .dayarrow{color:#C94E78}
+.dayarrow:active{background:var(--accent-soft)}
+.dayarrow:disabled{opacity:.26;cursor:default}
+.dayarrow:disabled:active{background:transparent}
 </style>
 </head>
 <body>
@@ -5134,11 +5143,17 @@ var DB_ARR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 function dayBannerHTML(d) {
   var open = !!DAYTABS.open;
   var reg = dayTitle(d);
-  return '<button type="button" class="daybanner" data-act="daytabs" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="daybar" aria-label="' + esc(d.n + '일차 ' + reg + ' · 일차 탭 ' + (open ? '접기' : '펼치기')) + '">' +
+  /* v12.36 — 양옆 화살표(‹ 이전 날 · › 다음 날) · 가운데 [N일차] 지역명 ▾ 탭은 기존 일차 선택 시트 그대로 */
+  var pv = d.n > 1 ? d.n - 1 : 0, nx = d.n < DAYS.length ? d.n + 1 : 0;
+  return '<div class="daybrow">' +
+    '<button type="button" class="dayarrow dayprev" data-act="daystep" data-day="' + pv + '"' + (pv ? '' : ' disabled') + ' aria-label="' + esc(pv ? (pv + '일차로 이동 · 전날') : '첫 날') + '">‹</button>' +
+    '<button type="button" class="daybanner" data-act="daytabs" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="daybar" aria-label="' + esc(d.n + '일차 ' + reg + ' · 일차 탭 ' + (open ? '접기' : '펼치기')) + '">' +
     '<span class="dbpill">' + d.n + '일차</span>' +
     '<span class="dbreg">' + esc(reg) + '</span>' +
     '<span class="dbarr" aria-hidden="true">' + DB_ARR_SVG + '</span>' +
-    '</button>';
+    '</button>' +
+    '<button type="button" class="dayarrow daynext" data-act="daystep" data-day="' + nx + '"' + (nx ? '' : ' disabled') + ' aria-label="' + esc(nx ? (nx + '일차로 이동 · 다음날') : '마지막 날') + '">›</button>' +
+    '</div>';
 }
 function dayBarHTML(d) {
   var h = '<div class="daybar" id="daybar" aria-label="일차 선택">';
@@ -10402,7 +10417,18 @@ function brCandStations(ll) {
     if (d <= 3.0) arr.push({ i: i, code: TR_ST[i][0], d: d });
   }
   arr.sort(function (a, b) { return (a.d - b.d) || (a.i - b.i); });
-  return arr.slice(0, 4);
+  /* v12.36 — 직선 최근 4곳만 보면 같은 노선(BTS) 역이 차고 다른 노선(MRT)의 가까운 역이 잘림
+     (예: 통로 숙소 → BTS 4곳 971~1775m 뒤 5위 MRT Queen Sirikit 1931m 가 탈락 → 환승 0회 MRT 직결 조합 누락)
+     → 3km 이내 가까운 순 최대 4곳 + 노선(시스템)별 가장 가까운 역 1곳은 상위 4곳 밖이어도 보장(최대 8곳) */
+  var out = arr.slice(0, 4), has = {};
+  out.forEach(function (c) { has[TR_ST[c.i][2]] = 1; });
+  for (var k = 0; k < arr.length && out.length < 8; k++) {
+    var sy = TR_ST[arr[k].i][2];
+    if (has[sy]) continue;
+    has[sy] = 1; out.push(arr[k]);
+  }
+  out.sort(function (a, b) { return (a.d - b.d) || (a.i - b.i); });
+  return out;
 }
 function brStObj(code) {
   var i = TRB.by[code]; if (i == null) return null;
@@ -10418,7 +10444,17 @@ function brXfText(r) {
 }
 /* v12.16 #67710 — Grab + 전철 조합의 양 끝 구간(출발→역 · 역→도착) 자동 선택:
    km ≤ 0.35 (도보 ≤ 5분) 또는 도보 시간 ≤ Grab 시간이면 `🚶 도보 N분 · 무료` (Grab 요금 0 · route_live 자동차 호출 생략) */
-function brLegIsWalk(km) { return (km <= 0.35) || (trWalkMin(km) <= bikeMinByKm(km)); }
+function brLegIsWalk(km, walkMin) { var wm = (walkMin == null) ? trWalkMin(km) : walkMin; return (km <= 0.35) || (wm <= bikeMinByKm(km)); }
+/* v12.36 — 도보 거리·시간: 직선거리만 쓰면 격자·강 우회가 큰 역이 과소평가됨
+   (내 위치→Sam Yot 직선 1.44km 19분 vs 실제 2.0km 29분 · Sanam Chai 직선 1.34km 18분 vs 실제 1.5km 21분)
+   → 위경도 남북+동서 격자(맨해탄) 거리로 추정 (실측 도보와 ±2분 이내) */
+function brWalkKmLL(aLL, bLL) {
+  var my = (Number(aLL[0]) + Number(bLL[0])) / 2 * Math.PI / 180;
+  var dy = Math.abs(Number(aLL[0]) - Number(bLL[0])) * 111.32;
+  var dx = Math.abs(Number(aLL[1]) - Number(bLL[1])) * 111.32 * Math.cos(my);
+  return dy + dx;
+}
+function brWalkMinLL(aLL, bLL) { return trWalkMin(brWalkKmLL(aLL, bLL)); }
 function brBestCalc(aLL, bLL) {
   trBuild();
   if (!aLL || !bLL) return null;
@@ -10434,12 +10470,14 @@ function brBestCalc(aLL, bLL) {
     if (ca === cb) continue;
     var r = trRoute(ca, cb); if (!r) continue;
     var ka = CA[x].d, kb = CB[y].d;
-    var aw = brLegIsWalk(ka), bw = brLegIsWalk(kb);
-    var m1 = aw ? trWalkMin(ka) : bikeMinByKm(ka), m3 = bw ? trWalkMin(kb) : bikeMinByKm(kb);
-    var x1 = aw ? 0 : brBikeFare(ka), x3 = bw ? 0 : brBikeFare(kb);
     var sa = brStObj(ca), sb = brStObj(cb);
+    var ga = brWalkKmLL(A, sa.ll), gb = brWalkKmLL(B, sb.ll);   /* v12.36 — 도보·Grab 구간 모두 직선이 아닌 격자 거리 기준 */
+    var w1 = trWalkMin(ga), w3 = trWalkMin(gb);
+    var aw = brLegIsWalk(ka, w1), bw = brLegIsWalk(kb, w3);
+    var m1 = aw ? w1 : bikeMinByKm(ga), m3 = bw ? w3 : bikeMinByKm(gb);
+    var x1 = aw ? 0 : brBikeFare(ga), x3 = bw ? 0 : brBikeFare(gb);
     /* am/bm: 'walk' | 'grab' — 이 구간은 Grab 요금 없음 · route_live pairs 요청에서도 제외 */
-    var o = { a: sa, b: sb, route: r, ka: ka, kb: kb, am: aw ? 'walk' : 'grab', bm: bw ? 'walk' : 'grab', m1: m1, m3: m3, x1: x1, x3: x3, w1: brWalkMin(ka), w3: brWalkMin(kb),
+    var o = { a: sa, b: sb, route: r, ka: ka, kb: kb, am: aw ? 'walk' : 'grab', bm: bw ? 'walk' : 'grab', m1: m1, m3: m3, x1: x1, x3: x3, w1: w1, w3: w3,
       totalMin: m1 + r.mins + m3, totalFare: r.total + x1 + x3, ai: CA[x].i, bi: CB[y].i };
     cands.push(o);
     wcands.push({ a: sa, b: sb, route: r, w1: o.w1, w3: o.w3, totalMin: o.w1 + r.mins + o.w3, fare: r.total, ai: o.ai, bi: o.bi });
@@ -10447,7 +10485,8 @@ function brBestCalc(aLL, bLL) {
   cands.sort(function (p, q) { return (p.totalMin - q.totalMin) || (p.totalFare - q.totalFare) || (p.route.stops - q.route.stops) || (p.ai - q.ai) || (p.bi - q.bi); });
   wcands.sort(function (p, q) { return (p.totalMin - q.totalMin) || (p.fare - q.fare) || (p.route.stops - q.route.stops) || (p.ai - q.ai) || (p.bi - q.bi); });
   var km0 = hav(A, B);
-  var walkdir = (km0 <= BR_WALKDIR_MAX) ? { km: km0, min: trWalkMin(km0), m: Math.round(km0 * 1000) } : null;
+  var wdKm = brWalkKmLL(A, B);
+  var walkdir = (km0 <= BR_WALKDIR_MAX) ? { km: wdKm, min: trWalkMin(wdKm), m: Math.round(wdKm * 1000) } : null;   /* v12.36 — 도보 직행도 격자 거리 기준 */
   var out = { aLL: A, bLL: B, trip: cands[0] || null, walk: wcands[0] || null, direct: { km: km0, min: bikeMinByKm(km0), fare: brBikeFare(km0) }, walkdir: walkdir };
   BR_CACHE[ck] = out;
   return out;
@@ -10878,11 +10917,11 @@ function trNearHTML(c) {
     '<span class="tn-d">' + esc(dt.d) + '</span>' +
     '<span class="tn-go"><span class="ggb" aria-hidden="true">' + G_GICON + '</span>지도<span class="tn-arr" aria-hidden="true">↗</span></span></a>';
 }
-/* v12.26 #71865 — 통합 시트 ③: 지금 내 위치 주변 장소 일정에 넣기(300m~5km) 진입 1줄 → 기존 geoAddStart 시트 */
+/* v12.26 #71865 — 통합 시트 ③: 📍 내 주변 장소(반경 300m~5km) 진입 1줄 → 기존 geoAddStart 시트 · v12.36 문구 통일 */
 function trGeoLinkHTML() {
-  return '<button type="button" class="trgeo" id="trGeoLink" data-act="geostart" aria-label="지금 내 위치 주변 장소 일정에 넣기 · 반경 300m · 500m · 1km · 2km · 5km">' +
+  return '<button type="button" class="trgeo" id="trGeoLink" data-act="geostart" aria-label="📍 내 주변 장소 · 지금 내 위치 주변 장소 일정에 넣기 · 반경 300m · 500m · 1km · 2km · 5km">' +
     '<span class="tg-ic" aria-hidden="true">📍</span>' +
-    '<span class="tg-t">지금 내 위치 · 주변 장소 일정에 넣기 <small>(300m~5km)</small></span>' +
+    '<span class="tg-t">내 주변 장소</span>' +
     '<span class="tg-arr" aria-hidden="true">›</span></button>';
 }
 function trRouteBodyHTML() {
@@ -11804,6 +11843,73 @@ function gdApply(day, visKeys, key, idx0, idx) {
   toast('순서 변경: ' + (idx0 + 1) + ' → ' + (idx + 1) + (nm ? (' · ' + nm) : ''));
   return true;
 }
+/* ===== v12.36 (2026-12-31) — 오늘의 일정 좌우 스와이프 날짜 이동 =====
+   · 오른쪽으로 스와이프(dx > 0) → 어제(UI.day - 1) · 왼쪽으로 스와이프(dx < 0) → 내일(UI.day + 1)
+   · main.tab-sched(오늘의 일정 · 검색/추천 일정 뷰 제외) 안에서 시작한 한 손가락 제스처만
+   · 무시: ≡ 손잡이(.t-grip) · 버튼/링크/입력 · 가로 스크롤(.daybar·.gal 등) · 지도 · 시트/모달 열림 · 이미 열린 카드 트레이(SW.open)
+   · 카드(.sw) 위 제스처: 빠른 수평 스와이프(|dx| ≥ 56 && |dx| > |dy|×1.5 && <700ms)는 날짜 이동이 우선(트레이 열기 전에 날짜 전환으로 재렌더 → 트레이 안 열림),
+     느리거나 짧은 왼쪽 드래그는 기존 카드 액션 트레이(지도·Grab·삭제) 그대로. 그래서 window 캡처에서 SW(document 캡처)보다 먼저 판정·실행한다.
+   · 세로 스크롤은 양보 · 1/7일차 경계는 무동작 */
+var DS = { on: false, id: null, x0: 0, y0: 0, t0: 0, axis: '' };
+var DS_BLOCK_SEL = 'button,a,input,textarea,select,label,.t-grip,.tnum,.tact,.sw-tray,.mapbox,.leaflet-container,.daybar,.pills,.chips,.gal,.rsgal,.hoods,.hscroll,.ins-cats,.trcats,.insccats,.gsrch,.rtlist,.bkchips,.shslot,.shbody';
+function daySwipeOverlayOpen() {
+  try {
+    if (document.documentElement.classList.contains('sheet-open')) return true;
+    var ids = ['sheet', 'sheet2', 'grabModeSheet', 'mpick', 'backdrop', 'backdrop2', 'grabModeBd'];
+    for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el && el.classList.contains('on')) return true; }
+  } catch (e) {}
+  return false;
+}
+function daySwipeCanStart(t) {
+  if (UI.tab !== 'route' || schedSearchOn() || UI.routeView) return false;
+  if (daySwipeOverlayOpen()) return false;
+  if (!t || !t.closest) return false;
+  var v = document.getElementById('view');
+  if (!v || !v.classList.contains('tab-sched') || !t.closest('main.tab-sched')) return false;
+  if (GD && GD.on) return false;
+  if (SW.open || SW.drag) return false;   /* 열린 카드 트레이가 있으면 탭 = 트레이 닫기 우선 */
+  if (t.closest(DS_BLOCK_SEL)) return false;
+  return true;
+}
+function daySwipeGo(nd) {
+  if (!DAYBY[nd] || nd === UI.day) return false;
+  SW.drag = null; SW.open = null;   /* 날짜 이동으로 판정된 제스처는 카드 트레이가 같이 열리지 않게 억제 */
+  UI.day = nd; DAYTABS.open = false; saveDayTabs(); saveUI(); renderAll(); scrollTopSoon();   /* v12.34 daystep 과 동일한 일차 전환 로직 */
+  /* 전환 직후 따라오는 click(카드 상세 열기 등)이 새 화면에 닿지 않게 잠시 삼킨다 */
+  SW.swallow = true; setTimeout(function () { SW.swallow = false; }, 450);
+  return true;
+}
+window.addEventListener('pointerdown', function (ev) {
+  DS.on = false; DS.id = null; DS.axis = '';
+  if (ev.isPrimary === false) return;
+  if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+  if (!daySwipeCanStart(ev.target)) return;
+  DS.on = true; DS.id = ev.pointerId; DS.x0 = ev.clientX; DS.y0 = ev.clientY; DS.t0 = Date.now();
+}, true);
+window.addEventListener('pointermove', function (ev) {
+  if (!DS.on || ev.pointerId !== DS.id) return;
+  var dx = ev.clientX - DS.x0, dy = ev.clientY - DS.y0;
+  if (!DS.axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+    if (Math.abs(dx) > Math.abs(dy) * 1.2) DS.axis = 'x';
+    else { DS.on = false; DS.axis = 'y'; return; }   /* 세로 스크롤에 양보 */
+  }
+}, { passive: true, capture: true });
+function daySwipeEnd(ev, cancelled) {
+  if (!DS.on || ev.pointerId !== DS.id) return;
+  var dx = ev.clientX - DS.x0, dy = ev.clientY - DS.y0, dt = Date.now() - DS.t0;
+  DS.on = false; DS.id = null;
+  if (cancelled || DS.axis === 'y') return;
+  if (dt >= 700) return;   /* 느린 왼쪽 드래그 → 기존 카드 트레이(.sw) 로직에 양보 */
+  if (Math.abs(dx) < 56) return;
+  if (Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+  if (daySwipeOverlayOpen()) return;
+  if (UI.tab !== 'route' || schedSearchOn() || UI.routeView) return;
+  var nd = UI.day + (dx < 0 ? 1 : -1);   /* 왼쪽(dx<0) → 내일 · 오른쪽(dx>0) → 어제 */
+  if (!DAYBY[nd]) return;   /* 1일차 오른쪽 / 7일차 왼쪽 → 무동작 */
+  daySwipeGo(nd);
+}
+window.addEventListener('pointerup', function (ev) { daySwipeEnd(ev, false); }, true);
+window.addEventListener('pointercancel', function (ev) { daySwipeEnd(ev, true); }, true);
 /* 동선 추천 큰 사진 갤러리: 좌우 스와이프 시 사진 수 배지(1/4) 갱신 */
 document.addEventListener('scroll', function (ev) {
   var g = ev.target;
