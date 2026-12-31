@@ -483,6 +483,13 @@ footer button{border:0;background:none;color:#8a919e;font:inherit;font-size:calc
  padding:5px 10px;border-radius:999px;line-height:1.2;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .toast .tact:active{background:rgba(255,255,255,.34)}
 .toast .tact[hidden]{display:none}
+.grtoast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-16px);z-index:130;max-width:calc(100vw - 16px);
+ width:max-content;background:rgba(20,22,26,.96);color:#fff;border-radius:14px;padding:10px 15px;box-shadow:0 8px 24px rgba(0,0,0,.28);
+ opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;text-align:center}
+.grtoast.on{opacity:1;transform:translate(-50%,0)}
+.grtoast .gt1{font-size:calc(15.5px*var(--fs));font-weight:800;line-height:1.35;word-break:break-word}
+.grtoast .gt2{font-size:calc(12.5px*var(--fs));font-weight:700;color:#bfe8cc;line-height:1.3;margin-top:3px}
+.grtoast .gt2[hidden]{display:none}
 .sheet{position:fixed;inset:0;background:rgba(10,12,16,.45);z-index:90;display:none;align-items:flex-end}
 .sheet.on{display:flex}
 .sheet .in{background:#fff;width:100%;max-height:82vh;border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));overflow:auto}
@@ -2220,6 +2227,7 @@ body[data-rtfab="1"] footer{padding-bottom:calc(120px + env(safe-area-inset-bott
    2026-12-30 v8.42 — 5일차(12/30) Health Land Spa & Massage Asoke (헬스랜드 아속) 실제 방문 — 5일차 골라넣기 카드(ca:5:healthlandspa&massageasoke(헬스랜드아속))를 CORR_ACTUAL 날짜 키 '5|…'로 갱신(새 카드 0 · 2일차 예정 d2-healthland_asok·3일차 기록 20:16~22:42 그대로 · orders[5] 그대로) · 실제 체류 19:56~22:41 · visited · 실제 결제 타이마사지 2시간 2인 ฿1,400(공동 1/2 · 비용 ฿700 → 2인 ฿1,400) · 핸드워시 3개 ฿1,130(개인) · 테라피스트 쿤빠니 팁 ฿200(현금) · MIG_VER 34(새로 켤/끌 항목 0 · timeOv 정리만) · bangkok-plan/index.html 단독
    2026-12-30 v8.43 — 5일차(12/30) 실제 방문 2곳 반영: Abandoned Mansion (어반던드 맨션)(ca:5:abandonedmansion(bar/restaurant)bangkoklivemusicsukhumvit · 22:49~23:06 · visited) · The Speakeasy Rooftop Bar Bangkok (스피크이지 루프탑 바)(ca:5:thespeakeasyrooftopbarbangkok · 23:20 · visited) — 둘 다 CORR_ACTUAL 날짜 키 '5|…'(새 카드 0 · 2일차 d2-abandoned·다른 날 카드 그대로 · orders[5] 그대로) · 결제 내역 미확인(cost 0 · 가격 미확인) · MIG_VER 35(timeOv 충돌 항목만 정리 · 새로 켤/끌 항목 0) · bangkok-plan/index.html 단독
    2026-12-31 v8.44 — 5일차(12/30~31 새벽) The Speakeasy Rooftop Bar Bangkok(ca:5:thespeakeasyrooftopbarbangkok) 실제 체류 시각 보완: 23:20 → 23:20~00:18 (23:20 도착 · 00:18 출발 · visited · 가격 미확인 유지) · CORR_ACTUAL 날짜 키 '5|…' 값만 변경(새 카드 0 · 다른 날 카드·2일차 d2-abandoned·5일차 Abandoned Mansion 22:49~23:06·orders[5]·off·moves 그대로) · MIG_VER 36(timeOv 충돌 항목만 정리 · 새로 켤/끌 항목 0) · bangkok-plan/index.html 단독
+   2026-12-31 v8.45 — 🇹🇭 Grab 버튼 탭 → 영문명 자동 복사 + 화면 상단 2.8초 토스트(`Grab 목적지: {표시명} = {태국어명}` · `영문명 복사됨: {영문명}`) — 카드·요약 스와이프 트레이·상세 시트·최단 루트 시트·출발 핀 시트 등 모든 Grab 딥링크 전수(document capture click · href·target 그대로 · preventDefault/지연 0 → iOS Safari 차단 0 · 클립보드 실패 조용히 무시 · Grab 앱에서 돌아오면 pageshow/visibilitychange 로 20초 안 재표시) · TH_NAMES 163키(장소 id·place_id·영문 소문자·정규화 키 · 38곳) = Google Places API (New) languageCode=th 실조회(place_id details·searchText·searchNearby) + maps CLI(Google Maps --language th)로 확인된 태국어 상호만 + 기존 DATA 1곳(Ros Ocha) · 없는 곳은 지어내지 않음 · planSyncSnap() corrAdds 의 cost·photo·photo_name·rating·reviews·place_id 보존 수정 · bangkok-plan/index.html 단독
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -2948,6 +2956,7 @@ try{if(localStorage.getItem('bkk_plan_tabs_open')==='1')document.documentElement
 </footer>
 
 <div class="toast" id="toast"><span id="toastMsg"></span><button type="button" class="tact" id="toastAct" hidden>실행취소</button><button type="button" class="tact" id="toastAct2" hidden></button></div>
+<div class="grtoast" id="grabTip" role="status" aria-live="polite"><div class="gt1" id="grabTip1"></div><div class="gt2" id="grabTip2" hidden></div></div>
 
 <div class="rolepop" id="rolePop" hidden></div>
 <div class="ovpop" id="ovPop" hidden></div>
@@ -4112,12 +4121,16 @@ function planSyncSnap() {
     custom: (state.custom || []).map(function (a) { return { k: a.k, day: a.day }; }),
     corrAdds: (state.corrAdds || []).map(function (a) { const o = { day: a.day, key: a.key, pid: a.pid || null, catK: a.catK || null,
       afterKey: a.afterKey || '', beforeKey: a.beforeKey || '', dur: a.dur || 0, name: a.name || '', manual: a.manual ? 1 : 0 };
-      if (a.manual) { o.map = a.map || ''; o.ll = Array.isArray(a.ll) ? a.ll : null; o.catk = a.catk || ''; o.hours = a.hours || ''; o.area = a.area || '';
-        if (a.rating != null && a.rating !== '') o.rating = Number(a.rating);
-        if (a.reviews) o.reviews = Number(a.reviews);
-        if (a.photo) o.photo = a.photo;
-        if (a.place_id) o.place_id = a.place_id;
-        if (a.tag) o.tag = a.tag; } return o; })
+      if (a.manual) { o.map = a.map || ''; o.ll = Array.isArray(a.ll) ? a.ll : null; o.catk = a.catk || ''; o.hours = a.hours || ''; o.area = a.area || ''; o.tag = a.tag || ''; }
+      /* v8.45 — cost·photo·photo_name·rating·reviews·place_id 를 manual 여부와 상관없이 그대로 실어 보낸다
+         (전에는 cost 가 빠지고 manual 아닌 corrAdds 의 사진·place_id 가 날아갔다 · 서버 planSyncApply 는 manual/q: 항목만 반영) */
+      if (a.cost != null && a.cost !== '') o.cost = Number(a.cost) || 0;
+      if (a.rating != null && a.rating !== '') o.rating = Number(a.rating);
+      if (a.reviews) o.reviews = Number(a.reviews);
+      if (a.photo) o.photo = a.photo;
+      if (a.photo_name) o.photo_name = a.photo_name;
+      if (a.place_id) o.place_id = a.place_id;
+      return o; })
   };
 }
 function planSyncApply(s) {
@@ -4901,6 +4914,216 @@ function grabLabel(p) {
   if (!alt) return '';
   const out2 = grabCleanLabel(alt);
   return okLabel(out2) ? out2 : '';
+}
+/* 🇹🇭 v8.45 — Grab 목적지 태국어 상호 사전 (TH_NAMES)
+   · 값은 Google Places API (New) languageCode=th 실조회(place_id Place Details · searchText · searchNearby) + maps CLI(Google Maps --language th) 실조회로 확인된 이름만.
+     1곳(Ros Ocha)은 기존 DATA 에 이미 있던 태국어 이름. 없는 곳은 지어내지 않는다(사전에 없으면 토스트가 태국어명 없이 뜬다).
+   · 키 = 장소 id · place_id · 영문 소문자 · 공백·기호 뺀 정규화 키(id·영문·정규화 매칭). 원본 표: work/_th_names_map.json */
+const TH_NAMES = {
+  "ca:6:q:수파니가이팅룸(타티엔)": "ห้องทานข้าวสุพรรณิการ์ ท่าเตียน",
+  "ChIJjZS9RwSZ4jARNZMgiT03fJ4": "ห้องทานข้าวสุพรรณิการ์ ท่าเตียน",
+  "수파니가이팅룸타티엔": "ห้องทานข้าวสุพรรณิการ์ ท่าเตียน",
+  "수파니가이팅룸": "ห้องทานข้าวสุพรรณิการ์ ท่าเตียน",
+  "d5-naam": "น้ำ หนึ่งหกศูนย์แปด",
+  "ca:6:q:naam1608(송왓)": "น้ำ หนึ่งหกศูนย์แปด",
+  "ChIJQwxg5faZ4jARsduVVYDfCgA": "น้ำ หนึ่งหกศูนย์แปด",
+  "naam1608": "น้ำ หนึ่งหกศูนย์แปด",
+  "naam 1608": "น้ำ หนึ่งหกศูนย์แปด",
+  "ca:6:q:somtumderthatin": "ส้มตำเด้อ ท่าเตียน",
+  "ChIJ1ZUFby-Z4jARG1iyTAZWxjw": "ส้มตำเด้อ ท่าเตียน",
+  "somtumderthatien": "ส้มตำเด้อ ท่าเตียน",
+  "somtum der, tha tien": "ส้มตำเด้อ ท่าเตียน",
+  "somtumderthatienส้มตำเด้อท่าเตียน": "ส้มตำเด้อ ท่าเตียน",
+  "ca:6:q:bbqrooftopriverview": "บาร์บีคิวดาดฟ้าริมแม่น้ำเจ้าพระยา",
+  "ChIJPWb36AyZ4jAR98-qaNJ4giA": "บาร์บีคิวดาดฟ้าริมแม่น้ำเจ้าพระยา",
+  "bbqrooftopriverview": "บาร์บีคิวดาดฟ้าริมแม่น้ำเจ้าพระยา",
+  "bbq rooftop river view": "บาร์บีคิวดาดฟ้าริมแม่น้ำเจ้าพระยา",
+  "ca:6:q:praia(ไพร)": "ไพร",
+  "praia": "ไพร",
+  "ChIJEZNcewCZ4jARyRbjiRKcmcc": "ไพร",
+  "praiaไพร": "ไพร",
+  "ca:7:q:스타벅스랑수언(starbuckslangsuan)": "สตาร์บัคส์ หลังสวน",
+  "ChIJDdeiTNqe4jARTWe67IzbgCs": "สตาร์บัคส์ หลังสวน",
+  "스타벅스랑수언starbuckslangsuan": "สตาร์บัคส์ หลังสวน",
+  "스타벅스랑수언": "สตาร์บัคส์ หลังสวน",
+  "starbuckslangsuan": "สตาร์บัคส์ หลังสวน",
+  "starbucks langsuan": "สตาร์บัคส์ หลังสวน",
+  "ca:7:q:어반오아시스스파통로(urbanoasisspa)": "โอเอซิส สปา เออเบิ้น ทองหล่อ",
+  "어반오아시스스파통로urbanoasisspa": "โอเอซิส สปา เออเบิ้น ทองหล่อ",
+  "어반오아시스스파통로": "โอเอซิส สปา เออเบิ้น ทองหล่อ",
+  "urbanoasisspa": "โอเอซิส สปา เออเบิ้น ทองหล่อ",
+  "urban oasis spa": "โอเอซิส สปา เออเบิ้น ทองหล่อ",
+  "ca:7:q:hl-asok-thai120": "เฮลท์แลนด์ อโศก",
+  "d2-healthland_asok": "เฮลท์แลนด์ อโศก",
+  "헬스랜드아속타이120분": "เฮลท์แลนด์ อโศก",
+  "헬스랜드아속": "เฮลท์แลนด์ อโศก",
+  "healthlandspamassageasoke헬스랜드아속": "เฮลท์แลนด์ อโศก",
+  "healthlandspamassageasoke": "เฮลท์แลนด์ อโศก",
+  "health land spa & massage asoke": "เฮลท์แลนด์ อโศก",
+  "ca:6:q:빅씨라마4점심(미정)": "บิ๊กซี เอ็กซ์ตร้า พระราม 4",
+  "빅씨라마4에서점심미정": "บิ๊กซี เอ็กซ์ตร้า พระราม 4",
+  "빅씨라마4에서점심": "บิ๊กซี เอ็กซ์ตร้า พระราม 4",
+  "d1-bigc-rama4": "บิ๊กซี เอ็กซ์ตร้า พระราม 4",
+  "bigcsupercenterrama4빅씨라마4": "บิ๊กซี เอ็กซ์ตร้า พระราม 4",
+  "bigcsupercenterrama4": "บิ๊กซี เอ็กซ์ตร้า พระราม 4",
+  "big c supercenter rama 4": "บิ๊กซี เอ็กซ์ตร้า พระราม 4",
+  "d1-bigc-ekkamai": "บิ๊กซี เอกมัย",
+  "빅씨에까마이bigcsupercenterekkamai": "บิ๊กซี เอกมัย",
+  "빅씨에까마이": "บิ๊กซี เอกมัย",
+  "bigcsupercenterekkamai": "บิ๊กซี เอกมัย",
+  "big c supercenter ekkamai": "บิ๊กซี เอกมัย",
+  "d2-krua": "ครัวคุณปุ๊ก",
+  "kruakhunpuk": "ครัวคุณปุ๊ก",
+  "krua khun puk": "ครัวคุณปุ๊ก",
+  "d2-massage-phromphong": "ร้านเฮลท์ตี้ นวดเพื่อสุขภาพ สาขา สุขุมวิท 33",
+  "d1-healthy": "ร้านเฮลท์ตี้ นวดเพื่อสุขภาพ สาขา สุขุมวิท 33",
+  "healthymassagesukhumvit33phromphong": "ร้านเฮลท์ตี้ นวดเพื่อสุขภาพ สาขา สุขุมวิท 33",
+  "healthy massage sukhumvit 33 phrom phong": "ร้านเฮลท์ตี้ นวดเพื่อสุขภาพ สาขา สุขุมวิท 33",
+  "d2-villamarket": "วิลล่า มาร์เก็ท สุขุมวิท 33",
+  "빌라마켓수쿰빗33villamarket": "วิลล่า มาร์เก็ท สุขุมวิท 33",
+  "빌라마켓수쿰빗33": "วิลล่า มาร์เก็ท สุขุมวิท 33",
+  "villamarket": "วิลล่า มาร์เก็ท สุขุมวิท 33",
+  "villa market": "วิลล่า มาร์เก็ท สุขุมวิท 33",
+  "d2-samzap": "ก๋วยเตี๋ยวเรือสามแซ่บ สาขาอโศก",
+  "samzapboatnoodleasoke": "ก๋วยเตี๋ยวเรือสามแซ่บ สาขาอโศก",
+  "sam zap boat noodle asoke": "ก๋วยเตี๋ยวเรือสามแซ่บ สาขาอโศก",
+  "d2-blackcanyon": "Black Canyon สยามสมาคม",
+  "blackcanyoncoffee아속": "Black Canyon สยามสมาคม",
+  "blackcanyoncoffee": "Black Canyon สยามสมาคม",
+  "black canyon coffee": "Black Canyon สยามสมาคม",
+  "d4-siam-paragon": "สยามพารากอน",
+  "ca:4:q:siamparagon": "สยามพารากอน",
+  "시암파라곤siamparagon": "สยามพารากอน",
+  "시암파라곤": "สยามพารากอน",
+  "siamparagon": "สยามพารากอน",
+  "siam paragon": "สยามพารากอน",
+  "d5-jehjong-mootod": "หมูทอดเจ๊จง (หลังโลตัส พระราม 4)",
+  "jehjongmootod클롱떠이": "หมูทอดเจ๊จง (หลังโลตัส พระราม 4)",
+  "jehjongmootod": "หมูทอดเจ๊จง (หลังโลตัส พระราม 4)",
+  "jehjong moo tod": "หมูทอดเจ๊จง (หลังโลตัส พระราม 4)",
+  "d5-ban-khaek": "หมูทอดบ้านแขก สาขาสี่แยกบ้านแขก ต้นตำรับหมูทอด",
+  "bankhaekfriedpork톤부리": "หมูทอดบ้านแขก สาขาสี่แยกบ้านแขก ต้นตำรับหมูทอด",
+  "bankhaekfriedpork": "หมูทอดบ้านแขก สาขาสี่แยกบ้านแขก ต้นตำรับหมูทอด",
+  "ban khaek fried pork": "หมูทอดบ้านแขก สาขาสี่แยกบ้านแขก ต้นตำรับหมูทอด",
+  "d6-nana": "นานา คอฟฟี่ โรสเตอร์ อารีย์",
+  "나나커피로스터아리": "นานา คอฟฟี่ โรสเตอร์ อารีย์",
+  "ca:4:q:쌔우국수(zaewsoi49)": "ก๋วยเตี๋ยว \"แซว\" 49",
+  "쌔우국수zaewsoi49": "ก๋วยเตี๋ยว \"แซว\" 49",
+  "쌔우국수": "ก๋วยเตี๋ยว \"แซว\" 49",
+  "zaewsoi49": "ก๋วยเตี๋ยว \"แซว\" 49",
+  "zaew soi 49": "ก๋วยเตี๋ยว \"แซว\" 49",
+  "ca:3:q:panpurionebangkok": "ปัญญ์ปุริ วันแบงค็อก",
+  "pañpurionebangkok": "ปัญญ์ปุริ วันแบงค็อก",
+  "pañpuri (one bangkok)": "ปัญญ์ปุริ วันแบงค็อก",
+  "pañpuri": "ปัญญ์ปุริ วันแบงค็อก",
+  "amz_393018828801173817": "คาเฟ่ อเมซอน ค็อกพิท ถ.สุนทรโกษา",
+  "ChIJy6rJ7wKf4jAROem74IpIdAU": "คาเฟ่ อเมซอน ค็อกพิท ถ.สุนทรโกษา",
+  "카페아마존쑨톤코사128클롱떠이": "คาเฟ่ อเมซอน ค็อกพิท ถ.สุนทรโกษา",
+  "카페아마존쑨톤코사128": "คาเฟ่ อเมซอน ค็อกพิท ถ.สุนทรโกษา",
+  "d6-beefstew": "เก๋าเหลา เนื้อตุ๋นอารีย์",
+  "ChIJH0lqV0ed4jARJVpxbX8z1rc": "เก๋าเหลา เนื้อตุ๋นอารีย์",
+  "beefstewari": "เก๋าเหลา เนื้อตุ๋นอารีย์",
+  "beef stew ari": "เก๋าเหลา เนื้อตุ๋นอารีย์",
+  "เก๋าเหลาเนื้อตุ๋นอารีย์gaolhaobraisedbeefari": "เก๋าเหลา เนื้อตุ๋นอารีย์",
+  "d6-nerd": "ฮังกรีเนิร์ด สเต๊ก แอนด์ พาสตา สาขาราชเทวี",
+  "ChIJHxahx8ye4jAR9BddzCzrTOg": "ฮังกรีเนิร์ด สเต๊ก แอนด์ พาสตา สาขาราชเทวี",
+  "hungrynerd": "ฮังกรีเนิร์ด สเต๊ก แอนด์ พาสตา สาขาราชเทวี",
+  "hungry nerd": "ฮังกรีเนิร์ด สเต๊ก แอนด์ พาสตา สาขาราชเทวี",
+  "d6-pastaama": "พาสต้าอาม่า ราชเทวี",
+  "ChIJp6RwM8Wf4jARJ6Q0hlMceAg": "พาสต้าอาม่า ราชเทวี",
+  "pastaamaratchathewi": "พาสต้าอาม่า ราชเทวี",
+  "pasta ama ratchathewi": "พาสต้าอาม่า ราชเทวี",
+  "d7-btk": "ข้าวมันไก่ บุญตงเกียรติ",
+  "ChIJR7gcH1Oe4jARA4YYHTzJMx4": "ข้าวมันไก่ บุญตงเกียรติ",
+  "boontongkiatsingaporechickenrice": "ข้าวมันไก่ บุญตงเกียรติ",
+  "boon tong kiat singapore chicken rice": "ข้าวมันไก่ บุญตงเกียรติ",
+  "d7-mareeji": "มรีจิ",
+  "ChIJW0j-GQqf4jARYBDQPCjz0rc": "มรีจิ",
+  "mareejicafecasualdining": "มรีจิ",
+  "mareeji cafe & casual dining": "มรีจิ",
+  "d7-mk": "ร้านอาหารเอ็มเค ไลฟ์",
+  "ChIJabCG8wGf4jARlFCssJiJnhw": "ร้านอาหารเอ็มเค ไลฟ์",
+  "d7-mk_t21": "เอ็มเค",
+  "d2-mk_t21": "เอ็มเค",
+  "ChIJzxoAouOe4jARhXXICo7B7V8": "เอ็มเค",
+  "d7-esz": "เอสเซินซ",
+  "ChIJKX9e9V6f4jARQL8aTow8nao": "เอสเซินซ",
+  "eszencemassagespa": "เอสเซินซ",
+  "eszence massage & spa": "เอสเซินซ",
+  "d7-roots_commons": "รูทส์ แอท เดอะคอมมอนส์",
+  "ChIJnRMrCE2e4jARPtUgrY9zXyI": "รูทส์ แอท เดอะคอมมอนส์",
+  "rootsatthecommons통로": "รูทส์ แอท เดอะคอมมอนส์",
+  "rootsatthecommons": "รูทส์ แอท เดอะคอมมอนส์",
+  "roots at the commons": "รูทส์ แอท เดอะคอมมอนส์",
+  "d7-healthland_ekkamai": "เฮลท์แลนด์ เอกมัย",
+  "ChIJ19UNebKf4jARDrz1yhVDgFc": "เฮลท์แลนด์ เอกมัย",
+  "healthlandspamassageekkamai헬스랜드에까마이": "เฮลท์แลนด์ เอกมัย",
+  "healthlandspamassageekkamai": "เฮลท์แลนด์ เอกมัย",
+  "health land spa & massage ekkamai": "เฮลท์แลนด์ เอกมัย",
+  "d7-sritrat": "ศรีตราด",
+  "ChIJoc-7O_ye4jARa2GblY_w4Bo": "ศรีตราด",
+  "sritratrestaurantandbar": "ศรีตราด",
+  "sri trat restaurant and bar": "ศรีตราด",
+  "airport": "ท่าอากาศยานสุวรรณภูมิ",
+  "ChIJTydCFXdnHTERB3oVT1UZDRI": "ท่าอากาศยานสุวรรณภูมิ",
+  "수완나품도착": "ท่าอากาศยานสุวรรณภูมิ",
+  "suvarnabhumiairport": "ท่าอากาศยานสุวรรณภูมิ",
+  "suvarnabhumi airport": "ท่าอากาศยานสุวรรณภูมิ",
+  "d6-fireworks": "ไอคอนสยาม",
+  "ChIJFRjwgc2Z4jAR9JIadoa9YBY": "ไอคอนสยาม",
+  "아이콘시암불꽃놀이연말": "ไอคอนสยาม",
+  "아이콘시암불꽃놀이": "ไอคอนสยาม",
+  "d7-phedmark": "เผ็ดมาร์ค",
+  "ChIJ115G2E-f4jARGSJGa50Ly6A": "เผ็ดมาร์ค",
+  "펫막phedmark": "เผ็ดมาร์ค",
+  "펫막": "เผ็ดมาร์ค",
+  "phedmark": "เผ็ดมาร์ค",
+  "phed mark": "เผ็ดมาร์ค",
+  "d4-ros-ocha": "รสโอชา",
+  "rosochaรสโอชา송왓": "รสโอชา",
+  "rosocha": "รสโอชา",
+  "ros ocha": "รสโอชา"
+};
+function thNormKey(s) {
+  let x = String(s == null ? '' : s).replace(/[\u200B-\u200D\uFEFF]/g, '').toLowerCase();
+  try { x = x.normalize('NFC'); } catch (e) {}
+  return x.replace(/[\s()\[\]{}.,'’‘"“”`\-–—:;·&/@!?+#_~|\\]/g, '');
+}
+function thBaseName(s) {
+  return String(s == null ? '' : s).replace(/[\u200B-\u200D\uFEFF]/g, '').trim().split(/\s*[\(\[]/)[0].trim();
+}
+function thNameLookup(disp, en, rec) {
+  const cands = [];
+  [disp, en].forEach(function (s) {
+    const c = String(s == null ? '' : s).trim();
+    if (!c) return;
+    cands.push(thNormKey(c));
+    cands.push(thNormKey(thBaseName(c)));
+  });
+  if (en && !grabHasHangul(en)) cands.push(String(en).trim().toLowerCase());
+  if (rec && rec.pid) cands.push(rec.pid);
+  if (rec && rec.id) cands.push(rec.id);
+  for (let i = 0; i < cands.length; i++) {
+    const k = cands[i];
+    if (k && Object.prototype.hasOwnProperty.call(TH_NAMES, k)) return TH_NAMES[k];
+  }
+  return '';
+}
+/* 좌표(±40m)로 지금 화면의 장소 기록 찾기 — 표시명·place_id 보강용 (어느 탭에서 누르든 같은 결과) */
+function thPlaceByLL(lat, lng) {
+  const la = Number(lat), lo = Number(lng);
+  if (!isFinite(la) || !isFinite(lo)) return null;
+  const pts = [];
+  function addPt(id, name, ll, pid) { if (ll && ll.length === 2 && isFinite(Number(ll[0])) && isFinite(Number(ll[1]))) pts.push({ id: id || '', name: name || '', ll: ll, pid: pid || '' }); }
+  (DATA.days || []).forEach(function (d) { (d.items || []).forEach(function (it) { if (it) addPt(it.id, it.name, it.ll, it.place_id); }); });
+  (state.corrAdds || []).forEach(function (a) { if (a) addPt(a.id, a.name, a.ll, a.place_id); });
+  (typeof PICK !== 'undefined' ? PICK : []).forEach(function (r) { if (r) addPt(r.key, r.name, r.ll, r.place_id); });
+  let best = null, bd = Infinity;
+  for (let i = 0; i < pts.length; i++) {
+    const d = pkHav([la, lo], pts[i].ll) * 1000;
+    if (d < bd) { bd = d; best = pts[i]; }
+  }
+  return (best && bd <= 40) ? best : null;
 }
 /* 출발지 후보 — DATA.days·DATA.catalog·PICK 중 좌표가 있고 이름이 유효한("미확인" 제외) 매장·랜드마크 */
 let GRAB_PICK_CANDS = null;
@@ -16998,6 +17221,97 @@ toastActEl.addEventListener('click', ev => {
   toastHide();
   if (fn) fn();
 });
+/* 🇹🇭 v8.45 — Grab 딥링크 탭 → ① 영문명(grabLabel 결과 · 한글 0자) 클립보드 자동 복사 ② 화면 상단 2.8초 토스트
+     `Grab 목적지: {표시명} = {태국어명}` + `영문명 복사됨: {영문명}` (태국어명은 실조회 TH_NAMES 만 · 없으면 태국어명 없이)
+   · href·target 그대로, preventDefault·지연 0 — iOS Safari 유니버설 링크/팝업 차단 방지. 클립보드 실패는 조용히 무시(복사됨 줄만 뺀다). */
+let grabTipT = null, grabTipLast = null;
+function grabTipHide() { const el = document.getElementById('grabTip'); if (el) el.classList.remove('on'); }
+function grabTipShow(l1, l2, ms) {
+  const el = document.getElementById('grabTip'); if (!el) return;
+  const x1 = document.getElementById('grabTip1'), x2 = document.getElementById('grabTip2');
+  if (x1) x1.textContent = l1 || '';
+  if (x2) { if (l2) { x2.textContent = l2; x2.hidden = false; } else { x2.textContent = ''; x2.hidden = true; } }
+  el.classList.add('on');
+  clearTimeout(grabTipT);
+  grabTipT = setTimeout(grabTipHide, ms || 2800);
+}
+function grabTipQ(inner) {
+  const q = {};
+  const s = String(inner || '').split('?')[1] || '';
+  s.split('&').forEach(function (kv) {
+    if (!kv) return;
+    const i = kv.indexOf('=');
+    const k = i < 0 ? kv : kv.slice(0, i);
+    let v = i < 0 ? '' : kv.slice(i + 1);
+    try { v = decodeURIComponent(v); } catch (e) {}
+    q[k] = v;
+  });
+  return q;
+}
+function grabTipInfo(a) {
+  const href = a.getAttribute('href') || '';
+  if (!/grab\.onelink\.me|^grab:\/\//i.test(href)) return null;
+  let inner = href;
+  const m = href.match(/[?&]af_dp=([^&]+)/);
+  if (m) { try { inner = decodeURIComponent(m[1]); } catch (e) { return null; } }
+  if (!/dropOffLatitude=/.test(inner)) return null;         /* 목적지 없는 #pkGrabFab → 제외 */
+  const q = grabTipQ(inner);
+  const lat = Number(q.dropOffLatitude), lng = Number(q.dropOffLongitude);
+  let en = String(q.dropOffAddress || '').trim();
+  if (grabHasHangul(en)) en = '';
+  let disp = String(a.getAttribute('data-to') || '').trim();
+  const trk = a.getAttribute('data-trgrab') || '';
+  const rec = (trk !== 'leg1') ? thPlaceByLL(lat, lng) : null;
+  if (!disp && trk === 'leg1') disp = String(a.getAttribute('data-trgdlbl') || '').trim();
+  if (!disp && rec) disp = String(rec.name || '').trim();
+  if (!disp) disp = String(a.getAttribute('data-trgdlbl') || '').trim();
+  if (!disp && trk) {
+    const al = String(a.getAttribute('aria-label') || '');
+    disp = al.replace(/\s*Grab\s*$/, '').replace(/^출발\s*→\s*/, '').replace(/\s*→\s*도착\s*$/, '').trim();
+  }
+  if (!en) { const g = grabLabel(disp); if (g && !grabHasHangul(g)) en = g; }
+  if (!disp) disp = en;
+  if (!disp && !en) return null;
+  return { disp: disp, en: en, rec: rec };
+}
+function grabTipOnTap(a) {
+  const info = grabTipInfo(a);
+  if (!info) return;
+  const th = thNameLookup(info.disp, info.en, info.rec);
+  let l1 = 'Grab 목적지: ' + info.disp;
+  if (th && info.disp && !grabHasThai(info.disp) && th !== info.disp) l1 += ' = ' + th;
+  let copied = false;
+  try {
+    if (info.en && navigator.clipboard && navigator.clipboard.writeText) {
+      const p = navigator.clipboard.writeText(info.en);
+      copied = true;
+      if (p && p.catch) p.catch(function () {
+        /* 복사 실패는 조용히 — 방금 뜬 토스트의 복사됨 줄만 뺀다 */
+        if (grabTipLast && grabTipLast.l1 === l1) {
+          grabTipLast.l2 = '';
+          const x2 = document.getElementById('grabTip2'); if (x2) { x2.hidden = true; x2.textContent = ''; }
+        }
+      });
+    }
+  } catch (e) { copied = false; }
+  const l2 = copied ? ('영문명 복사됨: ' + info.en) : '';
+  grabTipLast = { l1: l1, l2: l2, at: Date.now() };
+  grabTipShow(l1, l2, 2800);
+}
+document.addEventListener('click', function (e) {
+  const tg = e.target;
+  if (!tg || !tg.closest) return;
+  const a = tg.closest('a[href]');
+  if (!a) return;
+  try { grabTipOnTap(a); } catch (err) {}
+}, true);
+function grabTipReShow() {
+  if (!grabTipLast) return;
+  if (Date.now() - (grabTipLast.at || 0) > 20000) return;
+  grabTipShow(grabTipLast.l1, grabTipLast.l2, 2800);
+}
+window.addEventListener('pageshow', function (e) { if (e.persisted) grabTipReShow(); });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) grabTipReShow(); });
 
 /* ====================================================================
    🚇 v8.27 — 최단 루트·요금 (카드 간 BTS/MRT pill · 📍 지금 내 위치 `최단 루트`)
