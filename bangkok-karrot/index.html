@@ -2656,6 +2656,36 @@ html[data-theme="light"] .tmove.tmove-go .tmv-go:active{background:rgba(224,109,
 .grtip .gt2{font-size:12.5px;font-weight:700;color:#bfe8cc;line-height:1.3;margin-top:3px;overflow-wrap:anywhere}
 .grtip .gt2[hidden]{display:none}
 html[data-theme="light"] .grtip{background:rgba(20,22,26,.96);color:#fff}
+/* ===== v12.40 (2026-12-31) — Grab 미니 확인 바텀 시트(#grabConfirmSheet): 출발 → 도착(표시명·영문·태국어) 눈으로 확인 후 [Grab 열기] ===== */
+.backdrop.bd4{z-index:90}
+.gcsheet{position:fixed;left:0;right:0;bottom:0;z-index:92;background:var(--sheet-bg);border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .22s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow);padding:0 16px calc(14px + var(--sab));box-sizing:border-box;max-height:92vh}
+.gcsheet.on{transform:translateY(0)}
+.gcsheet .shgrab{margin-top:2px}
+.gchead{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 8px}
+.gchead h3{margin:0;min-width:0;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+.gcx{flex:none;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid var(--line2);background:var(--surf);color:var(--text2);font-size:16px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.gcx:active{filter:brightness(1.1)}
+.gcbody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior:contain;padding-bottom:2px}
+.gc-row{display:flex;align-items:flex-start;gap:10px;min-width:0;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line2);background:var(--surf);box-sizing:border-box}
+.gc-row.to{border-color:rgba(0,177,79,.55)}
+html[data-theme="light"] .gc-row.to{border-color:rgba(0,150,66,.42)}
+.gc-pin{flex:none;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);box-sizing:border-box}
+.gc-pin svg{display:block;width:15px;height:15px}
+.gc-pin.to{background:#00B14F;color:#fff}
+.gc-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.gc-lb{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25;color:var(--text2)}
+.gc-main{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--text);word-break:keep-all;overflow-wrap:anywhere}
+.gc-main.gc-en-sm{font-size:14.5px;font-weight:700}
+.gc-main.gc-en-big{font-size:17px;font-weight:800}
+.gc-main.gc-th{font-size:17.5px;font-weight:800;line-height:1.45}
+.gc-sub{display:block;font-size:13.5px;font-weight:700;line-height:1.35;color:var(--text2);overflow-wrap:anywhere}
+.gc-sub.gc-th{color:var(--text)}
+.gc-btns{flex:none;display:flex;align-items:stretch;gap:8px;margin-top:2px;min-width:0}
+.gc-btn{flex:1 1 0;min-width:0;min-height:48px;padding:8px 10px;border-radius:14px;border:1.5px solid var(--line2);background:var(--surf);color:var(--text);font:inherit;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.gc-btn:active{filter:brightness(.96)}
+.gc-btn.copy{flex:0 0 auto;padding:8px 14px}
+.gc-btn.copy.done{background:var(--grab-bg);border-color:var(--grab-line);color:var(--grab-ink)}
+.gc-btn.go{flex:1 1 auto;background:#00B14F;border-color:#00B14F;color:#fff}
 .drev{margin-left:6px;font-size:12.5px;font-weight:600;color:var(--text2);white-space:nowrap}
 </style>
 </head>
@@ -2708,6 +2738,12 @@ html[data-theme="light"] .grtip{background:rgba(20,22,26,.96);color:#fff}
 </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="grtip" id="grabTip" role="status" aria-live="polite"><div class="gt1" id="grabTip1"></div><div class="gt2" id="grabTip2" hidden></div></div>
+<div class="backdrop bd4" id="grabConfirmBd"></div>
+<section class="gcsheet" id="grabConfirmSheet" role="dialog" aria-modal="true" aria-label="Grab 목적지 확인">
+  <div class="shgrab"><i></i></div>
+  <div class="gchead"><h3>Grab 목적지 확인</h3><button type="button" class="gcx" id="grabConfirmX" aria-label="닫기">✕</button></div>
+  <div class="gcbody" id="grabConfirmBody"></div>
+</section>
 <script id="leaflet-1904-js">/* Leaflet 1.9.4 — v12 인라인 (CDN 미의존 · 지도 드래그 보장) */
 /* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -8953,13 +8989,189 @@ function grabTipOnTap(a) {
   grabTipLast = { l1: l1, l2: l2, at: Date.now() };
   grabTipShow(l1, l2, 2800);
 }
+/* ===== v12.40 (2026-12-31) — 앱 안 모든 Grab 링크 → 미니 확인 바텀 시트(#grabConfirmSheet) =====
+   · 대상: href 가 grab.onelink.me 또는 grab:// 인 모든 <a> (상세[Grab]·스와이프·최단 루트 Grab 직행/leg·숙소 귀가·빠른 액션·구글 추가·지도 픽·검색 미리보기·#grabFab·#gmHotel)
+   · 탭 → e.preventDefault() 로 이동을 막고 시트를 띄운다. 출발(검증 이름 또는 현재 위치 (자동 GPS) · raw 좌표/Pin Location 금지) → 도착(표시명 · 영문명 · TH_NAMES 태국어) 확인 → [Grab 열기]
+   · [Grab 열기] = 원본 href 그대로(target=_blank · rel=noopener) + data-grab-bypass="1"(재가로채기 방지) + 영문명 자동 복사 · 바깥 탭 / ✕ 로 닫기 · 기존 2.8초 토스트 대체 */
+var GRABCF = { open: false, info: null, locked: false, cpT: null };
+function grabConfirmSafeLabel(s) {
+  var x = String(s == null ? '' : s).replace(/[\u200B-\u200D\uFEFF]/g, ' ').replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!x) return '';
+  if (/pin\s*location|핀\s*고정/i.test(x)) return '';
+  if (/^-?\d{1,3}(?:\.\d+)?\s*,\s*-?\d{1,3}(?:\.\d+)?$/.test(x)) return '';
+  return x;
+}
+function grabConfirmHrefParts(href) {
+  var h = String(href || '');
+  if (!/grab\.onelink\.me|^grab:\/\//i.test(h)) return null;
+  var inner = h, m = h.match(/[?&]af_dp=([^&]+)/);
+  if (m) { try { inner = decodeURIComponent(m[1]); } catch (e) { return null; } }
+  var q = grabTipQ(inner);
+  var dLat = Number(q.dropOffLatitude), dLng = Number(q.dropOffLongitude);
+  var pLat = Number(q.pickUpLatitude), pLng = Number(q.pickUpLongitude);
+  var hasDest = q.dropOffLatitude != null && q.dropOffLatitude !== '' && q.dropOffLongitude != null && q.dropOffLongitude !== '' && isFinite(dLat) && isFinite(dLng);
+  var hasPick = q.pickUpLatitude != null && q.pickUpLatitude !== '' && q.pickUpLongitude != null && q.pickUpLongitude !== '' && isFinite(pLat) && isFinite(pLng);
+  return { inner: inner, q: q, hasDest: hasDest, hasPick: hasPick, dLL: hasDest ? [dLat, dLng] : null, pLL: hasPick ? [pLat, pLng] : null };
+}
+function grabConfirmDispFromAria(al) {
+  var s = String(al || '').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  var x = '';
+  if (/까지\s*Grab\s*$/i.test(s)) x = s.replace(/까지\s*Grab\s*$/i, '').trim();
+  else if (/Grab\s*$/i.test(s)) x = s.replace(/\s*Grab\s*$/i, '').trim();
+  if (!x) return '';
+  if (/^(도착지|출발|역|Grab)$/i.test(x)) return '';
+  if (/귀가|로\s*바로/.test(x)) return '';   /* '숙소 CJ ELAND 로 바로 Grab 호출' 같은 안내형 라벨 제외 */
+  return x;
+}
+/* 태국어 간판명: 이름 기반(TH_NAMES) 우선 → 좌표로 찾은 rec 는 표시명·영문명이 같은 곳일 때만 pid/key 조회 (반올림 오매칭 방지) */
+function grabConfirmTh(disp, en, rec) {
+  var th = '';
+  try { th = thNameLookup(disp, en, null); } catch (e) { th = ''; }
+  if (th) return th;
+  if (!rec) return '';
+  var rn = String(rec.name || '').trim();
+  if (!rn) return '';
+  var kn = thNormKey(thBaseName(rn)), kd = thNormKey(thBaseName(disp || '')), ke = thNormKey(thBaseName(en || ''));
+  if (kn !== kd && kn !== ke) return '';
+  try { th = thNameLookup('', '', rec); } catch (e) { th = ''; }
+  return th;
+}
+function grabConfirmInfo(a) {
+  if (!a || !a.getAttribute) return null;
+  var href = a.getAttribute('href') || '';
+  var P = grabConfirmHrefParts(href);
+  if (!P) return null;
+  var q = P.q;
+  var out = { href: href, hasDest: P.hasDest, hasPick: P.hasPick, from: '', fromTh: '', toKo: '', toEn: '', toTh: '', rec: null, fromRec: null };
+  /* ---- 출발: pickUp 주소/역명 → 없으면 pickupLabelFor 검증 이름 → 현재 위치 (자동 GPS) → 직접 입력 ---- */
+  var fLab = grabConfirmSafeLabel(q.pickUpAddress || '');
+  if (!fLab && P.hasPick) { try { fLab = grabConfirmSafeLabel(pickupLabelFor(P.pLL)); } catch (e) { fLab = ''; } }
+  if (fLab) out.from = fLab;
+  else if (P.hasPick) out.from = '현재 위치 (자동 GPS)';
+  else out.from = 'Grab 앱에서 직접 입력';
+  if (P.hasPick) { try { out.fromRec = thPlaceByLL(P.pLL[0], P.pLL[1]); } catch (e) {} }
+  var fTh = grabConfirmTh(out.from, '', out.fromRec);
+  if (fTh && (grabHasThai(out.from) || thNormKey(fTh) === thNormKey(out.from))) fTh = '';
+  out.fromTh = fTh;
+  /* ---- 도착 ---- */
+  if (P.hasDest) {
+    var rec = null; try { rec = thPlaceByLL(P.dLL[0], P.dLL[1]); } catch (e) {}
+    out.rec = rec;
+    var en = grabConfirmSafeLabel(String(q.dropOffAddress || '').trim());
+    if (grabHasHangul(en)) en = '';
+    var disp = grabConfirmSafeLabel(String(a.getAttribute('data-to') || ''));
+    if (!disp) disp = grabConfirmDispFromAria(a.getAttribute('aria-label'));
+    if (!disp && HOTEL && hav(P.dLL, HOTEL) * 1000 <= 60) disp = 'CJ ELAND (통로)';   /* 숙소 귀가(#gmHotel 등) */
+    if (!disp && rec) disp = grabConfirmSafeLabel(String(rec.name || ''));
+    if (!en && rec) { var g = grabLabel(rec); if (g && !grabHasHangul(g)) en = grabConfirmSafeLabel(g); }
+    if (!en && disp) { var g2 = grabLabel({ name: disp }); if (g2 && !grabHasHangul(g2)) en = grabConfirmSafeLabel(g2); }
+    if (!en && disp) {   /* v12.35 복사 규칙(공식 영문명) 폴백 — 영문·한글 없는 값은 쓰지 않음 */
+      try { var g3 = copyLabelOf(rec || {}, { name: disp }); if (g3 && !grabHasHangul(g3) && /[A-Za-z]{3,}/.test(g3)) en = grabConfirmSafeLabel(g3); } catch (e) {}
+    }
+    if (!disp) disp = en;
+    out.toKo = disp; out.toEn = en;
+    var th = grabConfirmTh(disp, en, rec);
+    if (th && (grabHasThai(disp) || thNormKey(th) === thNormKey(disp))) th = '';
+    out.toTh = th;
+  }
+  return out;
+}
+function grabConfirmBodyHTML(info) {
+  var h = '';
+  h += '<div class="gc-row from" data-gc="from">' +
+    '<span class="gc-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="12" cy="12" r="5.2"/></svg></span>' +
+    '<div class="gc-tx"><span class="gc-lb">출발</span><b class="gc-main" id="grabConfirmFrom">' + esc(info.from) + '</b>' +
+    (info.fromTh ? '<span class="gc-sub gc-th" id="grabConfirmFromTh" lang="th">' + esc(info.fromTh) + '</span>' : '') +
+    '</div></div>';
+  h += '<div class="gc-row to" data-gc="to">' +
+    '<span class="gc-pin to" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span>' +
+    '<div class="gc-tx"><span class="gc-lb">도착</span>';
+  if (!info.hasDest) {
+    h += '<b class="gc-main" id="grabConfirmToDirect">목적지: Grab 앱에서 직접 입력</b>';
+  } else {
+    var ko = info.toKo || '', en = info.toEn || '', th = info.toTh || '';
+    if (ko && ko !== en) h += '<b class="gc-main" id="grabConfirmToKo">' + esc(ko) + '</b>';
+    if (en) h += '<b class="gc-main ' + (th ? 'gc-en-sm' : 'gc-en-big') + '" id="grabConfirmToEn" lang="en">' + esc(en) + '</b>';
+    if (th) h += '<b class="gc-main gc-th" id="grabConfirmToTh" lang="th">' + esc(th) + '</b>';
+    if (!ko && !en && !th) h += '<b class="gc-main" id="grabConfirmToEn">도착</b>';
+  }
+  h += '</div></div>';
+  h += '<div class="gc-btns">';
+  if (info.toEn) h += '<button type="button" class="gc-btn copy" id="grabConfirmCopy" aria-label="영문명 복사"><span id="grabConfirmCopyTx">영문 복사</span></button>';
+  h += '<a class="gc-btn go" id="grabConfirmGo" href="' + esc(info.href) + '" target="_blank" rel="noopener" data-grab-bypass="1" aria-label="Grab 열기"><span>Grab 열기</span></a>';
+  h += '</div>';
+  return h;
+}
+function grabConfirmOpen(a) {
+  var info = grabConfirmInfo(a);
+  if (!info) return false;
+  var sh = document.getElementById('grabConfirmSheet'), bd = document.getElementById('grabConfirmBd'), body = document.getElementById('grabConfirmBody');
+  if (!sh || !bd || !body) return false;
+  GRABCF.info = info; GRABCF.open = true;
+  body.innerHTML = grabConfirmBodyHTML(info);
+  sh.setAttribute('data-from', info.from || '');
+  sh.setAttribute('data-from-th', info.fromTh || '');
+  sh.setAttribute('data-ko', info.toKo || '');
+  sh.setAttribute('data-en', info.toEn || '');
+  sh.setAttribute('data-th', info.toTh || '');
+  sh.setAttribute('data-has-dest', info.hasDest ? '1' : '0');
+  sh.setAttribute('data-orig-href', info.href);
+  bd.classList.add('on'); sh.classList.add('on');
+  if (!BODY_LOCK.on) { try { lockBodyScroll(); GRABCF.locked = true; } catch (e) { GRABCF.locked = false; } }
+  return true;
+}
+function grabConfirmClose() {
+  var sh = document.getElementById('grabConfirmSheet'), bd = document.getElementById('grabConfirmBd');
+  if (sh) sh.classList.remove('on');
+  if (bd) bd.classList.remove('on');
+  clearTimeout(GRABCF.cpT);
+  GRABCF.open = false; GRABCF.info = null;
+  if (GRABCF.locked) { GRABCF.locked = false; try { unlockBodyScroll(); } catch (e) {} }
+}
+function grabConfirmCopyEn(silent) {
+  var info = GRABCF.info;
+  if (!info || !info.toEn) return false;
+  var txt = info.toEn, ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      var pr = navigator.clipboard.writeText(txt); ok = true;
+      if (pr && pr.catch) pr.catch(function () { try { legacyCopyText(txt); } catch (e) {} });
+    } else ok = legacyCopyText(txt);
+  } catch (e) { try { ok = legacyCopyText(txt); } catch (e2) { ok = false; } }
+  if (!silent) {
+    var b = document.getElementById('grabConfirmCopy'), tx = document.getElementById('grabConfirmCopyTx');
+    if (b && tx) {
+      b.classList.add('done'); tx.textContent = '복사됨 ✓';
+      clearTimeout(GRABCF.cpT);
+      GRABCF.cpT = setTimeout(function () { var b2 = document.getElementById('grabConfirmCopy'), t2 = document.getElementById('grabConfirmCopyTx'); if (b2 && t2) { b2.classList.remove('done'); t2.textContent = '영문 복사'; } }, 1600);
+    }
+  }
+  return ok;
+}
+/* 캡처 단계: Grab 링크 클릭을 가로채 확인 시트를 연다 (data-grab-bypass="1" 은 그대로 통과) */
 document.addEventListener('click', function (e) {
-  const tg = e.target;
+  var tg = e.target;
   if (!tg || !tg.closest) return;
-  const a = tg.closest('a[href]');
+  var a = tg.closest('a[href]');
   if (!a) return;
-  try { grabTipOnTap(a); } catch (err) {}
+  var href = a.getAttribute('href') || '';
+  if (!/grab\.onelink\.me|^grab:\/\//i.test(href)) return;
+  if (a.getAttribute('data-grab-bypass') === '1') return;
+  if (a.id === 'grabFab' && typeof GRABLP !== 'undefined' && (GRABLP.suppress || GRABLP.fired)) return;   /* 길게 누르기(≈400ms) 직후의 억제 클릭은 기존 핸들러에 맡김 */
+  if (!grabConfirmInfo(a)) return;
+  e.preventDefault();
+  e.stopPropagation();
+  try { grabConfirmOpen(a); } catch (err) {}
 }, true);
+document.addEventListener('click', function (e) {
+  var tg = e.target;
+  if (!tg || !tg.closest) return;
+  if (tg.closest('#grabConfirmX') || tg.closest('#grabConfirmBd')) { grabConfirmClose(); return; }
+  if (tg.closest('#grabConfirmCopy')) { e.preventDefault(); grabConfirmCopyEn(false); return; }
+  if (tg.closest('#grabConfirmGo')) { grabConfirmCopyEn(true); grabConfirmClose(); return; }
+}, false);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && GRABCF.open) grabConfirmClose(); });
 function grabTipReShow() {
   if (!grabTipLast) return;
   if (Date.now() - (grabTipLast.at || 0) > 20000) return;
@@ -13062,7 +13274,7 @@ window.KARROT = {
   confMin: confMin, dayFloor: dayFloor, scheduleList: scheduleList, corrScheduleList: corrScheduleList, ovRaw: ovRaw,
   routeNext: routeNext, ROUTE_PICK: ROUTE_PICK, applyOrder: applyOrder, eOrderMin: eOrderMin, scrollTop0: scrollTop0,
   HOODS: HOODS, HOOD_BY: HOOD_BY, buildHoodCourse: buildHoodCourse, curHood: curHood, curHoodSel: curHoodSel, hoodSel: hoodSel, hoodNext: hoodNext,
-  lineCircURL: lineCircURL, lineCircShow: lineCircShow, grabURLFrom: grabURLFrom, grabFabURL: grabFabURL, grabFabSync: grabFabSync, gmapFabURL: gmapFabURL, gmapFabSync: gmapFabSync, gmapOriginFor: gmapOriginFor, nearestNamedOrigin: nearestNamedOrigin, gmapPhotonLabel: gmapPhotonLabel, get GMAP_RG() { return GMAP_RG; }, GMAP_ORIGIN_LANDMARKS: GMAP_ORIGIN_LANDMARKS, grabModeOpen: grabModeOpen, grabModeClose: grabModeClose, grabModeSet: grabModeSet, grabModeBodyHTML: grabModeBodyHTML, get GRAB_MODE() { return GRAB_MODE; }, get HIDDEN() { return HIDDEN; }, listDelPlace: listDelPlace, copyPlaceName: copyPlaceName, gdApply: gdApply, get GD() { return GD; }, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, insMoveBetween: insMoveBetween, insResultsHTML: insResultsHTML, insHereRowHTML: insHereRowHTML, insHayOf: insHayOf, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
+  lineCircURL: lineCircURL, lineCircShow: lineCircShow, grabURLFrom: grabURLFrom, grabFabURL: grabFabURL, grabFabSync: grabFabSync, gmapFabURL: gmapFabURL, gmapFabSync: gmapFabSync, gmapOriginFor: gmapOriginFor, nearestNamedOrigin: nearestNamedOrigin, gmapPhotonLabel: gmapPhotonLabel, get GMAP_RG() { return GMAP_RG; }, GMAP_ORIGIN_LANDMARKS: GMAP_ORIGIN_LANDMARKS, grabModeOpen: grabModeOpen, grabModeClose: grabModeClose, grabModeSet: grabModeSet, grabModeBodyHTML: grabModeBodyHTML, grabConfirmInfo: grabConfirmInfo, grabConfirmOpen: grabConfirmOpen, grabConfirmClose: grabConfirmClose, grabConfirmCopyEn: grabConfirmCopyEn, get GRABCF() { return GRABCF; }, get GRAB_MODE() { return GRAB_MODE; }, get HIDDEN() { return HIDDEN; }, listDelPlace: listDelPlace, copyPlaceName: copyPlaceName, gdApply: gdApply, get GD() { return GD; }, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, insMoveBetween: insMoveBetween, insResultsHTML: insResultsHTML, insHereRowHTML: insHereRowHTML, insHayOf: insHayOf, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
   adgSearch: adgSearch, adgAdd: adgAdd, trSharePlace: trSharePlace, trShareGoogle: trShareGoogle, trShareBuild: trShareBuild, get ADG() { return ADG; }, get ADD() { return ADD; }, renderAddSheet: renderAddSheet, renderDetail: renderDetail, openDetail: openDetail,
   trOpen: trOpen, trPick: trPick, trRoute: trRoute, trStops: trStops, trFareSeg: trFareSeg, trNearest: trNearest, trDirURL: trDirURL, trDefView: trDefView, trZoomAt: trZoomAt, TR_ST: TR_ST, TR_XF: TR_XF, TR_LBL: TR_LBL, get TR() { return TR; }, trSyncAll: trSyncAll, trFootHTML: trFootHTML, trName: trName,
   firstMealInfo: firstMealInfo, BTS_ST: BTS_ST, CHAO_PHR: CHAO_PHR, btsNear: btsNear, btsRiverSide: btsRiverSide, btsURL: btsURL,
