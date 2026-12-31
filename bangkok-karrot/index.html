@@ -2806,6 +2806,31 @@ html[data-theme="light"] .drow .v a.dtel{color:#C94E78}
 /* ===== v12.48 (2026-12-31) — ① 홈 FAB 4→2 ([경로][Grab] 54×54 원형 · gmapFab/nearFab 제거) ② 교통 루트 탭 하단 중복 바 제거 ③ 교통 [주변] 탭 삭제 → 루트|노선도 2탭 균등 ④ 상세 거리 줄 일반 텍스트(↗·a.ddir 제거 · 구글 경로 검색 바 유지) ⑤ 상세 원형 버튼 4칸 고정(전화 없으면 흐린 비활성 [전화]) ===== */
 /* ===== v12.47 (2026-12-31) — 상세 시트 정리: ① 상세 주변 버튼(📍) 제거 ② 그 자리 [🚗 구글 경로 검색 ↗] 로즈 아웃라인 바(자동차 길찾기 1탭 · 거리 줄 detDirU 헬퍼 재사용) ③ 원형 [교통] → [추천 경로] ④ 중복 [📞 문의 전화] 바 버튼 제거(원형 [전화] + 전화 정보 줄만 · 예약 버튼만 남김) ===== */
 .dgoroute .dn-t{letter-spacing:-.02em}
+/* ===== v12.50 (2026-12-31) #78588 — Grab 목적지 확인: 출발/도착 1탭 수정(변경 필 · 컴팩트 선택 패널 · ⇄) + 시트 오픈 시 GPS 자동 재측정 ===== */
+.gc-row.gc-tap{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s}
+.gc-row.gc-tap:active{background:var(--accent-soft);border-color:var(--accent)}
+.gc-row.gc-tap.gc-open{border-color:var(--accent);background:var(--accent-soft)}
+.gc-lb{display:flex;align-items:center;gap:5px}
+.gc-chg{flex:none;display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 6px;border-radius:999px;border:1px solid rgba(224,109,147,.42);background:rgba(224,109,147,.14);color:var(--accent);font-size:10.5px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;box-sizing:border-box}
+html[data-theme="light"] .gc-chg{background:rgba(224,109,147,.10);color:#B84B70}
+.gc-hint{display:block;margin-top:1px;font-size:11.5px;font-weight:700;line-height:1.3;color:var(--text2);word-break:keep-all;overflow-wrap:anywhere}
+.gc-hint.gc-err{color:var(--accent)}
+html[data-theme="light"] .gc-hint.gc-err{color:#B84B70}
+.gcf-swaprow{display:flex;align-items:center;justify-content:center;margin:-3px 0}
+.gc-swap{width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(224,109,147,.5);background:var(--surf);color:#E989AA;font:inherit;font-size:15px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html[data-theme="light"] .gc-swap{color:#C94E78}
+.gc-swap:active{background:var(--accent-soft)}
+.gcf-panel{margin:0;padding:9px 10px}
+.gcf-panel .tdest-search{margin-bottom:6px}
+.gcf-panel .tdest-res{margin-bottom:6px}
+.gcf-panel .torig-chips{margin-bottom:6px}
+.gcf-panel > :last-child{margin-bottom:0}
+.gcf-panel .torig-chip[disabled]{opacity:.6}
+.gcf-textrow{flex-wrap:wrap;row-gap:1px}
+.gcf-textrow .td-n{flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;font-weight:800}
+.gcf-textrow .td-m{margin-left:0;max-width:100%;white-space:normal}
+/* ===== v12.51 (2026-12-31) #78604 — 오늘의 일정 스와이프 [G 교통] 버튼(기존 지도 버튼 자리 · G 아이콘 유지) ===== */
+.sw-act.map span{letter-spacing:-.02em}
 </style>
 </head>
 <body>
@@ -5295,12 +5320,15 @@ function swTrayHTML(d, e) {
   var o = (e && e.o) || {}, p = placeOfEntry(o);
   if (o.corr && !(typeof o.key === 'string' && BY[o.key])) p = null;   /* v12.38 — corrAdds 카드는 좌표 반올림 오매칭(롱로스 등) 대신 자기 값으로 지도·Grab */
   var ll = entryLL(e) || o.ll || null;
-  var mapU = (p && p.map) || o.map || (ll ? ('https://www.google.com/maps/search/?api=1&query=' + ll[0] + ',' + ll[1]) : '');
+  /* v12.51 #78604 — 스와이프 [G 지도] → [G 교통]: 내 위치(신선 GPS 있으면 origin) → 장소 좌표 자동차 길찾기 새 창 */
+  var pid = (p && p.place_id) || o.place_id || '';
+  var trafficU = gmapDirURL((ll && ll.length === 2) ? ll : null, pid);
+  var mapU = trafficU || (p && p.map) || o.map || (ll ? ('https://www.google.com/maps/search/?api=1&query=' + ll[0] + ',' + ll[1]) : '');
   var gObj = p || (ll ? { name: o.name || '', ll: ll, aka: o.aka || '' } : null);
   var grabU = gObj ? grabURLFrom(null, gObj, pickupPoint().label) : '';
   var nm = o.name || '';
   var h = '';
-  if (mapU) h += '<a class="sw-act map" href="' + esc(mapU) + '" target="_blank" rel="noopener" data-swact="map" aria-label="' + esc(nm + ' 구글 지도 열기') + '">' + G_GICON + '<span>지도</span></a>';
+  if (mapU) h += '<a class="sw-act map" href="' + esc(mapU) + '" target="_blank" rel="noopener" data-swact="map"' + (trafficU ? ' data-traffic="1"' : '') + ' aria-label="' + esc(trafficU ? (nm + '까지 자동차 교통 정보 · 구글 지도 길찾기') : (nm + ' 구글 지도 열기')) + '">' + G_GICON + '<span>' + (trafficU ? '교통' : '지도') + '</span></a>';
   if (grabU) h += '<a class="sw-act grab" href="' + esc(grabU) + '" target="_blank" rel="noopener" data-swact="grab" aria-label="' + esc(nm + '까지 Grab') + '">' + SW_GRAB_SVG + '</a>';
   if (!e.fix) h += '<button type="button" class="sw-act del" data-act="swdel" data-swact="del" data-k="' + esc(e.k) + '" data-day="' + d.n + '" aria-label="' + esc(nm + ' 삭제') + '">' + SW_TRASH_SVG + '<span>삭제</span></button>';
   return h ? ('<div class="sw-tray">' + h + '</div>') : '';
@@ -9482,7 +9510,9 @@ function grabTipOnTap(a) {
    · 대상: href 가 grab.onelink.me 또는 grab:// 인 모든 <a> (상세[Grab]·스와이프·최단 루트 Grab 직행/leg·숙소 귀가·빠른 액션·구글 추가·지도 픽·검색 미리보기·#grabFab·#gmHotel)
    · 탭 → e.preventDefault() 로 이동을 막고 시트를 띄운다. 출발(검증 이름 또는 현재 위치 (자동 GPS) · raw 좌표/Pin Location 금지) → 도착(표시명 · 영문명 · TH_NAMES 태국어) 확인 → [Grab 열기]
    · [Grab 열기] = 원본 href 그대로(target=_blank · rel=noopener) + data-grab-bypass="1"(재가로채기 방지) + 영문명 자동 복사 · 바깥 탭 / ✕ 로 닫기 · 기존 2.8초 토스트 대체 */
-var GRABCF = { open: false, info: null, locked: false, cpT: null };
+var GRABCF = { open: false, info: null, locked: false, cpT: null, st: null };
+var GCF_GPS_MAXAGE = 30000;   /* v12.50 — 출발 geo 자동 재측정 기준 30초 */
+var GCF_Q_KEYS = { dropOffLatitude: 1, dropOffLongitude: 1, dropOffAddress: 1, pickUpLatitude: 1, pickUpLongitude: 1, pickUpAddress: 1 };
 function grabConfirmSafeLabel(s) {
   var x = String(s == null ? '' : s).replace(/[\u200B-\u200D\uFEFF]/g, ' ').replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim();
   if (!x) return '';
@@ -9566,16 +9596,198 @@ function grabConfirmInfo(a) {
   }
   return out;
 }
-function grabConfirmBodyHTML(info) {
+/* ===== v12.50 (2026-12-31) #78588 — Grab 목적지 확인: 출발/도착 1탭 수정 + 시트 오픈 시 GPS 자동 재측정 ===== */
+function gcfIsGeoPick(P, q, a) {
+  if (!P) return false;
+  if (!P.hasPick) {
+    if (a && a.id === 'grabFab' && typeof GRAB_MODE !== 'undefined' && GRAB_MODE !== 'blank') return true;
+    if (a && a.closest && a.closest('#grabModeSheet')) return true;
+    return false;
+  }
+  if (GEO && GEO.ll && hav(P.pLL, GEO.ll) * 1000 <= 20) return true;
+  if (!grabConfirmSafeLabel(q.pickUpAddress || '')) return true;   /* 이름 없는 자동 GPS 출발 */
+  return false;
+}
+function gcfEnOf(p, disp) {
+  var en = '';
+  try { en = grabLabel(p || {}) || ''; } catch (e) { en = ''; }
+  if (!en && disp) { var g2 = grabLabel({ name: disp }); if (g2 && !grabHasHangul(g2)) en = g2; }
+  if (!en && disp) { try { var g3 = copyLabelOf(p || {}, { name: disp }); if (g3 && !grabHasHangul(g3) && /[A-Za-z]{3,}/.test(g3)) en = g3; } catch (e) {} }
+  return grabConfirmSafeLabel(en);
+}
+function gcfStateFromInfo(a, info) {
+  var P = grabConfirmHrefParts(info.href) || { q: {} };
+  var q = P.q || {};
+  var baseQ = {};
+  Object.keys(q).forEach(function (k) { if (!GCF_Q_KEYS[k]) baseQ[k] = q[k]; });
+  var isGeo = gcfIsGeoPick(P, q, a);
+  var fromName = info.from || '';
+  var fKind = isGeo ? 'geo' : (P.hasPick ? ((hav(P.pLL, HOTEL) * 1000 <= 20) ? 'hotel' : 'place') : 'none');
+  var toKind = P.hasDest ? ((P.dLL && hav(P.dLL, HOTEL) * 1000 <= 30) ? 'hotel' : 'place') : 'none';
+  return {
+    origHref: info.href,
+    direct: /^grab:\/\//i.test(String(info.href)),
+    baseQ: baseQ,
+    from: { ll: P.pLL ? [P.pLL[0], P.pLL[1]] : null, addr: String(q.pickUpAddress || ''), ko: fromName, en: grabHasHangul(fromName) ? '' : fromName, th: info.fromTh || '', kind: fKind, rec: info.fromRec || null },
+    to: { ll: P.dLL ? [P.dLL[0], P.dLL[1]] : null, addr: String(q.dropOffAddress || ''), ko: info.toKo || '', en: info.toEn || '', th: info.toTh || '', kind: toKind, rec: info.rec || null },
+    panel: '', q: '', res: [], busy: false, msg: '', err: false, tok: 0
+  };
+}
+function gcfFromDisp(st) {
+  var f = (st && st.from) || {};
+  var d = String(f.ko || f.en || '').trim();
+  if (d && f.kind !== 'none') return d;
+  if (f.kind === 'geo') return '현재 위치 (자동 GPS)';
+  return 'Grab 앱에서 직접 입력';
+}
+function gcfHasTo(st) {
+  var t = st && st.to;
+  if (!t) return false;
+  return !!(t.ll || String(t.addr || '').trim() || String(t.ko || '').trim() || String(t.en || '').trim());
+}
+function gcfInfoFromState(st) {
+  var from = gcfFromDisp(st);
+  var fromTh = (st.from && st.from.th) || '';
+  if (fromTh && (grabHasThai(from) || thNormKey(fromTh) === thNormKey(from))) fromTh = '';
+  var to = st.to || {};
+  return { href: gcfBuildHref(st), hasDest: gcfHasTo(st), hasPick: !!(st.from && st.from.ll),
+    from: from, fromTh: fromTh, toKo: to.ko || '', toEn: to.en || '', toTh: to.th || '', rec: to.rec || null, fromRec: (st.from && st.from.rec) || null };
+}
+function gcfBuildHref(st) {
+  var parts = [], f = st.from || {}, t = st.to || {};
+  if (t.ll) parts.push('dropOffLatitude=' + t.ll[0], 'dropOffLongitude=' + t.ll[1]);
+  if (t.addr) parts.push('dropOffAddress=' + encodeURIComponent(t.addr));
+  if (f.ll) parts.push('pickUpLatitude=' + f.ll[0], 'pickUpLongitude=' + f.ll[1]);
+  if (f.addr) parts.push('pickUpAddress=' + encodeURIComponent(f.addr));
+  Object.keys(st.baseQ || {}).forEach(function (k) { parts.push(k + '=' + encodeURIComponent(st.baseQ[k])); });
+  var inner = 'grab://open?' + parts.join('&');
+  if (st.direct) return inner;
+  var pre = String(st.origHref || '').split('af_dp=')[0];
+  if (!/^https?:\/\//i.test(pre)) pre = 'https://grab.onelink.me/2695613898?';
+  return pre + 'af_dp=' + encodeURIComponent(inner);
+}
+function gcfSetAttrs(info) {
+  var sh = document.getElementById('grabConfirmSheet');
+  if (!sh) return;
+  sh.setAttribute('data-from', info.from || '');
+  sh.setAttribute('data-from-th', info.fromTh || '');
+  sh.setAttribute('data-ko', info.toKo || '');
+  sh.setAttribute('data-en', info.toEn || '');
+  sh.setAttribute('data-th', info.toTh || '');
+  sh.setAttribute('data-has-dest', info.hasDest ? '1' : '0');
+}
+function gcfRender() {
+  var st = GRABCF.st; if (!st) return;
+  var info = gcfInfoFromState(st);
+  GRABCF.info = info;
+  var body = document.getElementById('grabConfirmBody'); if (!body) return;
+  var sc = body.scrollTop || 0;
+  body.innerHTML = grabConfirmBodyHTML(info, st);
+  gcfSetAttrs(info);
+  try { body.scrollTop = sc; } catch (e) {}
+}
+function gcfSearchAll(q) {
+  var out = [];
+  var s = String(q || '').replace(/^\s+|\s+$/g, '').toLowerCase();
+  if (!s) return out;
+  var sq = s.replace(/\s+/g, '');
+  var i, hits = [], stn = [];
+  for (i = 0; i < PL.length; i++) {
+    var p = PL[i]; if (!p || !p.ll) continue;
+    var hay = [p.name, p.short, p.aka, p.area, p.tl, p.en].filter(Boolean).join(' ').toLowerCase();
+    if (hay.indexOf(s) < 0 && hay.replace(/\s+/g, '').indexOf(sq) < 0) continue;
+    hits.push({ p: p, pre: (String(p.name || '').toLowerCase().indexOf(s) === 0 || hay.indexOf(s) === 0) ? 0 : 1 });
+  }
+  hits.sort(function (a, b) { return (a.pre - b.pre) || String(a.p.name || '').localeCompare(String(b.p.name || '')); });
+  if (typeof TR_ST !== 'undefined' && TR_ST) {
+    for (i = 0; i < TR_ST.length; i++) {
+      var stn0 = TR_ST[i]; if (!stn0) continue;
+      var sys = ['BTS', 'BTS', 'MRT', 'ARL'][stn0[1]] || 'BTS';
+      var hay2 = (sys + ' ' + stn0[3] + ' ' + stn0[4] + ' ' + stn0[0]).toLowerCase();
+      if (hay2.indexOf(s) < 0 && hay2.replace(/\s+/g, '').indexOf(sq) < 0) continue;
+      stn.push({ i: i, pre: hay2.indexOf(s) === 0 ? 0 : 1 });
+    }
+  }
+  stn.sort(function (a, b) { return a.pre - b.pre; });
+  /* 역 → 랜드마크 → 저장 장소 순 (역·큰 건물이 먼저 보이게) */
+  stn.slice(0, 8).forEach(function (x) { out.push({ kind: 'station', i: x.i }); });
+  var lmc = 0;
+  for (i = 0; i < GMAP_ORIGIN_LANDMARKS.length && lmc < 6; i++) {
+    var lm = GMAP_ORIGIN_LANDMARKS[i];
+    if (String(lm.n || '').toLowerCase().indexOf(s) >= 0) { out.push({ kind: 'landmark', i: i }); lmc++; }
+  }
+  hits.slice(0, 20).forEach(function (x) { out.push({ kind: 'place', key: x.p.key }); });
+  return out;
+}
+function gcfResHTML(st) {
+  var which = st.panel === 'to' ? 'to' : 'from';
+  var q = String(st.q || '').replace(/^\s+|\s+$/g, '');
+  st.res = gcfSearchAll(q);
+  if (!q) return '';
   var h = '';
-  h += '<div class="gc-row from" data-gc="from">' +
+  st.res.forEach(function (r, idx) {
+    var nm = '', meta = '';
+    if (r.kind === 'place') { var p = BY[r.key]; if (!p) return; nm = entryName({ name: p.name }); meta = [p.area, p.tl].filter(Boolean).join(' · '); }
+    else if (r.kind === 'station') { var st0 = TR_ST[r.i]; if (!st0) return; var sys = ['BTS', 'BTS', 'MRT', 'ARL'][st0[1]] || 'BTS'; nm = sys + ' ' + (st0[4] || st0[3]); meta = '역 · ' + st0[3]; }
+    else if (r.kind === 'landmark') { var lm = GMAP_ORIGIN_LANDMARKS[r.i]; if (!lm) return; nm = lm.n; meta = '랜드마크'; }
+    h += '<button type="button" class="tdest-row" data-act="gcfpick" data-i="' + idx + '" aria-label="' + esc((which === 'to' ? '도착지' : '출발지') + '로 선택 · ' + nm) + '"><span class="td-n">' + esc(nm) + '</span>' + (meta ? '<span class="td-m">' + esc(meta) + '</span>' : '') + '</button>';
+  });
+  if (!st.res.length) h += '<div class="tdest-empty">검색 결과 없음</div>';
+  h += '<button type="button" class="tdest-row gcf-textrow" data-act="gcftext" aria-label="' + esc('입력한 이름 그대로 ' + (which === 'to' ? '도착지' : '출발지') + '로 사용 · 좌표 없이 이름만') + '"><span class="td-n">“' + esc(q) + '” 이 이름으로 ' + (which === 'to' ? '도착' : '출발') + '</span><span class="td-m">좌표 없이 이름만</span></button>';
+  return h;
+}
+function gcfChipsHTML(st, which) {
+  var d = DAYBY[UI.day] || DAYBY[1];
+  var pk = todayPicks(d);
+  var cur = which === 'from' ? st.from : st.to;
+  function on(ll) { return !!(cur && cur.ll && ll && hav(cur.ll, ll) < 0.03); }
+  var hotelOn = !!(cur && cur.kind === 'hotel') || on(HOTEL);
+  var hotelChip = '<button type="button" class="torig-chip hotel' + (hotelOn ? ' on' : '') + '" data-act="gcfhotel" aria-pressed="' + hotelOn + '">🏨 숙소 (CJ ELAND)</button>';
+  var dayChips = '';
+  var seen = {};
+  (pk.list || []).forEach(function (x) {
+    var e = x.e; if (!e || !e.o) return;
+    var ll = entryLL(e); if (!ll) return;
+    var nm = entryName(e.o); if (!nm || /숙소|체크인|체크아웃/.test(nm)) return;
+    if (seen[e.k]) return; seen[e.k] = 1;
+    dayChips += '<button type="button" class="torig-chip' + (on(ll) ? ' on' : '') + '" data-act="gcfchip" data-k="' + esc(e.k) + '" aria-pressed="' + on(ll) + '">' + esc(rtShortName(nm)) + '</button>';
+  });
+  var h = '<div class="torig-chips">';
+  if (which === 'from') {
+    var geoOn = st.from.kind === 'geo';
+    h += '<button type="button" class="torig-chip geo' + (geoOn ? ' on' : '') + '" data-act="gcfgeo" aria-pressed="' + geoOn + '"' + (st.busy ? ' disabled' : '') + '>📍 ' + (st.busy ? '위치 확인 중…' : '현재 위치 (다시 잡기)') + '</button>';
+    h += hotelChip + dayChips;
+  } else {
+    h += dayChips + hotelChip;
+  }
+  h += '</div>';
+  return h;
+}
+function gcfPanelHTML(st, which) {
+  var isTo = which === 'to';
+  var srch = '<div class="tdest-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>' +
+    '<input id="gcfQ" type="search" value="' + esc(st.q || '') + '" placeholder="' + (isTo ? '도착지' : '출발지') + ' 검색 · 장소·역·랜드마크" autocomplete="off" enterkeyhint="search" aria-label="' + (isTo ? '도착지' : '출발지') + ' 검색 · 저장 장소·역·랜드마크"></div>' +
+    '<div class="tdest-res" id="gcfRes">' + gcfResHTML(st) + '</div>';
+  var chips = gcfChipsHTML(st, which);
+  return '<div class="torig-panel gcf-panel" id="gcfPanel">' + (isTo ? (srch + chips) : (chips + srch)) + '</div>';
+}
+function grabConfirmBodyHTML(info, st) {
+  st = st || GRABCF.st || { panel: '', q: '', res: [], from: {}, to: {}, busy: false, msg: '' };
+  var fOpen = st.panel === 'from', tOpen = st.panel === 'to';
+  var h = '';
+  h += '<div class="gc-row from gc-tap' + (fOpen ? ' gc-open' : '') + '" data-act="gcfrow" data-gcf="from" role="button" tabindex="0" aria-expanded="' + fOpen + '" aria-label="' + esc('출발지 변경 · 현재 출발 ' + (info.from || '')) + '">' +
     '<span class="gc-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="12" cy="12" r="5.2"/></svg></span>' +
-    '<div class="gc-tx"><span class="gc-lb">출발</span><b class="gc-main" id="grabConfirmFrom">' + esc(info.from) + '</b>' +
-    (info.fromTh ? '<span class="gc-sub gc-th" id="grabConfirmFromTh" lang="th">' + esc(info.fromTh) + '</span>' : '') +
-    '</div></div>';
-  h += '<div class="gc-row to" data-gc="to">' +
+    '<div class="gc-tx"><span class="gc-lb">출발<span class="gc-chg">변경</span></span><b class="gc-main" id="grabConfirmFrom">' + esc(info.from) + '</b>' +
+    (info.fromTh ? '<span class="gc-sub gc-th" id="grabConfirmFromTh" lang="th">' + esc(info.fromTh) + '</span>' : '');
+  if (st.busy) h += '<span class="gc-hint" id="grabConfirmFromHint" role="status">위치 확인 중…</span>';
+  else if (st.msg) h += '<span class="gc-hint gc-err" id="grabConfirmFromHint" role="status">' + esc(st.msg) + '</span>';
+  else if (st.from && st.from.kind === 'text') h += '<span class="gc-hint" id="grabConfirmFromNote">이 이름만 입력됨 · 좌표 없음 (Grab 앱에서 확인)</span>';
+  h += '</div></div>';
+  if (fOpen) h += gcfPanelHTML(st, 'from');
+  if (gcfHasTo(st)) h += '<div class="gcf-swaprow"><button type="button" class="gc-swap" data-act="gcfswap" aria-label="출발·도착 바꾸기">⇄</button></div>';
+  h += '<div class="gc-row to gc-tap' + (tOpen ? ' gc-open' : '') + '" data-act="gcfrow" data-gcf="to" role="button" tabindex="0" aria-expanded="' + tOpen + '" aria-label="' + esc('도착지 변경 · 현재 도착 ' + (info.toKo || info.toEn || '미정')) + '">' +
     '<span class="gc-pin to" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span>' +
-    '<div class="gc-tx"><span class="gc-lb">도착</span>';
+    '<div class="gc-tx"><span class="gc-lb">도착<span class="gc-chg">변경</span></span>';
   if (!info.hasDest) {
     h += '<b class="gc-main" id="grabConfirmToDirect">목적지: Grab 앱에서 직접 입력</b>';
   } else {
@@ -9584,30 +9796,171 @@ function grabConfirmBodyHTML(info) {
     if (en) h += '<b class="gc-main ' + (th ? 'gc-en-sm' : 'gc-en-big') + '" id="grabConfirmToEn" lang="en">' + esc(en) + '</b>';
     if (th) h += '<b class="gc-main gc-th" id="grabConfirmToTh" lang="th">' + esc(th) + '</b>';
     if (!ko && !en && !th) h += '<b class="gc-main" id="grabConfirmToEn">도착</b>';
+    if (st.to && st.to.kind === 'text') h += '<span class="gc-hint" id="grabConfirmToNote">이 이름만 입력됨 · 좌표 없음 (Grab 앱에서 이 이름으로 검색)</span>';
   }
   h += '</div></div>';
+  if (tOpen) h += gcfPanelHTML(st, 'to');
   h += '<div class="gc-btns">';
   if (info.toEn) h += '<button type="button" class="gc-btn copy" id="grabConfirmCopy" aria-label="영문명 복사"><span id="grabConfirmCopyTx">영문 복사</span></button>';
   h += '<a class="gc-btn go" id="grabConfirmGo" href="' + esc(info.href) + '" target="_blank" rel="noopener" data-grab-bypass="1" aria-label="Grab 열기"><span>Grab 열기</span></a>';
   h += '</div>';
   return h;
 }
+function gcfRowToggle(which) {
+  var st = GRABCF.st; if (!st) return;
+  var w = which === 'to' ? 'to' : 'from';
+  st.panel = (st.panel === w) ? '' : w;
+  st.q = ''; st.res = [];
+  if (st.panel) { st.msg = ''; st.err = false; }
+  gcfRender();
+  if (st.panel) { var p = document.getElementById('gcfPanel'); if (p && p.scrollIntoView) { try { p.scrollIntoView({ block: 'nearest' }); } catch (e) {} } }
+}
+function gcfGeoAge() { return (GEO && GEO.at) ? Math.max(0, Date.now() - Number(GEO.at)) : Infinity; }
+function gcfGeoRefresh() {
+  var st = GRABCF.st; if (!st) return;
+  if (st.busy) return;
+  var tok = ++st.tok;
+  st.busy = true; st.msg = ''; st.err = false;
+  gcfRender();
+  trFreshGeoLl(function (ok, ll) {
+    if (!GRABCF.st || GRABCF.st !== st || tok !== st.tok) return;   /* 사용자가 직접 고른 뒤 늦게 온 GPS 콜백 무시 */
+    st.busy = false;
+    if (!ok || !ll) {
+      st.msg = st.from.ll ? '위치를 못 잡았어요 · 기존 출발지 유지' : '위치를 못 잡았어요 · 출발지를 직접 골라 주세요';
+      st.err = true;
+      gcfRender();
+      return;
+    }
+    try { GEO_WATCH.last = Date.now(); } catch (e) {}
+    GEO = { ll: [Number(ll[0]), Number(ll[1])], at: Date.now(), src: 'gps' };
+    try { localStorage.setItem(GEO_KEY, JSON.stringify(GEO)); } catch (e) {}
+    try { grabFabSync(); } catch (e) {}
+    try { GEO_WATCH.pending = true; } catch (e) {}
+    var lab = ''; try { lab = pickupLabelFor(GEO.ll) || ''; } catch (e) { lab = ''; }
+    if (lab && grabHasHangul(lab)) lab = '';
+    st.from = { ll: [GEO.ll[0], GEO.ll[1]], addr: lab, ko: lab || '현재 위치 (자동 GPS)', en: lab, th: '', kind: 'geo', rec: null };
+    try { var rf = thPlaceByLL(GEO.ll[0], GEO.ll[1]); if (rf) st.from.rec = rf; } catch (e) {}
+    if (lab) { try { st.from.th = grabConfirmTh(lab, lab, st.from.rec) || ''; } catch (e) {} }
+    if (st.panel === 'from') st.panel = '';
+    st.msg = lab ? '' : '위치 이름을 못 찾아 좌표만 반영했어요'; st.err = false;
+    gcfRender();
+  });
+}
+function gcfGeoLabelSync() {
+  if (!GRABCF.open || !GRABCF.st) return;
+  var st = GRABCF.st;
+  if (st.from.kind !== 'geo' || !st.from.ll || st.busy) return;
+  var lab = ''; try { lab = pickupLabelFor(st.from.ll) || ''; } catch (e) { lab = ''; }
+  if (!lab || grabHasHangul(lab)) return;
+  if (st.from.ko === lab && st.from.addr === lab) return;
+  st.from.addr = lab; st.from.ko = lab; st.from.en = lab; st.msg = '';
+  st.from.th = ''; try { var r = thPlaceByLL(st.from.ll[0], st.from.ll[1]); if (r) st.from.rec = r; st.from.th = grabConfirmTh(lab, lab, st.from.rec) || ''; } catch (e) {}
+  gcfRender();
+}
+function gcfSetFromPlace(p, disp) {
+  var st = GRABCF.st; if (!st || !p || !p.ll) return;
+  st.tok++;   /* 진행 중인 GPS 콜백이 사용자가 고른 출발지를 덮어쓰지 않게 무효화 */
+  var name = grabConfirmSafeLabel(disp || entryName({ name: p.name }));
+  var en = gcfEnOf(p, name);
+  var th = ''; try { th = grabConfirmTh(name, en, p); } catch (e) {}
+  if (th && (grabHasThai(name) || thNormKey(th) === thNormKey(name))) th = '';
+  st.from = { ll: [Number(p.ll[0]), Number(p.ll[1])], addr: (en && !grabHasHangul(en)) ? en : '', ko: name, en: en, th: th, kind: 'place', rec: null };
+  st.panel = ''; st.q = ''; st.res = []; st.busy = false; st.msg = ''; st.err = false;
+  gcfRender();
+}
+function gcfSetToPlace(p, disp) {
+  var st = GRABCF.st; if (!st || !p || !p.ll) return;
+  var name = grabConfirmSafeLabel(disp || entryName({ name: p.name }));
+  var en = gcfEnOf(p, name);
+  var th = ''; try { th = grabConfirmTh(name, en, p); } catch (e) {}
+  if (th && (grabHasThai(name) || thNormKey(th) === thNormKey(name))) th = '';
+  st.to = { ll: [Number(p.ll[0]), Number(p.ll[1])], addr: en, ko: name, en: en, th: th, kind: 'place', rec: null };
+  st.panel = ''; st.q = ''; st.res = [];
+  gcfRender();
+}
+function gcfSetFromHotel() {
+  var st = GRABCF.st; if (!st) return;
+  st.tok++;
+  st.from = { ll: [HOTEL[0], HOTEL[1]], addr: 'CJ ELAND, Sukhumvit 36', ko: '숙소 (CJ ELAND)', en: 'CJ ELAND, Sukhumvit 36', th: '', kind: 'hotel', rec: null };
+  st.panel = ''; st.q = ''; st.res = []; st.busy = false; st.msg = ''; st.err = false;
+  gcfRender();
+}
+function gcfSetToHotel() {
+  var st = GRABCF.st; if (!st) return;
+  st.to = { ll: [HOTEL[0], HOTEL[1]], addr: 'CJ ELAND, Sukhumvit 36', ko: 'CJ ELAND (통로)', en: 'CJ ELAND, Sukhumvit 36', th: '', kind: 'hotel', rec: null };
+  st.panel = ''; st.q = ''; st.res = [];
+  gcfRender();
+}
+function gcfHotelPick() { var st = GRABCF.st; if (!st) return; if (st.panel === 'to') gcfSetToHotel(); else gcfSetFromHotel(); }
+function gcfPick(i) {
+  var st = GRABCF.st; if (!st) return;
+  var r = (st.res || [])[Number(i)]; if (!r) return;
+  var which = st.panel === 'to' ? 'to' : 'from';
+  var p = null, disp = '';
+  if (r.kind === 'place') { p = BY[r.key]; }
+  else if (r.kind === 'station') {
+    var s0 = TR_ST[r.i]; if (!s0) return;
+    var sys = ['BTS', 'BTS', 'MRT', 'ARL'][s0[1]] || 'BTS';
+    p = { name: sys + ' ' + s0[3], ll: [s0[5], s0[6]], place_id: s0[7] || '' };
+    disp = sys + ' ' + (s0[4] || s0[3]);
+  } else if (r.kind === 'landmark') {
+    var lm = GMAP_ORIGIN_LANDMARKS[r.i]; if (!lm) return;
+    p = { name: lm.n, ll: lm.ll };
+    disp = lm.n;
+  }
+  if (!p) return;
+  if (which === 'to') gcfSetToPlace(p, disp); else gcfSetFromPlace(p, disp);
+}
+function gcfChipPick(key) {
+  var st = GRABCF.st; if (!st || !key) return;
+  var d = DAYBY[UI.day] || DAYBY[1];
+  var e = null;
+  entriesOf(d).forEach(function (x) { if (x.k === key) e = x; });
+  if (!e) return;
+  var ll = entryLL(e); if (!ll) return;
+  var o = e.o || {}, disp = entryName(o);
+  var p = placeOfEntry(o);
+  var pk = p || { name: o.name || disp, ll: ll, place_id: o.place_id || '', aka: o.aka || '', map: o.map || '' };
+  if (!pk.ll) pk.ll = ll;
+  if (st.panel === 'to') gcfSetToPlace(pk, disp); else gcfSetFromPlace(pk, disp);
+}
+function gcfSetText(which) {
+  var st = GRABCF.st; if (!st) return;
+  var q = grabConfirmSafeLabel(st.q || ''); if (!q) return;
+  if (which === 'to') {
+    st.to = { ll: null, addr: q, ko: q, en: grabHasHangul(q) ? '' : q, th: '', kind: 'text', rec: null };
+  } else {
+    st.tok++;
+    st.from = { ll: null, addr: q, ko: q, en: grabHasHangul(q) ? '' : q, th: '', kind: 'text', rec: null };
+    st.busy = false;
+  }
+  st.panel = ''; st.q = ''; st.res = []; st.msg = ''; st.err = false;
+  gcfRender();
+}
+function gcfSwap() {
+  var st = GRABCF.st; if (!st || !gcfHasTo(st)) return;
+  st.tok++;
+  var f = st.from || {}, t = st.to || {};
+  function kdep(k) { return (k === 'hotel' || k === 'text') ? k : 'place'; }
+  st.from = { ll: t.ll || null, addr: t.addr || '', ko: t.ko || t.en || '', en: t.en || '', th: t.th || '', kind: kdep(t.kind), rec: t.rec || null };
+  st.to = { ll: f.ll || null, addr: f.addr || '', ko: f.ko || f.en || '', en: f.en || '', th: f.th || '', kind: kdep(f.kind), rec: f.rec || null };
+  st.panel = ''; st.q = ''; st.res = []; st.busy = false; st.msg = ''; st.err = false;
+  gcfRender();
+}
 function grabConfirmOpen(a) {
   var info = grabConfirmInfo(a);
   if (!info) return false;
   var sh = document.getElementById('grabConfirmSheet'), bd = document.getElementById('grabConfirmBd'), body = document.getElementById('grabConfirmBody');
   if (!sh || !bd || !body) return false;
-  GRABCF.info = info; GRABCF.open = true;
-  body.innerHTML = grabConfirmBodyHTML(info);
-  sh.setAttribute('data-from', info.from || '');
-  sh.setAttribute('data-from-th', info.fromTh || '');
-  sh.setAttribute('data-ko', info.toKo || '');
-  sh.setAttribute('data-en', info.toEn || '');
-  sh.setAttribute('data-th', info.toTh || '');
-  sh.setAttribute('data-has-dest', info.hasDest ? '1' : '0');
+  var st = gcfStateFromInfo(a, info);
+  GRABCF.st = st; GRABCF.info = info; GRABCF.open = true;
+  body.innerHTML = grabConfirmBodyHTML(info, st);
+  gcfSetAttrs(info);
   sh.setAttribute('data-orig-href', info.href);
   bd.classList.add('on'); sh.classList.add('on');
   if (!BODY_LOCK.on) { try { lockBodyScroll(); GRABCF.locked = true; } catch (e) { GRABCF.locked = false; } }
+  /* v12.50 — 출발이 geo(내 위치)이고 마지막 GPS가 없거나 30초 이상 지났으면 시트 오픈 즉시 신선 재측정 */
+  if (st.from.kind === 'geo' && (!GEO || !GEO.ll || gcfGeoAge() > GCF_GPS_MAXAGE)) { try { gcfGeoRefresh(); } catch (e) {} }
   return true;
 }
 function grabConfirmClose() {
@@ -9615,7 +9968,8 @@ function grabConfirmClose() {
   if (sh) sh.classList.remove('on');
   if (bd) bd.classList.remove('on');
   clearTimeout(GRABCF.cpT);
-  GRABCF.open = false; GRABCF.info = null;
+  if (GRABCF.st) GRABCF.st.tok++;   /* 대기 중 GPS 콜백 무시 */
+  GRABCF.open = false; GRABCF.info = null; GRABCF.st = null;
   if (GRABCF.locked) { GRABCF.locked = false; try { unlockBodyScroll(); } catch (e) {} }
 }
 function grabConfirmCopyEn(silent) {
@@ -9826,6 +10180,7 @@ function gmapOrigLookup(ll) {
       GMAP_RG_BAD = { ll: pt, at: Date.now() };
     }
     try { gmapOriginSync(); } catch (e) {}
+    try { gcfGeoLabelSync(); } catch (e) {}   /* v12.50 — 열린 Grab 확인 시트 geo 출발 이름 갱신 */
   }
   try {
     if (typeof AbortController === 'function') { ctl = new AbortController(); tid = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 7000); }
@@ -13008,6 +13363,14 @@ document.addEventListener('click', function (ev) {
   if (act === 'rtoptapply') { rtOptApply(); return; }
   if (act === 'trgo') { ev.stopPropagation(); trGoFromRow(day, el.getAttribute('data-prev') || '', k); return; }
   if (act === 'trctxswap') { trCtxSwap(); return; }
+  /* v12.50 — Grab 목적지 확인: 출발/도착 1탭 수정 패널 */
+  if (act === 'gcfrow') { ev.stopPropagation(); gcfRowToggle(el.getAttribute('data-gcf') === 'to' ? 'to' : 'from'); return; }
+  if (act === 'gcfgeo') { ev.stopPropagation(); gcfGeoRefresh(); return; }
+  if (act === 'gcfhotel') { ev.stopPropagation(); gcfHotelPick(); return; }
+  if (act === 'gcfchip') { ev.stopPropagation(); gcfChipPick(k); return; }
+  if (act === 'gcfpick') { ev.stopPropagation(); gcfPick(el.getAttribute('data-i')); return; }
+  if (act === 'gcftext') { ev.stopPropagation(); gcfSetText(GRABCF.st && GRABCF.st.panel === 'to' ? 'to' : 'from'); return; }
+  if (act === 'gcfswap') { ev.stopPropagation(); gcfSwap(); return; }
   /* v12.25 #71319/#71310/#71356/#71378 — 도착지 1탭 변경 · 🚇 FAB · 상세 시트 최단 루트 배너 · 공유 */
   if (act === 'trdest') { ev.stopPropagation(); trDestToggle(); return; }
   if (act === 'trdestpick') { ev.stopPropagation(); trDestPlace(k); return; }
@@ -13097,11 +13460,19 @@ document.addEventListener('click', function (ev) {
   if (act === 'trfit') { TR.v = trDefView(); trApply(); return; }
   if (act === 'schedrow') {
     var se = entryByKey(day, k);
+    /* v12.51 #78604 — 오늘의 일정 카드 본문 탭 = 구글 지도 장소 정보 바로 새 창 (검색·카페 탭 카드는 기존 상세 시트 유지) */
+    if (el.closest && el.closest('.todaylist')) {
+      var tu = todayMapURL(se);
+      if (tu) { openNewTab(tu); return; }
+    }
     if (se && se.kind === 'corr' && se.corrId) { if (openCorrDetail(se.corrId)) return; }   /* v12.38 — corrAdds 명시값 상세 시트(좌표 반올림 오매칭 방지) */
     var p = se ? placeOfEntry(se.o) : null;
     if (p) openDetail(p.key); return;
   }
-  if (act === 'fixrow') { return; }
+  if (act === 'fixrow') {
+    if (el.closest && el.closest('.todaylist')) { var fse = entryByKey(day, k); var fu = todayMapURL(fse); if (fu) openNewTab(fu); }
+    return;
+  }
   if (act === 'movesheet') { ev.stopPropagation(); openMoveSheet(day, k); return; }
   if (act === 'up') { ev.stopPropagation(); stepEntry(day, k, -1); renderView(); return; }
   if (act === 'down') { ev.stopPropagation(); stepEntry(day, k, 1); renderView(); return; }
@@ -13580,6 +13951,49 @@ document.addEventListener('scroll', function (ev) {
   if (b) b.textContent = n + '/' + tot;
 }, true);
 
+/* ===== v12.51 (2026-12-31) #78604 — 오늘의 일정 원클릭: 카드 본문 탭 = 구글 지도 장소 정보 · 스와이프 [G 교통] = 내 위치 기준 자동차 길찾기 ===== */
+function gmapCurOriginLL() {
+  try { var l = fabGpsLL(); if (l && l.length === 2 && isFinite(l[0]) && isFinite(l[1])) return [Number(l[0]), Number(l[1])]; } catch (e) {}
+  return null;
+}
+function gmapDirURL(toLL, placeId, fromLL) {
+  if (!toLL || toLL.length !== 2 || !isFinite(toLL[0]) || !isFinite(toLL[1]) || (Number(toLL[0]) === 0 && Number(toLL[1]) === 0)) return '';
+  var o = (fromLL === undefined) ? gmapCurOriginLL() : fromLL;
+  return 'https://www.google.com/maps/dir/?api=1' + (o ? ('&origin=' + Number(o[0]).toFixed(6) + ',' + Number(o[1]).toFixed(6)) : '') +
+    '&destination=' + Number(toLL[0]).toFixed(6) + ',' + Number(toLL[1]).toFixed(6) + '&travelmode=driving' +
+    ((placeId && /^ChIJ[A-Za-z0-9_-]{10,}$/.test(String(placeId))) ? ('&destination_place_id=' + encodeURIComponent(placeId)) : '');
+}
+function openNewTab(u) {
+  /* v12.51 — iOS PWA 안전 링크: 보이지 않는 <a target="_blank" rel="noopener noreferrer"> 탭 (팝업 차단 영향 최소) */
+  if (!u) return false;
+  var a = null;
+  try {
+    a = document.createElement('a');
+    a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.style.position = 'fixed'; a.style.left = '-9999px'; a.style.top = '0'; a.style.width = '1px'; a.style.height = '1px';
+    a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1;
+    document.body.appendChild(a);
+    a.click();
+  } catch (e) { try { window.open(u, '_blank', 'noopener'); } catch (e2) {} }
+  if (a) { try { setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 1200); } catch (e3) {} }
+  return true;
+}
+function todayMapURL(e) {
+  if (!e) return '';
+  var o = e.o || {};
+  var p = placeOfEntry(o);
+  if (!p && e.kind === 'corr' && e.corrId) { try { p = corrDetailPlace(e.corrId) || null; } catch (er) {} }
+  var map = (p && typeof p.map === 'string' && /^https?:\/\//i.test(p.map)) ? p.map : ((typeof o.map === 'string' && /^https?:\/\//i.test(o.map)) ? o.map : '');
+  if (map) return map;
+  var pid = (p && p.place_id) || o.place_id || '';
+  var validPid = /^ChIJ[A-Za-z0-9_-]{10,}$/.test(String(pid));
+  var nm = String((p && p.name) || o.name || '').trim();
+  var ll = entryLL(e) || o.ll || (p && p.ll) || null;
+  if ((p || validPid) && nm) return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(nm) + (validPid ? '&query_place_id=' + encodeURIComponent(pid) : '');
+  if (ll && ll.length === 2 && isFinite(ll[0]) && isFinite(ll[1])) return 'https://www.google.com/maps/search/?api=1&query=' + Number(ll[0]).toFixed(6) + ',' + Number(ll[1]).toFixed(6);
+  if (nm) return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(nm);
+  return '';
+}
 function entryByKey(day, k) {
   var d = DAYBY[Number(day)]; if (!d) return null;
   var list = entriesOf(d), res = null;
@@ -13926,11 +14340,28 @@ document.addEventListener('input', function (ev) {
   var res = document.getElementById('trDestRes');
   if (res) res.innerHTML = trDestResHTML(TRGD.q);
 });
+/* v12.50 — Grab 목적지 확인 출발/도착 검색창 실시간 필터 (장소 + 내장 역 + 랜드마크) */
+document.addEventListener('input', function (ev) {
+  var t = ev.target;
+  if (!t || t.id !== 'gcfQ') return;
+  var st = GRABCF.st; if (!st) return;
+  st.q = t.value || '';
+  var res = document.getElementById('gcfRes');
+  if (res) res.innerHTML = gcfResHTML(st);
+});
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Enter' && e.target && e.target.id === 'trDestQ') {
     e.preventDefault();
     var f0 = document.querySelector('#trDestRes .tdest-row');
     if (f0) trDestPlace(f0.getAttribute('data-k'));
+    return;
+  }
+  if (e.key === 'Enter' && e.target && e.target.id === 'gcfQ') {
+    e.preventDefault();
+    var stq = GRABCF.st; if (!stq) return;
+    var gsf0 = document.querySelector('#gcfRes .tdest-row');
+    if (!gsf0 || gsf0.getAttribute('data-act') === 'gcftext') gcfSetText(stq.panel === 'to' ? 'to' : 'from');
+    else gcfPick(gsf0.getAttribute('data-i'));
     return;
   }
   if (e.key !== 'Escape') return;
@@ -13977,7 +14408,7 @@ window.KARROT = {
   confMin: confMin, dayFloor: dayFloor, scheduleList: scheduleList, corrScheduleList: corrScheduleList, ovRaw: ovRaw,
   routeNext: routeNext, ROUTE_PICK: ROUTE_PICK, applyOrder: applyOrder, eOrderMin: eOrderMin, scrollTop0: scrollTop0,
   HOODS: HOODS, HOOD_BY: HOOD_BY, buildHoodCourse: buildHoodCourse, curHood: curHood, curHoodSel: curHoodSel, hoodSel: hoodSel, hoodNext: hoodNext,
-  lineCircURL: lineCircURL, lineCircShow: lineCircShow, grabURLFrom: grabURLFrom, grabFabURL: grabFabURL, grabFabSync: grabFabSync, gmapOriginSync: gmapOriginSync, gmapOriginFor: gmapOriginFor, nearestNamedOrigin: nearestNamedOrigin, gmapPhotonLabel: gmapPhotonLabel, get GMAP_RG() { return GMAP_RG; }, GMAP_ORIGIN_LANDMARKS: GMAP_ORIGIN_LANDMARKS, grabModeOpen: grabModeOpen, grabModeClose: grabModeClose, grabModeSet: grabModeSet, grabModeBodyHTML: grabModeBodyHTML, grabConfirmInfo: grabConfirmInfo, grabConfirmOpen: grabConfirmOpen, grabConfirmClose: grabConfirmClose, grabConfirmCopyEn: grabConfirmCopyEn, get GRABCF() { return GRABCF; }, get GRAB_MODE() { return GRAB_MODE; }, get HIDDEN() { return HIDDEN; }, listDelPlace: listDelPlace, copyPlaceName: copyPlaceName, gdApply: gdApply, get GD() { return GD; }, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, insMoveBetween: insMoveBetween, insResultsHTML: insResultsHTML, insHereRowHTML: insHereRowHTML, insHayOf: insHayOf, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
+  lineCircURL: lineCircURL, lineCircShow: lineCircShow, grabURLFrom: grabURLFrom, grabFabURL: grabFabURL, grabFabSync: grabFabSync, gmapOriginSync: gmapOriginSync, gmapOriginFor: gmapOriginFor, nearestNamedOrigin: nearestNamedOrigin, gmapPhotonLabel: gmapPhotonLabel, get GMAP_RG() { return GMAP_RG; }, GMAP_ORIGIN_LANDMARKS: GMAP_ORIGIN_LANDMARKS, grabModeOpen: grabModeOpen, grabModeClose: grabModeClose, grabModeSet: grabModeSet, grabModeBodyHTML: grabModeBodyHTML, grabConfirmInfo: grabConfirmInfo, grabConfirmOpen: grabConfirmOpen, grabConfirmClose: grabConfirmClose, grabConfirmCopyEn: grabConfirmCopyEn, gcfStateFromInfo: gcfStateFromInfo, gcfInfoFromState: gcfInfoFromState, gcfBuildHref: gcfBuildHref, gcfSearchAll: gcfSearchAll, gcfRowToggle: gcfRowToggle, gcfGeoRefresh: gcfGeoRefresh, gcfPick: gcfPick, gcfChipPick: gcfChipPick, gcfSetFromPlace: gcfSetFromPlace, gcfSetToPlace: gcfSetToPlace, gcfSetText: gcfSetText, gcfSetFromHotel: gcfSetFromHotel, gcfSetToHotel: gcfSetToHotel, gcfHotelPick: gcfHotelPick, gcfSwap: gcfSwap, todayMapURL: todayMapURL, gmapDirURL: gmapDirURL, openNewTab: openNewTab, get GRABCF() { return GRABCF; }, get GRAB_MODE() { return GRAB_MODE; }, get HIDDEN() { return HIDDEN; }, listDelPlace: listDelPlace, copyPlaceName: copyPlaceName, gdApply: gdApply, get GD() { return GD; }, cfVisible: cfVisible, CF: CF, cfAnchor: cfAnchor, cfRecenter: cfRecenter, cfRenderList: cfRenderList, cfApplyFilter: cfApplyFilter, get INS() { return INS; }, insertPlaceBetween: insertPlaceBetween, insMultiInsert: insMultiInsert, insCourseData: insCourseData, insCourseHTML: insCourseHTML, routeMapPoints: routeMapPoints, RMAP: RMAP, schedMoveTxt: schedMoveTxt, todayPicks: todayPicks, zoneLabel: zoneLabel, openGoogleSearch: openGoogleSearch, insMoveBetween: insMoveBetween, insResultsHTML: insResultsHTML, insHereRowHTML: insHereRowHTML, insHayOf: insHayOf, googleSearch: googleSearch, GS: GS, GPL: GPL, GPL_KEY: GPL_KEY,
   adgSearch: adgSearch, adgAdd: adgAdd, trSharePlace: trSharePlace, trShareGoogle: trShareGoogle, trShareBuild: trShareBuild, get ADG() { return ADG; }, get ADD() { return ADD; }, renderAddSheet: renderAddSheet, renderDetail: renderDetail, openDetail: openDetail,
   trOpen: trOpen, trPick: trPick, trRoute: trRoute, trStops: trStops, trFareSeg: trFareSeg, trNearest: trNearest, trDirURL: trDirURL, trDefView: trDefView, trZoomAt: trZoomAt, TR_ST: TR_ST, TR_XF: TR_XF, TR_LBL: TR_LBL, get TR() { return TR; }, trSyncAll: trSyncAll, trFootHTML: trFootHTML, trName: trName,
   firstMealInfo: firstMealInfo, BTS_ST: BTS_ST, CHAO_PHR: CHAO_PHR, CHAO_BRIDGES: CHAO_BRIDGES, btsNear: btsNear, btsRiverSide: btsRiverSide, btsURL: btsURL, crossesChaoPhraya: crossesChaoPhraya, fmtDistR: fmtDistR, INS_RADII: INS_RADII, insRadChipsHTML: insRadChipsHTML, insSubText: insSubText, insPaintFilters: insPaintFilters,
