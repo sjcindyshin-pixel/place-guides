@@ -2283,6 +2283,7 @@ body[data-rtfab="1"] footer{padding-bottom:calc(120px + env(safe-area-inset-bott
    2026-12-31 v8.48 — 6일차(12/31) Heavena Wellness & Spa(헤베나 리버사이드 · ca:6:q:heavenawellnessriverside) 실제 도착 시각 반영: 왼쪽 시각 칸 15:29(도착만 · 출발 시각 미확인) · visited(다녀옴) · 예약 시각 15:20~16:50 · 2인 ฿2,700 net · 현금 결제 불가 안내 그대로 · MIG_VER 38(timeOv 정리만 · 새로 켤/끌 항목 0) · 이동 경로·Booking ID 0 · bangkok-plan/index.html 단독
    2026-12-31 v8.49 — 7일차(1/1 금) Yum yum(에까마이 · d7-yumyum · 18:00 · dur 90 · 1인 ฿500 · ★4.8 · +66 63 927 5628 · ll 13.72544,100.58481 · cid 5103402515667047344) 예약 확정 카드 1순위로 새로 넣음: t·fixedTime 18:00(확정 예약 시각이라 순서를 바꿔도 18:00 그대로) · hours `✓ 예약 확정 · 18:00 · +66 63 927 5628 · 구글 지도 금요일 휴무 표시 → 재확인 권장 · 일~목 17:00–01:00` · closed [5] `구글 지도 금요일 휴무 표시 → 재확인 권장` · 공항 이동 19:30 출발 시 약 38분·23.6km(KE 652 23:15) · 서버 corrAdds ca:7:yumyum 은 삭제하지 않고 이름 중복으로 화면에선 DATA 카드 하나만(기존 7일차 항목·순서·카테고리 그대로) · PK_ID_ALIAS ca:7:yumyum→d7-yumyum(서버 orders[7] 순서 그대로 읽기만) · MIG_VER 39 · bangkok-plan/index.html 단독
    2026-12-31 v8.50 — #78588 🚕 Grab 목적지 확인 시트(#grabConfirmSheet) 출발·도착 직접 수정: ① 출발·도착 줄 우측 [변경] 필 → 컴팩트 선택 패널(출발: 📍 현재 위치 (다시 잡기) · 🏨 숙소 (CJ ELAND) · 오늘 일차 일정 칩 · 저장 장소·역 실시간 검색 · 직접 입력 폴백 / 도착: 검색 · 오늘 일정 칩 · 🏨 숙소 (CJ ELAND) · 직접 입력 폴백) ② 시트 오픈 시 출발이 내 위치(GPS)이고 GPS 가 없거나 30초 이상 지났으면 신선한 getCurrentPosition 자동 재측정(위치 확인 중… 힌트 · 실패 시 기존 출발 유지 안내 · 수동 선택 후 늦은 콜백은 토큰으로 무시) ③ 수정 즉시 [Grab 열기] href(pickUp/dropOff 좌표·주소)와 [영문 복사] 값 동기 갱신 ④ 기존 일정·시각·DATA·MIG_VER 39 무변경 · bangkok-plan/index.html 단독
+   2026-12-31 v8.51 — 6일차(12/31) Featherstone(에까마이 · ca:6:g:ChIJyZMyxEie4jARAxudnxGQbTA · 골라넣기 카드) 실제 도착 시각 반영: t 20:49 · visited(다녀옴 · 왼쪽 시각 칸 20:49만 · 출발 시각 미확인이라 추측 없음 · CORR_ACTUAL 날짜 키 '6|g:ChIJyZMyxEie4jARAxudnxGQbTA') · 카드 note·이동 경로·영수증 번호·금액·내부 문구 없음 · MIG_VER 40(v40 migration: 예전 저장 timeOv i:ca:6:g:ChIJyZMyxEie4jARAxudnxGQbTA 정리만) · DATA·다른 일정·7일차 Yum yum 18:00·6일차 Heavena 15:29·Big C 12:31~14:19 그대로 · bangkok-plan/index.html 단독
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -3427,8 +3428,9 @@ DAYS.forEach(d => d.items.forEach(i => { if (i.star !== 1) DEFAULT_OFF.push(i.id
    · v37(2026-12-31): 새로 켤 항목 없음 — 6일차 Big C 라마4 실제 체류 12:31~14:19(visited · DATA) · Heavena 예약 시각 15:20~16:50(CORR_ACTUAL) 반영 · timeOv 정리만
    · v38(2026-12-31): 새로 켤 항목 없음 — 6일차 Heavena Wellness & Spa 실제 도착 시각 15:29 · visited(CORR_ACTUAL) 반영 · timeOv 정리만
    · v39(2026-12-31): 7일차(1/1 금) Yum yum(d7-yumyum · 18:00 · 90분 · 1인 ฿500 · 예약 확정) 1순위로 새로 넣음(MIG_ON) ·
-   서버 corrAdds ca:7:yumyum 은 그대로 두고 이름 중복으로 DATA 카드 하나만 · timeOv 'i:ca:7:yumyum' 정리만(off·moves·orders 그대로) */
-const MIG_VER = 39;
+   서버 corrAdds ca:7:yumyum 은 그대로 두고 이름 중복으로 DATA 카드 하나만 · timeOv 'i:ca:7:yumyum' 정리만(off·moves·orders 그대로)
+   · v40(2026-12-31): 새로 켤 항목 없음 — 6일차 Featherstone 실제 도착 시각 20:49 · visited(CORR_ACTUAL 날짜 키 '6|g:ChIJyZMyxEie4jARAxudnxGQbTA') 반영 · timeOv 'i:ca:6:g:ChIJyZMyxEie4jARAxudnxGQbTA' 정리만(off·moves·orders 그대로) */
+const MIG_VER = 40;
 const MIG_OFF = [{ v: 1, id: 'd1-healthy' }, { v: 2, id: 'd1-sabai' },
                  { v: 3, id: 'd1-cafe-amazon-bigc-rama4' }, { v: 3, id: 'd1-cafe-amazon-rama4-3366' },
                  { v: 4, id: 'd1-cafe-amazon-thonglo' }, { v: 5, id: 'd1-bigc-ekkamai' },
@@ -3472,7 +3474,8 @@ const MIG_OFF = [{ v: 1, id: 'd1-healthy' }, { v: 2, id: 'd1-sabai' },
    · v36(2026-12-31): 새로 켤 항목 없음 — 5일차 The Speakeasy Rooftop Bar 실제 체류 23:20~00:18 보완(CORR_ACTUAL·timeOv 정리만)
    · v37(2026-12-31): 새로 켤 항목 없음 — 6일차 Big C 라마4 실제 체류(12:31~14:19 · visited) · Heavena 예약 15:20~16:50(CORR_ACTUAL·timeOv 정리만)
    · v38(2026-12-31): 새로 켤 항목 없음 — 6일차 Heavena Wellness & Spa 실제 도착 15:29 · visited(CORR_ACTUAL·timeOv 정리만)
-   · v39(2026-12-31): 7일차(1/1) Yum yum(d7-yumyum · 18:00 · 예약 확정) 1순위로 새로 넣음 */
+   · v39(2026-12-31): 7일차(1/1) Yum yum(d7-yumyum · 18:00 · 예약 확정) 1순위로 새로 넣음
+   · v40(2026-12-31): 새로 켤 항목 없음 — 6일차 Featherstone 실제 도착 20:49 · visited(CORR_ACTUAL·timeOv 정리만) */
 const MIG_ON = [{ v: 7, id: 'd2-healthland_asok' }, { v: 8, id: 'd5-bubble' }, { v: 9, id: 'd2-amazon-exp-ari' }, { v: 10, id: 'd2-samzap' },
                 { v: 11, id: 'd1-bigc-ekkamai' }, { v: 11, id: 'd2-massage-phromphong' }, { v: 11, id: 'd2-villamarket' },
                 { v: 11, id: 'd2-amazon-s23' }, { v: 11, id: 'd2-blackcanyon' }, { v: 12, id: 'd2-home' }, { v: 14, id: 'd2-manjai' },
@@ -3749,6 +3752,11 @@ try {
      예전 저장·동기화 상태에 이 골라넣기 카드(i:ca:7:yumyum)의 손 시각(timeOv)이 남아 있으면 지운다(다른 카드·off·moves·orders 는 그대로) */
   if ((raw.mig || 0) < 39) {
     Object.keys(state.timeOv).forEach(k => { if (/^i:(?:ca:7:yumyum|d7-yumyum)$/i.test(k)) delete state.timeOv[k]; });
+  }
+  /* 🔁 v40(2026-12-31): 6일차 Featherstone 실제 도착 시각 20:49 · visited 가 그대로 보이게
+     예전 저장·동기화 상태에 이 골라넣기 카드(i:ca:6:g:ChIJyZMyxEie4jARAxudnxGQbTA)의 손 시각(timeOv)이 남아 있으면 지운다(다른 카드·off·moves·orders 는 그대로) */
+  if ((raw.mig || 0) < 40) {
+    Object.keys(state.timeOv).forEach(k => { if (/^i:(?:ca:6:g:ChIJyZMyxEie4jARAxudnxGQbTA|featherstone)$/i.test(k)) delete state.timeOv[k]; });
   }
   pkEnsureBayAreeOrder();
   pkEnsureCheesecakeD5Order();
@@ -6922,7 +6930,10 @@ const CORR_ACTUAL = {
   /* v8.46 · 2026-12-31(6일차) Heavena Wellness & Spa (헤베나 리버사이드) — 6일차 골라넣기 카드(ca:6:q:heavenawellnessriverside)에만 적용(날짜 키 '6|…').
      v8.48 — 실제 도착 시각 15:29(출발 시각 미확인 · 도착만) · visited(다녀옴) · 예약 시각 15:20~16:50 (지현 님 12/31 14:28 변경) ·
      확정 문구·2인 ฿2,700 net·현금 결제 불가 등은 그대로 두고 시간 문구만 바꾼다(hoursRep) · 이동 경로·Booking ID 는 넣지 않는다 */
-  '6|q:heavenawellnessriverside': { t: '15:29', visited: true, hoursRep: ['15:00~16:30', '15:20~16:50'] }
+  '6|q:heavenawellnessriverside': { t: '15:29', visited: true, hoursRep: ['15:00~16:30', '15:20~16:50'] },
+  /* v8.51 · 2026-12-31(6일차) Featherstone (에까마이 · 6일차 골라넣기 카드 ca:6:g:ChIJyZMyxEie4jARAxudnxGQbTA) — 실제 도착 20:49 (출발 시각 미확인 · 도착만) · visited(다녀옴) ·
+     이동 경로·영수증 번호·금액·내부 문구는 카드에 넣지 않는다(지출은 지출 트래커 자동 유입분 그대로) */
+  '6|g:ChIJyZMyxEie4jARAxudnxGQbTA': { t: '20:49', visited: true }
 };
 function corrActualOf(a) {
   if (!a) return null;
