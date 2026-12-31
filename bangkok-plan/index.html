@@ -2257,6 +2257,7 @@ body[data-rtfab="1"] footer{padding-bottom:calc(120px + env(safe-area-inset-bott
    2026-12-31 v8.45 — 🇹🇭 Grab 버튼 탭 → 영문명 자동 복사 + 화면 상단 2.8초 토스트(`Grab 목적지: {표시명} = {태국어명}` · `영문명 복사됨: {영문명}`) — 카드·요약 스와이프 트레이·상세 시트·최단 루트 시트·출발 핀 시트 등 모든 Grab 딥링크 전수(document capture click · href·target 그대로 · preventDefault/지연 0 → iOS Safari 차단 0 · 클립보드 실패 조용히 무시 · Grab 앱에서 돌아오면 pageshow/visibilitychange 로 20초 안 재표시) · TH_NAMES 163키(장소 id·place_id·영문 소문자·정규화 키 · 38곳) = Google Places API (New) languageCode=th 실조회(place_id details·searchText·searchNearby) + maps CLI(Google Maps --language th)로 확인된 태국어 상호만 + 기존 DATA 1곳(Ros Ocha) · 없는 곳은 지어내지 않음 · planSyncSnap() corrAdds 의 cost·photo·photo_name·rating·reviews·place_id 보존 수정 · bangkok-plan/index.html 단독
    2026-12-31 v8.46 — 6일차(12/31) 실제 체류·변경 3가지: ① Big C 라마4(d1-bigc-rama4 · 6일차 옮김 카드) 실제 체류 12:31~14:19 · visited · 실제 결제 BigC ฿580(공동 1/2 · 도현 결제 → 1인 ฿290) ② JehJong Moo Tod(d5-jehjong-mootod) 12/31 연말 임시 휴무 확인 → 지우지 않고 star 2(골라보기)로 내려 보존(미방문) ③ Heavena Wellness & Spa(헤베나 리버사이드 · ca:6:q:heavenawellnessriverside) 예약 시각 15:00~16:30 → 15:20~16:50(CORR_ACTUAL 날짜 키 '6|…' · 확정 문구·2인 ฿2,700 net·현금 결제 불가 유지) · MIG_VER 37(timeOv 정리만 · 새로 켤/끌 항목 0) · bangkok-plan/index.html 단독
    2026-12-31 v8.47 — 🚕 Grab 목적지 확인 바텀 시트(#grabConfirmSheet): 앱 안 모든 Grab 버튼·링크 전수 가로채기(카드 이동 배너·스와이프 트레이·최단 루트 시트 Grab 직행/leg1/leg2·출발 핀 시트·숙소 귀가 줄·지도·골라보기·#pkGrabFab) → 캡처 단계 preventDefault+stopPropagation → 출발(pickUpAddress 또는 pickUp 좌표 250m 안 매장·역 매칭, 없으면 `현재 위치 (자동 GPS)` · raw 좌표/Pin Location 표시 0) → 도착(한국어 표시명 · 영문명(복사 대상) · 태국어 간판명 TH_NAMES 크게) 확인 → [영문 복사](완료 토스트) · [Grab 열기](#00B14F · data-grab-bypass=1 로 원본 href 이동 + 영문명 자동 복사) · 바깥 탭/×/Esc 닫기 · 목적지 없는 #pkGrabFab 은 `목적지: Grab 앱에서 직접 입력` · pickUp 매칭되면 pickUpAddress 를 href 에 붙이고 없으면 좌표를 빼 실시간 GPS 폴백 · v8.45 자동 복사·2.8초 토스트 자동 실행은 이 시트로 대체(토스트는 [영문 복사] 완료 표시에만) · 시트 z-index 140(모든 시트 위) · grabTip 150 · bangkok-plan/index.html 단독
+   2026-12-31 v8.48 — 6일차(12/31) Heavena Wellness & Spa(헤베나 리버사이드 · ca:6:q:heavenawellnessriverside) 실제 도착 시각 반영: 왼쪽 시각 칸 15:29(도착만 · 출발 시각 미확인) · visited(다녀옴) · 예약 시각 15:20~16:50 · 2인 ฿2,700 net · 현금 결제 불가 안내 그대로 · MIG_VER 38(timeOv 정리만 · 새로 켤/끌 항목 0) · 이동 경로·Booking ID 0 · bangkok-plan/index.html 단독
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -3393,8 +3394,9 @@ DAYS.forEach(d => d.items.forEach(i => { if (i.star !== 1) DEFAULT_OFF.push(i.id
    결제 미확인(cost 0)을 CORR_ACTUAL(날짜 키 '5|…')로 반영만 한다 · 이미 5일차 카드가 있어 새 카드 0 · orders[5]·off·moves 그대로 · timeOv 정리만
    · v36(2026-12-31): 새로 켤 항목 없음 — 5일차 The Speakeasy Rooftop Bar Bangkok 실제 체류 23:20~00:18 로 보완(00:18 출발) ·
    CORR_ACTUAL(날짜 키 '5|…') 값만 바꾼다 · 새 카드 0 · orders[5]·off·moves 그대로 · timeOv 정리만
-   · v37(2026-12-31): 새로 켤 항목 없음 — 6일차 Big C 라마4 실제 체류 12:31~14:19(visited · DATA) · Heavena 예약 시각 15:20~16:50(CORR_ACTUAL) 반영 · timeOv 정리만 */
-const MIG_VER = 37;
+   · v37(2026-12-31): 새로 켤 항목 없음 — 6일차 Big C 라마4 실제 체류 12:31~14:19(visited · DATA) · Heavena 예약 시각 15:20~16:50(CORR_ACTUAL) 반영 · timeOv 정리만
+   · v38(2026-12-31): 새로 켤 항목 없음 — 6일차 Heavena Wellness & Spa 실제 도착 시각 15:29 · visited(CORR_ACTUAL) 반영 · timeOv 정리만 */
+const MIG_VER = 38;
 const MIG_OFF = [{ v: 1, id: 'd1-healthy' }, { v: 2, id: 'd1-sabai' },
                  { v: 3, id: 'd1-cafe-amazon-bigc-rama4' }, { v: 3, id: 'd1-cafe-amazon-rama4-3366' },
                  { v: 4, id: 'd1-cafe-amazon-thonglo' }, { v: 5, id: 'd1-bigc-ekkamai' },
@@ -3436,7 +3438,8 @@ const MIG_OFF = [{ v: 1, id: 'd1-healthy' }, { v: 2, id: 'd1-sabai' },
    · v34(2026-12-30): 새로 켤 항목 없음 — 5일차 Health Land Asoke 실제 방문(CORR_ACTUAL·timeOv 정리만)
    · v35(2026-12-30): 새로 켤 항목 없음 — 5일차 Abandoned Mansion · The Speakeasy Rooftop Bar 실제 방문(CORR_ACTUAL·timeOv 정리만)
    · v36(2026-12-31): 새로 켤 항목 없음 — 5일차 The Speakeasy Rooftop Bar 실제 체류 23:20~00:18 보완(CORR_ACTUAL·timeOv 정리만)
-   · v37(2026-12-31): 새로 켤 항목 없음 — 6일차 Big C 라마4 실제 체류(12:31~14:19 · visited) · Heavena 예약 15:20~16:50(CORR_ACTUAL·timeOv 정리만) */
+   · v37(2026-12-31): 새로 켤 항목 없음 — 6일차 Big C 라마4 실제 체류(12:31~14:19 · visited) · Heavena 예약 15:20~16:50(CORR_ACTUAL·timeOv 정리만)
+   · v38(2026-12-31): 새로 켤 항목 없음 — 6일차 Heavena Wellness & Spa 실제 도착 15:29 · visited(CORR_ACTUAL·timeOv 정리만) */
 const MIG_ON = [{ v: 7, id: 'd2-healthland_asok' }, { v: 8, id: 'd5-bubble' }, { v: 9, id: 'd2-amazon-exp-ari' }, { v: 10, id: 'd2-samzap' },
                 { v: 11, id: 'd1-bigc-ekkamai' }, { v: 11, id: 'd2-massage-phromphong' }, { v: 11, id: 'd2-villamarket' },
                 { v: 11, id: 'd2-amazon-s23' }, { v: 11, id: 'd2-blackcanyon' }, { v: 12, id: 'd2-home' }, { v: 14, id: 'd2-manjai' },
@@ -3703,6 +3706,11 @@ try {
      예전 저장에 이 두 카드의 손 시각(timeOv '12:25' · '15:00')이 걸려 있으면 지운다(다른 카드·off·moves·orders 는 그대로) */
   if ((raw.mig || 0) < 37) {
     Object.keys(state.timeOv).forEach(k => { if (/^i:d1-bigc-rama4$/i.test(k) || /^i:ca:6:q:heavenawellnessriverside$/i.test(k)) delete state.timeOv[k]; });
+  }
+  /* 🔁 v38(2026-12-31): 6일차 Heavena Wellness & Spa 실제 도착 시각 15:29 · visited 가 그대로 보이게
+     예전 저장·동기화 상태에 이 골라넣기 카드(i:ca:6:q:heavenawellnessriverside)의 손 시각(timeOv '15:00'/'15:20')이 남아 있으면 지운다(다른 카드·off·moves·orders 는 그대로) */
+  if ((raw.mig || 0) < 38) {
+    Object.keys(state.timeOv).forEach(k => { if (/^i:ca:6:q:heavenawellnessriverside$/i.test(k)) delete state.timeOv[k]; });
   }
   pkEnsureBayAreeOrder();
   pkEnsureCheesecakeD5Order();
@@ -6874,9 +6882,9 @@ const CORR_ACTUAL = {
     basis: '가격 미확인 · 방문'
   },
   /* v8.46 · 2026-12-31(6일차) Heavena Wellness & Spa (헤베나 리버사이드) — 6일차 골라넣기 카드(ca:6:q:heavenawellnessriverside)에만 적용(날짜 키 '6|…').
-     예약 시각 15:20~16:50 (지현 님 12/31 14:28 변경) · 확정 문구·2인 ฿2,700 net·현금 결제 불가 등은 그대로 두고 시간 문구만 바꾼다(hoursRep)
-     · 이동 경로·Booking ID 는 넣지 않는다 */
-  '6|q:heavenawellnessriverside': { t: '15:20~16:50', hoursRep: ['15:00~16:30', '15:20~16:50'] }
+     v8.48 — 실제 도착 시각 15:29(출발 시각 미확인 · 도착만) · visited(다녀옴) · 예약 시각 15:20~16:50 (지현 님 12/31 14:28 변경) ·
+     확정 문구·2인 ฿2,700 net·현금 결제 불가 등은 그대로 두고 시간 문구만 바꾼다(hoursRep) · 이동 경로·Booking ID 는 넣지 않는다 */
+  '6|q:heavenawellnessriverside': { t: '15:29', visited: true, hoursRep: ['15:00~16:30', '15:20~16:50'] }
 };
 function corrActualOf(a) {
   if (!a) return null;
