@@ -2831,6 +2831,16 @@ html[data-theme="light"] .gc-swap{color:#C94E78}
 .gcf-textrow .td-m{margin-left:0;max-width:100%;white-space:normal}
 /* ===== v12.51 (2026-12-31) #78604 — 오늘의 일정 스와이프 [G 교통] 버튼(기존 지도 버튼 자리 · G 아이콘 유지) ===== */
 .sw-act.map span{letter-spacing:-.02em}
+/* ===== v12.52 (2026-12-31) #79024 — 오늘의 일정 타임라인: 윗줄 구간 배지(왼쪽) · [+ 일정 추가](오른쪽) 양 끝 정렬 / 아랫줄 이동 칩 정가운데 단독 ===== */
+.slotlbl.sl-hasins{align-items:center;justify-content:space-between}
+.slotlbl.sl-hasins b{order:0}
+.slotlbl.sl-hasins::after{order:1}
+.slotlbl.sl-hasins .tmv-ins{order:2;flex:none;margin-left:8px;padding:0 9px;border:1px solid rgba(224,109,147,.25);border-radius:999px;background:transparent;color:#E58AA9;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center}
+html[data-theme="light"] .slotlbl.sl-hasins .tmv-ins{color:#B94B72;border-color:rgba(224,109,147,.30)}
+.slotlbl.sl-hasins .tmv-ins:active{background:rgba(224,109,147,.14);color:#E58AA9;border-color:rgba(224,109,147,.5)}
+html[data-theme="light"] .slotlbl.sl-hasins .tmv-ins:active{color:#B94B72}
+.tmove.tmove-go.tmove-chiponly{justify-content:center;padding-left:12px;padding-right:12px}
+.tmove.tmove-go.tmove-chiponly .tmv-go{margin:0 auto;flex:0 1 auto;max-width:100%}
 </style>
 </head>
 <body>
@@ -5611,7 +5621,14 @@ function schedMoveTxt(km, isFirst, fromLL, toLL) {
   var mv = crossesChaoPhraya(fromLL, toLL) ? '🌊 강 건너' : ((km < 0.35) ? ('도보 ' + Math.max(1, Math.round(km * 1000 / 75)) + '분') : ('🛵 ' + (isFirst ? '약 ' : '') + bikeMinByKm(km) + '분'));
   return (isFirst ? ('내 위치(' + nearestBayName(anchorLL()) + ') → ') : '↓ ') + mv + ' · ' + dt.d;
 }
-function schedMoveRow(d, prevE, curE, mode) {
+/* v12.52 #79024 — [+ 일정 추가] 버튼 HTML (구간 헤더 오른쪽 · 이동 줄 공용 · data-act=insopen 동작 그대로) */
+function tmvInsBtnHTML(d, prevE, curE) {
+  var nm = (curE.o && curE.o.name) || '';
+  var lbl = prevE ? (((prevE.o && prevE.o.name) || '') + ' ↔ ' + nm + ' 사이에 일정 추가') : ('맨 처음 ' + nm + ' 앞에 일정 추가');
+  return '<button type="button" class="tmv-ins" data-act="insopen" data-k="' + esc(prevE ? prevE.k : '') + '" data-before="' + esc(curE.k) + '" data-day="' + d.n + '" aria-label="' + esc(lbl) + '">+ 일정 추가</button>';
+}
+function schedMoveRow(d, prevE, curE, mode, opts) {
+  opts = opts || {};
   var curLL = entryLL(curE), prevLL = prevE ? entryLL(prevE) : anchorLL();
   if (!prevLL || !curLL) return '';
   var km = hav(prevLL, curLL);
@@ -5622,17 +5639,18 @@ function schedMoveRow(d, prevE, curE, mode) {
   /* v12.35 — 5m 미만(같은 자리) 카드 사이: 이동 줄은 그대로 생략하되, 고정 카드가 낀 사이(예: 체크아웃 ↔ 숙소 출발)는 + 일정 추가만 한 줄 */
   if (!isDep && km < 0.005) {
     if (!(curE.fix || (prevE && prevE.fix))) return '';
+    if (opts.insMoved) return '';   /* v12.52 — + 일정 추가는 위 구간 헤더 오른쪽으로 이동 */
     return '<div class="tmove tmove-go tmove-insonly ' + (today ? 'tmove-today' : 'tmove-sched') + '" data-day="' + d.n + '" data-before="' + esc(curE.k) + '">' +
-      '<button type="button" class="tmv-ins" data-act="insopen" data-k="' + esc(prevE.k) + '" data-before="' + esc(curE.k) + '" data-day="' + d.n + '" aria-label="' + esc(prevNm + ' ↔ ' + nm + ' 사이에 일정 추가') + '">+ 일정 추가</button></div>';
+      tmvInsBtnHTML(d, prevE, curE) + '</div>';
   }
   var txt = schedMoveTxt(km, isDep, prevLL, curLL);
   if (!txt) return '';
-  var h = '<div class="tmove tmove-go ' + (today ? 'tmove-today' : 'tmove-sched') + (isDep ? ' tmove-dep' : '') + '" data-day="' + d.n + '" data-before="' + esc(curE.k) + '">';
+  var chipOnly = !!opts.noIns;   /* v12.52 — 이동 칩 단독 정가운데 (헤더로 버튼을 옮긴 줄) */
+  var h = '<div class="tmove tmove-go ' + (today ? 'tmove-today' : 'tmove-sched') + (isDep ? ' tmove-dep' : '') + (chipOnly ? ' tmove-chiponly' : '') + '" data-day="' + d.n + '" data-before="' + esc(curE.k) + '">';
   /* v12.17 #68080 A안 — 이동 줄 전체가 원클릭 탭 영역: 탭 → 최단 루트·요금 시트 (↓ 🛵 27분 · 8.5km ›) */
   h += '<button type="button" class="tmv-go" data-act="trgo" data-day="' + d.n + '" data-prev="' + esc(prevE ? prevE.k : '') + '" data-k="' + esc(curE.k) + '" data-noswipe="1" aria-label="' + esc('최단 루트·요금 보기 · ' + prevNm + ' → ' + nm) + '"><span class="rsmovetxt">' + esc(txt) + '</span><span class="tmv-arr" aria-hidden="true">›</span></button>';
   /* v12.19 #69046 — 오늘의 일정 카드 사이 이동 줄 오른쪽 끝에도 작은 `+ 끼워넣기` (줄 높이 Δ0 · 첫 출발 줄 제외) */
-  if (!isDep) h += '<button type="button" class="tmv-ins" data-act="insopen" data-k="' + esc(prevE.k) + '" data-before="' + esc(curE.k) + '" data-day="' + d.n + '" aria-label="' + esc(((prevE.o && prevE.o.name) || '') + ' ↔ ' + nm + ' 사이에 일정 추가') + '">+ 일정 추가</button>';
-  else h += '<button type="button" class="tmv-ins" data-act="insopen" data-k="" data-before="' + esc(curE.k) + '" data-day="' + d.n + '" aria-label="' + esc('맨 처음 ' + nm + ' 앞에 일정 추가') + '">+ 일정 추가</button>';   /* v12.35 — 첫 카드(고정 포함) 앞에도 추가 */
+  if (!chipOnly) h += tmvInsBtnHTML(d, prevE, curE);
   h += '</div>';
   return h;
 }
@@ -5834,14 +5852,19 @@ function todayHTML() {
   pk.list.forEach(function (x) {
     var e = x.e, o = e.o, b = x.b, p = placeOfEntry(o);
     /* v12.21 #70012 — 오늘의 일정에도 동선 짜기(v12.18)에 있던 1줄 슬롯/카테고리 구분 헤더 복원(표시 순서 그대로 · orders/off 재배열 0) */
+    var insMoved = false;
     if (b !== prevBlk) {
       prevBlk = b;
       var bdef = b.def || SLOT_DEF.sight;
-      h += '<div class="slotlbl" data-slot="' + esc(b.key) + '">' +
-        '<span class="sic" aria-hidden="true">' + bdef.ic + '</span><b>' + esc(bdef.n) + '</b>' +
+      /* v12.52 #79024 — 윗줄: 구간 배지(왼쪽) · [+ 일정 추가](오른쪽) 양 끝 정렬 (이동 줄에 있던 버튼을 헤더로 옮김) */
+      var hdrIns = '';
+      if (entryLL(e) && schedMoveRow(d, prevE, e, 'today')) { hdrIns = tmvInsBtnHTML(d, prevE, e); insMoved = !!hdrIns; }
+      h += '<div class="slotlbl' + (hdrIns ? ' sl-hasins' : '') + '" data-slot="' + esc(b.key) + '">' +
+        '<span class="sic" aria-hidden="true">' + bdef.ic + '</span><b>' + esc(bdef.n) + '</b>' + hdrIns +
         '</div>';
     }
-    if (entryLL(e)) { var mv = schedMoveRow(d, prevE, e, 'today'); if (mv) h += mv; prevE = e; }
+    /* v12.52 #79024 — 아랫줄: 이동 칩 단독 정가운데 (배지 없는 카드 사이 이동 줄도 동일 · 배지 위 이동 줄 버튼은 헤더로) */
+    if (entryLL(e)) { var mv = schedMoveRow(d, prevE, e, 'today', { insMoved: insMoved || false, noIns: true }); if (mv) h += mv; prevE = e; }
     var tStr = eTime(e);   /* v12.35 — 고정 카드도 시트 오버라이드 시각(f:day:fN) 우선 */
     var rng = pkTimeRange(tStr);
     var startM = rng ? toMin(rng.s) : toMin(tStr);
@@ -9752,13 +9775,14 @@ function gcfChipsHTML(st, which) {
     if (seen[e.k]) return; seen[e.k] = 1;
     dayChips += '<button type="button" class="torig-chip' + (on(ll) ? ' on' : '') + '" data-act="gcfchip" data-k="' + esc(e.k) + '" aria-pressed="' + on(ll) + '">' + esc(rtShortName(nm)) + '</button>';
   });
-  var h = '<div class="torig-chips">';
+  /* v12.52 — 🏨 숙소 칩은 출발·도착 양쪽 피커에서 항상 맨 앞(첫 칩) 고정 */
+  var h = '<div class="torig-chips">' + hotelChip;
   if (which === 'from') {
     var geoOn = st.from.kind === 'geo';
     h += '<button type="button" class="torig-chip geo' + (geoOn ? ' on' : '') + '" data-act="gcfgeo" aria-pressed="' + geoOn + '"' + (st.busy ? ' disabled' : '') + '>📍 ' + (st.busy ? '위치 확인 중…' : '현재 위치 (다시 잡기)') + '</button>';
-    h += hotelChip + dayChips;
+    h += dayChips;
   } else {
-    h += dayChips + hotelChip;
+    h += dayChips;
   }
   h += '</div>';
   return h;
