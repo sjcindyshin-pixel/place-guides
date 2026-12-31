@@ -2736,6 +2736,41 @@ html[data-theme="light"] .gc-row.to{border-color:rgba(0,150,66,.42)}
 .geocard.geoc-tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .geocard.geoc-tap:active{background:var(--surf2);border-color:var(--accent)}
 .geoc-go{flex:none;align-self:center;margin-left:1px;font-size:17px;font-weight:800;line-height:1;color:var(--accent);opacity:.8}
+/* ===== v12.43 (2026-12-31) — ① 상세 [📍 이 주변 장소 보기 ›] → 🚇 교통 → 주변(그 장소 기준) · ② 주변 카드 [구글 경로](Grab 왼쪽 · 상세 안 열고 구글 길찾기) · ③ 홈 FAB 4개 54×54 원형 통일 + [주변] ===== */
+.dnear{display:flex;align-items:center;gap:6px;width:100%;min-height:40px;margin:9px 0 2px;padding:6px 12px;border-radius:13px;border:1.25px solid rgba(224,109,147,.62);background:transparent;color:#E989AA;font:inherit;font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.2;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+html[data-theme="light"] .dnear{color:#C94E78;border-color:rgba(224,109,147,.55);background:rgba(224,109,147,.06)}
+.dnear:active{background:rgba(224,109,147,.18);border-color:var(--accent)}
+.dnear .dn-ic{flex:none;font-size:15px;line-height:1}
+.dnear .dn-t{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dnear .dn-arr{flex:none;margin-left:auto;font-size:19px;font-weight:800;line-height:1;color:#E06D93}
+html[data-theme="light"] .dnear .dn-arr{color:#C8507A}
+.geoc-foot .geoc-rate{flex:1 1 auto}
+.geoc-dir{flex:none;height:34px;padding:0 9px;border-radius:10px;background:var(--chip);color:var(--text);border:1px solid var(--line2);font-size:12.5px;font-weight:800;letter-spacing:-.01em;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;box-sizing:border-box}
+html[data-theme="light"] .geoc-dir{background:#fff;border-color:var(--line2);color:var(--text)}
+.geoc-dir:active{filter:brightness(.95)}
+html[data-theme="light"] .geoc-dir:active{background:var(--surf2)}
+/* 홈 FAB — [경로][G 지도][주변][Grab] 54×54 원형 · 10px 간격 · 같은 유리·로즈 테두리·그림자 */
+.gmap-fab{right:142px}
+.route-fab{right:206px;width:54px;height:54px;padding:0;border-radius:50%;flex-direction:column;gap:1px;font-size:10.5px}
+.route-fab .rf-ic{width:20px;height:20px}
+.route-fab .rf-ic svg{width:20px;height:20px}
+.near-fab{position:fixed;right:78px;bottom:calc(10px + var(--sab) + 64px + 14px);z-index:52;width:54px;height:54px;padding:0;border-radius:50%;background:rgba(24,20,23,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#F08FB0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.25px solid rgba(224,109,147,.72);box-shadow:0 6px 20px rgba(0,0,0,.38);font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;transition:opacity .15s,visibility .15s,transform .12s}
+.near-fab .nf-ic{flex:none;display:block;width:20px;height:20px;line-height:1}
+.near-fab .nf-ic svg{display:block;width:20px;height:20px}
+.near-fab .nf-t{flex:none;white-space:nowrap}
+.near-fab:active{transform:scale(.94);filter:brightness(1.08)}
+html[data-theme="light"] .near-fab{background:rgba(255,255,255,.84);border-color:rgba(224,109,147,.65);color:#C94E78;box-shadow:0 6px 18px rgba(224,109,147,.14)}
+html.sheet-open .near-fab{opacity:0;visibility:hidden;pointer-events:none}
+html.tab-search .near-fab{display:none}
+/* v12.43 (2) — 🚇 교통 → 주변: 반경 줄 바로 아래 분류 칩 줄([전체][🍽️ 식당 · N][☕ 카페 · N]…) · 상세 헤더 [‹ 돌아가기] */
+#geoNearCat{gap:5px}
+#geoNearCat .gmchip{height:33px;padding:0 10px;font-size:13px}
+.dhead .dback{flex:none;display:inline-flex;align-items:center;gap:2px;height:36px;padding:0 11px 0 8px;border-radius:999px;border:1.25px solid rgba(224,109,147,.62);background:rgba(224,109,147,.10);color:#F08FB0;font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+html[data-theme="light"] .dhead .dback{color:#C94E78;border-color:rgba(224,109,147,.55);background:rgba(224,109,147,.08)}
+.dhead .dback:active{filter:brightness(1.08)}
+.dhead .dback .db-arr{font-size:17px;font-weight:800;line-height:1;margin-top:-1px}
+.dhead.has-back .dname{flex:1 1 auto;min-width:0}
+.dhead.has-back .sh-x{margin-left:0}
 </style>
 </head>
 <body>
@@ -2763,7 +2798,8 @@ html[data-theme="light"] .gc-row.to{border-color:rgba(0,150,66,.42)}
 <button type="button" class="side-arrow side-next" id="sideNext" data-act="daystep" data-day="0" aria-label="내일로 이동"><span aria-hidden="true">›</span></button>
 <nav class="nav" id="nav" aria-label="하단 메뉴"></nav>
 <a class="grab-fab" id="grabFab" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING" target="_blank" rel="noopener" data-gps="0" aria-label="Grab — 지금 내 위치에서 목적지 입력"></a>
-<button type="button" class="route-fab" id="routeFab" data-act="routefab" aria-label="최단 경로 — 가까운 역·최단 루트·요금·주변 장소 일정에 넣기"><span class="rf-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.6" cy="18.4" r="2.1"/><circle cx="18.4" cy="5.6" r="2.1"/><path d="M7.7 18.4h5.3a3.3 3.3 0 0 0 0-6.6h-2a3.3 3.3 0 0 1 0-6.6h5.3"/></svg></span><span class="rf-t">최단 경로</span></button>
+<button type="button" class="route-fab" id="routeFab" data-act="routefab" aria-label="최단 경로 — 가까운 역·최단 루트·요금"><span class="rf-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.6" cy="18.4" r="2.1"/><circle cx="18.4" cy="5.6" r="2.1"/><path d="M7.7 18.4h5.3a3.3 3.3 0 0 0 0-6.6h-2a3.3 3.3 0 0 1 0-6.6h5.3"/></svg></span><span class="rf-t">경로</span></button>
+<button type="button" class="near-fab" id="nearFab" data-act="nearfab" aria-label="주변 검색 — 지금 내 위치 주변 저장 장소 보기"><span class="nf-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="nf-t">주변</span></button>
 <a class="gmap-fab" id="gmapFab" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit" target="_blank" rel="noopener" data-gps="0" data-origin="" data-origin-src="" aria-label="구글 대중교통 — 출발: 내 위치" title="구글 대중교통 — 출발: 내 위치"></a>
 <div class="backdrop" id="backdrop"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="상세">
@@ -4220,9 +4256,10 @@ function btsBtnHTML() {
    · #fab(`주변 검색`) → 현재 위치(GPS · 없으면 anchorLL() 폴백) 기준 저장 장소를 반경 300m/500m/1km · 거리순 카테고리 섹션
    · 가까운 BTS 1줄 버튼 = v12.6 btsNear / btsURL 그대로 재사용 (25km 밖 숨김)
    · 고른 장소 [N일차(오늘)에 넣기] → addPlaceToDay(기존 저장 로직) · [다른 이름 직접 입력] → 기존 추가/검색 시트 */
-var GEOADD = { busy: false, ll: null, pool: null, near: null, km: 0, day: 0, rad: 0.5, openOnly: false };   /* v12.42 — openOnly: 영업중만 보기(방콕 시간 기준 · 탭 전환·상세 복귀에도 유지) */
+var GEOADD = { busy: false, ll: null, pool: null, near: null, km: 0, day: 0, rad: 0.5, openOnly: false, anchor: null, cat: 'all' };   /* v12.42 — openOnly: 영업중만 보기(방콕 시간 기준 · 탭 전환·상세 복귀에도 유지) · v12.43 — anchor: 상세 [이 주변 장소 보기] 기준 장소 {key,pid,name,disp,ll} · null 이면 현재 위치(GPS) */
 var GEO_RADII = [[0.3, '300m', 20], [0.5, '500m', 30], [1, '1km', 50], [2, '2km', 80], [3, '3km', 999], [5, '5km', 999]];   /* v12.22 #70296 — 5km 추가 · v12.42 — 3km 추가(2km·5km 사이) */
 var GEO_NEAR_R = 0.5;
+var GEO_ANCHOR_R = 1;   /* v12.43 — 상세 [이 주변 장소 보기] 첫 반경 = 1km */
 var GEO_SECS = [
   { k: 'food', l: '🍽️ 식당', ts: ['thai', 'west'] },
   { k: 'cafe', l: '☕ 카페', ts: ['cafe', 'amazon'] },
@@ -4248,35 +4285,135 @@ function geoIsAmazonNear(p) {
   var s = String(p.name || '') + ' ' + String(p.aka || '') + ' ' + String(p.short || '');
   return /아마존|อเมซอน|\bamazon\b/i.test(s);   /* 카페 아마존 · Café/Cafe Amazon · 카페 아마존(태국어) — 'Amazonia' 같은 비-아마존 이름은 제외 */
 }
-/* 카탈로그(PL)에서 영업 중인 저장 장소 — 영구/임시 폐업·카페 아마존 제외 · 거리 오름차순 */
-function geoNearPlacesFrom(ll) {
+/* 카탈로그(PL)에서 영업 중인 저장 장소 — 영구/임시 폐업·카페 아마존 제외 · 거리 오름차순
+   v12.43 — anchor(기준 장소) 자신은 제외(0m 로 추천 금지) */
+function geoNearPlacesFrom(ll, anchor) {
+  var a = anchor || null;
+  var exK = a && a.key ? a.key : '', exPid = a && a.pid ? a.pid : '', exN = a && a.name ? pkn(a.name) : '';
   var arr = [];
   PL.forEach(function (p) {
     if (!p || !p.ll || p.bs === 'CLOSED_PERMANENTLY' || p.bs === 'CLOSED_TEMPORARILY') return;
     if (geoIsAmazonNear(p)) return;   /* v12.42 — 주변 추천에서만 카페 아마존 제외 */
+    if (a) {   /* v12.43 — 기준 장소 자신(같은 key · 같은 place_id · 같은 좌표의 같은 이름)은 빼고 */
+      if (exK && p.key === exK) return;
+      if (exPid && p.place_id && p.place_id === exPid) return;
+      if (exN && pkn(p.name) === exN && hav(ll, p.ll) <= 0.05) return;
+    }
     arr.push({ r: p, km: hav(ll, p.ll) });
   });
   arr.sort(function (a, b) { return a.km - b.km; });
   return arr;
 }
+/* ===== v12.43 — 상세 시트 [📍 이 주변 장소 보기 ›] 의 기준 장소(anchor) ===== */
+function geoAnchorDispOf(p) {
+  var nm = String((p && p.name) || '').trim();
+  var sh = String((p && p.short) || '').trim();
+  if (sh) return sh;
+  var m = nm.match(/\(([^()]*[\uAC00-\uD7A3][^()]*)\)\s*$/);
+  if (m && m[1].trim() && m[1].trim().length <= 18) return m[1].trim();
+  var base = nm.replace(/\s*[（(][^()（）]*[)）]\s*$/, '').trim();
+  return base || nm || '여기';
+}
+function geoAnchorDisp(a) { return (a && (a.disp || a.name)) || ''; }
+function detNearbyInfo(p) {
+  if (!p) return null;
+  var ll = p.ll;
+  if (!Array.isArray(ll) || ll.length !== 2) return null;
+  var la = Number(ll[0]), ln = Number(ll[1]);
+  if (!isFinite(la) || !isFinite(ln) || (la === 0 && ln === 0) || Math.abs(la) > 90 || Math.abs(ln) > 180) return null;
+  return { key: String(p.key || ''), pid: String(p.place_id || ''), name: String(p.name || '').trim(), disp: geoAnchorDispOf(p), ll: [la, ln] };
+}
+/* 기준 장소 해제 → 다음 교통 → 주변 은 다시 현재 위치(GPS) 기준 (v12.42 기본값 그대로) */
+function geoAnchorClear() {
+  if (!GEOADD.anchor) return;
+  GEOADD.anchor = null;
+  GEOADD.ll = null; GEOADD.pool = null; GEOADD.near = null; GEOADD.km = 0;
+  GEOADD.rad = GEO_NEAR_R; GEOADD.openOnly = false; GEOADD.cat = 'all';
+}
+/* 상세 시트 [📍 이 주변 장소 보기 ›] → 🚇 교통 → 주변(이 장소 좌표가 기준 · GEO(내 위치)는 건드리지 않는다) */
+function detNearbyOpen(key) {
+  var p = detPlace(key); if (!p) return false;
+  var a = detNearbyInfo(p); if (!a) return false;
+  GEOADD.anchor = a;
+  GEOADD.ll = a.ll.slice();
+  GEOADD.pool = geoNearPlacesFrom(a.ll, a);
+  GEOADD.rad = GEO_ANCHOR_R;
+  GEOADD.openOnly = false;
+  GEOADD.cat = 'all';
+  GEOADD.day = UI.day || todayDay();
+  GEOADD.near = null; GEOADD.km = 0;
+  geoFixNear();
+  TR.scrollSave = null;
+  TR.tab = 'nearby'; TR.view = 'nearby';
+  trUniRender(false);
+  return true;
+}
+/* 홈 [주변] FAB — 기준 장소 초기화 후 현재 위치(GPS) 기준으로 교통 → 주변 */
+function geoNearHere() {
+  geoAnchorClear();
+  geoAddStart();
+}
 /* v12.42 — 영업중 토글: 방콕 시간(bkkNow) 기준 기존 isOpenNow 와 동일 판정(상세 시트 영업중 배지와 일치) */
 function geoPass(x) { return !GEOADD.openOnly || isOpenNow(x.r); }
+/* v12.43 — 분류 칩: GEO_SECS 키(food·cafe·shop·bar·spa·sight·etc) · 'all' = 전체 */
+function geoCatPass(x) { var c = GEOADD.cat; return (!c || c === 'all') ? true : geoSectionOf(x.r.t) === c; }
+/* 현재 반경·영업중까지 적용한 풀(분류 필터 전) — 분류 칩 개수용 */
+function geoCatList() {
+  var row = geoRadRow(GEOADD.rad);
+  return (GEOADD.pool || []).filter(function (x) { return x.km <= row[0] && geoPass(x); });
+}
+function geoCatCounts() {
+  var m = {};
+  geoCatList().forEach(function (x) { var s = geoSectionOf(x.r.t); m[s] = (m[s] || 0) + 1; });
+  return m;
+}
+/* 반경·영업중 변화로 고른 분류가 0곳이 되면 전체로 복귀 */
+function geoCatNormalize() {
+  if (!GEOADD.cat || GEOADD.cat === 'all') { GEOADD.cat = 'all'; return; }
+  var m = geoCatCounts();
+  if (!m[GEOADD.cat]) GEOADD.cat = 'all';
+}
 function geoRadCount(rad) {
   var row = geoRadRow(rad);
-  return (GEOADD.pool || []).filter(function (x) { return x.km <= row[0] && geoPass(x); }).length;
+  return (GEOADD.pool || []).filter(function (x) { return x.km <= row[0] && geoPass(x) && geoCatPass(x); }).length;
 }
-/* 현재 반경 목록: 반경 안 거리순 → 반경별 상한 20 / 30 / 50 / 80곳 */
+/* 현재 반경 목록: 반경 안 거리순 → 반경별 상한 20 / 30 / 50 / 80곳 · v12.43 — 분류 칩 필터 적용 */
 function geoListShown() {
   var row = geoRadRow(GEOADD.rad);
-  return (GEOADD.pool || []).filter(function (x) { return x.km <= row[0] && geoPass(x); }).slice(0, row[2]);
+  return (GEOADD.pool || []).filter(function (x) { return x.km <= row[0] && geoPass(x) && geoCatPass(x); }).slice(0, row[2]);
 }
 /* 반경을 줄였을 때·영업중 토글 때 고른 장소가 걸러지면 첫 항목 자동 선택 · 보일 곳이 0곳이면 선택 없음 */
 function geoFixNear() {
+  geoCatNormalize();
   var shown = geoListShown();
   if (!shown.length) { GEOADD.near = null; GEOADD.km = 0; return; }
   if (!(GEOADD.near && shown.some(function (x) { return x.r.key === GEOADD.near.key; }))) {
     GEOADD.near = shown[0].r; GEOADD.km = shown[0].km;
   }
+}
+/* v12.43 — 분류 칩 탭(1탭) · 활성 칩 다시 탭 = 전체 */
+function geoCatSet(c) {
+  var next = (c && c !== 'all') ? c : 'all';
+  if (next === GEOADD.cat) next = 'all';
+  GEOADD.cat = next;
+  geoFixNear();
+  geoSheetRender(true);
+}
+/* 반경 칩 줄 바로 아래 분류 칩 줄 — 전체 + 지금 반경·영업중 목록에 실제 있는 분류만(개수 포함) */
+function geoCatChipsHTML() {
+  var m = geoCatCounts(), tot = 0, k;
+  for (k in m) tot += m[k];
+  if (!tot) return '';
+  var cur = GEOADD.cat || 'all';
+  var h = '<div class="gmchips gsrch" id="geoNearCat" role="group" aria-label="분류">';
+  var allOn = cur === 'all';
+  h += '<button type="button" class="gmchip' + (allOn ? ' on' : '') + '" data-act="geocat" data-cat="all" aria-pressed="' + (allOn ? 'true' : 'false') + '" aria-label="전체 분류' + (allOn ? ' · 선택됨' : '') + '">전체</button>';
+  GEO_SECS.forEach(function (sec) {
+    var n = m[sec.k] || 0; if (!n) return;
+    var on = cur === sec.k;
+    h += '<button type="button" class="gmchip' + (on ? ' on' : '') + '" data-act="geocat" data-cat="' + sec.k + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(sec.l + ' ' + n + '곳' + (on ? ' · 선택됨' : '')) + '">' + esc(sec.l) + ' · ' + n + '</button>';
+  });
+  return h + '</div>';
 }
 function geoSelect(key) {
   var x = (GEOADD.pool || []).filter(function (v) { return v.r.key === key; })[0];
@@ -4323,8 +4460,15 @@ function geoMapURL(r) {
   if (r.ll && r.ll.length === 2) return 'https://www.google.com/maps/search/?api=1&query=' + Number(r.ll[0]).toFixed(5) + ',' + Number(r.ll[1]).toFixed(5);
   return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((r.name || '') + ' Bangkok');
 }
-/* 미리보기 카드 — 카테고리 배지 · 이름 · 지역/거리/도보 · 가격대(฿/원화 괄호) · 영업시간 · 구글 평점 · Grab 호출
-   v12.8: 왼쪽 사진/아이콘 탭 = 구글 지도 새 탭 (Google G 18px 배지) · `구글 평점 ★ X.Y` 탭 = 구글 지도 새 탭 */
+/* 미리보기 카드 — 카테고리 배지 · 이름 · 지역/거리/도보 · 가격대(฿/원화 괄호) · 영업시간 · 구글 평점 · [구글 경로] · Grab 호출
+   v12.8: 왼쪽 사진/아이콘 탭 = 구글 지도 새 탭 (Google G 18px 배지) · `구글 평점 ★ X.Y` 탭 = 구글 지도 새 탭
+   v12.43: Grab 왼쪽 [구글 경로] = 기준(GEOADD.ll — 현재 위치 GPS 또는 상세에서 들어온 기준 장소) → 이 장소 Google Maps 길찾기 (카드 탭과 독립) */
+function geoDirURL(r) {
+  if (!r || !r.ll || r.ll.length !== 2) return '';
+  var o = GEOADD.ll || anchorLL();
+  if (!o || o.length !== 2 || !isFinite(o[0]) || !isFinite(o[1])) return '';
+  return 'https://www.google.com/maps/dir/?api=1&origin=' + Number(o[0]).toFixed(6) + ',' + Number(o[1]).toFixed(6) + '&destination=' + Number(r.ll[0]).toFixed(6) + ',' + Number(r.ll[1]).toFixed(6);
+}
 function geoCardHTML(r, km) {
   if (!r) return '';
   var dt = fmtDistObj(km);
@@ -4340,9 +4484,11 @@ function geoCardHTML(r, km) {
   h += '<div class="geoc-hours">🕒 ' + esc(r.hours || '영업시간 미확인') + '</div>';
   h += '</div></div>';
   var rateIn = (Number(r.rate) > 0 ? ('구글 평점 <b>★ ' + Number(r.rate).toFixed(1) + '</b>') : '구글 평점 없음');
+  var dirU = geoDirURL(r);
   h += '<div class="geoc-foot">' + ((Number(r.rate) > 0 && mapU)
     ? ('<a class="geoc-rate" href="' + esc(mapU) + '" target="_blank" rel="noopener" data-grate="1" aria-label="' + esc(r.name + ' 구글 평점 · 구글 지도 열기') + '">' + rateIn + '</a>')
     : ('<span class="geoc-rate">' + rateIn + '</span>')) +
+    (dirU ? ('<a class="geoc-dir" href="' + esc(dirU) + '" target="_blank" rel="noopener" data-gdir="1" aria-label="' + esc(r.name + ' 구글 지도 길찾기 · 구글 경로') + '">구글 경로</a>') : '') +   /* v12.43 — Grab 왼쪽 · anchor(기준 장소/현재 위치) → 이 장소 */
     '<a class="geoc-grab" href="' + esc(grabURL(r)) + '" target="_blank" rel="noopener" aria-label="' + esc(r.name + ' Grab') + '">' + GRAB_WM_SVG + '</a></div>';
   h += '</div>';
   return h;
@@ -4394,11 +4540,14 @@ function geoSheetHeadHTML() {
 }
 function geoSubHTML() {
   var row = geoRadRow(GEOADD.rad), radLab = row[1], nAll = geoRadCount(row[0]);
+  var al = GEOADD.anchor, an = al ? geoAnchorDisp(al) : '';
   if (GEOADD.near) {
     var km = GEOADD.km, dt = fmtDistObj(km);
     var tm = km < 1 ? dt.t : ('🛵 ' + bikeMinByKm(km) + '분');
+    if (an) return '<div class="gssub" data-nokrw data-anchor="1"><b>' + esc(an) + '</b> 주변에서 <b>' + esc(dt.d) + '</b> · ' + esc(tm) + ' · ' + esc(radLab) + ' 내 ' + nAll + '곳</div>';   /* v12.43 — 기준 장소 주변 */
     return '<div class="gssub" data-nokrw>현재 위치에서 <b>' + esc(dt.d) + '</b> · ' + esc(tm) + ' · ' + esc(radLab) + ' 내 ' + nAll + '곳</div>';
   }
+  if (an) return '<div class="gssub" data-nokrw data-anchor="1"><b>' + esc(an) + '</b> 주변 · <b>' + esc(radLab) + '</b> 내 ' + nAll + '곳</div>';   /* v12.43 */
   return '<div class="gssub" data-nokrw>현재 위치 · <b>' + esc(radLab) + '</b> 내 ' + nAll + '곳</div>';
 }
 /* v12.42 — 요약 줄 왼쪽 + `영업중` 토글 오른쪽(한 줄 · 최소 요소) */
@@ -4413,9 +4562,11 @@ function geoSheetBodyHTML() {
   if (GEOADD.near) {
     h += geoCardHTML(GEOADD.near, GEOADD.km);
     h += geoRadChipsHTML();
+    h += geoCatChipsHTML();   /* v12.43 — 반경 줄 바로 아래 분류 칩 줄([전체][🍽️ 식당 · N]…) */
     h += '<div class="gsnl" id="geoNearList">' + geoGroupedListHTML(shown, GEOADD.near.key) + '</div>';
   } else {
     h += geoRadChipsHTML();
+    h += geoCatChipsHTML();   /* v12.43 — 0곳이면 빈 문자열 */
     h += geoEmptyLineHTML();
   }
   return h;
@@ -4450,6 +4601,7 @@ function geoSheetOpen() {
 }
 /* #fab `주변 검색` → 새 GPS(maximumAge 0) · 실패하거나 방콕 밖이면 기존 anchorLL() 폴백(숙소=통로) */
 function geoAddStart() {
+  geoAnchorClear();   /* v12.43 — 새 현재 위치 검색은 기준 장소 해제 */
   if (GEOADD.busy) { toast('위치 확인 중…'); return; }
   GEOADD.busy = true;
   toast('📍 현재 위치 확인 중…');
@@ -4458,9 +4610,11 @@ function geoAddStart() {
     if (settled) return; settled = true;
     GEOADD.busy = false;
     try { var t0 = document.getElementById('toast'); if (t0) t0.classList.remove('on'); } catch (e) {}
+    GEOADD.anchor = null;
     GEOADD.ll = ll;
-    GEOADD.pool = geoNearPlacesFrom(ll);
+    GEOADD.pool = geoNearPlacesFrom(ll, null);
     GEOADD.rad = GEO_NEAR_R;
+    GEOADD.cat = 'all';
     GEOADD.day = UI.day || todayDay();
     GEOADD.near = null; GEOADD.km = 0;
     geoFixNear();
@@ -8717,7 +8871,7 @@ function shBackOrClose() {
 function openSheet() { sheetEl.classList.add('on'); backdropEl.classList.add('on'); lockBodyScroll(); }
 function openSheet2() { sheet2El.classList.add('on'); backdrop2El.classList.add('on'); lockBodyScroll(); }
 function closeSheet2() { sheet2El.classList.remove('on'); backdrop2El.classList.remove('on'); sheetBody2.innerHTML = ''; sheetHead2El.innerHTML = ''; sheetFoot2El.innerHTML = ''; sheet2El.classList.remove('has-foot'); if (!sheetEl.classList.contains('on')) unlockBodyScroll(); }
-function closeSheet() { closeSheet2(); sheetEl.classList.remove('on'); backdropEl.classList.remove('on'); DET = { key: '', pick: 0, pickOpen: false, stacked: false, slot: '' }; MOV = { day: 0, key: '', sel: [], order: [], on: false }; RT.on = false; RT.opt = null; RT.orig = null; RT.msgK = ''; RT.drag = null; TR.ctx = null; TR.view = 'route'; TR.tab = 'route'; TR.v = null; TR.q = ''; try { if (TR_OBS) { TR_OBS.disconnect(); TR_OBS = null; } } catch (e) {} TRGO.open = false; TRGO.busy = false; TRGO.msg = ''; TRGO.err = false; TRGO.tok++; TRGD.open = false; TRGD.q = ''; SWAP = { day: 0, k: '' }; AREA = { mode: '', bay: null, place: null }; ADD = { q: '', sel: '', day: 0 }; INS = { day: 0, after: '', before: '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur', areas: [], areaOpen: false, mpick: false, mday: 0, mslot: 'here' }; if (RMAP.map) { try { RMAP.map.remove(); } catch (e) {} RMAP.map = null; RMAP.tiles = []; RMAP.layer = null; } sheetBody.classList.remove('truni', 'truni-route', 'truni-map', 'truni-nearby'); unlockBodyScroll(); if (VOTE.dirty) { VOTE.dirty = false; try { if ((UI.tab === 'sched' || UI.tab === 'route') && !sheetEl.classList.contains('on')) renderView(); } catch (e) {} } try { geoRefreshPending(); } catch (e) {} shReset(); }
+function closeSheet() { closeSheet2(); sheetEl.classList.remove('on'); backdropEl.classList.remove('on'); DET = { key: '', pick: 0, pickOpen: false, stacked: false, slot: '' }; MOV = { day: 0, key: '', sel: [], order: [], on: false }; RT.on = false; RT.opt = null; RT.orig = null; RT.msgK = ''; RT.drag = null; TR.ctx = null; TR.view = 'route'; TR.tab = 'route'; TR.v = null; TR.q = ''; TR.scrollSave = null; try { if (TR_OBS) { TR_OBS.disconnect(); TR_OBS = null; } } catch (e) {} TRGO.open = false; TRGO.busy = false; TRGO.msg = ''; TRGO.err = false; TRGO.tok++; TRGD.open = false; TRGD.q = ''; SWAP = { day: 0, k: '' }; AREA = { mode: '', bay: null, place: null }; ADD = { q: '', sel: '', day: 0 }; INS = { day: 0, after: '', before: '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur', areas: [], areaOpen: false, mpick: false, mday: 0, mslot: 'here' }; if (RMAP.map) { try { RMAP.map.remove(); } catch (e) {} RMAP.map = null; RMAP.tiles = []; RMAP.layer = null; } sheetBody.classList.remove('truni', 'truni-route', 'truni-map', 'truni-nearby'); unlockBodyScroll(); if (VOTE.dirty) { VOTE.dirty = false; try { if ((UI.tab === 'sched' || UI.tab === 'route') && !sheetEl.classList.contains('on')) renderView(); } catch (e) {} } try { geoRefreshPending(); } catch (e) {} try { geoAnchorClear(); } catch (e) {} shReset(); }
 function setSheet(html) {
   if (sheet2El && sheet2El.classList.contains('on')) closeSheet2();
   sheetBody.classList.remove('truni', 'truni-route', 'truni-map', 'truni-nearby');   /* v12.41 — 🚇 교통 통합 시트 전용 클래스 초기화 */
@@ -9704,8 +9858,8 @@ function grabFabLongInit() {
   el.addEventListener('click', function (ev) { if (GRABLP.suppress || GRABLP.fired) { ev.preventDefault(); ev.stopPropagation(); GRABLP.suppress = false; GRABLP.fired = false; } }, true);
   document.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest ? ev.target.closest('#grabModeSheet a[href]') : null; if (a) setTimeout(grabModeClose, 60); });
 }
-/* v12.26 #71865 — 🚇 최단 경로 알약 버튼 내용(아이콘 + 글자 · 54px 높이 · right 142) */
-var ROUTE_FAB_HTML = '<span class="rf-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.6" cy="18.4" r="2.1"/><circle cx="18.4" cy="5.6" r="2.1"/><path d="M7.7 18.4h5.3a3.3 3.3 0 0 0 0-6.6h-2a3.3 3.3 0 0 1 0-6.6h5.3"/></svg></span><span class="rf-t">최단 경로</span>';
+/* v12.26 #71865 — 🚇 최단 경로 버튼 내용 · v12.43 — 54×54 원형(아이콘 + `경로`) */
+var ROUTE_FAB_HTML = '<span class="rf-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.6" cy="18.4" r="2.1"/><circle cx="18.4" cy="5.6" r="2.1"/><path d="M7.7 18.4h5.3a3.3 3.3 0 0 0 0-6.6h-2a3.3 3.3 0 0 1 0-6.6h5.3"/></svg></span><span class="rf-t">경로</span>';
 function routeFabInit() { var el = document.getElementById('routeFab'); if (el && !el.querySelector('.rf-t')) el.innerHTML = ROUTE_FAB_HTML; }
 function detailTags(p, cand) {
   var h = '<span class="pillc cat">' + catLabel(p.t) + (p.t === 'amazon' ? '' : '') + '</span>';
@@ -9915,6 +10069,13 @@ function openCorrDetail(aId, pickOpen, stacked) {
   openDetail(aId, pickOpen, stacked);
   return true;
 }
+/* v12.43 — 교통 → 주변 에서 연 상세인가(바로 아래 스택이 주변 탭) → 헤더에 [‹ 돌아가기] 표시 · ✕·배경·Escape 모두 1단계 뒤로 */
+function detBackToNearby() {
+  if (SH_CUR.id === 'traffic' && TR.tab === 'nearby') return true;
+  if (!SH_HIST.length) return false;
+  var p = SH_HIST[SH_HIST.length - 1];
+  return !!(p && p.id === 'traffic' && TR.tab === 'nearby');
+}
 function renderDetail() {
   var p = detPlace(DET.key); if (!p) return;
   var cand = isPlaceCand(p);
@@ -9931,7 +10092,11 @@ function renderDetail() {
   } else {
     h += '<div class="gal"><div class="gi"><div class="ph">' + catEmoji(p.t) + '</div></div></div>';
   }
-  h += '<div class="dhead"><h2 class="dname">' + esc(p.name) + '</h2><button type="button" class="sh-x" data-act="closesheet" aria-label="닫기">✕</button></div>';
+  /* v12.43 — 주변에서 연 상세: [‹ 돌아가기] + ✕ 둘 다 한 단계만 뒤로(주변 목록 유지) · 그 외엔 기존 ✕ 만 */
+  var detBack = detBackToNearby();
+  h += '<div class="dhead' + (detBack ? ' has-back' : '') + '">';
+  if (detBack) h += '<button type="button" class="dback" data-act="closesheet" aria-label="한 단계 전으로 — 주변 목록으로 돌아가기"><span class="db-arr" aria-hidden="true">‹</span>돌아가기</button>';
+  h += '<h2 class="dname">' + esc(p.name) + '</h2><button type="button" class="sh-x" data-act="closesheet" aria-label="' + (detBack ? '한 단계 전으로 — 주변 목록으로' : '닫기') + '">✕</button></div>';
   h += '<div class="dtags">' + detailTags(p, cand) + '</div>';
   h += '<div class="drows">';
   h += '<div class="drow"><span class="k">영업</span><span class="v">' + esc(String(p.hours || '').replace(/^[\s•·|\-]+/, '') || '영업시간 미확인') + ' <span class="opent' + (open ? '' : ' closed') + '">' + (open ? '영업중' : '영업종료') + '</span></span></div>';
@@ -9964,6 +10129,9 @@ function renderDetail() {
   if (dPh) h += '<a class="dcirc dc-ph" href="' + esc(dPh.href) + '" aria-label="' + esc(p.name + ' 전화 문의 ' + dPh.num) + '"><span class="dc-ic" aria-hidden="true">' + PHONE_ICON_SVG + '</span><span class="dc-lb">전화</span></a>';
   h += '<button type="button" class="dcirc" data-act="detshare" data-k="' + esc(p.key) + '" aria-label="' + esc(p.name + ' 공유') + '"><span class="dc-ic" aria-hidden="true">' + SHARE_ICON_SVG + '</span><span class="dc-lb">공유</span></button>';
   h += '</div>';
+  /* v12.43 — [📍 이 주변 장소 보기 ›] : 이 장소 좌표 기준 🚇 교통 → 주변 (좌표 없는 장소는 버튼 숨김) */
+  var dNearA = detNearbyInfo(p);
+  if (dNearA) h += '<button type="button" class="dnear" data-act="detnear" data-k="' + esc(p.key) + '" aria-label="' + esc(p.name + ' 주변 장소 보기') + '"><span class="dn-ic" aria-hidden="true">📍</span><span class="dn-t">이 주변 장소 보기</span><span class="dn-arr" aria-hidden="true">›</span></button>';
   var gpinH = grabPinHintHTML(p);
   if (gpinH) h += gpinH;
   /* 맨 마지막 줄: [예약] · [문의 전화] (데이터 있는 곳만 · 둘 다 있으면 50:50 · 없으면 줄 숨김) */
@@ -10006,7 +10174,7 @@ function renderDetail() {
     gal.addEventListener('scroll', galSync, { passive: true });
     if (typeof ResizeObserver !== 'undefined') { try { new ResizeObserver(galSync).observe(gal); } catch (e) {} }
   }
-  if (!DET.stacked) shView('detail', function () { renderDetail(); });
+  if (!DET.stacked) { var detFnK = DET.key; shView('detail', (function (kk) { return function () { if (detPlace(kk)) DET.key = kk; renderDetail(); }; })(detFnK)); }   /* v12.43 — 스택에서 돌아올 때 그 상세의 장소 키로 되돌린다 */
 }
 function openDetail(key, pickOpen, stacked) {
   var p = detPlace(key); if (!p) return;
@@ -11394,8 +11562,11 @@ function trUniHTML() {
 function trUniRender(keepScroll) {
   var t = trTabOf();
   TR.view = (t === 'route') ? 'route' : ((t === 'map') ? 'map' : 'nearby');
-  var st = (keepScroll && sheetBody) ? (sheetBody.scrollTop || 0) : 0;
-  var g0 = document.getElementById('geoNearList'), gl0 = g0 ? (g0.scrollTop || 0) : 0;
+  /* v12.43 — 주변 미리보기 → 상세 → 돌아오기: 상세 열기 직전 목록 scrollTop 저장값을 그대로 복원 */
+  var rs = (keepScroll && t === 'nearby' && TR.scrollSave) ? TR.scrollSave : null;
+  var st = rs ? (rs.body || 0) : ((keepScroll && sheetBody) ? (sheetBody.scrollTop || 0) : 0);
+  var g0 = document.getElementById('geoNearList'), gl0 = rs ? (rs.list || 0) : (g0 ? (g0.scrollTop || 0) : 0);
+  if (rs) TR.scrollSave = null;
   setSheet(trUniHTML());
   sheetBody.classList.add('truni', 'truni-' + t);
   if (t === 'map') {
@@ -11427,13 +11598,14 @@ function trBestStationPair() {
   return [a, bb];
 }
 function trNearbyGPS() {
-  if (GEOADD.busy) return;
+  if (GEOADD.busy || GEOADD.anchor) return;   /* v12.43 — 상세에서 들어온 기준 장소 주변은 GPS 로 덮지 않는다 */
   if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') return;
   GEOADD.busy = true;
   function done() { GEOADD.busy = false; }
   try {
     navigator.geolocation.getCurrentPosition(function (pos) {
       GEOADD.busy = false;
+      if (GEOADD.anchor) return;   /* v12.43 */
       var ll = (pos && pos.coords) ? [Number(pos.coords.latitude), Number(pos.coords.longitude)] : null;
       if (!ll || !isFinite(ll[0]) || !isFinite(ll[1]) || (ll[0] === 0 && ll[1] === 0)) return;
       if (hav(ll, HOTEL) > 80) return;   /* 방콕 밖(예: 서울) → 숙소(통로) 기준 유지 */
@@ -11449,22 +11621,34 @@ function trNearbyGPS() {
 function trNearbyTab() {
   var first = !(GEOADD.ll && GEOADD.pool);
   if (first) {
-    var ll = anchorLL();
-    GEOADD.ll = ll; GEOADD.pool = geoNearPlacesFrom(ll); GEOADD.rad = GEO_NEAR_R;
+    var al = GEOADD.anchor;   /* v12.43 — 있으면 그 장소 좌표가 기준, 없으면 현재 위치(GPS→숙소 폴백) */
+    var ll = al ? al.ll : anchorLL();
+    GEOADD.ll = ll; GEOADD.pool = geoNearPlacesFrom(ll, al); GEOADD.rad = al ? GEO_ANCHOR_R : GEO_NEAR_R; GEOADD.cat = 'all';
     GEOADD.day = UI.day || todayDay(); GEOADD.near = null; GEOADD.km = 0; geoFixNear();
   }
   trUniRender(false);
-  if (first) trNearbyGPS();
+  if (first && !GEOADD.anchor) trNearbyGPS();
 }
 function trTabGo(tab) {
   tab = (tab === 'map' || tab === 'nearby') ? tab : 'route';
   if (tab === 'nearby') { TR.tab = 'nearby'; trNearbyTab(); return; }
   TR.tab = tab;
   if (tab === 'map') {
-    if (!TR.from && !TR.to) { var pr = trBestStationPair(); if (pr[0] && TRB.by[pr[0]] != null) TR.from = pr[0]; if (pr[1] && TRB.by[pr[1]] != null) TR.to = pr[1]; }
+    if (!TR.from && !TR.to) {
+      var pr = trBestStationPair(); if (pr[0] && TRB.by[pr[0]] != null) TR.from = pr[0]; if (pr[1] && TRB.by[pr[1]] != null) TR.to = pr[1];
+      /* v12.43 — 기준 장소 주변에서 핀이 비어 있으면 출발 = 그 장소에서 가장 가까운 역 */
+      if (!TR.from && !TR.to && GEOADD.anchor) { var ni = trNearest(GEOADD.anchor.ll[0], GEOADD.anchor.ll[1]); if (ni >= 0) TR.from = TR_ST[ni][0]; }
+    }
     if (!TR.v) TR.v = trDefView();
     trUniRender(false);
     return;
+  }
+  /* v12.43 — 상세 [이 주변 장소 보기] 로 들어온 시트의 루트 탭: 출발 = 그 기준 장소(도착지 선택 패널) */
+  if (tab === 'route' && !TR.ctx && GEOADD.anchor) {
+    TR.ctx = { aLL: GEOADD.anchor.ll.slice(), bLL: null, aName: geoAnchorDisp(GEOADD.anchor), bName: '도착지 선택', aKind: 'place', bKind: '' };
+    TR.view = 'route'; TR.q = ''; TR.live = null; TR.br = null;
+    TRGO.open = false; TRGO.busy = false; TRGO.msg = ''; TRGO.err = false; TRGO.tok++;
+    TRGD.open = true; TRGD.q = '';
   }
   trUniRender(false);
   if (TR.ctx) routeLiveKick();
@@ -12098,6 +12282,7 @@ function trDestHotel() {
 }
 /* v12.25 #71310 — 🚇 최단 루트 FAB: ● 출발 = 내 위치(디폴트) · 도착지 선택 패널 열림 상태로 시트 열기 */
 function trOpenRouteFab() {
+  geoAnchorClear();   /* v12.43 — 홈/메인 교통 버튼 진입 = 기준 장소 초기화(현재 위치 기준) */
   var geo = (GEO && Array.isArray(GEO.ll) && GEO.ll.length === 2) ? GEO.ll : null;
   TR.ctx = { aLL: geo ? [Number(geo[0]), Number(geo[1])] : [Number(HOTEL[0]), Number(HOTEL[1])], bLL: null, aName: '내 위치', bName: '도착지 선택', aKind: 'geo', bKind: '' };
   TR.view = 'route'; TR.q = ''; TR.live = null; TR.br = null;
@@ -12246,6 +12431,7 @@ function trOpenBest(opts) {
   trBuild(); trLoad();
   opts = opts || {};
   if (!opts.aLL || !opts.bLL) return;
+  geoAnchorClear();   /* v12.43 — 상세 [교통] · 일정 행 등 새 루트 진입은 기준 장소 초기화(현재 위치 기준) */
   var aK = opts.aKind || ((/내 위치|현재 위치|지금 내 위치/.test(String(opts.aName || ''))) ? 'geo' : 'other');
   TR.ctx = { aLL: [Number(opts.aLL[0]), Number(opts.aLL[1])], bLL: [Number(opts.bLL[0]), Number(opts.bLL[1])], aName: String(opts.aName || '출발'), bName: String(opts.bName || '도착'), aKind: aK, bKind: String(opts.bKind || 'place') };
   TR.view = 'route'; TR.tab = 'route'; TR.q = '';
@@ -12298,7 +12484,8 @@ function trTodayDest(d) {
 }
 function trOpenFromEntry() {
   if (sheetEl.classList.contains('on') && typeof GEOADD !== 'undefined' && GEOADD && GEOADD.ll && GEOADD.near) {
-    trOpenBest({ aLL: GEOADD.ll, bLL: GEOADD.near.ll, aName: '지금 내 위치', bName: geoShortName(GEOADD.near), aKind: 'geo' });
+    var fea = GEOADD.anchor ? geoAnchorDisp(GEOADD.anchor) : '';   /* v12.43 — 기준 장소 주변이면 출발 이름 = 그 장소 */
+    trOpenBest({ aLL: GEOADD.ll, bLL: GEOADD.near.ll, aName: fea || '지금 내 위치', bName: geoShortName(GEOADD.near), aKind: fea ? 'place' : 'geo' });
     return;
   }
   var d = DAYBY[UI.day] || DAYBY[1];
@@ -12375,7 +12562,7 @@ function trTap(ev) {
 function trSwapPins() { var a = TR.from; TR.from = TR.to; TR.to = a; trSave(); trSyncAll(); }
 function trClearPins() { TR.from = ''; TR.to = ''; TR.mode = 'from'; TR.q = ''; var i = document.getElementById('trQ'); if (i) i.value = ''; trSave(); trSyncAll(); trSyncQ(); }
 function trLocPin() {
-  var ll = (GEOADD && GEOADD.ll) ? GEOADD.ll : anchorLL();
+  var ll = (GEOADD && GEOADD.anchor) ? anchorLL() : ((GEOADD && GEOADD.ll) ? GEOADD.ll : anchorLL());
   if (!ll) return;
   var i = trNearest(ll[0], ll[1]); if (i < 0) { toast('가까운 역을 찾지 못했어요'); return; }
   TR.from = TR_ST[i][0];
@@ -12571,6 +12758,7 @@ document.addEventListener('click', function (ev) {
   if (act === 'gmmode') { grabModeSet(el.getAttribute('data-v')); grabModeClose(); toast(GRAB_MODE === 'blank' ? 'Grab 기본 모드 · 출발·도착 둘 다 직접' : 'Grab 기본 모드 · 내 위치 → 목적지 직접'); return; }
   if (act === 'gmtoday') { grabModeClose(); trOpenRouteFab(); return; }
   if (act === 'detroute') { ev.stopPropagation(); trOpenFromDetail(k); return; }
+  if (act === 'detnear') { ev.stopPropagation(); detNearbyOpen(k); return; }   /* v12.43 — 상세 [이 주변 장소 보기 ›] → 교통 → 주변(그 장소 기준) */
   if (act === 'detshare') { ev.stopPropagation(); trShareDetail(detPlace(k)); return; }
   /* v12.20 #69676 — 최단 루트·요금 출발지 1탭 확인·변경 */
   if (act === 'trorigin') { ev.stopPropagation(); trOriginToggle(); return; }
@@ -12589,9 +12777,11 @@ document.addEventListener('click', function (ev) {
   if (act === 'insopen') { INS = { day: day || UI.day, after: k, before: el.getAttribute('data-before') || '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur', areas: [], areaOpen: false, mpick: false, mday: 0, mslot: 'here' }; renderInsertSheet(); return; }
   /* v12.7 — 📍 지금 내 위치 일정에 넣기 시트 */
   if (act === 'geostart') { geoAddStart(); return; }   /* v12.19 #69066 — 상단 `📍 내 주변 300m · 500m` 탭 → 주변 검색 시트 */
+  if (act === 'nearfab') { ev.preventDefault(); ev.stopPropagation(); geoNearHere(); return; }   /* v12.43 — 홈 [주변] FAB: 현재 위치(GPS) 기준 교통 → 주변 */
   if (act === 'geoday') { var gdn = Number(el.getAttribute('data-day')) || 0; if (!DAYBY[gdn]) return; GEOADD.day = gdn; geoSheetRender(true); return; }   /* v12.35 — 내 주변 장소: 넣을 일차 1~7일차 선택 */
   if (act === 'geonear') { geoSelect(k); return; }
-  if (act === 'geodetail') { ev.stopPropagation(); if (detPlace(k)) openDetail(k); return; }   /* v12.42 — 주변 미리보기 카드 → 장소정보 상세(같은 시트 · 닫으면 주변 탭 복귀) */
+  if (act === 'geodetail') { ev.stopPropagation(); if (detPlace(k)) { TR.scrollSave = { body: sheetBody ? (sheetBody.scrollTop || 0) : 0, list: (document.getElementById('geoNearList') || {}).scrollTop || 0 }; openDetail(k); } return; }   /* v12.42 — 주변 미리보기 카드 → 장소정보 상세 · v12.43 — 돌아올 때 목록 scrollTop 복원 */
+  if (act === 'geocat') { ev.stopPropagation(); geoCatSet(el.getAttribute('data-cat') || 'all'); return; }   /* v12.43 — 주변 분류 칩(전체·식당·카페…) */
   if (act === 'geoopen') { ev.stopPropagation(); var gov = el.getAttribute('data-v'); geoOpenSet(gov === null ? null : gov === '1'); return; }   /* v12.42 — 영업중 토글 */
   if (act === 'georad') { geoSetRad(Number(el.getAttribute('data-rad')) || 0.5); return; }
   if (act === 'geoaddnear') { geoAddNear(); return; }
@@ -13129,7 +13319,7 @@ function entryByKey(day, k) {
   list.forEach(function (e) { if (e.k === k) res = e; });
   return res;
 }
-document.getElementById('backdrop').addEventListener('click', function () { closeSheet(); });
+document.getElementById('backdrop').addEventListener('click', function () { if (SH_CUR.id === 'detail' && SH_HIST.length) { shBackOrClose(); return; } closeSheet(); });   /* v12.43 — 주변에서 연 상세의 배경 탭 = 1단계 뒤로(주변 목록) */
 document.getElementById('backdrop2').addEventListener('click', function () {
   if (sheet2El.classList.contains('on')) { closeSheet2(); DET = { key: '', pick: 0, pickOpen: false, stacked: false, slot: '' }; }
 });
@@ -13477,7 +13667,7 @@ document.addEventListener('keydown', function (e) {
     return;
   }
   if (e.key !== 'Escape') return;
-  if (sheetEl && sheetEl.classList.contains('on')) closeSheet();
+  if (sheetEl && sheetEl.classList.contains('on')) { if (SH_CUR.id === 'detail' && SH_HIST.length) { shBackOrClose(); return; } closeSheet(); }   /* v12.43 — 주변에서 연 상세 Escape = 1단계 뒤로 */
 });
 
 // ---------- boot ----------
@@ -13524,7 +13714,7 @@ window.KARROT = {
   adgSearch: adgSearch, adgAdd: adgAdd, trSharePlace: trSharePlace, trShareGoogle: trShareGoogle, trShareBuild: trShareBuild, get ADG() { return ADG; }, get ADD() { return ADD; }, renderAddSheet: renderAddSheet, renderDetail: renderDetail, openDetail: openDetail,
   trOpen: trOpen, trPick: trPick, trRoute: trRoute, trStops: trStops, trFareSeg: trFareSeg, trNearest: trNearest, trDirURL: trDirURL, trDefView: trDefView, trZoomAt: trZoomAt, TR_ST: TR_ST, TR_XF: TR_XF, TR_LBL: TR_LBL, get TR() { return TR; }, trSyncAll: trSyncAll, trFootHTML: trFootHTML, trName: trName,
   firstMealInfo: firstMealInfo, BTS_ST: BTS_ST, CHAO_PHR: CHAO_PHR, btsNear: btsNear, btsRiverSide: btsRiverSide, btsURL: btsURL,
-  GEOADD: GEOADD, GEO_RADII: GEO_RADII, GEO_SECS: GEO_SECS, geoRadRow: geoRadRow, geoNearPlacesFrom: geoNearPlacesFrom, geoRadCount: geoRadCount, geoListShown: geoListShown, geoFixNear: geoFixNear, geoSelect: geoSelect, geoSetRad: geoSetRad, geoBtsHTML: geoBtsHTML, geoMapURL: geoMapURL, geoCardHTML: geoCardHTML, geoSheetBodyHTML: geoSheetBodyHTML, geoHeadRowHTML: geoHeadRowHTML, geoOpenSet: geoOpenSet, geoIsAmazonNear: geoIsAmazonNear, geoPass: geoPass, geoSheetFootHTML: geoSheetFootHTML, geoSheetRender: geoSheetRender, geoSheetOpen: geoSheetOpen, geoAddStart: geoAddStart, geoAddNear: geoAddNear, geoManual: geoManual, geoEmptyLineHTML: geoEmptyLineHTML, geoGroupedListHTML: geoGroupedListHTML, geoSectionOf: geoSectionOf, geoDayLabel: geoDayLabel,
+  GEOADD: GEOADD, GEO_RADII: GEO_RADII, GEO_SECS: GEO_SECS, geoRadRow: geoRadRow, geoNearPlacesFrom: geoNearPlacesFrom, geoRadCount: geoRadCount, geoListShown: geoListShown, geoFixNear: geoFixNear, geoSelect: geoSelect, geoSetRad: geoSetRad, geoBtsHTML: geoBtsHTML, geoMapURL: geoMapURL, geoCardHTML: geoCardHTML, geoSheetBodyHTML: geoSheetBodyHTML, geoHeadRowHTML: geoHeadRowHTML, geoOpenSet: geoOpenSet, geoIsAmazonNear: geoIsAmazonNear, geoPass: geoPass, geoSheetFootHTML: geoSheetFootHTML, geoSheetRender: geoSheetRender, geoSheetOpen: geoSheetOpen, geoAddStart: geoAddStart, geoAddNear: geoAddNear, geoManual: geoManual, geoEmptyLineHTML: geoEmptyLineHTML, geoGroupedListHTML: geoGroupedListHTML, geoSectionOf: geoSectionOf, geoDayLabel: geoDayLabel, geoDirURL: geoDirURL, geoAnchorDisp: geoAnchorDisp, geoCatPass: geoCatPass, geoCatCounts: geoCatCounts, geoCatSet: geoCatSet, geoCatChipsHTML: geoCatChipsHTML, detBackToNearby: detBackToNearby, detNearbyInfo: detNearbyInfo, detNearbyOpen: detNearbyOpen, geoAnchorClear: geoAnchorClear, geoNearHere: geoNearHere,
   openBookSheet: openBookSheet, bkHasChannels: bkHasChannels, bkMessage: bkMessage, get BOOK() { return BOOK; }, bkLineURL: bkLineURL, bkMailURL: bkMailURL, bkPhoneURL: bkPhoneURL, bkPhoneDigits: bkPhoneDigits, bkSubject: bkSubject, bkNearestHalf: bkNearestHalf, bkDateEN: bkDateEN, bkTime12: bkTime12, bkSelYMD: bkSelYMD, bkTodayYMD: bkTodayYMD, bkRefresh: bkRefresh,
   movCommit: movCommit, movStep: movStep, movToggleRow: movToggleRow, get MOV() { return MOV; }, slotMapOfDay: slotMapOfDay, slotKindOf: slotKindOf,
   rtOpen: rtOpen, rtOptCalc: rtOptCalc, rtOptGo: rtOptGo, rtOptApply: rtOptApply, rtOptCancel: rtOptCancel, rtSelect: rtSelect, rtRefresh: rtRefresh, rtReload: rtReload, get RT() { return RT; }, homeReturnHTML: homeReturnHTML, HOME_RETURN: HOME_RETURN,
