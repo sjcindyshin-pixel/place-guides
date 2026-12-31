@@ -2752,13 +2752,45 @@ html[data-theme="light"] .dhead .dback{color:#C94E78;border-color:rgba(224,109,1
 /* ===== v12.44 (2026-12-31) — ① 상세: [구글] 원형 버튼 제거(제목 탭 = 구글 지도) · [공유] 맨 왼쪽 [공유][교통][Grab][전화] ② 일정 추가: 반경 칩(전체·300m·500m·1km·2km·3km·5km) + 영업중 + 구글에서 더 찾기 ③ 차오프라야강 강 건너: 도보 직행·도보 N분 금지 ===== */
 .dname a.dname-l{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .dname a.dname-l:active{opacity:.7}
-/* v12.49 — 상세 제목 옆 [G 구글 정보] 둥근 필 (흰 원 4색 G + 구글 정보 · 탭 = 구글 지도 장소 정보 새 창) */
-.dname .dginfo{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;margin-left:8px;min-height:24px;padding:2px 10px 2px 4px;border-radius:999px;border:1.25px solid rgba(224,109,147,.62);background:rgba(224,109,147,.10);color:#F08FB0;font-size:12px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;text-decoration:none;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html[data-theme="light"] .dname .dginfo{color:#C94E78;border-color:rgba(224,109,147,.55);background:rgba(224,109,147,.06)}
-.dname .dginfo:active{filter:brightness(1.08)}
-.dname .dginfo .ggb{width:18px;height:18px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
-.dname .dginfo .ggb svg{width:12px;height:12px}
-.dname .dginfo .dginfo-t{flex:none}
+/* v12.54 (#79614) — 상세: ✕는 사진 위 우측 최상단(‹와 좌우 대칭) · 헤더는 제목만 전체 너비 · [🚗 교통 정보] 바로 아래 [G 장소 정보] 배너 */
+.detx{position:absolute;top:12px;right:12px;z-index:4;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(15,17,21,.55);border:1px solid rgba(255,255,255,.34);color:#fff;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font-size:20px;font-weight:800;line-height:1;box-sizing:border-box;box-shadow:none}
+html[data-theme="light"] .detx{background:rgba(255,255,255,.84);border-color:rgba(20,22,26,.16);color:#14161a;box-shadow:0 2px 8px rgba(20,22,26,.16)}
+.detx:active{filter:brightness(1.1)}
+.galwrap .gcount{top:auto;bottom:10px;right:10px}
+.dhead .dname{flex:1 1 auto;min-width:0;width:100%}
+.dgoinfo{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:40px;margin:2px 0 2px;padding:6px 12px;border-radius:13px;border:1.25px solid rgba(224,109,147,.62);background:rgba(224,109,147,.08);color:#F08FB0;font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+html[data-theme="light"] .dgoinfo{color:#C94E78;border-color:rgba(224,109,147,.55);background:rgba(224,109,147,.06)}
+.dgoinfo:active{background:rgba(224,109,147,.18);border-color:var(--accent)}
+.dgoinfo .ggb{flex:none;width:18px;height:18px;background:transparent;box-shadow:none}
+.dgoinfo .ggb svg{display:block;width:17px;height:17px}
+.dgoinfo .dn-t{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
+/* v12.54 (#79641·#79652·#79667·#79679) — 교통(루트) 시트: `예상 시간 N분` 테두리 pill · 구간별 분 breakdown · 3단 위계 · 풀너비 [G 지도 길찾기] · [노선도] 버튼 */
+.brtime{display:inline-flex;align-items:baseline;gap:4px;flex:none;padding:3px 10px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.15;white-space:nowrap;box-sizing:border-box;align-self:flex-start}
+.brtime b{font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+.brhead .brtime,.brttlrow .brtime{margin-left:auto}
+.brttlrow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;min-width:0;width:100%}
+.brttlrow > b{flex:0 1 auto;min-width:0}
+.brbrk{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:13px;font-weight:800;color:var(--text);letter-spacing:-.01em;line-height:1.35;word-break:keep-all;overflow-wrap:break-word;min-width:0}
+.brbrk .bs-t{display:inline}
+.brbrk i{font-style:normal;color:var(--text2);font-weight:800;margin:0 1px}
+.brbrk b{font-family:"DM Sans","Pretendard Variable",sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+.brstn{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:12.5px;font-weight:700;color:var(--text2);letter-spacing:-.01em;line-height:1.3;word-break:keep-all;overflow-wrap:break-word;min-width:0}
+.bralt.bralt-combo,.bralt.bralt-walkcol{flex-direction:column;align-items:stretch;gap:6px}
+.bralt.bralt-combo .bralt-row,.bralt.bralt-walkcol .bralt-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0;width:100%}
+.bralt.bralt-combo .bralt-row .bralt-l,.bralt.bralt-walkcol .bralt-row .bralt-l{flex:1 1 auto;min-width:0;gap:2px}
+.bralt-btnsrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;min-width:0;width:100%}
+.bralt-btnsrow .brgrab{width:100%;min-width:0;height:32px;padding:0 6px;justify-content:center;gap:4px}
+.bralt-btnsrow .bralt-wk{width:100%;min-width:0;height:32px}
+.bralt.bralt-combo > .brgrab.brgmap-row,.bralt.bralt-walkcol > .brgrab.brgmap-row{flex:none;width:100%;margin-left:0;height:38px;border-radius:11px;font-size:13px;justify-content:center;gap:5px}
+.brcard .brtotal.brtr-hasbtn{flex-wrap:wrap;row-gap:6px}
+.brcard .brtotal.brtr-hasbtn .brgrab.brgmap-row{flex:1 1 100%;width:100%;margin-left:0;height:38px;border-radius:11px;font-size:13px;justify-content:center;gap:5px}
+.brlinebtn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 11px;border-radius:10px;border:1.25px solid var(--accent);background:transparent;color:var(--accent);font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.brlinebtn:active{filter:brightness(1.08)}
+.brlinebtn .bl-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px}
+.brlinebtn .bl-ic svg{display:block;width:16px;height:16px}
+.trhead-uni .trnear{min-height:30px;margin:0 0 4px;padding:0 4px;background:transparent;border:0}
+.trnear .tn-k{flex:none;color:var(--text2);font-weight:700}
+.trnear .tn-d{margin-left:auto}
 .drow .v a.drate.dplink{color:inherit;text-decoration:none;display:inline-flex;align-items:baseline;gap:0;-webkit-tap-highlight-color:transparent}
 .drow .v a.drate.dplink:active{opacity:.7}
 .drow .v a.drate.dplink .drev{margin-left:6px}
@@ -2802,7 +2834,7 @@ html[data-theme="light"] .brriver .brr-t b{color:#C94E78}
 .drow .v a.dtel{color:var(--accent);font-weight:700;text-decoration:none;-webkit-tap-highlight-color:transparent}
 html[data-theme="light"] .drow .v a.dtel{color:#C94E78}
 .drow .v a.dtel:active{opacity:.7}
-/* ===== v12.49 (2026-12-31) — #78366 상세 시트: ① 제목 옆 중복 ↗ 제거 + 둥근 [G 구글 정보] 필(흰 원 4색 G + 구글 정보 · 새 창 장소 정보) ② 맨 밑 아웃라인 바 = 🚗 교통 정보 가운데 정렬(↗ 제거 · detDirU 유지) ③ corrAdds 상세(Yum yum) 별점·리뷰·전화 카탈로그 폴백 + phoneOfPlace feat/cb · 별점 리뷰수 rateTxt(N) 폴백 ===== */
+/* ===== v12.49 (2026-12-31) — #78366 상세 시트: ① 제목 옆 중복 ↗ 제거 + 둥근 [G 장소 정보] 필(흰 원 4색 G + 장소 정보 · 새 창 장소 정보) ② 맨 밑 아웃라인 바 = 🚗 교통 정보 가운데 정렬(↗ 제거 · detDirU 유지) ③ corrAdds 상세(Yum yum) 별점·리뷰·전화 카탈로그 폴백 + phoneOfPlace feat/cb · 별점 리뷰수 rateTxt(N) 폴백 ===== */
 /* ===== v12.48 (2026-12-31) — ① 홈 FAB 4→2 ([경로][Grab] 54×54 원형 · gmapFab/nearFab 제거) ② 교통 루트 탭 하단 중복 바 제거 ③ 교통 [주변] 탭 삭제 → 루트|노선도 2탭 균등 ④ 상세 거리 줄 일반 텍스트(↗·a.ddir 제거 · 구글 경로 검색 바 유지) ⑤ 상세 원형 버튼 4칸 고정(전화 없으면 흐린 비활성 [전화]) ===== */
 /* ===== v12.47 (2026-12-31) — 상세 시트 정리: ① 상세 주변 버튼(📍) 제거 ② 그 자리 [🚗 구글 경로 검색 ↗] 로즈 아웃라인 바(자동차 길찾기 1탭 · 거리 줄 detDirU 헬퍼 재사용) ③ 원형 [교통] → [추천 경로] ④ 중복 [📞 문의 전화] 바 버튼 제거(원형 [전화] + 전화 정보 줄만 · 예약 버튼만 남김) ===== */
 .dgoroute .dn-t{letter-spacing:-.02em}
@@ -2869,21 +2901,30 @@ html[data-theme="light"] .detback-hd{background:#F0F1F4;border-color:#D8DBE2;col
 /* v12.53 — 검색 탭·일정 추가 반경 칩: 가로 스크롤 대신 줄바꿈으로 `전체`·`5km` 모두 온전히 노출 */
 #schRad,#insRad{flex-wrap:wrap;overflow:visible;touch-action:pan-y;gap:4px}
 #schRad .gmchip,#insRad .gmchip{height:32px;padding:0 8px;font-size:12.5px}
-.amap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(224,109,147,.07),rgba(180,220,255,.10));padding:8px 6px 8px;min-width:0}
-html[data-theme="light"] .amap{background:linear-gradient(180deg,#FFF4F8,#EEF7FF)}
-.amap-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.amap-rows{position:relative;z-index:1;display:flex;flex-direction:column;gap:7px;min-width:0}
-.amrow{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-width:0}
-.amrow.r1{justify-content:flex-end}
-.amrow.r2{justify-content:flex-start}
-.amrow.r4{justify-content:center}
-.amcap{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 9px;border-radius:999px;border:1px solid rgba(224,109,147,.45);background:var(--surface,rgba(255,255,255,.86));background:var(--surf);color:var(--text);font:inherit;font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;box-shadow:0 1px 2px rgba(20,22,26,.08)}
+/* v12.54 — 지역 지도: 실제 위·경도 좌표 정렬(도심 캡슐 + 실제 강 중심선 리본 + 실제 BTS 역 좌표 라인) + 외곽 지역 줄 */
+.amap{--am-riv1:rgba(96,168,220,.40);--am-riv2:rgba(152,209,244,.62);--am-bts:#74BF5C;--am-bts2:#2E9E7C;--am-dot:#ffffff;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(224,109,147,.07),rgba(180,220,255,.10));padding:8px 6px 8px;min-width:0}
+html[data-theme="light"] .amap{background:linear-gradient(180deg,#FFF4F8,#EEF7FF);--am-riv1:rgba(120,190,235,.55);--am-riv2:rgba(192,232,252,.92);--am-bts:#76C15F;--am-bts2:#2F9E7B;--am-dot:#ffffff}
+.amap-map{position:relative;width:100%;height:580px;overflow:hidden;border-radius:10px;min-width:0}
+.amap-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.amap-caps{position:absolute;inset:0;z-index:1;pointer-events:none}
+.amunit{position:absolute;left:0;top:0;display:inline-block;white-space:nowrap;pointer-events:auto}
+.amcap{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 9px;border-radius:999px;border:1px solid rgba(224,109,147,.45);background:var(--surf);color:var(--text);font:inherit;font-size:12px !important;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;box-shadow:0 1px 2px rgba(20,22,26,.08)}
 .amcap:active{filter:brightness(1.08)}
 .amcap.on{background:var(--accent);border-color:var(--accent);color:var(--accent-text);box-shadow:0 2px 6px rgba(224,109,147,.35)}
 .amcap.amnone{border-style:dashed;color:var(--text2)}
 .amcap.amnone.on{background:var(--accent);border-color:var(--accent);border-style:solid;color:var(--accent-text)}
-.amhotel{display:inline-flex;align-items:center;height:30px;padding:0 8px;border-radius:999px;background:var(--accent-soft);border:1px dashed var(--accent);color:var(--accent);font-size:11px;font-weight:800;line-height:1;white-space:nowrap;box-sizing:border-box}
-.amap-legend{position:relative;z-index:1;display:flex;justify-content:space-between;gap:6px;margin-top:6px;font-size:10.5px;font-weight:700;color:var(--text2);letter-spacing:-.01em}
+.amcap.amout{border-style:dashed;border-color:rgba(224,109,147,.55);background:var(--surf)}
+.amcap.amout.on{background:var(--accent);border-color:var(--accent);border-style:solid;color:var(--accent-text)}
+.amap .amarr{font-size:12px !important;font-weight:800;line-height:1;margin-right:3px;color:var(--accent)}
+.amcap.amout.on .amarr{color:var(--accent-text)}
+.amap-all{position:absolute;left:6px;top:6px;z-index:2}
+.amhotel{position:absolute;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:999px;background:var(--accent-soft);border:1px dashed var(--accent);color:var(--accent);font-size:10px !important;font-weight:800;line-height:1;white-space:nowrap;box-sizing:border-box;pointer-events:none;box-shadow:0 1px 2px rgba(20,22,26,.08)}
+.amap-out{position:relative;z-index:1;margin:7px 2px 0;padding-top:7px;border-top:1px dashed var(--line2)}
+.amap-out-t{font-size:10.5px;font-weight:800;color:var(--text2);letter-spacing:-.01em;margin:0 0 5px 1px}
+.amap-out-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-width:0}
+.amap-legend{position:relative;z-index:1;display:flex;justify-content:space-between;gap:6px;margin-top:7px;font-size:10.5px;font-weight:700;color:var(--text2);letter-spacing:-.01em}
+.amlg{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--am-bts);vertical-align:middle;margin:-2px 4px 0 0}
+.amlg.amlg-r{background:var(--am-bts2)}
 /* 동선 확인: 변경 전/후 배지 토글 + 줄바꿈 칩 + 핀치 지도 */
 .rtvtabs{display:flex;gap:6px;margin:0 0 8px;min-width:0}
 .rtvb{flex:1 1 0;min-width:0;height:34px;padding:0 8px;border-radius:11px;border:1.5px solid var(--line2);background:var(--surf);color:var(--text2);font:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
@@ -7199,56 +7240,292 @@ function insAreaPillLabel(areas) {
   if (areas.length === 1) return '📍 ' + areas[0];
   return '📍 ' + areas[0] + ' 외 ' + (areas.length - 1) + '곳';
 }
-/* ===== v12.53 #79212 — `지역 선택 → 지도` 탭: 순수 인라인 약식 방콕 지역 지도(외부 타일·API 0) =====
-   · D.places(PL) 의 area 값 전수(실제 존재 지역만) · 각 지역 중심 좌표의 위도 밴드로 줄을 나눠 위도(북→남)·경도(서→동) 순으로 파스텔 캡슐 배치
-   · 배경 SVG: 짜오프라야 강 리본 + BTS 수쿰빗 라인 점선 (장식, pointer-events none) · 지도 라벨 글씨는 앱 배율과 무관하게 고정(겹침 0) */
-var AREA_MAP_BANDS = [
-  { id: 'r1', min: 13.795, max: 99 },
-  { id: 'r2', min: 13.753, max: 13.795 },
-  { id: 'r3', min: 13.7385, max: 13.753 },
-  { id: 'r4', min: 13.7235, max: 13.7385 },
-  { id: 'r5', min: 13.71, max: 13.7235 },
-  { id: 'r6', min: -99, max: 13.71 }
-];
-function areaMapGroups() {
+/* ===== v12.54 — `지역 선택 → 지도`: 실제 위·경도 좌표에 정렬한 약식 방콕 지역 지도(외부 타일·API 0) =====
+   · 도심 = 실제 바운딩박스(lat 13.695~13.812 · lng 100.443~100.616) 안의 지역 26곳. 각 지역의 실제 평균 위·경도를
+     선형 투영한 자리에서 시작해, 캡슐 겹침만 최소한으로 밀어내는 반복 완화(relaxation)로 자리를 잡는다.
+     하드 규칙 셋을 어떤 경우에도 어기지 않는다:
+       ① 짜오프라야 강 중심선(CHAO_PHR) 기준 실제 서안(W)/동안(E) — 캡슐 전체가 자기 편에만 머문다(반대편으로 못 넘김)
+       ② BTS 수쿰빗 라인 순서: 시암 → 치들롬 → 나나 → 아속 → 프롬퐁 → 통로 → 에까마이 → 온넛 의 x가 단조 증가
+       ③ 위도 순서: 위도가 높은(북쪽) 지역일수록 y가 위 — 26곳 y가 위도 내림차순으로 단조 증가
+   · 배경 SVG: 실제 강 중심선(CHAO_PHR)을 부드러운 하늘색 리본으로, 실제 역 좌표(BTS_ST)로 수쿰빗·실롬 라인을 그린다(장식 · pointer-events none).
+   · 바운딩박스 밖 외곽 지역은 지도 아래 `외곽 지역` 줄에 방향 화살표를 붙여 나열.
+   · 지도 글씨는 앱 배율과 무관하게 고정(.amap .amcap{font-size:12px !important}) — 배율과 무관하게 겹침 0 */
+var AREA_MAP_GEO = { lat0: 13.695, lat1: 13.812, lng0: 100.443, lng1: 100.616, H: 580, pad: 6, padT: 6, padB: 6, capH: 30, gap: 4.4, rivW: 13, chainGap: 3 };
+var AREA_MAP_CHAIN = ['시암', '치들롬', '나나', '아속', '프롬퐁', '통로', '에까마이', '온넛'];
+/* 외곽 지역 방향 화살표(실제 좌표 기준 수동 표기) — 표에 없으면 바운딩박스 대비 방향으로 자동 계산 */
+var AREA_MAP_OUT_ARROW = { '나콘빠톰': ['←', '서쪽'], '방켄': ['↗', '북동쪽'], '방찬': ['→', '동쪽'], '람캄행': ['→', '동쪽'], '쑤안루앙': ['↘', '동남쪽'] };
+var AREA_MAP_STATS = null;
+var AREA_MAP_RESIZE_T = 0;
+function areaMapChaoLng(lat) {
+  var R = CHAO_PHR, n = R.length;
+  if (!n) return 100.5;
+  if (lat <= R[0][0]) return R[0][1];
+  if (lat >= R[n - 1][0]) return R[n - 1][1];
+  for (var i = 1; i < n; i++) {
+    if (lat <= R[i][0]) { var a = R[i - 1], b = R[i], t = (lat - a[0]) / ((b[0] - a[0]) || 1); return a[1] + t * (b[1] - a[1]); }
+  }
+  return R[n - 1][1];
+}
+function areaMapOutArrow(a) {
+  var G = AREA_MAP_GEO;
+  var dx = a.lng - (G.lng0 + G.lng1) / 2, dy = a.lat - (G.lat0 + G.lat1) / 2;
+  if (dx < -0.06 && Math.abs(dy) < 0.06) return ['←', '서쪽'];
+  if (dx > 0.03 && dy > 0.04) return ['↗', '북동쪽'];
+  if (dx > 0.03 && dy < -0.01) return ['↘', '동남쪽'];
+  if (dx > 0.03) return ['→', '동쪽'];
+  if (dy > 0) return ['↑', '북쪽'];
+  return ['↓', '남쪽'];
+}
+function areaMapStats() {
+  if (AREA_MAP_STATS) return AREA_MAP_STATS;
   var acc = {};
-  PL.forEach(function (p) { if (!p.ll) return; var k = insAreaKey(p); if (!acc[k]) acc[k] = { la: 0, lo: 0, n: 0 }; acc[k].la += p.ll[0]; acc[k].lo += p.ll[1]; acc[k].n++; });
-  var rows = AREA_MAP_BANDS.map(function (b) { return { id: b.id, items: [] }; });
-  insAreaChoices().forEach(function (a) {
-    var c = acc[a.k] || { la: 13.74, lo: 100.55, n: 1 };
-    var lat = c.la / c.n, lng = c.lo / c.n;
-    var ri = 0;
-    for (var i = 0; i < AREA_MAP_BANDS.length; i++) { if (lat >= AREA_MAP_BANDS[i].min && lat < AREA_MAP_BANDS[i].max) { ri = i; break; } }
-    rows[ri].items.push({ k: a.k, n: a.n, lat: lat, lng: lng });
+  PL.forEach(function (p) {
+    if (!p.ll) return;
+    var k = insAreaKey(p), d = acc[k] || (acc[k] = { n: 0, la: 0, lo: 0, W: 0, E: 0 });
+    d.n++; d.la += p.ll[0]; d.lo += p.ll[1];
+    if (btsRiverSide(p.ll[0], p.ll[1]) === 'W') d.W++; else d.E++;
   });
-  rows.forEach(function (r) { r.items.sort(function (x, y) { return x.lng - y.lng; }); });
-  return rows.filter(function (r) { return r.items.length > 0; });
+  var out = [], G = AREA_MAP_GEO;
+  insAreaChoices().forEach(function (a) {
+    var c = acc[a.k]; if (!c) return;
+    var lat = c.la / c.n, lng = c.lo / c.n;
+    var inBox = lat >= G.lat0 && lat <= G.lat1 && lng >= G.lng0 && lng <= G.lng1;
+    out.push({ k: a.k, n: a.n, lat: lat, lng: lng, side: c.W > c.E ? 'W' : 'E', w: c.W, e: c.E, count: c.n, out: !inBox });
+  });
+  AREA_MAP_STATS = out;
+  return out;
+}
+/* ── 좌표 → 픽셀(선형 투영) + 강 중심선(픽셀) ── */
+function areaMapGX(lng, W) { var G = AREA_MAP_GEO; return G.pad + (lng - G.lng0) / (G.lng1 - G.lng0) * (W - 2 * G.pad); }
+function areaMapGY(lat, H) { var G = AREA_MAP_GEO; return G.padT + (G.lat1 - lat) / (G.lat1 - G.lat0) * (H - G.padT - G.padB); }
+function areaMapRX(cy, W, H) { var G = AREA_MAP_GEO; return areaMapGX(areaMapChaoLng(G.lat1 - (cy - G.padT) / (H - G.padT - G.padB) * (G.lat1 - G.lat0)), W); }
+/* ── 캡슐 배치: 실제 좌표 시드 + 하드 제약(강 편 · 수쿰빗 x 단조 · 위도 y 단조) 반복 완화 ── */
+function areaMapSolve(W, H, items) {
+  var G = AREA_MAP_GEO, N = items.length, PAD = G.pad, PADT = G.padT, PADB = G.padB, CAP = G.capH, GAP = G.gap, RIVW = G.rivW, CG = G.chainGap;
+  var X = [], Y = [], WD = [], SD = [], KI = {}, i, j, t;
+  for (i = 0; i < N; i++) { X.push(areaMapGX(items[i].lng, W)); Y.push(areaMapGY(items[i].lat, H)); WD.push(items[i].w); SD.push(items[i].side); KI[items[i].k] = i; }
+  var chain = [];
+  for (i = 0; i < AREA_MAP_CHAIN.length; i++) { if (KI[AREA_MAP_CHAIN[i]] != null) chain.push(KI[AREA_MAP_CHAIN[i]]); }
+  function V(i) { return X[i]; }
+  function clampAll() {
+    for (var i = 0; i < N; i++) {
+      var hw = WD[i] / 2;
+      Y[i] = Math.min(Math.max(Y[i], PADT + CAP / 2), H - PADB - CAP / 2);
+      var rx = areaMapRX(Y[i], W, H);
+      if (SD[i] === 'W') { X[i] = Math.min(X[i], rx - RIVW / 2 - 2 - hw); X[i] = Math.max(X[i], PAD + hw); }
+      else { X[i] = Math.max(X[i], rx + RIVW / 2 + 2 + hw); X[i] = Math.min(X[i], W - PAD - hw); }
+    }
+  }
+  function projChain() {
+    for (var t = 1; t < chain.length; t++) { var a = chain[t - 1], b = chain[t]; if (V(b) < V(a) + CG) X[b] += V(a) + CG - V(b); }
+    for (t = chain.length - 1; t >= 0; t--) { var i = chain[t], hi = W - PAD - WD[i] / 2; if (X[i] > hi) X[i] = hi; if (t > 0) { var p = chain[t - 1]; if (V(p) > V(i) - CG) X[p] -= V(p) - (V(i) - CG); } }
+    for (t = 0; t < chain.length; t++) { i = chain[t]; var lo = PAD + WD[i] / 2; if (X[i] < lo) X[i] = lo; if (t + 1 < chain.length) { var q = chain[t + 1]; if (V(q) < V(i) + CG) X[q] += V(i) + CG - V(q); } }
+  }
+  function projY() {
+    for (var i = 1; i < N; i++) { if (Y[i] < Y[i - 1] + 1) Y[i] = Y[i - 1] + 1; }
+    var over = Y[N - 1] - (H - PADB - CAP / 2); if (over > 0) for (i = 0; i < N; i++) Y[i] -= over;
+    var under = Y[0] - (PADT + CAP / 2); if (under < 0) for (i = 0; i < N; i++) Y[i] -= under;
+  }
+  function violCount() {
+    var v = 0, i, j, t;
+    for (i = 0; i < N; i++) {
+      var hw = WD[i] / 2;
+      if (X[i] - hw < PAD - 1e-6 || X[i] + hw > W - PAD + 1e-6) v++;
+      if (Y[i] - CAP / 2 < PADT - 1e-6 || Y[i] + CAP / 2 > H - PADB + 1e-6) v++;
+      var rx = areaMapRX(Y[i], W, H);
+      if (SD[i] === 'W' && X[i] + hw > rx - RIVW / 2 - 2 + 1e-6) v++;
+      if (SD[i] === 'E' && X[i] - hw < rx + RIVW / 2 + 2 - 1e-6) v++;
+    }
+    for (i = 0; i < N; i++) for (j = i + 1; j < N; j++) {
+      if (Math.abs(X[i] - X[j]) < (WD[i] + WD[j]) / 2 + GAP - 1e-6 && Math.abs(Y[i] - Y[j]) < CAP + GAP - 1e-6) v++;
+    }
+    for (t = 1; t < chain.length; t++) if (V(chain[t]) < V(chain[t - 1]) + CG - 1e-6) v++;
+    for (i = 1; i < N; i++) if (Y[i] < Y[i - 1] + 1 - 1e-6) v++;
+    return v;
+  }
+  var bestV = 1e9, bestX = null, bestY = null;
+  for (var it = 0; it < 4000; it++) {
+    clampAll(); projChain(); projY(); clampAll();
+    var any = false;
+    for (var a = 0; a < N; a++) for (var b = a + 1; b < N; b++) {
+      var dx = (WD[a] + WD[b]) / 2 + GAP - Math.abs(X[a] - X[b]);
+      var dy = CAP + GAP - Math.abs(Y[a] - Y[b]);
+      if (dx > 0 && dy > 0) {
+        any = true;
+        if (dy <= dx) { var sh = dy / 4; if (a < b) { Y[a] -= sh; Y[b] += sh; } else { Y[a] += sh; Y[b] -= sh; } }
+        else { sh = dx / 4; if (X[a] < X[b] || (X[a] === X[b] && a < b)) { X[a] -= sh; X[b] += sh; } else { X[a] += sh; X[b] -= sh; } }
+      }
+    }
+    if (!any || it % 100 === 99) {
+      var v = violCount();
+      if (v < bestV) { bestV = v; bestX = X.slice(); bestY = Y.slice(); }
+      if (!any && v === 0) break;
+    }
+  }
+  var out = [];
+  for (i = 0; i < N; i++) out.push({ x: bestX[i], y: bestY[i], ok: bestV === 0 });
+  return out;
+}
+/* ── 부드러운 SVG path(Catmull-Rom → 베지어) ── */
+function areaMapSmoothD(pts) {
+  if (!pts.length) return '';
+  if (pts.length === 1) return 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+  var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+  for (var i = 0; i < pts.length - 1; i++) {
+    var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || pts[i + 1];
+    var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ' C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+  }
+  return d;
+}
+function areaMapPolyD(pts) {
+  var d = '';
+  for (var i = 0; i < pts.length; i++) d += (i ? ' L' : 'M') + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1);
+  return d;
+}
+/* ── 배경 SVG: 실제 강 중심선 리본 + 실제 역 좌표(BTS_ST) 수쿰빗·실롬 라인 ── */
+function areaMapSvgInner(W, H) {
+  var G = AREA_MAP_GEO, i, p, x, y;
+  var rp = [];
+  for (i = 0; i < CHAO_PHR.length; i++) {
+    p = CHAO_PHR[i];
+    if (p[0] < G.lat0 - 0.02 || p[0] > G.lat1 + 0.02) continue;
+    rp.push([areaMapGX(p[1], W), areaMapGY(p[0], H)]);
+  }
+  var rd = areaMapSmoothD(rp);
+  var s = '';
+  s += '<path d="' + rd + '" fill="none" stroke="var(--am-riv1)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>';
+  s += '<path d="' + rd + '" fill="none" stroke="var(--am-riv2)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  /* BTS 수쿰빗 라인 = BTS_ST[0..46] · 실롬 라인 = 국립체육관 → 시암 → 랏차담리 … 방와 */
+  var sk = [], skDots = [], si = [], siDots = [];
+  for (i = 0; i < 47; i++) {
+    p = BTS_ST[i]; y = areaMapGY(p[1], H); x = areaMapGX(p[2], W);
+    if (y < -46 || y > H + 46) continue;
+    sk.push([x, y]); if (y > G.padT && y < H - G.padB) skDots.push([x, y]);
+  }
+  var silom = [BTS_ST[47], BTS_ST[23]].concat(BTS_ST.slice(48));
+  for (i = 0; i < silom.length; i++) {
+    p = silom[i]; y = areaMapGY(p[1], H); x = areaMapGX(p[2], W);
+    if (y < -46 || y > H + 46) continue;
+    si.push([x, y]); if (y > G.padT && y < H - G.padB) siDots.push([x, y]);
+  }
+  s += '<path d="' + areaMapPolyD(sk) + '" fill="none" stroke="var(--am-bts)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>';
+  s += '<path d="' + areaMapPolyD(si) + '" fill="none" stroke="var(--am-bts2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>';
+  for (i = 0; i < siDots.length; i++) s += '<circle cx="' + siDots[i][0].toFixed(1) + '" cy="' + siDots[i][1].toFixed(1) + '" r="2.2" fill="var(--am-dot)" stroke="var(--am-bts2)" stroke-width="1.3"/>';
+  for (i = 0; i < skDots.length; i++) s += '<circle cx="' + skDots[i][0].toFixed(1) + '" cy="' + skDots[i][1].toFixed(1) + '" r="2.8" fill="var(--am-dot)" stroke="var(--am-bts)" stroke-width="1.5"/>';
+  return s;
 }
 function areaMapHTML(areas) {
   areas = areas || [];
-  var rows = areaMapGroups();
+  var stats = areaMapStats();
+  var outer = stats.filter(function (a) { return a.out; });
   var h = '<div class="amap" id="areaMap" role="group" aria-label="방콕 지역 약식 지도 — 지역을 누르면 바로 걸러져요">';
-  h += '<svg class="amap-svg" viewBox="0 0 360 420" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
-    '<path d="M118 -10 C104 60 96 120 92 180 C88 240 74 300 58 430" fill="none" stroke="rgba(120,190,235,.55)" stroke-width="26" stroke-linecap="round"/>' +
-    '<path d="M118 -10 C104 60 96 120 92 180 C88 240 74 300 58 430" fill="none" stroke="rgba(160,215,245,.75)" stroke-width="10" stroke-linecap="round"/>' +
-    '<path d="M150 168 C214 196 268 226 342 276" fill="none" stroke="rgba(224,109,147,.65)" stroke-width="2.4" stroke-dasharray="2 7" stroke-linecap="round"/>' +
-    '<circle cx="150" cy="168" r="4" fill="rgba(224,109,147,.8)"/><circle cx="342" cy="276" r="4" fill="rgba(224,109,147,.8)"/>' +
-    '</svg>';
-  h += '<div class="amap-rows">';
-  h += '<div class="amrow r2"><button type="button" class="amcap amnone' + (!areas.length ? ' on' : '') + '" data-act="areamapclear" aria-pressed="' + (!areas.length) + '">전체</button></div>';
-  rows.forEach(function (r, ri) {
-    h += '<div class="amrow r' + (ri + 1) + '" data-band="' + r.id + '">';
-    r.items.forEach(function (a) {
-      var on = areas.indexOf(a.k) >= 0;
-      h += '<button type="button" class="amcap' + (on ? ' on' : '') + '" data-act="areamapchip" data-scope="sch" data-area="' + esc(a.k) + '" aria-pressed="' + on + '" aria-label="' + esc(a.n + ' 지역' + (on ? ' · 선택됨' : '')) + '">' + esc(a.n) + '</button>';
-      if (a.k === '통로') h += '<span class="amhotel" aria-hidden="true">🏨 숙소</span>';
-    });
-    h += '</div>';
-  });
+  h += '<div class="amap-map" id="areaMapMap">';
+  h += '<svg class="amap-svg" viewBox="0 0 328 580" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>';
+  h += '<div class="amap-caps" id="areaMapCaps"></div>';
+  h += '<button type="button" class="amcap amnone amap-all' + (!areas.length ? ' on' : '') + '" id="areaMapAll" data-act="areamapclear" aria-pressed="' + (!areas.length) + '">전체</button>';
   h += '</div>';
-  h += '<div class="amap-legend"><span>🌊 짜오프라야 강</span><span>┄ BTS 수쿰빗 라인</span></div>';
+  if (outer.length) {
+    h += '<div class="amap-out" id="areaMapOut"><div class="amap-out-t">외곽 지역</div><div class="amap-out-row">';
+    outer.forEach(function (a) {
+      var on = areas.indexOf(a.k) >= 0;
+      var ar = AREA_MAP_OUT_ARROW[a.k] || areaMapOutArrow(a);
+      h += '<button type="button" class="amcap amout' + (on ? ' on' : '') + '" data-act="areamapchip" data-scope="sch" data-area="' + esc(a.k) + '" aria-pressed="' + on + '" aria-label="' + esc(a.k + ' 지역 · ' + ar[1] + ' 방향' + (on ? ' · 선택됨' : '')) + '"><span class="amarr" aria-hidden="true">' + ar[0] + '</span>' + esc(a.n) + '</button>';
+    });
+    h += '</div></div>';
+  }
+  h += '<div class="amap-legend"><span>🌊 짜오프라야 강</span><span><i class="amlg" aria-hidden="true"></i>BTS 수쿰빗 · <i class="amlg amlg-r" aria-hidden="true"></i>실롬</span></div>';
   h += '</div>';
   return h;
+}
+/* ── 실제 DOM 캡슐 폭을 재서 배치(겹침 0) + SVG 다시 그림 ── */
+function areaMapPaint() {
+  try {
+    var m = document.getElementById('areaMap'); if (!m) return false;
+    var mp = m.querySelector('.amap-map'), caps = m.querySelector('.amap-caps'), svg = m.querySelector('svg.amap-svg');
+    if (!mp || !caps || !svg) return false;
+    var W = Math.round(mp.clientWidth); if (W < 160) return false;
+    var G = AREA_MAP_GEO, H = G.H;
+    mp.style.height = H + 'px';
+    var sel = SCH.areas || [];
+    var stats = areaMapStats().filter(function (a) { return !a.out; });
+    stats.sort(function (a, b) { return (b.lat - a.lat) || (a.lng - b.lng); });
+    var html = '';
+    stats.forEach(function (a) {
+      var on = sel.indexOf(a.k) >= 0;
+      html += '<span class="amunit" data-k="' + esc(a.k) + '"><button type="button" class="amcap' + (on ? ' on' : '') + '" data-act="areamapchip" data-scope="sch" data-area="' + esc(a.k) + '" aria-pressed="' + on + '" aria-label="' + esc(a.n + ' 지역' + (on ? ' · 선택됨' : '')) + '">' + esc(a.n) + '</button>' + (a.k === '통로' ? '<span class="amhotel" aria-hidden="true">🏨 숙소</span>' : '') + '</span>';
+    });
+    caps.innerHTML = html;
+    var units = [].slice.call(caps.children), items = [], i;
+    for (i = 0; i < stats.length; i++) {
+      var r = units[i].getBoundingClientRect();
+      /* 🏨 숙소 배지는 통로 캡슐에 position:absolute로 달린 주석 — 캡슐 배치·겹침 계산에는 캡슐 폭만 쓴다 */
+      items.push({ k: stats[i].k, lat: stats[i].lat, lng: stats[i].lng, side: stats[i].side, w: r.width, el: units[i] });
+    }
+    var pos = areaMapSolve(W, H, items);
+    for (i = 0; i < items.length; i++) {
+      units[i].style.left = (pos[i].x - items[i].w / 2).toFixed(2) + 'px';
+      units[i].style.top = (pos[i].y - G.capH / 2).toFixed(2) + 'px';
+    }
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = areaMapSvgInner(W, H);
+    areaMapPlaceHotel(m, mp, W, H);
+    m.setAttribute('data-mapw', String(W));
+    return true;
+  } catch (e) { return false; }
+}
+/* 🏨 숙소 배지: 통로 캡슐 옆 빈 자리(왼쪽 → 오른쪽 → 위 → 아래)에 떠 있는 주석으로 놓는다 — 캡슐과 겹치지 않고 지도 안 */
+function areaMapPlaceHotel(m, mp, W, H) {
+  var unit = m.querySelector('.amunit[data-k="통로"]'); if (!unit) return;
+  var hb = unit.querySelector('.amhotel'); if (!hb) return;
+  var btn = unit.querySelector('.amcap'); if (!btn) return;
+  hb.className = 'amhotel';
+  hb.style.left = hb.style.top = hb.style.right = hb.style.bottom = '';
+  var bw = hb.offsetWidth, bh = hb.offsetHeight;
+  var br = btn.getBoundingClientRect(); /* 버튼 = 유닛(배지 absolute) 기준 박스 */
+  var x0 = br.left - mp.getBoundingClientRect().left, y0 = br.top - mp.getBoundingClientRect().top;
+  var w = br.width, h = br.height;
+  var caps = [].slice.call(m.querySelectorAll('.ap-caps .amcap, .amap-caps .amcap'));
+  var mrr = mp.getBoundingClientRect();
+  var others = caps.filter(function (c) { return c !== btn; }).map(function (c) { var r = c.getBoundingClientRect(); return { l: r.left - mrr.left, r: r.right - mrr.left, t: r.top - mrr.top, b: r.bottom - mrr.top }; });
+  var all = m.querySelector('#areaMapAll'); if (all) { var ar = all.getBoundingClientRect(); others.push({ l: ar.left - mrr.left, r: ar.right - mrr.left, t: ar.top - mrr.top, b: ar.bottom - mrr.top }); }
+  var cands = [
+    { cls: 'amhotel-l', left: x0 - 4 - bw, top: y0 + (h - bh) / 2 },
+    { cls: 'amhotel-r', left: x0 + w + 4, top: y0 + (h - bh) / 2 },
+    { cls: 'amhotel-t', left: x0 + (w - bw) / 2, top: y0 - 3 - bh },
+    { cls: 'amhotel-b', left: x0 + (w - bw) / 2, top: y0 + h + 3 }
+  ];
+  var pick = null;
+  for (var i = 0; i < cands.length && !pick; i++) {
+    var c = cands[i];
+    if (c.left < 2 || c.left + bw > W - 2 || c.top < 2 || c.top + bh > H - 2) continue;
+    var bad = false;
+    for (var j = 0; j < others.length; j++) {
+      var o = others[j];
+      if (c.left < o.r + 2 && c.left + bw > o.l - 2 && c.top < o.b + 2 && c.top + bh > o.t - 2) { bad = true; break; }
+    }
+    if (!bad) pick = c;
+  }
+  if (!pick) pick = cands[0];
+  hb.className = 'amhotel ' + pick.cls;
+  hb.style.left = (pick.left - x0).toFixed(2) + 'px';
+  hb.style.top = (pick.top - y0).toFixed(2) + 'px';
+}
+function areaMapReflow() {
+  if (!document.getElementById('areaMap')) return;
+  areaMapPaint();
+  setTimeout(areaMapPaint, 120);
+  setTimeout(areaMapPaint, 420);
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { areaMapPaint(); }); } catch (e) {}
+}
+if (!window.__areaMapResizeBound) {
+  window.__areaMapResizeBound = 1;
+  window.addEventListener('resize', function () {
+    if (!document.getElementById('areaMap')) return;
+    clearTimeout(AREA_MAP_RESIZE_T);
+    AREA_MAP_RESIZE_T = setTimeout(function () { areaMapPaint(); }, 120);
+  });
 }
 function insAreaBlockHTML(S, scope) {
   var areas = S.areas || [];
@@ -7272,6 +7549,7 @@ function areaWrapPaint(scope) {
   var S = scope === 'sch' ? SCH : INS;
   var w = document.getElementById('areaWrap_' + scope);
   if (w) w.innerHTML = insAreaBlockHTML(S, scope);
+  if (scope === 'sch' && S.areaOpen && S.areaTab === 'map') areaMapReflow();   /* v12.54 — 실제 좌표 지도: DOM 폭을 재서 캡슐 배치 */
 }
 function areaStateOf(scope) { return scope === 'sch' ? SCH : INS; }
 /* ---- v12.37 검색 탭 종류(복수 선택) — 실제 장소 DB(p.t)의 카테고리를 자동 추출 ---- */
@@ -7810,6 +8088,7 @@ function afterSearchTab() {
   schRadReveal();
   try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(schRadReveal); } catch (e) {}
   setTimeout(schRadReveal, 250);
+  areaMapReflow();   /* v12.54 — 지역 선택 지도 탭이 열린 채 복원되면 실제 좌표 캡슐 재배치 */
 }
 function schRadReveal() {
   try {
@@ -11037,18 +11316,18 @@ function renderDetail() {
   var dPh = phoneOfPlace(p);   /* v12.39 — 전화번호 있는 장소만 [전화] 원탭 버튼 · v12.46 — 정보 줄 전화 행에도 사용 */
   var photos = p.photos || [];
   var h = '';
-  /* v12.27 #72106/#72116 — 전 장소 스와이프 멀티 사진 갤러리: 2장+ = 가로 scroll-snap · 우상단 1/N 반투명 배지 · 하단 점 / 1장 = 배지·점 없이 단일 사진 / 0장 = 이모지 */
+  /* v12.53 — 상세 좌상단 `‹` 뒤로 버튼: 사진(또는 폴백) 왼쪽 상단(위 galwrap 안) · v12.54 (#79614) — `✕` 닫기 버튼은 사진 위 우측 최상단(‹와 좌우 대칭) */
+  var detBack = detBackToNearby();
+  var detXBtn = '<button type="button" class="sh-x detx" data-act="closesheet" aria-label="' + (detBack ? '한 단계 전으로 — 주변 목록으로' : '닫기') + '">✕</button>';
+  /* v12.27 #72106/#72116 — 전 장소 스와이프 멀티 사진 갤러리: 2장+ = 가로 scroll-snap · 하단 우측 1/N 반투명 배지 · 하단 점 / 1장 = 배지·점 없이 단일 사진 / 0장 = 이모지 */
   if (photos.length) {
     var galMulti = photos.length > 1;
-    h += '<div class="galwrap"><button type="button" class="detback" data-act="navback" aria-label="뒤로">' + NAV_BACK_SVG + '</button><div class="gal' + (galMulti ? ' multi' : '') + '" id="gal">' + photos.map(function (f, i) { return '<div class="gi"><img src="' + photoSrc(f) + '" alt="' + esc(p.name) + ' 사진 ' + (i + 1) + '" loading="' + (i === 0 ? 'eager' : 'lazy') + '" decoding="async"></div>'; }).join('') + '</div>' + (galMulti ? '<span class="gcount" id="gcount" aria-hidden="true">1/' + photos.length + '</span>' : '') + '</div>';
+    h += '<div class="galwrap"><button type="button" class="detback" data-act="navback" aria-label="뒤로">' + NAV_BACK_SVG + '</button>' + detXBtn + '<div class="gal' + (galMulti ? ' multi' : '') + '" id="gal">' + photos.map(function (f, i) { return '<div class="gi"><img src="' + photoSrc(f) + '" alt="' + esc(p.name) + ' 사진 ' + (i + 1) + '" loading="' + (i === 0 ? 'eager' : 'lazy') + '" decoding="async"></div>'; }).join('') + '</div>' + (galMulti ? '<span class="gcount" id="gcount" aria-hidden="true">1/' + photos.length + '</span>' : '') + '</div>';
     if (galMulti) h += '<div class="gdots" id="gdots">' + photos.map(function (_, i) { return '<i' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join('') + '</div>';
   } else {
-    h += '<div class="gal"><div class="gi"><div class="ph">' + catEmoji(p.t) + '</div></div></div>';
+    h += '<div class="galwrap"><button type="button" class="detback" data-act="navback" aria-label="뒤로">' + NAV_BACK_SVG + '</button>' + detXBtn + '<div class="gal"><div class="gi"><div class="ph">' + catEmoji(p.t) + '</div></div></div></div>';
   }
-  /* v12.53 — 상세 좌상단 `‹` 뒤로 버튼: 사진 있으면 사진 왼쪽 상단(위 galwrap 안) · 사진 없으면 헤더 맨 왼쪽 (기존 [‹ 돌아가기] 필 제거) */
-  var detBack = detBackToNearby();
-  h += '<div class="dhead' + (photos.length ? '' : ' has-hdback') + '">';
-  if (!photos.length) h += '<button type="button" class="detback detback-hd" data-act="navback" aria-label="뒤로">' + NAV_BACK_SVG + '</button>';
+  h += '<div class="dhead">';
   /* v12.46 — 제목 탭 = 구글 장소 정보(cid/map URL) · v12.44 자동차 길찾기(dir/?api=1 · v12.44.1 #77945)는 거리 줄 링크로 이동
      · GPS(GEO.ll) 유효하면 origin=<내 좌표> 포함, 없으면 origin 생략(destination+travelmode=driving)
      · 좌표 없으면 기존 구글 장소 URL(detPlaceU) 폴백 · place_id 는 ChIJ… 형식 검증 시만 */
@@ -11062,11 +11341,10 @@ function renderDetail() {
       '&destination=' + Number(p.ll[0]).toFixed(6) + ',' + Number(p.ll[1]).toFixed(6) + '&travelmode=driving' +
       ((p.place_id && /^ChIJ[A-Za-z0-9_-]{10,}$/.test(String(p.place_id))) ? ('&destination_place_id=' + encodeURIComponent(p.place_id)) : '');
   }
-  /* v12.49 — 제목 옆 중복 ↗ 제거 · 제목 옆 [G 구글 정보] 둥근 필(탭 = 같은 구글 지도 장소 정보 detTitleU 새 창) · 제목 자체도 같은 링크 유지 */
-  var detInfoChip = '<a class="dginfo" href="' + esc(detTitleU) + '" target="_blank" rel="noopener" data-gmap="1" aria-label="' + esc(p.name + ' 구글 지도 장소 정보 열기') + '"><span class="ggb" aria-hidden="true">' + G_GICON + '</span><span class="dginfo-t">구글 정보</span></a>';
-  if (detTitleU) h += '<h2 class="dname"><a class="dname-l" href="' + esc(detTitleU) + '" target="_blank" rel="noopener" data-gmap="1" aria-label="' + esc(p.name + ' 구글 지도 장소 정보') + '">' + esc(p.name) + '</a>' + detInfoChip + '</h2>';
+  /* v12.54 (#79614) — 헤더는 제목만 전체 너비(제목 자체는 같은 구글 지도 링크 유지) · ✕는 사진 위 우측 최상단 · `장소 정보`는 교통 정보 아래 배너로 */
+  if (detTitleU) h += '<h2 class="dname"><a class="dname-l" href="' + esc(detTitleU) + '" target="_blank" rel="noopener" data-gmap="1" aria-label="' + esc(p.name + ' 구글 지도 장소 정보') + '">' + esc(p.name) + '</a></h2>';
   else h += '<h2 class="dname">' + esc(p.name) + '</h2>';
-  h += '<button type="button" class="sh-x" data-act="closesheet" aria-label="' + (detBack ? '한 단계 전으로 — 주변 목록으로' : '닫기') + '">✕</button></div>';
+  h += '</div>';
   h += '<div class="dtags">' + detailTags(p, cand) + '</div>';
   h += '<div class="drows">';
   h += '<div class="drow"><span class="k">영업</span><span class="v">' + esc(String(p.hours || '').replace(/^[\s•·|\-]+/, '') || '영업시간 미확인') + ' <span class="opent' + (open ? '' : ' closed') + '">' + (open ? '영업중' : '영업종료') + '</span></span></div>';
@@ -11107,6 +11385,8 @@ function renderDetail() {
   /* v12.47 — 주변 버튼 제거 · 그 자리 [🚗 구글 경로 검색 ↗]: 거리 줄과 같은 자동차 길찾기 헬퍼(detDirU · GPS origin · place_id)를 새 창으로 열어 1탭에 소요 시간 확인(좌표 없는 장소는 버튼 숨김) */
   /* v12.49 — 맨 밑 아웃라인 바: 문구 `교통 정보` · 가운데 정렬(우측 ↗ 제거) · href = detDirU 그대로 */
   if (detHasLL) h += '<a class="dgoroute" href="' + esc(detDirU) + '" target="_blank" rel="noopener" data-gmap="1" data-dir="1" aria-label="' + esc((GEO ? '내 위치' : '숙소') + '에서 ' + p.name + '까지 교통 정보 · 구글 지도 자동차 경로 검색') + '"><span class="dn-ic" aria-hidden="true">🚗</span><span class="dn-t">교통 정보</span></a>';
+  /* v12.54 (#79614) — [🚗 교통 정보] 바로 아래 [G 장소 정보] 배너: 같은 너비·높이·라운딩·가운데 정렬 · 4색 Google G + `장소 정보` (새 창 구글 지도 장소 정보 detTitleU) */
+  h += '<a class="dginfo dgoinfo" href="' + esc(detTitleU) + '" target="_blank" rel="noopener" data-gmap="1" title="장소 정보 열기" aria-label="' + esc(p.name + ' 장소 정보 열기') + '"><span class="ggb" aria-hidden="true">' + G_GICON + '</span><span class="dn-t">장소 정보</span></a>';
   var gpinH = grabPinHintHTML(p);
   if (gpinH) h += gpinH;
   /* v12.47 — 맨 마지막 줄: [예약] 만(데이터 있는 곳만 · 없으면 줄 숨김) · 중복 [📞 문의 전화] 바 버튼 제거(전화는 원형 [전화] + 정보 줄 전화 행만) */
@@ -12953,10 +13233,24 @@ function brCrossSumHTML(live) {
 function brWalkSumHTML(min) {
   return '<div class="brsum" data-brwalkfree="1"><span class="bs-t">약 <b>' + min + '분</b> · <em>무료</em></span></div>';
 }
+/* v12.54 (#79641·#79652·#79667·#79679) — 교통 카드 공통: `예상 시간 N분` 테두리 pill · 구간별 실제 계산 분 breakdown · [노선도] 탭 이동 버튼 */
+function brTimePillHTML(min, isLive) {
+  var t = '예상 시간 ' + (isLive ? '' : '약 ') + min + '분';
+  return '<span class="brtime" data-brtime="1" aria-label="' + esc(t) + '">' + esc('예상 시간 ' + (isLive ? '' : '약 ')) + '<b>' + min + '분</b></span>';
+}
+function brBreakdownHTML(parts) {
+  /* parts = [라벨, 분, 라벨, 분, 라벨, 분] — 코드가 이미 계산한 구간 분을 그대로 표시 */
+  var segs = [];
+  for (var i = 0; i + 1 < parts.length; i += 2) segs.push(esc(parts[i]) + '(<b>' + parts[i + 1] + '분</b>)');
+  return '<div class="brbrk" data-brbrk="1"><span class="bs-t">' + segs.join('<i aria-hidden="true"> → </i>') + '</span></div>';
+}
+function brLineTabBtnHTML() {
+  return '<button type="button" class="brlinebtn" data-act="trtab" data-tab="map" aria-label="노선도 탭으로 이동"><span class="bl-ic" aria-hidden="true">' + SUBWAY_ICON_SVG + '</span>노선도</button>';
+}
 function brDirectBtnsHTML(c) {
   /* v12.17 #68229 — [G 실시간 교통 ↗] 왼쪽 · [Grab] 오른쪽 (1fr 1fr 동일 크기 · 공식 두 줄 Grab 로고) */
   return '<div class="brbtnrow">' +
-    '<a class="brgrab brgrab-full brgmap" href="' + esc(brDriveURL(c)) + '" target="_blank" rel="noopener" data-brdrive="1" aria-label="' + esc(c.bName + '까지 실시간 교통 · 구글 지도 길찾기') + '"><span class="ggb" aria-hidden="true">' + G_GICON + '</span>실시간 교통 ↗</a>' +
+    '<a class="brgrab brgrab-full brgmap" href="' + esc(brDriveURL(c)) + '" target="_blank" rel="noopener" data-brdrive="1" aria-label="' + esc(c.bName + '까지 실시간 교통 · 구글 지도 길찾기') + '"><span class="ggb" aria-hidden="true">' + G_GICON + '</span>지도 길찾기</a>' +
     '<a class="brgrab brgrab-full" href="' + esc(brGrabDirect(c)) + '" target="_blank" rel="noopener" data-brgrab="direct" aria-label="' + esc(c.bName + '까지 Grab') + '">' + GRAB_WM_SVG + '</a></div>';
 }
 /* v12.17 #68030 — 합계 줄(.brtotal.brtr-hasbtn)의 [G 지도 길찾기 ↗]가 좁아서 다음 줄로 내려가면 full-width */
@@ -13322,11 +13616,11 @@ function trNearHTML(c) {
   var x = nearestTransit(ll);
   if (!x || x.km > 25) return '';   /* 방콕 도시권 밖(예: 서울)에서는 숨김 */
   var dt = fmtDistObj(x.km), nm = x.sysLab + ' ' + (typeof STN_KO_SHORT !== 'undefined' && STN_KO_SHORT[x.ko] ? STN_KO_SHORT[x.ko] : x.ko);
-  return '<a class="trnear" id="trNear" data-trnear="1" href="' + esc(stationWalkURL(ll, x)) + '" target="_blank" rel="noopener" aria-label="' + esc('가장 가까운 역 ' + nm + ' · ' + dt.d + ' · 구글 지도 도보 길찾기') + '">' +
+  /* v12.54 (#79667) — 상단 중복 `G 지도 ↗` 링크 제거(카드마다 지도 길찾기 버튼 있음) → 얇은 1줄 안내 `가까운 역 · BTS 통로 970m` */
+  return '<div class="trnear" id="trNear" data-trnear="1">' +
     '<span class="tn-ic" aria-hidden="true">🚇</span>' +
-    '<span class="tn-t"><b>' + esc(nm) + '</b></span>' +
-    '<span class="tn-d">' + esc(dt.d) + '</span>' +
-    '<span class="tn-go"><span class="ggb" aria-hidden="true">' + G_GICON + '</span>지도<span class="tn-arr" aria-hidden="true">↗</span></span></a>';
+    '<span class="tn-t"><span class="tn-k">가까운 역</span> · <b>' + esc(nm) + '</b></span>' +
+    '<span class="tn-d">' + esc(dt.d) + '</span></div>';
 }
 /* v12.26 #71865 — 통합 시트 ③: 📍 내 주변 장소(반경 300m~5km) 진입 1줄 → 기존 geoAddStart 시트 · v12.36 문구 통일 */
 function trGeoLinkHTML() {
@@ -13381,7 +13675,7 @@ function trRouteBodyHTML() {
     h += '<div class="brriver" id="brRiver" data-brriver="1" role="note"><span class="brr-ic" aria-hidden="true">🌊</span><span class="brr-t"><b>강 건너</b> · 페리/다리 우회 필요 · 직선 ' + esc(fmtDistObj(hav(c.aLL, c.bLL)).d) + '</span>' + brGmapBtn(c, 'walking', '구글 도보 ↗') + '</div>';
   }
   opts.forEach(function (o, idx) {
-    var feat = idx === 0, badge = feat ? '<span class="brreco" data-brreco="1">추천</span><span class="brbadge" data-brbadge="' + o.k + '">⚡ 최단</span>' : '';
+    var feat = idx === 0, badge = feat ? '<span class="brbadge brreco" data-brreco="1" data-brbadge="' + o.k + '">⚡ 최단 추천</span>' : '';
     if (o.k === 'walkdir') {
       var wd = b.walkdir;
       var wmtxt = wd.km < 1 ? ('약 ' + Math.max(10, Math.round(wd.km * 1000 / 10) * 10) + 'm') : (wd.km.toFixed(1) + 'km');
@@ -13406,23 +13700,25 @@ function trRouteBodyHTML() {
         ? '<div class="brleg" data-legwalk="b"><span class="bric" aria-hidden="true">🚶</span><span class="brt"><b>' + esc(t.b.en) + '</b>→도착 ' + cm3 + '분 도보 <em>무료</em></span></div>'
         : '<div class="brleg" data-leggrab="b"><span class="bric" aria-hidden="true">🛵</span><span class="brt"><b>' + esc(t.b.en) + '</b>→도착 ' + cm3 + '분 <em>~฿' + fmtN(t.x3) + '</em></span>' +
           '<a class="brgrab" href="' + esc(brGrabB(c, t.b)) + '" target="_blank" rel="noopener" data-brgrab="b" aria-label="도착지까지 Grab">' + GRAB_WM_SVG + '</a></div>';
+      /* v12.54 (#79641·#79652·#79667) — Grab + 전철: `예상 시간 N분` pill · 구간별 분 breakdown · 역명 줄 전체 가로폭(우측 버튼과 겹침 0) · 아래 2열 Grab 버튼 + 풀너비 [G 지도 길찾기] */
+      var brkC = brBreakdownHTML([(aW ? '도보' : 'Grab'), cm1, '전철', r.mins, (bW ? '도보' : 'Grab'), cm3]);
+      var stnC = '<div class="brstn" data-brstn="1">' + esc(t.a.en) + ' → ' + esc(t.b.en) + ' · ' + r.stops + '정거장' + (xf ? ' · 환승 ' + esc(xf) + ' · ' + brXferTicketTxt(r) : '') + '</div>';
       if (feat) {
         h += '<div class="brcard brfeat" data-brcard="1" data-brk="combo" data-ast="' + esc(t.a.code) + '" data-bst="' + esc(t.b.code) + '" data-legam="' + t.am + '" data-legbm="' + t.bm + '">' +
-          '<div class="brhead">' + badge + '<span class="brttl">Grab + 🚇 전철</span></div>' +
+          '<div class="brhead">' + badge + '<span class="brttl">Grab + 🚇 전철</span>' + brTimePillHTML(comboMin, !!liveC) + '</div>' +
           legA +
           '<div class="brleg"><span class="bric" aria-hidden="true">🚇</span><span class="brt"><b>' + esc(t.a.en) + '</b>→<b>' + esc(t.b.en) + '</b> ' + r.mins + '분 <em>฿' + fmtN(r.total) + '</em> <small>· ' + r.stops + '정거장' + (xf ? ' · 환승 ' + esc(xf) + ' · ' + brXferTicketTxt(r) : '') + '</small></span></div>' +
-          legB +
-          /* v12.17 #68030 — Grab + 전철 카드에도 [G 지도 길찾기 ↗] (전철 + 도보 카드와 동일 스타일 · transit) */
-          '<div class="brtotal brtr-hasbtn">' + brSumHTML(comboMin, t.totalFare, '', liveC) + brGmapBtn(c, 'transit', '지도 길찾기 ↗') + '</div>' +
+          legB + brkC +
+          '<div class="brtotal brtr-hasbtn">' + brSumHTML(comboMin, t.totalFare, '', liveC) + brGmapBtn(c, 'transit', '지도 길찾기') + '</div>' +
           '</div>';
       } else {
-        var btnsC = '<span class="bralt-btns">' +
+        var btnsC = '<span class="bralt-btnsrow">' +
           (aW ? '<span class="bralt-wk" data-legwalk="a">🚶 출발→역 ' + cm1 + '분</span>' : '<a class="brgrab" href="' + esc(brGrabA(c, t.a)) + '" target="_blank" rel="noopener" data-brgrab="a" aria-label="' + esc(t.a.en + '역까지 Grab') + '">출발→역' + GRAB_WM_SVG + '</a>') +
           (bW ? '<span class="bralt-wk" data-legwalk="b">🚶 역→도착 ' + cm3 + '분</span>' : '<a class="brgrab" href="' + esc(brGrabB(c, t.b)) + '" target="_blank" rel="noopener" data-brgrab="b" aria-label="도착지까지 Grab">역→도착' + GRAB_WM_SVG + '</a>') +
           '</span>';
         h += '<div class="bralt bralt-combo" data-brcombo="1" data-brk="combo" data-legam="' + t.am + '" data-legbm="' + t.bm + '">' +
-          '<div class="bralt-row"><div class="bralt-l"><b>Grab + 🚇 전철</b>' + brSumHTML(comboMin, t.totalFare, '', liveC) + '<div class="brdet">' + esc(t.a.en) + ' → ' + esc(t.b.en) + ' · ' + r.stops + '정거장' + (r.xfers.length ? ' · ' + brXferTicketTxt(r) : '') + '</div></div>' +
-          btnsC + '</div>' + brGmapBtn(c, 'transit', '지도 길찾기 ↗') + '</div>';
+          '<div class="bralt-row"><div class="bralt-l"><div class="brttlrow"><b>Grab + 🚇 전철</b>' + brTimePillHTML(comboMin, !!liveC) + '</div>' + brSumHTML(comboMin, t.totalFare, '', liveC) + stnC + brkC + '</div></div>' +
+          btnsC + brGmapBtn(c, 'transit', '지도 길찾기') + '</div>';
       }
     } else if (o.k === 'direct') {
       var dd = b.direct;
@@ -13430,24 +13726,30 @@ function trRouteBodyHTML() {
       var liveD = lvD ? { min: dmin, traffic: lvD.traffic, delay: lvD.delay_min } : null;
       /* v12.45 — 강 건너 구간은 직선거리 `약 4분 · ~฿40` 대신 `다리 우회 · 실시간 확인` (실시간 응답 시 실시간 N분 · 다리 우회) */
       var directSum = b.cross ? brCrossSumHTML(liveD) : brSumHTML(dmin, dd.fare, '~', liveD);
+      var pillD = (b.cross && !liveD) ? '' : brTimePillHTML(dmin, !!liveD);
       if (feat) {
         h += '<div class="brcard brfeat" data-brdirect="1" data-brk="direct">' +
-          '<div class="brhead">' + badge + '<span class="brttl">Grab 직행</span></div>' +
+          '<div class="brhead">' + badge + '<span class="brttl">Grab 직행</span>' + pillD + '</div>' +
           directSum + brDirectBtnsHTML(c) + '</div>';
       } else {
-        h += '<div class="bralt" data-brdirect="1" data-brk="direct"><div class="bralt-l"><b>Grab 직행</b>' + directSum + '</div>' + brDirectBtnsHTML(c) + '</div>';
+        h += '<div class="bralt" data-brdirect="1" data-brk="direct"><div class="bralt-l"><div class="brttlrow"><b>Grab 직행</b>' + pillD + '</div>' + directSum + '</div>' + brDirectBtnsHTML(c) + '</div>';
       }
     } else if (o.k === 'walk') {
       var w = b.walk;
+      /* v12.54 (#79641·#79652·#79667·#79679) — 전철 + 도보: `예상 시간 약 N분` pill · `도보(N분) → 전철(M분) → 도보(K분)` · 역명 줄 · 우측 [노선도] 버튼(노선도 탭 즉시 이동) · 아래 풀너비 [G 지도 길찾기] */
+      var brkW = brBreakdownHTML(['도보', w.w1, '전철', w.route.mins, '도보', w.w3]);
+      var stnW = '<div class="brstn" data-brstn="1">' + esc(w.a.en) + ' → ' + esc(w.b.en) + ' · ' + w.route.stops + '정거장</div>';
       if (feat) {
         h += '<div class="brcard brfeat" data-brwalk="1" data-brk="walk">' +
-          '<div class="brhead">' + badge + '<span class="brttl">전철 + 도보</span></div>' +
+          '<div class="brhead">' + badge + '<span class="brttl">전철 + 도보</span>' + brTimePillHTML(w.totalMin, false) + brLineTabBtnHTML() + '</div>' +
           '<div class="brleg"><span class="bric" aria-hidden="true">🚶</span><span class="brt">출발→<b>' + esc(w.a.en) + '</b> ' + w.w1 + '분 도보</span></div>' +
           '<div class="brleg"><span class="bric" aria-hidden="true">🚇</span><span class="brt"><b>' + esc(w.a.en) + '</b>→<b>' + esc(w.b.en) + '</b> ' + w.route.mins + '분 <em>฿' + fmtN(w.route.total) + '</em> <small>· ' + w.route.stops + '정거장</small></span></div>' +
-          '<div class="brleg"><span class="bric" aria-hidden="true">🚶</span><span class="brt"><b>' + esc(w.b.en) + '</b>→도착 ' + w.w3 + '분 도보</span></div>' +
-          '<div class="brtotal brtr-hasbtn">' + brSumHTML(w.totalMin, w.fare, '') + brGmapBtn(c, 'transit', '지도 길찾기 ↗') + '</div></div>';
+          '<div class="brleg"><span class="bric" aria-hidden="true">🚶</span><span class="brt"><b>' + esc(w.b.en) + '</b>→도착 ' + w.w3 + '분 도보</span></div>' + brkW +
+          '<div class="brtotal brtr-hasbtn">' + brSumHTML(w.totalMin, w.fare, '') + brGmapBtn(c, 'transit', '지도 길찾기') + '</div></div>';
       } else {
-        h += '<div class="bralt" data-brwalk="1" data-brk="walk"><div class="bralt-l"><b>전철 + 도보</b>' + brSumHTML(w.totalMin, w.fare, '') + '<div class="brdet">' + w.w1 + '분 도보 → ' + esc(w.a.en) + ' → ' + esc(w.b.en) + ' → ' + w.w3 + '분 도보</div></div>' + brGmapBtn(c, 'transit', '지도 길찾기 ↗') + '</div>';
+        h += '<div class="bralt bralt-walkcol" data-brwalk="1" data-brk="walk">' +
+          '<div class="bralt-row"><div class="bralt-l"><div class="brttlrow"><b>전철 + 도보</b>' + brTimePillHTML(w.totalMin, false) + '</div>' + brSumHTML(w.totalMin, w.fare, '') + stnW + brkW + '</div>' + brLineTabBtnHTML() + '</div>' +
+          brGmapBtn(c, 'transit', '지도 길찾기') + '</div>';
       }
     }
   });
