@@ -2687,6 +2687,44 @@ html[data-theme="light"] .gc-row.to{border-color:rgba(0,150,66,.42)}
 .gc-btn.copy.done{background:var(--grab-bg);border-color:var(--grab-line);color:var(--grab-ink)}
 .gc-btn.go{flex:1 1 auto;background:#00B14F;border-color:#00B14F;color:#fff}
 .drev{margin-left:6px;font-size:12.5px;font-weight:600;color:var(--text2);white-space:nowrap}
+/* ===== v12.41 (2026-12-31) — 🚇 교통 통합 시트: 🚇 교통 헤더 · 출발↔도착 바 · 가까운 역 1줄 · 3탭(루트·노선도·주변) + 노선도 핀·컨트롤 겹침 정리 ===== */
+.sh-head.trhead-uni{display:block;padding:6px 0 6px}
+.trhead-uni .trh-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.trhead-uni .trh-row h3{margin:0;min-width:0;font-size:20px;font-weight:900;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trhead-uni .trctxbar{margin:0 0 6px}
+.trhead-uni .trctxbar .trpin{height:48px;padding:0 10px}
+.trhead-uni .trctxbar .trpin .trp-k{font-size:12px;font-weight:800}
+.trhead-uni .trctxbar .trpin .trp-v{font-size:15px;font-weight:800;line-height:1.22}
+.trhead-uni .trctxbar .trswap{height:48px;width:40px}
+.trhead-uni .trctxbar .trpin.from.trp-btn,.trhead-uni .trctxbar .trpin.to.trp-btn{cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit;text-align:left}
+.trhead-uni .trctxbar .trpin.from.trp-btn:active,.trhead-uni .trctxbar .trpin.to.trp-btn:active{background:var(--accent-soft);border-color:var(--accent)}
+.trhead-uni .trctxbar .trpin.from.trp-open,.trhead-uni .trctxbar .trpin.to.trp-open{border-color:var(--accent);background:var(--accent-soft)}
+.trhead-uni .trctxbar .trpin.from.trp-open .trp-k,.trhead-uni .trctxbar .trpin.to.trp-open .trp-k{color:var(--accent)}
+.trhead-uni .trbar{margin:0 0 6px}
+.trhead-uni .torig-note{margin:0 0 6px}
+.trhead-uni .trnear{margin:0 0 6px;min-height:38px}
+.trseg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;min-width:0}
+.trtab{display:inline-flex;align-items:center;justify-content:center;min-width:0;height:36px;padding:0 4px;border-radius:11px;background:var(--chip);color:var(--chip-tx);font:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.trtab.on{background:var(--accent);color:var(--accent-text);font-weight:900}
+.trtab:active{filter:brightness(1.08)}
+#sheetBody.truni-map{padding-bottom:6px}
+#sheetBody.truni-nearby{padding-bottom:18px}
+/* 노선도: 범례 + [＋][−][맞춤] 한 줄(맵 바깥 위 — 라벨 가림 0) · 지도 336px 높이 레터박스 */
+.trmapbar{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin:0 2px 6px;min-width:0}
+.trmapbar .trleg{flex:1 1 auto;min-width:0;margin:0}
+.trmapbar .trctl{position:static;top:auto;right:auto;display:flex;flex-direction:row;align-items:center;gap:4px;flex:none;z-index:auto}
+.trmapbar .trctl button{width:34px;height:34px;padding:0;border-radius:10px;background:var(--chip);color:var(--text);border:1px solid var(--line2);font:inherit;font-size:17px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-shadow:none;box-sizing:border-box}
+.trmapbar .trctl button.trfit{width:auto;min-width:40px;padding:0 8px;font-size:11.5px;font-weight:800;letter-spacing:-.02em}
+.trmapbar .trctl button:active{background:var(--surf2)}
+.truni .trsvg{display:block;width:100%;height:336px;aspect-ratio:auto;cursor:grab;-webkit-text-size-adjust:none;text-size-adjust:none}
+/* 노선도 핀: 옆에 떠 있던 출/도 원형 배지 제거 → 링 안쪽에 출/도 글자(풋프린트 = 링과 같음 · 옆 역 라벨 겹침 0) */
+.trsvg .trring{fill:none;stroke-width:92}
+.trsvg .trpbg{fill:var(--map-bg);stroke:none}
+.trsvg .trbt{fill:#fff;font-weight:900;text-anchor:middle;dominant-baseline:central;font-family:"Pretendard Variable",Pretendard,sans-serif;paint-order:stroke;stroke:var(--map-bg);stroke-width:52;stroke-linejoin:round}
+.trsvg .trbt.pf{fill:var(--tr-from)}
+.trsvg .trbt.pt{fill:var(--tr-to)}
+/* 노선도 라벨 대비(할로 두께 ↑) */
+.trsvg .trt{stroke-width:104}
 </style>
 </head>
 <body>
@@ -4337,7 +4375,7 @@ function geoSubHTML() {
 function geoSheetBodyHTML() {
   var shown = geoListShown();
   var h = geoSubHTML();
-  h += geoBtsHTML();
+  /* v12.41 — 가까운 역 1줄(🚇 … Ⓖ ↗ · 🚇 최단 루트)은 🚇 교통 통합 헤더의 공통 가까운 역 1줄 · 루트 탭으로 이동(중복 제거) */
   if (GEOADD.near) {
     h += geoCardHTML(GEOADD.near, GEOADD.km);
     h += geoRadChipsHTML();
@@ -4368,21 +4406,13 @@ function geoSheetFootHTML() {
     '</div>';
 }
 function geoSheetRender(keep) {
-  var b0 = sheetBody ? sheetBody.scrollTop : 0;
-  var l0e = document.getElementById('geoNearList'), l0 = l0e ? l0e.scrollTop : 0;
-  sheetHeadEl.innerHTML = geoSheetHeadHTML();
-  sheetBody.innerHTML = geoSheetBodyHTML();
-  sheetFootEl.innerHTML = geoSheetFootHTML();
-  sheetEl.classList.add('has-foot');
-  if (keep) {
-    if (sheetBody) sheetBody.scrollTop = b0;
-    var l1 = document.getElementById('geoNearList'); if (l1) l1.scrollTop = l0;
-  } else if (sheetBody) sheetBody.scrollTop = 0;
-  shView('geo', function () { geoSheetRender(true); openSheet(); });   /* v12.35 — ✕ = 한 단계 전 시트로 */
+  /* v12.41 — 📍 내 주변 장소는 🚇 교통 통합 시트의 `주변` 탭으로 렌더(필터·반경·일차·선택 상태 유지) */
+  TR.tab = 'nearby'; TR.view = 'nearby';
+  trUniRender(!!keep);
 }
 function geoSheetOpen() {
-  geoSheetRender(false);
-  openSheet();
+  TR.tab = 'nearby';
+  trUniRender(false);
 }
 /* #fab `주변 검색` → 새 GPS(maximumAge 0) · 실패하거나 방콕 밖이면 기존 anchorLL() 폴백(숙소=통로) */
 function geoAddStart() {
@@ -8653,9 +8683,10 @@ function shBackOrClose() {
 function openSheet() { sheetEl.classList.add('on'); backdropEl.classList.add('on'); lockBodyScroll(); }
 function openSheet2() { sheet2El.classList.add('on'); backdrop2El.classList.add('on'); lockBodyScroll(); }
 function closeSheet2() { sheet2El.classList.remove('on'); backdrop2El.classList.remove('on'); sheetBody2.innerHTML = ''; sheetHead2El.innerHTML = ''; sheetFoot2El.innerHTML = ''; sheet2El.classList.remove('has-foot'); if (!sheetEl.classList.contains('on')) unlockBodyScroll(); }
-function closeSheet() { closeSheet2(); sheetEl.classList.remove('on'); backdropEl.classList.remove('on'); DET = { key: '', pick: 0, pickOpen: false, stacked: false, slot: '' }; MOV = { day: 0, key: '', sel: [], order: [], on: false }; RT.on = false; RT.opt = null; RT.orig = null; RT.msgK = ''; RT.drag = null; TR.ctx = null; TR.view = 'route'; TRGO.open = false; TRGO.busy = false; TRGO.msg = ''; TRGO.err = false; TRGO.tok++; TRGD.open = false; TRGD.q = ''; SWAP = { day: 0, k: '' }; AREA = { mode: '', bay: null, place: null }; ADD = { q: '', sel: '', day: 0 }; INS = { day: 0, after: '', before: '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur', areas: [], areaOpen: false, mpick: false, mday: 0, mslot: 'here' }; if (RMAP.map) { try { RMAP.map.remove(); } catch (e) {} RMAP.map = null; RMAP.tiles = []; RMAP.layer = null; } unlockBodyScroll(); if (VOTE.dirty) { VOTE.dirty = false; try { if ((UI.tab === 'sched' || UI.tab === 'route') && !sheetEl.classList.contains('on')) renderView(); } catch (e) {} } try { geoRefreshPending(); } catch (e) {} shReset(); }
+function closeSheet() { closeSheet2(); sheetEl.classList.remove('on'); backdropEl.classList.remove('on'); DET = { key: '', pick: 0, pickOpen: false, stacked: false, slot: '' }; MOV = { day: 0, key: '', sel: [], order: [], on: false }; RT.on = false; RT.opt = null; RT.orig = null; RT.msgK = ''; RT.drag = null; TR.ctx = null; TR.view = 'route'; TR.tab = 'route'; TR.v = null; TR.q = ''; try { if (TR_OBS) { TR_OBS.disconnect(); TR_OBS = null; } } catch (e) {} TRGO.open = false; TRGO.busy = false; TRGO.msg = ''; TRGO.err = false; TRGO.tok++; TRGD.open = false; TRGD.q = ''; SWAP = { day: 0, k: '' }; AREA = { mode: '', bay: null, place: null }; ADD = { q: '', sel: '', day: 0 }; INS = { day: 0, after: '', before: '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur', areas: [], areaOpen: false, mpick: false, mday: 0, mslot: 'here' }; if (RMAP.map) { try { RMAP.map.remove(); } catch (e) {} RMAP.map = null; RMAP.tiles = []; RMAP.layer = null; } sheetBody.classList.remove('truni', 'truni-route', 'truni-map', 'truni-nearby'); unlockBodyScroll(); if (VOTE.dirty) { VOTE.dirty = false; try { if ((UI.tab === 'sched' || UI.tab === 'route') && !sheetEl.classList.contains('on')) renderView(); } catch (e) {} } try { geoRefreshPending(); } catch (e) {} shReset(); }
 function setSheet(html) {
   if (sheet2El && sheet2El.classList.contains('on')) closeSheet2();
+  sheetBody.classList.remove('truni', 'truni-route', 'truni-map', 'truni-nearby');   /* v12.41 — 🚇 교통 통합 시트 전용 클래스 초기화 */
   /* v12.1: .sh-head(제목·닫기)와 .insbar(하단 고정 버튼)는 스크롤 영역 밖 flex:none 고정 슬롯으로 분리 */
   var tpl = document.createElement('template'); tpl.innerHTML = html;
   var frag = tpl.content;
@@ -10988,7 +11019,7 @@ var TR_BC = ["N24", "N23", "N22", "N21", "N20", "N19", "N18", "N17", "N16", "N15
 var TR_FM = "17,17,19,22,24,27,29,32,34,37,39,42,44,45,45,45,45,62,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65;17,17,17,19,22,24,27,29,32,34,37,39,42,44,45,45,45,62,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65;19,17,17,17,19,22,24,27,29,32,34,37,39,42,44,45,45,62,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65;22,19,17,17,17,19,22,24,27,29,32,34,37,39,42,44,45,62,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65;24,22,19,17,17,17,19,22,24,27,29,32,34,37,39,42,44,61,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65;27,24,22,19,17,17,17,19,22,24,27,29,32,34,37,39,42,59,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65;29,27,24,22,19,17,17,17,19,22,24,27,29,32,34,37,39,56,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65;32,29,27,24,22,19,17,17,17,19,22,24,27,29,32,34,37,54,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65;34,32,29,27,24,22,19,17,17,17,19,22,24,27,29,32,34,51,62,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65;37,34,32,29,27,24,22,19,17,17,17,19,22,24,27,29,32,49,60,64,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65;39,37,34,32,29,27,24,22,19,17,17,17,19,22,24,27,29,46,57,61,64,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65;42,39,37,34,32,29,27,24,22,19,17,17,17,19,22,24,27,44,55,59,62,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65;44,42,39,37,34,32,29,27,24,22,19,17,17,17,19,22,24,41,52,56,59,64,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65;45,44,42,39,37,34,32,29,27,24,22,19,17,17,17,19,22,39,50,54,57,62,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65;45,45,44,42,39,37,34,32,29,27,24,22,19,17,17,17,19,36,47,51,54,59,62,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65;45,45,45,44,42,39,37,34,32,29,27,24,22,19,17,17,17,34,45,49,52,57,60,64,64,64,64,64,64,64,64,64,64,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,64,64,64,64,64,64,64,64,65,65,65,65;45,45,45,45,44,42,39,37,34,32,29,27,24,22,19,17,17,17,28,32,35,40,43,47,47,47,47,47,47,47,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,47,47,47,47,47,47,47,47,47,64,65,65,65;62,62,62,62,61,59,56,54,51,49,46,44,41,39,36,34,17,17,25,28,32,35,40,43,47,47,47,47,47,47,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,47,47,47,47,47,47,47,47,47,64,65,65,65;65,65,65,65,65,65,65,65,62,60,57,55,52,50,47,45,28,25,17,17,25,28,32,35,40,43,47,47,47,47,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,40,40,43,47,47,47,47,47,47,64,65,65,65;65,65,65,65,65,65,65,65,65,64,61,59,56,54,51,49,32,28,17,17,17,25,28,32,35,40,43,47,47,47,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,35,35,40,43,47,47,47,47,47,64,65,65,65;65,65,65,65,65,65,65,65,65,65,64,62,59,57,54,52,35,32,25,17,17,17,25,28,32,35,40,43,47,47,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,32,32,35,40,43,47,47,47,47,64,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,64,62,59,57,40,35,28,25,17,17,17,25,28,32,35,40,43,47,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,28,28,32,35,40,43,47,47,47,64,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,62,60,43,40,32,28,25,17,17,17,25,28,32,35,40,43,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,25,25,28,32,35,40,43,47,47,64,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,43,35,32,28,25,17,17,17,25,28,32,35,40,43,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,17,17,25,28,32,35,40,43,47,64,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,40,35,32,28,25,17,17,17,25,28,32,35,40,43,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,25,25,28,32,35,40,43,47,47,64,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,43,40,35,32,28,25,17,17,17,25,28,32,35,40,43,60,62,65,65,65,65,65,65,65,65,65,65,65,65,28,28,32,35,40,43,47,47,47,64,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,47,43,40,35,32,28,25,17,17,17,25,28,32,35,40,57,59,62,64,65,65,65,65,65,65,65,65,65,65,32,32,35,40,43,47,47,47,47,64,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,47,47,43,40,35,32,28,25,17,17,17,25,28,32,35,52,54,57,59,62,64,65,65,65,65,65,65,65,65,35,35,40,43,47,47,47,47,47,64,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,47,47,47,43,40,35,32,28,25,17,17,17,25,28,32,49,51,54,56,59,61,64,65,65,65,65,65,65,65,40,40,43,47,47,47,47,47,47,64,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,47,47,47,47,43,40,35,32,28,25,17,17,17,25,28,45,47,50,52,55,57,60,62,65,65,65,65,65,65,43,43,47,47,47,47,47,47,47,64,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,47,47,47,47,47,43,40,35,32,28,25,17,17,17,25,42,44,47,49,52,54,57,59,62,64,65,65,65,65,47,47,47,47,47,47,47,47,47,64,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,47,47,47,47,47,47,43,40,35,32,28,25,17,17,17,34,36,39,41,44,46,49,51,54,56,59,61,62,62,47,47,47,47,47,47,47,47,47,64,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,47,47,47,47,47,47,47,43,40,35,32,28,25,17,17,17,19,22,24,27,29,32,34,37,39,42,44,45,45,47,47,47,47,47,47,47,47,47,64,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,64,64,64,64,64,64,64,64,60,57,52,49,45,42,34,17,17,17,19,22,24,27,29,32,34,37,39,42,44,45,64,64,64,64,64,64,64,64,64,65,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,62,59,54,51,47,44,36,19,17,17,17,19,22,24,27,29,32,34,37,39,42,44,65,65,65,65,65,65,65,65,65,65,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,62,57,54,50,47,39,22,19,17,17,17,19,22,24,27,29,32,34,37,39,42,65,65,65,65,65,65,65,65,65,65,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,59,56,52,49,41,24,22,19,17,17,17,19,22,24,27,29,32,34,37,39,65,65,65,65,65,65,65,65,65,65,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,62,59,55,52,44,27,24,22,19,17,17,17,19,22,24,27,29,32,34,37,65,65,65,65,65,65,65,65,65,65,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,61,57,54,46,29,27,24,22,19,17,17,17,19,22,24,27,29,32,34,65,65,65,65,65,65,65,65,65,65,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,60,57,49,32,29,27,24,22,19,17,17,17,19,22,24,27,29,32,65,65,65,65,65,65,65,65,65,65,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,62,59,51,34,32,29,27,24,22,19,17,17,17,19,22,24,27,29,65,65,65,65,65,65,65,65,65,65,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,62,54,37,34,32,29,27,24,22,19,17,17,17,19,22,24,27,65,65,65,65,65,65,65,65,65,65,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,56,39,37,34,32,29,27,24,22,19,17,17,17,19,22,24,65,65,65,65,65,65,65,65,65,65,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,59,42,39,37,34,32,29,27,24,22,19,17,17,17,19,22,65,65,65,65,65,65,65,65,65,65,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,61,44,42,39,37,34,32,29,27,24,22,19,17,17,17,19,65,65,65,65,65,65,65,65,65,65,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,62,45,44,42,39,37,34,32,29,27,24,22,19,17,17,17,65,65,65,65,65,65,65,65,65,65,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,62,45,45,44,42,39,37,34,32,29,27,24,22,19,17,17,65,65,65,65,65,65,65,65,65,65,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,40,35,32,28,25,17,25,28,32,35,40,43,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,17,25,28,32,35,40,43,47,47,64,65,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,40,35,32,28,25,17,25,28,32,35,40,43,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,25,17,17,25,28,32,35,40,43,60,62,65,65;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,43,40,35,32,28,25,28,32,35,40,43,47,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,28,17,17,17,25,28,32,35,40,57,59,62,64;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,47,43,40,35,32,28,32,35,40,43,47,47,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,32,25,17,17,17,25,28,32,35,52,54,57,59;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,47,47,43,40,35,32,35,40,43,47,47,47,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,35,28,25,17,17,17,25,28,32,49,51,54,56;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,47,47,47,43,40,35,40,43,47,47,47,47,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,40,32,28,25,17,17,17,25,28,45,47,50,52;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,47,47,47,47,43,40,43,47,47,47,47,47,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,43,35,32,28,25,17,17,17,17,34,36,39,41;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,47,47,47,47,47,43,47,47,47,47,47,47,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,47,40,35,32,28,25,17,17,17,34,36,39,41;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,64,65,65,65,65,65,65,65,65,65,65,65,65,65,47,43,40,35,32,28,17,17,17,17,19,22,24;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,60,57,52,49,45,34,34,17,17,17,19,22;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,62,59,54,51,47,36,36,19,17,17,17,19;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,62,57,54,50,39,39,22,19,17,17,17;65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,64,59,56,52,41,41,24,22,19,17,17".split(";").map(function(r){return r.split(",").map(Number);});
 var TR_MRT_F = [17, 20, 22, 25, 27, 29, 32, 34, 37, 39, 42, 44], TR_ARL_F = [15, 20, 25, 30, 35, 40, 45];
 var TR_XF = [["E4", "BL22"], ["S2", "BL26"], ["N8", "BL13"], ["N9", "BL14"], ["S12", "BL34"], ["N2", "A8"], ["BL21", "A6"]];
-var TR_LBL = {"N9":[6.5,3.5,0,0],"N8":[-14.0,-9.5,0,1],"N2":[-6.5,3.5,0,2],"E4":[9.5,3.5,0,0],"S2":[-6.5,3.5,0,2],"S12":[0.0,-9.5,0,1],"BL13":[6.5,3.5,0,0],"BL14":[-6.5,3.5,0,2],"BL21":[30.0,17.8,0,1],"BL22":[6.5,0.1,0,0],"BL26":[14.0,-5.5,0,1],"A6":[13.5,0.1,0,0],"N24":[6.5,3.5,0,0],"N23":[6.5,6.9,0,0],"BL06":[6.5,3.5,0,0],"CEN":[-7.0,13.8,0,1],"E6":[6.5,3.5,0,0],"S9":[0.0,-9.5,0,1],"BL10":[0.0,-5.5,0,1],"N1":[6.5,3.5,0,0],"E14":[6.5,3.5,0,0],"S11":[0.0,13.8,0,1],"A1":[6.5,3.5,0,0],"N3":[6.5,3.5,0,0],"W1":[-30.0,-5.5,0,1],"E17":[6.5,3.5,0,0],"N19":[6.5,3.5,0,0],"BL02":[-6.5,3.5,0,2],"E16":[6.5,3.5,0,0],"A7":[22.0,-5.5,0,1],"BL31":[-22.0,-5.5,0,1],"S7":[30.0,-5.5,0,1],"BL11":[-6.5,6.9,0,2],"N22":[6.5,3.5,0,0],"BL36":[6.5,6.9,0,0],"N7":[6.5,3.5,0,0],"BL05":[6.5,3.5,0,0],"N4":[6.5,3.5,0,0],"BL37":[0.0,-5.5,0,1],"E5":[6.5,3.5,0,0],"E19":[6.5,3.5,0,0],"BL16":[7.2,7.2,45,0],"BL15":[6.5,3.5,0,0],"BL12":[-6.5,6.9,0,2],"E2":[0.0,-12.5,0,1],"BL03":[6.5,3.5,0,0],"A4":[0.0,-5.5,0,1],"S4":[6.5,6.9,0,0],"E3":[0.0,-9.5,0,1],"N18":[6.5,3.5,0,0],"BL38":[0.0,13.8,0,1],"E10":[6.5,3.5,0,0],"N15":[6.5,3.5,0,0],"N12":[6.5,3.5,0,0],"S6":[-7.0,17.8,0,1],"BL19":[6.5,3.5,0,0],"BL04":[6.5,3.5,0,0],"BL08":[-14.0,-5.5,0,1],"BL35":[-22.0,-5.5,0,1],"E12":[6.5,3.5,0,0],"N20":[6.5,3.5,0,0],"BL23":[0.0,17.8,0,1],"N10":[6.5,3.5,0,0],"BL29":[22.0,-9.5,0,1],"BL27":[0.0,-12.5,0,1],"S5":[30.0,20.8,0,1],"E23":[6.5,3.5,0,0],"BL30":[-7.0,-5.5,0,1],"N14":[6.5,3.5,0,0],"A2":[6.5,3.5,0,0],"BL17":[-6.5,3.5,0,2],"N13":[6.5,3.5,0,0],"N16":[6.5,3.5,0,0],"N17":[6.5,3.5,0,0],"BL28":[-7.0,20.8,0,1],"BL01":[6.5,3.5,0,0],"E11":[6.5,3.5,0,0],"BL18":[6.5,6.9,0,0],"BL09":[-6.5,3.5,0,2],"E18":[6.5,3.5,0,0],"E22":[6.5,3.5,0,0],"S1":[30.0,13.8,0,1],"A3":[0.0,13.8,0,1],"BL33":[-14.0,-9.5,0,1],"E8":[-6.5,3.5,0,2],"E7":[6.5,3.5,0,0],"E15":[6.5,3.5,0,0],"N11":[6.5,3.5,0,0],"BL24":[14.0,-12.5,0,1],"S10":[6.5,3.5,0,0],"S3":[6.5,3.5,0,0],"E21":[6.5,3.5,0,0],"BL20":[6.5,3.5,0,0],"S8":[14.0,13.8,0,1],"A5":[0.0,13.8,0,1],"E1":[14.0,17.8,0,1],"BL32":[6.5,3.5,0,0],"E9":[14.0,-5.5,0,1],"N21":[6.5,3.5,0,0],"BL07":[6.5,3.5,0,0],"N5":[6.5,3.5,0,0],"BL25":[30.0,-12.5,0,1],"E20":[6.5,3.5,0,0],"E13":[6.5,3.5,0,0]};
+var TR_LBL = {"N9":[6.5,3.5,0,0],"N8":[-14.0,-9.5,0,1],"N2":[-6.5,3.5,0,2],"E4":[9.5,3.5,0,0],"S2":[-6.5,3.5,0,2],"S12":[0.0,-9.5,0,1],"BL13":[6.5,3.5,0,0],"BL14":[-6.5,3.5,0,2],"BL21":[30.0,17.8,0,1],"BL22":[6.5,0.1,0,0],"BL26":[14.0,-5.5,0,1],"A6":[13.5,0.1,0,0],"N24":[6.5,3.5,0,0],"N23":[6.5,6.9,0,0],"BL06":[6.5,3.5,0,0],"CEN":[-7.0,13.8,0,1],"E6":[6.5,3.5,0,0],"S9":[0.0,-9.5,0,1],"BL10":[0.0,-5.5,0,1],"N1":[6.5,3.5,0,0],"E14":[6.5,3.5,0,0],"S11":[0.0,13.8,0,1],"A1":[6.5,3.5,0,0],"N3":[6.5,3.5,0,0],"W1":[-30.0,-5.5,0,1],"E17":[6.5,3.5,0,0],"N19":[6.5,3.5,0,0],"BL02":[-6.5,3.5,0,2],"E16":[6.5,3.5,0,0],"A7":[22.0,-5.5,0,1],"BL31":[-22.0,-5.5,0,1],"S7":[30.0,-5.5,0,1],"BL11":[-6.5,6.9,0,2],"N22":[6.5,3.5,0,0],"BL36":[6.5,6.9,0,0],"N7":[6.5,3.5,0,0],"BL05":[6.5,3.5,0,0],"N4":[6.5,3.5,0,0],"BL37":[0.0,-5.5,0,1],"E5":[6.5,3.5,0,0],"E19":[6.5,3.5,0,0],"BL16":[7.2,7.2,45,0],"BL15":[6.5,3.5,0,0],"BL12":[-6.5,6.9,0,2],"E2":[0.0,-12.5,0,1],"BL03":[6.5,3.5,0,0],"A4":[0.0,-5.5,0,1],"S4":[6.5,6.9,0,0],"E3":[0.0,-9.5,0,1],"N18":[6.5,3.5,0,0],"BL38":[0.0,13.8,0,1],"E10":[6.5,3.5,0,0],"N15":[6.5,3.5,0,0],"N12":[6.5,3.5,0,0],"S6":[-7.0,17.8,0,1],"BL19":[6.5,3.5,0,0],"BL04":[6.5,3.5,0,0],"BL08":[-14.0,-5.5,0,1],"BL35":[-22.0,-5.5,0,1],"E12":[6.5,3.5,0,0],"N20":[6.5,3.5,0,0],"BL23":[-12.0,22.6,0,1],"N10":[6.5,3.5,0,0],"BL29":[22.0,-9.5,0,1],"BL27":[0.0,-12.5,0,1],"S5":[30.0,20.8,0,1],"E23":[6.5,3.5,0,0],"BL30":[-7.0,-5.5,0,1],"N14":[6.5,3.5,0,0],"A2":[6.5,3.5,0,0],"BL17":[-6.5,3.5,0,2],"N13":[6.5,3.5,0,0],"N16":[6.5,3.5,0,0],"N17":[6.5,3.5,0,0],"BL28":[-7.0,20.8,0,1],"BL01":[6.5,3.5,0,0],"E11":[6.5,3.5,0,0],"BL18":[6.5,6.9,0,0],"BL09":[-6.5,3.5,0,2],"E18":[6.5,3.5,0,0],"E22":[6.5,3.5,0,0],"S1":[30.0,13.8,0,1],"A3":[0.0,13.8,0,1],"BL33":[-14.0,-9.5,0,1],"E8":[-6.5,3.5,0,2],"E7":[6.5,3.5,0,0],"E15":[6.5,3.5,0,0],"N11":[6.5,3.5,0,0],"BL24":[13.0,3.5,0,0],"S10":[6.5,3.5,0,0],"S3":[6.5,3.5,0,0],"E21":[6.5,3.5,0,0],"BL20":[6.5,3.5,0,0],"S8":[14.0,13.8,0,1],"A5":[0.0,13.8,0,1],"E1":[14.0,17.8,0,1],"BL32":[6.5,3.5,0,0],"E9":[14.0,-5.5,0,1],"N21":[6.5,3.5,0,0],"BL07":[6.5,3.5,0,0],"N5":[6.5,3.5,0,0],"BL25":[30.0,-12.5,0,1],"E20":[6.5,3.5,0,0],"E13":[6.5,3.5,0,0]};
 var TR_NOLBL = {"A8": 1, "BL34": 1};
 
 /* ===== v12.12: 🚇 노선도·요금 — 방콕 지하철 노선도(BTS Sukhumvit·Silom, MRT Blue, Airport Rail Link) + 역간 요금 =====
@@ -11087,7 +11118,7 @@ function trNearest(lat, lng) {
   return bd <= 60 ? best : -1;
 }
 var TR_KEY = 'karrot_transit_v1';
-var TR = { from: '', to: '', mode: 'from', q: '', v: null, el: null, pointers: {}, drag: null, pinch: null, ctx: null, view: 'route', br: null };
+var TR = { from: '', to: '', mode: 'from', q: '', v: null, el: null, pointers: {}, drag: null, pinch: null, ctx: null, view: 'route', tab: 'route', br: null };   /* v12.41 — tab: 루트·노선도·주변 */
 function trSave() { try { localStorage.setItem(TR_KEY, JSON.stringify({ from: TR.from, to: TR.to })); } catch (e) {} }
 function trLoad() { try { var v = JSON.parse(localStorage.getItem(TR_KEY) || 'null'); if (v && typeof v === 'object') { if (TRB.by[v.from] != null) TR.from = v.from; if (TRB.by[v.to] != null) TR.to = v.to; } } catch (e) {} }
 function trDefView() {
@@ -11203,11 +11234,13 @@ function trPinsHTML() {
     var cl = list[q][0], code = list[q][1]; if (!code) continue;
     var i = TRB.by[code]; if (i == null) continue;
     var p = TRB.pos[i], x = p[0], y = p[1];
-    var R = 11.5 / S, bx = x - 9.5 / S, by = y - 9.5 / S, br = 6.4 / S;
+    /* v12.41 — 옆에 떠 있던 원형 배지(출/도) 제거: 링 안쪽 중앙에 출/도 글자만 (offset 0 · 옆 역 라벨 겹침 0) */
+    var R = 10.8 / S, RB = R - 1.4 / S;
+    var pc = (cl === 'from' ? 'pf' : 'pt');
     h += '<g class="trpinmark ' + cl + '">' +
-      '<circle class="trring ' + (cl === 'from' ? 'pf' : 'pt') + '" cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + R.toFixed(0) + '"/>' +
-      '<circle class="trbadge ' + (cl === 'from' ? 'pf' : 'pt') + '" cx="' + bx.toFixed(0) + '" cy="' + by.toFixed(0) + '" r="' + br.toFixed(0) + '"/>' +
-      '<text class="trbt" x="' + bx.toFixed(0) + '" y="' + by.toFixed(0) + '" font-size="' + (8.6 / S).toFixed(0) + '">' + (cl === 'from' ? '출' : '도') + '</text></g>';
+      '<circle class="trpbg" cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + RB.toFixed(0) + '"/>' +
+      '<circle class="trring ' + pc + '" cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + R.toFixed(0) + '"/>' +
+      '<text class="trbt ' + pc + '" x="' + x.toFixed(0) + '" y="' + y.toFixed(0) + '" font-size="' + (9.6 / S).toFixed(0) + '">' + (cl === 'from' ? '출' : '도') + '</text></g>';
   }
   return h;
 }
@@ -11277,23 +11310,176 @@ function trQResultsHTML() {
   }
   return h;
 }
-function trSheetHTML() {
-  trBuild();
-  var bh = TR.ctx ? '<button type="button" class="trback" data-act="trrouteback" aria-label="최단 루트로 돌아가기">← 최단 루트</button>' : '';
-  var h = '<div class="sh-head trmaphd">' + bh + '<h3>🚇 최단 루트·요금</h3><button type="button" class="sh-x" data-act="closesheet" aria-label="닫기">✕</button></div>';
-  h += '<div class="trsheet" id="trWrap">';
-  h += '<div class="trbar" id="trBar">' + trBarHTML() + '</div>';
-  h += '<div class="trsrch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>' +
+/* ===== v12.41 (2026-12-31) — 🚇 교통 통합 시트: 헤더(🚇 교통·✕) + 출발↔도착 바 + 가까운 역 1줄 + 3탭(루트·노선도·주변) =====
+   · 루트 = 기존 최단 루트·요금(도착지 검색·오늘 일정 칩·추천 조합·실시간 교통·Grab 확인창 연동)
+   · 노선도 = 기존 BTS·MRT·ARL 노선도(역 검색·출/도 핀·확대/축소/맞춤·범례·하단 총 요금 + 구글 지도 길찾기)
+   · 주변 = 기존 📍 내 주변 장소(300m~5km·카테고리 섹션·1~7일차 추가 칩)
+   · 탭 전환에도 상태 유지(TR.from/to/v/q · GEOADD.rad/day/near · TR.ctx/패널) */
+function trTabOf() { var t = TR.tab; return (t === 'map' || t === 'nearby') ? t : 'route'; }
+function trTabsHTML() {
+  var t = trTabOf(), tabs = [['route', '루트'], ['map', '노선도'], ['nearby', '주변']], h = '<div class="trseg3" role="tablist" aria-label="교통 메뉴">';
+  for (var i = 0; i < tabs.length; i++) {
+    var on = tabs[i][0] === t;
+    h += '<button type="button" role="tab" class="trtab' + (on ? ' on' : '') + '" data-act="trtab" data-tab="' + tabs[i][0] + '" aria-selected="' + (on ? 'true' : 'false') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + tabs[i][1] + '</button>';
+  }
+  return h + '</div>';
+}
+function trNearForTab() {
+  var t = trTabOf();
+  if (t === 'nearby') return { aLL: (GEOADD.ll || anchorLL()) };
+  if (t === 'route' && TR.ctx && TR.ctx.aLL) return TR.ctx;
+  return { aLL: (TR.ctx && TR.ctx.aLL) ? TR.ctx.aLL : (GEOADD.ll || anchorLL()) };
+}
+function trMapBodyHTML() {
+  var h = '<div class="trsrch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>' +
     '<input id="trQ" type="search" placeholder="역 이름 검색 (영문·한글)" autocomplete="off" enterkeyhint="search" aria-label="역 이름 검색" value="' + esc(TR.q) + '"></div>';
-  h += trLegendHTML();
-  h += '<div class="trmap" id="trMap">' + trSvgHTML() +
-    '<div class="trctl"><button type="button" data-act="trzoomin" aria-label="확대">＋</button><button type="button" data-act="trzoomout" aria-label="축소">−</button><button type="button" class="trfit" data-act="trfit" aria-label="기본 보기로">맞춤</button></div>' +
-    '<div class="trqres" id="trQRes" hidden></div></div>';
-  h += '</div>';
+  /* v12.41 — ＋/−/맞춤을 맵 위 범례 줄 오른쪽으로(맵 안 라벨 가림 0) */
+  h += '<div class="trmapbar">' + trLegendHTML() +
+    '<div class="trctl" role="group" aria-label="노선도 확대·축소"><button type="button" data-act="trzoomin" aria-label="확대">＋</button><button type="button" data-act="trzoomout" aria-label="축소">−</button><button type="button" class="trfit" data-act="trfit" aria-label="기본 보기로">맞춤</button></div></div>';
+  h += '<div class="trmap" id="trMap">' + trSvgHTML() + '<div class="trqres" id="trQRes" hidden></div></div>';
   return h;
 }
+function trUniHTML() {
+  trBuild();
+  var t = trTabOf(), c = TR.ctx, h = '';
+  h += '<div class="sh-head trhead-uni" id="trHead">';
+  h += '<div class="trh-row"><h3>🚇 교통</h3><button type="button" class="sh-x" data-act="closesheet" aria-label="닫기">✕</button></div>';
+  if (t === 'route' && c) h += trCtxBarHTML(c) + trOriginNoteHTML();
+  else if (t === 'map') h += '<div class="trbar" id="trBar">' + trBarHTML() + '</div>';
+  h += trNearHTML(trNearForTab());
+  h += trTabsHTML();
+  h += '</div>';
+  if (t === 'route') h += trRouteBodyHTML();
+  else if (t === 'map') h += '<div class="trsheet truni trmapbody" id="trWrap" data-tab="map">' + trMapBodyHTML() + '</div>';
+  else h += '<div class="trsheet truni trnearby" id="trWrap" data-tab="nearby">' + geoSheetBodyHTML() + '</div>';
+  if (t === 'nearby') h += geoSheetFootHTML();
+  return h;
+}
+function trUniRender(keepScroll) {
+  var t = trTabOf();
+  TR.view = (t === 'route') ? 'route' : ((t === 'map') ? 'map' : 'nearby');
+  var st = (keepScroll && sheetBody) ? (sheetBody.scrollTop || 0) : 0;
+  var g0 = document.getElementById('geoNearList'), gl0 = g0 ? (g0.scrollTop || 0) : 0;
+  setSheet(trUniHTML());
+  sheetBody.classList.add('truni', 'truni-' + t);
+  if (t === 'map') {
+    sheetFootEl.innerHTML = trFootWrapHTML();
+    sheetEl.classList.add('has-foot');
+    TR.el = document.getElementById('trSvg');
+    trWire();
+    if (!TR.v) TR.v = trDefView();
+    trApply(); trSyncPins(); trSyncFoot(); trSyncQ();
+    trMapTextLock(true);
+  } else {
+    TR.el = null;
+    trMapTextLock(false);
+  }
+  if (keepScroll && sheetBody) sheetBody.scrollTop = st;
+  if (t === 'nearby' && keepScroll) { var g1 = document.getElementById('geoNearList'); if (g1) g1.scrollTop = gl0; }
+  shView('traffic', function () { trUniRender(true); });
+  try { brRowFit(); } catch (e) {}
+}
+function trBestStationPair() {
+  var a = null, bb = null;
+  if (TR.ctx && TR.ctx.aLL && TR.ctx.bLL) {
+    var r = brBestCalc(TR.ctx.aLL, TR.ctx.bLL);
+    if (r) {
+      if (TR.brBestK === 'walk' && r.walk) { a = r.walk.a.code; bb = r.walk.b.code; }
+      else if (r.trip) { a = r.trip.a.code; bb = r.trip.b.code; }
+    }
+  }
+  return [a, bb];
+}
+function trNearbyGPS() {
+  if (GEOADD.busy) return;
+  if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') return;
+  GEOADD.busy = true;
+  function done() { GEOADD.busy = false; }
+  try {
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      GEOADD.busy = false;
+      var ll = (pos && pos.coords) ? [Number(pos.coords.latitude), Number(pos.coords.longitude)] : null;
+      if (!ll || !isFinite(ll[0]) || !isFinite(ll[1]) || (ll[0] === 0 && ll[1] === 0)) return;
+      if (hav(ll, HOTEL) > 80) return;   /* 방콕 밖(예: 서울) → 숙소(통로) 기준 유지 */
+      GEO = { ll: ll, at: Date.now() };
+      try { localStorage.setItem(GEO_KEY, JSON.stringify(GEO)); } catch (e) {}
+      try { grabFabSync(); } catch (e) {}
+      GEOADD.ll = ll; GEOADD.pool = geoNearPlacesFrom(ll); geoFixNear();
+      if (TR.tab === 'nearby' && sheetEl.classList.contains('on')) trUniRender(true);
+    }, done, { timeout: 8000, maximumAge: 0 });
+  } catch (e) { done(); }
+}
+/* 주변 탭: 처음이면 숙소 기준으로 즉시 그리고 GPS로 보정 · 이미 있으면 필터·반경·일차 상태 그대로 유지 */
+function trNearbyTab() {
+  var first = !(GEOADD.ll && GEOADD.pool);
+  if (first) {
+    var ll = anchorLL();
+    GEOADD.ll = ll; GEOADD.pool = geoNearPlacesFrom(ll); GEOADD.rad = GEO_NEAR_R;
+    GEOADD.day = UI.day || todayDay(); GEOADD.near = null; GEOADD.km = 0; geoFixNear();
+  }
+  trUniRender(false);
+  if (first) trNearbyGPS();
+}
+function trTabGo(tab) {
+  tab = (tab === 'map' || tab === 'nearby') ? tab : 'route';
+  if (tab === 'nearby') { TR.tab = 'nearby'; trNearbyTab(); return; }
+  TR.tab = tab;
+  if (tab === 'map') {
+    if (!TR.from && !TR.to) { var pr = trBestStationPair(); if (pr[0] && TRB.by[pr[0]] != null) TR.from = pr[0]; if (pr[1] && TRB.by[pr[1]] != null) TR.to = pr[1]; }
+    if (!TR.v) TR.v = trDefView();
+    trUniRender(false);
+    return;
+  }
+  trUniRender(false);
+  if (TR.ctx) routeLiveKick();
+}
+function trSheetHTML() { return trUniHTML(); }
 function trFootWrapHTML() { return '<div class="trft" id="trFoot">' + trFootHTML() + '</div>'; }
 function trSyncBar() { var e = document.getElementById('trBar'); if (e) e.innerHTML = trBarHTML(); }
+var TR_OBS = null;
+/* v12.41 — 노선도 라벨 글씨 크기 고정: 앱 글씨 배율(130/145%)이 인라인 font-size 로 들어와도 도식 지도 라벨·출/도 글자는 설계 크기 유지(겹침 0 · 지도는 +/− 줌으로 확대) */
+function trMapTextLock(on) {
+  if (TR_OBS) { try { TR_OBS.disconnect(); } catch (e) {} TR_OBS = null; }
+  if (!on) return;
+  var svg = document.getElementById('trSvg'); if (!svg) return;
+  function unlock() {
+    var tx = svg.querySelectorAll('text');
+    for (var i = 0; i < tx.length; i++) { if (tx[i].style && tx[i].style.fontSize) tx[i].style.fontSize = ''; }
+  }
+  if (typeof MutationObserver === 'function') {
+    try {
+      TR_OBS = new MutationObserver(function () { unlock(); });
+      TR_OBS.observe(svg, { attributes: true, attributeFilter: ['style'], subtree: true });
+    } catch (e) { TR_OBS = null; }
+  }
+  unlock();
+}
+/* v12.41 — 출/도 핀 링에 걸리는 역 이름표(그 역 라벨 + 이웃 라벨)를 겹친 축의 최소 거리만큼 바깥으로 이동(실측 · 회전 라벨 제외) */
+function trClearPinLabels() {
+  var svg = document.getElementById('trSvg'); if (!svg) return;
+  var tx = svg.querySelectorAll('.trt'), i, j;
+  for (i = 0; i < tx.length; i++) {
+    if ((tx[i].getAttribute('transform') || '').indexOf('translate(') >= 0) tx[i].removeAttribute('transform');
+  }
+  var pins = svg.querySelectorAll('.trpinmark'); if (!pins.length) return;
+  var m = trVbMap(svg.getBoundingClientRect()), k = (TR.v ? TR.v.s : TRDEF) * m.sc;   /* 화면 px / 월드 단위 */
+  for (var q = 0; q < pins.length; q++) {
+    var ring = pins[q].querySelector('.trring'); if (!ring) continue;
+    var rr = ring.getBoundingClientRect();
+    for (j = 0; j < tx.length; j++) {
+      var el = tx[j], c = el.getAttribute('data-st'), lb = c ? TR_LBL[c] : null;
+      if (!lb || lb[2]) continue;
+      var lr = el.getBoundingClientRect();
+      var ox = Math.min(rr.right, lr.right) - Math.max(rr.left, lr.left);
+      var oy = Math.min(rr.bottom, lr.bottom) - Math.max(rr.top, lr.top);
+      if (ox <= 0 || oy <= 0) continue;
+      var dx = 0, dy = 0;
+      if (ox < oy) dx = (((lr.left + lr.right) / 2 >= (rr.left + rr.right) / 2) ? 1 : -1) * (ox + 2);
+      else dy = (((lr.top + lr.bottom) / 2 >= (rr.top + rr.bottom) / 2) ? 1 : -1) * (oy + 2);
+      el.setAttribute('transform', 'translate(' + (dx / k).toFixed(1) + ' ' + (dy / k).toFixed(1) + ')');
+    }
+  }
+}
 function trSyncPins() {
   var e = document.getElementById('trPin'); if (e) e.innerHTML = trPinsHTML();
   var tx = document.querySelectorAll('#trSvg .trt');
@@ -11302,6 +11488,7 @@ function trSyncPins() {
     tx[i].classList.toggle('pf', c === TR.from && !!c);
     tx[i].classList.toggle('pt', c === TR.to && !!c);
   }
+  try { trClearPinLabels(); } catch (e2) {}
 }
 function trSyncFoot() { var e = document.getElementById('trFoot'); if (e) e.innerHTML = trFootHTML(); }
 function trSyncQ() {
@@ -11603,12 +11790,10 @@ function routeLiveKick() {
   if (cached) routeLiveApply();
 }
 function routeLiveApply() {
-  if (!sheetEl || !sheetEl.classList.contains('on') || !TR.ctx || TR.view !== 'route') return;
+  if (!sheetEl || !sheetEl.classList.contains('on') || !TR.ctx || TR.view !== 'route' || TR.tab !== 'route') return;
   if (TRGD.open) return;   /* v12.25 #71319 — 도착지 검색 패널 입력 중에는 실시간 응답이 패널을 다시 그리지 않게 */
-  var st = sheetBody.scrollTop || 0;
-  sheetBody.innerHTML = trRouteBodyHTML();
-  sheetBody.scrollTop = st;
-  try { brRowFit(); } catch (e) {}
+  /* v12.41 — 🚇 교통 통합 시트 전체(헤더+루트 바디)를 스크롤 유지한 채 다시 그림 */
+  trUniRender(true);
 }
 /* ===== v12.20 #69676/#69620 — 최단 루트·요금 시트 출발지 1탭 확인·변경 + GPS 미감지 안내 =====
    · 출발 핀(trpin from) = 버튼 → 펼침 패널: 📍 현재 위치(신선한 getCurrentPosition 재측정) · 오늘 일정 칩 · 🏨 숙소 (CJ ELAND)
@@ -11655,11 +11840,9 @@ function trOriginChipsHTML(c) {
   return h;
 }
 function trRouteRerender(keepScroll) {
-  var st = keepScroll && sheetBody ? (sheetBody.scrollTop || 0) : 0;
-  setSheet(trRouteSheetHTML());
-  if (keepScroll && sheetBody) sheetBody.scrollTop = st;
-  shView('trroute', function () { trRouteRerender(true); });
-  try { brRowFit(); } catch (e) {}
+  /* v12.41 — 🚇 교통 통합 시트 루트 탭으로 렌더(스크롤 유지) */
+  TR.tab = 'route'; TR.view = 'route';
+  trUniRender(!!keepScroll);
 }
 function trFreshGeoLl(cb) {
   /* 1차: maximumAge:0 신선 재측정(실기기 GPS) → 2.2초 내 응답 없으면 2차: 최근 위치(≤15초) 허용 재측정으로 폴백 · 권한 거부 등 오류면 즉시 실패 */
@@ -11867,11 +12050,11 @@ function trRouteBodyHTML() {
   if (!c.bLL) {
     /* v12.25 #71319/#71310 — 도착지 미선택: 도착지 선택 패널만 펼친 상태(계산 전) */
     TR.br = null;
-    var h0 = '<div class="trsheet trroute" id="trWrap">' + trNearHTML(c) + trCtxBarHTML(c) + trOriginNoteHTML();
+    /* v12.41 — 가까운 역 1줄·출발↔도착 바·내 주변 장소 행은 🚇 교통 통합 헤더/탭으로 이동(중복 제거) */
+    var h0 = '<div class="trsheet trroute" id="trWrap" data-tab="route">';
     if (TRGO.open) h0 += '<div class="torig-panel" id="trOrigPanel">' + trOriginChipsHTML(c) + '</div>';
     else if (TRGO.msg) h0 += '<div class="torig-msg" id="trOrigMsg" role="status">' + esc(TRGO.msg) + '</div>';
     if (TRGD.open) h0 += trDestPanelHTML(c);
-    h0 += trGeoLinkHTML();
     h0 += '</div>';
     return h0;
   }
@@ -11897,17 +12080,11 @@ function trRouteBodyHTML() {
   TR.brOrder = opts.map(function (o) { return o.k; });
   TR.brBestK = opts.length ? opts[0].k : '';
   TR.brLiveK = (lvD || lvC) ? TR.brOrder.slice() : null;
-  var h = '<div class="trsheet trroute' + (lv ? ' has-live' : '') + '" id="trWrap">';
-  /* v12.26 #71865 — ① 가까운 역 1줄 카드(출발지 기준) */
-  h += trNearHTML(c);
-  /* v12.20 #69676 — 출발 핀 자체가 1탭 확인·변경 버튼(`출발 [변경]` · 이름) → 펼침 시 오늘 일정 · 현재 위치 · 숙소 칩 */
-  h += trCtxBarHTML(c);
-  h += trOriginNoteHTML();
+  var h = '<div class="trsheet trroute' + (lv ? ' has-live' : '') + '" id="trWrap" data-tab="route">';
+  /* v12.41 — 가까운 역 1줄·출발↔도착 바·GPS 안내는 🚇 교통 통합 헤더로, 내 주변 장소는 상단 `주변` 탭으로 이동(중복 제거) */
   if (TRGO.open) h += '<div class="torig-panel" id="trOrigPanel">' + trOriginChipsHTML(c) + '</div>';
   else if (TRGO.msg) h += '<div class="torig-msg" id="trOrigMsg" role="status">' + esc(TRGO.msg) + '</div>';
   if (TRGD.open) h += trDestPanelHTML(c);
-  /* v12.26 #71865 — ③ 주변 장소 일정에 넣기 진입 1줄 */
-  h += trGeoLinkHTML();
   opts.forEach(function (o, idx) {
     var feat = idx === 0, badge = feat ? '<span class="brreco" data-brreco="1">추천</span><span class="brbadge" data-brbadge="' + o.k + '">⚡ 최단</span>' : '';
     if (o.k === 'walkdir') {
@@ -11984,16 +12161,14 @@ function trRouteBodyHTML() {
   h += '</div>';
   return h;
 }
-function trRouteSheetHTML() {
-  return '<div class="sh-head trrhead"><h3>🚇 최단 루트·요금</h3><button type="button" class="sh-x" data-act="closesheet" aria-label="닫기">✕</button></div>' + trRouteBodyHTML();
-}
+function trRouteSheetHTML() { return trUniHTML(); }   /* v12.41 — 통합 시트(루트 탭) */
 function trOpenBest(opts) {
   trBuild(); trLoad();
   opts = opts || {};
   if (!opts.aLL || !opts.bLL) return;
   var aK = opts.aKind || ((/내 위치|현재 위치|지금 내 위치/.test(String(opts.aName || ''))) ? 'geo' : 'other');
   TR.ctx = { aLL: [Number(opts.aLL[0]), Number(opts.aLL[1])], bLL: [Number(opts.bLL[0]), Number(opts.bLL[1])], aName: String(opts.aName || '출발'), bName: String(opts.bName || '도착'), aKind: aK, bKind: String(opts.bKind || 'place') };
-  TR.view = 'route'; TR.q = '';
+  TR.view = 'route'; TR.tab = 'route'; TR.q = '';
   TR.live = null;
   TRGO.open = false; TRGO.busy = false; TRGO.msg = ''; TRGO.err = false; TRGO.tok++; TRGD.open = false; TRGD.q = '';   /* v12.20 #69676 · v12.25 #71319 — 새 컨텍스트에서는 패널·진행 중 GPS 콜백 초기화 */
   trRouteRerender(false);
@@ -12010,10 +12185,10 @@ function trCtxSwap() {
 }
 function trRouteBack() {
   if (!TR.ctx) { trMapSheetShow(); return; }
-  TR.view = 'route';
+  TR.view = 'route'; TR.tab = 'route';
   TRGD.open = false; TRGD.q = '';
   if (!(TR.live && TR.live.key === rlCtxKey(TR.ctx.aLL, TR.ctx.bLL))) TR.live = null;
-  trRouteRerender(false);
+  trUniRender(false);
   routeLiveKick();
 }
 function trMapSheetShow(fromC, toC) {
@@ -12021,28 +12196,14 @@ function trMapSheetShow(fromC, toC) {
   if (fromC && TRB.by[fromC] != null) TR.from = fromC;
   if (toC && TRB.by[toC] != null) TR.to = toC;
   TR.mode = TR.from ? (TR.to ? (TR.mode === 'to' ? 'to' : 'from') : 'to') : 'from';
-  TR.q = ''; TR.v = trDefView(); TR.view = 'map';
-  setSheet(trSheetHTML());
-  sheetFootEl.innerHTML = trFootWrapHTML();
-  sheetEl.classList.add('has-foot');
-  TR.el = document.getElementById('trSvg');
-  trWire();
-  trApply(); trSyncBar(); trSyncPins(); trSyncFoot();
-  shView('trmap', function () { trMapSheetShow(); });
+  TR.q = ''; TR.v = trDefView(); TR.tab = 'map'; TR.view = 'map';
+  trUniRender(false);
 }
 function trOpen() { trMapSheetShow(); }
 function trMapView() {
-  var a = null, bb = null;
-  if (TR.ctx) {
-    var r = brBestCalc(TR.ctx.aLL, TR.ctx.bLL);
-    /* v12.16 #67713 — 하단 고정 요약 바(역·요금·정거장) = 전철 기반 1순위 [추천] 카드와 일치:
-       `전철 + 도보`가 1순위면 그 역, `Grab + 전철`이면 조합 역 */
-    if (r) {
-      if (TR.brBestK === 'walk' && r.walk) { a = r.walk.a.code; bb = r.walk.b.code; }
-      else if (r.trip) { a = r.trip.a.code; bb = r.trip.b.code; }
-    }
-  }
-  trMapSheetShow(a, bb);
+  /* v12.41 — `🗺️ 노선도 보기` → 통합 시트 `노선도` 탭으로 직행 (v12.16 #67713 전철 1순위 카드의 역으로 기본 핀) */
+  var pr = trBestStationPair();
+  trMapSheetShow(pr[0], pr[1]);
 }
 function geoShortName(r) { return (r && (r.short || rowName(r))) || (r && r.name) || '도착'; }
 function trTodayDest(d) {
@@ -12063,8 +12224,11 @@ function trOpenFromEntry() {
   var d = DAYBY[UI.day] || DAYBY[1];
   var e = trTodayDest(d);
   if (e) trOpenBest({ aLL: anchorLL(), bLL: entryLL(e), aName: '내 위치', bName: entryName(e.o || {}), aKind: 'geo' });
-  else trMapSheetShow();
+  else { TR.tab = 'route'; TR.view = 'route'; trOpenRouteFab(); }   /* v12.41 — 진입은 항상 루트 탭(도착지 선택 패널) */
 }
+/* v12.41 — 노선도 SVG 가 336px 높이 레터박스(preserveAspectRatio meet)로 그려지므로 화면 좌표 → viewBox(390×400) 보정 */
+function trVbMap(r) { var sc = Math.min(r.width / 390, r.height / 400); return { sc: sc, ox: (r.width - 390 * sc) / 2, oy: (r.height - 400 * sc) / 2 }; }
+function trVbPt(ev) { var r = TR.el.getBoundingClientRect(), m = trVbMap(r); return [(ev.clientX - r.left - m.ox) / m.sc, (ev.clientY - r.top - m.oy) / m.sc]; }
 function trWire() {
   var svg = TR.el; if (!svg) return;
   var inp = document.getElementById('trQ');
@@ -12075,7 +12239,7 @@ function trWire() {
       else if (ev.key === 'Escape') { inp.value = ''; TR.q = ''; trSyncQ(); }
     });
   }
-  function vb(ev) { var r = svg.getBoundingClientRect(); return [(ev.clientX - r.left) * 390 / r.width, (ev.clientY - r.top) * 400 / r.height]; }
+  function vb(ev) { return trVbPt(ev); }
   function pts() { var a = []; for (var k in TR.pointers) a.push([k, TR.pointers[k]]); return a; }
   svg.addEventListener('pointerdown', function (ev) {
     ev.preventDefault();
@@ -12092,7 +12256,7 @@ function trWire() {
   svg.addEventListener('pointermove', function (ev) {
     if (!TR.pointers[ev.pointerId]) return;
     TR.pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
-    var a = pts(), r = svg.getBoundingClientRect(), k = 390 / r.width;
+    var a = pts(), r = svg.getBoundingClientRect(), k = 1 / trVbMap(r).sc;
     if (TR.pinch && a.length >= 2) {
       var p0 = a[0][1], p1 = a[1][1], d = Math.hypot(p0.x - p1.x, p0.y - p1.y), v = vb({ clientX: (p0.x + p1.x) / 2, clientY: (p0.y + p1.y) / 2 });
       var fit = trFitView().s;
@@ -12122,8 +12286,7 @@ function trWire() {
 }
 function trTap(ev) {
   var svg = TR.el; if (!svg) return;
-  var r = svg.getBoundingClientRect();
-  var x = (ev.clientX - r.left) * 390 / r.width, y = (ev.clientY - r.top) * 400 / r.height;
+  var pt0 = trVbPt(ev), x = pt0[0], y = pt0[1];
   var wx = (x - TR.v.tx) / TR.v.s, wy = (y - TR.v.ty) / TR.v.s;
   var best = -1, bd = 1e9;
   for (var i = 0; i < TR_ST.length; i++) { var p = TRB.pos[i]; var d = Math.hypot(p[0] - wx, p[1] - wy); if (d < bd) { bd = d; best = i; } }
@@ -12335,6 +12498,7 @@ document.addEventListener('click', function (ev) {
   if (act === 'trorigretry') { ev.stopPropagation(); trOriginGeo(true); return; }
   if (act === 'trorigplace') { ev.stopPropagation(); trOriginPlace(k); return; }
   if (act === 'trorighotel') { ev.stopPropagation(); trOriginHotel(); return; }
+  if (act === 'trtab') { ev.stopPropagation(); trTabGo(el.getAttribute('data-tab')); return; }   /* v12.41 — 🚇 교통 3탭(루트·노선도·주변) */
   if (act === 'trmapview') { trMapView(); return; }
   if (act === 'trrouteback') { trRouteBack(); return; }
   if (act === 'vote') { ev.stopPropagation(); voteTap(k, el.getAttribute('data-v') || ''); return; }
@@ -13282,7 +13446,7 @@ window.KARROT = {
   openBookSheet: openBookSheet, bkHasChannels: bkHasChannels, bkMessage: bkMessage, get BOOK() { return BOOK; }, bkLineURL: bkLineURL, bkMailURL: bkMailURL, bkPhoneURL: bkPhoneURL, bkPhoneDigits: bkPhoneDigits, bkSubject: bkSubject, bkNearestHalf: bkNearestHalf, bkDateEN: bkDateEN, bkTime12: bkTime12, bkSelYMD: bkSelYMD, bkTodayYMD: bkTodayYMD, bkRefresh: bkRefresh,
   movCommit: movCommit, movStep: movStep, movToggleRow: movToggleRow, get MOV() { return MOV; }, slotMapOfDay: slotMapOfDay, slotKindOf: slotKindOf,
   rtOpen: rtOpen, rtOptCalc: rtOptCalc, rtOptGo: rtOptGo, rtOptApply: rtOptApply, rtOptCancel: rtOptCancel, rtSelect: rtSelect, rtRefresh: rtRefresh, rtReload: rtReload, get RT() { return RT; }, homeReturnHTML: homeReturnHTML, HOME_RETURN: HOME_RETURN,
-  trOpenBest: trOpenBest, trOpenFromEntry: trOpenFromEntry, trWalkMin: trWalkMin, trMapView: trMapView, trCtxSwap: trCtxSwap, trRouteBack: trRouteBack, brBestCalc: brBestCalc, brFareBand: brFareBand, brBikeFare: brBikeFare, brCandStations: brCandStations, trGoBtnHTML: trGoBtnHTML, trGoFromRow: trGoFromRow, routeLiveKick: routeLiveKick, routeLiveFor: routeLiveFor, get RL_CACHE() { return RL_CACHE; },
+  trTabGo: trTabGo, trUniRender: trUniRender, trNearbyTab: trNearbyTab, trOpenBest: trOpenBest, trOpenFromEntry: trOpenFromEntry, trWalkMin: trWalkMin, trMapView: trMapView, trCtxSwap: trCtxSwap, trRouteBack: trRouteBack, brBestCalc: brBestCalc, brFareBand: brFareBand, brBikeFare: brBikeFare, brCandStations: brCandStations, trGoBtnHTML: trGoBtnHTML, trGoFromRow: trGoFromRow, routeLiveKick: routeLiveKick, routeLiveFor: routeLiveFor, get RL_CACHE() { return RL_CACHE; },
   get TRGO() { return TRGO; }, trOriginToggle: trOriginToggle, trOriginGeo: trOriginGeo, trOriginPlace: trOriginPlace, trOriginHotel: trOriginHotel, trGeoFresh: trGeoFresh, trGeoAgeMs: trGeoAgeMs, get GEO() { return GEO; }, get GEO_WATCH() { return GEO_WATCH; },
   get TRGD() { return TRGD; }, trDestToggle: trDestToggle, trDestPlace: trDestPlace, trDestChip: trDestChip, trDestHotel: trDestHotel, trSetDest: trSetDest, trDestResHTML: trDestResHTML, trOpenRouteFab: trOpenRouteFab, trOpenFromDetail: trOpenFromDetail, trShareDetail: trShareDetail, trSharePayload: trSharePayload,
   get VOTE() { return VOTE; }, voteTap: voteTap, voteLoad: voteLoad, voteWhoSet: voteWhoSet, voteSetMap: voteSetMapFromResp, voteMiniHTML: voteMiniHTML, voteBlockHTML: voteBlockHTML, D5_ALIAS_PAIRS: D5_ALIAS_PAIRS, orderKeysFor: orderKeysFor, voteMiniInner: voteMiniInner,
