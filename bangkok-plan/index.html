@@ -2219,6 +2219,7 @@ body[data-rtfab="1"] footer{padding-bottom:calc(120px + env(safe-area-inset-bott
    2026-12-30 v8.41 — 5일차(12/30) The Cheesecake Factory (센트럴월드)(d5-cheesecake-factory · 18:41~19:48 · ฿871 (₩33,960) · 개인 · visited · solo · ★4.4 (2,158) · 월–금 11:00–22:00 · 토–일 10:00–22:00 · centralwOrld 1층 Unit B131 · cid 4917475677546994481 · ll 13.7475976,100.5400274 · 시암 · 사진 cheesecake_factory_1.jpg) 방문 카드 1순위로 새로 넣음 · BAY Aree(d5-bay-aree) 실제 체류 17:04~18:09 (DATA · CORR_ACTUAL · visited) · MIG_VER 33(MIG_ON d5-cheesecake-factory · timeOv 최소 정리 · orders[5] BAY Aree 바로 다음 자리에 d5-cheesecake-factory 만 끼워 넣기 · 기존 순서·off·moves 그대로) · bangkok-plan/index.html 단독
    2026-12-30 v8.42 — 5일차(12/30) Health Land Spa & Massage Asoke (헬스랜드 아속) 실제 방문 — 5일차 골라넣기 카드(ca:5:healthlandspa&massageasoke(헬스랜드아속))를 CORR_ACTUAL 날짜 키 '5|…'로 갱신(새 카드 0 · 2일차 예정 d2-healthland_asok·3일차 기록 20:16~22:42 그대로 · orders[5] 그대로) · 실제 체류 19:56~22:41 · visited · 실제 결제 타이마사지 2시간 2인 ฿1,400(공동 1/2 · 비용 ฿700 → 2인 ฿1,400) · 핸드워시 3개 ฿1,130(개인) · 테라피스트 쿤빠니 팁 ฿200(현금) · MIG_VER 34(새로 켤/끌 항목 0 · timeOv 정리만) · bangkok-plan/index.html 단독
    2026-12-30 v8.43 — 5일차(12/30) 실제 방문 2곳 반영: Abandoned Mansion (어반던드 맨션)(ca:5:abandonedmansion(bar/restaurant)bangkoklivemusicsukhumvit · 22:49~23:06 · visited) · The Speakeasy Rooftop Bar Bangkok (스피크이지 루프탑 바)(ca:5:thespeakeasyrooftopbarbangkok · 23:20 · visited) — 둘 다 CORR_ACTUAL 날짜 키 '5|…'(새 카드 0 · 2일차 d2-abandoned·다른 날 카드 그대로 · orders[5] 그대로) · 결제 내역 미확인(cost 0 · 가격 미확인) · MIG_VER 35(timeOv 충돌 항목만 정리 · 새로 켤/끌 항목 0) · bangkok-plan/index.html 단독
+   2026-12-31 v8.44 — 5일차(12/30~31 새벽) The Speakeasy Rooftop Bar Bangkok(ca:5:thespeakeasyrooftopbarbangkok) 실제 체류 시각 보완: 23:20 → 23:20~00:18 (23:20 도착 · 00:18 출발 · visited · 가격 미확인 유지) · CORR_ACTUAL 날짜 키 '5|…' 값만 변경(새 카드 0 · 다른 날 카드·2일차 d2-abandoned·5일차 Abandoned Mansion 22:49~23:06·orders[5]·off·moves 그대로) · MIG_VER 36(timeOv 충돌 항목만 정리 · 새로 켤/끌 항목 0) · bangkok-plan/index.html 단독
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -3322,8 +3323,10 @@ DAYS.forEach(d => d.items.forEach(i => { if (i.star !== 1) DEFAULT_OFF.push(i.id
    실제 결제(타이마사지 2시간 2인 ฿1,400 공동 1/2 · 핸드워시 3개 ฿1,130 개인 · 테라피스트 쿤빠니 팁 ฿200 현금)를 CORR_ACTUAL(날짜 키 '5|…')로 반영만 한다 ·
    이미 5일차 카드가 있어 새 카드 0 · orders[5]·off·moves 그대로 · timeOv 정리만
    · v35(2026-12-30): 새로 켤 항목 없음 — 5일차 Abandoned Mansion(22:49~23:06) · The Speakeasy Rooftop Bar Bangkok(23:20) 실제 방문 ·
-   결제 미확인(cost 0)을 CORR_ACTUAL(날짜 키 '5|…')로 반영만 한다 · 이미 5일차 카드가 있어 새 카드 0 · orders[5]·off·moves 그대로 · timeOv 정리만 */
-const MIG_VER = 35;
+   결제 미확인(cost 0)을 CORR_ACTUAL(날짜 키 '5|…')로 반영만 한다 · 이미 5일차 카드가 있어 새 카드 0 · orders[5]·off·moves 그대로 · timeOv 정리만
+   · v36(2026-12-31): 새로 켤 항목 없음 — 5일차 The Speakeasy Rooftop Bar Bangkok 실제 체류 23:20~00:18 로 보완(00:18 출발) ·
+   CORR_ACTUAL(날짜 키 '5|…') 값만 바꾼다 · 새 카드 0 · orders[5]·off·moves 그대로 · timeOv 정리만 */
+const MIG_VER = 36;
 const MIG_OFF = [{ v: 1, id: 'd1-healthy' }, { v: 2, id: 'd1-sabai' },
                  { v: 3, id: 'd1-cafe-amazon-bigc-rama4' }, { v: 3, id: 'd1-cafe-amazon-rama4-3366' },
                  { v: 4, id: 'd1-cafe-amazon-thonglo' }, { v: 5, id: 'd1-bigc-ekkamai' },
@@ -3363,7 +3366,8 @@ const MIG_OFF = [{ v: 1, id: 'd1-healthy' }, { v: 2, id: 'd1-sabai' },
    · v32(2026-12-30): 5일차 BAY Aree(d5-bay-aree) 1순위로 새로 넣음
    · v33(2026-12-30): 5일차 The Cheesecake Factory (센트럴월드)(d5-cheesecake-factory) 1순위로 새로 넣음
    · v34(2026-12-30): 새로 켤 항목 없음 — 5일차 Health Land Asoke 실제 방문(CORR_ACTUAL·timeOv 정리만)
-   · v35(2026-12-30): 새로 켤 항목 없음 — 5일차 Abandoned Mansion · The Speakeasy Rooftop Bar 실제 방문(CORR_ACTUAL·timeOv 정리만) */
+   · v35(2026-12-30): 새로 켤 항목 없음 — 5일차 Abandoned Mansion · The Speakeasy Rooftop Bar 실제 방문(CORR_ACTUAL·timeOv 정리만)
+   · v36(2026-12-31): 새로 켤 항목 없음 — 5일차 The Speakeasy Rooftop Bar 실제 체류 23:20~00:18 보완(CORR_ACTUAL·timeOv 정리만) */
 const MIG_ON = [{ v: 7, id: 'd2-healthland_asok' }, { v: 8, id: 'd5-bubble' }, { v: 9, id: 'd2-amazon-exp-ari' }, { v: 10, id: 'd2-samzap' },
                 { v: 11, id: 'd1-bigc-ekkamai' }, { v: 11, id: 'd2-massage-phromphong' }, { v: 11, id: 'd2-villamarket' },
                 { v: 11, id: 'd2-amazon-s23' }, { v: 11, id: 'd2-blackcanyon' }, { v: 12, id: 'd2-home' }, { v: 14, id: 'd2-manjai' },
@@ -3620,6 +3624,11 @@ try {
      예전 저장에 이 두 골라넣기 카드(i:ca:5:…)의 손 시각(timeOv)이 걸려 있으면 지운다(2일차 d2-abandoned·다른 날 카드·off·moves·orders 는 그대로) */
   if ((raw.mig || 0) < 35) {
     Object.keys(state.timeOv).forEach(k => { if (/^i:ca:5:(thespeakeasyrooftopbarbangkok|abandonedmansion\(bar\/restaurant\)bangkoklivemusicsukhumvit)/i.test(k)) delete state.timeOv[k]; });
+  }
+  /* 🔁 v36(2026-12-31): 5일차 The Speakeasy Rooftop Bar Bangkok(23:20~00:18) 실제 퇴장 시각이 그대로 보이게
+     예전 저장에 이 골라넣기 카드(i:ca:5:thespeakeasyrooftopbarbangkok)의 손 시각(timeOv)이 걸려 있으면 지운다(다른 카드·off·moves·orders 는 그대로) */
+  if ((raw.mig || 0) < 36) {
+    Object.keys(state.timeOv).forEach(k => { if (/^i:ca:5:thespeakeasyrooftopbarbangkok/i.test(k)) delete state.timeOv[k]; });
   }
   pkEnsureBayAreeOrder();
   pkEnsureCheesecakeD5Order();
@@ -6570,10 +6579,10 @@ const CORR_ACTUAL = {
     basis: '가격 미확인 · 방문'
   },
   /* v8.43 · 2026-12-30(5일차) The Speakeasy Rooftop Bar Bangkok — 5일차 골라넣기 카드(ca:5:thespeakeasyrooftopbarbangkok)에만 적용(날짜 붙인 키 '5|…').
-     실제 도착 23:20 (출발 시각 미확인 · 도착 시각만) · 방문 확정(visited) · 결제 내역 미확인(cost 0) ·
+     v8.44 — 실제 체류 23:20~00:18 (23:20 도착 · 00:18 출발 · 12/31 새벽) · 방문 확정(visited) · 결제 내역 미확인(cost 0) ·
      다른 날 카드·후보는 그대로 · 이동 경로·Booking ID 는 넣지 않는다 */
   '5|thespeakeasyrooftopbarbangkok': {
-    t: '23:20', visited: true, cost: 0,
+    t: '23:20~00:18', visited: true, cost: 0,
     basis: '가격 미확인 · 방문'
   }
 };
