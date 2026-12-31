@@ -8111,11 +8111,12 @@ function recAmzOn(scope) {
   return SCH.exAmazon !== false && !/아마존|amazon/i.test(String(SCH.q || ''));
 }
 function recVisible(scope) {
-  var S = recState(scope), cat = recCatK(scope);
+  var S = recState(scope), cat = recCatK(scope), ar = (scope === 'ins' ? INS.areas : SCH.areas) || [];
   return (S.places || []).filter(function (n) {
     if (!n) return false;
     if (recIsAmazon(n) && recAmzOn(scope)) return false;
     if (recOpenOnly(scope) && n.open !== true) return false;
+    if (ar.length && ar.indexOf(n.area) < 0) return false;   /* 지역 필터도 클라이언트 적용(받아온 n.area) */
     if (cat !== 'all' && cat !== 'etc') { if (geoSectionOf(n.catk) !== cat) return false; }
     return true;
   });
