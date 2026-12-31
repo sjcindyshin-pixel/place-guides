@@ -1295,7 +1295,8 @@ main#grid{padding:12px 12px 14px}
 .sw > .rowv:active{background:var(--surf)}
 .rowv .thumb{flex:none;width:54px;height:54px;border-radius:12px;overflow:hidden;background:var(--surf);position:relative}
 .rowv .thumb img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
-.rowv .thumb .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:22px}
+.rowv .thumb .ph,.yth .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--chipbg)}
+.rowv .thumb .ph span,.yth .ph span{font-size:calc(17px*var(--fs));font-weight:800;color:var(--sub);letter-spacing:-.3px;line-height:1}
 .rowv .rbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .rowv .rhead{display:flex;align-items:center;gap:4px;min-width:0}
 .rowv .nm{flex:0 1 auto;min-width:0;margin:0;font-size:calc(15.5px*var(--fs));font-weight:800;letter-spacing:-.35px;line-height:1.3;
@@ -3791,8 +3792,8 @@ function ensureAreaMapHeight() {
 /* ---------- 리스트 행 (당근 방콕 스타일: 사진 54 · 이름 · 한 줄 메타) ---------- */
 function thumbHTML(r) {
   if (r.np > 0) return '<img src="./photos/' + r.i + '_1.jpg" alt="" draggable="false" loading="lazy" decoding="async">';
-  var em = (CGB[r.cg] || { t: "📍" }).t.split(" ")[0] || "📍";
-  return '<div class="ph">' + em + "</div>";
+  var ch = String(r.cs || "").replace(/[^가-힣A-Za-z0-9]/g, "").slice(0, 1) || "·";
+  return '<div class="ph"><span>' + ch + "</span></div>";
 }
 function originDistKm(r) {
   if (state.geo && r._gd != null) return r._gd;
