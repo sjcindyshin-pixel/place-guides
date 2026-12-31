@@ -2540,6 +2540,9 @@ html[data-theme="light"] .dcirc .dc-ic{background:#fff;border-color:rgba(224,109
 .dcirc .dc-grab svg{width:32px;height:12px}
 .dcirc .dc-lb{font-size:11.5px;font-weight:800;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;color:var(--text2)}
 .dcirc:active .dc-ic{transform:scale(.94);filter:brightness(1.08)}
+/* ===== v12.39 (2026-12-31) — 상세 시트 액션 줄 [전화] 원형 버튼(전화번호 있는 장소만 · 5개 한 줄 · 375/390px·85~145% 줄바꿈/넘침 0) ===== */
+.dcirc-row.n5{grid-template-columns:repeat(5,1fr);gap:4px}
+.dcirc-row.n5 .dc-lb{font-size:11px}
 .dlast{display:flex;gap:8px;margin-top:10px}
 .dlast .dlastbtn{flex:1 1 0;min-width:0;height:44px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;border:1.25px solid rgba(224,109,147,.72);background:transparent;color:#E989AA;padding:0 8px}
 html[data-theme="light"] .dlast .dlastbtn{color:#C94E78;border-color:rgba(224,109,147,.65)}
@@ -3216,6 +3219,26 @@ function syncPush(force) {
       if (SY.dirty) syncTouch();
     }).catch(function () { SY.pushing = false; SY.dirty = false; });
 }
+/* v12.39 — v12.37 이전에 로컬 저장된 골라넣기(corrAdds)는 photo·rating·reviews·place_id 가 빠져 있고,
+   서버 updated_at 이 그대로면 다시 적용되지 않아 Heavena 상세가 이모지로 보인다 → 서버 corrAdds 의 명시값만 빈 칸에 채운다(서버 쓰기 0) */
+function corrMetaFill(st) {
+  var src = (st && Array.isArray(st.corrAdds)) ? st.corrAdds : null;
+  if (!src) return false;
+  var changed = false;
+  (state.corrAdds || []).forEach(function (a) {
+    if (!a || !a.manual) return;
+    for (var i = 0; i < src.length; i++) {
+      var b = src[i];
+      if (!b || Number(b.day) !== Number(a.day) || String(b.key) !== String(a.key)) continue;
+      if (!a.photo && typeof b.photo === 'string' && /^https?:\/\//i.test(b.photo)) { a.photo = b.photo; changed = true; }
+      if (!a.rating && b.rating != null && b.rating !== '' && isFinite(Number(b.rating)) && Number(b.rating) > 0) { a.rating = Number(b.rating); changed = true; }
+      if (!a.reviews && Number(b.reviews) > 0) { a.reviews = Number(b.reviews); changed = true; }
+      if (!a.place_id && typeof b.place_id === 'string' && b.place_id) { a.place_id = b.place_id; changed = true; }
+      break;
+    }
+  });
+  return changed;
+}
 function syncPull(manual) {
   if (typeof fetch !== 'function') return;
   var t0 = Date.now();
@@ -3246,8 +3269,14 @@ function syncPull(manual) {
       }
       if (rat > SY.at) { SY.at = rat; syncMetaSave(); }
       if (hasState) {
-        var js = JSON.stringify(snap());
-        if (js !== SY.baseJson && js !== SY.lastJson) syncTouch();
+        if (corrMetaFill(st)) {   /* v12.39 — 빈 photo·rating·reviews·place_id 만 서버값으로 보충(로컬 편집은 그대로) */
+          saveLocal();
+          if (UI.tab === 'map' && MAP.map) cfRefresh(); else renderAll();
+          SY.baseJson = SY.lastJson = JSON.stringify(snap());
+        } else {
+          var js = JSON.stringify(snap());
+          if (js !== SY.baseJson && js !== SY.lastJson) syncTouch();
+        }
       }
     }).catch(function () { SY.busy = false; });
 }
@@ -9549,6 +9578,38 @@ function detPhoneInfo(p) {
   if (!dig) return null;
   return { href: 'tel:' + dig, label: '문의 전화', num: ph };
 }
+/* ===== v12.39 (2026-12-31) — 상세 시트 [전화] 원탭 버튼 =====
+   · phoneOfPlace(p): 명시 필드(p.phone·p.tel) 우선 → p.hours / p.note / p.meta 텍스트에서 전화번호 패턴 추출
+   · 국제 형식(+66 …)은 그대로, 국내 형식(0… 9~10자리)은 +66 으로 정규화 → href="tel:+66…"
+   · 영업시간(HH:MM)·금액(฿)·날짜·우편번호 오탐 금지: 숫자 사이 ':' 가 끼거나 자릿수가 안 맞으면 버린다 */
+var PHONE_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+function phoneFromText(s) {
+  if (typeof s !== 'string' || !s) return null;
+  var t = s.replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\u00a0/g, ' ');
+  var re = /(?:\+\s?66(?:[\s\-.]?\d){8,9})(?!\d)|(?:0[689]\d[\-\s]?\d{3}[\-\s]?\d{4})(?!\d)|(?:0[2-7]\d?[\-\s]\d{3}[\-\s]?\d{3,4})(?!\d)/g;
+  var m;
+  while ((m = re.exec(t))) {
+    var raw = m[0];
+    var before = m.index > 0 ? t.charAt(m.index - 1) : '';
+    if (/[\d:฿$₩]/.test(before)) continue;            /* 12:30 · ฿2,700 · 10110 같은 숫자 조각 제외 */
+    var dig = raw.replace(/[^\d]/g, '');
+    if (raw.charAt(0) === '+') {
+      if (dig.length < 10 || dig.length > 12) continue;  /* +66 + 8~9자리만 */
+      return { href: 'tel:+' + dig, num: raw.trim() };
+    }
+    if (dig.length === 10 || dig.length === 9) return { href: 'tel:+66' + dig.slice(1), num: raw.trim() };
+  }
+  return null;
+}
+function phoneOfPlace(p) {
+  if (!p) return null;
+  var cands = [p.phone, p.tel, p.hours, p.note, p.meta];
+  for (var i = 0; i < cands.length; i++) {
+    var r = phoneFromText(cands[i]);
+    if (r) return r;
+  }
+  return null;
+}
 /* ===== v12.38 — corrAdds 명시값(name·photo·rating·reviews·place_id·cost·hours·map)을 상세 시트에도 그대로 적용 =====
    · 카드를 탭하면 placeOfEntry 가 좌표 반올림(BY_LLT)으로 다른 가게(예: 수파니가 → 롱로스)를 열던 문제 수정
    · 상세 시트는 BY[key] 대신 detPlace(key)(BY → BY_CORR) 로 조회 · schedrow 핸들러가 corr 카드면 openCorrDetail(corrId) */
@@ -9617,11 +9678,13 @@ function renderDetail() {
      · 큰 최단 루트 배너 · 큰 2열 [구글 지도|Grab] · 큰 [공유] 줄 제거 (세로 높이 절약)
      · 이미 UI.day에 들어 있는 곳은 + 일정에 추가 숨김(검색 탭 · pickOpen 강제 진입은 노출) */
   var detMapU = p.map || (p.ll ? ('https://www.google.com/maps/search/?api=1&query=' + Number(p.ll[0]).toFixed(6) + ',' + Number(p.ll[1]).toFixed(6)) : '');
-  h += '<div class="dcirc-row">';
+  var dPh = phoneOfPlace(p);   /* v12.39 — 전화번호 있는 장소만 [전화] 원탭 버튼(액션 줄 5개 한 줄) */
+  h += '<div class="dcirc-row' + (dPh ? ' n5' : '') + '">';
   if (detMapU) h += '<a class="dcirc" href="' + esc(detMapU) + '" target="_blank" rel="noopener" data-gmap="1" aria-label="' + esc(p.name + ' 구글 지도') + '"><span class="dc-ic" aria-hidden="true">' + G_GICON + '</span><span class="dc-lb">구글</span></a>';
   else h += '<span class="dcirc" aria-hidden="true"><span class="dc-ic">' + G_GICON + '</span><span class="dc-lb">구글</span></span>';
   h += '<button type="button" class="dcirc" data-act="detroute" data-k="' + esc(p.key) + '" aria-label="' + esc('내 위치에서 ' + p.name + '까지 최단 루트·요금 보기') + '"><span class="dc-ic" aria-hidden="true">🚇</span><span class="dc-lb">교통</span></button>';
   h += '<a class="dcirc" href="' + esc(grabURL(p)) + '" target="_blank" rel="noopener" data-grab="1" aria-label="' + esc(p.name + ' Grab') + '"><span class="dc-ic dc-grab" aria-hidden="true">' + GRAB_WM_SVG + '</span><span class="dc-lb">Grab</span></a>';
+  if (dPh) h += '<a class="dcirc dc-ph" href="' + esc(dPh.href) + '" aria-label="' + esc(p.name + ' 전화 문의 ' + dPh.num) + '"><span class="dc-ic" aria-hidden="true">' + PHONE_ICON_SVG + '</span><span class="dc-lb">전화</span></a>';
   h += '<button type="button" class="dcirc" data-act="detshare" data-k="' + esc(p.key) + '" aria-label="' + esc(p.name + ' 공유') + '"><span class="dc-ic" aria-hidden="true">' + SHARE_ICON_SVG + '</span><span class="dc-lb">공유</span></button>';
   h += '</div>';
   var gpinH = grabPinHintHTML(p);
@@ -12986,7 +13049,7 @@ document.addEventListener('keydown', function (e) {
 })();
 
 window.KARROT = {
-  get state() { return state; }, get DET() { return DET; }, get SCH() { return SCH; }, get JMP() { return JMP; }, DP_SLOTS: DP_SLOTS, dpSlotPos: dpSlotPos, dpAddToSlot: dpAddToSlot, dpMultiInsert: dpMultiInsert, dpSlotName: dpSlotName, dpDayEntryOfPlace: dpDayEntryOfPlace, detReserveInfo: detReserveInfo, detPhoneInfo: detPhoneInfo, insAreaChoices: insAreaChoices, insAreaBlockHTML: insAreaBlockHTML, schFilterList: schFilterList, searchTabHTML: searchTabHTML, jmpSelectNum: jmpSelectNum, jmpSelectDay: jmpSelectDay, jmpConfirm: jmpConfirm, jmpSlotCats: jmpSlotCats, jmpDestText: jmpDestText, sideArrowSync: sideArrowSync, daySwipeCanStart: daySwipeCanStart, schKindChoices: schKindChoices, schKindBlockHTML: schKindBlockHTML, schKindOf: schKindOf, schKindPass: schKindPass, schCountText: schCountText, schCountHTML: schCountHTML, schSortWord: schSortWord, schRadLabel: schRadLabel, schCourseCtlHTML: schCourseCtlHTML, schCourseAgain: schCourseAgain, schCourseSwap: schCourseSwap, schCourseRedraw: schCourseRedraw, SCH_RADII: SCH_RADII, insCourseEligible: insCourseEligible, insCourseCat: insCourseCat, moveEntryToDay: moveEntryToDay, openJumpSheet: openJumpSheet, renderJumpSheet: renderJumpSheet, detRerenderKeep: detRerenderKeep,
+  get state() { return state; }, get DET() { return DET; }, get SCH() { return SCH; }, get JMP() { return JMP; }, DP_SLOTS: DP_SLOTS, dpSlotPos: dpSlotPos, dpAddToSlot: dpAddToSlot, dpMultiInsert: dpMultiInsert, dpSlotName: dpSlotName, dpDayEntryOfPlace: dpDayEntryOfPlace, detReserveInfo: detReserveInfo, detPhoneInfo: detPhoneInfo, phoneOfPlace: phoneOfPlace, phoneFromText: phoneFromText, corrDetailPlace: corrDetailPlace, openCorrDetail: openCorrDetail, corrMetaFill: corrMetaFill, insAreaChoices: insAreaChoices, insAreaBlockHTML: insAreaBlockHTML, schFilterList: schFilterList, searchTabHTML: searchTabHTML, jmpSelectNum: jmpSelectNum, jmpSelectDay: jmpSelectDay, jmpConfirm: jmpConfirm, jmpSlotCats: jmpSlotCats, jmpDestText: jmpDestText, sideArrowSync: sideArrowSync, daySwipeCanStart: daySwipeCanStart, schKindChoices: schKindChoices, schKindBlockHTML: schKindBlockHTML, schKindOf: schKindOf, schKindPass: schKindPass, schCountText: schCountText, schCountHTML: schCountHTML, schSortWord: schSortWord, schRadLabel: schRadLabel, schCourseCtlHTML: schCourseCtlHTML, schCourseAgain: schCourseAgain, schCourseSwap: schCourseSwap, schCourseRedraw: schCourseRedraw, SCH_RADII: SCH_RADII, insCourseEligible: insCourseEligible, insCourseCat: insCourseCat, moveEntryToDay: moveEntryToDay, openJumpSheet: openJumpSheet, renderJumpSheet: renderJumpSheet, detRerenderKeep: detRerenderKeep,
   snap: snap, entriesOf: entriesOf, dayItems: dayItems, visiblePlaces: visiblePlaces, buildCourse: buildCourse,
   routeHTML: routeHTML, routeViewHTML: routeViewHTML, openRouteView: openRouteView, closeRouteView: closeRouteView,
   moveEntryTo: moveEntryTo, stepEntry: stepEntry, addPlaceToDay: addPlaceToDay, removeEntry: removeEntry, copyLabelOf: copyLabelOf, copyNameOf: copyNameOf,
