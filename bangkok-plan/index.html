@@ -2297,6 +2297,7 @@ body[data-rtfab="1"] footer{padding-bottom:calc(120px + env(safe-area-inset-bott
    2027-01-01 v8.55 — 7일차(1/1 금) 오후 동선 확정 반영: ① `Signiel Massage 시그니엘 마사지 (에까마이)`(d7-signiel) 1순위 · `15:00~16:30`(90분 확정 · t·fixedTime `15:00~16:30` · visited 아님 예정) ② 새 카드 `Copenn 수쿰빗 24 (Copenn Sukhumvit 24 Flagship Store)`(d7-copenn · 쇼핑 · `16:50~17:20` · Mahogany Tower Soi Sukhumvit 24 · 매일 11:00–19:00 · ★4.6 (78) · cid 15611958689425816822 · visited 아님 예정) ③ 기존 7일차 골라넣기 `Krua Khun Puk`(ca:7:kruakhunpuk) 저녁 확정 `17:35~18:30`(CORR_ACTUAL '7|kruakhunpuk' · visited 아님 예정) ④ 빠지는 5곳은 삭제 없이 보류(2순위 · CORR_ALT_DEFAULT): `Yum yum`(d7-yumyum) · `헬스랜드 아속`(ca:7:q:hl-asok-thai120) · `AVANTCHA`(ca:7:g:ChIJzSAjOayf4jAR9m38iAHBxmk) · `Hoya & friends Café`(ca:7:hoya&friendscafé) · `스타벅스 랑수언`(ca:7:q:스타벅스랑수언(starbuckslangsuan)) ⑤ 7일차 순서(orders[7] 에 d7-signiel·d7-copenn 만 끼워 넣음 · pkEnsureD7V855Order): 체크아웃 11:00 → Big C 12:17~13:22 → ME THAI COFFEE 13:34 → 시그니엘 15:00~16:30 → Copenn 16:50~17:20 → 크루아 쿤 푹 17:35~18:30 → 19:20 출발 → 20:30 공항 ⑥ MIG_VER 43→44(MIG_ON d7-signiel·d7-copenn · timeOv 'i:d7-signiel' · 'i:d7-copenn' · 'i:ca:7:kruakhunpuk' 정리) ⑦ 카드 2줄 시각 배지(showTimeBadge)를 다녀온·보류·확정 시각(fixedTime · CORR_ACTUAL 로 확정한 골라넣기 시각)까지 확장 — 시그니엘 15:00~16:30 · Copenn 16:50~17:20 · 크루아 쿤 푹 17:35~18:30 이 기본 카드에도 보임(자동 계산 예정 시각은 v8.30 #66851 대로 숨김) · 이동 경로·금액·카드 정보 없음 · bangkok-plan/index.html 단독
    2027-01-01 v8.56 — 🛡️ Grab 오인식 방지(실사고 재발 차단): ① 앱 안 모든 Grab 버튼을 누른 순간 확인 시트가 열리며 grabLabel() 공식 영문 이름을 클립보드에 자동 복사(copyTextSafe · API 실패 시 execCommand 폴백) + [이름 복사] 버튼 `복사됨 ✓` 표시 · 도착을 바꾸면 새 이름으로 다시 복사 ② 시트에 경고 1줄 `⚠️ Grab 핀 이름이 다르면 → 복사된 이름 붙여넣기` · 도착 건물/거리 힌트 1줄(grabHint · 없으면 hours/why 의 위치 문구) · [구글 지도 ↗](장소 cid 링크 · 없으면 영문명 검색) 추가 ③ 버튼 2줄: [이름 복사][구글 지도] / 전체폭 [Grab 열기] ④ 출발 표시 정직화: GPS 기준 출발은 `현재 위치 (GPS)`(숙소 250m 안이면 `CJ ELAND (숙소)`), 근처 추정 상호는 `근처 · 이름` 보조 줄로만 — 엉뚱한 추정 이름을 사실처럼 표시하지 않음 ⑤ `d7-signiel`·`d1-signiel`·카탈로그 px39 에 `grabAddr`: `Signiel Massage, Park Avenue Ekkamai` · `grabHint`: `Park Avenue Ekkamai 1층 · BTS 에까마이 3번 출구` + grabLabel 우선 사용·이름 별칭 폴백 ⑥ #pkGrabFab(목적지 없음)은 목적지 복사 없이 `📍 Grab 출발 이름이 다르면 → Grab 지도에서 내 위치로 다시 선택` 안내만 ⑦ grabLabel: 괄호 안 공식 영문 전체 이름이 본문을 모두 포함하고 더 길면 그쪽 사용(Copenn 수쿰빗 24 → `Copenn Sukhumvit 24 Flagship Store`) ⑧ 기존 확인 시트·출발/도착 변경·GPS 재측정·딥링크 형식(grab://open?…&screenType=BOOKING) 100% 유지 ⑨ 15:50 점검 실제 이동·방문 반영: ME THAI COFFEE `13:34~15:01` · 시그니엘 마사지 `15:08` 도착(visited · 끝나는 시각 추측 없음 · `dur` 90 유지 · `why` 의 옛 예약 시각 제거) · MIG_VER 44→45(`timeOv` `i:ca:7:methaicoffee`·`i:d7-signiel` 정리만 · off·moves·orders 그대로 · 카드에 이동 경로·예약번호·금액·카드 정보 문구 없음) · bangkok-plan/index.html 단독
    2027-01-01 v8.57 — 7일차(1/1 금) 실제 체류·이동 확인 반영: ① `Signiel Massage 시그니엘 마사지 (에까마이)`(d7-signiel) 실제 체류 `15:08~17:03`(도착~출발 · visited · t·fixedTime `15:08~17:03`) ② `Copenn 수쿰빗 24 (Copenn Sukhumvit 24 Flagship Store)`(d7-copenn) 실제 도착 `17:14` · visited(도착 시각만 · 출발 시각 미확인이라 추측 없음 · t·fixedTime `17:14` · 옛 예정 창 `16:50~17:20` 제거) ③ 7일차 나머지 그대로: `Krua Khun Puk`(ca:7:kruakhunpuk · `17:35~18:30` 예정 · visited 아님) · `19:20` 출발 · `20:30` 수완나품 공항 도착 · 보류 5곳(Yum yum · 헬스랜드 아속 · AVANTCHA · Hoya & friends Café · 스타벅스 랑수언) ④ MIG_VER 45→46(MIG_ON d7-signiel·d7-copenn · timeOv `i:d7-signiel`·`i:d7-copenn` 정리 · 동기화 off 에 남은 옛 끄기 무시 · 다른 날·사용자 추가 항목 그대로 · 카드에 이동 경로·예약번호·금액·카드 정보 문구 없음) · bangkok-plan/index.html 단독
+   2027-01-01 v8.58 — 7일차(1/1 금) 실제 도착 확인 반영: `Krua Khun Puk`(7일차 골라넣기 카드 ca:7:kruakhunpuk) 실제 도착 `17:54` · visited(도착 시각만 · 출발 시각 미확인이라 추측 없음 · CORR_ACTUAL 날짜 키 '7|kruakhunpuk' — 옛 저녁 확정 창 `17:35~18:30` 제거 · `dur` 75 그대로) · 7일차 나머지 그대로: Big C `12:17~13:22` · ME THAI COFFEE `13:34~15:01` · 시그니엘 `15:08~17:03` · Copenn `17:14` · 숙소 출발 `19:20` · 수완나품 공항 `20:30` · 보류 4곳(Yum yum · 헬스랜드 아속 · AVANTCHA · 스타벅스 랑수언) · MIG_VER 46→47(timeOv `i:ca:7:kruakhunpuk` 정리만 · off·moves·orders[7]·alts·다른 날·사용자 추가 항목 그대로 · 카드에 이동 경로·예약번호·금액·기사 정보 문구 없음) · bangkok-plan/index.html 단독
    ================================================================ */
 .slgrp{display:flex;align-items:stretch;gap:0;min-width:0;margin:0}
 .sgrail{flex:0 0 36px;width:36px;min-width:36px;margin:0 6px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 6px 4px;box-sizing:border-box;overflow:hidden}
@@ -3451,8 +3452,9 @@ DAYS.forEach(d => d.items.forEach(i => { if (i.star !== 1) DEFAULT_OFF.push(i.id
    · v43(2027-01-01): 새로 켤 항목 없음 — 7일차(1/1 금) Big C Extra Rama 4 실제 체류 12:17~13:22(DATA) · ME THAI COFFEE(ca:7:methaicoffee) 보류 해제 → 정식 복구 · 도착 13:34 · visited(CORR_ACTUAL 날짜 키 '7|methaicoffee') · AVANTCHA Tea & Cocktail Bar(ca:7:g:ChIJzSAjOayf4jAR9m38iAHBxmk · 3개 중 고르기) 1/1(금) 휴무 확인 → 보류(CORR_ALT_DEFAULT · visited 아님) · timeOv 'i:d7-bigc-rama4' · 'i:ca:7:methaicoffee' · 'i:ca:7:g:ChIJzSAjOayf4jAR9m38iAHBxmk' 정리 · alts 'ca:7:methaicoffee' 정리만(off·moves·orders·서버 corrAdds 그대로)
    · v44(2027-01-01): 7일차(1/1 금) 오후 동선 확정 — 시그니엘 마사지(d7-signiel · 15:00~16:30 · 90분 확정) 1순위로 새로 넣음(MIG_ON) · Copenn 수쿰빗 24(d7-copenn · 16:50~17:20) 새 카드 1순위(MIG_ON · visited 아님 예정) · Krua Khun Puk(ca:7:kruakhunpuk · 17:35~18:30) 저녁 확정 시각(CORR_ACTUAL 날짜 키 '7|kruakhunpuk' · visited 아님 예정) · 빠지는 5곳(Yum yum d7-yumyum · 헬스랜드 아속 ca:7:q:hl-asok-thai120 · AVANTCHA ca:7:g:ChIJzSAjOayf4jAR9m38iAHBxmk · Hoya & friends Café ca:7:hoya&friendscafé · 스타벅스 랑수언 ca:7:q:스타벅스랑수언(starbuckslangsuan))은 삭제 없이 보류(CORR_ALT_DEFAULT · visited 아님 · 서버 corrAdds·orders 그대로) · orders[7] 에 d7-signiel·d7-copenn 끼워 넣기(pkEnsureD7V855Order) · timeOv 'i:d7-signiel' · 'i:d7-copenn' · 'i:ca:7:kruakhunpuk' 정리만(off·moves·기존 orders·다른 날 카드 그대로)
    · v45(2027-01-01): 새로 켤 항목 없음 — 7일차(1/1 금) 실제 이동·방문 확인 반영: ME THAI COFFEE 13:34~15:01(visited · CORR_ACTUAL 날짜 키 '7|methaicoffee') · 시그니엘 마사지 15:08 도착(visited · DATA · 끝나는 시각 미확인이라 추측 없음 · dur 90 유지) 반영 · timeOv 정리만(off·moves·orders·다른 카드 그대로)
-   · v46(2027-01-01): 7일차(1/1 금) 실제 체류·도착 확인 반영 — 시그니엘 마사지 15:08~17:03(visited · DATA) · Copenn 수쿰빗 24 17:14(visited · DATA · 도착 시각만). 예전 저장·서버 off 에 남은 2순위 시절 끄기를 한 번 켠다(MIG_ON d7-signiel·d7-copenn) · 동기화 off 필터로 이 두 카드의 옛 끄기를 무시 · timeOv 'i:d7-signiel' · 'i:d7-copenn' 정리만(off·moves·orders·다른 날 카드 그대로) */
-const MIG_VER = 46;
+   · v46(2027-01-01): 7일차(1/1 금) 실제 체류·도착 확인 반영 — 시그니엘 마사지 15:08~17:03(visited · DATA) · Copenn 수쿰빗 24 17:14(visited · DATA · 도착 시각만). 예전 저장·서버 off 에 남은 2순위 시절 끄기를 한 번 켠다(MIG_ON d7-signiel·d7-copenn) · 동기화 off 필터로 이 두 카드의 옛 끄기를 무시 · timeOv 'i:d7-signiel' · 'i:d7-copenn' 정리만(off·moves·orders·다른 날 카드 그대로)
+   · v47(2027-01-01): 새로 켤 항목 없음 — 7일차(1/1 금) Krua Khun Puk(ca:7:kruakhunpuk) 실제 도착 17:54 · visited(CORR_ACTUAL 날짜 키 '7|kruakhunpuk') 반영 · timeOv 'i:ca:7:kruakhunpuk' 정리만(off·moves·orders·alts·다른 날 카드 그대로) */
+const MIG_VER = 47;
 const MIG_OFF = [{ v: 1, id: 'd1-healthy' }, { v: 2, id: 'd1-sabai' },
                  { v: 3, id: 'd1-cafe-amazon-bigc-rama4' }, { v: 3, id: 'd1-cafe-amazon-rama4-3366' },
                  { v: 4, id: 'd1-cafe-amazon-thonglo' }, { v: 5, id: 'd1-bigc-ekkamai' },
@@ -3820,6 +3822,11 @@ try {
      예전 저장·동기화 상태에 남은 이 카드들의 손 시각(timeOv 'i:d7-signiel' · 'i:d7-copenn')만 지운다(off·moves·orders·다른 카드 그대로) */
   if ((raw.mig || 0) < 46) {
     Object.keys(state.timeOv).forEach(k => { if (/^i:(?:d7-signiel|d7-copenn)$/i.test(k)) delete state.timeOv[k]; });
+  }
+  /* 🔁 v47(2027-01-01): 7일차(1/1 금) Krua Khun Puk 실제 도착 17:54 · visited 가 그대로 보이게
+     예전 저장·동기화 상태에 남은 이 카드의 손 시각(timeOv 'i:ca:7:kruakhunpuk')만 지운다(off·moves·orders·alts·다른 카드 그대로) */
+  if ((raw.mig || 0) < 47) {
+    Object.keys(state.timeOv).forEach(k => { if (/^i:ca:7:kruakhunpuk$/i.test(k)) delete state.timeOv[k]; });
   }
   pkEnsureBayAreeOrder();
   pkEnsureCheesecakeD5Order();
@@ -7086,9 +7093,9 @@ const CORR_ACTUAL = {
   /* v8.56 · 2027-01-01(7일차) ME THAI COFFEE (7일차 골라넣기 카드 ca:7:methaicoffee) — 실제 체류 13:34~15:01(도착~출발) · visited(다녀옴) ·
      이동 경로·금액·카드 정보는 카드에 넣지 않는다 */
   '7|methaicoffee': { t: '13:34~15:01', visited: true },
-  /* v8.55 · 2027-01-01(7일차) Krua Khun Puk (7일차 골라넣기 카드 ca:7:kruakhunpuk) — 저녁 확정 시각 17:35~18:30 만 싣는다(아직 방문 전 예정 · visited 없음 = 다녀옴 아님 ·
-     이동 경로·금액·카드 정보는 카드에 넣지 않는다) */
-  '7|kruakhunpuk': { t: '17:35~18:30' }
+  /* v8.55 · v8.58 · 2027-01-01(7일차) Krua Khun Puk (7일차 골라넣기 카드 ca:7:kruakhunpuk) — 실제 도착 17:54 · visited
+     (도착 시각만 · 출발 시각 미확인이라 추측 없음 · 옛 저녁 확정 창 제거 · 이동 경로·금액·카드 정보는 카드에 넣지 않는다) */
+  '7|kruakhunpuk': { t: '17:54', visited: true }
 };
 function corrActualOf(a) {
   if (!a) return null;
