@@ -1,0 +1,15 @@
+{
+  "name": "방콕 3부작 추억 앨범",
+  "short_name": "방콕 3부작",
+  "description": "2024 · 2025 · 2026 방콕 추억 앨범",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F7",
+  "theme_color": "#E06D93",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
