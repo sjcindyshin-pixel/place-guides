@@ -1,0 +1,15 @@
+{
+  "name": "애틀랜타 요약 추억 앨범",
+  "short_name": "애틀랜타 요약",
+  "description": "2026 봄 애틀랜타 · 조지아 하이라이트 앨범 (115장)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F7",
+  "theme_color": "#E06D93",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
