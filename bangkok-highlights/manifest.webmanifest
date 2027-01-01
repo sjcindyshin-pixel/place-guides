@@ -1,0 +1,15 @@
+{
+  "name": "방콕 요약본 · 3부작 하이라이트",
+  "short_name": "방콕 요약본",
+  "description": "2024 · 2025 · 2026 방콕 3부작 125장 요약 앨범",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F7",
+  "theme_color": "#E06D93",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
