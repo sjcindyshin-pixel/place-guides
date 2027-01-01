@@ -222,6 +222,9 @@ main{padding:.85rem 1rem calc(2.2rem + env(safe-area-inset-bottom))}
 }
 .lb-top > *{pointer-events:auto}
 .lb-close{width:2.4rem;height:2.4rem;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lb-del{width:2.4rem;height:2.4rem;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .08s ease,background .12s ease}
+.lb-del:active{transform:scale(.94);background:rgba(255,255,255,.22)}
+.lb-del svg{width:1.05rem;height:1.05rem;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lb-count{font-family:var(--num);font-size:.78rem;font-weight:700;background:rgba(255,255,255,.10);padding:.22rem .6rem;border-radius:999px;color:rgba(255,255,255,.9);letter-spacing:.02em}
 .lb-spacer{width:2.4rem;height:2.4rem}
 .lb-nav{
@@ -239,8 +242,11 @@ main{padding:.85rem 1rem calc(2.2rem + env(safe-area-inset-bottom))}
   padding:.3rem .7rem;border-radius:999px;white-space:nowrap;
 }
 .lb-info{flex:none;padding:.72rem 1rem calc(.85rem + env(safe-area-inset-bottom));background:#0B0A0D;border-top:1px solid rgba(255,255,255,.07)}
-.lb-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .6rem;line-height:1.35}
+.lb-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .5rem;line-height:1.35}
+.lb-when,.lb-where{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.15rem .5rem;min-width:0;max-width:100%}
 .lb-date{font-size:.9rem;font-weight:800;letter-spacing:-.01em}
+.lb-dl{font-size:.9rem;font-weight:800;letter-spacing:-.01em}
+.lb-day{flex:none;display:inline-flex;align-items:center;font-family:var(--num);font-size:.68rem;font-weight:800;letter-spacing:.02em;line-height:1.3;padding:.12rem .46rem;border-radius:999px;background:var(--accent);color:#fff;white-space:nowrap}
 .lb-time{font-family:var(--num);font-size:.82rem;font-weight:700;color:var(--accent)}
 .lb-place{font-size:.8rem;font-weight:600;color:rgba(245,241,243,.86);word-break:keep-all;overflow-wrap:anywhere}
 .lb-area{font-size:.72rem;font-weight:600;color:rgba(245,241,243,.5)}
@@ -294,7 +300,18 @@ main{padding:.85rem 1rem calc(2.2rem + env(safe-area-inset-bottom))}
 .setup-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .setup-btn:disabled{opacity:.55}
 
-.toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:140;background:rgba(24,22,28,.92);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.78rem;font-weight:700;box-shadow:var(--shadow);white-space:nowrap}
+/* ---------- delete confirm ---------- */
+.del-backdrop{position:fixed;inset:0;z-index:110;background:rgba(8,7,10,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:1.2rem}
+.del-card{width:100%;max-width:19rem;background:#1A181F;color:#F5F1F3;border:1px solid rgba(255,255,255,.10);border-radius:1.2rem;padding:1.05rem 1rem .95rem;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.del-title{margin:0 0 .32rem;font-size:.94rem;font-weight:800;letter-spacing:-.01em;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}
+.del-desc{margin:0 0 .9rem;font-size:.76rem;font-weight:500;color:rgba(245,241,243,.55);line-height:1.45;word-break:keep-all}
+.del-btns{display:flex;gap:.45rem}
+.del-btn{flex:1;min-width:0;height:2.45rem;border-radius:.86rem;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#F5F1F3;font-size:.84rem;font-weight:800}
+.del-btn:active{transform:scale(.97)}
+.del-btn.danger{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:140;display:flex;align-items:center;gap:.55rem;background:rgba(24,22,28,.92);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.78rem;font-weight:700;box-shadow:var(--shadow);white-space:nowrap}
+.toast-btn{border:0;background:none;padding:0;color:#FFB3CB;font-family:inherit;font-size:.78rem;font-weight:800;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body>
@@ -352,15 +369,23 @@ main{padding:.85rem 1rem calc(2.2rem + env(safe-area-inset-bottom))}
     <div class="lb-top">
       <button type="button" class="lb-close" id="lbClose" aria-label="닫기">✕</button>
       <div class="lb-count" id="lbCount"></div>
-      <div class="lb-spacer"></div>
+      <button type="button" class="lb-del" id="lbDel" aria-label="이 사진 삭제(숨김)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.9 12.2h9.2L17.5 7"/><path d="M10 11v5"/><path d="M14 11v5"/></svg>
+      </button>
     </div>
   </div>
   <div class="lb-info">
     <div class="lb-meta">
-      <span class="lb-date" id="lbDate"></span>
-      <span class="lb-time" id="lbTime"></span>
-      <span class="lb-place" id="lbPlace"></span>
-      <span class="lb-area" id="lbArea"></span>
+      <span class="lb-when">
+        <span class="lb-date" id="lbDate"></span>
+        <span class="lb-day" id="lbDay"></span>
+        <span class="lb-dl" id="lbDl"></span>
+        <span class="lb-time" id="lbTime"></span>
+      </span>
+      <span class="lb-where">
+        <span class="lb-place" id="lbPlace"></span>
+        <span class="lb-area" id="lbArea"></span>
+      </span>
     </div>
     <div class="lb-memo">
       <textarea id="lbMemo" rows="2" maxlength="300" placeholder="이 사진에 메모 남기기" enterkeyhint="done"></textarea>
@@ -368,6 +393,17 @@ main{padding:.85rem 1rem calc(2.2rem + env(safe-area-inset-bottom))}
         <span class="lb-status" id="lbStatus"></span>
         <button type="button" class="lb-save" id="lbSave">저장</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<div class="del-backdrop" id="delModal" hidden role="dialog" aria-modal="true" aria-label="사진 삭제 확인">
+  <div class="del-card">
+    <p class="del-title">이 사진을 앨범에서 삭제(숨김)할까요?</p>
+    <p class="del-desc">원본은 그대로 보관돼요. 언제든 되돌릴 수 있어요.</p>
+    <div class="del-btns">
+      <button type="button" class="del-btn" id="delCancel">취소</button>
+      <button type="button" class="del-btn danger" id="delOk">삭제</button>
     </div>
   </div>
 </div>
@@ -385,14 +421,14 @@ main{padding:.85rem 1rem calc(2.2rem + env(safe-area-inset-bottom))}
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" class="toast-btn" id="toastBtn" hidden>되돌리기</button></div>
 
 <script>
 (function(){
 'use strict';
 
 /* ---- 연결 설정 ----------------------------------------------------------
-   공개 저장소 파일에는 실제 /exec 주소·토큰을 하드코딩하지 않는다.
+   공개 저장소 파일에는 실제 백엔드 주소·토큰을 하드코딩하지 않는다.
    공유 링크의 #api=…&t=… / ?api=…&token=… 로 전달받아 기기에만 저장한다. */
 var CONFIG = { API_URL: '', REQUIRE_TOKEN: true, STORAGE_KEY: 'bkk_trilogy_cfg_v1' };
 
@@ -405,6 +441,8 @@ var LRU_KEY = 'bkk_trilogy_lru_v1';
 var FULL_MAX_COUNT = 450;
 var FULL_MAX_BYTES = 130 * 1024 * 1024;
 var PF_MAX = 2;
+var HIDDEN_PREFIX = '[[HIDDEN]]';
+var HIDDEN_KEY = 'bkk_trilogy_hidden_v1';
 
 var S = {
   cfg:{ api:'', token:'' },
@@ -426,11 +464,42 @@ function $(id){ return document.getElementById(id); }
 function el(tag, cls, text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!==undefined && text!==null) n.textContent=String(text); return n; }
 function clear(node){ while(node.firstChild) node.removeChild(node.firstChild); }
 
-var toastTimer=null;
-function toast(msg, ms){
-  var t=$('toast'); t.textContent=msg; t.hidden=false;
+var toastTimer=null, toastAction=null;
+function toast(msg, ms, actLabel, actFn){
+  var t=$('toast');
+  $('toastMsg').textContent=msg;
+  var b=$('toastBtn');
+  if(actLabel && actFn){ b.textContent=actLabel; b.hidden=false; toastAction=actFn; }
+  else { b.hidden=true; toastAction=null; }
+  t.hidden=false;
   if(toastTimer) clearTimeout(toastTimer);
-  toastTimer=setTimeout(function(){ t.hidden=true; }, ms||2000);
+  toastTimer=setTimeout(function(){ t.hidden=true; toastAction=null; }, ms||2000);
+}
+
+/* ---------- 삭제(숨김) 표식 · 서버 메모 칸 공유 ----------
+   Drive 원본은 건드리지 않고, 시트 메모(text) 맨 앞에 [[HIDDEN]] 표식을 붙여 숨김을 동기화한다.
+   기존 메모는 표식 뒤에 그대로 보존돼 되돌리기 때 원문 그대로 복원된다. */
+function isHiddenMemo(m){ return typeof m==='string' && m.indexOf(HIDDEN_PREFIX)===0; }
+function hiddenOriginal(m){ return isHiddenMemo(m) ? m.slice(HIDDEN_PREFIX.length) : ''; }
+function loadHiddenLocal(){ try{ var o=JSON.parse(localStorage.getItem(HIDDEN_KEY)||'{}'); return (o&&typeof o==='object')?o:{}; }catch(e){ return {}; } }
+function saveHiddenLocal(o){ try{ localStorage.setItem(HIDDEN_KEY, JSON.stringify(o)); }catch(e){} }
+function recountPhotos(){
+  S.total=S.photos.length;
+  var counts={'2024':0,'2025':0,'2026':0}, dayCount={};
+  for(var i=0;i<S.photos.length;i++){
+    var p=S.photos[i], ys=String(p.year);
+    if(counts[ys]===undefined) counts[ys]=0;
+    counts[ys]++;
+    var dk=p.year+'|'+p.day; dayCount[dk]=(dayCount[dk]||0)+1;
+  }
+  S.counts=counts;
+  var ds=[];
+  for(var j=0;j<S.days.length;j++){
+    var d=S.days[j], n=dayCount[d.year+'|'+d.day]||0;
+    if(!n) continue;
+    d.count=n; ds.push(d);
+  }
+  S.days=ds;
 }
 
 /* ---------- 글씨 크기 (85~145%) ---------- */
@@ -451,7 +520,7 @@ function cycleScale(){
   applyScale(next); toast('글씨 '+next+'%');
 }
 
-/* ---------- 연결 설정 (Apps Script /exec + 비밀 토큰) ---------- */
+/* ---------- 연결 설정 (Apps Script 웹 앱 + 비밀 토큰) ---------- */
 function hasConfig(){ return !!(S.cfg.api && (!CONFIG.REQUIRE_TOKEN || S.cfg.token)); }
 function parseConfigLink(text){
   if(!text) return null;
@@ -700,9 +769,19 @@ function refreshFromServer(){
   $('empty').hidden=true;
   if(!S.loaded){ $('loading').hidden=false; }
   return gasGet('load').then(function(data){
-    S.photos=data.photos||[]; S.days=data.days||[]; S.memos=data.memos||{};
-    S.counts=data.counts||{}; S.total=data.total||S.photos.length; S.revision=data.revision||0;
+    var rawMemos=data.memos||{}, hiddenLoc={}, visibleMemos={};
+    for(var mk in rawMemos){
+      if(!Object.prototype.hasOwnProperty.call(rawMemos,mk)) continue;
+      if(isHiddenMemo(rawMemos[mk])) hiddenLoc[mk]=hiddenOriginal(rawMemos[mk]);
+      else visibleMemos[mk]=rawMemos[mk];
+    }
+    saveHiddenLocal(hiddenLoc);
+    S.memos=visibleMemos;
+    S.photos=(data.photos||[]).filter(function(p){ return !isHiddenMemo(rawMemos[p.id]); });
+    S.days=data.days||[];
+    S.revision=data.revision||0;
     S.photoById={}; S.photos.forEach(function(p){ S.photoById[p.id]=p; });
+    recountPhotos();
     S.loaded=true; S.loading=false; $('loading').hidden=true;
     renderAll();
   }).catch(function(err){
@@ -1234,7 +1313,10 @@ function closeLb(){
 function updateLbMeta(){
   var p=S.lbList[S.lbIdx]; if(!p) return;
   $('lbCount').textContent=(S.lbIdx+1)+' / '+S.lbList.length;
-  $('lbDate').textContent=p.year+' · '+p.dl;
+  $('lbDate').textContent=p.year+' ·';
+  $('lbDay').textContent=p.day||'';
+  $('lbDay').hidden=!p.day;
+  $('lbDl').textContent=p.dl;
   $('lbTime').textContent=p.t;
   $('lbPlace').textContent=p.place;
   $('lbArea').textContent=p.area?('· '+p.area):'';
@@ -1281,6 +1363,96 @@ function lbStep(delta){
   if(S.lbDirty && S.lbList[S.lbIdx]) saveMemoNow();
   S.sliding=true; S.slideDir=delta;
   slideAnimate(delta>0 ? -2*lbW() : 0, function(){ S.sliding=false; finishSlide(delta); });
+}
+
+/* ---------- 라이트박스 삭제(숨김) + 되돌리기 ---------- */
+function lbCurrentPhoto(){ return (S.lbList && S.lbIdx>=0) ? S.lbList[S.lbIdx] : null; }
+function closeDelConfirm(){ $('delModal').hidden=true; }
+function sortInsertPhoto(p){
+  var lo=0, hi=S.photos.length;
+  while(lo<hi){
+    var mid=(lo+hi)>>1, q=S.photos[mid];
+    if(q.year<p.year || (q.year===p.year && q.seq<p.seq)) lo=mid+1; else hi=mid;
+  }
+  S.photos.splice(lo,0,p);
+}
+function removePhotoLocal(id){
+  for(var i=0;i<S.photos.length;i++){ if(S.photos[i].id===id){ S.photos.splice(i,1); return true; } }
+  return false;
+}
+function resetLbTrack(){
+  if(S.slideTimer){ clearTimeout(S.slideTimer); S.slideTimer=null; }
+  S.sliding=false;
+  var tr=$('lbTrack'); tr.classList.remove('anim'); tr.style.transform='translate3d('+(-lbW())+'px,0,0)';
+  DR.active=false; DR.axis=null; DR.id=null;
+}
+function syncLbAfterChange(preferIdx){
+  if($('lb').hidden) return;
+  if(!S.filtered.length){ closeLb(); return; }
+  S.lbList=S.filtered;
+  S.lbIdx=Math.max(0, Math.min(preferIdx, S.lbList.length-1));
+  resetLbTrack();
+  populateLb();
+}
+function rebindLbAfterRestore(){
+  if($('lb').hidden) return;
+  var cur=S.lbList && S.lbList[S.lbIdx];
+  if(!cur){ syncLbAfterChange(S.lbIdx); return; }
+  var ni=-1;
+  for(var i=0;i<S.filtered.length;i++){ if(S.filtered[i].id===cur.id){ ni=i; break; } }
+  if(ni<0){ syncLbAfterChange(S.lbIdx); return; }
+  S.lbList=S.filtered; S.lbIdx=ni;
+  resetLbTrack();
+  populateLb();
+}
+var lastHidden=null;
+function hidePhotoNow(){
+  var p=lbCurrentPhoto(); if(!p) return;
+  closeDelConfirm();
+  var id=p.id, orig=S.memos[id]||'';
+  var hiddenText=(HIDDEN_PREFIX+orig).slice(0,MEMO_MAX);
+  var prevIdx=S.lbIdx, wasOpen=!$('lb').hidden;
+  /* 즉시 반영 (0ms 체감) */
+  removePhotoLocal(id);
+  delete S.memos[id]; delete S.photoById[id];
+  var loc=loadHiddenLocal(); loc[id]=orig; saveHiddenLocal(loc);
+  S.lbDirty=false;
+  recountPhotos();
+  renderAll();
+  if(prevIdx>=S.filtered.length) closeLb(); else syncLbAfterChange(prevIdx);
+  gasPost('saveMemo', { photo_id:id, text:hiddenText }).then(function(){
+    lastHidden={ photo:p, memo:orig };
+    toast('사진을 삭제(숨김)했어요', 6500, '되돌리기', undoLastHidden);
+  }).catch(function(){
+    var l2=loadHiddenLocal(); delete l2[id]; saveHiddenLocal(l2);
+    sortInsertPhoto(p); S.photoById[id]=p;
+    if(orig) S.memos[id]=orig; else delete S.memos[id];
+    recountPhotos(); renderAll();
+    if(wasOpen){
+      var ri=-1; for(var i=0;i<S.filtered.length;i++){ if(S.filtered[i].id===id){ ri=i; break; } }
+      if($('lb').hidden){ if(S.filtered.length) openLb(ri>=0?ri:Math.min(prevIdx,S.filtered.length-1)); }
+      else syncLbAfterChange(ri>=0?ri:prevIdx);
+    }
+    toast('삭제하지 못했어요', 2500);
+  });
+}
+function undoLastHidden(){
+  var h=lastHidden; if(!h) return;
+  lastHidden=null;
+  var p=h.photo, id=p.id, orig=h.memo;
+  sortInsertPhoto(p); S.photoById[id]=p;
+  if(orig) S.memos[id]=orig; else delete S.memos[id];
+  var loc=loadHiddenLocal(); delete loc[id]; saveHiddenLocal(loc);
+  recountPhotos(); renderAll();
+  rebindLbAfterRestore();
+  gasPost('saveMemo', { photo_id:id, text:orig }).then(function(){
+    toast('되돌렸어요', 1800);
+  }).catch(function(){
+    removePhotoLocal(id); delete S.photoById[id]; delete S.memos[id];
+    var l2=loadHiddenLocal(); l2[id]=orig; saveHiddenLocal(l2);
+    recountPhotos(); renderAll(); syncLbAfterChange(S.lbIdx);
+    toast('되돌리지 못했어요', 2500);
+  });
 }
 
 /* ---------- 그 해 사진 미리 받기 (원할 때만 · 자동 다운로드 없음) ---------- */
@@ -1528,6 +1700,16 @@ $('lbClose').addEventListener('click', closeLb);
 $('lbPrev').addEventListener('click', function(){ lbStep(-1); });
 $('lbNext').addEventListener('click', function(){ lbStep(1); });
 $('lbSave').addEventListener('click', function(){ saveMemoNow(); });
+$('lbDel').addEventListener('click', function(){ if(lbCurrentPhoto()) $('delModal').hidden=false; });
+$('delCancel').addEventListener('click', closeDelConfirm);
+$('delOk').addEventListener('click', hidePhotoNow);
+$('delModal').addEventListener('click', function(ev){ if(ev.target===this) closeDelConfirm(); });
+$('toastBtn').addEventListener('click', function(){
+  var fn=toastAction; toastAction=null;
+  if(toastTimer){ clearTimeout(toastTimer); toastTimer=null; }
+  $('toast').hidden=true;
+  if(fn) fn();
+});
 $('pfBtn').addEventListener('click', function(){ if(!YR.running) pfYearStart(); });
 $('pfCancel').addEventListener('click', pfCancelYear);
 $('lbMemo').addEventListener('input', function(){
@@ -1592,6 +1774,10 @@ function endDrag(ev){
 lbStageEl.addEventListener('pointerup', endDrag);
 lbStageEl.addEventListener('pointercancel', endDrag);
 document.addEventListener('keydown', function(ev){
+  if(!$('delModal').hidden){
+    if(ev.key==='Escape') closeDelConfirm();
+    return;
+  }
   if(!$('lb').hidden){
     if(ev.key==='Escape') closeLb();
     else if(ev.key==='ArrowLeft') lbStep(-1);
