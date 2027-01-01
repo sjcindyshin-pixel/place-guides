@@ -1690,6 +1690,29 @@ body.share-mode #app,body.share-mode #tabbar,body.share-mode #top,body.share-mod
   color:var(--ink);font-size:calc(16px*var(--fs));font-weight:700}
 .pbtn.dark{background:var(--chip-on);color:var(--chip-on-ink);border-color:transparent}
 
+/* ---------- v2.2 시간대 바 (1시간 이내 기본 · 1시간 초과 ▾) ---------- */
+.tmbar{display:flex;align-items:center;gap:6px;margin:8px 14px 0;min-width:0}
+.tmchip{flex:none;display:inline-flex;align-items:center;gap:3px;height:32px;padding:0 13px;border-radius:16px;
+  background:var(--chipbg);border:0;color:var(--chipink);font-size:calc(12.5px*var(--fs));font-weight:700;letter-spacing:-.2px;white-space:nowrap}
+.tmchip .farr{font-size:9px;line-height:1;color:var(--sub);margin-left:1px;transition:transform .15s}
+.tmchip.on{background:var(--chip-on);color:var(--chip-on-ink)}
+.tmchip.on .farr{color:var(--chip-on-ink)}
+.tmchip[aria-expanded="true"] .farr{transform:rotate(180deg)}
+.tmchip:active{filter:brightness(.96)}
+.tmpanel{margin:8px 14px 0;padding:5px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:1px}
+.tmopt{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0;text-align:left;padding:9px 11px;border-radius:12px;
+  background:transparent;border:0;color:var(--ink)}
+.tmopt:active{background:var(--surf)}
+.tmopt.on{background:var(--chip-on);color:var(--chip-on-ink)}
+.tmopt .tline{display:flex;align-items:baseline;gap:6px;min-width:0}
+.tmopt .tname{flex:none;font-size:calc(13.5px*var(--fs));font-weight:800;letter-spacing:-.25px;white-space:nowrap}
+.tmopt .tsub{flex:0 1 auto;min-width:0;font-size:calc(11.5px*var(--fs));font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmopt .tcnt{flex:none;margin-left:auto;font-size:calc(12.5px*var(--fs));font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tmopt .trg{display:block;min-width:0;font-size:calc(11px*var(--fs));font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmopt.on .tsub,.tmopt.on .trg{color:var(--chip-on-ink);opacity:.74}
+.rchips .rgsec{flex:0 0 100%;min-width:0;font-size:calc(11px*var(--fs));font-weight:700;color:var(--sub);letter-spacing:-.1px;margin:3px 0 -1px}
+
 @media (max-width:360px){
   .rowv .thumb{width:50px;height:50px}
   .ract{width:36px;height:36px}
@@ -1734,6 +1757,11 @@ body.share-mode #app,body.share-mode #tabbar,body.share-mode #top,body.share-mod
   </div>
 
   <header class="bar">
+    <div class="tmbar" id="tmBar" role="group" aria-label="시간대">
+      <button class="tmchip h1 on" id="tmH1" type="button" aria-pressed="true">1시간 이내</button>
+      <button class="tmchip over" id="tmOver" type="button" aria-expanded="false" aria-controls="tmPanel"><span id="tmOverLabel">1시간 초과</span><span class="farr" aria-hidden="true">▾</span></button>
+    </div>
+    <div class="tmpanel" id="tmPanel" hidden></div>
     <div class="metarow">
       <span class="cnt" id="cnt"></span>
       <div class="tools">
@@ -3363,6 +3391,22 @@ var NEARBY_API = "";                                /* 🔥 추천(Google Places
 var BY_ID = {};
 for (var _bi = 0; _bi < DATA.length; _bi++) BY_ID[DATA[_bi].i] = DATA[_bi];
 
+/* ---------- v2.2: 시간대(TD) 재정의 — 디폴트 `1시간 이내` · 1시간 초과는 1시간대/2시간대/3시간+ 로 묶는다 ----------
+   데이터(r.dr: 오금동사거리 차량 예상 분)는 그대로. 칩·필터가 같은 state.tms 를 공유한다. */
+TDEF.length = 0;
+TDEF.push(
+  { k: "all", t: "전체" },
+  { k: "h1", t: "1시간 이내", lo: 0, hi: 60 },
+  { k: "m30", t: "30분 이내", lo: 0, hi: 30 },
+  { k: "b1", t: "1시간대", lo: 61, hi: 120 },
+  { k: "b2", t: "2시간대", lo: 121, hi: 180 },
+  { k: "b3", t: "3시간+", lo: 181, hi: 1e9 }
+);
+for (var _tk in TB) delete TB[_tk];
+for (var _ti = 0; _ti < TDEF.length; _ti++) TB[TDEF[_ti].k] = TDEF[_ti];
+var TM_DEFAULT = "h1";
+var TM_OVER_KEYS = ["b1", "b2", "b3"];
+
 /* ---------- 프랜차이즈 판별 ---------- */
 var FR_PAT = [
   [/스타벅스|starbucks/i, "스타벅스"], [/투썸|twosome/i, "투썸플레이스"], [/이디야|ediya/i, "이디야"],
@@ -3490,6 +3534,7 @@ state.petPark = false;
 state.pet40 = false;
 state.genMode = "no";        /* 일반 탭: no=애견 불가 · food=식당·나들이 · petall=구름이 전체 */
 state.recOpen = false;       /* 추천 패널 */
+state.tmOpen = false;        /* v2.2: 1시간 초과 ▾ 시간대 패널 */
 state.cgs = new Set();       /* v2.1 은 탭이 종류를 정한다 → 종류 칩 필터는 비워 둔다 */
 state.fds = new Set();       /* 기본 폴더 필터 없음 (탭이 구름이 동반 여부를 정한다) */
 state.sort = DEF_SORT;       /* 가까운 순 (내 위치 → 없으면 집 기준 직선) */
@@ -3540,13 +3585,46 @@ filterPass = function (r, skip) {
     if (state.petPark && !m.park) return false;
     if (state.pet40 && !(r.de === false && r.dr != null && r.dr <= 40)) return false;
   }
+  /* v2.2: 검색어가 있으면 시간대 필터를 풀고 3,809곳 전체에서 찾는다(탭 필터와 같은 원칙) → 1시간 초과 장소 누락 0 */
+  if (searching()) {
+    if (state.fav && !favs.has(r.i)) return false;
+    if (state.heart && !hearts.has(r.i)) return false;
+    if (state.memo && !hasMemo(r.i)) return false;
+    if (state.pho && !(r.np > 0)) return false;
+    if (skip !== "rg" && state.rgs.size && !state.rgs.has(r.rc)) return false;
+    if (skip !== "cg" && state.cgs.size && !state.cgs.has(r.cg)) return false;
+    if (skip !== "fd" && !inFds(r, state.fds)) return false;
+    return true;
+  }
   return _filterPassV1(r, skip);
 };
 isDefaultState = function () {
-  return state.zones.size === 0 && state.exFranch === true && state.petKind.size === 0 && !state.petPark && !state.pet40 &&
-    state.tms.size === 0 && state.fds.size === 0 && state.cgs.size === 0 &&
+  return state.zones.size === 0 && state.rgs.size === 0 && state.exFranch === true && state.petKind.size === 0 && !state.petPark && !state.pet40 &&
+    tmIsDefault() && state.fds.size === 0 && state.cgs.size === 0 &&
     !state.fav && !state.heart && !state.pho && !state.memo && !state.q &&
     state.genMode === "no" && state.sort === DEF_SORT;
+};
+
+/* ---------- v2.2: 요약 칩·필터 점 — 시간대는 상단 시간대 바가 늘 보여 주므로 기본(1시간 이내)은 요약에서 뺀다 ---------- */
+drawSum = function () {
+  let h = "";
+  for (const k of state.fds) if (k !== "mom") h += sumChipHTML("fd", k, (FDB[k] || {}).t || k);
+  for (const k of state.cgs) if (!quickCg(k)) h += sumChipHTML("cg", k, (CGB[k] || {}).t || k);
+  if (state.fav) h += sumChipHTML("pill", "fav", "⭐ 1순위");
+  if (state.heart) h += sumChipHTML("pill", "heart", "❤️ 2순위");
+  if (state.pho) h += sumChipHTML("pill", "pho", "📷 사진 있는 곳");
+  if (state.memo) h += sumChipHTML("pill", "memo", "📝 메모");
+  sumChips.innerHTML = h;
+  sumRow.hidden = !h;
+  sumResetSlot.innerHTML = isDefaultState() ? ""
+    : '<button class="sreset" id="sumReset" type="button">초기화</button>';
+};
+syncFTog = function () {
+  const extraFd = [...state.fds].some((k) => k !== "mom");
+  const extraCg = [...state.cgs].some((k) => !quickCg(k));
+  const extraTm = state.tms.size > 0 && !tmIsDefault();
+  fTog.classList.toggle("has",
+    extraTm || state.fav || state.heart || state.pho || state.memo || extraFd || extraCg);
 };
 /* 내 위치를 찾으면 거리순(가까운 순) 그대로 유지 — 정렬 버튼 상태가 어긋나지 않게 */
 applyLoc = function (lat, lon) { state.geo = { lat: lat, lon: lon }; state.sort = DEF_SORT; setLocBusy(false); render(true); };
@@ -3915,6 +3993,8 @@ function v2AfterRender() {
   }
   if ($("frCnt")) $("frCnt").textContent = frOn ? String(frN) : "";
   drawPetRow();
+  syncTmBar();
+  decorateRegionRow();
   updateTabChrome();
 }
 
@@ -4953,7 +5033,7 @@ function renderSaved() {
       '<button type="button" class="fsbtn' + (UI2.theme === "light" ? " on" : "") + '" data-act="setTheme" data-th="light">☀ 라이트</button>' +
       '<button type="button" class="fsbtn' + (UI2.theme === "dark" ? " on" : "") + '" data-act="setTheme" data-th="dark">☾ 다크</button></div>' +
     "</div></section>";
-  h += '<div class="sfoot">네이버 내장소 v2.1 · <b>3,809곳</b> · 사진 <b>6,771장</b><br>저장은 이 아이폰 브라우저에만 남아요.</div>';
+  h += '<div class="sfoot">네이버 내장소 v2.2 · <b>3,809곳</b> · 사진 <b>6,771장</b><br>저장은 이 아이폰 브라우저에만 남아요.</div>';
   w.innerHTML = h;
   var cw = $("customWrap");
   if (cw) {
@@ -5081,7 +5161,7 @@ function switchTab(tab) {
   setTabActive(tab);
   window.scrollTo({ top: 0, behavior: "auto" });
   if (isListTab(tab)) {
-    state.rgOpen = false; state.fOpen = false; state.recOpen = false;
+    state.rgOpen = false; state.fOpen = false; state.recOpen = false; state.tmOpen = false;
     syncRgTog(); setPanelOpen(false);
     updateTabChrome();
     render(false);
@@ -5094,6 +5174,7 @@ function navBack() {
   if (SHARE.on && SHARE.preview) { closeShare(); return true; }
   if (state.rgOpen) { state.rgOpen = false; syncRgTog(); return true; }
   if (state.fOpen) { setPanelOpen(false); return true; }
+  if (state.tmOpen) { state.tmOpen = false; syncTmBar(); return true; }
   if (state.recOpen) { setRecOpen(false); return true; }
   if (UI2.tab === "saved" || UI2.tab === "map") {
     var prev = null;
@@ -5640,9 +5721,11 @@ var _resetDefaultsV1 = resetDefaults;
 resetDefaults = function () {
   state.petKind = new Set(); state.petPark = false; state.pet40 = false;
   state.exFranch = true; state.zones = new Set(); state.genMode = "no"; state.recOpen = false;
+  state.tmOpen = false;
   UI2.snap = null;
   _resetDefaultsV1();
   state.cgs = new Set(); state.fds = new Set(); state.sort = DEF_SORT;
+  state.tms = new Set([TM_DEFAULT]);
   state.q = ""; qEl.value = ""; state.hub = null; state.hubOn = false; state.ignoreFilters = false;
   render(true);
 };
@@ -5659,6 +5742,176 @@ document.addEventListener("keydown", function (e) {
 });
 
 /* =====================================================================
+   v2.2 — 시간대: 디폴트 `1시간 이내` · 1시간 초과는 1시간대 / 2시간대 / 3시간+ 로 묶어서
+   · 상단 시간대 바와 필터 패널의 차량 칩은 같은 state.tms 를 공유한다.
+   · 지역 ▾ 시트는 지금 시간대에 있는 지역만 건수와 함께 보여 준다 (빈 지역 0).
+   ===================================================================== */
+function tmIsDefault() { return state.tms.size === 1 && state.tms.has(TM_DEFAULT); }
+function tmSingle() {
+  var s = state.tms;
+  if (!s.size) return "all";
+  if (s.size === 1) { for (var k of s) return k; }
+  return "multi";
+}
+function tmHasOver() { return state.tms.has("b1") || state.tms.has("b2") || state.tms.has("b3"); }
+var TM_OPTIONS = [
+  { k: "b1", name: "1시간대", sub: "1~2시간" },
+  { k: "b2", name: "2시간대", sub: "2~3시간" },
+  { k: "b3", name: "3시간+", sub: "3시간 이상" },
+  { k: "all", name: "전체", sub: "모든 시간대" }
+];
+
+/* 지금 탭·다른 필터 기준으로 시간대별 건수와 대표 권역 (시간대 필터 자신은 빼고 센다) */
+function tmBandStats() {
+  var keep = state.tms;
+  state.tms = new Set();
+  var out = {};
+  var defs = [{ k: "h1", lo: 0, hi: 60 }, { k: "b1", lo: 61, hi: 120 }, { k: "b2", lo: 121, hi: 180 }, { k: "b3", lo: 181, hi: 1e9 }];
+  defs.forEach(function (d) { out[d.k] = { n: 0, rg: {} }; });
+  out.all = { n: 0, rg: {} };
+  for (var i = 0; i < DATA.length; i++) {
+    var r = DATA[i];
+    if (!pass(r, null)) continue;
+    out.all.n++;
+    if (r.dr == null) continue;
+    for (var j = 0; j < defs.length; j++) {
+      var d = defs[j];
+      if (r.dr >= d.lo && r.dr <= d.hi) {
+        out[d.k].n++;
+        out[d.k].rg[r.rc] = (out[d.k].rg[r.rc] || 0) + 1;
+        break;
+      }
+    }
+  }
+  state.tms = keep;
+  return out;
+}
+function tmRegionSummary(rgMap, maxN) {
+  var arr = [];
+  for (var k in rgMap) if (k !== "all" && rgMap[k] > 0) arr.push([k, rgMap[k]]);
+  arr.sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); });
+  return arr.slice(0, maxN || 3).map(function (x) { return (RG_T[x[0]] || x[0]) + " " + x[1]; }).join(" · ");
+}
+function drawTmPanel() {
+  var p = $("tmPanel"); if (!p) return;
+  if (!state.tmOpen) { p.hidden = true; p.innerHTML = ""; return; }
+  var st = tmBandStats();
+  var s = state.tms;
+  var h = "";
+  TM_OPTIONS.forEach(function (o) {
+    var on = o.k === "all" ? s.size === 0 : s.has(o.k);
+    var d = st[o.k];
+    var rg = o.k === "all" ? "전국 11권역 · 3,809곳" : (tmRegionSummary(d.rg, 3) || "해당 지역 없음");
+    h += '<button class="tmopt' + (on ? " on" : "") + '" type="button" data-tmk="' + o.k + '" aria-pressed="' + on + '">' +
+      '<span class="tline"><span class="tname">' + o.name + '</span><span class="tsub">' + o.sub + '</span><span class="tcnt">' + d.n.toLocaleString() + "곳</span></span>" +
+      '<span class="trg">' + esc(rg) + "</span></button>";
+  });
+  p.innerHTML = h;
+  p.hidden = false;
+}
+function syncTmBar() {
+  var h1 = $("tmH1"), ov = $("tmOver"), lb = $("tmOverLabel");
+  if (!h1 || !ov) return;
+  var single = tmSingle();
+  var s = state.tms;
+  var h1on = s.has("h1") || s.has("m30");
+  h1.textContent = single === "m30" ? "30분 이내" : "1시간 이내";
+  h1.classList.toggle("on", h1on);
+  h1.setAttribute("aria-pressed", String(h1on));
+  var lab = "1시간 초과", overOn = false;
+  if (single === "b1") { lab = "1시간대"; overOn = true; }
+  else if (single === "b2") { lab = "2시간대"; overOn = true; }
+  else if (single === "b3") { lab = "3시간+"; overOn = true; }
+  else if (single === "all") { lab = "전체"; overOn = true; }
+  else if (single === "multi" && tmHasOver()) { lab = "1시간 초과"; overOn = true; }
+  if (lb) lb.textContent = lab;
+  ov.classList.toggle("on", overOn);
+  ov.setAttribute("aria-expanded", String(!!state.tmOpen));
+  drawTmPanel();
+}
+
+/* 지역 ▾ 시트: 지금 시간대에 없는 지역(0곳)은 숨기고, 전체 모드에선 1시간 이내 / 1시간 초과를 섹션으로 나눈다 */
+function decorateRegionRow() {
+  var row = $("rgRow"); if (!row) return;
+  var s = state.tms;
+  if (!s.size) {
+    var keep = state.tms;
+    state.tms = new Set();
+    var within = {}, over = {}, total = 0;
+    for (var i = 0; i < DATA.length; i++) {
+      var r = DATA[i];
+      if (!pass(r, "rg")) continue;
+      if (r.dr == null) { over[r.rc] = (over[r.rc] || 0) + 1; total++; continue; }
+      if (r.dr <= 60) { within[r.rc] = (within[r.rc] || 0) + 1; total++; }
+      else { over[r.rc] = (over[r.rc] || 0) + 1; total++; }
+    }
+    state.tms = keep;
+    var chip = function (k, c, on, band) {
+      return '<button class="chip' + (on ? " on" : "") + '" type="button" data-k="' + k + '"' +
+        (band ? ' data-rgband="' + band + '"' : "") + ' aria-pressed="' + on + '">' +
+        esc(RG_T[k] || k) + '<span class="c">' + c + "</span></button>";
+    };
+    var rgKeys = RG.filter(function (x) { return x.k !== "all"; }).map(function (x) { return x.k; });
+    var wk = rgKeys.filter(function (k) { return (within[k] || 0) > 0; });
+    var ok = rgKeys.filter(function (k) { return (over[k] || 0) > 0; });
+    var h = chip("all", total, state.rgs.size === 0, "");
+    if (wk.length) {
+      h += '<div class="rgsec">1시간 이내</div>';
+      wk.forEach(function (k) { h += chip(k, within[k], state.rgs.has(k), "h1"); });
+    }
+    if (ok.length) {
+      h += '<div class="rgsec">1시간 초과</div>';
+      ok.forEach(function (k) { h += chip(k, over[k], state.rgs.has(k), "over"); });
+    }
+    row.innerHTML = h;
+    return;
+  }
+  var chips = row.querySelectorAll(".chip");
+  for (var c = 0; c < chips.length; c++) {
+    var el = chips[c];
+    if (el.classList.contains("on")) continue;
+    var n = el.querySelector(".c");
+    if (n && String(n.textContent).trim() === "0") el.remove();
+  }
+}
+
+$("tmH1").addEventListener("click", function () {
+  state.ignoreFilters = false;
+  state.tms = new Set([TM_DEFAULT]);
+  state.tmOpen = false;
+  render(true);
+});
+$("tmOver").addEventListener("click", function () {
+  state.tmOpen = !state.tmOpen;
+  syncTmBar();
+});
+$("tmPanel").addEventListener("click", function (e) {
+  var b = e.target.closest(".tmopt"); if (!b) return;
+  var k = b.dataset.tmk;
+  state.ignoreFilters = false;
+  state.tms = k === "all" ? new Set() : new Set([k]);
+  state.tmOpen = false;
+  render(true);
+});
+/* 필터 패널의 차량 칩: 상단 시간대 바와 같은 state.tms · 단일 선택(30분 이내가 진짜로 좁혀지게) */
+tmRow.addEventListener("click", function (e) {
+  var b = e.target.closest(".chip"); if (!b) return;
+  e.stopImmediatePropagation();
+  state.ignoreFilters = false;
+  var k = b.dataset.k;
+  state.tms = k === "all" ? new Set() : new Set([k]);
+  render(true);
+}, true);
+/* 전체 모드 지역 시트의 섹션 칩: 지역과 시간대를 함께 고른다 (1시간 이내 / 1시간 초과) */
+rgRow.addEventListener("click", function (e) {
+  var b = e.target.closest(".chip"); if (!b) return;
+  var rb = b.dataset.rgband;
+  if (!rb) return;
+  state.tms = rb === "h1" ? new Set([TM_DEFAULT]) : new Set(["b1", "b2", "b3"]);
+  render(true);
+}, true);
+
+/* =====================================================================
    부팅
    ===================================================================== */
 (function bootV2() {
@@ -5673,6 +5926,7 @@ document.addEventListener("keydown", function (e) {
   ensureAreaMapHeight();
   for (var i = 0; i < DATA.length; i++) areaLabelOf(DATA[i]);
   state.cgs = new Set(); state.fds = new Set();
+  state.tms = new Set([TM_DEFAULT]); state.tmOpen = false;
   UI2.tab = "cafe";
   setTabActive("cafe");
   updateTabChrome();
