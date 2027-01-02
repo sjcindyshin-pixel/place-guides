@@ -1690,27 +1690,7 @@ body.share-mode #app,body.share-mode #tabbar,body.share-mode #top,body.share-mod
   color:var(--ink);font-size:calc(16px*var(--fs));font-weight:700}
 .pbtn.dark{background:var(--chip-on);color:var(--chip-on-ink);border-color:transparent}
 
-/* ---------- v2.2 시간대 바 (1시간 이내 기본 · 1시간 초과 ▾) ---------- */
-.tmbar{display:flex;align-items:center;gap:6px;margin:8px 14px 0;min-width:0}
-.tmchip{flex:none;display:inline-flex;align-items:center;gap:3px;height:32px;padding:0 13px;border-radius:16px;
-  background:var(--chipbg);border:0;color:var(--chipink);font-size:calc(12.5px*var(--fs));font-weight:700;letter-spacing:-.2px;white-space:nowrap}
-.tmchip .farr{font-size:9px;line-height:1;color:var(--sub);margin-left:1px;transition:transform .15s}
-.tmchip.on{background:var(--chip-on);color:var(--chip-on-ink)}
-.tmchip.on .farr{color:var(--chip-on-ink)}
-.tmchip[aria-expanded="true"] .farr{transform:rotate(180deg)}
-.tmchip:active{filter:brightness(.96)}
-.tmpanel{margin:8px 14px 0;padding:5px;border-radius:16px;background:var(--card);border:1px solid var(--line);
-  display:flex;flex-direction:column;gap:1px}
-.tmopt{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0;text-align:left;padding:9px 11px;border-radius:12px;
-  background:transparent;border:0;color:var(--ink)}
-.tmopt:active{background:var(--surf)}
-.tmopt.on{background:var(--chip-on);color:var(--chip-on-ink)}
-.tmopt .tline{display:flex;align-items:baseline;gap:6px;min-width:0}
-.tmopt .tname{flex:none;font-size:calc(13.5px*var(--fs));font-weight:800;letter-spacing:-.25px;white-space:nowrap}
-.tmopt .tsub{flex:0 1 auto;min-width:0;font-size:calc(11.5px*var(--fs));font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tmopt .tcnt{flex:none;margin-left:auto;font-size:calc(12.5px*var(--fs));font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tmopt .trg{display:block;min-width:0;font-size:calc(11px*var(--fs));font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tmopt.on .tsub,.tmopt.on .trg{color:var(--chip-on-ink);opacity:.74}
+/* (v2.2 시간대 바 CSS는 v2.3에서 새 구조로 교체) */
 .rchips .rgsec{flex:0 0 100%;min-width:0;font-size:calc(11px*var(--fs));font-weight:700;color:var(--sub);letter-spacing:-.1px;margin:3px 0 -1px}
 
 @media (max-width:360px){
@@ -1723,6 +1703,108 @@ body.share-mode #app,body.share-mode #tabbar,body.share-mode #top,body.share-mod
 }
 
 </style>
+<style id="v23css">
+/* =====================================================================
+   네이버 내장소 v2.3 — 시간대 퀵바(15·20·30·1시간 + 시간대 시트) ·
+   분위기 2열 바텀시트 · 실내 확인만 · 44px 터치 영역
+   ===================================================================== */
+/* ---------- 헤더 · 검색 44px 터치 ---------- */
+.hero2 .hrow{min-height:44px}
+.hero2 .hbtn,.hero2 .hback,.hero2 .hback2{width:44px;height:44px}
+#savedBtn span{font-size:calc(17px*var(--fs))}
+.search{height:44px}
+.search input{height:42px}
+
+/* ---------- 시간대 바: 퀵 4 + 시간 시트 ---------- */
+.tmbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 14px 0;min-width:0}
+.tmq,.tmmore{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:44px;padding:0 12px;border-radius:22px;
+  background:var(--chipbg);border:0;color:var(--chipink);font-size:calc(12.5px*var(--fs));font-weight:700;letter-spacing:-.2px;white-space:nowrap}
+.tmq.on,.tmmore.on{background:var(--chip-on);color:var(--chip-on-ink)}
+.tmmore .farr{font-size:9px;line-height:1;color:var(--sub);margin-left:1px}
+.tmmore.on .farr{color:var(--chip-on-ink)}
+.tmq:active,.tmmore:active{filter:brightness(.96)}
+
+/* ---------- 도구 줄 44px ---------- */
+.metarow{margin:8px 14px 0;align-items:center;gap:6px 10px}
+.metarow .ftog{height:44px;padding:0 13px;border-radius:22px;font-size:calc(12.5px*var(--fs));gap:3px}
+.metarow .ftog .farr{font-size:9px}
+.ftog.vb.on{background:var(--acc);color:#fff}
+.ftog.vb.on .farr{color:#fff}
+.ftog.vb.has::after{background:var(--acc)}
+
+/* ---------- 목록 행 버튼 44px · 상태 표시 ---------- */
+.rowv .ract{width:44px;height:44px}
+.rowv .rhead{min-width:0}
+.rmeta .b.vf{color:var(--acc-ink)!important;font-weight:700!important}
+.rmeta .b.vx{color:var(--sub)!important;font-weight:600!important}
+.b.vf{background:var(--acc-soft);color:var(--acc-ink);font-weight:700}
+.b.vx{background:var(--chipbg);color:var(--sub);font-weight:700}
+.fpanel .chip,.fpanel .srt{height:40px;border-radius:20px}
+.qchip{height:40px}
+.rchips .chip{height:40px}
+.sumchip .sx{position:relative}
+.sumchip .sx::after{content:"";position:absolute;inset:-12px}
+.sreset{height:36px;border-radius:18px}
+.drows .row.vb .v{color:var(--sub)}
+
+/* ---------- 바텀 시트 (분위기 · 시간대) ---------- */
+.bs-back{position:fixed;inset:0;z-index:104;background:var(--bd);opacity:0;pointer-events:none;transition:opacity .18s}
+.bs-back.on{opacity:1;pointer-events:auto}
+.bsheet{position:fixed;left:0;right:0;bottom:0;z-index:105;display:flex;flex-direction:column;max-height:88vh;max-height:88dvh;
+  background:var(--sheet);border-radius:22px 22px 0 0;box-shadow:var(--shadow);
+  visibility:hidden;transform:translateY(100%);transition:transform .22s ease,visibility .22s}
+.bsheet.on{visibility:visible;transform:none}
+.bs-head{flex:none;display:flex;align-items:center;gap:8px;padding:12px 8px 4px 18px}
+.bs-head h3{flex:1;min-width:0;margin:0;font-size:calc(17px*var(--fs));font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bs-x{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;
+  background:var(--chipbg);border:0;color:var(--ink);font-size:calc(15px*var(--fs));font-weight:700;line-height:1}
+.bs-x:active{filter:brightness(.94)}
+.bs-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 14px 10px}
+.bs-foot{flex:none;display:flex;gap:8px;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 12px);border-top:1px solid var(--line);background:var(--sheet)}
+.bs-foot[hidden]{display:none}
+.bs-reset{flex:0 0 auto;min-width:88px;height:48px;padding:0 16px;border-radius:14px;background:transparent;border:1px solid var(--line);
+  color:var(--sub);font-size:calc(13px*var(--fs));font-weight:700;white-space:nowrap}
+.bs-go{flex:1;min-width:0;height:48px;padding:0 16px;border-radius:14px;background:var(--acc);color:#fff;border:0;
+  font-size:calc(14.5px*var(--fs));font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.bs-go:active{filter:brightness(.95)}
+.bs-note{font-size:calc(11px*var(--fs));font-weight:500;color:var(--sub);line-height:1.55;margin:10px 2px 0;word-break:keep-all}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vopt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:56px;min-width:0;
+  padding:8px 12px;border-radius:14px;background:var(--chipbg);border:1.5px solid transparent;color:var(--chipink);text-align:left}
+.vopt .vn{display:flex;align-items:center;gap:5px;max-width:100%;min-width:0;font-size:calc(13.5px*var(--fs));font-weight:800;letter-spacing:-.25px;line-height:1.25}
+.vopt .vn i{font-style:normal;flex:none}
+.vopt .vn b{min-width:0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vopt .vc{font-size:calc(11.5px*var(--fs));font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1.3}
+.vopt.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc-ink)}
+.vopt.on .vc{color:var(--acc-ink)}
+.vopt.zero{opacity:.5}
+.vopt:active{filter:brightness(.97)}
+.bs-seg{display:flex;gap:4px;padding:3px;border-radius:14px;background:var(--chipbg);margin:12px 0 0}
+.bs-seg button{flex:1;min-width:0;height:44px;border-radius:11px;background:transparent;border:0;color:var(--sub);
+  font-size:calc(13px*var(--fs));font-weight:700;white-space:nowrap}
+.bs-seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+html[data-theme="dark"] .bs-seg button.on{background:var(--chip-on);color:var(--chip-on-ink)}
+.vind{display:flex;align-items:center;gap:8px;width:100%;min-height:50px;margin:2px 0 10px;padding:0 13px;border-radius:14px;
+  background:var(--chipbg);border:1.5px solid transparent;color:var(--chipink);font-size:calc(13px*var(--fs));font-weight:800;text-align:left}
+.vind .ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--sub);display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:transparent;line-height:1}
+.vind b{flex:none;font-weight:800;white-space:nowrap}
+.vind .vcnt{margin-left:auto;flex:none;font-size:calc(12px*var(--fs));font-weight:700;font-variant-numeric:tabular-nums;color:var(--sub)}
+.vind.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-ink)}
+.vind.on .ck{background:var(--acc);border-color:var(--acc);color:#fff}
+.vind.on .vcnt{color:var(--acc-ink)}
+.vind:active{filter:brightness(.97)}
+
+/* ---------- 분위기 0곳 폴백 카드 ---------- */
+.vfb{display:flex;flex-direction:column;gap:8px;width:100%;max-width:270px;margin:0 auto}
+.vfb[hidden]{display:none}
+.vfb button{min-height:48px;padding:0 16px;border-radius:14px;font-size:calc(13.5px*var(--fs));font-weight:800}
+.vfb .ve-pri{background:var(--acc);color:#fff}
+.vfb .ve-sec{background:var(--chipbg);color:var(--chipink)}
+
+html.bsopen,html.bsopen body{overflow:hidden}
+</style>
+
 <script>(function(){try{var t=localStorage.getItem("naver_v2_theme")||"light";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");var f=parseFloat(localStorage.getItem("naver_v2_fs"));if(f>=0.85&&f<=1.45)document.documentElement.style.setProperty("--fs",String(f));}catch(e){}})();</script>
 </head>
 <body>
@@ -1758,14 +1840,17 @@ body.share-mode #app,body.share-mode #tabbar,body.share-mode #top,body.share-mod
 
   <header class="bar">
     <div class="tmbar" id="tmBar" role="group" aria-label="시간대">
-      <button class="tmchip h1 on" id="tmH1" type="button" aria-pressed="true">1시간 이내</button>
-      <button class="tmchip over" id="tmOver" type="button" aria-expanded="false" aria-controls="tmPanel"><span id="tmOverLabel">1시간 초과</span><span class="farr" aria-hidden="true">▾</span></button>
+      <button class="tmq" type="button" data-tm="m15" aria-pressed="false" aria-label="15분 이내">15분</button>
+      <button class="tmq" type="button" data-tm="m20" aria-pressed="false" aria-label="20분 이내">20분</button>
+      <button class="tmq" type="button" data-tm="m30" aria-pressed="false" aria-label="30분 이내">30분</button>
+      <button class="tmq on" type="button" data-tm="h1" aria-pressed="true" aria-label="1시간 이내">1시간</button>
+      <button class="tmmore" id="tmMore" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="시간대 전체 보기"><span id="tmMoreLabel">시간</span><span class="farr" aria-hidden="true">▾</span></button>
     </div>
-    <div class="tmpanel" id="tmPanel" hidden></div>
     <div class="metarow">
       <span class="cnt" id="cnt"></span>
       <div class="tools">
         <button class="ftog rec" id="recTog" type="button" aria-pressed="false" aria-label="추천"><span class="at">추천</span></button>
+        <button class="ftog vb" id="vbTog" type="button" aria-haspopup="dialog" aria-expanded="false"><span class="at">분위기</span><span class="farr" aria-hidden="true">▾</span></button>
         <button class="ftog" id="rgTog" type="button" aria-expanded="false" aria-controls="rgWrap"><span class="at">지역</span><span class="sum" id="rgSum"></span><span class="farr" aria-hidden="true">▾</span></button>
         <button class="ftog" id="fTog" type="button" aria-expanded="false" aria-controls="fPanel"><span class="at">필터</span><span class="farr" aria-hidden="true">▾</span></button>
       </div>
@@ -1948,6 +2033,13 @@ body.share-mode #app,body.share-mode #tabbar,body.share-mode #top,body.share-mod
 
 <div id="backdrop"></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="상세"><div id="sheetBody"></div></div>
+
+<div id="bsBack" class="bs-back"></div>
+<section id="bsheet" class="bsheet" role="dialog" aria-modal="true" aria-label="분위기 선택">
+  <div class="bs-head"><h3 id="bsTitle">분위기</h3><button class="bs-x" id="bsX" type="button" aria-label="닫기">✕</button></div>
+  <div class="bs-body" id="bsBody"></div>
+  <div class="bs-foot" id="bsFoot" hidden></div>
+</section>
 
 <button id="top" aria-label="맨 위로">↑</button>
 
@@ -3395,17 +3487,21 @@ for (var _bi = 0; _bi < DATA.length; _bi++) BY_ID[DATA[_bi].i] = DATA[_bi];
    데이터(r.dr: 오금동사거리 차량 예상 분)는 그대로. 칩·필터가 같은 state.tms 를 공유한다. */
 TDEF.length = 0;
 TDEF.push(
-  { k: "all", t: "전체" },
-  { k: "h1", t: "1시간 이내", lo: 0, hi: 60 },
-  { k: "m30", t: "30분 이내", lo: 0, hi: 30 },
-  { k: "b1", t: "1시간대", lo: 61, hi: 120 },
-  { k: "b2", t: "2시간대", lo: 121, hi: 180 },
-  { k: "b3", t: "3시간+", lo: 181, hi: 1e9 }
+  { k: "all", t: "전체", s: "전체" },
+  { k: "m15", t: "15분 이내", s: "15분", lo: 0, hi: 15 },
+  { k: "m20", t: "20분 이내", s: "20분", lo: 0, hi: 20 },
+  { k: "m30", t: "30분 이내", s: "30분", lo: 0, hi: 30 },
+  { k: "m45", t: "45분 이내", s: "45분", lo: 0, hi: 45 },
+  { k: "m45_50", t: "45~50분", s: "45~50분", lo: 45, hi: 50 },
+  { k: "h1", t: "1시간 이내", s: "1시간", lo: 0, hi: 60 },
+  { k: "h1_5", t: "1시간 반 이내", s: "1시간 반", lo: 0, hi: 90 },
+  { k: "h2", t: "2시간 이내", s: "2시간", lo: 0, hi: 120 },
+  { k: "over2", t: "2시간 초과", s: "2시간 초과", lo: 121, hi: 1e9 }
 );
 for (var _tk in TB) delete TB[_tk];
 for (var _ti = 0; _ti < TDEF.length; _ti++) TB[TDEF[_ti].k] = TDEF[_ti];
 var TM_DEFAULT = "h1";
-var TM_OVER_KEYS = ["b1", "b2", "b3"];
+var TM_OVER_KEYS = ["over2"];
 
 /* ---------- 프랜차이즈 판별 ---------- */
 var FR_PAT = [
@@ -3601,6 +3697,7 @@ filterPass = function (r, skip) {
 isDefaultState = function () {
   return state.zones.size === 0 && state.rgs.size === 0 && state.exFranch === true && state.petKind.size === 0 && !state.petPark && !state.pet40 &&
     tmIsDefault() && state.fds.size === 0 && state.cgs.size === 0 &&
+    state.vibes.size === 0 && state.vibeMode === "all" && !state.indoorOnly &&
     !state.fav && !state.heart && !state.pho && !state.memo && !state.q &&
     state.genMode === "no" && state.sort === DEF_SORT;
 };
@@ -3610,6 +3707,9 @@ drawSum = function () {
   let h = "";
   for (const k of state.fds) if (k !== "mom") h += sumChipHTML("fd", k, (FDB[k] || {}).t || k);
   for (const k of state.cgs) if (!quickCg(k)) h += sumChipHTML("cg", k, (CGB[k] || {}).t || k);
+  for (const k of state.vibes) { const vv = VIBE_BY[k]; if (vv) h += sumChipHTML("vb", k, vv.e + " " + vv.t); }
+  if (state.vibeMode === "any" && state.vibes.size > 1) h += sumChipHTML("vm", "any", "하나라도");
+  if (state.indoorOnly) h += sumChipHTML("ind", "indoor", "실내 확인만");
   if (state.fav) h += sumChipHTML("pill", "fav", "⭐ 1순위");
   if (state.heart) h += sumChipHTML("pill", "heart", "❤️ 2순위");
   if (state.pho) h += sumChipHTML("pill", "pho", "📷 사진 있는 곳");
@@ -3633,6 +3733,7 @@ applyLoc = function (lat, lon) { state.geo = { lat: lat, lon: lon }; state.sort 
 function snapFilters() {
   return {
     q: state.q, rgs: new Set(state.rgs), cgs: new Set(state.cgs), tms: new Set(state.tms), fds: new Set(state.fds),
+    vibes: new Set(state.vibes), vibeMode: state.vibeMode, indoorOnly: state.indoorOnly,
     fav: state.fav, heart: state.heart, pho: state.pho, memo: state.memo, sort: state.sort,
     exFranch: state.exFranch, zones: new Set(state.zones), hub: state.hub, hubOn: state.hubOn, hubR: state.hubR,
     ignoreFilters: state.ignoreFilters, rgOpen: state.rgOpen, fOpen: state.fOpen,
@@ -3642,6 +3743,7 @@ function snapFilters() {
 function restoreFilters(s) {
   state.q = s.q || ""; qEl.value = state.q;
   state.rgs = new Set(s.rgs); state.cgs = new Set(s.cgs); state.tms = new Set(s.tms); state.fds = new Set(s.fds);
+  state.vibes = new Set(s.vibes || []); state.vibeMode = s.vibeMode || "all"; state.indoorOnly = !!s.indoorOnly;
   state.fav = !!s.fav; state.heart = !!s.heart; state.pho = !!s.pho; state.memo = !!s.memo; state.sort = s.sort || DEF_SORT;
   state.exFranch = s.exFranch !== false; state.zones = new Set(s.zones || []);
   state.hub = s.hub || null; state.hubOn = !!s.hubOn; state.hubR = s.hubR || 0; state.ignoreFilters = !!s.ignoreFilters;
@@ -4097,12 +4199,21 @@ function renderDetail(sid, keepScroll) {
   if (r.cv && r.cv.length) rows.push(detailRowHTML("편의", r.cv.join(" · "), { fold: fold(r.cv.join(" · "), 40) }));
   if (r.mm && r.mm.length) rows.push(detailRowHTML("메모", r.mm.join(" / ")));
   if (r.ds) rows.push(detailRowHTML("소개", r.ds, { fold: true }));
+  var vbs = vibesOf(r);
+  if (vbs) {
+    var vbtxt = vbs.split(",").map(function (k) { var vv = VIBE_BY[k]; return vv.e + " " + vv.t; }).join(" · ");
+    rows.push('<div class="row vb"><span class="k">분위기</span><span class="v">' + esc(vbtxt) + "</span></div>");
+  }
   var distTxt = "📍 직선 " + fmtDist(slKm(r)) + " · 🏠 송파(오금동사거리) 기준";
   if (r.de === false && r.dr != null) distTxt += "\n🚗 TMAP 실측 " + r.dr + "분" + (r.dk != null ? " (" + (r.dk >= 10 ? Math.round(r.dk) : r.dk) + "km)" : "");
   rows.push(detailRowHTML("거리", distTxt));
-  var pm = petMeta(r), ptags = [];
-  if (isMomPet(r)) ptags.push("🐶 동반");
-  if (pm.inn) ptags.push("실내 가능"); if (pm.yard) ptags.push("운동장"); if (pm.out) ptags.push("실외만"); if (pm.ter) ptags.push("테라스");
+  var pm = petMeta(r), ptags = [], pinfo = petInfo(r);
+  if (pinfo.mom) {
+    ptags.push(pinfo.verified ? "실내 동반 확인됨" : "동반(실내 미확인)");
+    if (pm.yard) ptags.push("운동장");
+  } else if (pinfo.outdoor) {
+    ptags.push("실외만 동반 (실내 불가)");
+  }
   if (pm.park) ptags.push("주차");
   if (ptags.length) rows.push(detailRowHTML("반려동물", ptags.join(" · ")));
   var folderTxt = [].concat((r.f || []).map(function (x) { return "📁 " + x; }), (r.lf || []).map(function (x) { return "📚 " + x; })).join(" / ");
@@ -5033,7 +5144,7 @@ function renderSaved() {
       '<button type="button" class="fsbtn' + (UI2.theme === "light" ? " on" : "") + '" data-act="setTheme" data-th="light">☀ 라이트</button>' +
       '<button type="button" class="fsbtn' + (UI2.theme === "dark" ? " on" : "") + '" data-act="setTheme" data-th="dark">☾ 다크</button></div>' +
     "</div></section>";
-  h += '<div class="sfoot">네이버 내장소 v2.2 · <b>3,809곳</b> · 사진 <b>6,771장</b><br>저장은 이 아이폰 브라우저에만 남아요.</div>';
+  h += '<div class="sfoot">네이버 내장소 v2.3 · <b>3,809곳</b> · 사진 <b>6,771장</b><br>저장은 이 아이폰 브라우저에만 남아요.</div>';
   w.innerHTML = h;
   var cw = $("customWrap");
   if (cw) {
@@ -5174,7 +5285,7 @@ function navBack() {
   if (SHARE.on && SHARE.preview) { closeShare(); return true; }
   if (state.rgOpen) { state.rgOpen = false; syncRgTog(); return true; }
   if (state.fOpen) { setPanelOpen(false); return true; }
-  if (state.tmOpen) { state.tmOpen = false; syncTmBar(); return true; }
+  if (BS.kind) { bsClose(); return true; }
   if (state.recOpen) { setRecOpen(false); return true; }
   if (UI2.tab === "saved" || UI2.tab === "map") {
     var prev = null;
@@ -5719,6 +5830,7 @@ window.addEventListener("hashchange", function () {
 /* resetDefaults 래핑 */
 var _resetDefaultsV1 = resetDefaults;
 resetDefaults = function () {
+  state.vibes = new Set(); state.vibeMode = "all"; state.indoorOnly = false;
   state.petKind = new Set(); state.petPark = false; state.pet40 = false;
   state.exFranch = true; state.zones = new Set(); state.genMode = "no"; state.recOpen = false;
   state.tmOpen = false;
@@ -5742,10 +5854,16 @@ document.addEventListener("keydown", function (e) {
 });
 
 /* =====================================================================
-   v2.2 — 시간대: 디폴트 `1시간 이내` · 1시간 초과는 1시간대 / 2시간대 / 3시간+ 로 묶어서
-   · 상단 시간대 바와 필터 패널의 차량 칩은 같은 state.tms 를 공유한다.
-   · 지역 ▾ 시트는 지금 시간대에 있는 지역만 건수와 함께 보여 준다 (빈 지역 0).
+   v2.3 — 시간대(9구간+전체) · 분위기 9태그 · 실내 확인만
+   · TDEF/TB 는 위 v2.2 블록에서 이미 새 구간으로 채웠다.
+   · 상단 시간 바: 15·20·30·1시간 퀵 + [시간 ▾] 2열 바텀시트(10개 옵션·건수)
+   · 분위기 ▾ 2열 바텀시트(이모지+이름+건수 · 모두 포함/하나라도 · 실내 확인만)
    ===================================================================== */
+state.vibes = new Set();        /* 고른 분위기 태그 */
+state.vibeMode = "all";         /* all = 모두 포함(AND) · any = 하나라도(OR) */
+state.indoorOnly = false;       /* 실내 확인만 (직접 확인된 실내 동반) */
+
+/* ---------- 시간대 ---------- */
 function tmIsDefault() { return state.tms.size === 1 && state.tms.has(TM_DEFAULT); }
 function tmSingle() {
   var s = state.tms;
@@ -5753,99 +5871,75 @@ function tmSingle() {
   if (s.size === 1) { for (var k of s) return k; }
   return "multi";
 }
-function tmHasOver() { return state.tms.has("b1") || state.tms.has("b2") || state.tms.has("b3"); }
-var TM_OPTIONS = [
-  { k: "b1", name: "1시간대", sub: "1~2시간" },
-  { k: "b2", name: "2시간대", sub: "2~3시간" },
-  { k: "b3", name: "3시간+", sub: "3시간 이상" },
-  { k: "all", name: "전체", sub: "모든 시간대" }
-];
-
-/* 지금 탭·다른 필터 기준으로 시간대별 건수와 대표 권역 (시간대 필터 자신은 빼고 센다) */
-function tmBandStats() {
-  var keep = state.tms;
-  state.tms = new Set();
+var TM_QUICK = ["m15", "m20", "m30", "h1"];
+function tmCurKey() { var s = state.tms; if (s.size === 1) { for (var k of s) return k; } if (!s.size) return "all"; return "multi"; }
+function tmSet(k) {
+  state.ignoreFilters = false;
+  state.tms = (k === "all") ? new Set() : new Set([k]);
+  render(true);
+}
+/* 지금 탭·다른 필터 기준 시간대별 건수 (시간대 필터 자신은 빼고 센다) */
+function tmCounts() {
   var out = {};
-  var defs = [{ k: "h1", lo: 0, hi: 60 }, { k: "b1", lo: 61, hi: 120 }, { k: "b2", lo: 121, hi: 180 }, { k: "b3", lo: 181, hi: 1e9 }];
-  defs.forEach(function (d) { out[d.k] = { n: 0, rg: {} }; });
-  out.all = { n: 0, rg: {} };
+  TDEF.forEach(function (d) { out[d.k] = 0; });
   for (var i = 0; i < DATA.length; i++) {
     var r = DATA[i];
-    if (!pass(r, null)) continue;
-    out.all.n++;
+    if (!pass(r, "tm")) continue;
+    out.all++;
     if (r.dr == null) continue;
-    for (var j = 0; j < defs.length; j++) {
-      var d = defs[j];
-      if (r.dr >= d.lo && r.dr <= d.hi) {
-        out[d.k].n++;
-        out[d.k].rg[r.rc] = (out[d.k].rg[r.rc] || 0) + 1;
-        break;
-      }
+    for (var j = 0; j < TDEF.length; j++) {
+      var d = TDEF[j];
+      if (d.k === "all" || d.lo == null) continue;
+      if (r.dr >= d.lo && r.dr <= d.hi) out[d.k]++;
     }
   }
-  state.tms = keep;
   return out;
 }
-function tmRegionSummary(rgMap, maxN) {
-  var arr = [];
-  for (var k in rgMap) if (k !== "all" && rgMap[k] > 0) arr.push([k, rgMap[k]]);
-  arr.sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); });
-  return arr.slice(0, maxN || 3).map(function (x) { return (RG_T[x[0]] || x[0]) + " " + x[1]; }).join(" · ");
-}
-function drawTmPanel() {
-  var p = $("tmPanel"); if (!p) return;
-  if (!state.tmOpen) { p.hidden = true; p.innerHTML = ""; return; }
-  var st = tmBandStats();
-  var s = state.tms;
-  var h = "";
-  TM_OPTIONS.forEach(function (o) {
-    var on = o.k === "all" ? s.size === 0 : s.has(o.k);
-    var d = st[o.k];
-    var rg = o.k === "all" ? "전국 11권역 · 3,809곳" : (tmRegionSummary(d.rg, 3) || "해당 지역 없음");
-    h += '<button class="tmopt' + (on ? " on" : "") + '" type="button" data-tmk="' + o.k + '" aria-pressed="' + on + '">' +
-      '<span class="tline"><span class="tname">' + o.name + '</span><span class="tsub">' + o.sub + '</span><span class="tcnt">' + d.n.toLocaleString() + "곳</span></span>" +
-      '<span class="trg">' + esc(rg) + "</span></button>";
-  });
-  p.innerHTML = h;
-  p.hidden = false;
-}
 function syncTmBar() {
-  var h1 = $("tmH1"), ov = $("tmOver"), lb = $("tmOverLabel");
-  if (!h1 || !ov) return;
-  var single = tmSingle();
-  var s = state.tms;
-  var h1on = s.has("h1") || s.has("m30");
-  h1.textContent = single === "m30" ? "30분 이내" : "1시간 이내";
-  h1.classList.toggle("on", h1on);
-  h1.setAttribute("aria-pressed", String(h1on));
-  var lab = "1시간 초과", overOn = false;
-  if (single === "b1") { lab = "1시간대"; overOn = true; }
-  else if (single === "b2") { lab = "2시간대"; overOn = true; }
-  else if (single === "b3") { lab = "3시간+"; overOn = true; }
-  else if (single === "all") { lab = "전체"; overOn = true; }
-  else if (single === "multi" && tmHasOver()) { lab = "1시간 초과"; overOn = true; }
-  if (lb) lb.textContent = lab;
-  ov.classList.toggle("on", overOn);
-  ov.setAttribute("aria-expanded", String(!!state.tmOpen));
-  drawTmPanel();
+  var bar = $("tmBar"); if (!bar) return;
+  var cur = tmCurKey();
+  bar.querySelectorAll(".tmq").forEach(function (b) {
+    var on = b.dataset.tm === cur;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+  var more = $("tmMore"), lb = $("tmMoreLabel");
+  var custom = cur && TM_QUICK.indexOf(cur) < 0 ? cur : "";
+  if (lb) lb.textContent = custom ? (cur === "multi" ? "시간대" : ((TB[custom] || {}).s || (TB[custom] || {}).t || "시간")) : "시간";
+  if (more) {
+    more.classList.toggle("on", !!custom);
+    more.setAttribute("aria-expanded", String(BS.kind === "time"));
+  }
+}
+function renderTimeSheet() {
+  var c = tmCounts();
+  var cur = tmCurKey();
+  var h = '<div class="vgrid" role="group" aria-label="시간대">';
+  TDEF.forEach(function (d) {
+    var on = d.k === "all" ? state.tms.size === 0 : cur === d.k;
+    h += '<button class="vopt' + (on ? " on" : "") + (c[d.k] === 0 && !on ? " zero" : "") + '" type="button" data-tmk="' + d.k + '" aria-pressed="' + on + '">' +
+      '<span class="vn"><b>' + esc(d.t) + '</b></span><span class="vc">' + c[d.k].toLocaleString() + "곳</span></button>";
+  });
+  h += '</div><div class="bs-note">오금동사거리 출발 · 운전 예상 시간 기준</div>';
+  $("bsTitle").textContent = "시간대";
+  $("bsBody").innerHTML = h;
+  $("bsFoot").hidden = true;
+  $("bsFoot").innerHTML = "";
 }
 
-/* 지역 ▾ 시트: 지금 시간대에 없는 지역(0곳)은 숨기고, 전체 모드에선 1시간 이내 / 1시간 초과를 섹션으로 나눈다 */
+/* ---------- 지역 ▾ : 전체 시간대(전체 선택)일 때만 '1시간 이내 / 2시간 초과' 두 묶음으로 ---------- */
 function decorateRegionRow() {
   var row = $("rgRow"); if (!row) return;
-  var s = state.tms;
-  if (!s.size) {
-    var keep = state.tms;
-    state.tms = new Set();
+  if (!state.tms.size) {
     var within = {}, over = {}, total = 0;
     for (var i = 0; i < DATA.length; i++) {
       var r = DATA[i];
       if (!pass(r, "rg")) continue;
-      if (r.dr == null) { over[r.rc] = (over[r.rc] || 0) + 1; total++; continue; }
-      if (r.dr <= 60) { within[r.rc] = (within[r.rc] || 0) + 1; total++; }
-      else { over[r.rc] = (over[r.rc] || 0) + 1; total++; }
+      total++;
+      if (r.dr == null) continue;
+      if (r.dr <= 60) within[r.rc] = (within[r.rc] || 0) + 1;
+      else if (r.dr >= 121) over[r.rc] = (over[r.rc] || 0) + 1;
     }
-    state.tms = keep;
     var chip = function (k, c, on, band) {
       return '<button class="chip' + (on ? " on" : "") + '" type="button" data-k="' + k + '"' +
         (band ? ' data-rgband="' + band + '"' : "") + ' aria-pressed="' + on + '">' +
@@ -5860,8 +5954,8 @@ function decorateRegionRow() {
       wk.forEach(function (k) { h += chip(k, within[k], state.rgs.has(k), "h1"); });
     }
     if (ok.length) {
-      h += '<div class="rgsec">1시간 초과</div>';
-      ok.forEach(function (k) { h += chip(k, over[k], state.rgs.has(k), "over"); });
+      h += '<div class="rgsec">2시간 초과</div>';
+      ok.forEach(function (k) { h += chip(k, over[k], state.rgs.has(k), "over2"); });
     }
     row.innerHTML = h;
     return;
@@ -5874,27 +5968,19 @@ function decorateRegionRow() {
     if (n && String(n.textContent).trim() === "0") el.remove();
   }
 }
-
-$("tmH1").addEventListener("click", function () {
-  state.ignoreFilters = false;
-  state.tms = new Set([TM_DEFAULT]);
-  state.tmOpen = false;
-  render(true);
+$("tmBar").addEventListener("click", function (e) {
+  var b = e.target.closest(".tmq"); if (!b) return;
+  tmSet(b.dataset.tm);
 });
-$("tmOver").addEventListener("click", function () {
-  state.tmOpen = !state.tmOpen;
-  syncTmBar();
-});
-$("tmPanel").addEventListener("click", function (e) {
-  var b = e.target.closest(".tmopt"); if (!b) return;
-  var k = b.dataset.tmk;
-  state.ignoreFilters = false;
-  state.tms = k === "all" ? new Set() : new Set([k]);
-  state.tmOpen = false;
-  render(true);
-});
-/* 필터 패널의 차량 칩: 상단 시간대 바와 같은 state.tms · 단일 선택(30분 이내가 진짜로 좁혀지게) */
+$("tmMore").addEventListener("click", function () { bsOpen(BS.kind === "time" ? "" : "time"); });
+/* 필터 패널의 차량 칩도 상단 시간 바와 같은 state.tms · 단일 선택 (v2.2 규칙 유지) */
 tmRow.addEventListener("click", function (e) {
+  if (e.target.closest("[data-loc]")) { toggleLocSort(); return; }
+  if (e.target.closest("[data-sort]")) {
+    state.sort = state.sort === "near" ? "def" : "near";
+    render(true);
+    return;
+  }
   var b = e.target.closest(".chip"); if (!b) return;
   e.stopImmediatePropagation();
   state.ignoreFilters = false;
@@ -5902,14 +5988,475 @@ tmRow.addEventListener("click", function (e) {
   state.tms = k === "all" ? new Set() : new Set([k]);
   render(true);
 }, true);
-/* 전체 모드 지역 시트의 섹션 칩: 지역과 시간대를 함께 고른다 (1시간 이내 / 1시간 초과) */
+
+/* 전체 모드 지역 시트의 섹션 칩: 지역과 시간대를 함께 고른다 */
 rgRow.addEventListener("click", function (e) {
   var b = e.target.closest(".chip"); if (!b) return;
   var rb = b.dataset.rgband;
   if (!rb) return;
-  state.tms = rb === "h1" ? new Set([TM_DEFAULT]) : new Set(["b1", "b2", "b3"]);
+  state.tms = new Set([rb === "h1" ? "h1" : "over2"]);
   render(true);
 }, true);
+
+/* =====================================================================
+   분위기 9태그 엔진 — rstored ds·mo 가 없는 장소는 있는 단어·폴더만 본다
+   정밀 매칭: 산책냥이(책) · 뷰티/리뷰(뷰) · 정원 10명(인원) · 대형견 · 넓은 주차장 · 신경치료(경치) 차단
+   ===================================================================== */
+var VIBE = [
+  { k: "coffee", e: "☕", t: "커피·라떼" },
+  { k: "garden", e: "🌿", t: "정원·테라스" },
+  { k: "wide", e: "🏢", t: "넓은·대형" },
+  { k: "quiet", e: "🤫", t: "조용·한적" },
+  { k: "window", e: "🪟", t: "통창·뷰" },
+  { k: "hanok", e: "🏮", t: "한옥·감성" },
+  { k: "music", e: "🎵", t: "청음·LP" },
+  { k: "book", e: "📚", t: "서점·북카페" },
+  { k: "work", e: "💻", t: "작업·카공" }
+];
+var VIBE_BY = {};
+VIBE.forEach(function (v) { VIBE_BY[v.k] = v; });
+var VIBE_RULES = {
+  coffee: {
+    A: [/스페셜티|로스터리|로스팅|핸드\s*드립|드립\s*커피|드립\s*백|드립백|더치\s*커피|콜드\s*브루|싱글\s*오리진|바리스타|원두|에스프레소|플랫\s*화이트|크림\s*커피/],
+    N: [/라떼/],
+    fd: ["스페셜티 커피", "라떼는 말이야", "크림커피"]
+  },
+  garden: {
+    A: [/테라스|야외(?!\s*(?:세면|화장실|주차|웨딩|텐트|중계|활동))|루프탑|잔디|숲속|숲길|수목원|식물원/],
+    N: [/정원(?!\s*\d)(?=[은이을의과와도에로카뷰테가공마속처])|정원\s*(?:카페|테라스|뷰|가든|마당|공간|감성|베이)/, /마당(?!발)|가든(?!\s*파)/],
+    fd: ["테라스", "실외", "애견운동장", "자연카페"]
+  },
+  wide: {
+    A: [/넓은|넓고|넓게|넓어/, /대형(?!\s*(?:견|애견|화면|수영|서점|트리|버스|스피커|스크린|맷돌|주택|음악|캠핑장|차량|트럭|창|트램폴린|미끄럼|텐트|조명|반려|대형))/, /광활|복층|높은\s*층고|층고|탁\s*트|탁트|개방감|웅장/],
+    N: [],
+    fd: [],
+    ban: [{ s: /넓/, c: /주차|개울|수영장|대지|계곡|운동장/ }, null, null]
+  },
+  quiet: {
+    A: [/조용|한적|고요|차분|숨은|프라이빗|여유로운|사색|힐링|한가한/],
+    N: [],
+    fd: []
+  },
+  window: {
+    A: [/통창|파노라마|리버\s*뷰|한강\s*뷰|산\s*뷰|마운틴\s*뷰|숲\s*뷰|논\s*뷰|오션\s*뷰|바다\s*뷰|호수\s*뷰|시티\s*뷰|뷰\s*맛집|(?:^|[^신])경치(?!료)|전망(?!대)|창가(?:석|에서|에|로|를|뷰|자리|창)|야경|뷰가\s*좋/],
+    N: [],
+    fd: []
+  },
+  hanok: {
+    A: [/한옥|고택|빈티지|앤티크|레트로|유럽\s*감성|감성\s*카페/],
+    N: [],
+    fd: ["한옥공간"]
+  },
+  music: {
+    A: [/청음(?!료)|(?:^|[^A-Za-z])LP(?:\s*(?:바|카페))?(?![A-Za-z])|바이닐|재즈|레코드|턴테이블|스피커|음악\s*감상|음악\s*틀/],
+    N: [],
+    fd: ["청음카페"]
+  },
+  book: {
+    A: [/(?:^|[^수])서점|북\s*카페|책방|책\s*읽|독서|(?:^|[^서])서가(?!네)|라이브러리|서재|북\s*스테이/],
+    N: [],
+    fd: ["북카페"]
+  },
+  work: {
+    A: [/작업\s*공간|카공|노트북|콘센트|스터디|집중(?:이\s*잘|잘\s*되|해서\s*작업|하여\s*작업|가능|에\s*좋|하기\s*좋)/],
+    N: [],
+    fd: ["작업공간"]
+  }
+};
+function vibMatch(text, rx, ban) {
+  if (!text) return false;
+  if (!ban) return rx.test(text);
+  var g = new RegExp(rx.source, "g"), m;
+  while ((m = g.exec(text))) {
+    var w = text.slice(Math.max(0, m.index - 14), m.index + m[0].length + 14);
+    if (!(ban.s.test(m[0]) && ban.c.test(w))) return true;
+    if (m[0].length === 0) g.lastIndex++;
+  }
+  return false;
+}
+function vibesOf(r) {
+  if (r._vb !== undefined) return r._vb;
+  /* 필드마다 따로 본다 — 필드를 이어 붙이면 '임시정원' + '카페' 같은 경계에서 오탐이 난다 */
+  var AF = [r.nm || "", r.ct || "", r.m || "", r.ds || "", (r.mo || []).join(" "), (r.cv || []).join(" "), (r.f || []).join(" "),
+    r.pm ? (Array.isArray(r.pm) ? r.pm.join(" ") : String(r.pm)) : ""];
+  var NF = [r.nm || "", r.ct || "", r.ds || "", (r.mo || []).join(" "), (r.cv || []).join(" "), (r.f || []).join(" ")];
+  var ffs = r.f || [];
+  var out = "";
+  for (var i = 0; i < VIBE.length; i++) {
+    var vk = VIBE[i].k, R = VIBE_RULES[vk], hit = false;
+    for (var a = 0; a < ffs.length && !hit; a++) {
+      var fs = String(ffs[a]);
+      for (var p = 0; p < R.fd.length; p++) if (fs.indexOf(R.fd[p]) === 0) { hit = true; break; }
+    }
+    for (var q = 0; q < R.A.length && !hit; q++)
+      for (var fa = 0; fa < AF.length && !hit; fa++) if (vibMatch(AF[fa], R.A[q], (R.ban && R.ban[q]) || null)) hit = true;
+    for (var q2 = 0; q2 < R.N.length && !hit; q2++)
+      for (var fn = 0; fn < NF.length && !hit; fn++) if (vibMatch(NF[fn], R.N[q2], null)) hit = true;
+    if (hit) out += (out ? "," : "") + vk;
+  }
+  r._vb = out;
+  return out;
+}
+function vibeList(r) { var s = vibesOf(r); return s ? s.split(",") : []; }
+function vibeHas(r, k) { return ("," + vibesOf(r) + ",").indexOf("," + k + ",") >= 0; }
+function vibePass(r) {
+  if (!state.vibes.size) return true;
+  if (state.vibeMode === "any") {
+    for (var k of state.vibes) if (vibeHas(r, k)) return true;
+    return false;
+  }
+  for (var k2 of state.vibes) if (!vibeHas(r, k2)) return false;
+  return true;
+}
+
+/* =====================================================================
+   애견 동반 엄격 기준 — 실외만 동반은 애견 동반이 아니다
+   · 실외만(폴더 '실외만 가능'·'테라스동반', 본문의 '야외 테이블만'·'실내 불가' 등)은 isMomPet=false
+     → 카페·베이커리·브런치 탭에서 빠지고 '일반' 탭으로 간다(삭제하지 않는다)
+   · 실내 확인됨(verified) = 폴더 '실내실외 다됨😍'·'브런치 카페 + 실내🐶'·'테라스+1층 동반🐶🐾'·'송파애견카페'
+     또는 본문에 '실내 (애견) 동반/출입 가능' 등이 명확하고 부정 표현이 없는 경우
+   · 그 밖의 '엄마와 구름이'·'반려동물 동반' 편의 태그만 있는 곳은 '실내 미확인'으로 정직하게 표시
+   ===================================================================== */
+var PET_OUT_FDS = ["실외만 가능", "테라스동반"];
+var PET_OK_FDS = ["실내실외 다됨", "브런치 카페 + 실내", "테라스+1층 동반", "송파애견카페"];
+var PET_OUT_RX = [
+  /실외만|야외\s*동반만|야외동반만|야외만(?!\s*아니)|실외\s*에서만|야외\s*에서만|야외에서만|외부\s*에서만|밖에서만/,
+  /(?:야외|실외)\s*(?:테라스|테이블|좌석|자리|공간|정원|석)(?:에서|에서만|으로|에)?\s*만/,
+  /(?:야외|실외)\s*(?:테라스|테이블|좌석|자리|공간|정원|석)[^.!?\n]{0,10}에서만[^.!?\n]{0,8}(?:가능|동반|이용|허용|입장|자리)/,
+  /테라스\s*(?:만|에서만|석에서만|자리만|이용만)/,
+  /(?:야외|실외)\s*(?:테라스|테이블|좌석|자리|공간|정원|석)\s*(?:으로|로)\s*(?:만\s*)?(?:이용|동반|사용)\s*가?능?/,
+  /(?:야외|실외)\s*(?:좌석|테이블|자리)\s*이용\s*가?능/,
+  /실내\s*(?:\([^)]*\)\s*)?(?:출입\s*)?불가|실내\s*(?:동반|출입|입장)\s*(?:이\s*)?불가|실내\s*동반\s*[Xx]|실내출입\s*[Xx]/,
+  /실내는\s*불가|실내\s*출입이\s*불가|실내\s*출입\s*금지|실내\s*반입\s*금지|실내\s*이용\s*불가|실내\s*취식은\s*불가/,
+  /\(야외\)\s*(?:애견|반려)|야외\s*전용|실외\s*전용/,
+  /(?:야외|실외)\s*(?:테이블|좌석)\s*(?:애견|반려|반려견)\s*동반/
+];
+var PET_IN_RX = [
+  /실내\s*(?:도\s*)?(?:애견|반려견|반려동물|반려묘|강아지|댕댕|펫|애완동물)?\s*[·,]?\s*(?:함께\s*)?(?:동반|출입|입장|이용)\s*(?:이\s*)?(?:가능|ok|OK|됨|환영)/g,
+  /실내외\s*(?:모두\s*)?(?:동반\s*)?(?:가능|ok|OK)/g,
+  /실내\s*(?:공간|매장|홀|자리|좌석)\s*(?:에서|에|은|도)?\s*(?:애견|반려견|반려동물|반려묘|강아지|댕댕)?\s*(?:동반\s*)?(?:이\s*)?가능/g,
+  /내부\s*(?:에)?\s*(?:출입|동반|입장)\s*(?:이\s*)?(?:가능|ok|OK|됨)/g,
+  /실내\s*동반이\s*가능/g, /실내\s*반려\S{0,4}\s*동반이?\s*가능/g, /실내\s*출입\s*가능/g, /실내\s*입장\s*가능/g,
+  /실내\s*에선\s*매너밸트/g, /실내,\s*외\s*모두\s*가능/g, /실내\s*2층은\s*유모차/g, /실내\s*동반\s*가능/g,
+  /실내\s*이용\s*(?:시|가능)/g, /실내\s*취식은\s*케이지/g, /실내\S{0,10}(?:가능|입장|출입|이용)/g
+];
+var PET_NEG = /불가|금지|안\s*됨|안\s*되|제한|불허|[Xx](?![A-Za-z])/;
+var PET_ADD2 = ["실내실외 다됨", "실외만 가능"];
+var PET_KW2 = ["🐶", "애견", "반려", "강아지", "구름"];
+function petFolder(r, ps) {
+  var f = r.f || [];
+  for (var i = 0; i < f.length; i++) {
+    var s = String(f[i]);
+    for (var j = 0; j < ps.length; j++) if (s.indexOf(ps[j]) === 0) return true;
+  }
+  return false;
+}
+function petIndoorText(t) {
+  var sents = String(t).replace(/([)\]])\s*[-·]\s*/g, "$1\n").split(/[.!?\n]/);
+  for (var si = 0; si < sents.length; si++) {
+    var sent = sents[si];
+    for (var i = 0; i < PET_IN_RX.length; i++) {
+      var g = new RegExp(PET_IN_RX[i].source, "g"), m;
+      while ((m = g.exec(sent))) {
+        var around = sent.slice(Math.max(0, m.index - 6), m.index + m[0].length + 8);
+        if (PET_NEG.test(around) && !/취식은\s*케이지/.test(around)) continue;
+        return true;
+      }
+    }
+  }
+  return false;
+}
+function petInfo(r) {
+  if (r._pi) return r._pi;
+  var f = r.f || [];
+  var noDir = petFolder(r, ["애견 안됨", "노펫존"]);
+  var momDir = petFolder(r, ["엄마와 구름이"]);
+  var old = false;
+  if (!noDir) {
+    if (r.cg === "H" && !momDir) old = false;
+    else if (momDir) old = true;
+    else {
+      var k = false;
+      for (var i = 0; i < f.length && !k; i++) {
+        var s = String(f[i]);
+        for (var j = 0; j < PET_ADD2.length; j++) if (s.indexOf(PET_ADD2[j]) >= 0) { k = true; break; }
+        if (!k) for (var j2 = 0; j2 < PET_KW2.length; j2++) if (s.indexOf(PET_KW2[j2]) >= 0) { k = true; break; }
+      }
+      if (!k) k = (r.cv || []).indexOf("반려동물 동반") >= 0;
+      old = k;
+    }
+  }
+  var t = [r.ds || "", r.m || "", r.nm || ""].join(" ");
+  var fdOut = petFolder(r, PET_OUT_FDS);
+  var outTxt = false;
+  for (var a = 0; a < PET_OUT_RX.length; a++) if (PET_OUT_RX[a].test(t)) { outTxt = true; break; }
+  var inTxt = petIndoorText(t);
+  var outdoor = !!(fdOut || (outTxt && !inTxt));
+  var mom = old && !outdoor;
+  var vfd = petFolder(r, PET_OK_FDS);
+  var verified = mom && !!(vfd || inTxt);
+  r._pi = { old: old, mom: mom, outdoor: outdoor, verified: verified, vfd: vfd, inTxt: inTxt, momDir: momDir };
+  return r._pi;
+}
+isMomPet = function (r) { return petInfo(r).mom; };
+function petOutdoor(r) { var p = petInfo(r); return p.outdoor && !p.mom; }
+function petVerified(r) { return petInfo(r).verified; }
+petBadgesHTML = function (r, sm) {
+  var k = sm ? ' style="font-size:10.5px;padding:1px 6px"' : "";
+  var pi = petInfo(r), m = petMeta(r), h = "";
+  if (pi.mom) {
+    h += pi.verified ? '<span class="b pet in"' + k + ">실내 동반 확인</span>" : '<span class="b pet"' + k + ">동반 · 실내 미확인</span>";
+    if (m.yard) h += '<span class="b pet yard"' + k + ">운동장</span>";
+    return h;
+  }
+  if (pi.outdoor) return '<span class="b pet out"' + k + ">실외만 동반</span>";
+  return "";
+};
+sharePetRow = function (r) {
+  var pi = petInfo(r), m = petMeta(r);
+  if (!pi.mom) return pi.outdoor ? "실외만 동반 (실내 불가)" : "동반 불가";
+  var txt = [r.ds || "", r.m || "", (r.f || []).join(" "), (r.cv || []).join(" ")].join(" ");
+  var need = /가방|케이지|유모차|카시트|슬링/.test(txt);
+  var parts = [pi.verified ? "실내 동반 확인" : "동반 가능(실내 미확인)"];
+  if (m.yard) parts.push("애견운동장");
+  if (need) parts.push("이동가방·케이지 필요");
+  return parts.join(" · ");
+};
+sharePetPhrase = function (r) {
+  var pi = petInfo(r);
+  if (!pi.mom) return pi.outdoor ? "실외만 동반(실내 불가)" : "동반 불가";
+  return pi.verified ? "실내 동반 가능" : "동반 가능(실내 미확인)";
+};
+rowMetaHTML = function (r) {
+  var ps = [];
+  var mixed = UI2.tab === "general" || searching();
+  if (mixed) ps.push('<span class="b cg">' + esc(r.cs) + "</span>");
+  var ar = areaBadgeHTML(r);
+  if (ar) ps.push(ar);
+  if (petVerified(r)) ps.push('<span class="b vf">실내 확인</span>');
+  else if (petOutdoor(r)) ps.push('<span class="b vx">실외만</span>');
+  if (r.de === false && r.dr != null) ps.push('<span class="b tmap">집 ' + r.dr + "분</span>");
+  else ps.push('<span class="b direct">' + fmtDist(originDistKm(r)) + "</span>");
+  if (r.miss) ps.push('<span class="b miss">삭제됨</span>');
+  return joinMeta(ps);
+};
+
+/* ---------- v2.2 filterPass 위에 분위기 · 실내 확인만을 얹는다 ---------- */
+var _filterPassV22 = filterPass;
+filterPass = function (r, skip) {
+  if (!_filterPassV22(r, skip)) return false;
+  if (skip !== "vb" && !vibePass(r)) return false;
+  if (skip !== "ind" && state.indoorOnly && !petVerified(r)) return false;
+  return true;
+};
+
+/* ---------- 분위기 시트 ---------- */
+function vibeCounts() {
+  /* 태그별: 지금 상태(실내 확인만 포함)에서 분위기 선택만 빼고 */
+  var keep = state.vibes;
+  state.vibes = new Set();
+  var out = {}, total = 0;
+  VIBE.forEach(function (v) { out[v.k] = 0; });
+  for (var i = 0; i < DATA.length; i++) {
+    var r = DATA[i];
+    if (!pass(r, null)) continue;
+    total++;
+    var vs = vibesOf(r);
+    if (vs) { var a = vs.split(","); for (var j = 0; j < a.length; j++) out[a[j]]++; }
+  }
+  state.vibes = keep;
+  /* 실내 확인만: 실내 확인만 빼고 (분위기 선택은 유지) */
+  var keepInd = state.indoorOnly;
+  state.indoorOnly = false;
+  var indN = 0;
+  for (var i2 = 0; i2 < DATA.length; i2++) if (pass(DATA[i2], null) && petVerified(DATA[i2])) indN++;
+  state.indoorOnly = keepInd;
+  return { n: out, total: total, indoor: indN };
+}
+function renderVibeSheet() {
+  var c = vibeCounts();
+  var petTab = UI2.tab !== "general";
+  var h = "";
+  if (petTab) {
+    h += '<button class="vind' + (state.indoorOnly ? " on" : "") + '" type="button" id="vInd" aria-pressed="' + state.indoorOnly + '">' +
+      '<span class="ck" aria-hidden="true">✓</span><b>실내 확인만</b><span class="vcnt">' + c.indoor.toLocaleString() + "곳</span></button>";
+  }
+  h += '<div class="vgrid" role="group" aria-label="분위기">';
+  VIBE.forEach(function (v) {
+    var on = state.vibes.has(v.k), n = c.n[v.k];
+    h += '<button class="vopt' + (on ? " on" : "") + (n === 0 && !on ? " zero" : "") + '" type="button" data-vb="' + v.k + '" aria-pressed="' + on + '">' +
+      '<span class="vn"><i aria-hidden="true">' + v.e + "</i><b>" + esc(v.t) + '</b></span><span class="vc">' + n.toLocaleString() + "곳</span></button>";
+  });
+  h += "</div>";
+  h += '<div class="bs-seg" role="group" aria-label="분위기 매칭 방식">' +
+    '<button type="button" data-vmode="all" class="' + (state.vibeMode === "all" ? "on" : "") + '" aria-pressed="' + (state.vibeMode === "all") + '">모두 포함</button>' +
+    '<button type="button" data-vmode="any" class="' + (state.vibeMode === "any" ? "on" : "") + '" aria-pressed="' + (state.vibeMode === "any") + '">하나라도</button>' +
+    "</div>";
+  h += '<div class="bs-note">저장된 소개·메뉴·폴더 키워드 기준 · 일부 미입력 장소는 제외' +
+    (petTab ? "<br>실내 확인만 = 폴더·본문으로 직접 확인된 실내 동반만" : "") + "</div>";
+  $("bsTitle").textContent = "분위기";
+  $("bsBody").innerHTML = h;
+  var foot = $("bsFoot");
+  foot.hidden = false;
+  foot.innerHTML = '<button class="bs-reset" type="button" id="vbResetAll">초기화</button>' +
+    '<button class="bs-go" type="button" id="vbGo">' + list.length.toLocaleString() + "곳 보기</button>";
+}
+function syncVbTog() {
+  var b = $("vbTog"); if (!b) return;
+  var n = state.vibes.size;
+  var at = b.querySelector(".at");
+  if (at) at.textContent = n ? "분위기 " + n : "분위기";
+  b.classList.toggle("on", n > 0);
+  b.classList.toggle("has", n === 0 && state.indoorOnly);
+  b.setAttribute("aria-expanded", String(BS.kind === "vibe"));
+}
+
+/* ---------- 공용 바텀시트 ---------- */
+var BS = { kind: "" };
+var bsEl = $("bsheet"), bsBack = $("bsBack");
+function bsOpen(kind) {
+  if (!kind) { bsClose(); return; }
+  BS.kind = kind;
+  if (kind === "time") renderTimeSheet(); else renderVibeSheet();
+  bsBack.classList.add("on");
+  bsEl.classList.add("on");
+  bsEl.setAttribute("aria-label", kind === "time" ? "시간대 선택" : "분위기 선택");
+  document.documentElement.classList.add("bsopen");
+  syncTmBar(); syncVbTog();
+}
+function bsClose() {
+  if (!BS.kind) return;
+  BS.kind = "";
+  bsBack.classList.remove("on");
+  bsEl.classList.remove("on");
+  document.documentElement.classList.remove("bsopen");
+  syncTmBar(); syncVbTog();
+}
+bsBack.addEventListener("click", bsClose);
+$("bsX").addEventListener("click", bsClose);
+$("bsBody").addEventListener("click", function (e) {
+  var t = e.target.closest("button"); if (!t) return;
+  if (BS.kind === "time") {
+    if (t.dataset.tmk) { tmSet(t.dataset.tmk); bsClose(); }
+    return;
+  }
+  if (BS.kind !== "vibe") return;
+  if (t.dataset.vb) {
+    state.ignoreFilters = false;
+    if (state.vibes.has(t.dataset.vb)) state.vibes.delete(t.dataset.vb); else state.vibes.add(t.dataset.vb);
+    render(false); renderVibeSheet();
+    return;
+  }
+  if (t.dataset.vmode) {
+    state.vibeMode = t.dataset.vmode === "any" ? "any" : "all";
+    state.ignoreFilters = false;
+    render(false); renderVibeSheet();
+    return;
+  }
+  if (t.id === "vInd") {
+    state.ignoreFilters = false;
+    state.indoorOnly = !state.indoorOnly;
+    render(false); renderVibeSheet();
+    return;
+  }
+  if (t.id === "vbResetAll") {
+    state.vibes = new Set(); state.vibeMode = "all"; state.indoorOnly = false;
+    state.ignoreFilters = false;
+    render(false); renderVibeSheet();
+    return;
+  }
+  if (t.id === "vbGo") { bsClose(); }
+});
+$("bsFoot").addEventListener("click", function (e) {
+  var t = e.target.closest("button"); if (!t) return;
+  if (t.id === "vbResetAll") {
+    state.vibes = new Set(); state.vibeMode = "all"; state.indoorOnly = false;
+    state.ignoreFilters = false;
+    render(false); renderVibeSheet();
+    return;
+  }
+  if (t.id === "vbGo") { bsClose(); }
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && BS.kind) bsClose();
+});
+$("vbTog").addEventListener("click", function () { bsOpen(BS.kind === "vibe" ? "" : "vibe"); });
+
+/* ---------- 요약 칩 · 초기화 · 0곳 폴백 ---------- */
+var _removeSumFilterV1 = removeSumFilter;
+removeSumFilter = function (sk, k) {
+  if (sk === "vb") state.vibes.delete(k);
+  else if (sk === "vm") state.vibeMode = "all";
+  else if (sk === "ind") state.indoorOnly = false;
+  else _removeSumFilterV1(sk, k);
+};
+sumChips.addEventListener("click", function (e) {
+  var b = e.target.closest(".sbody"); if (!b) return;
+  if (b.dataset.sk === "vb" || b.dataset.sk === "vm" || b.dataset.sk === "ind") {
+    e.stopImmediatePropagation();
+    bsOpen("vibe");
+  }
+}, true);
+var _resetDefaultsV22 = resetDefaults;
+resetDefaults = function () {
+  state.vibes = new Set(); state.vibeMode = "all"; state.indoorOnly = false;
+  _resetDefaultsV22();
+};
+$("reset").addEventListener("click", function () { resetDefaults(); });
+
+/* 0곳 폴백 카드: 모두 포함 결과가 0곳일 때 */
+var vfbEl = document.createElement("div");
+vfbEl.className = "vfb";
+vfbEl.hidden = true;
+vfbEl.innerHTML = '<button class="ve-pri" id="vbAny" type="button">하나라도 포함으로 보기</button><button class="ve-sec" id="vbReset" type="button">분위기 초기화</button>';
+empty.appendChild(vfbEl);
+function countAnyVibe() {
+  var keep = state.vibes, keepMode = state.vibeMode;
+  state.vibeMode = "any";
+  var n = 0;
+  for (var i = 0; i < DATA.length; i++) if (pass(DATA[i], null)) n++;
+  state.vibes = keep; state.vibeMode = keepMode;
+  return n;
+}
+function applyVibeEmpty() {
+  var vibEmpty = !list.length && state.vibes.size > 0 && state.vibeMode === "all";
+  var rst = $("reset");
+  if (vibEmpty) {
+    var anyN = state.vibes.size > 1 ? countAnyVibe() : 0;
+    var p = empty.querySelector("p");
+    if (p) p.textContent = "모두 만족하는 곳이 없어요";
+    if (rst) rst.style.display = "none";
+    $("vbAny").hidden = anyN === 0;
+    vfbEl.hidden = false;
+    empty.hidden = false;
+  } else {
+    if (rst) rst.style.display = "";
+    vfbEl.hidden = true;
+  }
+}
+empty.addEventListener("click", function (e) {
+  var t = e.target.closest("button"); if (!t) return;
+  if (t.id === "vbAny") {
+    state.vibeMode = "any"; state.ignoreFilters = false;
+    render(true);
+  } else if (t.id === "vbReset") {
+    state.vibes = new Set(); state.vibeMode = "all"; state.ignoreFilters = false;
+    render(true);
+  }
+});
+var _renderV23 = render;
+render = function (resetScroll) {
+  _renderV23(resetScroll);
+  syncVbTog();
+  applyVibeEmpty();
+};
+/* 일반 탭은 애견 동반 필터가 없는 탭 — 실내 확인만은 카페·베이커리·브런치 전용이므로 넘어가면 조용히 해제 */
+var _switchTabV23 = switchTab;
+switchTab = function (tab) {
+  if (tab === "general" && state.indoorOnly) state.indoorOnly = false;
+  _switchTabV23(tab);
+};
+
 
 /* =====================================================================
    부팅
