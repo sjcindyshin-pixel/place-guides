@@ -1898,6 +1898,7 @@ html.bsopen,html.bsopen body{overflow:hidden}
       </div>
       <div class="chiprow"><span class="lab">구름이</span><div class="scroll grow fchips" id="petRow"></div></div>
       <div class="chiprow"><span class="lab">차량</span><div class="scroll grow fchips" id="tmRow"></div></div>
+      <div class="chiprow"><span class="lab">분위기</span><div class="scroll grow fchips" id="vbRow"></div></div>
       <div class="filterbar">
         <div class="pills">
           <button class="pill fav" id="favBtn" aria-pressed="false">⭐ 1순위<span class="fc" id="favCnt">0</span></button>
@@ -6311,6 +6312,26 @@ function syncVbTog() {
   b.setAttribute("aria-expanded", String(BS.kind === "vibe"));
 }
 
+/* 필터 패널 안 분위기 줄 — 분위기 시트와 같은 state.vibes 를 공유 */
+function drawVbRow() {
+  var el = $("vbRow"); if (!el) return;
+  var c = vibeCounts();
+  el.innerHTML = VIBE.map(function (v) {
+    var on = state.vibes.has(v.k), n = c.n[v.k];
+    return '<button class="chip' + (on ? " on" : "") + (n === 0 && !on ? " zero" : "") + '" type="button" data-vbk="' + v.k + '" aria-pressed="' + on + '">' +
+      v.e + " " + esc(v.t) + '<span class="c">' + n + "</span></button>";
+  }).join("");
+}
+$("vbRow").addEventListener("click", function (e) {
+  var b = e.target.closest(".chip"); if (!b) return;
+  state.ignoreFilters = false;
+  var k = b.dataset.vbk;
+  if (state.vibes.has(k)) state.vibes.delete(k); else state.vibes.add(k);
+  render(true);
+});
+var _setPanelOpenV23 = setPanelOpen;
+setPanelOpen = function (v) { _setPanelOpenV23(v); if (state.fOpen) drawVbRow(); };
+
 /* ---------- 공용 바텀시트 ---------- */
 var BS = { kind: "" };
 var bsEl = $("bsheet"), bsBack = $("bsBack");
@@ -6449,6 +6470,7 @@ render = function (resetScroll) {
   _renderV23(resetScroll);
   syncVbTog();
   applyVibeEmpty();
+  if (state.fOpen) drawVbRow();
 };
 /* 일반 탭은 애견 동반 필터가 없는 탭 — 실내 확인만은 카페·베이커리·브런치 전용이므로 넘어가면 조용히 해제 */
 var _switchTabV23 = switchTab;
