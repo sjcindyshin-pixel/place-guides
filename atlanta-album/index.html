@@ -275,18 +275,88 @@ main{padding:.9rem .85rem calc(2.6rem + env(safe-area-inset-bottom))}
 .map-wrap{position:fixed;left:0;right:0;top:var(--hdr-h,10.5rem);bottom:0;z-index:30;background:var(--map-bg)}
 #map{width:100%;height:100%;background:var(--map-bg)}
 .map-note{
-  position:absolute;left:.6rem;right:.6rem;top:.55rem;z-index:500;pointer-events:none;
+  position:absolute;left:.6rem;right:.6rem;top:.55rem;z-index:950;pointer-events:auto;
+  display:flex;align-items:center;justify-content:center;gap:.24rem;width:calc(100% - 1.2rem);margin:0;min-height:36px;
   background:var(--bar);border:1px solid var(--line);border-radius:.72rem;padding:.36rem .65rem;
-  font-size:.72rem;font-weight:600;color:var(--ink2);text-align:center;
+  font-family:inherit;font-size:.72rem;font-weight:700;color:var(--ink2);text-align:center;line-height:1.3;
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--shadow);
+  -webkit-tap-highlight-color:transparent;word-break:keep-all;
+  transition:transform .08s ease,border-color .15s ease,color .15s ease;
 }
+.map-note:active{transform:scale(.985);border-color:var(--accent)}
+.map-note .mn-arrow{flex:none;font-size:.6rem;color:var(--accent);line-height:1}
+.map-note:disabled{cursor:default;color:var(--ink3)}
+.map-note:disabled:active{transform:none;border-color:var(--line)}
+.map-note:disabled .mn-arrow{display:none}
 .leaflet-container{font-family:var(--font);background:var(--map-bg)}
 .pin{
   width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;
   font-family:var(--num);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;
   border:2px solid #fff;box-shadow:0 2px 8px rgba(178,58,99,.45);line-height:1;
 }
-.pin.on{background:#A82F59;transform:scale(1.14)}
+.pin.on{background:#A82F59;transform:scale(1.14);box-shadow:0 0 0 4px rgba(224,109,147,.42),0 3px 12px rgba(178,58,99,.55)}
+.leaflet-marker-icon{cursor:pointer}
+.leaflet-marker-icon:focus-visible{outline:none}
+.leaflet-marker-icon:focus-visible .pin{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- 지도 하단 3열 사진 서랍 ---------- */
+.md{
+  position:absolute;left:0;right:0;bottom:0;z-index:920;margin:0 auto;max-width:46rem;
+  height:57%;min-height:180px;
+  display:flex;flex-direction:column;
+  background:var(--paper);color:var(--ink);
+  border-top:1px solid var(--line);
+  border-radius:1.25rem 1.25rem 0 0;
+  box-shadow:0 -10px 34px rgba(0,0,0,.24);
+  transform:translateY(105%);visibility:hidden;pointer-events:none;
+  transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s linear .26s;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.md.on{transform:translateY(0);visibility:visible;pointer-events:auto;transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.md-grip{flex:none;height:18px;display:flex;align-items:center;justify-content:center}
+.md-grip i{width:36px;height:4px;border-radius:2px;background:var(--line2)}
+.md-head{flex:none;display:flex;align-items:center;gap:.5rem;padding:0 .62rem .5rem .92rem}
+.md-ttlwrap{flex:1;min-width:0}
+.md-title{
+  margin:0;font-size:.95rem;font-weight:800;letter-spacing:-.02em;line-height:1.22;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+}
+.md-sub{margin:.06rem 0 0;font-family:var(--num);font-size:.72rem;font-weight:700;color:var(--ink2);line-height:1.25}
+.md-act{flex:none;display:flex;align-items:center;gap:.3rem}
+.md-btn{
+  height:36px;min-width:36px;padding:0 .58rem;border-radius:999px;
+  border:1px solid var(--line2);background:var(--sunken);color:var(--ink);
+  font-family:var(--font);font-size:.76rem;font-weight:800;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;transition:transform .08s ease;
+}
+.md-btn:active{transform:scale(.94)}
+.md-btn.play{width:36px;padding:0;background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-size:.76rem}
+.md-btn.x{width:36px;padding:0;font-size:.84rem}
+.md-grid{
+  flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;touch-action:pan-y;
+  padding:.4rem .5rem calc(.55rem + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:max-content;gap:.3rem;align-content:start;
+}
+.md-card{
+  position:relative;display:block;width:100%;padding:0;border:0;aspect-ratio:1/1;
+  border-radius:.6rem;overflow:hidden;background:var(--sunken);
+  -webkit-tap-highlight-color:transparent;
+}
+.md-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(110deg,var(--sunken) 28%,var(--line) 48%,var(--sunken) 68%);
+  background-size:220% 100%;animation:shimmer 1.5s linear infinite;opacity:.7;
+}
+.md-card.loaded::before{display:none}
+.md-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .26s ease}
+.md-card img.on{opacity:1}
+.md-card:active img{transform:scale(.985)}
+.md-empty{grid-column:1/-1;padding:2.2rem 1rem;text-align:center;font-size:.84rem;font-weight:600;color:var(--ink3)}
+.map-wrap.md-open .leaflet-bottom{bottom:calc(57% + 2px);transition:bottom .26s cubic-bezier(.2,.8,.2,1)}
 .leaflet-popup-content-wrapper{border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
 .leaflet-popup-tip{background:var(--paper)}
 .leaflet-popup-content{margin:.7rem .8rem;font-family:var(--font)}
@@ -519,7 +589,22 @@ body.ss-open{overflow:hidden}
 
 <div class="map-wrap" id="mapWrap" hidden>
   <div id="map"></div>
-  <div class="map-note" id="mapNote"></div>
+  <button type="button" class="map-note" id="mapNote" hidden></button>
+  <section class="md" id="mapDrawer" role="dialog" aria-label="사진 서랍" aria-hidden="true">
+    <div class="md-grip" aria-hidden="true"><i></i></div>
+    <div class="md-head">
+      <div class="md-ttlwrap">
+        <h2 class="md-title" id="mdTitle"></h2>
+        <p class="md-sub" id="mdSub"></p>
+      </div>
+      <div class="md-act">
+        <button type="button" class="md-btn play" id="mdPlay" aria-label="이 목록 슬라이드쇼로 보기">▶</button>
+        <button type="button" class="md-btn" id="mdList" aria-label="목록에서 보기">목록</button>
+        <button type="button" class="md-btn x" id="mdClose" aria-label="사진 서랍 닫기">✕</button>
+      </div>
+    </div>
+    <div class="md-grid" id="mdGrid"></div>
+  </section>
 </div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="사진 보기">
@@ -657,6 +742,7 @@ var S = {
   sliding:false, slideDir:0, slideTimer:null,
   io:null,
   mapOpen:false, mapReady:false, map:null, mapLayer:null, leafletLoading:false,
+  mapWithGps:[], mapPlaces:[], mapMarkers:{},
   unauthorizedShown:false
 };
 
@@ -1201,6 +1287,7 @@ window.addEventListener('scroll', onScroll, { passive:true });
 
 /* ---------- 렌더: 갤러리 ---------- */
 function renderAll(){
+  if(MD.open) closeDrawer();
   $('filters').hidden=false;
   renderTabs();
   $('scopeRow').hidden=false;
@@ -1606,9 +1693,10 @@ function updateLbLoading(){
   ld.textContent=pane._err?((pane._err.code==='unauthorized')?'연결이 필요해요':'사진을 불러오지 못했어요'):'불러오는 중…';
 }
 
-function openLb(idx){
-  if(!S.filtered.length) return;
-  S.lbList=S.filtered;
+function openLb(idx, list){
+  var arr=(list && list.length) ? list : S.filtered;
+  if(!arr.length) return;
+  S.lbList=arr;
   S.lbIdx=Math.max(0, Math.min(idx, S.lbList.length-1));
   if(S.slideTimer){ clearTimeout(S.slideTimer); S.slideTimer=null; }
   S.sliding=false;
@@ -1826,12 +1914,13 @@ function ensureLeaflet(cb){
   document.head.appendChild(sc);
 }
 function showMapError(msg){
-  var n=$('mapNote'); n.textContent=msg; n.hidden=false;
+  var n=$('mapNote'); n.textContent=msg; n.disabled=true; n.setAttribute('aria-label', msg); n.hidden=false;
 }
 function toggleMap(){
   setMapOpen(!S.mapOpen);
 }
 function setMapOpen(open){
+  if(!open) closeDrawer();
   S.mapOpen=open;
   $('mapBtn').setAttribute('aria-pressed', open?'true':'false');
   $('mapBtn').textContent=open?'목록':'지도';
@@ -1846,6 +1935,7 @@ function setMapOpen(open){
         S.map=L.map('map', { zoomControl:true, attributionControl:true });
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19, subdomains:'abc', attribution:'&copy; OpenStreetMap' }).addTo(S.map);
         S.mapLayer=L.layerGroup().addTo(S.map);
+        S.map.on('click', function(){ if(MD.open) closeDrawer(); });
         S.map.setView([33.84,-84.38], 11);
         S.mapReady=true;
       }
@@ -1857,18 +1947,26 @@ function setMapOpen(open){
 function renderMap(){
   if(!S.mapReady || !S.map) return;
   S.mapLayer.clearLayers();
+  S.mapMarkers={};
   var list=scopePhotos();
   var note=$('mapNote');
   function inBkk(lat, lng){ return lat>=33.2 && lat<=35.2 && lng>=-85.4 && lng<=-83.0; }
   var withGps=list.filter(function(p){ return typeof p.lat==='number' && typeof p.lng==='number' && isFinite(p.lat) && isFinite(p.lng) && inBkk(p.lat, p.lng); });
   var excluded=list.length-withGps.length;
   var places=uniquePlaces(withGps).filter(function(p){ return typeof p.lat==='number' && inBkk(p.lat, p.lng); });
+  S.mapWithGps=withGps; S.mapPlaces=places;
   if(!places.length){
-    note.hidden=false; note.textContent = list.length? '이 사진들은 GPS 위치가 없어요' : '사진이 없어요';
+    S.mapWithGps=[]; S.mapPlaces=[];
+    note.hidden=false; note.disabled=true;
+    note.textContent = list.length? '이 사진들은 GPS 위치가 없어요' : '사진이 없어요';
+    note.setAttribute('aria-label', note.textContent);
     return;
   }
-  note.hidden=false;
-  note.textContent='📍 '+places.length+'곳 · '+withGps.length+'장'+(excluded>0?' (GPS 밖 '+excluded+'장 제외)':'');
+  note.hidden=false; note.disabled=false;
+  clear(note);
+  note.appendChild(document.createTextNode('📍 '+places.length+'곳 · '+withGps.length+'장'+(excluded>0?' (GPS 밖 '+excluded+'장 제외)':'')));
+  var mnArw=el('span','mn-arrow','▾'); mnArw.setAttribute('aria-hidden','true'); note.appendChild(mnArw);
+  note.setAttribute('aria-label', '현재 지도 사진 '+fmtNum(withGps.length)+'장 모두 보기');
 
   // per-day route polylines
   var dayPts={}, dayOrder=[];
@@ -1886,30 +1984,147 @@ function renderMap(){
 
   var bounds=[];
   places.forEach(function(pl){
-    var active = (S.place===pl.name);
-    var icon=L.divIcon({ className:'', html:'<div class="pin'+(active?' on':'')+'">'+pl.count+'</div>', iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-16] });
-    var m=L.marker([pl.lat, pl.lng], { icon:icon, title:pl.name });
-    m.bindPopup(buildPopup(pl), { maxWidth:240, closeButton:false });
+    var active = (MD.open && MD.mode==='place' && MD.place===pl.name) || (!MD.open && S.place===pl.name);
+    var icon=L.divIcon({ className:'', html:'<div class="pin'+(active?' on':'')+'">'+pl.count+'</div>', iconSize:[30,30], iconAnchor:[15,15] });
+    var label=pl.name+' '+fmtNum(pl.count)+'장'+(pl.area?' · '+pl.area:'')+' 사진 보기';
+    var m=L.marker([pl.lat, pl.lng], { icon:icon, title:pl.name, keyboard:true, bubblingMouseEvents:false });
+    m.on('click', function(){ openPlaceDrawer(pl); });
     m.addTo(S.mapLayer);
+    var elx=m.getElement ? m.getElement() : null;
+    if(elx){
+      elx.setAttribute('role','button');
+      elx.setAttribute('tabindex','0');
+      elx.setAttribute('aria-label', label);
+      elx.setAttribute('data-place', pl.name);
+      if(active && m.setZIndexOffset) m.setZIndexOffset(600);
+      elx.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter' || ev.key===' '){ ev.preventDefault(); ev.stopPropagation(); openPlaceDrawer(pl); }
+      });
+    }
+    S.mapMarkers[pl.name]=m;
     bounds.push([pl.lat, pl.lng]);
   });
   if(bounds.length===1) S.map.setView(bounds[0], 14);
   else S.map.fitBounds(bounds, { padding:[40,40], maxZoom:14 });
 }
-function buildPopup(pl){
-  var root=el('div','pp');
-  root.appendChild(el('b', null, pl.name));
-  root.appendChild(el('div','pp-sub', pl.count+'장 · '+(pl.area||'')));
-  var btn=el('button','pp-btn','사진 보기'); btn.type='button';
-  btn.addEventListener('click', function(){
-    S.place=pl.name;
-    if(S.map && S.map.closePopup) S.map.closePopup();
-    setMapOpen(false);
-    renderAll();
-    window.scrollTo(0,0);
+
+/* ---------- 지도 하단 3열 사진 서랍 ---------- */
+var MD_H_RATIO=0.57;
+var MD={ open:false, mode:'', place:'', list:[], io:null, tiles:[] };
+function mdPruneWaiters(){
+  Object.keys(S.thumbWait).forEach(function(id){
+    var w=S.thumbWait[id]; if(!w || !w.length) return;
+    var keep=w.filter(function(it){ return !it.card || !it.card.classList || !it.card.classList.contains('md-card') || it.card.isConnected; });
+    if(keep.length) S.thumbWait[id]=keep; else delete S.thumbWait[id];
   });
-  root.appendChild(btn);
-  return root;
+}
+function mdSetContent(opts){
+  MD.open=true; MD.mode=opts.mode; MD.place=opts.place||''; MD.list=opts.list||[];
+  $('mdTitle').textContent=opts.title||'';
+  $('mdSub').textContent=opts.sub||'';
+  var grid=$('mdGrid');
+  if(MD.io){ try{ MD.io.disconnect(); }catch(e){} MD.io=null; }
+  clear(grid);
+  mdPruneWaiters();
+  MD.tiles=[]; grid.scrollTop=0;
+  var myList=MD.list;
+  if(!myList.length){
+    grid.appendChild(el('div','md-empty','사진이 없어요'));
+  }else{
+    var frag=document.createDocumentFragment();
+    myList.forEach(function(p, i){
+      var b=el('button','md-card'); b.type='button';
+      b.setAttribute('data-pid', p.id);
+      b.setAttribute('data-idx', String(i));
+      b.setAttribute('aria-label', p.dl+' '+p.t+' '+p.place+' 사진');
+      var img=el('img'); img.alt=''; img.decoding='async'; img.draggable=false;
+      b.appendChild(img);
+      b.addEventListener('click', (function(idx){ return function(){ openLb(idx, myList); }; })(i));
+      frag.appendChild(b);
+      MD.tiles.push({ card:b, img:img, photo:p });
+    });
+    grid.appendChild(frag);
+    mdLoadVisible();
+  }
+  $('mapDrawer').classList.add('on');
+  $('mapDrawer').setAttribute('aria-hidden','false');
+  $('mapWrap').classList.add('md-open');
+}
+function mdLoadVisible(){
+  var grid=$('mdGrid');
+  if(!('IntersectionObserver' in window)){
+    MD.tiles.forEach(function(t){ ensureThumb(t.photo, t.img, t.card); });
+    return;
+  }
+  MD.io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var card=en.target; if(MD.io) MD.io.unobserve(card);
+      for(var i=0;i<MD.tiles.length;i++){
+        if(MD.tiles[i].card===card){ ensureThumb(MD.tiles[i].photo, MD.tiles[i].img, MD.tiles[i].card); break; }
+      }
+    });
+  }, { root:grid, rootMargin:'320px 0px 320px 0px', threshold:0.01 });
+  MD.tiles.forEach(function(t){ MD.io.observe(t.card); });
+}
+function setActivePin(name){
+  var ms=S.mapMarkers||{};
+  Object.keys(ms).forEach(function(k){
+    var m=ms[k]; var elx=(m && m.getElement) ? m.getElement() : null; if(!elx) return;
+    var pin=elx.querySelector('.pin');
+    var on=(k===name);
+    if(pin){ if(on) pin.classList.add('on'); else pin.classList.remove('on'); }
+    if(m.setZIndexOffset) m.setZIndexOffset(on?600:0);
+  });
+}
+function mdPanToPlace(pl){
+  if(!S.map || !S.mapReady || !pl || typeof pl.lat!=='number' || typeof pl.lng!=='number') return;
+  var map=S.map, size=map.getSize();
+  if(map._animatingZoom){ map.once('zoomend', function(){ if(MD.open && MD.mode==='place' && MD.place===pl.name) mdPanToPlace(pl); }); return; }
+  var dh=Math.round($('mapWrap').clientHeight*MD_H_RATIO);
+  var viewX=size.x/2, viewY=Math.max(70, (size.y-dh)/2);
+  var targetPx=map.project([pl.lat, pl.lng], map.getZoom());
+  var newCenterPx=targetPx.add([size.x/2-viewX, size.y/2-viewY]);
+  var center=map.unproject(newCenterPx, map.getZoom());
+  map.panTo(center, { animate:true, duration:0.35 });
+}
+function openPlaceDrawer(pl){
+  if(!pl) return;
+  var list=(S.mapWithGps||[]).filter(function(p){ return p.place===pl.name; });
+  mdSetContent({ mode:'place', place:pl.name, title:pl.name, sub:fmtNum(list.length)+'장 · '+(pl.area||''), list:list });
+  setActivePin(pl.name);
+  mdPanToPlace(pl);
+}
+function openRegionDrawer(){
+  if(!S.map || !S.mapReady) return;
+  var list=(S.mapWithGps||[]).slice();
+  if(!list.length) return;
+  var places=S.mapPlaces||[];
+  var title;
+  if(S.region!=='all') title=S.region;
+  else if(S.place!=='all') title=S.place;
+  else if(S.week!=='all') title=(WEEK_LABEL[S.week]||S.week)+' 전체';
+  else title=($('brandTitle') ? $('brandTitle').textContent : '애틀랜타')+' 전체';
+  mdSetContent({ mode:'region', place:'', title:title, sub:fmtNum(list.length)+'장 · '+places.length+'곳', list:list });
+  setActivePin('');
+}
+function closeDrawer(){
+  if(!MD.open) return;
+  MD.open=false; MD.mode=''; MD.place=''; MD.list=[];
+  if(MD.io){ try{ MD.io.disconnect(); }catch(e){} MD.io=null; }
+  MD.tiles=[];
+  $('mapDrawer').classList.remove('on');
+  $('mapDrawer').setAttribute('aria-hidden','true');
+  $('mapWrap').classList.remove('md-open');
+  setActivePin(S.place!=='all' ? S.place : '');
+}
+function mdGoList(){
+  var place=(MD.open && MD.mode==='place') ? MD.place : '';
+  closeDrawer();
+  if(place) S.place=place;
+  setMapOpen(false);
+  if(place){ renderAll(); }
+  try{ window.scrollTo(0,0); }catch(e){}
 }
 
 /* ---------- 감성 슬라이드쇼 (▶ 다시 보기 · 현재 필터 목록 시간순 · 3.8초 · 0.7초 크로스페이드) ---------- */
@@ -1999,7 +2214,11 @@ function ssTick(){
 }
 function ssStart(){
   if(!S.loaded || !S.filtered.length){ return; }
-  SS.list=S.filtered.slice(); SS.idx=0; SS.open=true; SS.playing=true; SS.elapsed=0; SS.layer=0; SS.active={}; SS.tok++;
+  ssStartFrom(S.filtered);
+}
+function ssStartFrom(srcList){
+  if(!srcList || !srcList.length){ return; }
+  SS.list=srcList.slice(); SS.idx=0; SS.open=true; SS.playing=true; SS.elapsed=0; SS.layer=0; SS.active={}; SS.tok++;
   ['ssA','ssB'].forEach(function(id){
     var L=$(id); L.classList.remove('on');
     var fg=L.querySelector('.ss-fg'); fg.className='ss-fg'; fg.removeAttribute('src');
@@ -2056,6 +2275,10 @@ $('ssPrev').addEventListener('click', function(){ ssStep(-1); });
 $('ssNext').addEventListener('click', function(){ ssStep(1); });
 $('ssMid').addEventListener('click', function(){ ssSetPlaying(!SS.playing); });
 $('mapBtn').addEventListener('click', toggleMap);
+$('mapNote').addEventListener('click', openRegionDrawer);
+$('mdClose').addEventListener('click', closeDrawer);
+$('mdPlay').addEventListener('click', function(){ if(MD.open && MD.list.length) ssStartFrom(MD.list); });
+$('mdList').addEventListener('click', mdGoList);
 $('fsBtn').addEventListener('click', cycleScale);
 $('brandBtn').addEventListener('click', function(){ if((window.scrollY||0)>4) window.scrollTo({ top:0, behavior:'smooth' }); });
 $('regionBtn').addEventListener('click', function(){ openSheet('region', this); });
@@ -2154,6 +2377,7 @@ document.addEventListener('keydown', function(ev){
     else if(ev.key==='ArrowLeft') lbStep(-1);
     else if(ev.key==='ArrowRight') lbStep(1);
   } else if(ev.key==='Escape' && SH.mode){ closeSheet(); }
+  else if(ev.key==='Escape' && MD.open){ closeDrawer(); }
   else if(ev.key==='Escape' && !$('setupModal').hidden){ closeSetup(); }
 });
 window.addEventListener('resize', function(){
