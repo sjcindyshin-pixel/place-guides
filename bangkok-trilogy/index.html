@@ -105,6 +105,7 @@ img{max-width:100%}
 }
 .pillbtn:active{transform:scale(.96)}
 .pillbtn.fs{width:2rem;padding:0;font-family:var(--num);font-weight:800;font-size:.88rem}
+.pillbtn.play{width:2rem;padding:0 0 0 .08rem;background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-size:.64rem;line-height:1}
 .pillbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 
 .years{display:flex;gap:.32rem}
@@ -264,6 +265,55 @@ main{padding:.85rem 1rem calc(2.2rem + env(safe-area-inset-bottom))}
 .lb-save{height:2.05rem;padding:0 1.05rem;border:0;border-radius:999px;background:var(--accent);color:#fff;font-size:.8rem;font-weight:800}
 .lb-save:active{transform:scale(.97)}
 
+/* ---------- 감성 슬라이드쇼 ---------- */
+.ss{position:fixed;inset:0;z-index:90;background:#070608;color:#F5F1F3;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .26s ease}
+.ss.on{opacity:1}
+.ss-stage{position:absolute;inset:0;overflow:hidden;background:#070608}
+.ss-slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.ss-slide.on{opacity:1}
+.ss-frame{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+.ss-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;-webkit-user-drag:none;user-select:none;pointer-events:none}
+.ss-full{opacity:0;transition:opacity .42s ease}
+.ss-full.on{opacity:1}
+.ss-frame.k0{animation:ssKen0 5.4s linear both}
+.ss-frame.k1{animation:ssKen1 5.4s linear both}
+.ss-frame.k2{animation:ssKen2 5.4s linear both}
+.ss-frame.k3{animation:ssKen3 5.4s linear both}
+@keyframes ssKen0{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(-1.6%,-1.1%,0)}}
+@keyframes ssKen1{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(1.5%,-1%,0)}}
+@keyframes ssKen2{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(-1.3%,1.2%,0)}}
+@keyframes ssKen3{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(1.4%,1.1%,0)}}
+.ss.paused .ss-frame{animation-play-state:paused}
+.ss-top{position:absolute;left:0;right:0;top:0;z-index:5;pointer-events:none;padding-top:env(safe-area-inset-top)}
+.ss-bar{height:2px;background:rgba(255,255,255,.16)}
+.ss-bar i{display:block;height:100%;width:0;background:var(--accent);animation:ssBarGrow 3.8s linear both}
+@keyframes ssBarGrow{from{width:0}to{width:100%}}
+.ss.paused .ss-bar i{animation-play-state:paused}
+.ss-head{display:flex;align-items:center;justify-content:space-between;padding:.5rem .72rem .2rem .95rem}
+.ss-count{font-family:var(--num);font-size:.78rem;font-weight:700;letter-spacing:.05em;color:rgba(255,255,255,.9);text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.ss-close{pointer-events:auto;width:2.4rem;height:2.4rem;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:.95rem;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .08s ease}
+.ss-close:active{transform:scale(.94)}
+.ss-bottom{position:absolute;left:0;right:0;bottom:0;z-index:4;pointer-events:none;padding:3.6rem 1.05rem calc(1.2rem + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(7,6,8,0) 0%,rgba(7,6,8,.5) 42%,rgba(7,6,8,.9) 100%)}
+.ss-cap{margin:0;font-size:.88rem;font-weight:700;line-height:1.44;letter-spacing:-.005em;color:#F5F1F3;text-shadow:0 1px 10px rgba(0,0,0,.6);word-break:keep-all;overflow-wrap:anywhere}
+.ss-day{display:inline-block;margin:0 .12em 0 0;padding:.06rem .44rem;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--num);font-size:.7rem;font-weight:800;letter-spacing:.02em;vertical-align:.06em;white-space:nowrap;text-shadow:none}
+.ss-memo{display:flex;align-items:flex-start;gap:.44rem;margin:.5rem 0 0;font-size:.82rem;font-weight:500;color:rgba(245,241,243,.88);line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.6);opacity:0;transform:translateY(4px);transition:opacity .85s ease .25s,transform .85s ease .25s}
+.ss-memo.on{opacity:1;transform:none}
+.ss-memo .dot{flex:none;width:.42rem;height:.42rem;border-radius:50%;background:var(--accent);margin-top:.44rem;box-shadow:0 0 8px rgba(224,109,147,.85)}
+.ss-memo .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.ss-zone{position:absolute;top:0;bottom:0;z-index:3;border:0;background:transparent;padding:0;-webkit-tap-highlight-color:transparent}
+.ss-zone.prev{left:0;width:27%}
+.ss-zone.mid{left:27%;width:46%}
+.ss-zone.next{right:0;width:27%}
+.ss-pause{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);z-index:4;pointer-events:none;width:4rem;height:4rem;border-radius:50%;background:rgba(11,10,13,.46);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--num);font-size:.9rem;font-weight:800;letter-spacing:.06em;opacity:0;transition:opacity .22s ease,transform .22s ease}
+.ss-pause.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media (prefers-reduced-motion: reduce){
+  .ss{transition:none}
+  .ss-slide{transition:none}
+  .ss-frame{animation:none !important}
+  .ss-full{transition:none}
+  .ss-memo{transition:none;transform:none}
+}
+
 /* ---------- map ---------- */
 .map-wrap{position:fixed;left:0;right:0;top:var(--hdr-h,10.5rem);bottom:0;z-index:30;background:var(--map-bg)}
 #map{width:100%;height:100%;background:var(--map-bg)}
@@ -324,6 +374,7 @@ main{padding:.85rem 1rem calc(2.2rem + env(safe-area-inset-bottom))}
           <p id="brandSub">추억 앨범 · 2024 · 2025 · 2026</p>
         </div>
         <div class="hdr-act">
+          <button type="button" class="pillbtn play" id="showBtn" aria-label="감성 슬라이드쇼 재생" title="감성 슬라이드쇼">▶</button>
           <button type="button" class="pillbtn" id="mapBtn" aria-pressed="false" aria-label="경로 지도 보기">지도</button>
           <button type="button" class="pillbtn fs" id="fsBtn" aria-label="글씨 크기">가</button>
         </div>
@@ -406,6 +457,25 @@ main{padding:.85rem 1rem calc(2.2rem + env(safe-area-inset-bottom))}
       <button type="button" class="del-btn danger" id="delOk">삭제</button>
     </div>
   </div>
+</div>
+
+<div class="ss" id="ss" hidden role="dialog" aria-modal="true" aria-label="감성 슬라이드쇼" data-paused="0">
+  <div class="ss-stage" id="ssStage"></div>
+  <div class="ss-top">
+    <div class="ss-bar"><i id="ssBar"></i></div>
+    <div class="ss-head">
+      <span class="ss-count" id="ssCount"></span>
+      <button type="button" class="ss-close" id="ssClose" aria-label="슬라이드쇼 닫기">✕</button>
+    </div>
+  </div>
+  <div class="ss-bottom" id="ssBottom">
+    <p class="ss-cap" id="ssCap"></p>
+    <div class="ss-memo" id="ssMemo" hidden></div>
+  </div>
+  <button type="button" class="ss-zone prev" id="ssPrev" aria-label="이전 사진"></button>
+  <button type="button" class="ss-zone mid" id="ssMid" aria-label="일시정지 또는 재생"></button>
+  <button type="button" class="ss-zone next" id="ssNext" aria-label="다음 사진"></button>
+  <div class="ss-pause" id="ssPause" hidden aria-hidden="true">❚❚</div>
 </div>
 
 <div class="setup-backdrop" id="setupModal" hidden role="dialog" aria-modal="true" aria-label="연결 설정">
@@ -1365,6 +1435,157 @@ function lbStep(delta){
   slideAnimate(delta>0 ? -2*lbW() : 0, function(){ S.sliding=false; finishSlide(delta); });
 }
 
+/* ---------- 감성 슬라이드쇼 (▶ 한 번 탭 · 현재 필터된 사진을 시간순 재생) ----------
+   S.filtered(숨김 제외)를 그대로 재생한다. 썸네일 즉시 → 1400px 원본은 기존 캐시/로더로
+   스르르 교체하고 다음 2장을 백그라운드 프리페치한다. 메모는 읽기만 한다. */
+var SS={ open:false, list:[], idx:0, timer:null, swapTimer:null, paused:false, cur:null, pf:{}, hiddenResume:false };
+var SS_MS=3800, SS_FADE=700;
+function ssReduced(){ try{ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return false; } }
+function ssSetThumb(slide, photo){
+  var id=photo.id, t=slide.querySelector('.ss-thumb');
+  if(S.thumbUrl[id]){ t.src=S.thumbUrl[id]; return; }
+  getThumbUrl(photo).then(function(u){
+    if(slide._dead) return;
+    if(t.getAttribute('src')!==u) t.src=u;
+  }).catch(function(){});
+}
+function ssSetFull(slide, photo){
+  var id=photo.id, f=slide.querySelector('.ss-full');
+  getFullUrl(photo).then(function(u){
+    if(slide._dead) return;
+    if(f.getAttribute('src')!==u){
+      f.src=u;
+      if(f.complete && f.naturalWidth>0) f.classList.add('on');
+      else{
+        f.onload=function(){ f.onload=null; f.classList.add('on'); };
+        f.onerror=function(){ f.onload=null; };
+      }
+    } else if(f.complete && f.naturalWidth>0) f.classList.add('on');
+  }).catch(function(){});
+}
+function ssPrefetch(photo){
+  if(!photo) return;
+  var id=photo.id;
+  if(S.fullUrl[id] || S.fullCached[id] || S.fullPending[id]) return;
+  SS.pf[id]=1;
+  startFull(id,'ss').then(function(){ delete SS.pf[id]; }, function(){ delete SS.pf[id]; });
+}
+function ssAbortPrefetch(){
+  for(var id in SS.pf){
+    if(Object.prototype.hasOwnProperty.call(SS.pf,id) && S.fullKind[id]==='ss'){
+      try{ if(S.ctl[id]) S.ctl[id].abort(); }catch(e){}
+    }
+  }
+  SS.pf={};
+}
+function ssCaption(p){
+  var cap=$('ssCap'); clear(cap);
+  cap.appendChild(document.createTextNode(String(p.year)+' · '));
+  if(p.day){ cap.appendChild(el('span','ss-day',p.day)); cap.appendChild(document.createTextNode(' ')); }
+  cap.appendChild(document.createTextNode((p.dl||'')+' '+(p.t||'')+' · '+(p.place||'')));
+  var memo=S.memos[p.id]||'', mm=$('ssMemo'); clear(mm);
+  if(memo){
+    mm.appendChild(el('span','dot'));
+    mm.appendChild(el('span','t','“'+memo+'”'));
+    mm.classList.remove('on'); mm.hidden=false;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(SS.open) mm.classList.add('on'); }); });
+  }else{
+    mm.classList.remove('on'); mm.hidden=true;
+  }
+}
+function ssArm(){
+  if(SS.timer){ clearTimeout(SS.timer); SS.timer=null; }
+  if(!SS.open || SS.paused || document.hidden) return;
+  SS.timer=setTimeout(function(){
+    SS.timer=null;
+    if(!SS.open || SS.paused || document.hidden) return;
+    ssGo(SS.idx+1);
+  }, SS_MS);
+}
+function ssGo(idx){
+  if(!SS.open) return;
+  var n=SS.list.length; if(!n) return;
+  idx=((idx%n)+n)%n;
+  SS.idx=idx;
+  var p=SS.list[idx];
+  var stage=$('ssStage');
+  var slide=el('div','ss-slide');
+  var frame=el('div','ss-frame k'+(idx%4));
+  var t=el('img','ss-thumb'); t.alt=''; t.decoding='async'; t.draggable=false;
+  var f=el('img','ss-full'); f.alt=''; f.decoding='async'; f.draggable=false;
+  frame.appendChild(t); frame.appendChild(f); slide.appendChild(frame);
+  stage.appendChild(slide);
+  SS.cur=slide;
+  ssSetThumb(slide, p);
+  void slide.offsetWidth;
+  slide.classList.add('on');
+  ssSetFull(slide, p);
+  var next=[];
+  for(var d=1; d<=2 && n>1; d++){ var q=SS.list[(idx+d)%n]; if(q && q.id!==p.id && next.indexOf(q)<0) next.push(q); }
+  var tids=[], fq=[];
+  next.forEach(function(q){ if(!S.thumbUrl[q.id]) tids.push(q.id); fq.push(q); });
+  if(tids.length) prefetchThumbs(tids);
+  fq.forEach(function(q){ ssPrefetch(q); });
+  $('ssCount').textContent=(idx+1)+' / '+n;
+  var bar=$('ssBar'); bar.style.animation='none'; void bar.offsetWidth; bar.style.animation='';
+  $('ss').setAttribute('data-idx', String(idx));
+  ssCaption(p);
+  if(SS.swapTimer){ clearTimeout(SS.swapTimer); SS.swapTimer=null; }
+  SS.swapTimer=setTimeout(function(){
+    SS.swapTimer=null;
+    if(!SS.open) return;
+    var kids=stage.querySelectorAll('.ss-slide');
+    for(var i=0;i<kids.length;i++){
+      if(kids[i]!==SS.cur){ kids[i]._dead=true; if(kids[i].parentNode) kids[i].parentNode.removeChild(kids[i]); }
+    }
+  }, ssReduced()?60:(SS_FADE+90));
+  ssArm();
+}
+function ssSetPaused(p){
+  if(!SS.open) return;
+  SS.paused=!!p;
+  var root=$('ss');
+  root.classList.toggle('paused', SS.paused);
+  root.setAttribute('data-paused', SS.paused?'1':'0');
+  if(SS.paused){
+    if(SS.timer){ clearTimeout(SS.timer); SS.timer=null; }
+    $('ssPause').hidden=false; $('ssPause').classList.add('on');
+  }else{
+    $('ssPause').classList.remove('on'); $('ssPause').hidden=true;
+    ssArm();
+  }
+}
+function openSS(){
+  if(!S.filtered || !S.filtered.length) return;
+  if(!$('lb').hidden) closeLb();
+  SS.list=S.filtered.slice();
+  SS.open=true; SS.paused=false; SS.cur=null; SS.pf={}; SS.hiddenResume=false;
+  var root=$('ss');
+  root.hidden=false;
+  root.classList.remove('paused'); root.setAttribute('data-paused','0');
+  $('ssPause').classList.remove('on'); $('ssPause').hidden=true;
+  document.body.style.overflow='hidden';
+  requestAnimationFrame(function(){ if(SS.open) root.classList.add('on'); });
+  ssGo(0);
+}
+function closeSS(){
+  if(!SS.open) return;
+  SS.open=false;
+  if(SS.timer){ clearTimeout(SS.timer); SS.timer=null; }
+  if(SS.swapTimer){ clearTimeout(SS.swapTimer); SS.swapTimer=null; }
+  ssAbortPrefetch();
+  SS.paused=false; SS.cur=null; SS.list=[]; SS.hiddenResume=false;
+  var stage=$('ssStage'), kids=stage.querySelectorAll('.ss-slide');
+  for(var i=0;i<kids.length;i++) kids[i]._dead=true;
+  clear(stage);
+  var root=$('ss');
+  root.classList.remove('on','paused'); root.setAttribute('data-paused','0'); root.removeAttribute('data-idx'); root.hidden=true;
+  $('ssPause').classList.remove('on'); $('ssPause').hidden=true;
+  clear($('ssCap')); clear($('ssMemo')); $('ssMemo').hidden=true;
+  $('ssCount').textContent=''; $('ssBar').style.animation='none';
+  document.body.style.overflow='';
+}
+
 /* ---------- 라이트박스 삭제(숨김) + 되돌리기 ---------- */
 function lbCurrentPhoto(){ return (S.lbList && S.lbIdx>=0) ? S.lbList[S.lbIdx] : null; }
 function closeDelConfirm(){ $('delModal').hidden=true; }
@@ -1685,6 +1906,20 @@ function buildPopup(pl){
 }
 
 /* ---------- 이벤트 연결 ---------- */
+$('showBtn').addEventListener('click', openSS);
+$('ssClose').addEventListener('click', closeSS);
+$('ssPrev').addEventListener('click', function(){ if(SS.open) ssGo(SS.idx-1); });
+$('ssNext').addEventListener('click', function(){ if(SS.open) ssGo(SS.idx+1); });
+$('ssMid').addEventListener('click', function(){ if(SS.open) ssSetPaused(!SS.paused); });
+document.addEventListener('visibilitychange', function(){
+  if(!SS.open) return;
+  if(document.hidden){
+    if(SS.timer){ clearTimeout(SS.timer); SS.timer=null; }
+    SS.hiddenResume=!SS.paused;
+  }else if(SS.hiddenResume && !SS.paused){
+    SS.hiddenResume=false; ssArm();
+  }
+});
 $('mapBtn').addEventListener('click', toggleMap);
 $('fsBtn').addEventListener('click', cycleScale);
 $('setupSave').addEventListener('click', submitSetup);
@@ -1774,6 +2009,13 @@ function endDrag(ev){
 lbStageEl.addEventListener('pointerup', endDrag);
 lbStageEl.addEventListener('pointercancel', endDrag);
 document.addEventListener('keydown', function(ev){
+  if(SS.open){
+    if(ev.key==='Escape'){ ev.preventDefault(); closeSS(); }
+    else if(ev.key==='ArrowLeft'){ ev.preventDefault(); ssGo(SS.idx-1); }
+    else if(ev.key==='ArrowRight'){ ev.preventDefault(); ssGo(SS.idx+1); }
+    else if(ev.key===' '){ ev.preventDefault(); ssSetPaused(!SS.paused); }
+    return;
+  }
   if(!$('delModal').hidden){
     if(ev.key==='Escape') closeDelConfirm();
     return;
