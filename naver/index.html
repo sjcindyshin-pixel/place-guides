@@ -1857,6 +1857,210 @@ a.sname{display:block;color:var(--ink);text-decoration:none}
 .rowv .nm[role="link"],#sheet .dname[role="link"],.yspot .yname[role="link"],.sitem .sn[role="link"],.cstop .cn[role="link"]{cursor:pointer}
 #sheet .dname .dnamex{display:inline-block;margin-left:5px;font-size:calc(12px*var(--fs));font-weight:700;color:var(--sub);vertical-align:2px;line-height:1;font-style:normal}
 </style>
+<style id="v26css">
+/* =====================================================================
+   네이버 내장소 v2.6 — 🪄 오늘 어디 갈까? 추천 마법사 · Google Places 연동
+   · 당근 방콕급 큰 카드(썸네일 104px) · 컬러 🚗 이모지 · 커피/베이커리/식사 3칸 ○? ·
+     상세 시트 대표 메뉴 통합 · 부모님 공유 카드 보고서형
+   ===================================================================== */
+
+/* ---------- 컬러 🚗 이모지 (CAR_SVG 대체 · 모든 진입점) ---------- */
+.caremo{display:inline-block;flex:none;line-height:1;font-style:normal;font-weight:400;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.rowv .ract.nav .caremo{font-size:24px}
+.sw-act4.tr .caremo{font-size:19px}
+.dfull.traf .caremo{font-size:22px}
+.yb.navi .caremo{font-size:15px}
+.sbtn .caremo{font-size:21px}
+
+/* ---------- 메인 카드: 당근 방콕 v12.60 큰 카드 ---------- */
+.sw > .rowv{gap:12px;align-items:flex-start;padding:13px 12px 12px;border-radius:18px}
+.rowv.wcard,.rowv.xcard{display:flex;gap:12px;align-items:flex-start;padding:13px 12px 12px;background:var(--card);
+  border:1px solid var(--line);border-radius:18px;margin:0 0 8px;position:relative;cursor:pointer;
+  -webkit-user-select:none;user-select:none}
+.rowv.wcard:active,.rowv.xcard:active{background:var(--surf)}
+.rowv .thumb{width:104px;height:104px;border-radius:14px;background:var(--surf);position:relative}
+.rowv .thumb .ph span{font-size:calc(30px*var(--fs))}
+.rowv .thumb .dots{bottom:6px;gap:4px}
+.rowv .thumb .dots i{width:5px;height:5px;background:rgba(255,255,255,.65);box-shadow:0 0 2px rgba(0,0,0,.35)}
+.rowv .thumb .dots i.on{width:12px;border-radius:3px;background:#fff}
+.rowv .rbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rowv .rhead{display:flex;align-items:flex-start;gap:4px;min-width:0}
+.rowv .nm{flex:1;min-width:0;margin:0;font-size:calc(16.5px*var(--fs));font-weight:800;letter-spacing:-.4px;
+  line-height:1.28;color:var(--ink);white-space:normal;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere;text-decoration:none}
+.rowv .tstar{flex:none;color:#C99400;font-size:calc(12.5px*var(--fs));line-height:1.3}
+.rowv .theart{flex:none;color:#D4497A;font-size:calc(12px*var(--fs));line-height:1.3}
+.rowv .rmeta{display:flex;flex-wrap:nowrap;align-items:center;min-width:0;overflow:hidden;margin-top:1px;
+  font-size:calc(12.5px*var(--fs));color:var(--sub);font-weight:600;line-height:1.35;letter-spacing:-.1px}
+.rowv .rmeta .rar{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.rowv .rmeta .rdist{flex:none;white-space:nowrap;font-weight:600}
+.rowv .rmeta .rdist.tmap{color:var(--acc-ink);font-weight:800}
+.rowv .rmeta .msep{flex:none;margin:0 4px;color:var(--sub);opacity:.65}
+.rowv .rline3{display:flex;flex-wrap:wrap;align-items:center;gap:1px 7px;min-width:0;margin-top:1px;
+  font-size:calc(12px*var(--fs));color:var(--sub);font-weight:600;line-height:1.35}
+.rowv .rline3 .wpr{flex:0 1 auto;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:var(--ink)}
+.rowv .rline3 .wpr.wmenu{font-weight:600;color:var(--sub)}
+.rowv .rline3 .hop{flex:0 1 auto;display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 3px;min-width:0;max-width:100%;white-space:normal;font-weight:700}
+.rowv .rline3 .hop .hd{display:inline-block;flex:none;width:5px;height:5px;border-radius:50%;background:currentColor}
+.rowv .rline3 .hop.on{color:#0E8A4A}
+html[data-theme="dark"] .rowv .rline3 .hop.on{color:#4FD58E}
+.rowv .rline3 .hop.off{color:var(--sub)}
+.rowv .rline4{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;min-width:0;margin-top:2px;font-size:calc(12px*var(--fs));line-height:1.35}
+.rowv .rate{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.rowv .rate .st{color:#C99400}
+.rowv .rate .rc{font-weight:600;font-size:.92em;opacity:.9}
+.rowv .vindbadge{flex:none;font-size:calc(10.5px*var(--fs));font-weight:800;color:var(--acc-ink);background:var(--acc-soft);
+  border-radius:999px;padding:2px 7px;line-height:1.3;white-space:nowrap}
+.rowv .bmiss{flex:none;font-size:calc(10.5px*var(--fs));font-weight:800;color:#B4453F;background:#FBEAEA;border-radius:999px;padding:2px 7px;line-height:1.3;white-space:nowrap}
+html[data-theme="dark"] .rowv .bmiss{background:rgba(218,94,88,.2);color:#F09A96}
+.rowv .rmemo{font-size:calc(11.5px*var(--fs));color:var(--sub);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.rowv .racts{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;align-self:center}
+.rowv .ract{width:44px;height:44px}
+.rowv .ract.nv{background:var(--chipbg)}
+.rowv .ract.nv span{font-size:calc(14px*var(--fs));font-weight:800;color:var(--acc-ink)}
+.rowv .ract.nav{background:var(--acc-soft);color:var(--ink)}
+.rowv .ract.nav:active{filter:brightness(.95)}
+.rowv .ract.xph{background:var(--chipbg);font-size:20px;line-height:1}
+.rowv .ract.xph[hidden]{display:none}
+
+/* ---------- 상세 시트: 3칸 가능 여부 + 대표 메뉴 ---------- */
+.oxstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 16px 0}
+.oxc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:60px;
+  padding:8px 5px;border-radius:14px;border:1.5px solid var(--line);background:var(--surf);text-align:center}
+.oxc .oxn{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;max-width:100%;
+  font-size:calc(14.5px*var(--fs));font-weight:800;line-height:1.22;letter-spacing:-.2px;color:var(--sub);word-break:keep-all}
+.oxc .oxn i{font-style:normal;flex:none;line-height:1}
+.oxc .oxn b{min-width:0;font-weight:800;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.oxc .oxv{display:flex;align-items:center;justify-content:center;gap:3px;font-size:calc(13px*var(--fs));font-weight:800;line-height:1.2}
+.oxc .oxs{font-style:normal;font-weight:900;font-size:1.3em;line-height:1}
+.oxc.y{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-ink)}
+.oxc.y .oxn{color:var(--acc-ink)}
+.oxc.n{border-color:var(--line);background:var(--surf);color:var(--sub)}
+.oxc.n .oxn{color:var(--sub)}
+
+.omenu{margin:10px 16px 0;padding:11px 12px 10px;border:1px solid var(--line);border-radius:16px;background:var(--surf)}
+.omenu-h{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}
+.omenu-h h3{margin:0;font-size:calc(14.5px*var(--fs));font-weight:800;letter-spacing:-.25px;color:var(--ink)}
+.omenu-h .orange{margin-left:auto;font-size:calc(11.5px*var(--fs));font-weight:700;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.omenu-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.omenu-list li{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:calc(13.5px*var(--fs));line-height:1.42}
+.omenu-list li.omlab{margin-top:5px;font-size:calc(11.5px*var(--fs));font-weight:800;color:var(--acc-ink);letter-spacing:-.1px}
+.omenu-list li.omlab:first-child{margin-top:0}
+.omenu-list .om-n{flex:1;min-width:0;font-weight:600;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.omenu-list li.meal .om-n{font-weight:800}
+.omenu-list .om-p{flex:none;font-weight:700;color:var(--acc-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.omenu-list .om-p.var{font-weight:600;color:var(--sub)}
+.omenu-list li.omnone{color:var(--sub);font-weight:600;font-size:calc(12.5px*var(--fs))}
+.omenu-list li.ommore{color:var(--sub);font-weight:600;font-size:calc(11.5px*var(--fs))}
+.omenu-note{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:calc(12px*var(--fs));font-weight:700;color:var(--acc-ink)}
+
+/* ---------- 부모님 공유 카드: 경영진 보고서형 ---------- */
+.scard .oxstrip{margin:12px 0 0;gap:6px}
+.scard .oxc{min-height:74px;padding:9px 4px;border-radius:16px}
+.scard .oxc .oxn{font-size:calc(16.5px*var(--fs));gap:4px}
+.scard .oxc .oxv{font-size:calc(15.5px*var(--fs));gap:4px}
+.smenu{margin:12px 0 0;display:flex;flex-direction:column;gap:6px}
+.sml{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border-radius:12px;background:var(--surf);min-width:0}
+.sml .smk{flex:none;min-width:calc(92px*var(--fs));font-size:calc(14.5px*var(--fs));font-weight:800;color:var(--ink);line-height:1.35;letter-spacing:-.2px}
+.sml .smv{flex:1;min-width:0;font-size:calc(14.5px*var(--fs));font-weight:600;color:var(--ink);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.sml.none .smv{color:var(--sub);font-weight:600}
+.smnote{margin:7px 2px 0;font-size:calc(11.5px*var(--fs));font-weight:600;color:var(--sub);line-height:1.4}
+.scard .sfacts{margin-top:12px}
+.scard .sfacts .sk{width:auto;min-width:calc(58px*var(--fs));white-space:nowrap}
+.scard .sfacts .sv{font-size:calc(16.5px*var(--fs))}
+
+/* ---------- 🪄 오늘 어디 갈까? 추천 마법사 ---------- */
+.wiz-back{position:fixed;inset:0;z-index:106;background:var(--bd);opacity:0;pointer-events:none;transition:opacity .18s}
+.wiz-back.on{opacity:1;pointer-events:auto}
+.wiz{position:fixed;left:0;right:0;bottom:0;z-index:107;display:flex;flex-direction:column;height:88vh;height:88dvh;max-height:88dvh;
+  background:var(--sheet);border-radius:22px 22px 0 0;box-shadow:var(--shadow);
+  visibility:hidden;transform:translateY(100%);transition:transform .22s ease,visibility .22s}
+.wiz.on{visibility:visible;transform:none}
+html.wizopen,html.wizopen body{overflow:hidden}
+.wiz-top{flex:none;padding:8px 8px 0 16px}
+.wiz-head{display:flex;align-items:center;gap:8px;min-height:44px}
+.wiz-name{flex:1;min-width:0;margin:0;font-size:calc(14.5px*var(--fs));font-weight:800;letter-spacing:-.3px;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wiz-step{flex:none;font-size:calc(12px*var(--fs));font-weight:800;color:var(--acc-ink);background:var(--acc-soft);
+  border-radius:999px;padding:4px 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wiz-sub{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:1px;padding-right:6px}
+.wiz-prev{flex:none;min-height:44px;padding:0 13px;border-radius:22px;background:var(--chipbg);color:var(--chipink);
+  font-size:calc(12.5px*var(--fs));font-weight:800;white-space:nowrap}
+.wiz-prev[hidden]{display:none}
+.wiz-q{flex:1;min-width:0;margin:0;font-size:calc(18px*var(--fs));font-weight:800;letter-spacing:-.4px;line-height:1.25;color:var(--ink);word-break:keep-all}
+.wiz-prog{height:4px;border-radius:2px;background:var(--chipbg);margin:6px 6px 0 0;overflow:hidden}
+.wiz-prog i{display:block;height:100%;border-radius:2px;background:var(--acc);transition:width .18s}
+.wiz-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:12px 14px calc(env(safe-area-inset-bottom,0px) + 14px)}
+.wiz-foot{flex:none;display:flex;gap:8px;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 12px);border-top:1px solid var(--line);background:var(--sheet)}
+.wiz-foot[hidden]{display:none}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wopt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:64px;min-width:0;
+  padding:10px 12px;border-radius:16px;background:var(--chipbg);border:1.5px solid transparent;color:var(--chipink);text-align:left}
+.wopt .wt{display:flex;align-items:flex-start;gap:6px;min-width:0;font-size:calc(14.5px*var(--fs));font-weight:800;letter-spacing:-.25px;line-height:1.28;word-break:keep-all}
+.wopt .wt i{font-style:normal;flex:none}
+.wopt .wt b{min-width:0;font-weight:800;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.wopt .ws{font-size:calc(11.5px*var(--fs));font-weight:600;color:var(--sub);line-height:1.3;word-break:keep-all}
+.wopt.wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:4px 8px;flex-wrap:wrap}
+.wopt.wide .ws{margin-left:auto}
+.wopt.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc-ink)}
+.wopt.on .ws{color:var(--acc-ink)}
+.wopt:active{filter:brightness(.97)}
+.wnote{margin:10px 2px 0;font-size:calc(11.5px*var(--fs));font-weight:600;color:var(--sub);line-height:1.5;word-break:keep-all}
+.wbtn{flex:1;min-width:0;min-height:48px;padding:8px 12px;border-radius:14px;font-size:calc(14px*var(--fs));font-weight:800;white-space:nowrap}
+.wbtn.pri{background:var(--acc);color:#fff}
+.wbtn.sec{background:var(--chipbg);color:var(--chipink)}
+.wbtn:active{filter:brightness(.95)}
+.wbtn:disabled{opacity:.6}
+
+/* 결과 화면 */
+.wres{padding-bottom:4px}
+.wsec{margin-bottom:16px}
+.wsech{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin:2px 2px 8px;min-width:0}
+.wsech h4{flex:1 1 auto;min-width:0;margin:0;font-size:calc(15.5px*var(--fs));font-weight:800;letter-spacing:-.3px;color:var(--ink);white-space:normal;word-break:keep-all}
+.wsech .wtg{flex:none;font-size:calc(10.5px*var(--fs));font-weight:800;color:var(--acc-ink);background:var(--acc-soft);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.wsech .wc{margin-left:auto;flex:none;font-size:calc(11px*var(--fs));font-weight:700;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wempty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 12px;border-radius:16px;background:var(--surf);text-align:center}
+.wempty .wem{font-size:26px;line-height:1}
+.wempty .wem-t{margin:2px 0 0;font-size:calc(14.5px*var(--fs));font-weight:800;color:var(--ink)}
+.wempty .wem-s{margin:0;font-size:calc(12px*var(--fs));font-weight:600;color:var(--sub);word-break:keep-all}
+.wempty-b{display:flex;gap:8px;width:100%;max-width:320px;margin-top:8px}
+.wmore{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:8px 12px;border-radius:14px;
+  background:var(--chipbg);color:var(--chipink);font-size:calc(13.5px*var(--fs));font-weight:800}
+.wmore:active{filter:brightness(.96)}
+.wextbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:8px 12px;border-radius:15px;
+  background:var(--acc-soft);border:1.5px solid var(--acc-line);color:var(--acc-ink);font-size:calc(14px*var(--fs));font-weight:800;text-align:center}
+.wextbtn:active{filter:brightness(.97)}
+.wextbtn:disabled{opacity:.6}
+.wextbtn.on{background:var(--chipbg);border-color:var(--line);color:var(--chipink)}
+.wload,.werr{padding:14px 12px;border-radius:14px;background:var(--surf);font-size:calc(13px*var(--fs));font-weight:700;color:var(--sub);text-align:center;line-height:1.5;word-break:keep-all;margin-top:8px}
+.werr{color:#B4453F;background:#FBEAEA}
+html[data-theme="dark"] .werr{background:rgba(218,94,88,.16);color:#F09A96}
+#wizExtWrap{margin-top:8px}
+.wnote.wxnote{margin-top:8px}
+.rowv.xcard{border-radius:18px}
+.rowv.xcard .xnm{color:var(--ink);text-decoration:none}
+.rowv .xmeta{flex-wrap:wrap;white-space:normal;overflow:visible;row-gap:2px}
+.rowv .xmeta .msep{margin:0 3px}
+.rowv .grate{flex:none;font-weight:700;color:var(--sub);white-space:nowrap}
+.rowv .xmeta .hop{display:inline-flex;align-items:center;gap:3px;font-weight:700;white-space:nowrap}
+.rowv .xmeta .hop .hd{display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor}
+.rowv .xmeta .hop.on{color:#0E8A4A}
+html[data-theme="dark"] .rowv .xmeta .hop.on{color:#4FD58E}
+.rowv .xmeta .hop.off{color:var(--sub)}
+.rowv .xmeta .xdist{flex:none;font-weight:700;color:var(--sub);white-space:nowrap}
+.rowv .xaddr{font-size:calc(11.5px*var(--fs));color:var(--sub);font-weight:500;line-height:1.4;margin-top:1px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.rowv .xrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.rowv .xadd{min-height:44px;padding:0 14px;border-radius:22px;background:var(--acc);color:#fff;font-size:calc(12.5px*var(--fs));font-weight:800;white-space:nowrap}
+.rowv .xadd.on{background:var(--chipbg);color:var(--acc-ink)}
+.rowv .xadd:active{filter:brightness(.95)}
+
+/* ★ 저장 화면 — 내가 담은 새 장소 */
+.sitem .sa a.xgo{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 11px;border-radius:17px;background:var(--chipbg);border:0;
+  font-size:calc(11.5px*var(--fs));font-weight:700;color:var(--chipink);white-space:nowrap;text-decoration:none}
+</style>
 
 <script>(function(){try{var t=localStorage.getItem("naver_v2_theme")||"light";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");var f=parseFloat(localStorage.getItem("naver_v2_fs"));if(f>=0.85&&f<=1.45)document.documentElement.style.setProperty("--fs",String(f));}catch(e){}})();</script>
 </head>
@@ -2093,6 +2297,24 @@ a.sname{display:block;color:var(--ink);text-decoration:none}
   <div class="bs-head"><h3 id="bsTitle">분위기</h3><button class="bs-x" id="bsX" type="button" aria-label="닫기">✕</button></div>
   <div class="bs-body" id="bsBody"></div>
   <div class="bs-foot" id="bsFoot" hidden></div>
+</section>
+
+<div id="wizBack" class="wiz-back"></div>
+<section id="wiz" class="wiz" role="dialog" aria-modal="true" aria-label="오늘 어디 갈까?">
+  <div class="wiz-top">
+    <div class="wiz-head">
+      <h3 class="wiz-name" id="wizName">🪄 오늘 어디 갈까?</h3>
+      <span class="wiz-step" id="wizStep">1/4</span>
+      <button class="bs-x" id="wizX" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="wiz-sub">
+      <button class="wiz-prev" id="wizPrev" type="button">← 이전</button>
+      <h4 class="wiz-q" id="wizQ">누구랑 가세요?</h4>
+    </div>
+    <div class="wiz-prog" aria-hidden="true"><i id="wizProg"></i></div>
+  </div>
+  <div class="wiz-body" id="wizBody"></div>
+  <div class="wiz-foot" id="wizFoot" hidden></div>
 </section>
 
 <button id="top" aria-label="맨 위로">↑</button>
@@ -3208,7 +3430,7 @@ function dirHref(r) {
 /* =====================================================================
    v2.5 — 원탭 네이버 실시간 길찾기(차 아이콘) · 장소 이름 → 네이버 정보
    ===================================================================== */
-var CAR_SVG = '<svg class="carsvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>';
+var CAR_SVG = '<span class="caremo" aria-hidden="true">🚗</span>';
 var NAVER_APPNAME = "https://sjcindyshin-pixel.github.io/place-guides/naver/";
 /* 모바일(iPhone·iPad·Android)에서만 앱 스킴 직행 · 데스크톱은 웹 길찾기 새 창 */
 function isMobileNav() {
@@ -5253,7 +5475,7 @@ function renderSaved() {
       '<button type="button" class="fsbtn' + (UI2.theme === "light" ? " on" : "") + '" data-act="setTheme" data-th="light">☀ 라이트</button>' +
       '<button type="button" class="fsbtn' + (UI2.theme === "dark" ? " on" : "") + '" data-act="setTheme" data-th="dark">☾ 다크</button></div>' +
     "</div></section>";
-  h += '<div class="sfoot">네이버 내장소 v2.5 · <b>3,809곳</b> · 사진 <b>6,771장</b><br>저장은 이 아이폰 브라우저에만 남아요.</div>';
+  h += '<div class="sfoot">네이버 내장소 v2.6 · <b>3,809곳</b> · 사진 <b>6,771장</b><br>저장은 이 아이폰 브라우저에만 남아요.</div>';
   w.innerHTML = h;
   var cw = $("customWrap");
   if (cw) {
@@ -6757,6 +6979,935 @@ document.addEventListener("keydown", function (e) {
   if (sid) { e.preventDefault(); openNaverPlace(sid); }
 });
 
+
+/* =====================================================================
+   네이버 내장소 v2.6 — 🪄 오늘 어디 갈까? 4클릭 추천 마법사 · Google Places 연동
+   · 당근 방콕급 큰 카드(썸네일 104px) · 컬러 🚗 이모지 · 커피/베이커리/식사 ○? 3칸 ·
+     대표 메뉴 통합(중복 삭제) · 부모님 공유 카드 경영진 보고서형
+   · 원본 DATA 리터럴은 그대로 (런타임 MENU_OVERRIDES 만 적용 · md5 불변)
+   ===================================================================== */
+var SPLIT_API = "https://script.google.com/macros/s/AKfycbyIzXfCNbRnjVywgKqVNMEAFD7sGO5wjH-H3Jqku1XjGAhU2hQqAA0WqC-gMsn6T6Oa/exec";
+NEARBY_API = SPLIT_API;   /* v2.6: 서울 좌표 1회 실측 프로브 ok:true 확인 후 연결 */
+
+/* ---------- 메뉴 데이터 런타임 보강 (원본 DATA 블록 무변경) ---------- */
+var MENU_OVERRIDES = {
+  "1185485198": {   /* 로스터리카페 큐큐큐큐 — IMG_4018 실제 메뉴판 사진으로 확인된 3개만 추가 (지현 님 제공 2027-01-03) */
+    add: ["쟌슨빌 짜파게티 9,000원", "그린 올리브 마리네이드 6,000원", "트러플 후추 아이스크림 4,500원"],
+    meal: true,
+    note: "외부·배달음식 페어링 가능"
+  }
+};
+function applyMenuOverrides() {
+  for (var id in MENU_OVERRIDES) {
+    var r = BY_ID[id], ov = MENU_OVERRIDES[id];
+    if (!r || r._ov26) continue;
+    r._ov26 = ov;
+    var cur = String(r.m || "").trim();
+    var have = {};
+    cur.split(/\s*\/\s*/).forEach(function (x) { if (x.trim()) have[x.trim()] = 1; });
+    var add = (ov.add || []).filter(function (x) { return !have[x]; });
+    if (add.length) r.m = (cur ? cur + " / " : "") + add.join(" / ");
+    r._mitems = null; r._mo2 = null; r._mox = null;
+  }
+}
+applyMenuOverrides();
+
+/* ---------- 커피 · 베이커리 · 식사 판정 (정직 ○ / ? — 거짓 × 없음) ---------- */
+var MEAL_RX26 = /짜파게티|라면|우동|국수|파스타|스파게티|스파게|리조또|리소토|덮밥|볶음밥|비빔밥|카레(?!트)|커리(?!어)|타코|피자|버거|샌드위치|산도(?!르)|샐러드|수프|차우더|스튜|양파\s*스프|버섯\s*스프|토마토\s*스프|감자\s*스프|호박\s*스프|브런치|브렉퍼스트|브랙퍼스트|토스트|베네딕트|오믈렛|오므렛|스크램블|팬케이크|소시지|쟌슨빌|안주|감바스|올리브|치즈플래터|플래터|플레이트|스테이크|돈까스|쌀국수|분식|떡볶이|김밥|식사|에그인헬|에그인헤븐|그래놀라|오트밀|필라프|부리또|라자냐|뇨끼|노끼|크로크무슈|아보카도\s*토스트|오픈\s*토스트|모닝세트|sandwich|brunch|pasta|risotto|benedict|ciabatta|panini|burger|pizza/i;
+var BAKERY_RX26 = /빵|베이커리|베이크|제과|크루아상|크로와상|크로아상|크루와상|스콘|휘낭시에|소금빵|케이크|케익|타르트|파이(?!브|온|팅|썬|프|널|롯|러|어|크|드)|페이스트리|페스트리|페스츄리|도넛|도너츠|마카롱|브라우니|롤케익|롤케이크|바게트|사워도우|포카치아|베이글|와플|식빵|모닝빵|단팥빵|앙버터|브리오슈|브리오쉬|깜파뉴|쌀빵|구움과자|과자|크루통|티라미수(?!\s*라떼)|몽블랑|파블로바|밀푀유|갸또|크로플|쿠키|다쿠아즈|마들렌|카눌레|까눌레|브레드|파운드|시나몬롤|뺑오쇼콜라|쇼트케이크|퀸아망|디저트/;
+var COFFEE_RX26 = /커피|아메리카노|라떼|라테|에스프레소|카푸치노|아인슈페|콜드\s*브루|브루|더치커피|핸드드립|드립|카페모카|마키아또|마끼아또|비엔나|아포가토|플랫\s*화이트|롱블랙|쇼콜라|카페\s*오레|오레(?![가-힣])|모카|밀크티|홍차|녹차|말차|유자차|대추차|아이스티|보이차|우롱차|레몬차|자몽차|매실차|에이드|스무디|주스|쉐이크|음료|티(?![가-힣])/i;
+var DS_BAKERY_RX = /베이커리|제과|구움과자|크루아상|크로와상|스콘|소금빵|케이크|케익|타르트|마카롱|브라우니|도넛|와플|베이글|식빵|바게트|사워도우|쇼트케이크|크로플|휘낭시에|빵집|빵을|빵과|빵도|빵이|빵은|빵\s*종류|빵\s*메뉴/;
+function menuParts26(item) {
+  var s = String(item || "").trim().replace(/\s+/g, " ");
+  var m = /^(.*?)[\s(\[]*([\d,]+\s*원|가격\s*변동)\)?\]?\s*$/.exec(s);
+  if (m && m[1].trim()) return { name: m[1].trim().replace(/[\s(\[]+$/, ""), price: m[2].replace(/\s+/g, " ") };
+  return { name: s, price: "" };
+}
+function menuItemsOf(r) {
+  if (r._mitems) return r._mitems;
+  var raw = [], seen = {};
+  function push(x) {
+    x = String(x || "").trim();
+    if (!x) return;
+    var k = x.replace(/\s+/g, "");
+    if (seen[k]) return;
+    seen[k] = 1; raw.push(x);
+  }
+  (r.pm || []).forEach(push);
+  String(r.m || "").split(/\s*\/\s*/).forEach(push);
+  var out = [];
+  for (var i = 0; i < raw.length; i++) {
+    var it = raw[i];
+    if (it.length < 2) continue;
+    if (/^(메뉴|기타|그 외|위\s*메뉴|세부\s*메뉴|전\s*메뉴)$/.test(it)) continue;
+    var cat = MEAL_RX26.test(it) ? "meal" : (BAKERY_RX26.test(it) ? "bakery" : (COFFEE_RX26.test(it) ? "coffee" : "other"));
+    var p = menuParts26(it);
+    out.push({ raw: it, name: p.name, price: p.price, cat: cat });
+  }
+  r._mitems = out;
+  return out;
+}
+function menuStatus(r) {
+  if (r._mo2) return r._mo2;
+  var items = menuItemsOf(r);
+  var hasC = false, hasB = false, hasM = false;
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].cat === "coffee") hasC = true;
+    else if (items[i].cat === "bakery") hasB = true;
+    else if (items[i].cat === "meal") hasM = true;
+  }
+  var ov = r._ov26;
+  var txt = [r.nm || "", r.m || "", r.ds || "", (r.mo || []).join(" "), (r.pm || []).join(" ")].join(" \n ");
+  var dsC = OX_COFFEE.test(txt) || /로스팅|원두|핸드드립|콜드브루|드립커피|에스프레소/.test(txt);
+  var dsB = DS_BAKERY_RX.test(txt);
+  var dsM = MEAL_RX26.test(txt) || /식사\s*(?:메뉴|가능|겸)/.test(txt);
+  var cg = r.cg, ct = String(r.ct || "");
+  var cgC = (cg === "D" || cg === "D2" || cg === "D3") && ct !== "차";
+  var cgB = (cg === "D2" || cg === "K");
+  var cgM = (cg === "D3" || cg === "A" || cg === "B" || cg === "C");
+  var coffee = !!(hasC || dsC || cgC);
+  var bakery = !!(hasB || dsB || cgB);
+  var meal = !!(hasM || dsM || cgM || (ov && ov.meal));
+  r._mo2 = { coffee: coffee ? "y" : "?", bakery: bakery ? "y" : "?", meal: meal ? "y" : "?" };
+  return r._mo2;
+}
+function menuGrouped(r) {
+  var items = menuItemsOf(r), g = { meal: [], coffee: [], bakery: [], other: [] };
+  for (var i = 0; i < items.length; i++) g[items[i].cat].push(items[i]);
+  /* 가격 있는 메뉴 먼저, '가격 변동'은 뒤로 */
+  ["meal", "coffee", "bakery", "other"].forEach(function (k) {
+    g[k].sort(function (a, b) { return (/변동/.test(a.price) ? 1 : 0) - (/변동/.test(b.price) ? 1 : 0); });
+  });
+  var order = [];
+  if (g.meal.length) order.push("meal");
+  if (g.coffee.length) order.push("coffee");
+  if (g.bakery.length) order.push("bakery");
+  if (g.other.length) order.push("other");
+  return { g: g, order: order, total: items.length };
+}
+
+/* ---------- 3칸 가능 여부 스트립 (상세 = 커피 ○ · 베이커리 ? · 식사 ○ / 공유 = ☕ 커피 가능 ○) ---------- */
+function oxStripHTML(r, mode) {
+  var st = menuStatus(r), share = mode === "share";
+  var cells = share
+    ? [["coffee", "☕", "커피"], ["bakery", "🥐", '빵·<wbr>디저트'], ["meal", "🍽️", "식사"]]
+    : [["coffee", "", "커피"], ["bakery", "", "베이커리"], ["meal", "", "식사"]];
+  var h = '<div class="oxstrip ' + mode + '" role="group" aria-label="커피·베이커리·식사 가능 여부">';
+  for (var i = 0; i < cells.length; i++) {
+    var key = cells[i][0], em = cells[i][1], lab = cells[i][2], on = st[key] === "y";
+    h += '<div class="oxc ' + (on ? "y" : "n") + '" data-ox="' + key + '" data-v="' + (on ? "y" : "n") + '" aria-label="' +
+      (key === "coffee" ? "커피" : key === "bakery" ? "베이커리" : "식사") + " " + (on ? "가능" : "미확인") + '">' +
+      '<span class="oxn">' + (em ? '<i aria-hidden="true">' + em + "</i>" : "") + "<b>" + lab + "</b></span>" +
+      '<span class="oxv">' + (share ? '<b class="oxw">' + (on ? "가능" : "미확인") + "</b>" : "") +
+      '<i class="oxs" aria-hidden="true">' + (on ? "○" : "?") + "</i></span></div>";
+  }
+  return h + "</div>";
+}
+
+/* ---------- 영업 상태 (오늘 요일 · KST 기준) ---------- */
+var WD_KO26 = ["일", "월", "화", "수", "목", "금", "토"];
+function kstNowParts26() {
+  var d = new Date(Date.now() + (9 * 60 + new Date().getTimezoneOffset()) * 60000);
+  return { dow: d.getDay(), mins: d.getHours() * 60 + d.getMinutes() };
+}
+function todayHoursInfo(r) {
+  if (r._th26 !== undefined) return r._th26;
+  var h = String(r.h || "").trim();
+  if (!h) return (r._th26 = null);
+  var now = kstNowParts26(), wd = WD_KO26[now.dow];
+  var segs = h.split("·"), range = null, brk = null, sawWeekday = false;
+  for (var i = 0; i < segs.length; i++) {
+    var s = segs[i].trim();
+    if (!s) continue;
+    var tm = /(\d{1,2}):(\d{2})\s*[~\-–]\s*(\d{1,2}):(\d{2})/.exec(s);
+    if (!tm) continue;
+    var head = s.slice(0, tm.index);
+    if (/브레이크|라스트/.test(head)) continue;
+    var bm = /브레이크\s*(\d{1,2}):(\d{2})\s*[~\-–]\s*(\d{1,2}):(\d{2})/.exec(s);
+    var hasDaily = /매일|연중무휴|모든\s*요일/.test(head);
+    var hasWd = false;
+    for (var k = 0; k < WD_KO26.length; k++) if (head.indexOf(WD_KO26[k]) >= 0) hasWd = true;
+    if (hasWd) sawWeekday = true;
+    var applies = hasDaily || !hasWd || head.indexOf(wd) >= 0;
+    if (applies && !range) {
+      range = [+tm[1] * 60 + +tm[2], +tm[3] * 60 + +tm[4], tm[1] + ":" + tm[2] + "~" + tm[3] + ":" + tm[4]];
+      if (bm) brk = [+bm[1] * 60 + +bm[2], +bm[3] * 60 + +bm[4], bm[1] + ":" + bm[2] + "~" + bm[3] + ":" + bm[4]];
+    }
+  }
+  if (!range) {
+    if (sawWeekday) return (r._th26 = { state: "off", text: "" });
+    return (r._th26 = null);
+  }
+  var st = range[0], en = range[1], m = now.mins, open;
+  if (en === 0) en = 1440;
+  if (en <= st) open = (m >= st || m < en);
+  else open = (m >= st && m < en);
+  var state = open ? "open" : "closed";
+  if (open && brk && m >= brk[0] && m < brk[1]) { state = "break"; return (r._th26 = { state: state, text: brk[2] }); }
+  return (r._th26 = { state: state, text: range[2] });
+}
+
+/* =====================================================================
+   메인 카드 — 당근 방콕 v12.60 큰 카드 (썸네일 104px · 3~4줄 · 컬러 🚗)
+   ===================================================================== */
+function v26Thumb(r) {
+  var n = r.np | 0, dots = "";
+  if (n > 1) {
+    var k = Math.min(n, 5);
+    dots = '<div class="dots" aria-hidden="true">';
+    for (var i = 0; i < k; i++) dots += "<i" + (i === 0 ? ' class="on"' : "") + "></i>";
+    dots += "</div>";
+  }
+  return '<div class="thumb">' + thumbHTML(r) + dots + "</div>";
+}
+function v26DistMetaHTML(r) {
+  var ps = [], ar = areaLabelOf(r);
+  if (ar) ps.push('<span class="rar">' + esc(ar) + "</span>");
+  if (r.de === false && r.dr != null) ps.push('<span class="rdist tmap">집 ' + r.dr + "분</span>");
+  else ps.push('<span class="rdist">' + fmtDist(originDistKm(r)) + "</span>");
+  return joinMeta(ps);
+}
+function v26Line3HTML(r) {
+  var ps = [];
+  if (r.pr) ps.push('<span class="wpr">' + esc(r.pr) + "</span>");
+  else {
+    var items = menuItemsOf(r);
+    if (items.length) ps.push('<span class="wpr wmenu">' + esc(items[0].name) + (items[0].price ? " " + esc(items[0].price) : "") + "</span>");
+  }
+  var th = todayHoursInfo(r);
+  if (th) {
+    var cls = th.state === "open" ? "on" : "off";
+    var lbl = th.state === "open" ? "영업중" : th.state === "break" ? "브레이크" : th.state === "off" ? "오늘 휴무" : "영업종료";
+    ps.push('<span class="hop ' + cls + '"><i class="hd" aria-hidden="true"></i>' + lbl + (th.text ? " " + th.text : "") + "</span>");
+  }
+  if (!ps.length) return "";
+  return '<div class="rline3">' + ps.join("") + "</div>";
+}
+function v26Line4HTML(r) {
+  var ps = [];
+  if (r.sc != null && r.sc !== "") ps.push('<span class="rate"><span class="st">★</span> ' + esc(String(r.sc)) + (r.rv ? ' <span class="rc">(' + (+r.rv).toLocaleString() + ")</span>" : "") + "</span>");
+  else if (r.rv) ps.push('<span class="rate">리뷰 ' + (+r.rv).toLocaleString() + "</span>");
+  if (petVerified(r)) ps.push('<span class="vindbadge">실내 확인</span>');
+  if (r.miss) ps.push('<span class="bmiss">삭제됨</span>');
+  if (!ps.length) return "";
+  return '<div class="rline4">' + ps.join("") + "</div>";
+}
+function v26CardInner(r) {
+  var mm = memos[r.i] && memos[r.i].trim() ? memos[r.i].trim() : "";
+  var fav = favs.has(r.i), hn = hearts.has(r.i);
+  return v26Thumb(r) +
+    '<div class="rbody">' +
+      '<div class="rhead"><h3 class="nm" role="link" tabindex="0" aria-label="' + esc(r.nm) + ' 네이버 정보">' + esc(r.nm) + "</h3>" +
+        (fav ? '<span class="tstar" title="1순위">★</span>' : "") + (hn ? '<span class="theart" title="2순위">♥</span>' : "") + "</div>" +
+      '<div class="rmeta">' + v26DistMetaHTML(r) + "</div>" +
+      v26Line3HTML(r) + v26Line4HTML(r) +
+      (mm ? '<div class="rmemo">📝 ' + esc(mm) + "</div>" : "") +
+    "</div>" +
+    '<div class="racts">' +
+      '<button class="ract nv" type="button" data-rowact="naver" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 네이버 정보"><span>N</span></button>' +
+      '<button class="ract nav" type="button" data-rowact="traffic" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 네이버 길찾기">' + CAR_SVG + "</button>" +
+    "</div>";
+}
+v2RowHTML = function (r) {
+  return '<div class="sw" data-sid="' + r.i + '">' +
+    '<div class="sw-tray">' +
+      '<button class="sw-act4 map" type="button" data-swact="naver" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 네이버 정보"><i class="g">N</i><span>정보</span></button>' +
+      '<button class="sw-act4 tr" type="button" data-swact="traffic" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 네이버 길찾기">' + CAR_SVG + '<span>길찾기</span></button>' +
+      '<button class="sw-act4 add" type="button" data-swact="course" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 코스에 추가"><i class="g">+</i><span>코스</span></button>' +
+      '<button class="sw-act4 del" type="button" data-swact="hide" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 숨김"><i class="g">✕</i><span>숨김</span></button>' +
+    "</div>" +
+    '<article class="rowv" data-open="' + r.i + '" data-nm="' + esc(r.nm) + '" aria-label="' + esc(r.nm) + ' 자세히 보기">' +
+      v26CardInner(r) +
+    "</article></div>";
+};
+
+/* =====================================================================
+   상세 시트 — 큰 3칸(커피 · 베이커리 · 식사) + 대표 메뉴 1번만 (중복 주메뉴·가격대 행 삭제)
+   ===================================================================== */
+detailBadgesHTML = function (r) {
+  var h = "", ar = displayArea(r);
+  if (ar) h += '<span class="b ar">' + esc(ar) + "</span>";
+  var vl = vibeList(r);
+  for (var i = 0; i < vl.length; i++) {
+    var vv = VIBE_BY[vl[i]];
+    if (vv) h += '<span class="b vbchip">' + vv.e + " " + esc(vv.t) + "</span>";
+  }
+  if (r.miss) h += '<span class="b miss">플레이스 삭제</span>';
+  return h;
+};
+var OM_LAB = { meal: "🍽 식사", coffee: "☕ 커피·음료", bakery: "🥐 빵·디저트", other: "기타" };
+function detailMenuHTML(r) {
+  var mg = menuGrouped(r), ov = r._ov26;
+  var h = '<section class="omenu" aria-label="대표 메뉴"><div class="omenu-h"><h3>대표 메뉴</h3>' +
+    (r.pr ? '<span class="orange">가격대 ' + esc(r.pr) + "</span>" : "") + "</div>";
+  if (!mg.total) {
+    h += '<ul class="omenu-list"><li class="omnone">저장된 메뉴가 없어요 · 방문 전 확인</li></ul>';
+  } else {
+    h += '<ul class="omenu-list">';
+    var left = 10, totalShown = 0;
+    for (var oi = 0; oi < mg.order.length; oi++) {
+      var k = mg.order[oi], arr = mg.g[k];
+      if (left <= 0) break;
+      h += '<li class="omlab">' + OM_LAB[k] + "</li>";
+      for (var i = 0; i < arr.length && left > 0; i++) {
+        var it = arr[i];
+        h += '<li class="' + (k === "meal" ? "meal" : "") + '"><span class="om-n">' + esc(it.name) + "</span>" +
+          (it.price ? '<span class="om-p' + (/변동/.test(it.price) ? " var" : "") + '">' + esc(it.price) + "</span>" : "") + "</li>";
+        left--; totalShown++;
+      }
+    }
+    if (mg.total > totalShown) h += '<li class="ommore">외 ' + (mg.total - totalShown) + "개 메뉴 더 있어요</li>";
+    h += "</ul>";
+  }
+  if (ov && ov.note) h += '<div class="omenu-note">' + esc(ov.note) + "</div>";
+  return h + "</section>";
+}
+renderDetail = function (sid, keepScroll) {
+  var r = BY_ID[sid];
+  if (!r) { closeSheet(); return; }
+  SHEET.kind = "detail"; SHEET.sid = sid;
+  var inCourse = COURSE.indexOf(sid) >= 0;
+  var fav = favs.has(sid), hn = hearts.has(sid);
+  var ph = extractPhone(r);
+  var fold = function (s, n) { return (s || "").length > n; };
+  var meta = [];
+  if (r.ct) meta.push(esc(r.ct));
+  if (r.rv) meta.push("리뷰 " + r.rv.toLocaleString());
+  if (r.sc) meta.push("★ " + r.sc);
+  var rows = [];
+  rows.push(detailRowHTML("주소", r.a));
+  if (r.h) rows.push(detailRowHTML("영업", r.h, { fold: fold(r.h, 46) }));
+  var pm = petMeta(r), ptags = [], pinfo = petInfo(r);
+  if (pinfo.mom) {
+    ptags.push(pinfo.verified ? "실내 동반 확인됨" : "동반(실내 미확인)");
+    if (pm.yard) ptags.push("운동장");
+  } else if (pinfo.outdoor) {
+    ptags.push("실외만 동반 (실내 불가)");
+  }
+  if (pm.park) ptags.push("주차");
+  if (ptags.length) rows.push(detailRowHTML("반려동물", ptags.join(" · ")));
+  if (r.cv && r.cv.length) {
+    var cv2 = r.cv.filter(function (x) { return !/반려동물|주차|발렛/.test(x); });
+    if (cv2.length) rows.push(detailRowHTML("편의", cv2.join(" · "), { fold: fold(cv2.join(" · "), 40) }));
+  }
+  if (r.mm && r.mm.length) rows.push(detailRowHTML("메모", r.mm.join(" / ")));
+  if (r.ds) rows.push(detailRowHTML("소개", r.ds, { fold: true, cls: "ds" }));
+  var folderTxt = [].concat((r.f || []).map(function (x) { return "📁 " + x; }), (r.lf || []).map(function (x) { return "📚 " + x; })).join(" / ");
+  if (folderTxt) rows.push(detailRowHTML("폴더", folderTxt, { fold: true }));
+  var badgeH = detailBadgesHTML(r);
+  var naverHref = naverPlaceURL(r);
+  var html = detailGalHTML(r) +
+    '<div class="dhead">' +
+      '<h2 class="dname" role="link" tabindex="0" data-act="openplace" data-sid="' + sid + '" aria-label="' + esc(r.nm) + ' 네이버 정보"><span class="no">' + String(r.n).padStart(3, "0") + "</span>" + esc(r.nm) + '<span class="dnamex" aria-hidden="true">↗</span></h2>' +
+      '<div class="dmeta">' + meta.join(" · ") + "</div>" +
+      '<div class="dbadges">' + badgeH + "</div>" +
+    "</div>" +
+    oxStripHTML(r, "detail") +
+    detailMenuHTML(r) +
+    '<div class="dfour">' +
+      '<button class="dact course' + (inCourse ? " on" : "") + '" type="button" data-act="addcourse" data-sid="' + sid + '" aria-pressed="' + inCourse + '"><span class="cir">' + (inCourse ? "✓" : "+") + '</span><span>' + (inCourse ? "코스에 담김" : "+ 코스") + "</span></button>" +
+      '<button class="dact" type="button" data-act="shareDet" data-sid="' + sid + '"><span class="cir">↗</span><span>공유</span></button>' +
+      (ph
+        ? '<a class="dact" href="tel:' + ph + '" style="text-decoration:none"><span class="cir">📞</span><span>전화</span></a>'
+        : '<a class="dact" href="' + esc(naverHref) + '" target="_blank" rel="noopener" style="text-decoration:none"><span class="cir">📋</span><span>정보</span></a>') +
+      '<div class="dpair"><button class="cir fav' + (fav ? " on" : "") + '" type="button" data-act="favToggle" data-sid="' + sid + '" aria-pressed="' + fav + '" aria-label="⭐ 1순위" style="font-size:22px">' + (fav ? "★" : "☆") + '</button>' +
+        '<button class="cir heart' + (hn ? " on" : "") + '" type="button" data-act="heartToggle" data-sid="' + sid + '" aria-pressed="' + hn + '" aria-label="❤️ 2순위" style="font-size:20px">' + (hn ? "♥" : "♡") + "</button></div>" +
+    "</div>" +
+    '<div class="drows">' + rows.join("") + "</div>" +
+    '<button class="dfull traf" type="button" data-act="openTraffic" data-sid="' + sid + '">' + naviBtnLabel(r) + "</button>" +
+    '<button class="dfull share" type="button" data-act="shareOpen" data-sid="' + sid + '">부모님 공유 카드</button>' +
+    '<a class="dfull naver" href="' + esc(naverHref) + '" target="_blank" rel="noopener"><span class="nlogo">N</span> 네이버 정보 ↗</a>' +
+    '<div class="detail-memo">' + memoHTML(r) + "</div>";
+  var prevScroll = keepScroll ? sheetBody.scrollTop : 0;
+  SHEET.kind = "detail"; SHEET.sid = sid;
+  sheetBody.innerHTML = html;
+  sheetBody.scrollTop = prevScroll;
+  openSheetUI();
+  var ta = sheetBody.querySelector(".memota");
+  if (ta) fitMemo(ta);
+};
+
+/* =====================================================================
+   부모님 공유 카드 (#card= / #trip=) — 경영진 보고서형 (특징 삭제 · 메뉴 구성 1블록 · 중복 0)
+   ===================================================================== */
+function shareHoursRow(r) {
+  var th = todayHoursInfo(r);
+  if (th) {
+    if (th.state === "off") return "오늘 휴무";
+    var lbl = th.state === "open" ? "영업중" : th.state === "break" ? "브레이크" : "영업종료";
+    return lbl + (th.text ? " " + th.text : "");
+  }
+  return r.h ? String(r.h).trim() : "";
+}
+function shareMenuBlockHTML(r) {
+  var mg = menuGrouped(r), ov = r._ov26;
+  var h = '<div class="smenu" aria-label="메뉴 구성">';
+  if (!mg.total) {
+    h += '<div class="sml none"><span class="smk">메뉴</span><span class="smv">저장된 메뉴 정보 없음 · 방문 전 확인</span></div>';
+  } else {
+    var defs = [["coffee", "☕ 커피"], ["bakery", "🥐 빵·디저트"], ["meal", "🍽️ 식사"], ["other", "기타"]];
+    for (var di = 0; di < defs.length; di++) {
+      var k = defs[di][0], lab = defs[di][1], arr = mg.g[k];
+      if (k === "other" && !arr.length) continue;
+      var none = !arr.length, txt;
+      if (none) txt = "저장 메뉴 없음 · 방문 전 확인";
+      else {
+        var show = [];
+        for (var i = 0; i < Math.min(arr.length, 3); i++) show.push(arr[i].name + (arr[i].price ? " " + arr[i].price : ""));
+        txt = show.join(", ") + (arr.length > 3 ? " 외 " + (arr.length - 3) + "개" : "");
+      }
+      h += '<div class="sml' + (none ? " none" : "") + '" data-mk="' + k + '"><span class="smk">' + lab + '</span><span class="smv">' + esc(txt) + "</span></div>";
+    }
+  }
+  h += "</div>";
+  if (ov && ov.note) h += '<div class="omenu-note">' + esc(ov.note) + "</div>";
+  h += '<div class="smnote">저장 메뉴 기준 · 방문 전 확인</div>';
+  return h;
+}
+shareCardHTML = function (r) {
+  var place = areaLabelOf(r) || "";
+  var facts = [];
+  facts.push(["🐶", "구름이", sharePetRow(r)]);
+  var pk = shareParkRow(r); if (pk === "확인 필요") pk = "미확인";
+  facts.push(["🅿️", "주차", pk]);
+  var hr = shareHoursRow(r);
+  if (hr) facts.push(["🕒", "영업", hr]);
+  return '<article class="scard" data-sid="' + r.i + '">' + sharePhotosHTML(r) +
+    '<a class="sname" href="' + esc(naverPlaceURL(r)) + '" target="_blank" rel="noopener" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 네이버 정보">' + esc(r.nm) + "</a>" +
+    '<div class="splace">' + esc((place ? place + " · " : "") + shareDistPhrase(r)) + "</div>" +
+    oxStripHTML(r, "share") +
+    shareMenuBlockHTML(r) +
+    '<ul class="sfacts">' + facts.map(function (f) {
+      return '<li><span class="sic" aria-hidden="true">' + f[0] + '</span><span class="sk">' + f[1] + '</span><span class="sv">' + esc(f[2]) + "</span></li>";
+    }).join("") + "</ul>" +
+    '<div class="sact">' +
+      '<a class="sbtn pri" href="' + esc(naverPlaceURL(r)) + '" target="_blank" rel="noopener">네이버에서 크게 보기</a>' +
+      '<a class="sbtn dark" href="' + esc(naverCarWebURL(r)) + '" target="_blank" rel="noopener" data-navr="' + r.i + '" aria-label="' + esc(r.nm) + ' 네이버 길찾기">' + CAR_SVG + "<span>길찾기</span></a>" +
+    "</div></article>";
+};
+shareOneLine = function (r) {
+  var st = menuStatus(r);
+  var ox = "커피 " + (st.coffee === "y" ? "○" : "미확인") + " · 빵 " + (st.bakery === "y" ? "○" : "미확인") + " · 식사 " + (st.meal === "y" ? "○" : "미확인");
+  return r.nm + "(" + r.cs + ", [" + ox + "], " + sharePetPhrase(r) + ", " + shareDistPhrase(r) + ")";
+};
+
+/* =====================================================================
+   ★ 저장 화면 — 내가 담은 새 장소 (localStorage naver_ext_saved_v1 · 기존 키 무변경)
+   ===================================================================== */
+var EXT_KEY = "naver_ext_saved_v1";
+var extSaved = (function () {
+  try {
+    var a = JSON.parse(localStorage.getItem(EXT_KEY) || "[]");
+    return Array.isArray(a) ? a.filter(function (x) { return x && x.place_id && x.name; }) : [];
+  } catch (e) { return []; }
+})();
+function saveExtSaved() { try { localStorage.setItem(EXT_KEY, JSON.stringify(extSaved)); } catch (e) {} }
+function extSavedHas(id) { for (var i = 0; i < extSaved.length; i++) if (extSaved[i].place_id === id) return true; return false; }
+function extSavedGet(id) { for (var i = 0; i < extSaved.length; i++) if (extSaved[i].place_id === id) return extSaved[i]; return null; }
+function extSavedRemove(id) { extSaved = extSaved.filter(function (x) { return x.place_id !== id; }); saveExtSaved(); }
+function extNaverSearchURL(name, addr) { return "https://map.naver.com/p/search/" + encodeURIComponent(String(name || "") + (addr ? " " + addr : "")); }
+function extSavedRowHTML(x) {
+  var ph = (WIZ && WIZ.photoCache && WIZ.photoCache[x.photo_name]) ? '<img src="' + esc(WIZ.photoCache[x.photo_name]) + '" alt="">' : "📍";
+  var meta = [];
+  if (x.rating) meta.push("구글 ★ " + Number(x.rating).toFixed(1) + (x.rating_count ? " (" + (+x.rating_count).toLocaleString() + ")" : ""));
+  if (x.dist_km != null && isFinite(x.dist_km)) meta.push(fmtDist(x.dist_km));
+  if (x.address) meta.push(x.address);
+  return '<div class="sitem xitem" data-xid="' + esc(x.place_id) + '">' +
+    '<span class="th">' + ph + "</span>" +
+    '<button type="button" class="sb" data-xopen="' + esc(x.place_id) + '"><span class="sn" role="link">' + esc(x.name) + '</span><span class="sm">' + esc(meta.join(" · ")) + "</span></button>" +
+    '<span class="sa"><a class="xgo" href="' + esc(extNaverSearchURL(x.name, x.address)) + '" target="_blank" rel="noopener" aria-label="' + esc(x.name) + ' 네이버 지도 검색">지도</a>' +
+    '<button type="button" data-xdel="' + esc(x.place_id) + '">해제</button></span></div>';
+}
+function extSavedSectionHTML() {
+  if (!extSaved.length) return "";
+  var h = '<section class="ssec" id="extSavedSec"><div class="ssec-h">🆕 내가 담은 새 장소 <span class="c">' + extSaved.length + "곳</span></div>" +
+    '<p class="snote">Google에서 찾은 외부 장소예요. 애견 동반·실내 여부는 방문 전 네이버에서 꼭 확인해 주세요.</p>';
+  h += extSaved.map(extSavedRowHTML).join("");
+  return h + "</section>";
+}
+var _renderSavedV25 = renderSaved;
+renderSaved = function () {
+  _renderSavedV25();
+  var w = $("savedWrap");
+  if (!w) return;
+  var sec = extSavedSectionHTML();
+  if (sec) w.insertAdjacentHTML("beforeend", sec);
+};
+
+/* =====================================================================
+   🪄 오늘 어디 갈까? — 4클릭 추천 마법사 + Google Places 외부 새 장소
+   ===================================================================== */
+var WIZ_DIST_LIM = { m15: 15, m20: 20, m30: 30, m45: 45, h1: 60, any: 1e9 };
+var WIZ = {
+  open: false, step: 1, who: "", dist: "", vibes: new Set(), food: "",
+  page: 0, ordered: [], candN: 0, critKey: "", dirty: true,
+  ext: { on: false, loading: false, key: "", list: [], err: "", rawN: 0 },
+  extCache: {}, photoCache: {}, photoErr: {}, photoBusy: {}
+};
+function wizOrigin() {
+  if (state.geo) return { lat: +state.geo.lat, lng: +state.geo.lon };
+  return { lat: OM.lat, lng: OM.lng };
+}
+function wizRadiusM() {
+  return WIZ.dist === "m15" ? 1500 : WIZ.dist === "m20" ? 2000 : WIZ.dist === "m30" ? 3000 : WIZ.dist === "m45" ? 4000 : WIZ.dist === "h1" ? 5000 : 3000;
+}
+function wizApiCat() {
+  return WIZ.food === "meal" ? "food" : (WIZ.food === "cafe" || WIZ.food === "bakery" || WIZ.food === "brunch") ? "cafe" : "all";
+}
+function wizExtKey() {
+  var o = wizOrigin();
+  return [o.lat.toFixed(4), o.lng.toFixed(4), wizRadiusM(), wizApiCat()].join("|");
+}
+function wizWhoOk(r) { return WIZ.who === "pet" ? isMomPet(r) : WIZ.who === "indoor" ? petVerified(r) : true; }
+function wizDistOk(r, k) {
+  var kk = k || WIZ.dist;
+  if (!kk || kk === "any") return true;
+  if (r.dr == null) return false;
+  return r.dr <= WIZ_DIST_LIM[kk];
+}
+function wizFoodOk(r, k) {
+  var kk = k || WIZ.food;
+  if (!kk || kk === "any") return true;
+  var cg = r.cg;
+  if (kk === "cafe") return cg === "D";
+  if (kk === "bakery") return cg === "D2";
+  if (kk === "brunch") return cg === "D3";
+  if (kk === "meal") return cg !== "D" && cg !== "D2" && cg !== "D3";
+  return true;
+}
+function wizVibeOk(r) {
+  if (!WIZ.vibes.size) return true;
+  for (var k of WIZ.vibes) if (!vibeHas(r, k)) return false;
+  return true;
+}
+function wizMatch(r, skip) {
+  if (hidden.has(r.i)) return false;
+  if (r._fr) return false;
+  if (skip !== "who" && !wizWhoOk(r)) return false;
+  if (skip !== "dist" && !wizDistOk(r)) return false;
+  if (skip !== "vibe" && !wizVibeOk(r)) return false;
+  if (skip !== "food" && !wizFoodOk(r)) return false;
+  return true;
+}
+function wizCount(skip, extra) {
+  var n = 0;
+  for (var i = 0; i < DATA.length; i++) { var r = DATA[i]; if (wizMatch(r, skip) && (!extra || extra(r))) n++; }
+  return n;
+}
+function wizCritKey() { return [WIZ.who, WIZ.dist, WIZ.food, [...WIZ.vibes].sort().join(",")].join("|"); }
+function wizScore(r) {
+  var sc = (typeof r.sc === "number") ? r.sc : 4.3;
+  var rv = r.rv || 0;
+  var s = sc * Math.log10(1 + rv) - (r.dr != null ? r.dr : 45) * 0.045;
+  if (petVerified(r)) s += 1.2;
+  if (r.miss) s -= 100;
+  if (!(r.np > 0)) s -= 0.5;
+  return s;
+}
+function wizBuildResults() {
+  WIZ.critKey = wizCritKey(); WIZ.dirty = false;
+  var arr = [];
+  for (var i = 0; i < DATA.length; i++) { var r = DATA[i]; if (wizMatch(r, null)) arr.push(r); }
+  WIZ.candN = arr.length;
+  arr.sort(function (a, b) { return wizScore(b) - wizScore(a) || a.n - b.n; });
+  var top = arr.slice(0, 5);
+  var rest = arr.slice(5, Math.min(arr.length, 40));
+  for (var j = rest.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = rest[j]; rest[j] = rest[k]; rest[k] = t; }
+  WIZ.ordered = top.concat(rest);
+  WIZ.page = 0;
+}
+
+/* ---------- 외부 장소 (Google Places · 클릭 시에만 호출 · 하루 쿼터 보호) ---------- */
+function wizNormName(s) { return String(s || "").toLowerCase().replace(/[\s·.,()\[\]{}'"~!?&+\-]/g, ""); }
+var _wizDataNames = null;
+function wizDataNameSet() {
+  if (!_wizDataNames) { _wizDataNames = {}; for (var i = 0; i < DATA.length; i++) _wizDataNames[wizNormName(DATA[i].nm)] = 1; }
+  return _wizDataNames;
+}
+var WIZ_EXT_BLOCK = { apartment_complex: 1, condominium_complex: 1, housing_complex: 1, real_estate_agency: 1, school: 1, university: 1, hospital: 1, pharmacy: 1, bank: 1, post_office: 1, parking: 1, bus_station: 1 };
+function wizNormExt(p, origin) {
+  var lat = +p.lat, lng = +p.lng;
+  return {
+    place_id: String(p.place_id || p.id || ""),
+    name: String(p.name || "").trim(),
+    address: String(p.address || ""),
+    lat: lat, lng: lng,
+    rating: (typeof p.rating === "number") ? p.rating : null,
+    rating_count: +p.rating_count || 0,
+    open_now: (p.open_now === true || p.open_now === false) ? p.open_now : null,
+    hours: String(p.hours || ""),
+    primary_type: String(p.primary_type || ""),
+    photo_name: String(p.photo_name || ""),
+    dist_km: (isFinite(lat) && isFinite(lng)) ? havKm(origin.lat, origin.lng, lat, lng) : null
+  };
+}
+function wizFilterExt(places, origin) {
+  var names = wizDataNameSet(), out = [], seen = {};
+  for (var i = 0; i < places.length; i++) {
+    var x = wizNormExt(places[i], origin);
+    if (!x.place_id || !x.name || !isFinite(x.lat) || !isFinite(x.lng)) continue;
+    if (WIZ_EXT_BLOCK[x.primary_type]) continue;
+    var nn = wizNormName(x.name);
+    if (!nn || names[nn] || seen[nn]) continue;
+    var dup = false;
+    for (var j = 0; j < DATA.length; j++) {
+      var r = DATA[j];
+      if (havKm(x.lat, x.lng, +r.py, +r.px) < 0.06) { dup = true; break; }
+    }
+    if (dup) continue;
+    seen[nn] = 1; out.push(x);
+  }
+  out.sort(function (a, b) { return (a.dist_km == null ? 9e9 : a.dist_km) - (b.dist_km == null ? 9e9 : b.dist_km); });
+  return { list: out, rawN: places.length };
+}
+function wizExtById(id) { for (var i = 0; i < WIZ.ext.list.length; i++) if (WIZ.ext.list[i].place_id === id) return WIZ.ext.list[i]; return null; }
+function extCardHTML(x) {
+  var photo = WIZ.photoCache[x.photo_name];
+  var thumb = photo ? '<img src="' + esc(photo) + '" alt="" loading="lazy">' : '<div class="ph"><span>📍</span></div>';
+  var meta = [];
+  if (x.rating != null) meta.push('<span class="grate">구글 <span class="st">★</span> ' + Number(x.rating).toFixed(1) + (x.rating_count ? ' <span class="rc">(' + (+x.rating_count).toLocaleString() + ")</span>" : "") + "</span>");
+  if (x.open_now === true) meta.push('<span class="hop on"><i class="hd" aria-hidden="true"></i>영업중</span>');
+  else if (x.open_now === false) meta.push('<span class="hop off"><i class="hd" aria-hidden="true"></i>영업종료</span>');
+  if (x.dist_km != null) meta.push('<span class="xdist">' + fmtDist(x.dist_km) + "</span>");
+  var saved = extSavedHas(x.place_id);
+  return '<article class="rowv xcard" data-xid="' + esc(x.place_id) + '" data-nm="' + esc(x.name) + '" aria-label="' + esc(x.name) + '">' +
+    '<div class="thumb xthumb">' + thumb + "</div>" +
+    '<div class="rbody">' +
+      '<a class="nm xnm" href="' + esc(extNaverSearchURL(x.name, x.address)) + '" target="_blank" rel="noopener">' + esc(x.name) + "</a>" +
+      '<div class="rmeta xmeta">' + meta.join('<span class="msep">·</span>') + "</div>" +
+      (x.address ? '<div class="xaddr">' + esc(x.address) + "</div>" : "") +
+      '<div class="xrow"><button class="xadd' + (saved ? " on" : "") + '" type="button" data-wact="extAdd" data-xid="' + esc(x.place_id) + '"' + (saved ? " disabled" : "") + ">" + (saved ? "✓ 담음" : "+ 내 목록에 담기") + "</button></div>" +
+    "</div>" +
+    '<div class="racts">' +
+      '<button class="ract xph" type="button" data-wact="extPhoto" data-xid="' + esc(x.place_id) + '" aria-label="' + esc(x.name) + ' 사진 보기"' + (!x.photo_name || photo ? " hidden" : "") + ">📷</button>" +
+      '<button class="ract nav" type="button" data-wact="extRoute" data-xid="' + esc(x.place_id) + '" aria-label="' + esc(x.name) + ' 네이버 길찾기">' + CAR_SVG + "</button>" +
+    "</div></article>";
+}
+function wizExtInnerHTML() {
+  var ex = WIZ.ext;
+  if (ex.loading) return '<div class="wload">주변 새 장소를 찾는 중…</div>';
+  if (ex.err) return '<div class="werr" role="alert">' + esc(ex.err) + "</div>";
+  if (ex.on && !ex.list.length) return '<div class="werr" role="status">주변에 내 리스트와 겹치지 않는 새 장소가 없어요</div>';
+  if (ex.on && ex.list.length) return ex.list.map(extCardHTML).join("");
+  return "";
+}
+function wizExtPaint() {
+  var wrap = $("wizExtWrap"); if (!wrap) return;
+  wrap.innerHTML = wizExtInnerHTML();
+  var btn = $("wizExtBtn");
+  if (btn) {
+    btn.disabled = !!WIZ.ext.loading;
+    btn.classList.toggle("on", !!WIZ.ext.on);
+    btn.textContent = WIZ.ext.on ? "↻ 주변 새 장소 다시 보기" : "+ 주변 새 장소도 찾아보기";
+  }
+}
+function wizApplyExt(key, pack) {
+  WIZ.ext = { on: true, loading: false, key: key, list: pack.list, err: "", rawN: pack.rawN };
+  wizExtPaint();
+}
+function wizExtLoad() {
+  if (WIZ.ext.loading) return;
+  var key = wizExtKey();
+  if (WIZ.extCache[key]) { wizApplyExt(key, WIZ.extCache[key]); return; }
+  WIZ.ext = { on: false, loading: true, key: key, list: [], err: "", rawN: 0 };
+  wizExtPaint();
+  var o = wizOrigin();
+  var url = SPLIT_API + "?action=places_nearby&lat=" + o.lat.toFixed(6) + "&lng=" + o.lng.toFixed(6) +
+    "&radius=" + wizRadiusM() + "&cat=" + wizApiCat() + "&limit=15&regionCode=KR";
+  fetch(url, { method: "GET" }).then(function (res) { return res.text(); }).then(function (t) {
+    var j = null; try { j = JSON.parse(String(t || "").trim()); } catch (e) {}
+    if (j && j.ok === true && Array.isArray(j.places)) {
+      var pack = wizFilterExt(j.places, o);
+      pack.quota_used = j.quota_used; pack.quota_limit = j.quota_limit;
+      WIZ.extCache[key] = pack;
+      if (WIZ.ext.key === key) wizApplyExt(key, pack);
+      return;
+    }
+    if (WIZ.ext.key !== key) return;
+    var msg;
+    if (j && j.ok === false && (j.error === "quota_exceeded" || j.error === "quota")) msg = "오늘 외부 추천 한도를 다 썼어요";
+    else msg = "외부 검색이 잠시 안 돼요";
+    WIZ.ext = { on: true, loading: false, key: key, list: [], err: msg, rawN: 0 };
+    wizExtPaint();
+  }).catch(function () {
+    if (WIZ.ext.key !== key) return;
+    WIZ.ext = { on: true, loading: false, key: key, list: [], err: "외부 검색이 잠시 안 돼요", rawN: 0 };
+    wizExtPaint();
+  });
+}
+function wizExtAdd(xid, btn) {
+  var x = wizExtById(xid); if (!x) return;
+  if (extSavedHas(xid)) { showToast("이미 내 목록에 담겨 있어요"); return; }
+  extSaved.push({
+    place_id: x.place_id, name: x.name, address: x.address, lat: x.lat, lng: x.lng,
+    rating: x.rating, rating_count: x.rating_count, open_now: x.open_now, hours: x.hours,
+    primary_type: x.primary_type, photo_name: x.photo_name, dist_km: x.dist_km, added_at: new Date().toISOString()
+  });
+  saveExtSaved();
+  if (btn) { btn.classList.add("on"); btn.disabled = true; btn.textContent = "✓ 담음"; }
+  showToast("‘" + x.name + "’ 내 목록에 담았어요");
+}
+function wizPhotoLoad(x, btn) {
+  if (!x || !x.photo_name) { showToast("사진 정보가 없어요"); return; }
+  if (WIZ.photoCache[x.photo_name]) { wizExtPaint(); return; }
+  if (WIZ.photoBusy[x.photo_name]) return;
+  WIZ.photoBusy[x.photo_name] = 1;
+  fetch(SPLIT_API + "?action=places_photo&name=" + encodeURIComponent(x.photo_name), { cache: "no-store", redirect: "follow" })
+    .then(function (r) { return r.text(); }).then(function (t) {
+      WIZ.photoBusy[x.photo_name] = 0;
+      var d = null; try { d = JSON.parse(String(t || "").trim()); } catch (e) {}
+      if (d && d.ok === true && d.photo_url && /^https:\/\//i.test(d.photo_url)) {
+        WIZ.photoCache[x.photo_name] = d.photo_url;
+        wizExtPaint();
+      } else {
+        WIZ.photoErr[x.photo_name] = 1;
+        showToast("사진을 불러오지 못했어요");
+      }
+    }).catch(function () { WIZ.photoBusy[x.photo_name] = 0; showToast("사진을 불러오지 못했어요"); });
+}
+
+/* ---------- 마법사 화면 ---------- */
+function woptHTML(o, attrs) {
+  return '<button class="wopt' + (o.on ? " on" : "") + (o.wide ? " wide" : "") + '" type="button" ' + attrs +
+    ' aria-pressed="' + (o.on ? "true" : "false") + '">' +
+    '<span class="wt">' + (o.e ? '<i aria-hidden="true">' + o.e + "</i>" : "") + "<b>" + esc(o.t) + "</b></span>" +
+    (o.s ? '<span class="ws">' + esc(o.s) + "</span>" : "") + "</button>";
+}
+function wizStep1HTML() {
+  var nPet = 0, nIn = 0;
+  for (var i = 0; i < DATA.length; i++) { if (isMomPet(DATA[i])) nPet++; if (petVerified(DATA[i])) nIn++; }
+  var defs = [
+    { k: "pet", e: "🐶", t: "구름이 동반", s: "실외만 제외 · " + nPet.toLocaleString() + "곳", on: WIZ.who === "pet" },
+    { k: "indoor", e: "✅", t: "구름이 · 실내 확인만", s: "직접 실내 확인 · " + nIn.toLocaleString() + "곳", on: WIZ.who === "indoor" },
+    { k: "any", e: "👤", t: "상관없음 (전체)", s: DATA.length.toLocaleString() + "곳 전체", wide: true, on: WIZ.who === "any" }
+  ];
+  return '<div class="wgrid">' + defs.map(function (d) { return woptHTML(d, 'data-wopt="' + d.k + '"'); }).join("") + "</div>" +
+    '<div class="wnote">구름이 동반 = 실외만 가능한 곳은 빼고 · 실내 확인만 = 폴더·본문으로 실내 동반이 직접 확인된 곳만</div>';
+}
+function wizStep2HTML() {
+  var defs = [
+    { k: "m15", t: "15분 이내" }, { k: "m20", t: "20분 이내" }, { k: "m30", t: "30분 이내" },
+    { k: "m45", t: "45분 이내" }, { k: "h1", t: "1시간 이내" }, { k: "any", t: "상관없음", wide: true }
+  ];
+  var h = '<div class="wgrid">';
+  defs.forEach(function (d) {
+    var n = wizCount("dist", function (r) { return wizDistOk(r, d.k); });
+    h += woptHTML({ t: d.t, s: n.toLocaleString() + "곳", wide: d.wide, on: WIZ.dist === d.k }, 'data-wopt="' + d.k + '"');
+  });
+  return h + '</div><div class="wnote">🚗 오금동사거리 출발 차량 예상 시간 기준 · 프랜차이즈·숨김 제외</div>';
+}
+function wizStep3HTML() {
+  var h = '<div class="wgrid">';
+  VIBE.forEach(function (v) {
+    var n = wizCount("vibe", function (r) { return vibeHas(r, v.k); });
+    var on = WIZ.vibes.has(v.k);
+    h += '<button class="wopt' + (on ? " on" : "") + '" type="button" data-wvibe="' + v.k + '" aria-pressed="' + on + '">' +
+      '<span class="wt"><i aria-hidden="true">' + v.e + "</i><b>" + esc(v.t) + "</b></span>" +
+      '<span class="ws">' + n.toLocaleString() + "곳</span></button>";
+  });
+  var nAny = wizCount("vibe", null);
+  h += woptHTML({ e: "✨", t: "상관없음", s: nAny.toLocaleString() + "곳", wide: true, on: WIZ.vibes.size === 0 }, 'data-wact="vibeAny"');
+  return h + '</div><div class="wnote">여러 개 고르면 모두 갖춘 곳만 보여 드려요.</div>';
+}
+function wizStep4HTML() {
+  var defs = [
+    { k: "cafe", e: "☕", t: "카페" }, { k: "bakery", e: "🥐", t: "베이커리" },
+    { k: "brunch", e: "🍝", t: "브런치" }, { k: "meal", e: "🍚", t: "일반·식사" },
+    { k: "any", e: "✨", t: "상관없음", wide: true }
+  ];
+  var h = '<div class="wgrid">';
+  defs.forEach(function (d) {
+    var n = wizCount("food", function (r) { return wizFoodOk(r, d.k); });
+    h += woptHTML({ e: d.e, t: d.t, s: n.toLocaleString() + "곳", wide: d.wide, on: WIZ.food === d.k }, 'data-wopt="' + d.k + '"');
+  });
+  return h + "</div>";
+}
+function wizResultsHTML() {
+  var total = WIZ.ordered.length;
+  var slice = WIZ.ordered.slice(WIZ.page * 5, WIZ.page * 5 + 5);
+  var h = '<div class="wres">';
+  h += '<section class="wsec" id="wizSec1"><div class="wsech"><h4>📌 내 리스트 추천</h4>' +
+    (total ? '<span class="wtg">추가 비용 0원</span>' : "") +
+    '<span class="wc">' + (WIZ.candN ? "조건 " + WIZ.candN.toLocaleString() + "곳" : "0곳") + "</span></div>";
+  if (!slice.length) {
+    h += '<div class="wempty" id="wizEmpty"><div class="wem" aria-hidden="true">🔍</div>' +
+      '<p class="wem-t">조건에 맞는 저장 장소가 없어요</p>' +
+      '<p class="wem-s">' + (WIZ.vibes.size ? "분위기를 빼거나 다른 조건으로 다시 골라 보세요." : "다른 조건으로 다시 골라 보세요.") + "</p>" +
+      '<div class="wempty-b">' +
+        (WIZ.vibes.size ? '<button class="wbtn pri" type="button" data-wact="noVibe">분위기 빼고 보기</button>' : "") +
+        '<button class="wbtn sec" type="button" data-wact="again">다시 고르기</button>' +
+      "</div></div>";
+  } else {
+    h += slice.map(function (r) {
+      return '<article class="rowv wcard" data-open="' + r.i + '" data-nm="' + esc(r.nm) + '" aria-label="' + esc(r.nm) + ' 자세히 보기">' + v26CardInner(r) + "</article>";
+    }).join("");
+    h += '<button class="wmore" id="wizShuffle" type="button" data-wact="shuffle">↻ 다른 추천</button>';
+  }
+  h += "</section>";
+  h += '<section class="wsec" id="wizSec2"><div class="wsech"><h4>🔥 내 리스트에 없는 새 장소</h4><span class="wc">Google Places</span></div>' +
+    '<button class="wextbtn' + (WIZ.ext.on ? " on" : "") + '" id="wizExtBtn" type="button" data-wact="ext"' + (WIZ.ext.loading ? " disabled" : "") + ">" +
+      (WIZ.ext.on ? "↻ 주변 새 장소 다시 보기" : "+ 주변 새 장소도 찾아보기") + "</button>" +
+    '<div id="wizExtWrap">' + wizExtInnerHTML() + "</div>" +
+    '<div class="wnote wxnote">외부 장소는 Google 기준이라 애견 동반·실내 여부는 방문 전 네이버 정보에서 꼭 확인해 주세요.</div>' +
+    "</section></div>";
+  return h;
+}
+function wizRender() {
+  var step = WIZ.step, inRes = step === "res";
+  $("wizStep").textContent = inRes ? "✨ 결과" : step + "/4";
+  $("wizProg").style.width = (inRes ? 100 : step * 25) + "%";
+  var pv = $("wizPrev");
+  pv.hidden = step === 1;
+  pv.textContent = inRes ? "← 다시 고르기" : "← 이전";
+  $("wizQ").textContent = inRes ? "오늘의 추천" : step === 1 ? "누구랑 가세요?" : step === 2 ? "얼마나 멀리 갈까요?" : step === 3 ? "오늘 분위기는요?" : "뭐 먹고 싶으세요?";
+  var foot = $("wizFoot"), body = $("wizBody");
+  if (step === 1) { body.innerHTML = wizStep1HTML(); foot.hidden = true; foot.innerHTML = ""; }
+  else if (step === 2) { body.innerHTML = wizStep2HTML(); foot.hidden = true; foot.innerHTML = ""; }
+  else if (step === 3) {
+    body.innerHTML = wizStep3HTML();
+    foot.hidden = false;
+    foot.innerHTML = '<button class="wbtn sec" type="button" data-wact="vibeAny">아무 분위기나</button><button class="wbtn pri" type="button" data-wact="vibeNext">다음</button>';
+  } else if (step === 4) { body.innerHTML = wizStep4HTML(); foot.hidden = true; foot.innerHTML = ""; }
+  else {
+    if (WIZ.dirty || WIZ.critKey !== wizCritKey()) wizBuildResults();
+    body.innerHTML = wizResultsHTML();
+    foot.hidden = true; foot.innerHTML = "";
+  }
+  body.scrollTop = 0;
+}
+function wizSyncExtCriteria() {
+  var k = wizExtKey();
+  if (WIZ.ext.key !== k) WIZ.ext = { on: false, loading: false, key: "", list: [], err: "", rawN: 0 };
+}
+function wizGo(step) {
+  if (step === "res") wizSyncExtCriteria();
+  WIZ.step = step;
+  wizRender();
+}
+function wizOpen() {
+  WIZ.open = true; WIZ.step = 1; WIZ.who = ""; WIZ.dist = ""; WIZ.vibes = new Set(); WIZ.food = "";
+  WIZ.page = 0; WIZ.ordered = []; WIZ.candN = 0; WIZ.critKey = ""; WIZ.dirty = true;
+  WIZ.ext = { on: false, loading: false, key: "", list: [], err: "", rawN: 0 };
+  $("wizBack").classList.add("on");
+  $("wiz").classList.add("on");
+  document.documentElement.classList.add("wizopen");
+  wizRender();
+}
+function wizClose() {
+  if (!WIZ.open) return;
+  WIZ.open = false;
+  $("wizBack").classList.remove("on");
+  $("wiz").classList.remove("on");
+  document.documentElement.classList.remove("wizopen");
+}
+function wizBack() {
+  if (!WIZ.open) return false;
+  if (WIZ.step === "res") { WIZ.step = 4; wizRender(); return true; }
+  if (WIZ.step > 1) { WIZ.step -= 1; wizRender(); return true; }
+  wizClose(); return true;
+}
+function wizPickOpt(k) {
+  if (WIZ.step === 1) { WIZ.who = k; wizGo(2); return; }
+  if (WIZ.step === 2) { WIZ.dist = k; wizGo(3); return; }
+  if (WIZ.step === 4) { WIZ.food = k; WIZ.dirty = true; wizGo("res"); return; }
+}
+function wizToggleVibe(btn) {
+  var k = btn.dataset.wvibe;
+  if (WIZ.vibes.has(k)) WIZ.vibes.delete(k); else WIZ.vibes.add(k);
+  var on = WIZ.vibes.has(k);
+  btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", String(on));
+  var any = document.querySelector('#wizBody [data-wact="vibeAny"]');
+  if (any) { var aOn = WIZ.vibes.size === 0; any.classList.toggle("on", aOn); any.setAttribute("aria-pressed", String(aOn)); }
+}
+function wizShuffle() {
+  var pages = Math.ceil(WIZ.ordered.length / 5);
+  if (pages <= 1) { showToast("조건에 맞는 다른 곳이 없어요"); return; }
+  WIZ.page = (WIZ.page + 1) % pages;
+  wizRender();
+}
+function wizAct(act, el) {
+  if (act === "vibeAny") { WIZ.vibes = new Set(); wizGo(4); return; }
+  if (act === "vibeNext") { wizGo(4); return; }
+  if (act === "shuffle") { wizShuffle(); return; }
+  if (act === "noVibe") { WIZ.vibes = new Set(); WIZ.dirty = true; wizRender(); return; }
+  if (act === "again") { wizGo(1); return; }
+  if (act === "ext") { wizExtLoad(); return; }
+  if (act === "extAdd") { wizExtAdd(el.dataset.xid, el); return; }
+  if (act === "extPhoto") { var px = wizExtById(el.dataset.xid); if (px) wizPhotoLoad(px, el); return; }
+  if (act === "extRoute") { var rx = wizExtById(el.dataset.xid); if (rx) openNaverRoute({ py: +rx.lat, px: +rx.lng, nm: rx.name, i: "" }); return; }
+}
+function wizBodyClick(e) {
+  var t = e.target;
+  var ra = t.closest("[data-rowact]");
+  if (ra) { rowNact(ra.dataset.sid, ra.dataset.rowact); return; }
+  var nm = t.closest(".rowv .nm");
+  if (nm) {
+    var c0 = nm.closest(".rowv");
+    if (c0 && c0.dataset.open) { e.preventDefault(); openNaverPlace(c0.dataset.open); }
+    return;  /* 외부 장소 이름(<a>)은 기본 링크 이동 */
+  }
+  var card = t.closest(".rowv[data-open]");
+  if (card) { openDetail(card.dataset.open); return; }
+  var wact = t.closest("[data-wact]");
+  if (wact) { wizAct(wact.dataset.wact, wact); return; }
+  var vb = t.closest("[data-wvibe]");
+  if (vb) { wizToggleVibe(vb); return; }
+  var opt = t.closest("[data-wopt]");
+  if (opt) { wizPickOpt(opt.dataset.wopt); return; }
+}
+$("wizBack").addEventListener("click", wizClose);
+$("wizX").addEventListener("click", wizClose);
+$("wizPrev").addEventListener("click", function () { wizBack(); });
+$("wizBody").addEventListener("click", wizBodyClick);
+$("wizFoot").addEventListener("click", function (e) {
+  var wact = e.target.closest("[data-wact]");
+  if (wact) wizAct(wact.dataset.wact, wact);
+});
+
+/* ---------------- 진입점 · 스와이프 뒤로 · ESC 연동 ---------------- */
+/* `추천` 버튼 → 기존 recPanel 대신 마법사 시트 오픈 (메인 화면 높이 증가 0) */
+var _toolsEl = document.querySelector(".metarow .tools");
+if (_toolsEl) {
+  _toolsEl.addEventListener("click", function (e) {
+    if (!e.target.closest("#recTog")) return;
+    e.preventDefault(); e.stopPropagation();
+    wizOpen();
+  }, true);
+}
+var _swipeBackOnceV25 = swipeBackOnce;
+swipeBackOnce = function () {
+  if (sheet.classList.contains("on")) return _swipeBackOnceV25();
+  if (BS.kind) return _swipeBackOnceV25();
+  if (SHARE.on && SHARE.preview) return _swipeBackOnceV25();
+  if (WIZ.open) return wizBack();
+  return _swipeBackOnceV25();
+};
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Escape" || !WIZ.open) return;
+  if (sheet.classList.contains("on") || BS.kind || (SHARE.on && SHARE.preview)) return;
+  wizClose();
+}, true);
+
+/* ★ 저장 화면 — 내가 담은 새 장소 클릭 */
+$("savedWrap").addEventListener("click", function (e) {
+  var it = e.target.closest(".xitem");
+  if (!it) return;
+  var xid = it.dataset.xid, x = extSavedGet(xid);
+  if (e.target.closest("[data-xdel]")) {
+    extSavedRemove(xid); renderSaved();
+    showToast("‘" + (x ? x.name : "장소") + "’ 내 목록에서 뺐어요");
+    return;
+  }
+  if (e.target.closest(".sn") || e.target.closest("[data-xopen]")) {
+    e.preventDefault();
+    if (x) window.open(extNaverSearchURL(x.name, x.address), "_blank", "noopener");
+    return;
+  }
+});
+
+/* v2.6 카드로 메인 목록 · 공유 카드 다시 그리기 (부팅 시 v2.5 마크업 교체) */
+try { render(false); } catch (e) {}
+try { if (typeof SHARE !== "undefined" && SHARE && SHARE.on) renderShare(); } catch (e) {}
 </script>
 </body>
 </html>
