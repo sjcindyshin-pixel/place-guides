@@ -1832,6 +1832,31 @@ html.bsopen,html.bsopen body{overflow:hidden}
 .dbadges .b.vbchip{background:var(--surf);color:var(--chipink)}
 html[data-theme="dark"] .dbadges .b.vbchip{background:var(--chipbg)}
 </style>
+<style id="v25css">
+/* =====================================================================
+   네이버 내장소 v2.5 — 원탭 네이버 실시간 길찾기(차 아이콘) · 장소 이름 → 네이버 정보
+   ===================================================================== */
+.carsvg{display:block;flex:none;width:22px;height:22px}
+/* 메인 카드 우측 길찾기: 초록 원형 + 흰 차 아이콘 (44px) */
+.rowv .ract.nav{background:#0FA958;color:#fff}
+.rowv .ract.nav:active{filter:brightness(.94)}
+.rowv .ract.nav .carsvg{width:23px;height:23px}
+/* 스와이프 트레이 길찾기 */
+.sw-act4.tr .carsvg{width:17px;height:17px}
+/* 상세 시트 하단 메인 버튼 */
+.dfull.traf .carsvg{width:21px;height:21px}
+.dfull.traf .trafsub{font-weight:700;opacity:.9}
+/* 연간 탭 길찾기 버튼 */
+.yb.navi{display:inline-flex;align-items:center;gap:4px}
+.yb.navi .carsvg{width:15px;height:15px}
+/* 부모님 공유 카드 */
+.sbtn .carsvg{width:22px;height:22px}
+.sbtn.dark{gap:7px}
+a.sname{display:block;color:var(--ink);text-decoration:none}
+/* 장소 이름 → 네이버 정보: 모양은 그대로, 탭만 링크 */
+.rowv .nm[role="link"],#sheet .dname[role="link"],.yspot .yname[role="link"],.sitem .sn[role="link"],.cstop .cn[role="link"]{cursor:pointer}
+#sheet .dname .dnamex{display:inline-block;margin-left:5px;font-size:calc(12px*var(--fs));font-weight:700;color:var(--sub);vertical-align:2px;line-height:1;font-style:normal}
+</style>
 
 <script>(function(){try{var t=localStorage.getItem("naver_v2_theme")||"light";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");var f=parseFloat(localStorage.getItem("naver_v2_fs"));if(f>=0.85&&f<=1.45)document.documentElement.style.setProperty("--fs",String(f));}catch(e){}})();</script>
 </head>
@@ -3179,6 +3204,71 @@ function dirHref(r) {
   return "https://map.naver.com/p/directions/" + sm.x + "," + sm.y + "," + encodeURIComponent("내위치") + ",,/" +
     dm.x + "," + dm.y + "," + encodeURIComponent(nm) + "," + encodeURIComponent(r.i) + ",PLACE_POI/-/car";
 }
+
+/* =====================================================================
+   v2.5 — 원탭 네이버 실시간 길찾기(차 아이콘) · 장소 이름 → 네이버 정보
+   ===================================================================== */
+var CAR_SVG = '<svg class="carsvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>';
+var NAVER_APPNAME = "https://sjcindyshin-pixel.github.io/place-guides/naver/";
+/* 모바일(iPhone·iPad·Android)에서만 앱 스킴 직행 · 데스크톱은 웹 길찾기 새 창 */
+function isMobileNav() {
+  var ua = navigator.userAgent || "";
+  return /iPhone|iPad|iPod|Android|Mobi/i.test(ua);
+}
+/* 네이버 플레이스 정보(삭제된 곳·ID 없음 → 지도 검색 폴백) */
+function naverPlaceURL(r) {
+  if (!r) return "";
+  if (r.miss || !r.i) return mapSearchHref(r);
+  return placeHref(r) || ("https://map.naver.com/p/search/" + encodeURIComponent(r.nm));
+}
+function openNaverPlace(x) {
+  var r = typeof x === "string" ? BY_ID[x] : x;
+  if (!r) return false;
+  window.open(naverPlaceURL(r), "_blank", "noopener");
+  return true;
+}
+/* 네이버 지도 앱 자동차 길찾기 — 출발지 생략(내 실시간 GPS 위치) · 도착지만 */
+function naverCarSchemeURL(r) {
+  return "nmap://route/car?dlat=" + encodeURIComponent(+r.py) +
+    "&dlng=" + encodeURIComponent(+r.px) +
+    "&dname=" + encodeURIComponent(String(r.nm).replace(/\//g, " ")) +
+    "&appname=" + encodeURIComponent(NAVER_APPNAME);
+}
+/* 웹 폴백 — 출발지 '-' (현재 위치 자동) · 도착지 경도,위도,이름,장소ID,PLACE_POI · 자동차 */
+function naverCarWebURL(r) {
+  return "https://map.naver.com/p/directions/-/" + encodeURIComponent(+r.px) + "," + encodeURIComponent(+r.py) + "," +
+    encodeURIComponent(String(r.nm).replace(/\//g, " ")) + "," + (r.i ? encodeURIComponent(r.i) : "") + ",PLACE_POI/-/car";
+}
+var _navFbTimer = null;
+function launchNavScheme(url) {
+  var a = document.createElement("a");
+  a.href = url; a.rel = "noopener"; a.style.display = "none";
+  document.body.appendChild(a);
+  try { a.click(); } catch (e) { try { window.location.href = url; } catch (e2) {} }
+  setTimeout(function () { try { if (a.parentNode) a.parentNode.removeChild(a); } catch (e) {} }, 900);
+}
+function openNaverRoute(x) {
+  var r = typeof x === "string" ? BY_ID[x] : x;
+  if (!r) return false;
+  if (r.py == null || r.px == null || !isFinite(+r.py) || !isFinite(+r.px)) { showToast("좌표가 없어 길찾기를 열 수 없어요"); return false; }
+  var web = naverCarWebURL(r);
+  if (isMobileNav()) {
+    var gone = false;
+    var mark = function () { if (document.hidden) gone = true; };
+    window.addEventListener("pagehide", function () { gone = true; }, { once: true });
+    document.addEventListener("visibilitychange", mark);
+    clearTimeout(_navFbTimer);
+    _navFbTimer = setTimeout(function () {
+      document.removeEventListener("visibilitychange", mark);
+      if (gone) return;
+      try { window.location.href = web; } catch (e) {}
+    }, 1400);
+    launchNavScheme(naverCarSchemeURL(r));
+    return true;
+  }
+  window.open(web, "_blank", "noopener");
+  return true;
+}
 function computeGeoDist() {
   const g = state.geo;
   for (const r of DATA)
@@ -4027,21 +4117,21 @@ function v2RowHTML(r) {
   return '<div class="sw" data-sid="' + r.i + '">' +
     '<div class="sw-tray">' +
       '<button class="sw-act4 map" type="button" data-swact="naver" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 네이버 정보"><i class="g">N</i><span>정보</span></button>' +
-      '<button class="sw-act4 tr" type="button" data-swact="traffic" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 내비"><i class="g">↗</i><span>내비</span></button>' +
+      '<button class="sw-act4 tr" type="button" data-swact="traffic" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 네이버 길찾기">' + CAR_SVG + '<span>길찾기</span></button>' +
       '<button class="sw-act4 add" type="button" data-swact="course" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 코스에 추가"><i class="g">+</i><span>코스</span></button>' +
       '<button class="sw-act4 del" type="button" data-swact="hide" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 숨김"><i class="g">✕</i><span>숨김</span></button>' +
     "</div>" +
     '<article class="rowv" data-open="' + r.i + '" data-nm="' + esc(r.nm) + '" aria-label="' + esc(r.nm) + ' 자세히 보기">' +
       '<div class="thumb">' + thumbHTML(r) + "</div>" +
       '<div class="rbody">' +
-        '<div class="rhead"><h3 class="nm">' + esc(r.nm) + "</h3>" +
+        '<div class="rhead"><h3 class="nm" role="link" tabindex="0" aria-label="' + esc(r.nm) + ' 네이버 정보">' + esc(r.nm) + "</h3>" +
           (fav ? '<span class="tstar" title="1순위">★</span>' : "") + (hn ? '<span class="theart" title="2순위">♥</span>' : "") + "</div>" +
         '<div class="rmeta">' + rowMetaHTML(r) + "</div>" +
         (mm ? '<div class="rmemo">' + esc(mm) + "</div>" : "") +
       "</div>" +
       '<div class="racts">' +
         '<button class="ract nv" type="button" data-rowact="naver" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 네이버 정보"><span>N</span></button>' +
-        '<button class="ract nav" type="button" data-rowact="traffic" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 내비"><span>내비</span></button>' +
+        '<button class="ract nav" type="button" data-rowact="traffic" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 네이버 길찾기">' + CAR_SVG + '</button>' +
       "</div>" +
     "</article></div>";
 }
@@ -4241,10 +4331,10 @@ function renderDetail(sid, keepScroll) {
   var folderTxt = [].concat((r.f || []).map(function (x) { return "📁 " + x; }), (r.lf || []).map(function (x) { return "📚 " + x; })).join(" / ");
   if (folderTxt) rows.push(detailRowHTML("폴더", folderTxt, { fold: true }));
   var badgeH = detailBadgesHTML(r);
-  var naverHref = r.miss ? mapSearchHref(r) : placeHref(r);
+  var naverHref = naverPlaceURL(r);
   var html = detailGalHTML(r) +
     '<div class="dhead">' +
-      '<h2 class="dname"><span class="no">' + String(r.n).padStart(3, "0") + "</span>" + esc(r.nm) + "</h2>" +
+      '<h2 class="dname" role="link" tabindex="0" data-act="openplace" data-sid="' + sid + '" aria-label="' + esc(r.nm) + ' 네이버 정보"><span class="no">' + String(r.n).padStart(3, "0") + "</span>" + esc(r.nm) + '<span class="dnamex" aria-hidden="true">↗</span></h2>' +
       '<div class="dmeta">' + meta.join(" · ") + "</div>" +
       '<div class="dbadges">' + badgeH + "</div>" +
     "</div>" +
@@ -4308,7 +4398,7 @@ function legacyCopy(t) {
 }
 function sharePlace(sid) {
   var r = BY_ID[sid]; if (!r) return;
-  var url = r.miss ? mapSearchHref(r) : "https://m.place.naver.com/" + (REST_CG[r.cg] ? "restaurant" : "place") + "/" + r.i + "/home";
+  var url = naverPlaceURL(r);
   var title = r.nm + " · 네이버 내장소";
   if (navigator.share) {
     navigator.share({ title: title, text: r.nm + (r.a ? " · " + r.a : ""), url: url }).catch(function () { copyText(url); });
@@ -4316,8 +4406,8 @@ function sharePlace(sid) {
 }
 /* ---------- 부모님 공유 카드 요약 문구 ---------- */
 function naviBtnLabel(r) {
-  if (r.de === false && r.dr != null) return "🚗 내비 · 집 " + r.dr + "분";
-  return "🚗 내비";
+  var sub = (r.de === false && r.dr != null) ? '<span class="trafsub">· 집 ' + r.dr + "분</span>" : "";
+  return CAR_SVG + "<span>네이버 길찾기</span>" + sub;
 }
 function shareDistPhrase(r) {
   if (r.de === false && r.dr != null) return "집에서 약 " + r.dr + "분";
@@ -4574,7 +4664,7 @@ function ySpotHTML(p, slot, label, r, lr) {
   return '<div class="yspot" data-slot="' + slot + '">' +
     '<button type="button" class="ybody" data-yact="open" data-sid="' + r.i + '">' +
       '<span class="yth">' + thumbHTML(r) + "</span>" +
-      '<span class="yt"><span class="ytag">' + label + '</span><span class="yname">' + esc(r.nm) + '</span><span class="ymeta">' + meta + "</span></span>" +
+      '<span class="yt"><span class="ytag">' + label + '</span><span class="yname" role="link" aria-label="' + esc(r.nm) + ' 네이버 정보">' + esc(r.nm) + '</span><span class="ymeta">' + meta + "</span></span>" +
     "</button>" +
     '<button type="button" class="yrr" data-yact="reroll" data-key="' + p.key + '" data-slot="' + slot + '" aria-label="' + label + ' 다시 고르기">↻</button>' +
     "</div>";
@@ -4605,7 +4695,7 @@ function yearCardHTML(ev, p) {
   h += '<div class="yspots">' + ySpotHTML(p, "lunch", "점심", lr, null) + ySpotHTML(p, "outing", "놀기·구경", or, lr) + "</div>";
   h += '<div class="yr-foot"><div class="yr-acts">' +
     '<button type="button" class="yb share" data-yact="share" data-key="' + p.key + '">공유 카드</button>' +
-    '<button type="button" class="yb navi" data-yact="navi" data-key="' + p.key + '">내비</button>' +
+    '<button type="button" class="yb navi" data-yact="navi" data-key="' + p.key + '" aria-label="놀기·구경지 네이버 길찾기">' + CAR_SVG + '<span>길찾기</span></button>' +
     '<button type="button" class="yb" data-yact="both" data-key="' + p.key + '">둘 다</button>' +
     '<button type="button" class="yb copy" data-yact="copy" data-key="' + p.key + '">카톡 복사</button>' +
     "</div></div></article>";
@@ -4951,8 +5041,8 @@ function renderCustomCourse() {
       var sub = '<span class="b cg">' + esc(r.cs) + "</span>" + areaBadgeHTML(r) + petBadgesHTML(r, true);
       var mv = i === 0 ? "출발" : (i === ids.length - 1 ? "도착" : "경유");
       h2 += '<div class="cstop" data-sid="' + sid + '">' +
-        '<span class="cnt2">' + (i + 1) + "</span>" +
-        '<div class="cb"><div class="cn" data-act="courseopen" data-sid="' + sid + '">' + esc(r.nm) + "</div>" +
+        '<span class="cnt2" data-act="courseopen" data-sid="' + sid + '" role="button" aria-label="' + esc(r.nm) + ' 자세히 보기">' + (i + 1) + "</span>" +
+        '<div class="cb"><div class="cn" role="link" aria-label="' + esc(r.nm) + ' 네이버 정보">' + esc(r.nm) + "</div>" +
           '<div class="cm">' + sub + "</div>" +
           '<div class="cmv">' + (i === 0 ? "🏠 송파에서 " : "이전에서 ") + "직선 " + fmtDist(d) + (r.de === false && r.dr != null ? " · 🚗 실측 " + r.dr + "분" : "") + " · " + mv + "</div></div>" +
         '<div class="cact">' +
@@ -4978,13 +5068,12 @@ function geoOrigin() {
   return null;
 }
 function placeOrigin(r) { return { k: "place", id: r.i, name: r.nm, kind: "place", lat: +r.py, lng: +r.px, r: r }; }
+/* v2.5: 내비 버튼은 4앱 선택 시트 없이 네이버 지도 실시간 길찾기로 바로 직행 */
 function openTraffic(destSid) {
-  if (SHEET.kind === "detail") SHEET.hist.push({ kind: "detail", sid: SHEET.sid });
-  else if (SHEET.kind === "traffic") SHEET.hist.push({ kind: "traffic" });
-  TRAF.origin = homeOrigin();
-  TRAF.dest = destSid && BY_ID[destSid] ? placeOrigin(BY_ID[destSid]) : null;
-  SHEET.kind = "traffic";
-  renderTraffic();
+  var r = destSid && BY_ID[destSid];
+  if (r) return openNaverRoute(r);
+  showToast("장소를 골라 주세요");
+  return false;
 }
 /* 같은 이름을 쓰던 외부 호출 호환 */
 var openNavi = openTraffic;
@@ -5119,7 +5208,7 @@ function savedMiniRow(r, actHTML, memoText) {
   return '<div class="sitem" data-sid="' + r.i + '">' +
     '<span class="th">' + (r.np > 0 ? '<img src="./photos/' + r.i + '_1.jpg" alt="" loading="lazy">' : ((CGB[r.cg] || { t: "📍" }).t.split(" ")[0] || "📍")) + "</span>" +
     '<button type="button" class="sb" data-act="savedopen" data-sid="' + r.i + '" style="text-align:left">' +
-      '<span class="sn">' + esc(r.nm) + "</span>" +
+      '<span class="sn" role="link" aria-label="' + esc(r.nm) + ' 네이버 정보">' + esc(r.nm) + "</span>" +
       '<span class="sm">' + esc(r.cs) + " · " + esc(areaLabelOf(r)) + " · " + fmtDist(slKm(r)) + "</span>" +
       (memoText ? '<span class="sm memo">' + esc(memoText) + "</span>" : "") +
     "</button>" +
@@ -5164,7 +5253,7 @@ function renderSaved() {
       '<button type="button" class="fsbtn' + (UI2.theme === "light" ? " on" : "") + '" data-act="setTheme" data-th="light">☀ 라이트</button>' +
       '<button type="button" class="fsbtn' + (UI2.theme === "dark" ? " on" : "") + '" data-act="setTheme" data-th="dark">☾ 다크</button></div>' +
     "</div></section>";
-  h += '<div class="sfoot">네이버 내장소 v2.4 · <b>3,809곳</b> · 사진 <b>6,771장</b><br>저장은 이 아이폰 브라우저에만 남아요.</div>';
+  h += '<div class="sfoot">네이버 내장소 v2.5 · <b>3,809곳</b> · 사진 <b>6,771장</b><br>저장은 이 아이폰 브라우저에만 남아요.</div>';
   w.innerHTML = h;
   var cw = $("customWrap");
   if (cw) {
@@ -5393,14 +5482,14 @@ function shareCardHTML(r) {
     ["✦", "특징", shareFeatureRow(r)]
   ].filter(function (x) { return x[2]; });
   var h = '<article class="scard" data-sid="' + r.i + '">' + sharePhotosHTML(r) +
-    '<h2 class="sname">' + esc(r.nm) + "</h2>" +
+    '<a class="sname" href="' + esc(naverPlaceURL(r)) + '" target="_blank" rel="noopener" data-sid="' + r.i + '" aria-label="' + esc(r.nm) + ' 네이버 정보">' + esc(r.nm) + "</a>" +
     '<div class="splace">' + esc(place) + " · " + esc(shareDistPhrase(r)) + "</div>" +
     '<ul class="sfacts">' + facts.map(function (f) {
       return '<li><span class="sic" aria-hidden="true">' + f[0] + '</span><span class="sk">' + f[1] + '</span><span class="sv">' + esc(f[2]) + "</span></li>";
     }).join("") + "</ul>" +
     '<div class="sact">' +
-      '<a class="sbtn pri" href="' + esc(r.miss ? mapSearchHref(r) : placeHref(r)) + '" target="_blank" rel="noopener">네이버에서 크게 보기</a>' +
-      '<a class="sbtn dark" href="' + esc(naverDirURL(homeOrigin(), placeOrigin(r))) + '" target="_blank" rel="noopener">내비 길찾기</a>' +
+      '<a class="sbtn pri" href="' + esc(naverPlaceURL(r)) + '" target="_blank" rel="noopener">네이버에서 크게 보기</a>' +
+      '<a class="sbtn dark" href="' + esc(naverCarWebURL(r)) + '" target="_blank" rel="noopener" data-navr="' + r.i + '" aria-label="' + esc(r.nm) + ' 네이버 길찾기">' + CAR_SVG + '<span>길찾기</span></a>' +
     "</div></article>";
   return h;
 }
@@ -5651,8 +5740,8 @@ function openMapView() {
 /* 리스트 클릭: 스와이프 액션 · 1탭 N/내비 · 행 열기 */
 function rowNact(sid, kind) {
   var r = BY_ID[sid]; if (!r) return;
-  if (kind === "naver") { window.open(r.miss ? mapSearchHref(r) : placeHref(r), "_blank", "noopener"); return; }
-  if (kind === "traffic") { openTraffic(sid); return; }
+  if (kind === "naver") { openNaverPlace(r); return; }
+  if (kind === "traffic") { openNaverRoute(r); return; }
 }
 grid.addEventListener("click", function (e) {
   if (Date.now() - (window.__swJustT || 0) < 180) return;
@@ -5663,8 +5752,8 @@ grid.addEventListener("click", function (e) {
     var sid = act.dataset.sid, r = BY_ID[sid];
     var kind = act.dataset.swact;
     if (window.v2CloseSwipe) window.v2CloseSwipe();
-    if (kind === "naver") { window.open(r.miss ? mapSearchHref(r) : placeHref(r), "_blank", "noopener"); return; }
-    if (kind === "traffic") { openTraffic(sid); return; }
+    if (kind === "naver") { openNaverPlace(r); return; }
+    if (kind === "traffic") { openNaverRoute(r); return; }
     if (kind === "course") { courseAdd(sid); return; }
     if (kind === "hide") { hidden.add(sid); saveHidden(); render(false); showToast("‘" + r.nm + "’ 숨김", sid); return; }
   }
@@ -5672,6 +5761,7 @@ grid.addEventListener("click", function (e) {
   if (row) {
     var sw = row.closest(".sw");
     if (sw && sw.classList.contains("open")) { window.v2CloseSwipe(); return; }
+    if (e.target.closest(".rowv .nm")) { e.stopPropagation(); openNaverPlace(row.dataset.open); return; }
     openDetail(row.dataset.open);
   }
 });
@@ -5702,7 +5792,8 @@ sheetBody.addEventListener("click", function (e) {
       actEl.textContent = on2 ? "♥" : "♡";
       return;
     }
-    if (act === "openTraffic") { openTraffic(actEl.dataset.sid); return; }
+    if (act === "openTraffic") { openNaverRoute(actEl.dataset.sid); return; }
+    if (act === "openplace") { openNaverPlace(actEl.dataset.sid); return; }
     if (act === "trOpenDetail") { var sd = actEl.dataset.sid; if (SHEET.kind === "traffic") SHEET.hist.push({ kind: "traffic" }); renderDetail(sd, false); return; }
     if (act === "navorigin") { naviSetOrigin(actEl.dataset.o); return; }
   }
@@ -5744,6 +5835,11 @@ $("yMonths").addEventListener("click", function (e) {
   renderYear();
 });
 $("yearList").addEventListener("click", function (e) {
+  var nmEl = e.target.closest(".yspot .yname");
+  if (nmEl) {
+    var yb = nmEl.closest(".ybody");
+    if (yb) { e.stopPropagation(); openNaverPlace(yb.dataset.sid); return; }
+  }
   var b = e.target.closest("[data-yact]");
   if (!b) return;
   var act = b.dataset.yact, key = b.dataset.key;
@@ -5760,7 +5856,7 @@ $("yearList").addEventListener("click", function (e) {
   }
   if (act === "reroll") { yReroll(key, b.dataset.slot); return; }
   if (act === "both") { yRerollBoth(key); return; }
-  if (act === "navi") { if (p.outing) openTraffic(p.outing); return; }
+  if (act === "navi") { if (p.outing) openNaverRoute(p.outing); return; }
   if (act === "share") { openShareTrip(key); return; }
   if (act === "copy") {
     var txt = yKakaoText(p, ev);
@@ -5789,6 +5885,8 @@ $("optBar").addEventListener("click", function (e) {
   else if (a.dataset.act === "optclose") { OPT = null; renderCourse(); }
 });
 $("courseList").addEventListener("click", function (e) {
+  var cnEl = e.target.closest(".cstop .cn");
+  if (cnEl) { var cs = cnEl.closest(".cstop"); if (cs) { e.stopPropagation(); openNaverPlace(cs.dataset.sid); return; } }
   var a = e.target.closest("[data-act]"); if (!a) return;
   var sid = a.dataset.sid;
   if (a.dataset.act === "coursemove") courseMove(sid, +a.dataset.dir);
@@ -5809,6 +5907,8 @@ function openAreaFromMap() {
 
 /* 저장 화면 */
 $("savedWrap").addEventListener("click", function (e) {
+  var snEl = e.target.closest(".sitem .sn");
+  if (snEl) { var it = snEl.closest(".sitem"); if (it) { e.stopPropagation(); openNaverPlace(it.dataset.sid); return; } }
   var a = e.target.closest("[data-act]"); if (!a) return;
   var act = a.dataset.act, sid = a.dataset.sid;
   if (act === "savedopen") { openDetail(sid); return; }
@@ -5839,6 +5939,10 @@ $("shareView").addEventListener("click", function (e) {
     return;
   }
   if (e.target.closest("#shareBack")) { closeShare(); return; }
+  var sNavi = e.target.closest("#shareBody [data-navr]");
+  if (sNavi) { e.preventDefault(); openNaverRoute(sNavi.dataset.navr); return; }
+  var sName = e.target.closest("#shareBody .scard .sname");
+  if (sName) { e.preventDefault(); openNaverPlace(sName.dataset.sid); return; }
   var b = e.target.closest("[data-sact]");
   if (!b) return;
   if (b.dataset.sact === "copyLink") shareCopy(shareLinkURL(), "공유 링크를 복사했어요");
@@ -6600,6 +6704,58 @@ function detailBadgesHTML(r) {
   render(false);
   requestLoc(true);
 })();
+
+/* =====================================================================
+   v2.5 — 왼쪽 → 오른쪽 스와이프 뒤로 (아이폰 기본 뒤로 가기 방향 · 앞으로 없음)
+   · 열린 시트·패널이 있으면 1단계 뒤로/닫기 · 없으면 조용히 무시(필터 초기화 금지)
+   · 사진 캐러셀·지도·입력·가로 스크롤·카드 스와이프 트레이에서는 발동 금지
+   ===================================================================== */
+function swipeBackOnce() {
+  if (SHARE.on && SHARE.preview) { closeShare(); return true; }
+  if (sheet.classList.contains("on")) { sheetBack(); return true; }
+  if (BS.kind) { bsClose(); return true; }
+  if (state.rgOpen) { state.rgOpen = false; syncRgTog(); return true; }
+  if (state.fOpen) { setPanelOpen(false); return true; }
+  if (state.recOpen) { setRecOpen(false); return true; }
+  return false;
+}
+function swipeBackExcluded(t) {
+  if (!t || !t.closest) return false;
+  return !!t.closest(".sw, .strip, .dgal, .lbxstrip, #lbx, .mapbox, #mapCanvas, #courseMap, .leaflet-container, #areaMapWrap, input, textarea, select, [contenteditable], .scroll, .qrow, .ymonths, .rchips, .sgal");
+}
+(function () {
+  var SB = null;
+  document.addEventListener("touchstart", function (e) {
+    if (!e.touches || e.touches.length !== 1 || swipeBackExcluded(e.target)) { SB = null; return; }
+    var p = e.touches[0];
+    SB = { x: p.clientX, y: p.clientY, t: Date.now() };
+  }, { passive: true, capture: true });
+  document.addEventListener("touchmove", function (e) {
+    if (!SB) return;
+    if (!e.touches || e.touches.length !== 1) { SB = null; return; }
+    var p = e.touches[0], dx = p.clientX - SB.x, dy = p.clientY - SB.y;
+    if (Math.abs(dy) > 20 && Math.abs(dy) > Math.abs(dx)) SB = null;
+  }, { passive: true, capture: true });
+  document.addEventListener("touchend", function (e) {
+    var s = SB; SB = null;
+    if (!s) return;
+    var t = e.changedTouches && e.changedTouches[0]; if (!t) return;
+    if (Date.now() - s.t > 500) return;
+    var dx = t.clientX - s.x, dy = t.clientY - s.y;
+    if (dx < 75 || Math.abs(dy) > 50 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    if (!swipeBackOnce()) return;
+    try { if (e.cancelable) e.preventDefault(); } catch (er) {}
+  }, { passive: false, capture: true });
+  document.addEventListener("touchcancel", function () { SB = null; }, { passive: true, capture: true });
+})();
+/* 장소 이름 링크 키보드 접근 (Enter·Space) */
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  var el = e.target && e.target.closest ? e.target.closest('.rowv .nm[role="link"], #sheet .dname[role="link"]') : null;
+  if (!el) return;
+  var sid = el.dataset.open || el.dataset.sid || (el.closest(".rowv") ? el.closest(".rowv").dataset.open : "");
+  if (sid) { e.preventDefault(); openNaverPlace(sid); }
+});
 
 </script>
 </body>
