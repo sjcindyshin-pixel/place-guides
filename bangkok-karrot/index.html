@@ -2991,6 +2991,28 @@ html[data-theme="light"] .amap{background:linear-gradient(180deg,#FFF4F8,#EEF7FF
 html[data-theme="dark"] .rtchip.moved{border-color:#F59E0B}
 .rtfootrow{margin-top:6px}
 .rtsum{margin-top:6px}
+/* ===== v12.59 (2027-01-02) — 검색 탭 요약 줄 `ⓘ` 위치 기준 안내(통로 숙소 폴백 · 방콕 GPS) ===== */
+.schtab .schsum{gap:5px}
+.schsum .gssub.schcnt{display:flex;align-items:center;gap:3px;overflow:visible;text-overflow:clip}
+.schcnt-t{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.loci{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border-radius:50%;border:1.5px solid var(--text2);background:transparent;color:var(--text2);cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;opacity:.92}
+.loci:active{background:var(--chip)}
+.loci svg{display:block;width:11px;height:11px;pointer-events:none}
+.loci[aria-expanded="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);opacity:1}
+.loci::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:50%}
+.locipop{display:none;margin:-2px 2px 10px;padding:11px 13px 12px;border-radius:14px;border:1px solid var(--line2);background:var(--surf);box-sizing:border-box;text-align:left}
+.locipop.on{display:block}
+.locihd{display:flex;align-items:center;gap:7px;margin:0 0 6px;min-width:0}
+.lociic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:var(--accent);color:var(--accent-text)}
+.lociic svg{display:block;width:12px;height:12px}
+.locittl{flex:1 1 auto;min-width:0;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--text);word-break:keep-all}
+.locibay{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.locix{flex:none;width:32px;height:32px;margin:-4px -6px -4px 0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text2);font:inherit;font-size:15px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.locix:active{background:var(--chip)}
+.locibd{margin:0;font-size:13px;font-weight:600;line-height:1.5;color:var(--text2);word-break:keep-all;overflow-wrap:anywhere}
+.locibd+.locibd{margin-top:3px}
+.lociok{display:block;width:100%;height:40px;margin-top:10px;padding:0;border:0;border-radius:12px;background:var(--accent);color:var(--accent-text);font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lociok:active{filter:brightness(1.06)}
 </style>
 </head>
 <body>
@@ -7899,7 +7921,53 @@ function placeCountHTML(S, an) {
   return esc(placeCountText(S, an)) + '<span class="schord"> · ' + esc(schSortWord()) + '</span>';
 }
 function schCountText() { return SCH.rec ? recCountText('sch') : placeCountText(SCH, anchorLL()); }
-function schCountHTML() { return SCH.rec ? esc(recCountText('sch')) : placeCountHTML(SCH, anchorLL()); }   /* v12.57 — 🔥 구글 추천 ON 이면 요약 줄도 구글 추천 */
+/* ===== v12.59 (2027-01-02) — 검색 탭 요약 줄 `ⓘ` 위치 기준 안내(통로 숙소 폴백 · 방콕 GPS 80km 자동 무시) =====
+   · 버튼은 schCountHTML() 안에 있어 schPaintFilters()·recRepaint('sch') 재렌더에도 유지
+   · 안내는 토스트 대신 검색 탭 안 인라인 팝오버(#locInfoPop) · 바깥 탭/✕/확인/ⓘ 재탭/Escape/탭·시트 전환 시 닫힘 */
+var LOC_INFO = { open: false };
+function locInfoIsGps() { return !!(GEO && GEO.ll); }
+function locInfoIcon() {
+  return '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5.4" r="1.4" fill="currentColor" stroke="none"/><path d="M12 10.2v8.6"/></svg>';
+}
+function locInfoBtnHTML() {
+  return '<button type="button" class="loci" id="schLocInfoBtn" data-act="loci" aria-label="위치 기준 안내" aria-expanded="' + (LOC_INFO.open ? 'true' : 'false') + '" aria-controls="locInfoPop">' + locInfoIcon() + '</button>';
+}
+function schCountHTML() {
+  var txt = SCH.rec ? esc(recCountText('sch')) : placeCountHTML(SCH, anchorLL());
+  return '<span class="schcnt-t">' + txt + '</span>' + locInfoBtnHTML();
+}
+function locInfoPopHTML() {
+  var gps = locInfoIsGps();
+  var h = '<div class="locihd"><span class="lociic" aria-hidden="true">' + locInfoIcon() + '</span><span class="locittl" id="locInfoTitle">' + esc(gps ? '위치 기준 · 내 위치' : '위치 기준 · 통로 숙소') + '</span>';
+  if (gps) {
+    var bn = ''; try { bn = nearestBayName(GEO.ll); } catch (e) {}
+    if (bn && bn !== '방콕') h += '<span class="locibay">' + esc(bn) + ' 근처</span>';
+  }
+  h += '<button type="button" class="locix" data-act="locix" aria-label="위치 기준 안내 닫기">✕</button></div>';
+  if (gps) {
+    h += '<p class="locibd">현재 방콕 GPS 위치 기준으로 거리와 검색 결과를 계산해요.</p>';
+    h += '<p class="locibd">방콕에서 80km 밖으로 나가면 자동으로 통로 숙소(CJ ELAND) 기준으로 바뀌어요.</p>';
+  } else {
+    h += '<p class="locibd">현재 방콕 밖이거나 위치 정보가 없어 통로 숙소(CJ ELAND) 기준으로 거리와 검색 결과를 보여줘요.</p>';
+    h += '<p class="locibd">방콕에서 80km 밖 좌표는 0곳이 뜨지 않게 자동으로 무시해요.</p>';
+  }
+  h += '<button type="button" class="lociok" data-act="locix">확인</button>';
+  return h;
+}
+function locInfoPaint() {
+  var p = document.getElementById('locInfoPop');
+  if (p) { p.innerHTML = locInfoPopHTML(); p.classList.toggle('on', !!LOC_INFO.open); }
+  var b = document.getElementById('schLocInfoBtn');
+  if (b) b.setAttribute('aria-expanded', LOC_INFO.open ? 'true' : 'false');
+}
+function locInfoOpen() { LOC_INFO.open = true; locInfoPaint(); }
+function locInfoClose() {
+  if (!LOC_INFO.open) return;
+  LOC_INFO.open = false;
+  var p = document.getElementById('locInfoPop'); if (p) p.classList.remove('on');
+  var b = document.getElementById('schLocInfoBtn'); if (b) b.setAttribute('aria-expanded', 'false');
+}
+function locInfoToggle() { if (LOC_INFO.open) locInfoClose(); else locInfoOpen(); }
 /* ===== v12.45 — 검색 탭 반경 칩 1줄(가로 스크롤) · 카테고리 분류 칩 1줄 (v12.55 — 교통 픽커 공용) ===== */
 function placeRadChipsHTML(S, id, act) {
   var cur = placeRadOf(S);
@@ -8427,8 +8495,9 @@ function searchTabHTML() {
     h += '<div class="insbox schbox"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="color:var(--text2);flex:none"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>' +
       '<input id="schQ" type="search" name="karrot_place_filter" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="장소·동네·메뉴·키워드 전체 검색" value="' + esc(SCH.q) + '" aria-label="전체 장소 검색"></div>';
     h += schRadChipsHTML();   /* v12.45 — 반경 칩 1줄 가로 스크롤: 전체·300m·500m·1km·2km·3km·5km */
-    h += '<div class="schsum"><div class="gssub" id="schCount">' + schCountHTML() + '</div>' +
+    h += '<div class="schsum"><div class="gssub schcnt" id="schCount">' + schCountHTML() + '</div>' +
       '<button type="button" class="gopenchip' + (SCH.openOnly ? ' on' : '') + '" id="schOpenChip" data-act="schopenonly" aria-pressed="' + (SCH.openOnly ? 'true' : 'false') + '" aria-label="영업중인 곳만 보기' + (SCH.openOnly ? ' · 켜짐' : '') + '">영업중</button></div>';
+    h += '<div class="locipop' + (LOC_INFO.open ? ' on' : '') + '" id="locInfoPop" role="region" aria-label="위치 기준 안내">' + locInfoPopHTML() + '</div>';   /* v12.59 — ⓘ 위치 기준 안내 인라인 팝오버 */
     h += '<div id="schCatWrap">' + schCatChipsHTML() + '</div>';   /* v12.45 — 카테고리 분류 칩 1줄 */
     h += '<div class="schwrow" id="schFilters"><div class="areawrap" id="areaWrap_sch">' + insAreaBlockHTML(SCH, 'sch') + '</div>' +
       '<button type="button" class="gopenchip examzchip' + (SCH.exAmazon !== false ? ' on' : '') + '" id="schExAmz" data-act="schexamazon" aria-pressed="' + (SCH.exAmazon !== false) + '" aria-label="아마존 제외' + (SCH.exAmazon !== false ? ' · 켜짐' : ' · 꺼짐') + '">아마존 제외</button></div>';   /* v12.53 #79212 — 주변 코스 추천 배너 삭제 · v12.55 `아마존 제외` 토글 */
@@ -10154,8 +10223,8 @@ function shBackOrClose() {
   }
   closeSheet(); return false;
 }
-function openSheet() { sheetEl.classList.add('on'); backdropEl.classList.add('on'); lockBodyScroll(); }
-function openSheet2() { sheet2El.classList.add('on'); backdrop2El.classList.add('on'); lockBodyScroll(); }
+function openSheet() { try { locInfoClose(); } catch (e) {} sheetEl.classList.add('on'); backdropEl.classList.add('on'); lockBodyScroll(); }   /* v12.59 — 시트 전환 시 안내 닫힘 */
+function openSheet2() { try { locInfoClose(); } catch (e) {} sheet2El.classList.add('on'); backdrop2El.classList.add('on'); lockBodyScroll(); }
 function closeSheet2() { sheet2El.classList.remove('on'); backdrop2El.classList.remove('on'); sheetBody2.innerHTML = ''; sheetHead2El.innerHTML = ''; sheetFoot2El.innerHTML = ''; sheet2El.classList.remove('has-foot'); if (!sheetEl.classList.contains('on')) unlockBodyScroll(); }
 function closeSheet() { closeSheet2(); sheetEl.classList.remove('on'); backdropEl.classList.remove('on'); DET = { key: '', pick: 0, pickOpen: false, stacked: false, slot: '' }; MOV = { day: 0, key: '', sel: [], order: [], on: false }; RT.on = false; RT.opt = null; RT.orig = null; RT.msgK = ''; RT.drag = null; TR.ctx = null; TR.view = 'route'; TR.tab = 'route'; TR.v = null; TR.q = ''; TR.scrollSave = null; try { if (TR_OBS) { TR_OBS.disconnect(); TR_OBS = null; } } catch (e) {} TRGO.open = false; TRGO.busy = false; TRGO.msg = ''; TRGO.err = false; TRGO.tok++; TRGD.open = false; TRGD.q = ''; SWAP = { day: 0, k: '' }; AREA = { mode: '', bay: null, place: null }; ADD = { q: '', sel: '', day: 0 }; INS = { day: 0, after: '', before: '', q: '', cat: 'all', picks: [], course: false, courseArea: 'cur', areas: [], areaOpen: false, mpick: false, mday: 0, mslot: 'here', rad: 5, openOnly: false, rec: false }; try { REC_INS.reqId++; recClearTimer('ins'); } catch (e) {} if (RMAP.map) { try { RMAP.map.remove(); } catch (e) {} RMAP.map = null; RMAP.tiles = []; RMAP.layer = null; } sheetBody.classList.remove('truni', 'truni-route', 'truni-map', 'truni-nearby'); unlockBodyScroll(); if (VOTE.dirty) { VOTE.dirty = false; try { if ((UI.tab === 'sched' || UI.tab === 'route') && !sheetEl.classList.contains('on')) renderView(); } catch (e) {} } try { geoRefreshPending(); } catch (e) {} try { geoAnchorClear(); } catch (e) {} shReset(); }
 /* v12.53 — 시트 헤더 맨 왼쪽에 통일 `‹` 뒤로 버튼 보장 (교통처럼 자체 행 .trh-row 가 있으면 그 안 맨 앞) */
@@ -11042,6 +11111,7 @@ function gcfSwap() {
   gcfRender();
 }
 function grabConfirmOpen(a) {
+  try { locInfoClose(); } catch (e) {}   /* v12.59 — 시트 열리면 위치 기준 안내 닫힘 */
   var info = grabConfirmInfo(a);
   if (!info) return false;
   var sh = document.getElementById('grabConfirmSheet'), bd = document.getElementById('grabConfirmBd'), body = document.getElementById('grabConfirmBody');
@@ -11512,6 +11582,7 @@ function grabModeBodyHTML() {
   return h;
 }
 function grabModeOpen() {
+  try { locInfoClose(); } catch (e) {}   /* v12.59 — 시트 열리면 위치 기준 안내 닫힘 */
   var sh = document.getElementById('grabModeSheet'), bd = document.getElementById('grabModeBd'), b = document.getElementById('grabModeBody');
   if (!sh || !bd || !b) return;
   b.innerHTML = grabModeBodyHTML();
@@ -12865,6 +12936,7 @@ function navTabPush(fromTab) {
   while (NAV_STACK.tabs.length > NAV_STACK.max) NAV_STACK.tabs.shift();
 }
 function navTabReset(tab) {
+  LOC_INFO.open = false;   /* v12.59 — 탭 전환 시 위치 기준 안내 닫힘 */
   UI.tab = tab; UI.searchOpen = false; UI.q = ''; UI.cat = 'all'; UI.zones = []; UI.routeView = false;   /* v12.33 — 탭 전환 시 효율 동선 화면 닫기 */
   if (tab !== 'search') { SCH.q = ''; SCH.cat = 'all'; SCH.areas = []; SCH.kinds = []; SCH.kindOpen = false; SCH.radius = 2; SCH.radOpen = false; SCH.cseed = 0; SCH.cstops = null; SCH.cswapN = {}; SCH.course = false; SCH.picks = []; SCH.mpick = false; SCH.areaOpen = false; SCH.areaTab = 'list'; SCH.day = 0; SCH.slot = 'end'; SCH.rad = 5; SCH.openOnly = false; SCH.rec = false; try { REC_SCH.reqId++; recClearTimer('sch'); schGoogleReset(); } catch (e) {} }   /* v12.45 — 반경·영업중·Google 자동 검색 초기화 · v12.57 🔥 구글 추천 끄기 */
   else { SCH.mpick = false; SCH.areaOpen = false; SCH.areaTab = 'list'; }
@@ -14586,6 +14658,7 @@ function trShareGoogle(pl) {
 
 // ---------- events ----------
 document.addEventListener('click', function (ev) {
+  if (LOC_INFO.open && !(ev.target && ev.target.closest && ev.target.closest('#locInfoPop, #schLocInfoBtn'))) locInfoClose();   /* v12.59 — 바깥 탭이면 위치 기준 안내 닫기 */
   if (ev.target && ev.target.closest && ev.target.closest('a[href]')) return;
   var el = ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
   if (!el) return;
@@ -14830,6 +14903,8 @@ document.addEventListener('click', function (ev) {
   if (act === 'schopenonly') { var sov = el.getAttribute('data-v'); SCH.openOnly = (sov === null) ? !SCH.openOnly : sov === '1'; schRedrawList(); return; }
   if (act === 'schexamazon') { SCH.exAmazon = !(SCH.exAmazon !== false); schRedrawList(); return; }   /* v12.55 — `아마존 제외` 토글 */
   if (act === 'schrec') { ev.stopPropagation(); recToggle('sch'); return; }   /* v12.57 — 🔥 구글 추천 필터 칩(검색 탭) */
+  if (act === 'loci') { ev.stopPropagation(); locInfoToggle(); return; }   /* v12.59 — 검색 탭 요약 줄 ⓘ 위치 기준 안내(재탭 = 닫기) */
+  if (act === 'locix') { ev.stopPropagation(); locInfoClose(); return; }   /* v12.59 — 안내 ✕·확인 = 닫기 */
   if (act === 'insrec') { ev.stopPropagation(); recToggle('ins'); return; }   /* v12.57 — 🔥 구글 추천 필터 칩(일정 추가 시트) */
   if (act === 'recmore') { ev.stopPropagation(); recMore(el.getAttribute('data-scope') || 'sch'); return; }
   if (act === 'recagain') { ev.stopPropagation(); recAgain(el.getAttribute('data-scope') || 'sch'); return; }
@@ -15660,6 +15735,7 @@ document.addEventListener('keydown', function (e) {
     return;
   }
   if (e.key !== 'Escape') return;
+  if (LOC_INFO.open) { locInfoClose(); return; }   /* v12.59 — Escape 로 위치 기준 안내 닫기 */
   if (sheetEl && sheetEl.classList.contains('on')) { if (SH_CUR.id === 'detail' && SH_HIST.length) { shBackOrClose(); return; } closeSheet(); }   /* v12.43 — 주변에서 연 상세 Escape = 1단계 뒤로 */
 });
 
@@ -15690,7 +15766,7 @@ document.addEventListener('keydown', function (e) {
 })();
 
 window.KARROT = {
-  NAV_STACK: NAV_STACK, get state() { return state; }, get DET() { return DET; }, get SCH() { return SCH; }, get JMP() { return JMP; }, DP_SLOTS: DP_SLOTS, dpSlotPos: dpSlotPos, dpAddToSlot: dpAddToSlot, dpMultiInsert: dpMultiInsert, dpSlotName: dpSlotName, dpDayEntryOfPlace: dpDayEntryOfPlace, detReserveInfo: detReserveInfo, detPhoneInfo: detPhoneInfo, phoneOfPlace: phoneOfPlace, phoneFromText: phoneFromText, corrDetailPlace: corrDetailPlace, openCorrDetail: openCorrDetail, corrMetaFill: corrMetaFill, insAreaChoices: insAreaChoices, insAreaBlockHTML: insAreaBlockHTML, schFilterList: schFilterList, searchTabHTML: searchTabHTML, jmpSelectNum: jmpSelectNum, jmpSelectDay: jmpSelectDay, jmpConfirm: jmpConfirm, jmpSlotCats: jmpSlotCats, jmpDestText: jmpDestText, sideArrowSync: sideArrowSync, daySwipeCanStart: daySwipeCanStart, schKindChoices: schKindChoices, schKindBlockHTML: schKindBlockHTML, schKindOf: schKindOf, schKindPass: schKindPass, schCountText: schCountText, schCountHTML: schCountHTML, schSortWord: schSortWord, schRadLabel: schRadLabel, schRadOf: schRadOf, schRadLabOf: schRadLabOf, schAmazonHide: schAmazonHide, schCatPass: schCatPass, schCatCounts: schCatCounts, schRadChipsHTML: schRadChipsHTML, schCatChipsHTML: schCatChipsHTML, schPaintFilters: schPaintFilters, schGoogleKick: schGoogleKick, schGoogleReset: schGoogleReset, schGoogleSectionHTML: schGoogleSectionHTML, googleCacheKey: googleCacheKey, brCrossSumHTML: brCrossSumHTML, get GS() { return GS; }, get SGR() { return SGR; }, get GSCACHE() { return GSCACHE; }, get GNCACHE() { return GNCACHE; }, get REC_SCH() { return REC_SCH; }, get REC_INS() { return REC_INS; }, recState: recState, recCurrentKey: recCurrentKey, recSummary: recSummary, recVisible: recVisible, recEnsure: recEnsure, recToggle: recToggle, recCountText: recCountText, recChipHTML: recChipHTML, recOpen: recOpen, recMore: recMore, recAgain: recAgain, recScore: recScore, recSort: recSort, schCourseCtlHTML: schCourseCtlHTML, schCourseAgain: schCourseAgain, schCourseSwap: schCourseSwap, schCourseRedraw: schCourseRedraw, SCH_RADII: SCH_RADII, insCourseEligible: insCourseEligible, insCourseCat: insCourseCat, moveEntryToDay: moveEntryToDay, openJumpSheet: openJumpSheet, renderJumpSheet: renderJumpSheet, detRerenderKeep: detRerenderKeep,
+  NAV_STACK: NAV_STACK, get state() { return state; }, get DET() { return DET; }, get SCH() { return SCH; }, get JMP() { return JMP; }, DP_SLOTS: DP_SLOTS, dpSlotPos: dpSlotPos, dpAddToSlot: dpAddToSlot, dpMultiInsert: dpMultiInsert, dpSlotName: dpSlotName, dpDayEntryOfPlace: dpDayEntryOfPlace, detReserveInfo: detReserveInfo, detPhoneInfo: detPhoneInfo, phoneOfPlace: phoneOfPlace, phoneFromText: phoneFromText, corrDetailPlace: corrDetailPlace, openCorrDetail: openCorrDetail, corrMetaFill: corrMetaFill, insAreaChoices: insAreaChoices, insAreaBlockHTML: insAreaBlockHTML, schFilterList: schFilterList, searchTabHTML: searchTabHTML, jmpSelectNum: jmpSelectNum, jmpSelectDay: jmpSelectDay, jmpConfirm: jmpConfirm, jmpSlotCats: jmpSlotCats, jmpDestText: jmpDestText, sideArrowSync: sideArrowSync, daySwipeCanStart: daySwipeCanStart, schKindChoices: schKindChoices, schKindBlockHTML: schKindBlockHTML, schKindOf: schKindOf, schKindPass: schKindPass, schCountText: schCountText, schCountHTML: schCountHTML, LOC_INFO: LOC_INFO, locInfoToggle: locInfoToggle, locInfoClose: locInfoClose, locInfoPopHTML: locInfoPopHTML, locInfoIsGps: locInfoIsGps, schSortWord: schSortWord, schRadLabel: schRadLabel, schRadOf: schRadOf, schRadLabOf: schRadLabOf, schAmazonHide: schAmazonHide, schCatPass: schCatPass, schCatCounts: schCatCounts, schRadChipsHTML: schRadChipsHTML, schCatChipsHTML: schCatChipsHTML, schPaintFilters: schPaintFilters, schGoogleKick: schGoogleKick, schGoogleReset: schGoogleReset, schGoogleSectionHTML: schGoogleSectionHTML, googleCacheKey: googleCacheKey, brCrossSumHTML: brCrossSumHTML, get GS() { return GS; }, get SGR() { return SGR; }, get GSCACHE() { return GSCACHE; }, get GNCACHE() { return GNCACHE; }, get REC_SCH() { return REC_SCH; }, get REC_INS() { return REC_INS; }, recState: recState, recCurrentKey: recCurrentKey, recSummary: recSummary, recVisible: recVisible, recEnsure: recEnsure, recToggle: recToggle, recCountText: recCountText, recChipHTML: recChipHTML, recOpen: recOpen, recMore: recMore, recAgain: recAgain, recScore: recScore, recSort: recSort, schCourseCtlHTML: schCourseCtlHTML, schCourseAgain: schCourseAgain, schCourseSwap: schCourseSwap, schCourseRedraw: schCourseRedraw, SCH_RADII: SCH_RADII, insCourseEligible: insCourseEligible, insCourseCat: insCourseCat, moveEntryToDay: moveEntryToDay, openJumpSheet: openJumpSheet, renderJumpSheet: renderJumpSheet, detRerenderKeep: detRerenderKeep,
   snap: snap, entriesOf: entriesOf, dayItems: dayItems, visiblePlaces: visiblePlaces, buildCourse: buildCourse,
   routeHTML: routeHTML, routeViewHTML: routeViewHTML, openRouteView: openRouteView, closeRouteView: closeRouteView,
   moveEntryTo: moveEntryTo, stepEntry: stepEntry, addPlaceToDay: addPlaceToDay, removeEntry: removeEntry, copyLabelOf: copyLabelOf, copyNameOf: copyNameOf,
