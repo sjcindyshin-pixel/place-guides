@@ -1735,17 +1735,12 @@ body.share-mode #app,body.share-mode #tabbar,body.share-mode #top,body.share-mod
 /* ---------- 목록 행 버튼 44px · 상태 표시 ---------- */
 .rowv .ract{width:44px;height:44px}
 .rowv .rhead{min-width:0}
-.rmeta .b.vf{color:var(--acc-ink)!important;font-weight:700!important}
-.rmeta .b.vx{color:var(--sub)!important;font-weight:600!important}
-.b.vf{background:var(--acc-soft);color:var(--acc-ink);font-weight:700}
-.b.vx{background:var(--chipbg);color:var(--sub);font-weight:700}
 .fpanel .chip,.fpanel .srt{height:40px;border-radius:20px}
 .qchip{height:40px}
 .rchips .chip{height:40px}
 .sumchip .sx{position:relative}
 .sumchip .sx::after{content:"";position:absolute;inset:-12px}
 .sreset{height:36px;border-radius:18px}
-.drows .row.vb .v{color:var(--sub)}
 
 /* ---------- 바텀 시트 (분위기 · 시간대) ---------- */
 .bs-back{position:fixed;inset:0;z-index:104;background:var(--bd);opacity:0;pointer-events:none;transition:opacity .18s}
@@ -1803,6 +1798,39 @@ html[data-theme="dark"] .bs-seg button.on{background:var(--chip-on);color:var(--
 .vfb .ve-sec{background:var(--chipbg);color:var(--chipink)}
 
 html.bsopen,html.bsopen body{overflow:hidden}
+</style>
+<style id="v24css">
+/* =====================================================================
+   네이버 내장소 v2.4 — 초미니멀 정비
+   · 헤더 기준 칩(🏠 오금동사거리 기준 / GPS 켜지면 📍 내 위치 기준)
+   · 상세 시트 상단 칩: 지역 · 커피/베이커리/브런치 ○× · 분위기
+   ===================================================================== */
+/* ---------- 헤더 기준 칩 (타이틀 옆, 줄·높이 그대로) ---------- */
+.hero2 .hact{gap:4px}
+.hero2 h1{gap:5px}
+.hero2 h1 .hsub.basechip{flex:0 1 auto;min-width:0;align-self:center;display:inline-flex;align-items:center;gap:2px;
+  max-width:100%;padding:3px 7px 3px 6px;border-radius:999px;border:1px solid var(--line);
+  background:var(--chipbg);color:var(--chipink);
+  font-size:min(calc(11px*var(--fs)),11.5px);font-weight:800;letter-spacing:-.3px;line-height:1.2;
+  white-space:nowrap;overflow:hidden}
+.hero2 h1 .hsub.basechip .ci{flex:none;font-style:normal;font-size:.95em;line-height:1}
+.hero2 h1 .hsub.basechip .ct{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero2 h1 .hsub.basechip.geo{background:var(--acc-soft);color:var(--acc-ink);border-color:var(--acc-line)}
+/* 초기화(‹) 버튼이 함께 뜰 때: 칩을 살짝 조이고(이모지 없이 9.5px), 그래도 좁으면 탭 이름 대신 칩만 남긴다 */
+.hero2 h1 .hsub.basechip.tight{padding:2px 6px;gap:0;font-size:min(calc(10px*var(--fs)),9.5px)}
+.hero2 h1 .hsub.basechip.tight .ci{display:none}
+.hero2 h1.notitle .tt{display:none}
+.hero2 h1.notitle .hsub.basechip{padding:3px 7px 3px 6px;gap:2px;font-size:min(calc(11px*var(--fs)),11.5px)}
+.hero2 h1.notitle .hsub.basechip .ci{display:inline}
+
+/* ---------- 상세 시트 상단 칩: 커피·베이커리·브런치 O/X · 분위기 ---------- */
+.dbadges .b.ox{gap:3px;font-variant-numeric:tabular-nums}
+.dbadges .b.ox .m{font-style:normal;font-weight:900;font-size:calc(12.5px*var(--fs));line-height:1}
+.dbadges .b.ox.y{background:var(--acc-soft);color:var(--acc-ink)}
+.dbadges .b.ox.y .m{color:var(--acc)}
+.dbadges .b.ox.n{background:var(--chipbg);color:var(--sub)}
+.dbadges .b.vbchip{background:var(--surf);color:var(--chipink)}
+html[data-theme="dark"] .dbadges .b.vbchip{background:var(--chipbg)}
 </style>
 
 <script>(function(){try{var t=localStorage.getItem("naver_v2_theme")||"light";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");var f=parseFloat(localStorage.getItem("naver_v2_fs"));if(f>=0.85&&f<=1.45)document.documentElement.style.setProperty("--fs",String(f));}catch(e){}})();</script>
@@ -3628,7 +3656,6 @@ state.exFranch = true;
 state.zones = new Set();
 state.petKind = new Set();
 state.petPark = false;
-state.pet40 = false;
 state.genMode = "no";        /* 일반 탭: no=애견 불가 · food=식당·나들이 · petall=구름이 전체 */
 state.recOpen = false;       /* 추천 패널 */
 state.tmOpen = false;        /* v2.2: 1시간 초과 ▾ 시간대 패널 */
@@ -3672,15 +3699,15 @@ filterPass = function (r, skip) {
   if (state.exFranch && r._fr && !franchiseHitByQuery(r)) return false;
   if (state.zones.size && !zoneMatch(r)) return false;
   if (!tabPass(r)) return false;
-  if (state.petKind.size || state.petPark || state.pet40) {
+  if (state.petKind.size || state.petPark) {
     var m = petMeta(r);
     if (state.petKind.size) {
-      var ok = (state.petKind.has("in") && m.inn) || (state.petKind.has("yard") && m.yard) ||
-               (state.petKind.has("out") && m.out) || (state.petKind.has("ter") && m.ter);
+      /* v2.4: '실내 확인' = 폴더·본문으로 직접 확인된 실내 동반(petVerified) — 분위기 시트 '실내 확인만'과 같은 기준 */
+      var ok = (state.petKind.has("in") && petVerified(r)) || (state.petKind.has("yard") && m.yard) ||
+               (state.petKind.has("ter") && m.ter);
       if (!ok) return false;
     }
     if (state.petPark && !m.park) return false;
-    if (state.pet40 && !(r.de === false && r.dr != null && r.dr <= 40)) return false;
   }
   /* v2.2: 검색어가 있으면 시간대 필터를 풀고 3,809곳 전체에서 찾는다(탭 필터와 같은 원칙) → 1시간 초과 장소 누락 0 */
   if (searching()) {
@@ -3696,7 +3723,7 @@ filterPass = function (r, skip) {
   return _filterPassV1(r, skip);
 };
 isDefaultState = function () {
-  return state.zones.size === 0 && state.rgs.size === 0 && state.exFranch === true && state.petKind.size === 0 && !state.petPark && !state.pet40 &&
+  return state.zones.size === 0 && state.rgs.size === 0 && state.exFranch === true && state.petKind.size === 0 && !state.petPark &&
     tmIsDefault() && state.fds.size === 0 && state.cgs.size === 0 &&
     state.vibes.size === 0 && state.vibeMode === "all" && !state.indoorOnly &&
     !state.fav && !state.heart && !state.pho && !state.memo && !state.q &&
@@ -3738,7 +3765,7 @@ function snapFilters() {
     fav: state.fav, heart: state.heart, pho: state.pho, memo: state.memo, sort: state.sort,
     exFranch: state.exFranch, zones: new Set(state.zones), hub: state.hub, hubOn: state.hubOn, hubR: state.hubR,
     ignoreFilters: state.ignoreFilters, rgOpen: state.rgOpen, fOpen: state.fOpen,
-    petKind: new Set(state.petKind), petPark: state.petPark, pet40: state.pet40, genMode: state.genMode
+    petKind: new Set(state.petKind), petPark: state.petPark, genMode: state.genMode
   };
 }
 function restoreFilters(s) {
@@ -3749,38 +3776,40 @@ function restoreFilters(s) {
   state.exFranch = s.exFranch !== false; state.zones = new Set(s.zones || []);
   state.hub = s.hub || null; state.hubOn = !!s.hubOn; state.hubR = s.hubR || 0; state.ignoreFilters = !!s.ignoreFilters;
   state.rgOpen = !!s.rgOpen; state.fOpen = !!s.fOpen; setPanelOpen(!!state.fOpen);
-  state.petKind = new Set(s.petKind || []); state.petPark = !!s.petPark; state.pet40 = !!s.pet40; state.genMode = s.genMode || "no";
+  state.petKind = new Set(s.petKind || []); state.petPark = !!s.petPark; state.genMode = s.genMode || "no";
 }
 
 /* ---------- 구름이 세부 필터 칩 (필터 패널 안) ---------- */
 function petCounts() {
-  var c = { in: 0, yard: 0, out: 0, ter: 0, park: 0, f40: 0 };
-  var keep = { pk: state.petKind, pp: state.petPark, p4: state.pet40 };
-  state.petKind = new Set(); state.petPark = false; state.pet40 = false;
+  /* v2.4: 전체 · 실내 확인 · 운동장 · 테라스 · 주차 (실외만·실측 40분 내 삭제) */
+  var c = { all: 0, in: 0, yard: 0, ter: 0, park: 0 };
+  var keep = { pk: state.petKind, pp: state.petPark };
+  state.petKind = new Set(); state.petPark = false;
   for (var i = 0; i < DATA.length; i++) {
     var r = DATA[i];
     if (!pass(r, null)) continue;
+    c.all++;
     var m = petMeta(r);
-    if (m.inn) c.in++; if (m.yard) c.yard++; if (m.out) c.out++; if (m.ter) c.ter++;
+    if (petVerified(r)) c.in++;
+    if (m.yard) c.yard++; if (m.ter) c.ter++;
     if (m.park) c.park++;
-    if (r.de === false && r.dr != null && r.dr <= 40) c.f40++;
   }
-  state.petKind = keep.pk; state.petPark = keep.pp; state.pet40 = keep.p4;
+  state.petKind = keep.pk; state.petPark = keep.pp;
   return c;
 }
 function drawPetRow() {
   var el = $("petRow"); if (!el) return;
   var c = petCounts();
+  var any = state.petKind.size > 0 || state.petPark;
   var b = function (k, label, n, on) {
-    return '<button class="chip petchip' + (on ? " on" : "") + '" type="button" data-pk="' + k + '" aria-pressed="' + on + '">' +
+    return '<button class="chip petchip' + (on ? " on" : "") + (n === 0 && !on && k !== "all" ? " zero" : "") + '" type="button" data-pk="' + k + '" aria-pressed="' + on + '">' +
       label + '<span class="c">' + n + "</span></button>";
   };
-  el.innerHTML = b("in", "실내 가능", c.in, state.petKind.has("in")) +
+  el.innerHTML = b("all", "전체", c.all, !any) +
+    b("in", "실내 확인", c.in, state.petKind.has("in")) +
     b("yard", "운동장", c.yard, state.petKind.has("yard")) +
-    b("out", "실외만", c.out, state.petKind.has("out")) +
     b("ter", "테라스", c.ter, state.petKind.has("ter")) +
-    b("park", "주차", c.park, state.petPark) +
-    b("f40", "실측 40분 내", c.f40, state.pet40);
+    b("park", "주차", c.park, state.petPark);
 }
 
 /* ---------- 빠른 칩 = 일반 탭의 3가지 구분 (애견 불가 · 식당·나들이 · 구름이 전체) ---------- */
@@ -4200,14 +4229,6 @@ function renderDetail(sid, keepScroll) {
   if (r.cv && r.cv.length) rows.push(detailRowHTML("편의", r.cv.join(" · "), { fold: fold(r.cv.join(" · "), 40) }));
   if (r.mm && r.mm.length) rows.push(detailRowHTML("메모", r.mm.join(" / ")));
   if (r.ds) rows.push(detailRowHTML("소개", r.ds, { fold: true }));
-  var vbs = vibesOf(r);
-  if (vbs) {
-    var vbtxt = vbs.split(",").map(function (k) { var vv = VIBE_BY[k]; return vv.e + " " + vv.t; }).join(" · ");
-    rows.push('<div class="row vb"><span class="k">분위기</span><span class="v">' + esc(vbtxt) + "</span></div>");
-  }
-  var distTxt = "📍 직선 " + fmtDist(slKm(r)) + " · 🏠 송파(오금동사거리) 기준";
-  if (r.de === false && r.dr != null) distTxt += "\n🚗 TMAP 실측 " + r.dr + "분" + (r.dk != null ? " (" + (r.dk >= 10 ? Math.round(r.dk) : r.dk) + "km)" : "");
-  rows.push(detailRowHTML("거리", distTxt));
   var pm = petMeta(r), ptags = [], pinfo = petInfo(r);
   if (pinfo.mom) {
     ptags.push(pinfo.verified ? "실내 동반 확인됨" : "동반(실내 미확인)");
@@ -4219,9 +4240,7 @@ function renderDetail(sid, keepScroll) {
   if (ptags.length) rows.push(detailRowHTML("반려동물", ptags.join(" · ")));
   var folderTxt = [].concat((r.f || []).map(function (x) { return "📁 " + x; }), (r.lf || []).map(function (x) { return "📚 " + x; })).join(" / ");
   if (folderTxt) rows.push(detailRowHTML("폴더", folderTxt, { fold: true }));
-  var badgeH = '<span class="b cg">' + esc(r.cs) + "</span>" + areaBadgeHTML(r) + petBadgesHTML(r) + distBadgesHTML(r) + stnBadgeHTML(r) +
-    (r.miss ? '<span class="b miss">플레이스 삭제</span>' : "") +
-    ((r.f || []).length ? '<span class="b fd">📁 ' + r.f.map(esc).join(" · ") + "</span>" : "");
+  var badgeH = detailBadgesHTML(r);
   var naverHref = r.miss ? mapSearchHref(r) : placeHref(r);
   var html = detailGalHTML(r) +
     '<div class="dhead">' +
@@ -5145,7 +5164,7 @@ function renderSaved() {
       '<button type="button" class="fsbtn' + (UI2.theme === "light" ? " on" : "") + '" data-act="setTheme" data-th="light">☀ 라이트</button>' +
       '<button type="button" class="fsbtn' + (UI2.theme === "dark" ? " on" : "") + '" data-act="setTheme" data-th="dark">☾ 다크</button></div>' +
     "</div></section>";
-  h += '<div class="sfoot">네이버 내장소 v2.3 · <b>3,809곳</b> · 사진 <b>6,771장</b><br>저장은 이 아이폰 브라우저에만 남아요.</div>';
+  h += '<div class="sfoot">네이버 내장소 v2.4 · <b>3,809곳</b> · 사진 <b>6,771장</b><br>저장은 이 아이폰 브라우저에만 남아요.</div>';
   w.innerHTML = h;
   var cw = $("customWrap");
   if (cw) {
@@ -5256,7 +5275,7 @@ function updateTabChrome() {
   var t = UI2.tab;
   if (isListTab(t)) {
     var T = TABS[t];
-    if ($("exTitle")) $("exTitle").innerHTML = '<span class="tt">' + esc(T.name) + '</span><span class="hsub">' + esc(T.sub) + "</span>";
+    if ($("exTitle")) $("exTitle").innerHTML = '<span class="tt">' + esc(T.name) + "</span>" + baseChipHTML();
   }
   if ($("exBack")) $("exBack").hidden = isDefaultState();
   updateRecPanel();
@@ -5582,8 +5601,9 @@ qRow.addEventListener("click", function (e) {
 $("petRow").addEventListener("click", function (e) {
   var b = e.target.closest(".petchip"); if (!b) return;
   var k = b.dataset.pk;
-  if (k === "park") state.petPark = !state.petPark;
-  else if (k === "f40") state.pet40 = !state.pet40;
+  state.ignoreFilters = false;
+  if (k === "all") { state.petKind = new Set(); state.petPark = false; }
+  else if (k === "park") state.petPark = !state.petPark;
   else if (state.petKind.has(k)) state.petKind.delete(k); else state.petKind.add(k);
   render(true);
 });
@@ -5832,7 +5852,7 @@ window.addEventListener("hashchange", function () {
 var _resetDefaultsV1 = resetDefaults;
 resetDefaults = function () {
   state.vibes = new Set(); state.vibeMode = "all"; state.indoorOnly = false;
-  state.petKind = new Set(); state.petPark = false; state.pet40 = false;
+  state.petKind = new Set(); state.petPark = false;
   state.exFranch = true; state.zones = new Set(); state.genMode = "no"; state.recOpen = false;
   state.tmOpen = false;
   UI2.snap = null;
@@ -5843,7 +5863,7 @@ resetDefaults = function () {
   render(true);
 };
 $("reset").addEventListener("click", function () {
-  state.petKind = new Set(); state.petPark = false; state.pet40 = false;
+  state.petKind = new Set(); state.petPark = false;
   state.exFranch = true; state.zones = new Set(); state.genMode = "no"; state.recOpen = false;
 }, true);
 
@@ -6229,13 +6249,10 @@ sharePetPhrase = function (r) {
   return pi.verified ? "실내 동반 가능" : "동반 가능(실내 미확인)";
 };
 rowMetaHTML = function (r) {
+  /* v2.4 초미니멀: 메인 카드에는 지역·분위기·실내확인/실외만 배지 없이 거리 하나만.
+     일반 탭·검색처럼 종류가 섞인 목록에서만 종류 배지를 붙인다. */
   var ps = [];
-  var mixed = UI2.tab === "general" || searching();
-  if (mixed) ps.push('<span class="b cg">' + esc(r.cs) + "</span>");
-  var ar = areaBadgeHTML(r);
-  if (ar) ps.push(ar);
-  if (petVerified(r)) ps.push('<span class="b vf">실내 확인</span>');
-  else if (petOutdoor(r)) ps.push('<span class="b vx">실외만</span>');
+  if (UI2.tab === "general" || searching()) ps.push('<span class="b cg">' + esc(r.cs) + "</span>");
   if (r.de === false && r.dr != null) ps.push('<span class="b tmap">집 ' + r.dr + "분</span>");
   else ps.push('<span class="b direct">' + fmtDist(originDistKm(r)) + "</span>");
   if (r.miss) ps.push('<span class="b miss">삭제됨</span>');
@@ -6316,17 +6333,20 @@ function syncVbTog() {
 function drawVbRow() {
   var el = $("vbRow"); if (!el) return;
   var c = vibeCounts();
-  el.innerHTML = VIBE.map(function (v) {
-    var on = state.vibes.has(v.k), n = c.n[v.k];
-    return '<button class="chip' + (on ? " on" : "") + (n === 0 && !on ? " zero" : "") + '" type="button" data-vbk="' + v.k + '" aria-pressed="' + on + '">' +
-      v.e + " " + esc(v.t) + '<span class="c">' + n + "</span></button>";
-  }).join("");
+  var allOn = state.vibes.size === 0;
+  el.innerHTML = '<button class="chip' + (allOn ? " on" : "") + '" type="button" data-vbk="all" aria-pressed="' + allOn + '">전체<span class="c">' + c.total + "</span></button>" +
+    VIBE.map(function (v) {
+      var on = state.vibes.has(v.k), n = c.n[v.k];
+      return '<button class="chip' + (on ? " on" : "") + (n === 0 && !on ? " zero" : "") + '" type="button" data-vbk="' + v.k + '" aria-pressed="' + on + '">' +
+        v.e + " " + esc(v.t) + '<span class="c">' + n + "</span></button>";
+    }).join("");
 }
 $("vbRow").addEventListener("click", function (e) {
   var b = e.target.closest(".chip"); if (!b) return;
   state.ignoreFilters = false;
   var k = b.dataset.vbk;
-  if (state.vibes.has(k)) state.vibes.delete(k); else state.vibes.add(k);
+  if (k === "all") state.vibes = new Set();
+  else if (state.vibes.has(k)) state.vibes.delete(k); else state.vibes.add(k);
   render(true);
 });
 var _setPanelOpenV23 = setPanelOpen;
@@ -6479,6 +6499,82 @@ switchTab = function (tab) {
   _switchTabV23(tab);
 };
 
+
+/* =====================================================================
+   v2.4 — 초미니멀 정비
+   · 헤더 기준 칩: 🏠 오금동사거리 기준 (GPS state.geo 가 켜지면 📍 내 위치 기준)
+   · 메인 카드: 거리 하나만 (지역·분위기·실내확인/실외만 배지 제거 — rowMetaHTML)
+   · 상세 시트 상단: 지역 칩 + 커피/베이커리/브런치 ○× + 분위기 칩
+     (분위기·거리 행 제거, 반려동물 행 정직 유지, 폴더 칩 제거)
+   · 필터 ▾: 구름이 전체 칩 · 실내 확인(petVerified 기준) · 실측 40분 내/실외만 삭제
+     분위기 전체 칩
+   ===================================================================== */
+function baseChipHTML() {
+  var g = !!state.geo;
+  return '<span class="hsub basechip' + (g ? " geo" : "") + '" id="baseChip">' +
+    '<i class="ci" aria-hidden="true">' + (g ? "📍" : "🏠") + '</i><span class="ct">' +
+    (g ? "내 위치 기준" : "오금동사거리 기준") + "</span></span>";
+}
+
+/* ---------- 카페류 O/X — 커피 · 베이커리 · 브런치 (근거 있는 것만 ○, 억지 창작 금지) ----------
+   · D(카페) · D2(카페+베이커리) · D3(브런치·식사카페) · K(케이크·떡집) 전용
+   · 커피   : D·D2·D3 기본 ○ (단 찻집 '차' 는 커피 근거가 있을 때만) · K 는 메뉴·소개에 커피 근거가 있을 때만
+   · 베이커리: D2·K 기본 ○ · D·D3 는 빵·케이크·구움과자 등 근거가 있을 때만
+   · 브런치 : D3 기본 ○ · D·D2·K 는 브런치·파스타·리조또·베네딕트·프렌치토스트·샌드위치 등 근거가 있을 때만
+   · 그 밖의 일반(한식·바·양식·숙박·나들이 등)은 O/X 없음                                      */
+var OX_COFFEE = /커피|아메리카노|라떼|라테|에스프레소|카푸치노|아인슈페너|콜드브루|더치커피|핸드드립|드립\s*커피|카페모카|마키아또|마끼아또|비엔나|아포가토|플랫\s*화이트|롱블랙/;
+var OX_COFFEE_BAN = /커피\s*(?:도시락)?기정|커피\s*(?:떡|향\s*케이크|맛\s*떡)/g;
+var OX_BAKERY = /빵|베이커리|베이크|제과|크루아상|크로와상|크로아상|크루와상|스콘|휘낭시에|소금빵|케이크|케익|타르트|파이(?!브|온|팅|썬|프|널|롯|러|어|크|드)|페이스트리|페스트리|페스츄리|도넛|도너츠|마카롱|브라우니|롤케익|롤케이크|바게트|사워도우|포카치아|베이글|와플|식빵|모닝빵|단팥빵|앙버터|브리오슈|브리오쉬|깜파뉴|쌀빵|구움과자|과자|크루통|티라미수(?!\s*라떼)|몽블랑|파블로바|밀푀유|갸또|크로플|쿠키|다쿠아즈|마들렌|카눌레|까눌레|브레드|파운드|시나몬롤|뺑오쇼콜라|쇼트케이크|퀸아망/;
+var OX_BRUNCH = /브런치|파스타|스파게티|스파게|리조또|리소토|베네딕트|프렌치\s*토스트|프렌치토스트|샌드위치|산도(?!르)|에그인헬|에그인헤븐|오믈렛|오므렛|스크램블|스테이크|필라프|카레(?!트)|커리(?!어)|샐러드|플레이트|브렉퍼스트|브랙퍼스트|아보카도\s*토스트|오픈\s*토스트|크로크무슈|타코|부리또|버거|피자|라자냐|뇨끼|노끼|덮밥|비빔밥|그래놀라|오트밀|팬케이크|모닝세트|sandwich|brunch|pasta|risotto|benedict|ciabatta|panini|burger|pizza/i;
+
+/* 기준 칩이 헤더에 들어가는지 실측: 기본은 그대로, 초기화(‹) 버튼이 뜨면 칩을 조이고
+   그래도 잘리면 탭 이름(.tt)을 접어 칩만 남긴다 (줄바꿈·가로 넘침 0) */
+function fitBaseChip() {
+  var h1 = $("exTitle"), chip = $("baseChip");
+  if (!h1 || !chip) return;
+  var ex = $("exBack");
+  var tight = !!(ex && !ex.hidden);
+  h1.classList.remove("notitle");
+  chip.classList.toggle("tight", tight);
+  if (!tight) return;
+  var ct = chip.querySelector(".ct");
+  if (ct && ct.scrollWidth > ct.clientWidth + 0.5) h1.classList.add("notitle");
+}
+var _updateTabChromeV24 = updateTabChrome;
+updateTabChrome = function () { _updateTabChromeV24(); fitBaseChip(); };
+
+function cafeOX(r) {
+  if (r._ox !== undefined) return r._ox;
+  var cg = r.cg;
+  if (cg !== "D" && cg !== "D2" && cg !== "D3" && cg !== "K") { r._ox = null; return null; }
+  var pm = r.pm;
+  var t = [r.nm || "", r.ct || "", r.m || "", r.ds || "", (r.mo || []).join(" "),
+    Array.isArray(pm) ? pm.join(" ") : (pm || ""), (r.cv || []).join(" ")].join(" \n ");
+  var coffee;
+  if (cg === "K") coffee = OX_COFFEE.test(t.replace(OX_COFFEE_BAN, " "));
+  else if (r.ct === "차") coffee = OX_COFFEE.test(t);       /* 찻집은 커피 근거가 있을 때만 */
+  else coffee = true;                                        /* D · D2 · D3 기본 ○ */
+  var bakery = (cg === "D2" || cg === "K") ? true : OX_BAKERY.test(t);
+  var brunch = cg === "D3" ? true : OX_BRUNCH.test(t.replace(/베이커리/g, " "));
+  r._ox = [coffee, bakery, brunch];
+  return r._ox;
+}
+function oxChipHTML(label, on) {
+  return '<span class="b ox ' + (on ? "y" : "n") + '">' + label + '<i class="m">' + (on ? "○" : "×") + "</i></span>";
+}
+function detailBadgesHTML(r) {
+  var h = "", ar = displayArea(r);
+  if (ar) h += '<span class="b ar">' + esc(ar) + "</span>";
+  var ox = cafeOX(r);
+  if (ox) h += oxChipHTML("커피", ox[0]) + oxChipHTML("베이커리", ox[1]) + oxChipHTML("브런치", ox[2]);
+  var vl = vibeList(r);
+  for (var i = 0; i < vl.length; i++) {
+    var vv = VIBE_BY[vl[i]];
+    if (vv) h += '<span class="b vbchip">' + vv.e + " " + esc(vv.t) + "</span>";
+  }
+  if (r.miss) h += '<span class="b miss">플레이스 삭제</span>';
+  return h;
+}
 
 /* =====================================================================
    부팅
